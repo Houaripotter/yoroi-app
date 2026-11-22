@@ -52,7 +52,7 @@ type Volume = { label: string; value: string; delta: number; fmt: (n: number) =>
 function volumeOf(cur: PeriodStats, prev: PeriodStats, unite: UnitePoids = 'kg'): Volume {
   // 31 octobre 2026 : « Kilos soulevés » au lieu de « tonnage » (Houari ne comprenait pas le mot), avec son aide au toucher
   if (cur.tonnageKg > 0 || prev.tonnageKg > 0) return { label: libelleKilos(), value: fmtKg(cur.tonnageKg, unite), delta: cur.tonnageKg - prev.tonnageKg, fmt: (n) => fmtKg(n, unite), aide: aideKilos('semaine'), complement: kilosEnEntier(cur.tonnageKg, unite) ?? undefined };
-  if (cur.rounds > 0 || prev.rounds > 0) return { label: 'rounds', value: String(cur.rounds), delta: cur.rounds - prev.rounds, fmt: (n) => String(Math.abs(Math.round(n))) };
+  if (cur.rounds > 0 || prev.rounds > 0) return { label: traduire('rounds'), value: String(cur.rounds), delta: cur.rounds - prev.rounds, fmt: (n) => String(Math.abs(Math.round(n))) };
   if (cur.distanceKm > 0 || prev.distanceKm > 0) return { label: 'distance', value: `${fr1(cur.distanceKm)}${NB}km`, delta: cur.distanceKm - prev.distanceKm, fmt: (n) => `${fr1(Math.abs(n))}${NB}km` };
   return { label: traduire('séries'), value: String(cur.sets), delta: cur.sets - prev.sets, fmt: (n) => String(Math.abs(Math.round(n))) };
 }

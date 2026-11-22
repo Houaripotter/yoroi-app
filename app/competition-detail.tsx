@@ -340,9 +340,9 @@ export default function CompetitionDetailScreen() {
           <>
             <Card style={{ flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 14 }}>
               {[
-                { n: wins, l: 'victoires', c: P.accent },
+                { n: wins, l: traduire('victoires'), c: P.accent },
                 { n: losses, l: traduire('défaites'), c: P.ink },
-                { n: draws, l: 'nuls', c: P.goldDark },
+                { n: draws, l: traduire('nuls'), c: P.goldDark },
               ].map((s) => (
                 <View key={s.l} style={{ alignItems: 'center' }}>
                   <Ink size={30} weight="black" tight color={s.c}>

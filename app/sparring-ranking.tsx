@@ -136,7 +136,7 @@ export default function SparringRankingScreen() {
                         {valueOf(row.s, sort)}
                       </Ink>
                       <Ink size={11} weight="bold" color={P.ink2}>
-                        {sort === 'rounds' ? 'rounds' : sort === 'progression' ? traduire('récent') : 'victoires'}
+                        {sort === 'rounds' ? traduire('rounds') : sort === 'progression' ? traduire('récent') : traduire('victoires')}
                       </Ink>
                     </View>
                   </View>

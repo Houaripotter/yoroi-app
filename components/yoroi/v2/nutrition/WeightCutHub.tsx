@@ -515,7 +515,7 @@ function CutForm({ current, initial, competition, onSaved, onCancel }: { current
               c.maxKg ? (
                 <Chip
                   key={c.name}
-                  label={`${c.name} ${fmt(c.maxKg)}`}
+                  label={`${traduire(c.name)} ${fmt(c.maxKg)}`}
                   active={num(target) === c.maxKg}
                   onPress={() => {
                     setTarget(String(c.maxKg));
@@ -525,7 +525,7 @@ function CutForm({ current, initial, competition, onSaved, onCancel }: { current
               ) : (
                 <View key={c.name} style={{ minHeight: 44, paddingHorizontal: 14, borderRadius: 14, justifyContent: 'center', backgroundColor: '#EEF0F7' }}>
                   <Ink size={13} weight="bold" color={P.ink2}>
-                    {traduire("{0} sans limite", c.name)}
+                    {traduire("{0} sans limite", traduire(c.name))}
                   </Ink>
                 </View>
               ),

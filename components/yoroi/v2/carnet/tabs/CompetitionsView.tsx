@@ -109,7 +109,7 @@ export function CompetitionsView({ refreshKey }: { refreshKey: number }) {
         <BigStats
           items={[
             { value: String(st.total), label: 'combats' },
-            { value: String(st.wins), label: 'victoires', color: P.mossText },
+            { value: String(st.wins), label: traduire('victoires'), color: P.mossText },
             { value: String(st.losses), label: traduire('défaites'), color: P.danger },
             { value: st.rate !== null ? `${st.rate} %` : '--', label: traduire('de victoires'), color: winColor(st.rate) },
           ]}

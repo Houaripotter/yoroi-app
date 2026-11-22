@@ -285,7 +285,7 @@ export function SparringView({ refreshKey }: { refreshKey: number }) {
           <Sheet2>
             <BigStats
               items={[
-                { value: String(totals.rounds), label: 'rounds' },
+                { value: String(totals.rounds), label: traduire('rounds') },
                 { value: String(totals.partners), label: 'partenaires', color: P.indigo },
                 { value: String(totals.techniques), label: 'techniques' },
                 { value: totals.winRate !== null ? `${totals.winRate} %` : '--', label: traduire('de victoires'), color: winColor(totals.winRate) },

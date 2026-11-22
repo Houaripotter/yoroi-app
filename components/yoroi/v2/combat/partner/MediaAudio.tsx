@@ -377,9 +377,9 @@ export function FaceoffShare({ p, wins, losses, draws }: { p: Partner; wins: num
                 ) : null}
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                   {[
-                    { v: String(wins), l: 'victoires', c: V },
+                    { v: String(wins), l: traduire('victoires'), c: V },
                     { v: String(losses), l: traduire('défaites'), c: D },
-                    { v: String(total), l: 'rounds', c: P.ink },
+                    { v: String(total), l: traduire('rounds'), c: P.ink },
                     ...(wr != null ? [{ v: `${wr}%`, l: traduire('réussite'), c: wr >= 50 ? V : D }] : []),
                   ].map((s) => (
                     <View key={s.l} style={{ flex: 1, paddingVertical: 12, borderRadius: 18, backgroundColor: blancA(0.85), alignItems: 'center' }}>

@@ -1017,7 +1017,7 @@ export function LegendeCourbe({ rythme, cap, torii, atteint, allure = false, pro
   const sombre = paletteSombre();
   const vert = sombre ? '#3FB27F' : POIDS.cap;
   const txt = POIDS.axe;
-  const capLong = cap == null ? null : atteint && torii ? traduire("cap atteint le {0}", jourCourt(torii)) : traduire("ton cap, {0} kg{1}", kgCourt(cap), torii ? ` le ${jourCourt(torii)}` : '');
+  const capLong = cap == null ? null : atteint && torii ? traduire("cap atteint le {0}", jourCourt(torii)) : traduire("ton cap, {0} kg{1}", kgCourt(cap), torii ? ` ${traduire('le {0}', jourCourt(torii))}` : '');
   // une seule ligne : si la place manque (375 points), le poids du cap part (il est ecrit juste dessous, au bout du
   // chemin), puis les « ton » des deux derniers
   const largeur = (t: string) => t.length * 5.75 + 21;

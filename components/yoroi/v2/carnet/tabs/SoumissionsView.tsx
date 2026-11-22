@@ -64,7 +64,7 @@ export function SoumissionsView({ refreshKey }: { refreshKey: number }) {
           items={[
             { value: String(st.given), label: traduire('données'), color: P.mossText },
             { value: String(st.taken), label: 'subies', color: P.danger },
-            { value: String(st.rounds), label: 'rounds' },
+            { value: String(st.rounds), label: traduire('rounds') },
             { value: st.finish !== null ? `${st.finish} %` : '--', label: traduire('taux de finition'), color: P.indigo },
           ]}
         />

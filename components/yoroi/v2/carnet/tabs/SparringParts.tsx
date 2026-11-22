@@ -152,8 +152,8 @@ export function PartnerSheet({ partner, onClose }: { partner: PartnerStats | nul
       </View>
       <View style={{ flexDirection: 'row', borderRadius: 20, backgroundColor: P.white, borderWidth: 1, borderColor: P.line2, paddingVertical: 12 }}>
         {[
-          { v: String(partner.totalRounds), l: 'rounds', c: P.ink },
-          { v: String(partner.wins), l: 'victoires', c: P.mossText },
+          { v: String(partner.totalRounds), l: traduire('rounds'), c: P.ink },
+          { v: String(partner.wins), l: traduire('victoires'), c: P.mossText },
           { v: String(partner.losses), l: traduire('défaites'), c: P.danger },
           ...(wr !== null ? [{ v: `${wr} %`, l: 'taux', c: winColor(wr) }] : []),
           ...(partner.avgRating != null ? [{ v: String(partner.avgRating).replace('.', DECIMAL), l: 'niveau', c: levelTone(partner.avgRating) }] : []),

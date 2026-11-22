@@ -72,7 +72,7 @@ export function Briefing({ visible, onClose, p, ins }: { visible: boolean; onClo
                     {`${ins.winRate}%`}
                   </Ink>
                   <Ink size={11} weight="bold" color={P.ink2}>
-                    victoires
+                    {traduire('victoires')}
                   </Ink>
                 </View>
               ) : null}
@@ -80,10 +80,10 @@ export function Briefing({ visible, onClose, p, ins }: { visible: boolean; onClo
             {ins.total > 0 ? (
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 {[
-                  { v: ins.wins, l: 'victoires', c: V },
+                  { v: ins.wins, l: traduire('victoires'), c: V },
                   { v: ins.losses, l: traduire('défaites'), c: D },
-                  { v: ins.draws, l: 'nuls', c: N },
-                  { v: ins.total, l: 'rounds', c: P.ink },
+                  { v: ins.draws, l: traduire('nuls'), c: N },
+                  { v: ins.total, l: traduire('rounds'), c: P.ink },
                 ].map((s) => (
                   <View key={s.l} style={{ flex: 1, paddingVertical: 10, borderRadius: 16, backgroundColor: `${s.c}10`, alignItems: 'center' }}>
                     <Ink size={22} weight="black" color={s.c}>

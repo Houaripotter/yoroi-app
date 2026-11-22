@@ -443,7 +443,7 @@ export default function WorkoutDetailScreen() {
   // format unique du tonnage (lib/v2/trainingWeek)
   if (fam === 'muscu' && tons > 0) big.push({ v: tonnageParts(tons, unite).value, u: tonnageParts(tons, unite).unit, l: accordSouleve(tons, unite) });
   else if (distance) big.push({ v: formatKg(distance, 2), u: 'km', l: 'distance' });
-  else if (rounds.length || t.rounds) big.push({ v: String(rounds.length || t.rounds), u: '', l: 'rounds' });
+  else if (rounds.length || t.rounds) big.push({ v: String(rounds.length || t.rounds), u: '', l: traduire('rounds') });
   else if (calories) big.push({ v: String(Math.round(calories)), u: 'kcal', l: 'dépensées' });
   if (fam === 'muscu' && nSets) big.push({ v: String(nSets), u: '', l: traduire('séries') });
   else if (pace && fam === 'cardio' && !isSpeed) big.push({ v: applePace(pace), u: '/km', l: 'allure' });

@@ -214,7 +214,7 @@ export default function Seances() {
       facts.push({ label: libelleKilos(), value: tn.value, unit: tn.unit, aide: aideKilos('seance') });
     }
     if (f.sets > 0) facts.push({ label: traduire('séries'), value: String(f.sets) });
-    if (f.rounds > 0 && facts.length < 3) facts.push({ label: 'rounds', value: String(f.rounds) });
+    if (f.rounds > 0 && facts.length < 3) facts.push({ label: traduire('rounds'), value: String(f.rounds) });
     if (f.distanceKm > 0 && facts.length < 3) facts.push({ label: 'distance', value: fr1(f.distanceKm), unit: 'km' });
     if (last.heart_rate && last.heart_rate > 0 && facts.length < 3) facts.push({ label: traduire('FC moyenne'), value: String(Math.round(last.heart_rate)), unit: 'bpm' });
     return {

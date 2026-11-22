@@ -18,7 +18,7 @@ import type { Result } from '@/lib/v2/combat/rounds';
 import { CIcon } from './Icon';
 import type { CIconName } from './Icon';
 import { blancA } from '@/components/yoroi/livePalette';
-import { traduire } from '@/lib/i18n/tr';
+import { traduire, traduireSens } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 
 export { P, tap, Enter, Glass, Card, Kozane, KozaneBar, BrushRing, BigButton, Pill, Stat } from '@/components/yoroi/v2/accueil/kit';
@@ -163,7 +163,7 @@ export function RecordBars({ wins, losses, draws, compact }: { wins: number; los
 /** Plaque de resultat (V, D, N) facon kozane */
 export function ResultPlate({ result, size = 28, label, dim }: { result: Result | null | undefined; size?: number; label?: string; dim?: boolean }) {
   const c = result ? RESULT_COLOR[result] : P.line;
-  const letter = result === 'win' ? 'V' : result === 'loss' ? 'D' : result === 'draw' ? 'N' : '?';
+  const letter = result === 'win' ? traduireSens('resultat', 'V') : result === 'loss' ? traduireSens('resultat', 'D') : result === 'draw' ? traduireSens('resultat', 'N') : '?';
   return (
     <View style={{ alignItems: 'center', gap: 3 }}>
       <View style={{ width: size, height: size * 1.22, borderTopLeftRadius: size * 0.3, borderTopRightRadius: size * 0.3, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, backgroundColor: result ? c : 'transparent', borderWidth: result ? 0 : 1.5, borderColor: P.dashed, borderStyle: result ? 'solid' : 'dashed', opacity: dim ? 0.55 : 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -404,10 +404,10 @@ export function RankRow({ index, label, value, max, color, suffix = '' }: { inde
 /** Bilan victoires, défaites, nuls en trois pastilles de largeur fixe, alignées d'une ligne à l'autre. */
 export function WdlRow({ wins, losses, draws, size = 13, showDraws = true }: { wins: number; losses: number; draws: number; size?: number; showDraws?: boolean }) {
   const items: { n: number; l: string; c: string }[] = [
-    { n: wins, l: 'V', c: V },
-    { n: losses, l: 'D', c: D },
+    { n: wins, l: traduireSens('resultat', 'V'), c: V },
+    { n: losses, l: traduireSens('resultat', 'D'), c: D },
   ];
-  if (showDraws) items.push({ n: draws, l: 'N', c: N });
+  if (showDraws) items.push({ n: draws, l: traduireSens('resultat', 'N'), c: N });
   return (
     <View style={{ flexDirection: 'row', gap: 6 }}>
       {items.map((it) => (
@@ -434,6 +434,6 @@ export function sportLabel(raw?: string | null): string {
   if (!raw) return '';
   const t = raw.trim();
   const keys = [t, t.toLowerCase(), t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s-]+/g, '_'), t.toLowerCase().replace(/[\s-]+/g, '')];
-  for (const k of keys) if (getSportById(k)) return getSportName(k);
-  return sansTiret(t);
+  for (const k of keys) if (getSportById(k)) return traduire(getSportName(k));
+  return traduire(sansTiret(t));
 }

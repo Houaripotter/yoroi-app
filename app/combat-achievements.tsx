@@ -76,7 +76,7 @@ export default function CombatAchievementsScreen() {
           {stats ? (
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {[
-                { v: stats.totalRounds, l: 'rounds' },
+                { v: stats.totalRounds, l: traduire('rounds') },
                 { v: stats.totalSessions, l: traduire('séances') },
                 { v: stats.uniquePartners, l: traduire('partenaires') },
               ].map((x) => (

@@ -245,7 +245,7 @@ export default function SparringPartnersScreen() {
                         {`${s.winRateVD ?? 0}\u00A0%`}
                       </Ink>
                       <Ink size={11} weight="bold" color={P.ink2}>
-                        victoires
+                        {traduire('victoires')}
                       </Ink>
                     </View>
                   ) : null}
