@@ -97,6 +97,8 @@ target 'Yoroi' do
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |config|
         config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'gnu++20'
+        # fmt 11 ne compile pas en C++20 avec le clang de Xcode 26 (consteval) : on le garde en C++17
+        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17' if target.name == 'fmt'
       end
     end
 
