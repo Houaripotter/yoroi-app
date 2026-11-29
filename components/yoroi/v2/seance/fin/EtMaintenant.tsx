@@ -10,7 +10,10 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Icon } from '@/components/yoroi/v2/seance/Icon';
-import { getWeeklyPlan } from '@/lib/database';
+import { getTrainings, getWeeklyPlan } from '@/lib/database';
+import { motChiffre } from '@/lib/v2/programmes/faitsMarquants';
+import { nomFr } from '@/lib/v2/seance/rechercheExo';
+import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { getSportName } from '@/lib/sports';
 import { chargerProgrammeActif, prochainJour } from '@/lib/v2/programmes/suivi';
 import { motApresSeance } from '@/lib/v2/programmes/coach';
@@ -70,7 +73,8 @@ export function EtMaintenant({
             sport: sportDuProgramme(p.programme),
             action: traduire('Voir mon programme'),
             href: '/programmes',
-            cri: a ? motApresSeance(a.faits.filter((f) => f.date >= a.debut).length, femme) : undefined,
+            // 30 novembre 2026 (coach) : d'abord un vrai chiffre de ta séance (faitsMarquants.ts), sinon le mot général
+            cri: a ? (motChiffre((await getTrainings(120).catch(() => [])) as Parameters<typeof motChiffre>[0], (n) => sansTiret(traduire(nomFr(n)))) ?? motApresSeance(a.faits.filter((f) => f.date >= a.debut).length, femme)) : undefined,
           };
         }
       } catch {
