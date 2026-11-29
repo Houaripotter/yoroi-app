@@ -1713,6 +1713,65 @@ export const FICHES_EXO: Record<string, FicheExo> = {
       'Faire des petits gestes sans amplitude.',
     ],
   },
+  // 29 novembre 2026 : les exercices des nouveaux programmes (Hyrox, street workout, préparation combat)
+  'Wall Balls': {
+    consignes: [
+      'Debout face au mur, ballon tenu contre la poitrine, pieds largeur d’épaules.',
+      'Descends en squat profond, talons au sol.',
+      'Remonte vite et lance le ballon vers la cible, puis rattrape le en redescendant.',
+    ],
+    erreurs: [
+      'Lancer avec les bras sans pousser avec les jambes.',
+      'Rester à moitié du squat pour aller plus vite.',
+    ],
+  },
+  'Burpees': {
+    consignes: [
+      'Debout, pieds largeur de hanches.',
+      'Pose les mains au sol, envoie les pieds en arrière et descends la poitrine.',
+      'Ramène les pieds sous toi et saute, bras en l’air.',
+    ],
+    erreurs: [
+      'Laisser le bas du dos se creuser en position de planche.',
+      'Atterrir jambes tendues après le saut.',
+    ],
+  },
+  'Dips (Focus Triceps)': {
+    consignes: [
+      'Mains sur les barres, bras tendus, buste bien droit.',
+      'Descends en pliant les coudes, coudes serrés vers l’arrière.',
+      'Pousse pour remonter jusqu’aux bras tendus.',
+    ],
+    erreurs: [
+      'Descendre trop bas en forçant sur l’avant des épaules.',
+      'Pencher le buste en avant : ce sont les pectoraux qui travaillent alors.',
+    ],
+    securite: 'Une douleur à l’avant de l’épaule : réduis l’amplitude ou passe aux dips assistés.',
+  },
+  'Hollow Hold': {
+    consignes: [
+      'Allongé sur le dos, bas du dos plaqué au sol.',
+      'Décolle les épaules et les jambes, bras tendus derrière la tête.',
+      'Tiens la position en respirant, le ventre rentré.',
+    ],
+    erreurs: [
+      'Laisser le bas du dos se décoller du sol.',
+      'Bloquer la respiration.',
+    ],
+    securite: 'Trop dur : plie les genoux et ramène les bras le long du corps.',
+  },
+  'Slam Ball': {
+    consignes: [
+      'Debout, pieds largeur d’épaules, ballon au dessus de la tête.',
+      'Frappe le ballon au sol devant toi de toutes tes forces, en pliant les hanches.',
+      'Ramasse le ballon en squat, dos plat, et recommence.',
+    ],
+    erreurs: [
+      'Arrondir le dos en ramassant le ballon.',
+      'Lancer seulement avec les bras.',
+    ],
+    securite: 'Utilise un ballon prévu pour être lancé au sol, qui ne rebondit pas.',
+  },
 };
 
 /** La fiche technique d’un exercice, par son nom exact */

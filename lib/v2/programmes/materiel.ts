@@ -82,7 +82,13 @@ const FICHES: Record<string, Fiche> = {
   'Tirage Serré (V-Bar)': { besoin: [['poulie']], remplacants: ['Tractions Neutres', 'Rowing Haltère (One Arm)', 'Inverted Row'] },
   'Tractions (Pronation)': { besoin: [['traction']], remplacants: ['Tirage Poitrine (Lat Pulldown)', 'Inverted Row'] },
   'Tractions Neutres': { besoin: [['traction']], remplacants: ['Tirage Serré (V-Bar)', 'Inverted Row'] },
-  'Tractions (Supination)': { besoin: [['traction']], remplacants: [] },
+  'Tractions (Supination)': { besoin: [['traction']], remplacants: ['Tirage Poitrine (Lat Pulldown)', 'Inverted Row'] },
+  // 29 novembre 2026 : les exercices des nouveaux programmes
+  'Dips (Focus Triceps)': { besoin: [['traction']], remplacants: ['Dips Banc', 'Pompes (Poids du corps)'] },
+  'Burpees': { besoin: RIEN, remplacants: [] },
+  'Hollow Hold': { besoin: RIEN, remplacants: [] },
+  'Wall Balls': { besoin: [['accessoires']], remplacants: ['Goblet Squat', 'Burpees'] },
+  'Slam Ball': { besoin: [['accessoires']], remplacants: ['Kettlebell Swings', 'Burpees'] },
   // ÉPAULES
   'Développé Haltères Assis': { besoin: [['halteres']], remplacants: ['Développé Militaire Assis', 'Pike Push-ups'] },
   'Développé Militaire (Barre)': { besoin: [['barre']], remplacants: ['Développé Haltères Assis', 'Pike Push-ups'] },

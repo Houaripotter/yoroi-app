@@ -125,7 +125,7 @@ export type ChargeProposee = {
   /** répétitions (ou secondes) visées */
   reps: number;
   series: number;
-  raison: 'premiere' | 'monte' | 'garde' | 'poids_du_corps' | 'variante' | 'legere';
+  raison: 'premiere' | 'monte' | 'garde' | 'poids_du_corps' | 'variante' | 'legere' | 'baisse' | 'plus_facile';
 };
 
 /** La charge que la règle de progression propose pour cet exercice, d'après tes vraies séances */

@@ -153,10 +153,15 @@ export function conseilDepart(r: ReponsesDepart): ConseilDepart {
     conseil = { ...conseil, autres: [...conseil.autres].sort((a, b) => rentre(a) - rentre(b)) };
   }
 
-  const principeSport = sportJambes && p ? p.principes.find((x) => /match|club/i.test(x)) : undefined;
+  // 3. 29 novembre 2026 (audit du coach) : tu débutes et tu as un club de combat. Deux séances de salle suffisent au
+  // début : sans jour choisi, le programme passe sur 2 jours (ses séances s'enchaînent dans l'ordre, conseilJours)
+  const debutantClub = r.sport === 'combat' && niveau === 'debutant' && !!p && p.joursParSemaine > 2 && (!choisis || choisis.length > 2);
+  const principeSport = debutantClub
+    ? 'Avec ton club, deux séances de salle suffisent au début.'
+    : sportJambes && p ? p.principes.find((x) => /match|club/i.test(x)) : undefined;
   return {
     ...conseil,
-    jours: choisis ?? (p ? joursConseilles(p.joursParSemaine) : joursConseilles(3)),
+    jours: choisis ?? (p ? joursConseilles(debutantClub ? 2 : p.joursParSemaine) : joursConseilles(3)),
     dureeTropLongue,
     ...(change ? { change } : {}),
     ...(principeSport ? { principeSport } : {}),
@@ -182,6 +187,7 @@ const FAITS_POUR: Partial<Record<ObjectifChoix, (p: Programme) => boolean>> = {
   course: (p) => p.objectif === 'course',
   foot: (p) => p.id === 'foot-prevention-2j',
   raquette: (p) => p.id === 'padel-raquette-2j',
+  hyrox: (p) => p.id === 'hyrox-4j',
   mobilite: (p) => p.id === 'mobilite-3j',
 };
 

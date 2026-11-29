@@ -9,7 +9,7 @@ import { adapterExo, faisable, remplacantsDe, remplacerPar } from './materiel';
 import type { Equipement, ExoAdapte, MachinesSalle } from './materiel';
 import type { ExoProgramme, JourProgramme } from './types';
 
-export type Region = 'epaule' | 'coude' | 'poignet' | 'dos_bas' | 'genou' | 'cheville' | 'ischios' | 'hanche' | 'cou' | 'mollet';
+export type Region = 'epaule' | 'coude' | 'poignet' | 'dos_bas' | 'genou' | 'cheville' | 'ischios' | 'hanche' | 'cou' | 'mollet' | 'cuisse' | 'doigts';
 
 export const LIBELLE_REGION: Record<Region, string> = {
   epaule: 'l’épaule',
@@ -22,6 +22,9 @@ export const LIBELLE_REGION: Record<Region, string> = {
   hanche: 'la hanche ou l’aine',
   cou: 'le cou',
   mollet: 'le mollet',
+  // 29 novembre 2026 (audit du coach) : la cuisse n'est plus le genou, les doigts ne sont plus le poignet
+  cuisse: 'la cuisse',
+  doigts: 'les doigts',
 };
 
 /** Zone de l'infirmerie (constants/bodyZones.ts) vers region articulaire */
@@ -30,9 +33,9 @@ export function regionDeZone(zoneId: string): Region | null {
   const table: Record<string, Region> = {
     shoulder: 'epaule', scapula: 'epaule', arm: 'epaule',
     elbow: 'coude', forearm: 'coude',
-    wrist: 'poignet', hand: 'poignet', fingers: 'poignet', thumb: 'poignet',
+    wrist: 'poignet', hand: 'poignet', fingers: 'doigts', thumb: 'doigts',
     spine_lower: 'dos_bas',
-    knee: 'genou', thigh: 'genou',
+    knee: 'genou', thigh: 'cuisse',
     ankle: 'cheville', foot: 'cheville', heel: 'cheville', toes: 'cheville', shin: 'cheville',
     hamstring: 'ischios',
     glute: 'hanche', pubis: 'hanche',
@@ -53,26 +56,28 @@ const SOLLICITE: Record<string, Region[]> = {
   'Pompes Déclinées': PRESSES, 'Pompes Diamant': PRESSES, 'Pike Push-ups': PRESSES, 'Pull Over (Haltère)': R('epaule'),
   'Pull Over Poulie Haute': R('epaule'), 'Développé Haltères Assis': PRESSES, 'Développé Militaire (Barre)': PRESSES,
   'Développé Militaire Assis': PRESSES, 'Push Press': R('epaule', 'coude', 'poignet', 'dos_bas'), 'Élévations Latérales (Haltères)': R('epaule'),
-  'Élévations Latérales (Poulie)': R('epaule'), 'Tractions (Pronation)': R('epaule', 'coude'), 'Tractions Neutres': R('epaule', 'coude'),
-  'Tractions (Supination)': R('epaule', 'coude'), 'Tirage Poitrine (Lat Pulldown)': R('epaule'), 'Tirage Serré (V-Bar)': R('epaule'),
-  'Relevé de jambes Suspendu': R('epaule', 'poignet'), 'Dead Hang': R('epaule', 'poignet'), 'Overhead Extension Poulie': R('epaule', 'coude'),
+  'Élévations Latérales (Poulie)': R('epaule'), 'Tractions (Pronation)': R('epaule', 'coude', 'doigts'), 'Tractions Neutres': R('epaule', 'coude', 'doigts'),
+  'Tractions (Supination)': R('epaule', 'coude', 'doigts'), 'Tirage Poitrine (Lat Pulldown)': R('epaule'), 'Tirage Serré (V-Bar)': R('epaule'),
+  'Relevé de jambes Suspendu': R('epaule', 'poignet'), 'Dead Hang': R('epaule', 'poignet', 'doigts'), 'Overhead Extension Poulie': R('epaule', 'coude'),
   'Extension Haltère Nuque (2 mains)': R('epaule', 'coude'), 'Barre au front (Skullcrusher)': R('coude'), 'Extension Triceps Poulie (Corde)': R('coude'),
   'Dips Banc': R('epaule', 'coude', 'poignet'), 'Curl Barre EZ': R('coude', 'poignet'), 'Curl Haltères Alterné': R('coude'),
   'Curl Incliné (Haltères)': R('coude', 'epaule'), 'Curl Marteau (Hammer)': R('coude'), 'Curl Poulie Basse': R('coude'),
-  'Gripper / Hand Grip': R('poignet'), 'Wrist Roller': R('poignet', 'coude'), 'Extension Poignets': R('poignet', 'coude'),
-  'Farmer Walk': R('poignet'), 'Roulette Abdos (Abs Wheel)': R('dos_bas', 'epaule'), 'Shrugs Haltères (Trapèzes)': R('cou'),
+  'Gripper / Hand Grip': R('poignet', 'doigts'), 'Wrist Roller': R('poignet', 'coude'), 'Extension Poignets': R('poignet', 'coude'),
+  'Farmer Walk': R('poignet', 'doigts'), 'Roulette Abdos (Abs Wheel)': R('dos_bas', 'epaule'), 'Shrugs Haltères (Trapèzes)': R('cou'),
   'Shrugs Barre (Trapèzes)': R('cou'), 'Landmine Rotation': R('dos_bas', 'epaule'), 'Russian Twist': R('dos_bas'),
   'Deadlift (Soulevé de terre)': R('dos_bas', 'ischios', 'poignet'), 'Trap Bar Deadlift': R('dos_bas', 'genou'), 'Deadlift Roumain': R('dos_bas', 'ischios'),
   'Romanian Deadlift (Haltères)': R('dos_bas', 'ischios'), 'Good Morning': R('dos_bas', 'ischios'), 'Rowing Barre (Bent Over)': R('dos_bas'),
-  'Hyperextensions': R('dos_bas'), 'Kettlebell Swings': R('dos_bas', 'ischios'), 'Squat Barre Libre': R('genou', 'dos_bas', 'cou'),
-  'Front Squat': R('genou', 'poignet'), 'Goblet Squat': R('genou'), 'Presse à Cuisses': R('genou'), 'Presse à Cuisses (Pieds Hauts)': R('genou', 'hanche'),
-  'Leg Extension': R('genou'), 'Fentes Avant (Haltères)': R('genou', 'cheville'), 'Fentes Arrière': R('genou', 'cheville'), 'Fentes Marchées': R('genou', 'cheville'),
-  'Fentes Bulgares': R('genou', 'cheville'), 'Split Squat': R('genou', 'cheville'), 'Squat Bulgare': R('genou', 'cheville'), 'Step Up (Haltères)': R('genou', 'cheville'),
+  'Hyperextensions': R('dos_bas'), 'Kettlebell Swings': R('dos_bas', 'ischios', 'hanche'), 'Squat Barre Libre': R('genou', 'cuisse', 'dos_bas', 'cou'),
+  'Front Squat': R('genou', 'cuisse', 'dos_bas', 'poignet'), 'Goblet Squat': R('genou', 'cuisse'), 'Presse à Cuisses': R('genou', 'cuisse'), 'Presse à Cuisses (Pieds Hauts)': R('genou', 'cuisse', 'hanche'),
+  'Leg Extension': R('genou', 'cuisse'), 'Fentes Avant (Haltères)': R('genou', 'cuisse', 'cheville', 'hanche'), 'Fentes Arrière': R('genou', 'cuisse', 'cheville', 'hanche'), 'Fentes Marchées': R('genou', 'cuisse', 'cheville', 'hanche'),
+  'Fentes Bulgares': R('genou', 'cuisse', 'cheville', 'hanche'), 'Split Squat': R('genou', 'cuisse', 'cheville', 'hanche'), 'Squat Bulgare': R('genou', 'cuisse', 'cheville', 'hanche'), 'Step Up (Haltères)': R('genou', 'cuisse', 'cheville'),
   'Leg Curl Assis': R('ischios'), 'Nordic Curl': R('ischios', 'genou'), 'Abducteurs Machine': R('hanche'), 'Banded Walks': R('hanche'),
   'Cable Kickback': R('hanche'), 'Mollets Debout (Machine)': R('mollet', 'cheville'), 'Mollets Assis (Machine)': R('mollet', 'cheville'),
   'Mollets Haltères (Debout)': R('mollet', 'cheville'), 'Mollets Unilatéral': R('mollet', 'cheville'),
-  'Copenhagen Plank': R('hanche'), 'Box Jumps': R('genou', 'cheville'), 'Single Leg Deadlift': R('ischios', 'cheville'),
+  'Copenhagen Plank': R('hanche'), 'Box Jumps': R('genou', 'cheville', 'hanche'), 'Single Leg Deadlift': R('ischios', 'cheville'),
   'Cou Isométrique (4 directions)': R('cou'), 'Cou Élastique (4 directions)': R('cou'), 'Rotation Externe (Élastique)': R('epaule'),
+  // 29 novembre 2026 (audit du coach) : les exercices oubliés
+  'Leg Curl Couché': R('ischios'), 'Hip Thrust Barre': R('hanche'), 'Hip Thrust Machine': R('hanche'), 'Hip Thrust (Poids Corps)': R('hanche'), 'Single Leg Hip Thrust': R('hanche'), 'B-Stance Hip Thrust': R('hanche'), 'Smith Machine Hip Thrust': R('hanche'), 'Reverse Lunges': R('genou', 'cuisse', 'cheville', 'hanche'), 'Curtsy Lunges': R('genou', 'cuisse', 'cheville', 'hanche'), 'Face Pull': R('epaule'), 'Rowing Haltère (One Arm)': R('dos_bas'), 'Plate Pinch': R('doigts'), 'Tractions Serviette': R('epaule', 'coude', 'doigts'), 'Suspension Serviette': R('epaule', 'doigts'), 'Traversée de Disques (Pince)': R('doigts'),
 };
 
 export const regionsDe = (nom: string): Region[] => SOLLICITE[nom] ?? [];

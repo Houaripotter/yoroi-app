@@ -59,6 +59,7 @@ import { ExoDemo } from '@/components/yoroi/v2/seance/ExoDemo';
 import { ExplicationExo } from '@/components/yoroi/v2/programmes/ExplicationExo';
 import { AideBarre } from '@/components/yoroi/v2/seance/AideBarre';
 import { proposer, proposerLegere, proposerLibre, seancesDeLExo } from '@/lib/v2/programmes/progression';
+import { seriesEchauffement } from '@/lib/v2/programmes/echauffement';
 import { chargerMachines, chargerMateriel, chargerProgrammeActif, estSemaineLegere, marquerJourFait, plusJours } from '@/lib/v2/programmes/suivi';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import { seanceExpress } from '@/lib/v2/programmes/express';
@@ -348,13 +349,16 @@ export default function SeanceMuscu() {
             const express = Number(param1(raw.express)) || 0;
             const jour = express > 0 ? { ...protege, exos: seanceExpress(protege.exos, express).exos } : protege;
             // semaine legere du programme en cours : moitie moins de series, meme charge
-            const legere = !!prog && !!actif && actif.id === prog.id && estSemaineLegere(actif);
+            const semaineLegere = !!prog && !!actif && actif.id === prog.id && estSemaineLegere(actif);
+            // 29 novembre 2026 : la version allégée conseillée par la forme du jour (lib/v2/programmes/formeDuJour.ts)
+            const allegee = !semaineLegere && express === 0 && param1(raw.allegee) === '1';
+            const legere = semaineLegere || allegee;
             // les seances des semaines legeres passees ne comptent pas dans la progression
             const legeres = prog && actif && actif.id === prog.id ? actif.legeres ?? [] : [];
             const horsLegere = trainings.filter((t) => !legeres.some((d) => t.date.slice(0, 10) >= d && t.date.slice(0, 10) <= plusJours(d, 6)));
             // 31 octobre 2026 : les exercices ajoutes au bloc et les liens (superset) gardes pour ce jour du programme
             const exosJour = appliquerEnchainements(jour.exos, blocDuJour(await blocsP, prog?.id, jour.id));
-            exercises = exosJour.map((e) => {
+            exercises = exosJour.map((e, iExo) => {
               // 30 octobre 2026 : la brique Cardio de ta semaine (lib/v2/programmes/briques.ts) : l'exercice cardio et son chrono
               if (e.minutes && estCardioFin(e.nom)) {
                 const ec = ecartesEnMemoire();
@@ -363,10 +367,13 @@ export default function SeanceMuscu() {
               const prop = legere ? proposerLegere(e, seancesDeLExo(trainings, e.nom)) : proposer(e, seancesDeLExo(horsLegere, e.nom));
               // series proposees ; « la derniere fois » reste ta vraie derniere seance (rien si premiere fois)
               const hx = h.map.get(normName(e.nom));
-              const sets: LiveSet[] = prop.series.map((sv, i) => {
+              const travail: LiveSet[] = prop.series.map((sv, i) => {
                 const last = serieDerniereFois(hx, i);
                 return { id: uid(), weight: sv.weight, reps: sv.reps, done: false, ...(last ? { prevWeight: last.weight, prevReps: last.reps } : {}) };
               });
+              // 29 novembre 2026 : les séries de montée en charge avant le premier exercice (lib/v2/programmes/echauffement.ts)
+              const montee = prog && iExo === 0 && !e.poidsDuCorps && !e.secondes ? seriesEchauffement(e.nom, prop.series[0]?.weight ?? 0, e.repsMax) : [];
+              const sets: LiveSet[] = [...montee.map((m) => ({ id: uid(), weight: m.weight, reps: m.reps, done: false, type: 'warmup' as const })), ...travail];
               // 30 octobre 2026 : la case du programme (pour retenir un remplacement) et les series visees
               const k = prog ? protege.exos.findIndex((x) => x.nom === e.nom) : -1;
               const ex: LiveExercise = { id: uid(), name: e.nom, muscle: e.muscle ?? hx?.muscle, sets, objectifSeries: seriesVisees(sets), ...(prog && k >= 0 && !e.ajoutBloc ? { caseProg: { jourId: jour.id, index: k } } : {}), ...(e.enchaine ? { enchaine: true } : {}), ...(e.ajoutBloc ? { ajoutBloc: true } : {}) };
@@ -378,11 +385,11 @@ export default function SeanceMuscu() {
                 : e.remplace
                   ? PRECISION_EXO[e.nom] ? traduire(PRECISION_EXO[e.nom]) : undefined
                   : e.conseil ?? (PRECISION_EXO[e.nom] ? traduire(PRECISION_EXO[e.nom]) : undefined);
-              return { ...ex, cible: { repsMin: e.repsMin, repsMax: e.repsMax, reposSec: e.reposSec, conseil, raison: prop.raison, nouvelleCharge: prop.nouvelleCharge, ...(e.secondes ? { secondes: true } : {}) } };
+              return { ...ex, cible: { repsMin: e.repsMin, repsMax: prop.repsMax ?? e.repsMax, ...(prop.repsMax ? { repsMaxProg: e.repsMax } : {}), reposSec: e.reposSec, conseil, raison: allegee && prop.raison === 'legere' ? 'allegee' : prop.raison, nouvelleCharge: prop.nouvelleCharge, ...(prop.variante ? { variante: prop.variante } : {}), ...(e.secondes ? { secondes: true } : {}) } };
             });
             // 1er novembre 2026, soir : la vraie version de la seance, « Push B », quand tes seances alternent (alternance.ts)
             const titreJour = avecVersion(traduire(jour.titre), jourDuProg);
-            if (!label) label = !prog ? jour.titre : express > 0 ? traduire('{0}, express {1} min', titreJour, express) : legere ? traduire('{0}, semaine légère', titreJour) : `${traduire(prog.titre)}, ${titreJour}`;
+            if (!label) label = !prog ? jour.titre : express > 0 ? traduire('{0}, express {1} min', titreJour, express) : allegee ? traduire('{0}, séance allégée', titreJour) : legere ? traduire('{0}, semaine légère', titreJour) : `${traduire(prog.titre)}, ${titreJour}`;
             if (prog) programme = { id: prog.id, jourId: jour.id };
             // 30 octobre 2026 (J) : le cardio de fin de seance, un vrai exercice en dernier, apres les abdos
             if (jour.finCardio) exercises = [...exercises, exoCardio(jour.finCardio.minutes, nomCardioFin((await chargerEcartes().catch(() => [])).map((x) => x.nom)))];
@@ -1502,7 +1509,7 @@ export default function SeanceMuscu() {
 
   // hors programme : la meme double progression que les programmes (calcul garde en memoire, pas a chaque seconde)
   const libreNom = current && !current.cible && !draft?.editId ? current.name : null;
-  const libre = useMemo(() => (libreNom ? proposerLibre(seancesDeLExo(toutesSeances, libreNom, 2)) : null), [libreNom, toutesSeances]);
+  const libre = useMemo(() => (libreNom ? proposerLibre(seancesDeLExo(toutesSeances, libreNom, 2), libreNom) : null), [libreNom, toutesSeances]);
   // 28 octobre 2026 : coach vocal, une voix dans les écouteurs (lib/v2/coachVocal)
   useCoachVocal(draft, toutesSeances);
   // 2 novembre 2026 : record, max de la derniere fois et cran en haut de l'exercice (lib/v2/seances/reperesExo.ts)
@@ -1770,12 +1777,18 @@ export default function SeanceMuscu() {
                   <Ink size={13} color={c.textSecondary}>{lb ? traduire('Haut de la fourchette deux fois de suite : on monte à {0} livres.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite))) : traduire('Haut de la fourchette deux fois de suite : on monte à {0} kilos.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite)))}</Ink>
                 ) : current.cible.raison === 'garde' ? (
                   <Ink size={13} color={c.textSecondary}>{traduire('Même charge que la dernière fois, vise une répétition de plus.')}</Ink>
+                ) : current.cible.raison === 'allegee' ? (
+                  <Ink size={13} color={c.textSecondary}>{traduire('Séance allégée : moitié moins de séries, même charge. Tu récupères sans perdre tes acquis.')}</Ink>
                 ) : current.cible.raison === 'legere' ? (
                   <Ink size={13} color={c.textSecondary}>{traduire('Semaine légère : moitié moins de séries, même charge. Ton corps récupère pour repartir plus fort.')}</Ink>
                 ) : current.cible.raison === 'poids_du_corps' ? (
                   <Ink size={13} color={c.textSecondary}>{current.cible.secondes ? traduire('Vise quelques secondes de plus que la dernière fois.') : traduire('Au poids du corps : vise une répétition de plus que la dernière fois.')}</Ink>
                 ) : current.cible.raison === 'variante' ? (
-                  <Ink size={13} color={c.textSecondary}>{traduire('Haut de la fourchette deux fois de suite : passe à une version plus dure.')}</Ink>
+                  <Ink size={13} color={c.textSecondary}>{current.cible.variante ? traduire('Haut de la fourchette deux fois de suite : la prochaine fois, passe à {0}.', sansTiret(traduire(nomFr(current.cible.variante)))) : traduire('Haut de la fourchette deux fois de suite : passe à une version plus dure.')}</Ink>
+                ) : current.cible.raison === 'plus_facile' && current.cible.variante ? (
+                  <Ink size={13} color={c.textSecondary}>{traduire('Deux séances sous la fourchette : passe à {0} le temps de prendre de la force, puis reviens.', sansTiret(traduire(nomFr(current.cible.variante))))}</Ink>
+                ) : current.cible.raison === 'baisse' && current.cible.nouvelleCharge && !enPlaques ? (
+                  <Ink size={13} color={c.textSecondary}>{lb ? traduire('Deux séances sous la fourchette : on allège à {0} livres pour repartir propre.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite))) : traduire('Deux séances sous la fourchette : on allège à {0} kilos pour repartir propre.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite)))}</Ink>
                 ) : current.cible.raison === 'premiere' ? (
                   <Ink size={13} color={c.textSecondary}>{traduire('Choisis une charge qui te laisse 2 ou 3 répétitions en réserve.')}</Ink>
                 ) : null}

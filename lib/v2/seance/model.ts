@@ -69,7 +69,7 @@ export type LiveExercise = {
   /** exercice d'origine (modification) : ses autres champs sont conserves */
   orig?: Exercise;
   /** 24 octobre 2026 : objectif fixe par le programme suivi (lib/v2/programmes) */
-  cible?: { repsMin: number; repsMax: number; reposSec: number; conseil?: string; secondes?: boolean; raison?: 'premiere' | 'monte' | 'garde' | 'poids_du_corps' | 'variante' | 'legere'; nouvelleCharge?: number };
+  cible?: { repsMin: number; repsMax: number; reposSec: number; conseil?: string; secondes?: boolean; raison?: 'premiere' | 'monte' | 'garde' | 'poids_du_corps' | 'variante' | 'legere' | 'baisse' | 'plus_facile' | 'allegee'; nouvelleCharge?: number; variante?: string; /** 29 novembre 2026 : le haut de la fourchette du programme quand repsMax a ete allonge (progression.ts) */ repsMaxProg?: number };
   /**
    * 26 octobre 2026 : tu es passe a un autre exercice apres au moins une serie (un test de max a 1 serie,
    * par exemple). Ses series prevues non faites ne comptent plus : l'app ne te le repropose pas.

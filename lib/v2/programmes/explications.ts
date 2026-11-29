@@ -201,6 +201,19 @@ export const EXPLICATIONS_EXO: Record<string, ExplicationExo> = {
   'Y Raises': { position: 'Allongé sur le ventre sur un banc incliné, haltères légers en main.', mouvement: 'Monte les bras tendus en Y, pouces vers le haut, puis redescends.', eviter: EVIT_HAUSSER },
   'Écartés Incliné (Haltères)': { position: 'Banc légèrement incliné, haltères au dessus de la poitrine.', mouvement: 'Ouvre les bras en arc jusqu’à l’étirement, puis referme.', eviter: 'Descendre trop bas, sous le niveau des épaules.' },
   'Élévations Frontales (Haltères)': { position: 'Debout, haltères devant les cuisses, bras presque tendus.', mouvement: 'Monte les bras devant toi jusqu’aux épaules, redescends lentement.', eviter: EVIT_ELAN_BUSTE },
+  // 29 novembre 2026 : les exercices des nouveaux programmes et des versions plus faciles (progression.ts, VARIANTES)
+  'Wall Balls': { position: 'Debout face au mur, ballon contre la poitrine.', mouvement: 'Descends en squat, remonte et lance le ballon vers la cible.', eviter: 'Lancer avec les bras sans pousser avec les jambes.' },
+  'Burpees': { position: 'Debout, pieds largeur de hanches.', mouvement: 'Mains au sol, pieds en arrière, poitrine au sol, puis saute.', eviter: 'Laisser le bas du dos se creuser au sol.' },
+  'Dips (Focus Triceps)': { position: 'Bras tendus sur les barres, buste droit.', mouvement: MVT_DIPS, eviter: EVIT_DIPS },
+  'Hollow Hold': { position: 'Allongé sur le dos, bas du dos collé au sol.', mouvement: 'Décolle bras et jambes tendus, et tiens la position.', eviter: 'Laisser le bas du dos se décoller du sol.' },
+  'Slam Ball': { position: 'Debout, ballon tenu au dessus de la tête.', mouvement: 'Frappe le ballon au sol de toutes tes forces, puis rattrape le.', eviter: 'Arrondir le dos en ramassant le ballon.' },
+  'Incline Push-up': { position: 'Mains sur un banc ou une barre, corps droit.', mouvement: 'Descends la poitrine vers le support, puis pousse.', eviter: EVIT_BASSIN_TOMBE },
+  'Knee Push-up': { position: 'Mains au sol, genoux posés, corps droit des genoux à la tête.', mouvement: 'Descends la poitrine vers le sol, puis pousse.', eviter: EVIT_BASSIN_TOMBE },
+  'Band Assisted Pull-up': { position: 'Un élastique accroché à la barre, sous un genou ou un pied.', mouvement: MVT_TRACTIONS, eviter: EVIT_BALANCER_JAMBES },
+  'Negative Pull-up': { position: 'Menton au dessus de la barre, monté avec un saut ou une marche.', mouvement: 'Redescends le plus lentement possible jusqu’aux bras tendus.', eviter: 'Te laisser tomber d’un coup.' },
+  'Band Assisted Dip': { position: 'Un élastique tendu entre les barres, sous les genoux.', mouvement: MVT_DIPS, eviter: EVIT_DIPS },
+  'Knee Plank': { position: 'Sur les avant bras et les genoux, corps aligné.', mouvement: 'Serre les abdos et les fessiers, et tiens la position.', eviter: EVIT_BASSIN_TOMBE },
+  'Band Assisted Nordic Curl': { position: 'À genoux, chevilles bloquées, élastique fixé devant toi sous les bras.', mouvement: 'Descends le buste droit lentement, l’élastique t’aide à remonter.', eviter: 'Casser les hanches en descendant.' },
 };
 
 const plier = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();

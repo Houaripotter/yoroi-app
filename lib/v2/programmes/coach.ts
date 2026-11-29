@@ -75,7 +75,7 @@ const MOTS_RATTRAPE = [
   'Ça arrive à tout le monde. Ce qui compte, c’est de revenir. Ceux qui lâchent ne voient jamais le résultat. Toi, tu ne lâches pas, {0}.',
   'Une séance ratée ne casse rien. Deux de suite, si. Reviens aujourd’hui, ne laisse pas l’excuse gagner.',
   'N’abandonne pas. Tu as commencé pour une raison : garde cette raison en tête, et reviens aujourd’hui, {0}.',
-  'Les faibles lâchent au premier raté. Pas toi. Une séance aujourd’hui, et c’est reparti, {0}.',
+  'Un raté, ça arrive. Ce qui compte, c’est la séance d’aujourd’hui. On y va, {0}.',
 ];
 
 const MOTS_DEBUT = [

@@ -26,8 +26,8 @@ export function chargeVaMonter(ex: LiveExercise, precedentes: SerieFaite[][]): b
   const historique = [cur, ...precedentes];
   const c = ex.cible;
   if (c) {
-    if (c.raison === 'legere') return false;
-    const exo = { nom: ex.name, muscle: ex.muscle ?? '', series: ex.sets.length, repsMin: c.repsMin, repsMax: c.repsMax, reposSec: c.reposSec, secondes: c.secondes };
+    if (c.raison === 'legere' || c.raison === 'allegee') return false;
+    const exo = { nom: ex.name, muscle: ex.muscle ?? '', series: ex.sets.length, repsMin: c.repsMin, repsMax: c.repsMaxProg ?? c.repsMax, reposSec: c.reposSec, secondes: c.secondes };
     return proposer(exo, historique).raison === 'monte';
   }
   return proposerLibre(historique)?.raison === 'monte';

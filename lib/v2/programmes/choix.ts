@@ -34,6 +34,7 @@ export type ObjectifChoix =
   | 'grip'
   | 'foot'
   | 'raquette'
+  | 'hyrox'
   | 'mobilite'
   | 'forme';
 
@@ -56,6 +57,7 @@ export const OBJECTIFS_CHOIX: { key: ObjectifChoix; label: string }[] = [
   { key: 'grip', label: 'Grip judo et JJB' },
   { key: 'foot', label: 'Football' },
   { key: 'raquette', label: 'Padel et raquette' },
+  { key: 'hyrox', label: 'Hyrox' },
   { key: 'mobilite', label: 'Souplesse et mobilité' },
 ];
 
@@ -93,7 +95,7 @@ export type ConseilMulti = Conseil & {
 /** Quel objectif donne le programme de base, du plus prioritaire au moins prioritaire */
 export const PRIORITE_BASE: ObjectifChoix[] = [
   'debuter', 'muscle', 'masse', 'pecs', 'fessiers_ventre', 'fessiers', 'force', 'seche', 'perte', 'ventre',
-  'combat', 'sac', 'foot', 'raquette', 'course', 'grip', 'mobilite', 'forme',
+  'combat', 'sac', 'foot', 'raquette', 'hyrox', 'course', 'grip', 'mobilite', 'forme',
 ];
 
 /** Les modules qu'un objectif propose quand il n'est pas (ou pas seulement) le programme de base */
@@ -166,6 +168,10 @@ function conseillerUn(r: Reponses): Conseil {
   if (r.objectif === 'raquette') {
     return { id: 'padel-raquette-2j', pourquoi: 'Épaule, coude, bas du dos et jambes : les zones qui souffrent le plus au padel, renforcées en deux séances.', autres: ['fullbody-2j', 'mobilite-3j'] };
   }
+  // 29 novembre 2026 (audit du coach) : Hyrox, quatre séances de force, de course et de stations
+  if (r.objectif === 'hyrox') {
+    return { id: 'hyrox-4j', pourquoi: 'Force, course surtout facile, un fractionné et les stations enchaînées : ce qui te fera tenir 8 km et 8 stations.', autres: r.niveau === 'debutant' ? ['course-5km-8sem', 'debutant-fullbody-3j'] : ['course-10km-8sem', 'force-3j'] };
+  }
   if (r.objectif === 'mobilite') {
     return { id: 'mobilite-3j', pourquoi: 'Trois fois 20 minutes par semaine : s’étirer régulièrement fait gagner de l’amplitude en quelques semaines.', autres: [] };
   }
@@ -192,7 +198,7 @@ function conseillerUn(r: Reponses): Conseil {
       : { id: 'pecs-priorite-4j', pourquoi: 'Environ 17 séries de pectoraux par semaine, proches de l’échec, avec une progression notée : ce qui marche chez les pratiquants entraînés.', autres: ['haut-bas-4j', 'split-5j'] };
   }
   if (r.lieu === 'maison') {
-    return { id: 'maison-3j', pourquoi: 'Sans matériel, chez toi : tout le corps, trois fois par semaine.', autres: [] };
+    return { id: 'maison-3j', pourquoi: 'Sans matériel, chez toi : tout le corps, trois fois par semaine.', autres: r.niveau === 'debutant' ? [] : ['street-workout-3j'] };
   }
   if (r.lieu === 'halteres') {
     return { id: 'halteres-maison-3j', pourquoi: 'Avec tes haltères, chez toi : tout le corps, trois fois par semaine.', autres: ['maison-3j'] };
@@ -215,11 +221,11 @@ function conseillerUn(r: Reponses): Conseil {
     return {
       id: 'combat-force-2j',
       pourquoi: 'Deux séances de force à côté de ton club : assez pour progresser sans voler l’énergie de tes entraînements.',
-      autres: r.niveau === 'debutant' ? ['debutant-fullbody-3j', 'sac-debutant-3j'] : ['grip-2j', 'cou-combat-2j', 'sac-cardio-3j', 'force-3j', 'pp-ul-4j'],
+      autres: r.niveau === 'debutant' ? ['debutant-fullbody-3j', 'sac-debutant-3j'] : ['prepa-grappling-2j', 'prepa-pieds-poings-2j', 'grip-2j', 'cou-combat-2j', 'sac-cardio-3j', 'force-3j', 'pp-ul-4j'],
     };
   }
   if (r.niveau === 'debutant') {
-    const autres = r.jours === 2 ? ['fullbody-2j'] : r.objectif === 'force' ? ['force-3j'] : r.objectif === 'fessiers' ? ['bas-du-corps-4j'] : r.jours >= 5 ? ['split-5j'] : r.jours === 4 ? ['haut-bas-4j'] : [];
+    const autres = r.jours === 2 ? ['fullbody-2j'] : r.objectif === 'force' ? ['force-3j'] : r.objectif === 'fessiers' ? ['bas-du-corps-4j'] : r.jours >= 5 ? ['ppl-ul-5j'] : r.jours === 4 ? ['haut-bas-4j'] : ['fullbody-3j'];
     return { id: 'debutant-fullbody-3j', pourquoi: DEBUTANT, autres };
   }
   if (r.jours === 2) {
@@ -231,10 +237,11 @@ function conseillerUn(r: Reponses): Conseil {
   if (r.objectif === 'fessiers') {
     return r.jours >= 4
       ? { id: 'bas-du-corps-4j', pourquoi: 'Fessiers et jambes deux fois par semaine, avec plus de 12 séries directes pour les fessiers.', autres: ['haut-bas-4j'] }
-      : { id: 'ppl-3j', pourquoi: 'Trois jours : une séance complète pour les jambes et les fessiers chaque semaine. Avec un quatrième jour, passe au programme fessiers et jambes.', autres: ['bas-du-corps-4j'] };
+      : { id: 'fullbody-3j', pourquoi: 'Trois jours : fessiers et jambes travaillés à chaque séance. Avec un quatrième jour, passe au programme fessiers et jambes.', autres: ['bas-du-corps-4j', 'ppl-3j'] };
   }
   if (r.jours === 3) {
-    return { id: 'ppl-3j', pourquoi: 'Trois jours : pousser, tirer, jambes. Chaque muscle a sa séance complète.', autres: ['debutant-fullbody-3j'] };
+    // 29 novembre 2026 (audit du coach) : avec 3 jours, le full body fait travailler chaque muscle 2 fois ou plus, le PPL une seule
+    return { id: 'fullbody-3j', pourquoi: 'Trois jours : tout le corps à chaque séance, pour que chaque muscle travaille deux à trois fois par semaine.', autres: ['ppl-3j', 'debutant-fullbody-3j'] };
   }
   if (r.jours === 4) {
     return { id: 'haut-bas-4j', pourquoi: 'Quatre jours : haut et bas du corps, chaque muscle travaillé deux fois par semaine.', autres: ['pp-ul-4j', 'pp-pp-4j', 'bas-du-corps-4j', 'split-5j'] };
@@ -242,5 +249,6 @@ function conseillerUn(r: Reponses): Conseil {
   if (r.jours === 6) {
     return { id: 'ppl-6j', pourquoi: 'Six jours : pousser, tirer, jambes deux fois, un cycle force et un cycle hypertrophie. Chaque muscle travaille deux fois par semaine.', autres: ['split-5j', 'ppl-3j'] };
   }
-  return { id: 'split-5j', pourquoi: 'Cinq jours : un groupe musculaire par jour, avec beaucoup de séries par muscle.', autres: ['ppl-ul-5j', 'haut-bas-4j'] };
+  // 29 novembre 2026 (audit du coach) : le split 5 jours ne fait travailler chaque muscle qu'une fois, il reste au choix
+  return { id: 'ppl-ul-5j', pourquoi: 'Cinq jours : pousser, tirer, jambes, puis haut et bas du corps. Chaque muscle travaille deux fois par semaine.', autres: ['split-5j', 'haut-bas-4j'] };
 }

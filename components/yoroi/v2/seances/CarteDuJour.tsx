@@ -38,7 +38,12 @@ import { CarreSticker, Pastille, useTeinte } from './kitA';
 import type { NextSlot } from './NextUp';
 import type { Training } from '@/lib/database';
 import { getActiveInjuries } from '@/lib/database';
-import { getSportName } from '@/lib/sports';
+import { COMBAT_SPORTS, getSportName } from '@/lib/sports';
+import { avisDuJour } from '@/lib/v2/programmes/formeDuJour';
+import type { ItemsForme } from '@/lib/v2/programmes/formeDuJour';
+import { lireFormes } from '@/lib/v2/mesures/formeMatin';
+import { safeComputeForme } from '@/lib/v2/accueil/forme';
+import { scoreRecupFiable } from '@/lib/v2/recuperation';
 import { formatDuration } from '@/lib/v2/trainingWeek';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import { resumeDuJour, routeDuJour } from '@/lib/v2/programmes/lancer';
@@ -97,6 +102,10 @@ function seanceDuJourFaite(trainings: Training[], aujourdhui: string, lieeId?: n
 }
 
 type Contexte = { materiel: Equipement[] | null; machines: string[] | null; regions: Region[] };
+
+/** 29 novembre 2026 : ta forme du jour, pour le conseil du coach (lib/v2/programmes/formeDuJour.ts) */
+type FormeJour = { formeMatin: ItemsForme | null; nuitMinutes: number | null; recup: number | null };
+const COMBAT_IDS = new Set(COMBAT_SPORTS.map((s) => s.id));
 
 /**
  * Le cadre pastel de la carte (dégradé lilas vers bleu, comme la maquette). onPress : toute la carte s'ouvre (les
@@ -284,6 +293,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
   const [actif, setActif] = useState<ProgrammeActif | null>(null);
   const [pret, setPret] = useState(false);
   const [ctx, setCtx] = useState<Contexte>({ materiel: null, machines: null, regions: [] });
+  const [formeJour, setFormeJour] = useState<FormeJour>({ formeMatin: null, nuitMinutes: null, recup: null });
 
   useEffect(() => {
     let vivant = true;
@@ -296,6 +306,16 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
         if (!vivant) return;
         setCtx({ materiel, machines, regions: regionsDesBlessures((blessures ?? []) as { zone_id: string; status?: string }[]) });
         setActif(a);
+        // 29 novembre 2026 : ta nuit, ta forme du matin et ta récupération, lues sans bloquer la carte
+        void Promise.all([lireFormes().catch(() => []), safeComputeForme().catch(() => null)]).then(([formes, forme]) => {
+          if (!vivant) return;
+          const f = formes.find((x) => x.date === localISO()) ?? null;
+          setFormeJour({
+            formeMatin: f ? { sommeil: f.sommeil, fatigue: f.fatigue, courbatures: f.courbatures, stress: f.stress, motivation: f.motivation } : null,
+            nuitMinutes: forme?.lastNight?.duration ?? null,
+            recup: forme && scoreRecupFiable(forme.score, forme.factors.length) ? forme.score : null,
+          });
+        });
       } catch {
         if (vivant) setActif(null);
       }
@@ -328,8 +348,19 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
     const monte = muscu ? ligneProgression(jour.exos, trainings, { legeres: actif.legeres, legere: estSemaineLegere(actif) }) : null;
     const prevus = Math.max(1, jours.length || p.joursParSemaine);
     const faits = faitsCetteSemaine(actif);
-    return { p, jour, jours, semaine, message, hero, muscu, monte, prevus, faits, index: suite.index };
-  }, [actif, suite, ctx, femme, trainings]);
+    const aujourdhuiIso = localISO();
+    const avis = muscu && message.seanceDuJour
+      ? avisDuJour({
+        aujourdhui: aujourdhuiIso,
+        exos: jour.exos,
+        ...formeJour,
+        seances: trainings,
+        clubPrevuAujourdhui: !!next && next.dayOffset === 0 && COMBAT_IDS.has(String(next.slot.sport)),
+        combat: COMBAT_IDS,
+      })
+      : null;
+    return { p, jour, jours, semaine, message, hero, muscu, monte, prevus, faits, index: suite.index, avis };
+  }, [actif, suite, ctx, femme, trainings, formeJour, next]);
   const faitAujourdhui = useMemo(
     () => seanceDuJourFaite(trainings, aujourdhui, actif?.faits.find((f) => f.date === aujourdhui)?.trainingId),
     [trainings, aujourdhui, actif],
@@ -341,7 +372,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
 
   // 1. le programme en cours : « Ton programme », puis la carte du jour
   if (vue) {
-    const { p, jour, jours, semaine, message, hero, muscu, monte, prevus, faits } = vue;
+    const { p, jour, jours, semaine, message, hero, muscu, monte, prevus, faits, avis } = vue;
     const totalSem = semainesDuProgramme(actif, p);
     const carteProgramme = (
       <CarteProgramme
@@ -354,9 +385,11 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
         onProchaines={() => router.push('/programmes/prochaines' as any)}
       />
     );
-    const commencerJour = () => {
+    const commencerJour = (version?: 'allegee' | 'courte') => {
       const r = routeDuJour(p, jour, semaine);
-      router.push({ pathname: r.pathname as any, params: r.params });
+      // 29 novembre 2026 : la version conseillée par la forme du jour (lib/v2/programmes/formeDuJour.ts)
+      const extra: Record<string, string> = version === 'allegee' ? { allegee: '1' } : version === 'courte' ? { express: '20' } : {};
+      router.push({ pathname: r.pathname as any, params: { ...r.params, ...extra } });
     };
     // b. la séance du jour est faite : bravo
     if (faitAujourdhui && !message.seanceDuJour) {
@@ -364,7 +397,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
     }
     // c. jour de repos : la prochaine séance prévue
     if (message.etat === 'repos') {
-      return poser(carteProgramme, <CarteRepos titre={avecVersion(traduire(jour.titre), jour)} quand={quandProchaine(jours)} texte={message.texte} onFaire={commencerJour} onProgramme={() => router.push({ pathname: '/programmes/[id]' as any, params: { id: p.id } })} />);
+      return poser(carteProgramme, <CarteRepos titre={avecVersion(traduire(jour.titre), jour)} quand={quandProchaine(jours)} texte={message.texte} onFaire={() => commencerJour()} onProgramme={() => router.push({ pathname: '/programmes/[id]' as any, params: { id: p.id } })} />);
     }
     const kicker =
       message.etat === 'rattrape' ? traduire('On rattrape aujourd’hui')
@@ -375,7 +408,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
     const minutes = muscu ? dureeEstimee(jour.exos) : p.dureeMin;
     const sous = [vue.index >= 0 ? traduire('jour {0}', vue.index + 1) : '', minutes > 0 ? traduire('environ {0}', formatDuration(minutes)) : ''].filter(Boolean).join(', ');
     const nSeries = jour.exos.reduce((n, e) => n + e.series, 0);
-    const commencer = commencerJour;
+    const commencer = () => commencerJour();
     const note = message.seanceDuJour ? hero.ensuite : message.ensuite;
     const voirProgramme = () => router.push({ pathname: '/programmes/[id]' as any, params: { id: p.id } });
     return poser(
@@ -411,6 +444,20 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
             <Ink size={13} weight="bold" color={c.textSecondary}>{pourquoiDuJour(jour, semaine)}</Ink>
           </View>
         )}
+        {avis && avis.niveau !== 'normale' ? (
+          <View style={{ marginTop: 12, marginRight: marge, borderRadius: 22, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.78)', padding: 14, gap: 6 }}>
+            <Ink size={14} weight="black" color={c.ink}>{traduire(avis.titre)}</Ink>
+            {avis.phrases.map((x) => <Ink key={x} size={13} weight="bold" color={c.textSecondary}>{traduire(x)}</Ink>)}
+            <Pressable
+              onPress={() => { tap(); commencerJour(avis.niveau === 'courte' ? 'courte' : 'allegee'); }}
+              accessibilityRole="button"
+              hitSlop={6}
+              style={({ pressed }) => ({ marginTop: 4, alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
+            >
+              <Ink size={13.5} weight="extraBold" color={c.accentText}>{avis.niveau === 'courte' ? traduire('Faire la séance courte, 20 min') : traduire('Faire la version allégée')}</Ink>
+            </Pressable>
+          </View>
+        ) : null}
         <Commencer label={traduire('Commencer la séance')} onPress={commencer} />
         <Pied lien={traduire('Voir le programme')} onLien={voirProgramme} note={sansTiret(note) || traduire('Ton coach a tout prévu')} />
       </Cadre>,
