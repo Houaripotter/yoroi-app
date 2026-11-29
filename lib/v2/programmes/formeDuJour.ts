@@ -100,8 +100,8 @@ const CONSEIL: Record<Exclude<NiveauJour, 'normale'>, { titre: string; texte: st
 
 const SOURCES_RAISON: Record<RaisonJour, string[]> = {
   nuit: ['knowles2018'],
-  forme: ['hooper1995'],
-  recup: ['hooper1995'],
+  forme: ['saw2016', 'hooper1995'],
+  recup: ['saw2016', 'hooper1995'],
   club_hier: ['schumann2022'],
   club_fait: ['schumann2022'],
   club_ce_jour: ['schumann2022'],

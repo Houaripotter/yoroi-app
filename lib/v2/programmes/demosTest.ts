@@ -18,10 +18,11 @@ export const CLE_SOURCE_DEMOS = 'yoroi_studio_demos_v1';
 export const DEMOS_CHANGEES = 'YOROI_DEMOS_CHANGEES';
 
 /** Version figee par son commit : les fichiers ne bougent plus */
-export const RACINE_GV = 'https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/7455efae41b330c265e7cd4b78dfa848e7ce5ebd/';
+/** 29 novembre 2026 : les GIF de test Gym visual sont supprimés, plus aucune adresse */
+export const RACINE_GV = '';
 
 let createur = false;
-let source: SourceDemos = 'gymvisual';
+let source: SourceDemos = 'aucune';
 
 /** La source vraiment utilisee : toujours « aucune » hors mode createur */
 export const sourceDemosActive = (): SourceDemos => (createur ? source : 'aucune');
@@ -48,7 +49,9 @@ export async function chargerSourceDemos(): Promise<SourceDemos> {
     // les anciennes sources supprimees reviennent a « aucune »
     // 26 octobre 2026 (Houari : « les animations ne sont pas raccordées ») : en mode créateur, Gym visual est
     // allumé par défaut ; « aucune » seulement si tu l'as coupé toi même dans le Studio
-    source = v === 'aucune' ? 'aucune' : 'gymvisual';
+    // 29 novembre 2026 : plus de GIF Gym visual de test, la source reste « aucune »
+    void v;
+    source = 'aucune';
   } catch {
     // reste sur « aucune »
   }
@@ -66,7 +69,7 @@ export async function choisirSourceDemos(s: SourceDemos): Promise<void> {
   }
 }
 
-export const sourceSuivante = (s: SourceDemos): SourceDemos => (s === 'aucune' ? 'gymvisual' : 'aucune');
+export const sourceSuivante = (_s: SourceDemos): SourceDemos => 'aucune';
 
 export const NOMBRE_GV = Object.keys(GIFS_GV).length;
 
@@ -74,7 +77,7 @@ export const NOMBRE_GV = Object.keys(GIFS_GV).length;
 export function demoEnLigne(cle: string): ImageSourcePropType[] | null {
   // valeur : nom du fichier GIF sans extension (id-media)
   const f = GIFS_GV[cle];
-  return f ? [{ uri: `${RACINE_GV}videos/${f}.gif` }] : null;
+  return f && RACINE_GV ? [{ uri: `${RACINE_GV}videos/${f}.gif` }] : null;
 }
 
 /** Re-rend un composant quand la source change */

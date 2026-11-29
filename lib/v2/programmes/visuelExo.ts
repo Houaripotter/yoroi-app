@@ -80,7 +80,9 @@ export type SourceVisuel = 'gymvisual' | 'maison' | 'everkinetic' | 'machine' | 
 /** L'ordre de recherche : Gym visual en tête seulement en mode créateur, le sticker toujours en dernier */
 export function ordreVisuels(modeCreateur: boolean): SourceVisuel[] {
   const suite: SourceVisuel[] = ['maison', 'everkinetic', 'machine', 'sticker'];
-  return modeCreateur ? ['gymvisual', ...suite] : suite;
+  // 29 novembre 2026 : les GIF de test Gym visual sont supprimés, en attendant les vidéos achetées
+  void modeCreateur;
+  return suite;
 }
 
 function depuis(src: SourceVisuel, nom: string): VisuelExo | null {

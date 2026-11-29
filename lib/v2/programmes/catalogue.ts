@@ -80,7 +80,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       RESERVE,
       LEGERE,
     ],
-    sources: ['acsm2009', 'acsm2026', 'oms2020', 'refalo2023', 'bell2025', 'parq2011'],
+    sources: ['acsm2026', 'oms2020', 'refalo2023', 'bell2025', 'parq2011'],
     jours: [
       {
         id: 'A',
@@ -128,7 +128,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       RESERVE,
       LEGERE,
     ],
-    sources: ['schoenfeld2017volume', 'schoenfeld2019frequence', 'acsm2009', 'refalo2023', 'schoenfeld2016repos', 'bell2025'],
+    sources: ['schoenfeld2017volume', 'schoenfeld2019frequence', 'acsm2026', 'refalo2023', 'schoenfeld2016repos', 'bell2025'],
     jours: [
       {
         id: 'push',
@@ -191,7 +191,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       RESERVE,
       LEGERE,
     ],
-    sources: ['schoenfeld2016frequence', 'pelland2026', 'schoenfeld2017volume', 'bazvalle2022', 'schoenfeld2017charges', 'acsm2009', 'refalo2023', 'bell2025'],
+    sources: ['schoenfeld2016frequence', 'pelland2026', 'schoenfeld2017volume', 'bazvalle2022', 'schoenfeld2017charges', 'acsm2026', 'refalo2023', 'bell2025'],
     jours: [
       {
         id: 'push-a',
@@ -439,7 +439,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       RESERVE,
       LEGERE,
     ],
-    sources: ['acsm2009', 'acsm2026', 'pelland2026', 'schoenfeld2017volume', 'refalo2023', 'bell2025'],
+    sources: ['acsm2026', 'pelland2026', 'schoenfeld2017volume', 'refalo2023', 'bell2025'],
     jours: [
       {
         id: 'haut-a',
@@ -518,7 +518,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       ABDOS,
       LEGERE,
     ],
-    sources: ['bazvalle2022', 'schoenfeld2019frequence', 'pelland2026', 'schoenfeld2017volume', 'acsm2009', 'refalo2023', 'vispute2011', 'bell2025'],
+    sources: ['bazvalle2022', 'schoenfeld2019frequence', 'pelland2026', 'schoenfeld2017volume', 'acsm2026', 'refalo2023', 'vispute2011', 'bell2025'],
     jours: [
       {
         id: 'pecs',
@@ -812,7 +812,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       PROGRESSION,
       LEGERE,
     ],
-    sources: ['acsm2026', 'acsm2009', 'lopez2021', 'schoenfeld2017charges', 'grgic2018', 'ralston2017', 'schoenfeld2016repos', 'robinson2024', 'bell2025'],
+    sources: ['acsm2026', 'lopez2021', 'schoenfeld2017charges', 'grgic2018', 'ralston2017', 'schoenfeld2016repos', 'robinson2024', 'bell2025'],
     jours: [
       {
         id: 'A',
@@ -861,7 +861,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       RESERVE,
       LEGERE,
     ],
-    sources: ['plotkin2023', 'kubo2019', 'kassiano2024', 'krauseneto2025', 'roberts2020', 'vigotsky2022', 'bazvalle2022', 'schoenfeld2017volume', 'schoenfeld2019frequence', 'acsm2009', 'refalo2023', 'bell2025'],
+    sources: ['plotkin2023', 'kubo2019', 'kassiano2024', 'krauseneto2025', 'roberts2020', 'vigotsky2022', 'bazvalle2022', 'schoenfeld2017volume', 'schoenfeld2019frequence', 'acsm2026', 'refalo2023', 'bell2025'],
     jours: [
       {
         id: 'bas-a',
@@ -931,7 +931,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       RESERVE,
       LEGERE,
     ],
-    sources: ['acsm2009', 'acsm2026', 'oms2020', 'schoenfeld2017charges', 'refalo2023', 'parq2011'],
+    sources: ['acsm2026', 'oms2020', 'schoenfeld2017charges', 'refalo2023', 'parq2011'],
     jours: [
       {
         id: 'A',
@@ -1267,7 +1267,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       'Dors tes heures : en régime, dormir 5 h 30 au lieu de 8 h 30 a fait perdre moins de gras et plus de muscle.',
       ABDOS,
     ],
-    sources: ['helms2014', 'garthe2011', 'aragon2017', 'morton2018', 'longland2016', 'wewege2017', 'keating2017', 'nedeltcheva2010', 'vispute2011', 'oms2020', 'hofmann2014', 'persinger2004', 'wilson2012'],
+    sources: ['helms2014', 'garthe2011', 'aragon2017', 'morton2018', 'longland2016', 'wewege2017', 'keating2017', 'nedeltcheva2010', 'vispute2011', 'oms2020', 'hofmann2014', 'vieira2022', 'wilson2012'],
     jours: [
       {
         id: 'muscu-a',
@@ -1388,14 +1388,14 @@ const PROGRAMMES_BRUTS: Programme[] = [
       'Ce qui fait perdre du poids, c’est surtout ce que tu manges. Le sport seul fait perdre peu, environ 2 kg en moyenne : alimentation et sport ensemble font nettement mieux que le sport seul.',
       'Vise une perte d’environ 0,5 à 1 % de ton poids par semaine. Plus lent, tu gardes ton muscle.',
       'La musculation ne fait pas maigrir plus vite, mais elle garde ton muscle pendant que tu perds du gras.',
-      'Plus de 150 minutes d’activité par semaine aident à perdre, plus de 250 aident à ne pas reprendre : les marches de ce programme comptent, tes pas de la journée aussi.',
+      'Le sport fait perdre du poids et du gras, y compris le gras du ventre, et la musculation garde ton muscle pendant la perte : les marches de ce programme comptent, tes pas de la journée aussi.',
       'Mange au moins 1,6 g de protéines par kilo et par jour : c’est ce qui protège ton muscle et te cale.',
       'Ordre conseillé : musculation A, marche, repos, musculation B, marche, deux jours de repos.',
       'Zone 2 : un effort où tu peux encore parler en phrases complètes, environ 60 à 70 % de ta fréquence cardiaque max. Il dépense sans grosse fatigue, tu récupères vite et tu peux en faire souvent.',
       'Sur le tapis, monte la pente plutôt que la vitesse, et lâche les barres : t’y accrocher fait baisser la dépense.',
       ABDOS,
     ],
-    sources: ['johns2014', 'swift2014', 'donnelly2009', 'helms2014', 'garthe2011', 'morton2018', 'oms2020', 'paluch2022', 'parq2011', 'hofmann2014', 'persinger2004', 'garber2011'],
+    sources: ['johns2014', 'swift2014', 'bellicha2021', 'helms2014', 'garthe2011', 'morton2018', 'oms2020', 'paluch2022', 'parq2011', 'hofmann2014', 'vieira2022', 'garber2011'],
     jours: [
       {
         id: 'muscu-a',
@@ -1589,12 +1589,12 @@ const PROGRAMMES_BRUTS: Programme[] = [
     semaines: 8,
     principes: [
       'Environ 80 % du temps de course en facile, 20 % en dur : c’est la répartition des meilleurs coureurs d’endurance, et chez des coureurs loisir elle a fait gagner 5 % sur 10 km en dix semaines.',
-      'La séance de fractionné reprend le 4 fois 4 minutes : 4 minutes dur, à 90 à 95 % de ta fréquence cardiaque max, 3 minutes en trottinant. En huit semaines, la VO2max a progressé de 7 % dans l’étude.',
+      'La séance de fractionné, c’est le 4 fois 4 minutes : 4 minutes dur, à 90 à 95 % de ta fréquence cardiaque max, 3 minutes en trottinant. Les intervalles longs de 2 minutes ou plus sont ceux qui font le plus progresser la VO2max.',
       'Facile veut dire facile : tu dois pouvoir parler. Si la sortie facile devient dure, ralentis.',
       'Le volume monte doucement, avec une semaine plus douce en semaine 4. Pas plus de 20 à 30 % de hausse en deux ou trois semaines.',
       'Ordre conseillé : footing, repos, fractionné, repos, sortie longue, deux jours de repos.',
     ],
-    sources: ['seiler2010', 'munoz2014', 'stoggl2014', 'helgerud2007', 'milanovic2015', 'damsted2019', 'nielsen2014', 'garber2011'],
+    sources: ['seiler2010', 'munoz2014', 'stoggl2014', 'wen2019', 'milanovic2015', 'damsted2019', 'nielsen2014', 'garber2011'],
     jours: [
       {
         id: 'footing',
@@ -1757,7 +1757,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       PROGRESSION,
       RESERVE,
     ],
-    sources: ['plotkin2023', 'kubo2019', 'kassiano2024', 'krauseneto2025', 'roberts2020', 'refalo2025', 'vigotsky2022', 'vispute2011', 'kostek2007', 'vissers2013', 'verheggen2016', 'ismail2012', 'ross2020', 'wewege2017', 'hofmann2014'],
+    sources: ['plotkin2023', 'kubo2019', 'kassiano2024', 'krauseneto2025', 'roberts2020', 'refalo2025', 'vigotsky2022', 'vispute2011', 'ramirezcampillo2022', 'vissers2013', 'verheggen2016', 'ismail2012', 'ross2020', 'wewege2017', 'hofmann2014'],
     jours: [
       {
         id: 'fessiers-a',
@@ -1832,7 +1832,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       'Les séries de gainage et de sauts sont des repères pratiques : les études fixent surtout le dosage du Nordic et du Copenhagen.',
       'Pas la veille d’un match : les courbatures du Nordic peuvent durer deux à trois jours.',
     ],
-    sources: ['vandyk2019', 'petersen2011', 'vanderhorst2015', 'cuthbert2020', 'haroy2019', 'ishoi2016', 'thorborg2017', 'soligard2008', 'ramirezcampillo2020'],
+    sources: ['vandyk2019', 'petersen2011', 'vanderhorst2015', 'cuthbert2020', 'haroy2019', 'ishoi2016', 'thorborg2017', 'ramirezcampillo2020'],
     jours: [
       {
         id: 'ischios-aine',
@@ -2180,7 +2180,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       PROGRESSION,
       LEGERE,
     ],
-    sources: ['schumann2022', 'seiler2010', 'munoz2014', 'helgerud2007', 'acsm2026', 'bell2025'],
+    sources: ['schumann2022', 'seiler2010', 'munoz2014', 'wen2019', 'acsm2026', 'bell2025'],
     jours: [
       {
         id: 'force',
@@ -2272,7 +2272,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       'Ta catégorie de poids : YOROI compare ton poids au poids maximum de la compétition et te dit si le rythme est tenable.',
       PROGRESSION,
     ],
-    sources: ['james2016', 'cormie2011', 'slimani2017', 'davis2014', 'bosquet2007', 'helgerud2007', 'garthe2011', 'reale2017'],
+    sources: ['james2016', 'cormie2011', 'slimani2017', 'davis2014', 'wang2023', 'wen2019', 'garthe2011', 'reale2017'],
     jours: [
       {
         id: 'force-a',
