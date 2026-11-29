@@ -2102,13 +2102,13 @@ const PROGRAMMES_BRUTS: Programme[] = [
     // 29 novembre 2026 (coach) : le tronc entraîné comme un muscle, sans promettre de faire fondre le ventre
     id: 'abdos-gainage-2j',
     titre: 'Abdos et gainage',
-    accroche: 'Deux séances de 25 minutes pour un tronc qui tient quand tu portes, frappes ou projettes. À faire seul ou après ta séance.',
+    accroche: 'Deux séances de 30 minutes pour un tronc qui tient quand tu portes, frappes ou projettes. À faire seul ou après ta séance.',
     niveau: 'debutant',
     objectif: 'forme',
     materiel: 'maison',
     ordreFixe: true,
     joursParSemaine: 2,
-    dureeMin: 25,
+    dureeMin: 30,
     semaines: 8,
     principes: [
       'Les abdos ne font pas fondre le gras du ventre : entraîner une zone ne fait pas partir le gras de cette zone. Le ventre plat vient de l’alimentation et de la dépense totale.',
@@ -2140,6 +2140,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
           exo('Gainage Latéral', 'ABDOS', 3, 20, 40, 90, 'Une série par côté, hanche haute.', true, true),
           exo('Bird Dog', 'ABDOS', 2, 8, 10, 90, 'Bras et jambe opposés, le bassin ne bouge pas.', true),
           exo('Hollow Hold', 'ABDOS', 2, 20, 30, 90, 'Bas du dos au sol, bras et jambes tendus. Trop dur : genoux pliés.', true, true),
+          exo('Suitcase Carry', 'ABDOS', 2, 30, 40, 90, 'Une charge lourde dans une seule main, tu marches sans pencher. Une série par côté.', false, true),
         ],
       },
     ],

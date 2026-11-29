@@ -131,6 +131,7 @@ export const MUSCLES_EXOS: Record<string, MusclesExo> = {
   'Dead Hang': m([GRIP], [AVB, DORS]),
   'Suspension Serviette': m([GRIP], [AVB, DORS]),
   'Farmer Walk': m([GRIP, TRAP], [AVB, GAINAGE, FESS]),
+  'Suitcase Carry': m([OBL, GAINAGE], [GRIP, TRAP]),
   'Tenue Trap Bar': m([GRIP], [AVB, TRAP]),
 
   // Jambes

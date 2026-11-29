@@ -223,6 +223,7 @@ export const EXPLICATIONS_EXO: Record<string, ExplicationExo> = {
   'Étirement Mollet au Mur': { position: 'Mains au mur, une jambe tendue derrière, talon au sol.', mouvement: 'Avance le bassin vers le mur, puis plie un peu le genou arrière.', eviter: 'Décoller le talon arrière du sol.' },
   'Étirement Adducteurs Jambes Écartées': { position: 'Assis, jambes tendues et bien écartées.', mouvement: 'Penche le buste vers l’avant, dos droit.', eviter: 'Arrondir le dos ou forcer sur les genoux.' },
   'Étirement Fessier Allongé': { position: 'Allongé sur le dos, une cheville posée sur l’autre genou.', mouvement: 'Ramène la jambe du dessous vers toi en tenant la cuisse.', eviter: 'Décoller la tête et crisper la nuque.' },
+  'Suitcase Carry': { position: 'Debout, une charge lourde dans une seule main, épaules au même niveau.', mouvement: 'Marche droit devant, le buste ne penche pas du côté de la charge.', eviter: 'Pencher vers la charge ou hausser l’épaule.' },
   'Slam Ball': { position: 'Debout, ballon tenu au dessus de la tête.', mouvement: 'Frappe le ballon au sol de toutes tes forces, puis rattrape le.', eviter: 'Arrondir le dos en ramassant le ballon.' },
   'Incline Push-up': { position: 'Mains sur un banc ou une barre, corps droit.', mouvement: 'Descends la poitrine vers le support, puis pousse.', eviter: EVIT_BASSIN_TOMBE },
   'Knee Push-up': { position: 'Mains au sol, genoux posés, corps droit des genoux à la tête.', mouvement: 'Descends la poitrine vers le sol, puis pousse.', eviter: EVIT_BASSIN_TOMBE },

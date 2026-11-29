@@ -7,21 +7,22 @@
  */
 import type { JourProgramme } from './types';
 
-export type MouvementEchauffement = { nom: string; dose: string };
+/** exo : l'exercice de constants/exerciseLibrary.ts qui montre le mouvement (sa vidéo, quand elle arrive) */
+export type MouvementEchauffement = { nom: string; dose: string; exo?: string };
 export type EchauffementGeneral = { minutes: number; mouvements: MouvementEchauffement[]; sources: string[] };
 
 const HAUT_MUSCLES = ['pectoraux', 'dos', 'epaules', 'biceps', 'triceps', 'avant_bras'];
 const BAS_MUSCLES = ['jambes', 'fessiers', 'mollets', 'quadriceps', 'ischios'];
 
 const M = {
-  bras: { nom: 'Moulinets des bras', dose: '20 secondes dans chaque sens' },
-  elastique: { nom: 'Élastique écarté devant la poitrine', dose: '15 fois' },
-  scapula: { nom: 'Pompes scapulaires', dose: '10 fois' },
-  inchworm: { nom: 'Inchworm, marcher les mains jusqu’à la planche', dose: '5 fois' },
-  fente: { nom: 'Fente avec rotation du buste', dose: '3 de chaque côté' },
-  jambe: { nom: 'Balancés de jambe', dose: '10 de chaque côté' },
-  hanches: { nom: 'Cercles de hanches', dose: '10 dans chaque sens' },
-  squat: { nom: 'Squat au poids du corps', dose: '10 fois' },
+  bras: { nom: 'Moulinets des bras', dose: '20 secondes dans chaque sens', exo: 'Arm Circles' },
+  elastique: { nom: 'Élastique écarté devant la poitrine', dose: '15 fois', exo: 'Band Pull Apart' },
+  scapula: { nom: 'Pompes scapulaires', dose: '10 fois', exo: 'Scapula Push-up' },
+  inchworm: { nom: 'Inchworm, marcher les mains jusqu’à la planche', dose: '5 fois', exo: 'Inchworm' },
+  fente: { nom: 'Fente avec rotation du buste', dose: '3 de chaque côté', exo: 'World’s Greatest Stretch' },
+  jambe: { nom: 'Balancés de jambe', dose: '10 de chaque côté', exo: 'Leg Swings' },
+  hanches: { nom: 'Cercles de hanches', dose: '10 dans chaque sens', exo: 'Hip Circles' },
+  squat: { nom: 'Squat au poids du corps', dose: '10 fois', exo: 'Air Squat' },
 } satisfies Record<string, MouvementEchauffement>;
 
 /** L'échauffement d'un jour de musculation, ou null pour un jour de cardio, de rounds ou de mobilité */

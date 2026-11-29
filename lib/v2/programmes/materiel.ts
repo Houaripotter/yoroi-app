@@ -223,6 +223,7 @@ const FICHES: Record<string, Fiche> = {
   // AVANT-BRAS
   'Dead Hang': { besoin: [['traction']], remplacants: [FERMIER] },
   'Farmer Walk': { besoin: [['halteres'], ['kettlebell'], ['trap_bar']], remplacants: [] },
+  'Suitcase Carry': { besoin: [['halteres'], ['kettlebell']], remplacants: ['Gainage Latéral'] },
   'Plate Pinch': { besoin: [['barre']], remplacants: [FERMIER] },
   'Traversée de Disques (Pince)': { besoin: [['barre']], remplacants: ['Pince Haltère (par la tête)', FERMIER] },
   'Pince Haltère (par la tête)': { besoin: [['halteres']], remplacants: [FERMIER] },

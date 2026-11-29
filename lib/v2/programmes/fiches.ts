@@ -1165,6 +1165,18 @@ export const FICHES_EXO: Record<string, FicheExo> = {
     ],
     securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
   },
+  'Suitcase Carry': {
+    consignes: [
+      'Prends un haltère ou une kettlebell lourde dans une seule main.',
+      'Tiens toi droit, épaules au même niveau, abdos serrés.',
+      'Marche droit devant sans pencher, puis change de main.',
+    ],
+    erreurs: [
+      'Pencher le buste du côté de la charge.',
+      'Hausser l’épaule qui porte.',
+    ],
+    securite: 'Pose la charge en pliant les jambes, dos droit.',
+  },
   'Russian Twist': {
     consignes: [
       'Assis, genoux fléchis, buste penché en arrière, dos droit.',
