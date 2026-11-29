@@ -6,7 +6,7 @@
  * La seance s'ouvre dans la saisie muscu habituelle, exercices et charges deja remplis (lib/v2/programmes/progression.ts).
  */
 import { usePersonnageUtilisateur } from '@/components/yoroi/v2/perso/usePersonnageUtilisateur';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { DeviceEventEmitter, Image, Pressable, ScrollView, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -35,6 +35,7 @@ import type { Equipement } from '@/lib/v2/programmes/materiel';
 import { MessageDuJour } from '@/components/yoroi/v2/programmes/MessageDuJour';
 import { CarteMuscles } from '@/components/yoroi/v2/programmes/CarteMuscles';
 import { PlanningProgramme } from '@/components/yoroi/v2/programmes/PlanningProgramme';
+import { fatigueProbable } from '@/lib/v2/programmes/fatigue';
 import { PROGRAMME_CHANGED_EVENT, basculerFavori, chargerFavoris, chargerMachines, chargerMateriel, enregistrerMateriel, materielDuLieu, activerSemaineLegere, arreterSemaineLegere, chargerProgrammeActif, estSemaineLegere, faitsCetteSemaine, joursDuProgramme, prochainJour, proposerSemaineLegere, semaineDuProgramme, semainesDuProgramme } from '@/lib/v2/programmes/suivi';
 import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 import type { Programme } from '@/lib/v2/programmes/types';
@@ -66,6 +67,8 @@ export default function ProgrammesScreen() {
   const [favoris, setFavoris] = useState<string[]>([]);
   // 26 octobre 2026, maquette D aux couleurs de E : tes séances, pour la tuile « Charge »
   const [trainings, setTrainings] = useState<Training[]>([]);
+  // 29 novembre 2026 : exercices dont les charges baissent (fatigue.ts), pour proposer la semaine légère plus tôt
+  const baisses = useMemo(() => fatigueProbable(trainings as Parameters<typeof fatigueProbable>[0]), [trainings]);
   const pal = usePaletteProgramme();
   const pa = usePastel();
   const illus = useIllustrations();
@@ -193,10 +196,15 @@ export default function ProgrammesScreen() {
               <Ink size={14} weight="extraBold" color={c.accent}>{traduire('Revenir aux séances normales')}</Ink>
             </Pressable>
           </Glass>
-        ) : actif && suite && proposerSemaineLegere(actif) ? (
+        ) : actif && suite && proposerSemaineLegere(actif, undefined, baisses.length) ? (
           <Glass style={{ gap: 8, backgroundColor: pa.creme.fond, borderWidth: 0 }}>
             <Ink size={16} weight="black" tight>{traduire('C’est le moment d’une semaine légère')}</Ink>
-            <Ink size={13} color={c.textSecondary}>{traduire('Toutes les 4 à 8 semaines, une semaine plus légère aide à récupérer : moitié moins de séries, même charge. Si tu te sens fatigué, tu peux la faire plus tôt.')}</Ink>
+            {baisses.length >= 2 ? (
+              // 29 novembre 2026 : déclenchée par tes performances (fatigue.ts, meeusen2013)
+              <Ink size={13} color={c.textSecondary}>{traduire('Tes charges baissent depuis deux séances sur {0} exercices, dont {1}. C’est souvent la fatigue qui s’accumule. Une semaine plus légère, moitié moins de séries et même charge, et tu repars plus fort.', baisses.length, baisses.slice(0, 2).join(', '))}</Ink>
+            ) : (
+              <Ink size={13} color={c.textSecondary}>{traduire('Toutes les 4 à 8 semaines, une semaine plus légère aide à récupérer : moitié moins de séries, même charge. Si tu te sens fatigué, tu peux la faire plus tôt.')}</Ink>
+            )}
             <BigButton label={traduire('Faire une semaine légère')} tone="soft" onPress={() => void activerSemaineLegere()} />
           </Glass>
         ) : null}

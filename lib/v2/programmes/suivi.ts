@@ -1090,12 +1090,18 @@ export function estAffutage(a: ProgrammeActif, aujourdhui = new Date()): boolean
  * Proposer une semaine legere : toutes les 4 a 8 semaines (Bell 2025). YOROI la propose a partir de la
  * 5e semaine du programme, puis 4 semaines apres la derniere semaine legere.
  */
-export function proposerSemaineLegere(a: ProgrammeActif, aujourdhui = new Date()): boolean {
+export function proposerSemaineLegere(a: ProgrammeActif, aujourdhui = new Date(), baisses = 0): boolean {
   if (estSemaineLegere(a, aujourdhui)) return false;
   // un camp de combat a son propre affûtage
   if (a.camp && programmeParId(a.id)?.camp) return false;
   const derniere = (a.legeres ?? []).slice(-1)[0] ?? a.debut;
   const jours = Math.round((new Date(jourLocal(aujourdhui) + 'T12:00:00').getTime() - new Date(derniere + 'T12:00:00').getTime()) / 86400000);
+  // 29 novembre 2026 : tes charges baissent sur plusieurs exercices (fatigue.ts, meeusen2013) : on peut la proposer
+  // dès deux semaines, avec au moins deux semaines de séances faites
+  if (baisses >= 2 && jours >= 14) {
+    const parSemaineB = Math.max(1, programmeParId(a.id)?.joursParSemaine ?? 3);
+    return a.faits.filter((f) => f.date >= derniere).length >= parSemaineB * 2;
+  }
   if (jours < 28) return false;
   // 29 novembre 2026 (audit du coach) : la fatigue vient des séances faites, pas du calendrier. Après une pause, pas de
   // semaine légère proposée : il faut au moins trois semaines d'entraînement réelles depuis la dernière

@@ -1006,6 +1006,15 @@ export const SOURCES: Source[] = [
   },
   // 29 novembre 2026 (audit du coach) : titre, revue et DOI vérifiés sur PubMed avant ajout
   {
+    id: 'meeusen2013',
+    auteurs: 'Meeusen R, Duclos M, Foster C, Fry A, Gleeson M, Nieman D, Raglin J, Rietjens G, Steinacker J, Urhausen A',
+    annee: 2013,
+    titre: 'Prevention, diagnosis, and treatment of the overtraining syndrome: joint consensus statement of the European College of Sport Science and the American College of Sports Medicine',
+    revue: 'Medicine and Science in Sports and Exercise 45(1):186-205',
+    lien: 'https://doi.org/10.1249/MSS.0b013e318279a10a',
+    apport: 'Une baisse de performance qui dure malgré l’entraînement est le premier signe d’une fatigue qui s’accumule. Lever le pied tôt évite qu’elle s’installe.',
+  },
+  {
     id: 'bosquet2007',
     auteurs: 'Bosquet L, Montpetit J, Arvisais D, Mujika I',
     annee: 2007,
