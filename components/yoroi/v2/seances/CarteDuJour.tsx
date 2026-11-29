@@ -40,6 +40,7 @@ import type { Training } from '@/lib/database';
 import { getActiveInjuries } from '@/lib/database';
 import { COMBAT_SPORTS, getSportName } from '@/lib/sports';
 import { avisDuJour } from '@/lib/v2/programmes/formeDuJour';
+import { echauffementDuJour } from '@/lib/v2/programmes/echauffementGeneral';
 import type { ItemsForme } from '@/lib/v2/programmes/formeDuJour';
 import { lireFormes } from '@/lib/v2/mesures/formeMatin';
 import { safeComputeForme } from '@/lib/v2/accueil/forme';
@@ -458,6 +459,19 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
             </Pressable>
           </View>
         ) : null}
+        {(() => {
+          // 30 novembre 2026 (coach) : 5 minutes d'échauffement avant la séance (echauffementGeneral.ts, fradkin2010)
+          const ech = muscu ? echauffementDuJour(jour) : null;
+          return ech ? (
+            <View style={{ marginTop: 12, marginRight: marge, borderRadius: 22, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.72)', padding: 14, gap: 4 }}>
+              <Ink size={14} weight="black" color={c.ink}>{traduire('Échauffement, {0} minutes', ech.minutes)}</Ink>
+              {ech.mouvements.map((m) => (
+                <Ink key={m.nom} size={13} weight="bold" color={c.textSecondary}>{traduire('{0} : {1}', traduire(m.nom), traduire(m.dose))}</Ink>
+              ))}
+              <Ink size={12} color={c.textMuted}>{traduire('Puis tes séries de montée en charge sur le premier exercice.')}</Ink>
+            </View>
+          ) : null;
+        })()}
         <Commencer label={traduire('Commencer la séance')} onPress={commencer} />
         <Pied lien={traduire('Voir le programme')} onLien={voirProgramme} note={sansTiret(note) || traduire('Ton coach a tout prévu')} />
       </Cadre>,
