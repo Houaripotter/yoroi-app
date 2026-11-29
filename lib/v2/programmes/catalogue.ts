@@ -2009,6 +2009,213 @@ const PROGRAMMES_BRUTS: Programme[] = [
     ],
   },
   {
+    // 29 novembre 2026 (coach) : le cardio pour lui même, polarisé, avec le fractionné long et le fractionné court
+    id: 'cardio-3j',
+    titre: 'Cardio et endurance, 3 séances',
+    accroche: 'Un cœur plus solide en 8 semaines : deux séances faciles qui construisent la base, un fractionné qui fait monter ton moteur.',
+    niveau: 'debutant',
+    objectif: 'forme',
+    materiel: 'salle',
+    ordreFixe: true,
+    joursParSemaine: 3,
+    dureeMin: 40,
+    semaines: 8,
+    principes: [
+      'Environ 80 % de ton cardio en facile, 20 % en dur : c’est la répartition des sportifs d’endurance qui progressent le plus.',
+      'Facile veut dire facile : tu dois pouvoir parler en phrases complètes. Si tu ne peux plus parler, ralentis.',
+      'Les intervalles longs, 2 minutes ou plus, font le plus progresser la VO2max. Les intervalles courts de 30 secondes marchent aussi quand tu as peu de temps.',
+      'Vélo, rameur, tapis, elliptique ou course dehors : la machine compte moins que l’intensité.',
+      'L’OMS conseille 150 à 300 minutes d’activité modérée par semaine : ces trois séances t’en donnent déjà la moitié.',
+      'Une semaine plus douce toutes les quatre semaines : la fatigue part, le cœur garde ce qu’il a gagné.',
+    ],
+    sources: ['seiler2010', 'stoggl2014', 'wen2019', 'milanovic2015', 'vieira2022', 'oms2020'],
+    jours: [
+      {
+        id: 'facile',
+        titre: 'Endurance facile',
+        muscles: ['jambes'],
+        exos: [],
+        cardio: {
+          sport: 'velo',
+          minutes: 40,
+          consigne: '40 minutes faciles en continu, sur la machine de ton choix. Tu dois pouvoir parler.',
+          semaines: [
+            { minutes: 30, consigne: '30 minutes faciles en continu, sur la machine de ton choix. Tu dois pouvoir parler.' },
+            { minutes: 35, consigne: '35 minutes faciles en continu. Tu dois pouvoir parler.' },
+            { minutes: 40, consigne: '40 minutes faciles en continu. Tu dois pouvoir parler.' },
+            { minutes: 30, consigne: 'Semaine plus douce : 30 minutes faciles.' },
+            { minutes: 40, consigne: '40 minutes faciles en continu. Tu dois pouvoir parler.' },
+            { minutes: 45, consigne: '45 minutes faciles en continu. Tu dois pouvoir parler.' },
+            { minutes: 50, consigne: '50 minutes faciles en continu. Tu dois pouvoir parler.' },
+            { minutes: 35, consigne: 'Semaine plus douce : 35 minutes faciles.' },
+          ],
+        },
+      },
+      {
+        id: 'quatre-fois-quatre',
+        titre: 'Fractionné long, 4 × 4 min',
+        muscles: ['jambes'],
+        exos: [],
+        cardio: {
+          sport: 'hiit',
+          minutes: 38,
+          consigne: '10 min faciles. Puis 4 fois : 4 min dur, 3 min faciles. Finis par 5 min faciles.',
+          semaines: [
+            { minutes: 31, consigne: '10 min faciles. Puis 3 fois : 4 min dur, 3 min faciles. Finis par 5 min faciles. Dur : tu ne peux dire que quelques mots.' },
+            { minutes: 38, consigne: '10 min faciles. Puis 4 fois : 4 min dur, 3 min faciles. Finis par 5 min faciles.' },
+            { minutes: 38, consigne: '10 min faciles. Puis 4 fois : 4 min dur, 3 min faciles. Finis par 5 min faciles.' },
+            { minutes: 31, consigne: 'Semaine plus douce : 3 fois 4 min dur, 3 min faciles.' },
+            { minutes: 38, consigne: '10 min faciles. Puis 4 fois : 4 min dur, 3 min faciles. Essaie d’aller un peu plus vite que la dernière fois.' },
+            { minutes: 45, consigne: '10 min faciles. Puis 5 fois : 4 min dur, 3 min faciles. Finis par 5 min faciles.' },
+            { minutes: 45, consigne: '10 min faciles. Puis 5 fois : 4 min dur, 3 min faciles. Finis par 5 min faciles.' },
+            { minutes: 31, consigne: 'Semaine plus douce : 3 fois 4 min dur, 3 min faciles.' },
+          ],
+        },
+      },
+      {
+        id: 'court',
+        titre: 'Fractionné court, 30 / 30',
+        muscles: ['jambes'],
+        exos: [],
+        cardio: {
+          sport: 'hiit',
+          minutes: 30,
+          consigne: '10 min faciles. Puis 10 fois : 30 secondes vite, 30 secondes faciles. Finis par 10 min faciles.',
+          semaines: [
+            { minutes: 28, consigne: '10 min faciles. Puis 8 fois : 30 secondes vite, 30 secondes faciles. Finis par 10 min faciles.' },
+            { minutes: 30, consigne: '10 min faciles. Puis 10 fois : 30 secondes vite, 30 secondes faciles. Finis par 10 min faciles.' },
+            { minutes: 32, consigne: '10 min faciles. Puis 12 fois : 30 secondes vite, 30 secondes faciles. Finis par 10 min faciles.' },
+            { minutes: 30, consigne: 'Semaine plus douce : 30 minutes faciles, sans fractionné.' },
+            { minutes: 32, consigne: '10 min faciles. Puis 12 fois : 30 secondes vite, 30 secondes faciles. Finis par 10 min faciles.' },
+            { minutes: 34, consigne: '10 min faciles. Puis 2 blocs de 7 fois 30 secondes vite, 30 secondes faciles, 3 min faciles entre les blocs.' },
+            { minutes: 36, consigne: '10 min faciles. Puis 2 blocs de 8 fois 30 secondes vite, 30 secondes faciles, 3 min faciles entre les blocs.' },
+            { minutes: 30, consigne: 'Semaine plus douce : 30 minutes faciles, avec 4 accélérations de 20 secondes à la fin.' },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    // 29 novembre 2026 (coach) : le tronc entraîné comme un muscle, sans promettre de faire fondre le ventre
+    id: 'abdos-gainage-2j',
+    titre: 'Abdos et gainage',
+    accroche: 'Deux séances de 25 minutes pour un tronc qui tient quand tu portes, frappes ou projettes. À faire seul ou après ta séance.',
+    niveau: 'debutant',
+    objectif: 'forme',
+    materiel: 'maison',
+    ordreFixe: true,
+    joursParSemaine: 2,
+    dureeMin: 25,
+    semaines: 8,
+    principes: [
+      'Les abdos ne font pas fondre le gras du ventre : entraîner une zone ne fait pas partir le gras de cette zone. Le ventre plat vient de l’alimentation et de la dépense totale.',
+      'Le tronc se travaille comme un muscle : au moins 10 séries par semaine, et plus dur quand c’est facile.',
+      'Séance A : le tronc qui résiste quand le corps veut se cambrer ou s’enrouler. Séance B : le tronc qui résiste à la rotation et à la bascule sur le côté.',
+      'Le dos reste neutre : si tu sens le bas du dos, raccourcis le levier ou la durée.',
+      'Tu peux faire ces séances après ta musculation, ou les jours sans.',
+      PROGRESSION,
+    ],
+    sources: ['ramirezcampillo2022', 'vispute2011', 'acsm2026', 'schoenfeld2019frequence'],
+    jours: [
+      {
+        id: 'A',
+        titre: 'A : anti cambrure et flexion',
+        muscles: ['abdos'],
+        exos: [
+          exo('Dead Bug', 'ABDOS', 3, 8, 10, 90, 'Le bas du dos reste collé au sol. Lent, en soufflant.', true),
+          exo('Roulette Abdos (Abs Wheel)', 'ABDOS', 3, 6, 10, 90, 'Va seulement aussi loin que tu tiens le dos plat. Trop dur : à genoux, plus court.', true),
+          exo('Crunch Inversé', 'ABDOS', 3, 10, 15, 90, 'Enroule le bassin vers toi, sans élan.', true),
+          exo('Gainage Planche', 'ABDOS', 2, 30, 45, 90, 'Serre fessiers et abdos, le corps en ligne.', true, true),
+        ],
+      },
+      {
+        id: 'B',
+        titre: 'B : anti rotation et côtés',
+        muscles: ['abdos'],
+        exos: [
+          exo('Pallof Press', 'ABDOS', 3, 10, 12, 90, 'Le buste ne tourne pas : tu gaines contre la rotation. Les deux côtés.'),
+          exo('Gainage Latéral', 'ABDOS', 3, 20, 40, 90, 'Une série par côté, hanche haute.', true, true),
+          exo('Bird Dog', 'ABDOS', 2, 8, 10, 90, 'Bras et jambe opposés, le bassin ne bouge pas.', true),
+          exo('Hollow Hold', 'ABDOS', 2, 20, 30, 90, 'Bas du dos au sol, bras et jambes tendus. Trop dur : genoux pliés.', true, true),
+        ],
+      },
+    ],
+  },
+  {
+    // 29 novembre 2026 (coach) : la préparation physique MMA, force, puissance, et le cardio au format des rounds
+    id: 'prepa-mma-3j',
+    titre: 'Préparation physique MMA',
+    accroche: 'Trois séances à côté du club : force pour lutter, puissance pour frapper et projeter, cardio au format de tes rounds.',
+    niveau: 'intermediaire',
+    objectif: 'combat',
+    materiel: 'salle',
+    ordreFixe: true,
+    joursParSemaine: 3,
+    dureeMin: 55,
+    semaines: 8,
+    principes: [
+      'En MMA, la force maximale et la puissance rapide séparent les meilleurs : les deux séances de salle travaillent les deux.',
+      'Sauts et lancers d’abord, quand tu es frais, à vitesse maximale. La puissance se construit sur la force.',
+      'Force et cardio dans la même semaine ne freinent ni le muscle ni la force : seule l’explosivité peut en pâtir, d’où les sauts en début de séance.',
+      'Le cardio prend peu à peu le format de tes rounds : 5 minutes de travail, 1 minute de repos.',
+      'Le club reste la priorité : avec beaucoup de sparring, fais seulement les deux séances de force.',
+      'Pas de grosse séance de jambes la veille d’un sparring dur ou d’une compétition.',
+      PROGRESSION,
+      LEGERE,
+    ],
+    sources: ['james2016', 'labounty2011', 'cormie2011', 'schumann2022', 'wen2019', 'acsm2026', 'bell2025'],
+    jours: [
+      {
+        id: 'force',
+        titre: 'Force et lutte',
+        muscles: ['jambes', 'dos', 'avant_bras', 'fessiers'],
+        exos: [
+          exo('Box Jumps', 'EXPLOSIVITÉ', 3, 3, 5, 120, 'Saute le plus haut possible, atterris doucement. Repos complet.', true),
+          exo('Trap Bar Deadlift', 'DOS', 4, 3, 5, 180, 'Lourd et propre, la barre monte vite.'),
+          exo('Tractions (Pronation)', 'DOS', 3, 4, 8, 150, 'Trop dur ? Fais le tirage poitrine à la place.'),
+          exo('Split Squat', 'JAMBES', 3, 6, 10, 120, 'Le genou avant suit le pied : c’est ta position de lutte.'),
+          exo('Farmer Walk', 'AVANT-BRAS', 3, 30, 45, 120, 'Lourd, épaules basses. Note la charge et les secondes.', false, true),
+          exo('Cou Isométrique (4 directions)', 'COU', 2, 10, 20, 90, 'Main contre la tête, tu pousses, la tête ne bouge pas. Une série dans chaque direction.', true, true),
+        ],
+      },
+      {
+        id: 'puissance',
+        titre: 'Puissance et frappe',
+        muscles: ['abdos', 'jambes', 'pectoraux', 'dos', 'epaules'],
+        exos: [
+          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
+          exo('Medicine Ball Chest Pass', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Contre un mur, le plus vite possible : c’est ton direct à deux mains.', true),
+          exo('Front Squat', 'JAMBES', 3, 3, 5, 180),
+          exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 5, 8, 150, 'Pour repousser et cadrer au sol.'),
+          exo('Rowing Haltère (One Arm)', 'DOS', 3, 6, 10, 120),
+          exo('Copenhagen Plank', 'ABDOS', 2, 15, 30, 90, 'Une série par côté. Trop dur : genou posé sur le banc.', true, true),
+          exo('Face Pull', 'DOS', 2, 12, 15, 90, 'L’arrière de l’épaule, qui freine chaque coup.'),
+        ],
+      },
+      {
+        id: 'rounds',
+        titre: 'Cardio au format des rounds',
+        muscles: ['jambes'],
+        exos: [],
+        cardio: {
+          sport: 'hiit',
+          minutes: 40,
+          consigne: '10 min faciles, puis 4 rounds de 5 min dur avec 1 min de récupération. Finis par 5 min faciles.',
+          semaines: [
+            { minutes: 35, consigne: 'Base. 35 minutes faciles en continu, en course, vélo ou rameur : tu dois pouvoir parler.' },
+            { minutes: 38, consigne: '10 min faciles. Puis 4 fois : 4 min dur, 3 min faciles. Finis par 5 min faciles.' },
+            { minutes: 38, consigne: '10 min faciles. Puis 4 fois : 4 min dur, 3 min faciles. Finis par 5 min faciles.' },
+            { minutes: 30, consigne: 'Semaine plus douce : 30 minutes faciles.' },
+            { minutes: 35, consigne: '10 min faciles, puis 3 rounds de 5 min dur avec 1 min de récupération. Finis par 5 min faciles.' },
+            { minutes: 41, consigne: '10 min faciles, puis 4 rounds de 5 min dur avec 1 min de récupération. Finis par 5 min faciles.' },
+            { minutes: 47, consigne: '10 min faciles, puis 5 rounds de 5 min dur avec 1 min de récupération. Finis par 5 min faciles.' },
+            { minutes: 30, consigne: 'Semaine plus douce : 30 minutes faciles, avec 4 accélérations de 20 secondes à la fin.' },
+          ],
+        },
+      },
+    ],
+  },
+  {
     // 29 novembre 2026 (audit du coach) : la préparation physique du grappling, à côté du club
     id: 'prepa-grappling-2j',
     titre: 'Préparation physique grappling : JJB, judo, lutte',
@@ -2336,7 +2543,7 @@ export const PROGRAMMES: Programme[] = PROGRAMMES_BRUTS.map((p) =>
 );
 
 /** Ordre d'affichage : du plus simple au plus specialise */
-const ORDRE = ['debutant-fullbody-3j', 'fullbody-2j', 'fullbody-3j', 'ppl-3j', 'ppl-6j', 'ppl-ul-5j', 'pp-ul-4j', 'haut-bas-4j', 'split-5j', 'bas-du-corps-4j', 'fessiers-ventre-4j', 'pecs-priorite-4j', 'prise-de-masse-4j', 'perte-poids-4j', 'seche-4j', 'course-5km-8sem', 'course-10km-8sem', 'hyrox-4j', 'foot-prevention-2j', 'padel-raquette-2j', 'mobilite-3j', 'force-3j', 'street-workout-3j', 'combat-force-2j', 'camp-combat-8sem', 'prepa-grappling-2j', 'prepa-pieds-poings-2j', 'grip-2j', 'cou-combat-2j', 'sac-debutant-3j', 'sac-cardio-3j', 'sac-mma-3j', 'sac-hiit-4sem', 'halteres-maison-3j', 'maison-3j'];
+const ORDRE = ['debutant-fullbody-3j', 'fullbody-2j', 'fullbody-3j', 'ppl-3j', 'ppl-6j', 'ppl-ul-5j', 'pp-ul-4j', 'haut-bas-4j', 'split-5j', 'bas-du-corps-4j', 'fessiers-ventre-4j', 'pecs-priorite-4j', 'prise-de-masse-4j', 'perte-poids-4j', 'seche-4j', 'course-5km-8sem', 'course-10km-8sem', 'hyrox-4j', 'cardio-3j', 'foot-prevention-2j', 'padel-raquette-2j', 'mobilite-3j', 'abdos-gainage-2j', 'force-3j', 'street-workout-3j', 'combat-force-2j', 'camp-combat-8sem', 'prepa-mma-3j', 'prepa-grappling-2j', 'prepa-pieds-poings-2j', 'grip-2j', 'cou-combat-2j', 'sac-debutant-3j', 'sac-cardio-3j', 'sac-mma-3j', 'sac-hiit-4sem', 'halteres-maison-3j', 'maison-3j'];
 PROGRAMMES.sort((a, b) => (ORDRE.indexOf(a.id) + 100) % 100 - (ORDRE.indexOf(b.id) + 100) % 100);
 
 export function programmeParId(id: string | null | undefined): Programme | undefined {

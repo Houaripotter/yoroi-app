@@ -57,6 +57,7 @@ export const ICONE_OBJECTIF: Record<string, IconName> = {
   foot: 'trophy',
   raquette: 'medal',
   hyrox: 'bolt',
+  cardio: 'steps',
   mobilite: 'wind',
 };
 
@@ -79,6 +80,7 @@ export const STICKER_OBJECTIF: Record<string, NomSticker> = {
   foot: 'sport_football',
   raquette: 'sport_raquette',
   hyrox: 'sport_vitesse',
+  cardio: 'course',
   mobilite: 'mobilite',
 };
 
@@ -131,6 +133,7 @@ const COURBES: Record<string, { famille: NomFamille; d: string; aire?: boolean }
   raquette: { famille: 'bleu', d: 'M6 20 L40 8 L74 32 L108 8 L134 20' },
   hyrox: { famille: 'peche', d: 'M6 32 L22 32 L22 18 L40 18 L40 32 L58 32 L58 12 L76 12 L76 32 L94 32 L94 8 L112 8 L112 32 L134 32' },
   mobilite: { famille: 'lilas', d: 'M6 20 C26 0, 46 40, 70 20 S 114 0, 134 20' },
+  cardio: { famille: 'menthe', d: 'M6 26 L30 26 L38 10 L46 34 L54 26 L80 26 L88 10 L96 34 L104 26 L134 26' },
 };
 const COURBE_DEFAUT: { famille: NomFamille; d: string; aire?: boolean } = { famille: 'bleu', d: 'M6 30 L30 22 L54 26 L80 14 L106 18 L134 6' };
 

@@ -289,7 +289,7 @@ export const GROUPES_PROGRAMMES: GroupeProgrammes[] = [
   { id: 'push-pull', label: 'Push Pull', ids: ['pp-ul-4j', 'pp-pp-4j'] },
   { id: 'full-body', label: 'Full body', ids: ['debutant-fullbody-3j', 'fullbody-2j', 'fullbody-3j', 'halteres-maison-3j', 'maison-3j'] },
   { id: 'split', label: 'Split', ids: ['split-5j'] },
-  { id: 'objectif', label: 'Par objectif', ids: ['prise-de-masse-4j', 'pecs-priorite-4j', 'bas-du-corps-4j', 'fessiers-ventre-4j', 'seche-4j', 'perte-poids-4j', 'force-3j', 'street-workout-3j'] },
-  { id: 'combat', label: 'Combat', ids: ['combat-force-2j', 'camp-combat-8sem', 'prepa-grappling-2j', 'prepa-pieds-poings-2j', 'grip-2j', 'cou-combat-2j', 'sac-debutant-3j', 'sac-cardio-3j', 'sac-mma-3j', 'sac-hiit-4sem'] },
-  { id: 'sports', label: 'Course et sports', ids: ['course-5km-8sem', 'course-10km-8sem', 'hyrox-4j', 'foot-prevention-2j', 'padel-raquette-2j', 'mobilite-3j'] },
+  { id: 'objectif', label: 'Par objectif', ids: ['prise-de-masse-4j', 'pecs-priorite-4j', 'bas-du-corps-4j', 'fessiers-ventre-4j', 'seche-4j', 'perte-poids-4j', 'force-3j', 'street-workout-3j', 'abdos-gainage-2j'] },
+  { id: 'combat', label: 'Combat', ids: ['combat-force-2j', 'camp-combat-8sem', 'prepa-mma-3j', 'prepa-grappling-2j', 'prepa-pieds-poings-2j', 'grip-2j', 'cou-combat-2j', 'sac-debutant-3j', 'sac-cardio-3j', 'sac-mma-3j', 'sac-hiit-4sem'] },
+  { id: 'sports', label: 'Course et sports', ids: ['course-5km-8sem', 'course-10km-8sem', 'hyrox-4j', 'cardio-3j', 'foot-prevention-2j', 'padel-raquette-2j', 'mobilite-3j'] },
 ];

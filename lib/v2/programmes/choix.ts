@@ -35,6 +35,7 @@ export type ObjectifChoix =
   | 'foot'
   | 'raquette'
   | 'hyrox'
+  | 'cardio'
   | 'mobilite'
   | 'forme';
 
@@ -58,6 +59,7 @@ export const OBJECTIFS_CHOIX: { key: ObjectifChoix; label: string }[] = [
   { key: 'foot', label: 'Football' },
   { key: 'raquette', label: 'Padel et raquette' },
   { key: 'hyrox', label: 'Hyrox' },
+  { key: 'cardio', label: 'Cardio et endurance' },
   { key: 'mobilite', label: 'Souplesse et mobilité' },
 ];
 
@@ -95,7 +97,7 @@ export type ConseilMulti = Conseil & {
 /** Quel objectif donne le programme de base, du plus prioritaire au moins prioritaire */
 export const PRIORITE_BASE: ObjectifChoix[] = [
   'debuter', 'muscle', 'masse', 'pecs', 'fessiers_ventre', 'fessiers', 'force', 'seche', 'perte', 'ventre',
-  'combat', 'sac', 'foot', 'raquette', 'hyrox', 'course', 'grip', 'mobilite', 'forme',
+  'combat', 'sac', 'foot', 'raquette', 'hyrox', 'cardio', 'course', 'grip', 'mobilite', 'forme',
 ];
 
 /** Les modules qu'un objectif propose quand il n'est pas (ou pas seulement) le programme de base */
@@ -172,6 +174,10 @@ function conseillerUn(r: Reponses): Conseil {
   if (r.objectif === 'hyrox') {
     return { id: 'hyrox-4j', pourquoi: 'Force, course surtout facile, un fractionné et les stations enchaînées : ce qui te fera tenir 8 km et 8 stations.', autres: r.niveau === 'debutant' ? ['course-5km-8sem', 'debutant-fullbody-3j'] : ['course-10km-8sem', 'force-3j'] };
   }
+  // 29 novembre 2026 (coach) : le cardio pour lui même
+  if (r.objectif === 'cardio') {
+    return { id: 'cardio-3j', pourquoi: 'Deux séances faciles et un fractionné par semaine : la répartition qui fait le plus progresser le cœur.', autres: r.niveau === 'debutant' ? ['course-5km-8sem'] : ['course-10km-8sem', 'hyrox-4j'] };
+  }
   if (r.objectif === 'mobilite') {
     return { id: 'mobilite-3j', pourquoi: 'Trois fois 20 minutes par semaine : s’étirer régulièrement fait gagner de l’amplitude en quelques semaines.', autres: [] };
   }
@@ -181,7 +187,7 @@ function conseillerUn(r: Reponses): Conseil {
       pourquoi: r.objectif === 'ventre'
         ? 'Les abdos ne font pas fondre le ventre : le cardio et l’alimentation, si. La musculation garde ton muscle pendant ce temps.'
         : 'Alimentation et sport ensemble font perdre bien plus que le sport seul : deux séances de musculation, deux de marche.',
-      autres: r.niveau === 'debutant' ? ['fessiers-ventre-4j', 'maison-3j'] : ['seche-4j', 'fessiers-ventre-4j'],
+      autres: r.objectif === 'ventre' ? (r.niveau === 'debutant' ? ['fessiers-ventre-4j', 'abdos-gainage-2j'] : ['seche-4j', 'abdos-gainage-2j']) : r.niveau === 'debutant' ? ['fessiers-ventre-4j', 'maison-3j'] : ['seche-4j', 'fessiers-ventre-4j'],
     };
   }
   if (r.objectif === 'fessiers_ventre') {
@@ -221,7 +227,7 @@ function conseillerUn(r: Reponses): Conseil {
     return {
       id: 'combat-force-2j',
       pourquoi: 'Deux séances de force à côté de ton club : assez pour progresser sans voler l’énergie de tes entraînements.',
-      autres: r.niveau === 'debutant' ? ['debutant-fullbody-3j', 'sac-debutant-3j'] : ['prepa-grappling-2j', 'prepa-pieds-poings-2j', 'camp-combat-8sem', 'grip-2j', 'cou-combat-2j', 'sac-cardio-3j', 'force-3j', 'pp-ul-4j'],
+      autres: r.niveau === 'debutant' ? ['debutant-fullbody-3j', 'sac-debutant-3j'] : ['prepa-mma-3j', 'prepa-grappling-2j', 'prepa-pieds-poings-2j', 'camp-combat-8sem', 'grip-2j', 'cou-combat-2j', 'sac-cardio-3j', 'force-3j', 'pp-ul-4j'],
     };
   }
   if (r.niveau === 'debutant') {

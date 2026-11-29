@@ -208,7 +208,7 @@ const FAITS_POUR: Partial<Record<ObjectifChoix, (p: Programme) => boolean>> = {
   force: (p) => p.id === 'force-3j' || p.id === 'combat-force-2j',
   seche: (p) => ['seche-4j', 'perte-poids-4j'].includes(p.id),
   perte: (p) => ['perte-poids-4j', 'seche-4j', 'fessiers-ventre-4j'].includes(p.id),
-  ventre: (p) => ['fessiers-ventre-4j', 'perte-poids-4j', 'seche-4j'].includes(p.id),
+  ventre: (p) => ['fessiers-ventre-4j', 'perte-poids-4j', 'seche-4j', 'abdos-gainage-2j'].includes(p.id),
   fessiers: (p) => ['bas-du-corps-4j', 'fessiers-ventre-4j'].includes(p.id),
   fessiers_ventre: (p) => p.id === 'fessiers-ventre-4j',
   muscle: (p) => p.objectif === 'muscle',
@@ -221,6 +221,7 @@ const FAITS_POUR: Partial<Record<ObjectifChoix, (p: Programme) => boolean>> = {
   foot: (p) => p.id === 'foot-prevention-2j',
   raquette: (p) => p.id === 'padel-raquette-2j',
   hyrox: (p) => p.id === 'hyrox-4j',
+  cardio: (p) => p.id === 'cardio-3j' || p.objectif === 'course',
   mobilite: (p) => p.id === 'mobilite-3j',
 };
 
