@@ -35,7 +35,28 @@ export type Express<E extends ExoProgramme> = {
   reportes: string[];
 };
 
-export function seanceExpress<E extends ExoProgramme>(exos: E[], minutes: number): Express<E> {
+/**
+ * 30 novembre 2026 (coach) : en express, les exercices qui suivent le premier vont par deux en superset, quand ils
+ * travaillent des muscles différents (pectoraux puis dos, biceps puis triceps). Une seule pause pour les deux :
+ * plus de séries dans le même temps, pour le même résultat (iversen2021). Le premier exercice, le plus lourd,
+ * reste seul. Rend pour chaque exercice l'index de son partenaire, ou -1.
+ */
+export function pairesSuperset(exos: ExoProgramme[]): number[] {
+  const p = exos.map(() => -1);
+  for (let i = 1; i + 1 < exos.length; i++) {
+    const a = exos[i];
+    const b = exos[i + 1];
+    if (p[i] >= 0 || a.enchaine || b.enchaine || typeof a.minutes === 'number' || typeof b.minutes === 'number') continue;
+    if (a.muscle === b.muscle) continue;
+    p[i] = i + 1;
+    p[i + 1] = i;
+    i++;
+  }
+  return p;
+}
+
+export function seanceExpress<E extends ExoProgramme>(exos: E[], minutes: number, supersets = false): Express<E> {
+  if (supersets) return expressEnSupersets(exos, minutes);
   // 3 minutes d'échauffement compris dans le temps
   let reste = Math.max(0, minutes * 60 - 180);
   const series = exos.map(() => 0);
@@ -67,6 +88,52 @@ export function seanceExpress<E extends ExoProgramme>(exos: E[], minutes: number
     if (series[i] === 0) return reportes.push(e.nom);
     if (series[i] < e.series) reduits.push(e.nom);
     garde.push({ ...e, series: series[i], reposSec: Math.min(e.reposSec, REPOS_MAX_EXPRESS) });
+  });
+  return { exos: garde, reduits, reportes };
+}
+
+/** La séance express avec les supersets de pairesSuperset : une série d'une paire coûte les deux efforts et une pause */
+function expressEnSupersets<E extends ExoProgramme>(exos: E[], minutes: number): Express<E> {
+  const p = pairesSuperset(exos);
+  // les unités : un exercice seul, ou une paire (le premier des deux porte la paire)
+  const unites: number[][] = [];
+  exos.forEach((_, i) => {
+    if (p[i] === -1) unites.push([i]);
+    else if (p[i] > i) unites.push([i, p[i]]);
+  });
+  const effort = (e: ExoProgramme) => (e.secondes ? e.repsMax : EFFORT_SEC);
+  const cout = (u: number[]) => u.reduce((t, i) => t + effort(exos[i]), 0) + Math.min(...u.map((i) => Math.min(exos[i].reposSec, REPOS_MAX_EXPRESS)));
+  const maxSeries = (u: number[]) => Math.min(...u.map((i) => exos[i].series));
+  let reste = Math.max(0, minutes * 60 - 180);
+  const series = unites.map(() => 0);
+  for (let k = 0; k < unites.length; k++) {
+    const base = Math.min(2, maxSeries(unites[k]));
+    if (base * cout(unites[k]) > reste) break;
+    series[k] = base;
+    reste -= base * cout(unites[k]);
+  }
+  let ajoute = true;
+  while (ajoute) {
+    ajoute = false;
+    for (let k = 0; k < unites.length; k++) {
+      if (series[k] === 0 || series[k] >= maxSeries(unites[k]) || cout(unites[k]) > reste) continue;
+      series[k] += 1;
+      reste -= cout(unites[k]);
+      ajoute = true;
+    }
+  }
+  const garde: E[] = [];
+  const reduits: string[] = [];
+  const reportes: string[] = [];
+  unites.forEach((u, k) => {
+    u.forEach((i, rang) => {
+      const e = exos[i];
+      if (series[k] === 0) return void reportes.push(e.nom);
+      if (series[k] < e.series) reduits.push(e.nom);
+      const { enchaine: _e, ...base } = e;
+      const x = { ...base, series: series[k], reposSec: Math.min(e.reposSec, REPOS_MAX_EXPRESS) } as E;
+      garde.push(u.length === 2 && rang === 0 ? ({ ...x, enchaine: true } as E) : x);
+    });
   });
   return { exos: garde, reduits, reportes };
 }

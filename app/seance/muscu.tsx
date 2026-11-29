@@ -347,7 +347,8 @@ export default function SeanceMuscu() {
             const protege = jourPourToi(jourSource, materiel, unirRegions(regionsDesBlessures(blessures ?? []), prog && actif && actif.id === prog.id ? actif.douleurs : null), machines, prog && actif && actif.id === prog.id ? remplacementsLe(actif.remplacements, actif.changementsDates, dateDuJour()) : null);
             // seance express (15, 20 ou 30 min) : la seance du jour raccourcie (lib/v2/programmes/express.ts)
             const express = Number(param1(raw.express)) || 0;
-            const jour = express > 0 ? { ...protege, exos: seanceExpress(protege.exos, express).exos } : protege;
+            // 30 novembre 2026 (coach) : en express, les exercices vont par deux en superset (express.ts, iversen2021)
+            const jour = express > 0 ? { ...protege, exos: seanceExpress(protege.exos, express, true).exos } : protege;
             // semaine legere du programme en cours : moitie moins de series, meme charge
             const semaineLegere = !!prog && !!actif && actif.id === prog.id && estSemaineLegere(actif);
             // 29 novembre 2026 : la version allégée conseillée par la forme du jour (lib/v2/programmes/formeDuJour.ts)

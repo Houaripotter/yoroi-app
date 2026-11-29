@@ -352,7 +352,7 @@ export default function ProgrammeDetail() {
   const proposerExpress = (j: JourProgramme, minutes: number) => {
     // le meme calcul que la seance lancee (app/seance/muscu.tsx) : ton materiel et tes douleurs d'abord, puis l'express
     const protege = jourPourToi(j, materiel, regionsVues, machines, enCours ? actif?.remplacements : null, ctxFin);
-    const x = seanceExpress(protege.exos, minutes);
+    const x = seanceExpress(protege.exos, minutes, true);
     const garde = x.exos.map((e) => traduire('{0} : {1} séries', sansTiret(traduire(nomFr(e.nom))), e.series)).join('\n');
     const reporte = x.reportes.length ? `\n\n${traduire('À faire une autre fois : {0}.', x.reportes.map((n) => sansTiret(traduire(nomFr(n)))).join(', '))}` : '';
     appAlert(traduire('Séance express, {0} min', minutes), `${garde}${reporte}\n\n${traduire('Moins de séries reste utile : c’est mieux que de sauter la séance.')}`, [
