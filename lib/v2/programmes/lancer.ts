@@ -52,7 +52,9 @@ export function routeDuJour(p: Programme, j: JourProgramme, semaine = 1): { path
     return { pathname: '/seance/cardio', params: { ...base, sport: j.cardio.sport, label: traduire(j.titre), notes: traduire(s.consigne) } };
   }
   const note = noteFinCardio(j);
-  return { pathname: '/seance/muscu', params: { ...base, sport: 'musculation', ...(note ? { notes: note } : {}) } };
+  // 30 novembre 2026 : une séance d'étirements (mobilite-3j) s'enregistre en étirements, pas en musculation
+  const etirements = j.exos.length > 0 && j.exos.every((e) => e.muscle === 'MOBILITÉ');
+  return { pathname: '/seance/muscu', params: { ...base, sport: etirements ? 'stretching' : 'musculation', ...(note ? { notes: note } : {}) } };
 }
 
 /** Resume court d'un jour : « 6 exercices, 20 séries », « 8 rounds de 3 min », « 25 min de course » */

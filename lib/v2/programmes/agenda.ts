@@ -26,6 +26,8 @@ export function sportDesCreneaux(p: Programme): string {
   const j = p.jours[0];
   if (j?.cardio) return j.cardio.sport;
   if (j?.rounds) return j.rounds.sport;
+  // 30 novembre 2026 : les étirements de mobilite-3j sont de vrais exercices, le créneau reste en étirements
+  if (p.jours.every((x) => x.exos.length && x.exos.every((e) => e.muscle === 'MOBILITÉ'))) return sportDuProgramme(p);
   return p.jours.some((x) => x.exos.length) ? 'musculation' : sportDuProgramme(p);
 }
 

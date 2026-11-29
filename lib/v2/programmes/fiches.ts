@@ -985,6 +985,186 @@ export const FICHES_EXO: Record<string, FicheExo> = {
     ],
     securite: 'Un ballon qui rebondit et un mur solide. Fais autant de lancers de chaque côté.',
   },
+  'Étirement Fente Basse': {
+    consignes: [
+      'Un genou au sol sur un tapis, l’autre pied à plat devant toi.',
+      'Serre le fessier de la jambe arrière et avance doucement le bassin.',
+      'Tiens la position en respirant, puis change de côté.',
+    ],
+    erreurs: [
+      'Cambrer le bas du dos au lieu d’avancer la hanche.',
+      'Laisser le genou avant dépasser loin devant le pied.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Pigeon': {
+    consignes: [
+      'Assis, une jambe pliée devant toi, le tibia en travers du tapis.',
+      'L’autre jambe tendue derrière, bassin bien droit.',
+      'Penche le buste vers l’avant jusqu’à sentir le fessier, et tiens.',
+    ],
+    erreurs: [
+      'Laisser le bassin basculer sur le côté.',
+      'Forcer sur un genou douloureux : remplace par le fessier allongé.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Papillon': {
+    consignes: [
+      'Assis, plantes de pieds l’une contre l’autre, talons proches du bassin.',
+      'Tiens tes chevilles et garde le dos droit.',
+      'Penche le buste vers l’avant jusqu’à sentir l’intérieur des cuisses.',
+    ],
+    erreurs: [
+      'Arrondir le dos pour descendre plus bas.',
+      'Pousser les genoux vers le sol avec les mains.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Ischios Allongé': {
+    consignes: [
+      'Allongé sur le dos, une serviette autour du pied.',
+      'Lève la jambe tendue, l’autre reste au sol.',
+      'Tire doucement jusqu’à sentir l’arrière de la cuisse, et tiens.',
+    ],
+    erreurs: [
+      'Plier le genou de la jambe levée.',
+      'Décoller les fesses ou le dos du sol.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Genoux Poitrine': {
+    consignes: [
+      'Allongé sur le dos, jambes pliées.',
+      'Ramène les deux genoux vers la poitrine avec les mains.',
+      'Relâche les épaules et respire lentement.',
+    ],
+    erreurs: [
+      'Décoller la tête et crisper la nuque.',
+      'Tirer fort au point d’avoir mal.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Pectoral au Mur': {
+    consignes: [
+      'Debout de profil à un mur, avant bras posé à hauteur d’épaule.',
+      'Avance d’un petit pas et tourne le buste à l’opposé du mur.',
+      'Tiens quand tu sens le pectoral, puis change de côté.',
+    ],
+    erreurs: [
+      'Monter l’épaule vers l’oreille.',
+      'Tourner trop vite ou trop loin.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Épaule Bras Croisé': {
+    consignes: [
+      'Debout, épaules basses.',
+      'Passe un bras tendu devant ta poitrine.',
+      'Avec l’autre main, rapproche le bras de toi et tiens.',
+    ],
+    erreurs: [
+      'Monter l’épaule vers l’oreille.',
+      'Tourner le buste au lieu d’étirer l’épaule.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Triceps': {
+    consignes: [
+      'Debout ou assis, lève un bras et plie le coude, main dans le dos.',
+      'Avec l’autre main, pousse doucement le coude vers l’arrière.',
+      'Tiens, puis change de côté.',
+    ],
+    erreurs: [
+      'Cambrer le dos pour aller plus loin.',
+      'Pencher la tête en avant.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Chat Vache': {
+    consignes: [
+      'À quatre pattes, mains sous les épaules, genoux sous les hanches.',
+      'Souffle et arrondis le dos, menton vers la poitrine.',
+      'Inspire et creuse doucement le dos, regard devant. Enchaîne lentement.',
+    ],
+    erreurs: [
+      'Bouger seulement le cou.',
+      'Forcer la cambrure en fin de mouvement.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Rotation Thoracique Allongé': {
+    consignes: [
+      'Allongé sur le côté, genoux pliés devant toi, bras tendus et joints.',
+      'Ouvre le bras du dessus vers l’arrière, le regard suit la main.',
+      'Les genoux restent collés au sol. Tiens, puis change de côté.',
+    ],
+    erreurs: [
+      'Décoller les genoux pour tourner plus loin.',
+      'Forcer l’épaule au lieu de tourner le haut du dos.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Quadriceps Debout': {
+    consignes: [
+      'Debout sur une jambe, une main contre un mur pour l’équilibre.',
+      'Attrape la cheville et ramène le talon vers la fesse.',
+      'Genoux serrés, bassin vers l’avant, et tiens.',
+    ],
+    erreurs: [
+      'Écarter le genou vers l’extérieur.',
+      'Cambrer le bas du dos.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Ischios Assis': {
+    consignes: [
+      'Assis au sol, une jambe tendue, la plante de l’autre pied contre la cuisse.',
+      'Garde le dos droit et penche le buste depuis les hanches.',
+      'Tiens quand tu sens l’arrière de la cuisse, puis change de côté.',
+    ],
+    erreurs: [
+      'Arrondir le dos pour aller plus bas.',
+      'Plier le genou de la jambe tendue.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Mollet au Mur': {
+    consignes: [
+      'Mains contre un mur, une jambe en avant pliée, l’autre tendue derrière.',
+      'Talon arrière au sol, avance le bassin vers le mur et tiens.',
+      'Puis plie un peu le genou arrière pour étirer le bas du mollet.',
+    ],
+    erreurs: [
+      'Décoller le talon arrière.',
+      'Tourner le pied arrière vers l’extérieur.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Adducteurs Jambes Écartées': {
+    consignes: [
+      'Assis au sol, jambes tendues et écartées.',
+      'Pose les mains devant toi et garde le dos droit.',
+      'Penche le buste vers l’avant jusqu’à sentir l’intérieur des cuisses, et tiens.',
+    ],
+    erreurs: [
+      'Arrondir le dos pour aller plus loin.',
+      'Écarter les jambes au point d’avoir mal.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
+  'Étirement Fessier Allongé': {
+    consignes: [
+      'Allongé sur le dos, pose une cheville sur le genou opposé.',
+      'Passe les mains derrière la cuisse de la jambe du dessous.',
+      'Ramène la doucement vers la poitrine jusqu’à sentir le fessier, et tiens.',
+    ],
+    erreurs: [
+      'Décoller la tête du sol.',
+      'Laisser le genou du dessus revenir vers toi.',
+    ],
+    securite: 'Une tension nette, jamais une douleur. Respire lentement pendant toute la position.',
+  },
   'Russian Twist': {
     consignes: [
       'Assis, genoux fléchis, buste penché en arrière, dos droit.',

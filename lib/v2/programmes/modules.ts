@@ -218,6 +218,13 @@ function exosDuModule(source: string, filtre: (e: ExoProgramme) => boolean, rang
   return out;
 }
 
+/** Les consignes du bloc d'étirements de fin de séance, par jour de mobilite-3j */
+const CONSIGNES_ETIREMENTS: Record<string, string> = {
+  hanches: 'Chaque position 2 fois 30 à 60 secondes, de chaque côté : fente basse pour l’avant de la hanche, pigeon pour le fessier, papillon assis pour l’intérieur des cuisses, ischios jambe tendue, genoux sur la poitrine allongé.',
+  haut: 'Chaque position 2 fois 30 à 60 secondes, de chaque côté : bras tendu contre un mur pour le pectoral, bras croisé devant toi pour l’arrière de l’épaule, main dans le dos pour le triceps, dos rond puis dos creux à quatre pattes, rotation du buste allongé sur le côté.',
+  jambes: 'Chaque position 2 fois 30 à 60 secondes, de chaque côté : quadriceps debout talon vers la fesse, ischios assis jambe tendue, mollet contre un mur jambe tendue puis genou plié, jambes écartées pour l’intérieur des cuisses, fessier allongé cheville posée sur le genou.',
+};
+
 /** La seance d'etirements de mobilite-3j qui va avec les muscles du jour */
 export function etirementsPour(jour: Pick<JourProgramme, 'muscles'>): CardioProgramme | undefined {
   const p = programmeParId('mobilite-3j');
@@ -225,8 +232,10 @@ export function etirementsPour(jour: Pick<JourProgramme, 'muscles'>): CardioProg
   const haut = jour.muscles.some((m) => ['pectoraux', 'dos', 'epaules', 'biceps', 'triceps'].includes(m));
   const bas = jour.muscles.some((m) => ['jambes', 'fessiers', 'mollets', 'quadriceps', 'ischios'].includes(m));
   const id = haut && !bas ? 'haut' : bas && !haut ? 'jambes' : 'hanches';
-  const c = p.jours.find((j) => j.id === id)?.cardio;
-  return c ? { sport: c.sport, minutes: c.minutes, consigne: c.consigne } : undefined;
+  // 30 novembre 2026 : les jours de mobilite-3j sont devenus de vrais exercices ; le bloc d'étirements de fin de
+  // séance garde sa consigne écrite, avec la durée du programme
+  const consigne = CONSIGNES_ETIREMENTS[id];
+  return consigne ? { sport: 'stretching', minutes: p.dureeMin, consigne } : undefined;
 }
 
 /**
