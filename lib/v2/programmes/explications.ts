@@ -206,6 +206,8 @@ export const EXPLICATIONS_EXO: Record<string, ExplicationExo> = {
   'Burpees': { position: 'Debout, pieds largeur de hanches.', mouvement: 'Mains au sol, pieds en arrière, poitrine au sol, puis saute.', eviter: 'Laisser le bas du dos se creuser au sol.' },
   'Dips (Focus Triceps)': { position: 'Bras tendus sur les barres, buste droit.', mouvement: MVT_DIPS, eviter: EVIT_DIPS },
   'Hollow Hold': { position: 'Allongé sur le dos, bas du dos collé au sol.', mouvement: 'Décolle bras et jambes tendus, et tiens la position.', eviter: 'Laisser le bas du dos se décoller du sol.' },
+  'Medicine Ball Chest Pass': { position: 'Debout face à un mur, ballon contre la poitrine.', mouvement: 'Pousse le ballon contre le mur le plus vite possible, puis rattrape le.', eviter: 'Lancer avec les bras seuls, sans pousser avec les jambes.' },
+  'Medicine Ball Rotational Throw': { position: 'De profil à un mur, ballon à hauteur de hanche.', mouvement: 'Pivote sur le pied arrière, les hanches lancent le ballon contre le mur.', eviter: 'Tourner seulement avec les bras, ou tordre le bas du dos.' },
   'Slam Ball': { position: 'Debout, ballon tenu au dessus de la tête.', mouvement: 'Frappe le ballon au sol de toutes tes forces, puis rattrape le.', eviter: 'Arrondir le dos en ramassant le ballon.' },
   'Incline Push-up': { position: 'Mains sur un banc ou une barre, corps droit.', mouvement: 'Descends la poitrine vers le support, puis pousse.', eviter: EVIT_BASSIN_TOMBE },
   'Knee Push-up': { position: 'Mains au sol, genoux posés, corps droit des genoux à la tête.', mouvement: 'Descends la poitrine vers le sol, puis pousse.', eviter: EVIT_BASSIN_TOMBE },

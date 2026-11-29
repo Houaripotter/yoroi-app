@@ -961,6 +961,30 @@ export const FICHES_EXO: Record<string, FicheExo> = {
       'Tordre le bas du dos au lieu de pivoter avec les pieds et les hanches.',
     ],
   },
+  'Medicine Ball Chest Pass': {
+    consignes: [
+      'Debout face à un mur, à environ deux mètres, ballon de 3 à 6 kg contre la poitrine.',
+      'Pousse le ballon contre le mur le plus vite possible, comme un direct à deux mains.',
+      'Rattrape le, ramène le contre la poitrine et recommence.',
+    ],
+    erreurs: [
+      'Prendre un ballon trop lourd : le geste ralentit et ce n’est plus de la puissance.',
+      'Lancer seulement avec les bras, sans pousser avec les jambes.',
+    ],
+    securite: 'Un ballon qui rebondit, pas un slam ball, et un mur solide.',
+  },
+  'Medicine Ball Rotational Throw': {
+    consignes: [
+      'De profil à un mur, à environ un mètre, ballon de 3 à 6 kg à hauteur de hanche.',
+      'Pivote sur le pied arrière, les hanches tournent d’abord, puis le buste et les bras.',
+      'Lance le ballon contre le mur de toutes tes forces, rattrape le, puis fais les répétitions de l’autre côté.',
+    ],
+    erreurs: [
+      'Tourner seulement avec les bras.',
+      'Tordre le bas du dos au lieu de pivoter avec les pieds et les hanches.',
+    ],
+    securite: 'Un ballon qui rebondit et un mur solide. Fais autant de lancers de chaque côté.',
+  },
   'Russian Twist': {
     consignes: [
       'Assis, genoux fléchis, buste penché en arrière, dos droit.',

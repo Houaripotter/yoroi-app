@@ -64,7 +64,7 @@ const SOLLICITE: Record<string, Region[]> = {
   'Curl Incliné (Haltères)': R('coude', 'epaule'), 'Curl Marteau (Hammer)': R('coude'), 'Curl Poulie Basse': R('coude'),
   'Gripper / Hand Grip': R('poignet', 'doigts'), 'Wrist Roller': R('poignet', 'coude'), 'Extension Poignets': R('poignet', 'coude'),
   'Farmer Walk': R('poignet', 'doigts'), 'Roulette Abdos (Abs Wheel)': R('dos_bas', 'epaule'), 'Shrugs Haltères (Trapèzes)': R('cou'),
-  'Shrugs Barre (Trapèzes)': R('cou'), 'Landmine Rotation': R('dos_bas', 'epaule'), 'Russian Twist': R('dos_bas'),
+  'Shrugs Barre (Trapèzes)': R('cou'), 'Landmine Rotation': R('dos_bas', 'epaule'), 'Medicine Ball Chest Pass': R('epaule', 'coude', 'poignet'), 'Medicine Ball Rotational Throw': R('dos_bas', 'epaule'), 'Russian Twist': R('dos_bas'),
   'Deadlift (Soulevé de terre)': R('dos_bas', 'ischios', 'poignet'), 'Trap Bar Deadlift': R('dos_bas', 'genou'), 'Deadlift Roumain': R('dos_bas', 'ischios'),
   'Romanian Deadlift (Haltères)': R('dos_bas', 'ischios'), 'Good Morning': R('dos_bas', 'ischios'), 'Rowing Barre (Bent Over)': R('dos_bas'),
   'Hyperextensions': R('dos_bas'), 'Kettlebell Swings': R('dos_bas', 'ischios', 'hanche'), 'Squat Barre Libre': R('genou', 'cuisse', 'dos_bas', 'cou'),

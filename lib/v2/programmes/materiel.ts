@@ -88,6 +88,8 @@ const FICHES: Record<string, Fiche> = {
   'Burpees': { besoin: RIEN, remplacants: [] },
   'Hollow Hold': { besoin: RIEN, remplacants: [] },
   'Wall Balls': { besoin: [['accessoires']], remplacants: ['Goblet Squat', 'Burpees'] },
+  'Medicine Ball Chest Pass': { besoin: [['accessoires']], remplacants: ['Pompes (Poids du corps)', 'Push Press'] },
+  'Medicine Ball Rotational Throw': { besoin: [['accessoires']], remplacants: ['Landmine Rotation', 'Russian Twist'] },
   'Slam Ball': { besoin: [['accessoires']], remplacants: ['Kettlebell Swings', 'Burpees'] },
   // ÉPAULES
   'Développé Haltères Assis': { besoin: [['halteres']], remplacants: ['Développé Militaire Assis', 'Pike Push-ups'] },

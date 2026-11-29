@@ -703,6 +703,9 @@ export const EXERCISE_LIBRARY: ExerciseDefinition[] = [
   // ═══════════════════════════════════════════════════════════════
   { name: 'Kettlebell Swings', category: 'crossfit', muscle: 'CHAÎNE POST.', unit: 'reps' },
   { name: 'Box Jumps', category: 'crossfit', muscle: 'EXPLOSIVITÉ', unit: 'reps' },
+  // 29 novembre 2026 (coach) : les lancers de médecine-ball, la puissance du haut du corps et de la rotation
+  { name: 'Medicine Ball Chest Pass', category: 'crossfit', muscle: 'EXPLOSIVITÉ', unit: 'reps' },
+  { name: 'Medicine Ball Rotational Throw', category: 'crossfit', muscle: 'EXPLOSIVITÉ', unit: 'reps' },
   { name: 'Wall Balls', category: 'crossfit', muscle: 'CORPS ENTIER', unit: 'reps' },
   { name: 'Double Unders', category: 'crossfit', muscle: 'COORDINATION', unit: 'reps' },
   { name: 'Clean & Jerk', category: 'crossfit', muscle: 'PUISSANCE', unit: 'reps' },

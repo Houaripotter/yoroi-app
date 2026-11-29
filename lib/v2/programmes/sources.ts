@@ -1006,6 +1006,15 @@ export const SOURCES: Source[] = [
   },
   // 29 novembre 2026 (audit du coach) : titre, revue et DOI vérifiés sur PubMed avant ajout
   {
+    id: 'cormie2011',
+    auteurs: 'Cormie P, McGuigan MR, Newton RU',
+    annee: 2011,
+    titre: 'Developing maximal neuromuscular power: part 2, training considerations for improving maximal power production',
+    revue: 'Sports Medicine 41(2):125-146',
+    lien: 'https://doi.org/10.2165/11538500-000000000-00000',
+    apport: 'La puissance se construit sur la force, puis avec des mouvements lancés à vitesse maximale, comme les lancers et les sauts, avec des charges légères.',
+  },
+  {
     id: 'meeusen2013',
     auteurs: 'Meeusen R, Duclos M, Foster C, Fry A, Gleeson M, Nieman D, Raglin J, Rietjens G, Steinacker J, Urhausen A',
     annee: 2013,

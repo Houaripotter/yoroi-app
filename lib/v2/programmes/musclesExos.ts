@@ -193,6 +193,8 @@ export const MUSCLES_EXOS: Record<string, MusclesExo> = {
   'Bird Dog': m([GAINAGE, LOMB], [FESS]),
   'Pallof Press': m([OBL, GAINAGE]),
   'Landmine Rotation': m([OBL], [EP_AV, GAINAGE]),
+  'Medicine Ball Chest Pass': m([PEC, TRI], [EP_AV, GAINAGE]),
+  'Medicine Ball Rotational Throw': m([OBL], [FESS, EP_AV, GAINAGE]),
   'Mountain Climbers': m([GAINAGE, FLECH], [EP_AV]),
 
   // 31 octobre 2026 (muscles par exercice partout dans l'app) : street workout, CrossFit, Hyrox et escalade dont les

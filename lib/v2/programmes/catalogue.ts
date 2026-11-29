@@ -2018,18 +2018,18 @@ const PROGRAMMES_BRUTS: Programme[] = [
     materiel: 'salle',
     ordreFixe: true,
     joursParSemaine: 2,
-    dureeMin: 55,
+    dureeMin: 60,
     semaines: 8,
     principes: [
       'Deux séances par semaine, loin de tes entraînements les plus durs : la salle sert le tatami, pas l’inverse.',
-      'Les sauts d’abord, quand tu es frais : la puissance se travaille vite et sans fatigue.',
+      'Les sauts et les lancers d’abord, quand tu es frais : la puissance se travaille vite et sans fatigue.',
       'En grappling, les meilleurs se distinguent par la force maximale et l’endurance de la force de tirage : soulevé de terre, tractions et tirages lourds.',
       'Le grip et le cou font partie de la séance : les doigts sont la zone la plus blessée en JJB, arrête si un doigt fait mal.',
       'Pas de grosse séance de jambes la veille d’une compétition ou d’un sparring dur.',
       PROGRESSION,
       LEGERE,
     ],
-    sources: ['james2016', 'franchini2011judo', 'branco2017', 'mcdonald2017', 'labounty2011', 'acsm2026', 'bell2025'],
+    sources: ['james2016', 'cormie2011', 'franchini2011judo', 'branco2017', 'mcdonald2017', 'labounty2011', 'acsm2026', 'bell2025'],
     jours: [
       {
         id: 'force-tirage',
@@ -2049,6 +2049,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         titre: 'Puissance, hanches et cou',
         muscles: ['jambes', 'fessiers', 'pectoraux', 'abdos'],
         exos: [
+          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
           exo('Kettlebell Swings', 'CHAÎNE POST.', 3, 8, 10, 120, 'Explosif : ce sont les hanches qui lancent la kettlebell, pas les bras.'),
           exo('Front Squat', 'JAMBES', 4, 3, 5, 180),
           exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 5, 8, 150, 'Pour repousser et cadrer au sol.'),
@@ -2069,7 +2070,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     materiel: 'salle',
     ordreFixe: true,
     joursParSemaine: 2,
-    dureeMin: 50,
+    dureeMin: 55,
     semaines: 8,
     principes: [
       'Deux séances par semaine, loin de tes sparrings : le travail au sac et au club reste la priorité.',
@@ -2079,7 +2080,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
       PROGRESSION,
       LEGERE,
     ],
-    sources: ['ruddock2016', 'slimani2017', 'james2016', 'loosemore2015', 'acsm2026', 'bell2025'],
+    sources: ['ruddock2016', 'cormie2011', 'slimani2017', 'james2016', 'loosemore2015', 'acsm2026', 'bell2025'],
     jours: [
       {
         id: 'puissance-jambes',
@@ -2087,6 +2088,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         muscles: ['jambes', 'epaules', 'dos', 'mollets', 'abdos'],
         exos: [
           exo('Box Jumps', 'EXPLOSIVITÉ', 3, 3, 5, 120, 'Saute le plus haut possible, atterris doucement.', true),
+          exo('Medicine Ball Chest Pass', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Contre un mur, le plus vite possible : c’est ton direct à deux mains. Ballon de 3 à 6 kg.', true),
           exo('Trap Bar Deadlift', 'DOS', 3, 3, 5, 180),
           exo('Push Press', 'ÉPAULES', 3, 3, 5, 180, 'Les jambes lancent la barre, comme elles lancent ton direct.'),
           exo('Rowing Haltère (One Arm)', 'DOS', 3, 6, 10, 120),
@@ -2098,6 +2100,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         titre: 'Rotation et haut du corps',
         muscles: ['abdos', 'jambes', 'pectoraux', 'dos', 'epaules'],
         exos: [
+          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
           exo('Landmine Rotation', 'ABDOS', 3, 6, 8, 120, 'Pivote sur le pied arrière, comme sur un crochet. Vite et contrôlé.'),
           exo('Front Squat', 'JAMBES', 3, 4, 6, 180),
           exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 5, 8, 150),
@@ -2257,7 +2260,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     camp: true,
     ordreFixe: true,
     joursParSemaine: 3,
-    dureeMin: 50,
+    dureeMin: 55,
     semaines: 8,
     principes: [
       'Le camp se cale sur la date de ton combat : la semaine 8 est celle du combat.',
@@ -2265,10 +2268,11 @@ const PROGRAMMES_BRUTS: Programme[] = [
       'Semaines 1 à 3 : la base. Semaines 4 à 6 : le cardio prend le format de tes rounds. Semaines 7 et 8 : l’affûtage.',
       'Affûtage : moitié moins de séries, même charge. YOROI le fait tout seul les deux dernières semaines.',
       'Pas de séance lourde dans les trois derniers jours avant le combat.',
+      'Chaque séance de force commence par des sauts et des lancers, à vitesse maximale : c’est la puissance de tes coups et de tes projections.',
       'Ta catégorie de poids : YOROI compare ton poids au poids maximum de la compétition et te dit si le rythme est tenable.',
       PROGRESSION,
     ],
-    sources: ['james2016', 'slimani2017', 'davis2014', 'bosquet2007', 'helgerud2007', 'garthe2011', 'reale2017'],
+    sources: ['james2016', 'cormie2011', 'slimani2017', 'davis2014', 'bosquet2007', 'helgerud2007', 'garthe2011', 'reale2017'],
     jours: [
       {
         id: 'force-a',
@@ -2276,6 +2280,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         muscles: ['jambes', 'dos', 'pectoraux', 'abdos'],
         exos: [
           exo('Box Jumps', 'EXPLOSIVITÉ', 3, 3, 5, 120, 'Saute le plus haut possible, atterris doucement. Repos complet.', true),
+          exo('Medicine Ball Chest Pass', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Contre un mur, le plus vite possible : c’est ton direct à deux mains. Ballon de 3 à 6 kg.', true),
           exo('Trap Bar Deadlift', 'DOS', 3, 3, 5, 180, 'Lourd et propre, la barre monte vite.'),
           exo('Tractions (Pronation)', 'DOS', 3, 4, 8, 150, 'Trop dur ? Fais le tirage poitrine à la place.'),
           exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 5, 8, 150),
@@ -2308,6 +2313,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         titre: 'Force B',
         muscles: ['jambes', 'epaules', 'dos', 'fessiers'],
         exos: [
+          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
           exo('Kettlebell Swings', 'CHAÎNE POST.', 3, 8, 10, 120, 'Explosif : ce sont les hanches qui lancent la kettlebell.'),
           exo('Front Squat', 'JAMBES', 3, 3, 5, 180),
           exo('Push Press', 'ÉPAULES', 3, 3, 5, 180, 'Les jambes lancent la barre, comme elles lancent tes coups.'),
