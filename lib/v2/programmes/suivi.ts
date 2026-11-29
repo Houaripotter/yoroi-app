@@ -1012,7 +1012,16 @@ export function semaineDuProgramme(a: ProgrammeActif, aujourdhui = new Date()): 
   const d = new Date(a.debut + 'T12:00:00');
   const t = new Date(jourLocal(aujourdhui) + 'T12:00:00');
   const jours = Math.max(0, Math.round((t.getTime() - d.getTime()) / 86400000));
-  return Math.floor(jours / 7) + 1;
+  const calendrier = Math.floor(jours / 7) + 1;
+  // 29 novembre 2026 (audit du coach) : un plan qui avance de semaine en semaine (course, marche) avance avec tes
+  // séances faites, pas avec le calendrier. Deux semaines sans courir : tu reprends là où tu t'étais arrêté, pas deux
+  // semaines plus dur (une hausse trop rapide du volume de course va avec plus de blessures, nielsen2014, damsted2019)
+  const p = programmeParId(a.id);
+  if (!p || !p.jours.some((j) => j.cardio?.semaines?.length)) return calendrier;
+  const iso = jourLocal(aujourdhui);
+  const faites = a.faits.filter((f) => f.date >= a.debut && f.date < iso).length;
+  const parSemaine = Math.max(1, p.joursParSemaine);
+  return Math.min(calendrier, Math.floor(faites / parSemaine) + 1);
 }
 
 /** Seances du programme faites cette semaine (du lundi au dimanche) */
@@ -1051,7 +1060,13 @@ export function proposerSemaineLegere(a: ProgrammeActif, aujourdhui = new Date()
   if (estSemaineLegere(a, aujourdhui)) return false;
   const derniere = (a.legeres ?? []).slice(-1)[0] ?? a.debut;
   const jours = Math.round((new Date(jourLocal(aujourdhui) + 'T12:00:00').getTime() - new Date(derniere + 'T12:00:00').getTime()) / 86400000);
-  return jours >= 28;
+  if (jours < 28) return false;
+  // 29 novembre 2026 (audit du coach) : la fatigue vient des séances faites, pas du calendrier. Après une pause, pas de
+  // semaine légère proposée : il faut au moins trois semaines d'entraînement réelles depuis la dernière
+  const p = programmeParId(a.id);
+  const parSemaine = Math.max(1, p?.joursParSemaine ?? 3);
+  const faites = a.faits.filter((f) => f.date >= derniere).length;
+  return faites >= parSemaine * 3;
 }
 
 /** Sept jours plus legers a partir d'aujourd'hui */

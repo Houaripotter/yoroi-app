@@ -18,6 +18,7 @@
 import type { Training } from '@/lib/database';
 import { estSeanceMuscu } from '@/lib/v2/frequence/deuxFois';
 import { estJourMuscu } from './finSeance';
+import { estCombat } from './formeDuJour';
 import type { JourFait } from './suivi';
 import type { JourProgramme } from './types';
 
@@ -58,6 +59,17 @@ export function lundiIsoDe(iso: string): string {
 }
 
 /**
+ * 29 novembre 2026 (audit du coach) : un jour de cardio n'est fait que par une séance de cardio, un jour de rounds
+ * que par une séance de combat. Avant, n'importe quel sport comptait : ton JJB validait la course de ton programme.
+ */
+export function correspondAuJour(j: JourProgramme, t: SeanceEnregistree): boolean {
+  if (estMuscuEnregistree(t)) return false;
+  const combat = estCombat(t.sport);
+  if (j.rounds) return combat || String(t.sport ?? '').toLowerCase() === String(j.rounds.sport).toLowerCase();
+  return !combat;
+}
+
+/**
  * Chaque date faite, reliée à sa séance du programme. `dates` : les dates regardées (dans l'ordre), `prevuLe` : la
  * séance prévue ce jour-là (null : repos), `aujourdhui` : « 2026-11-01 », rien après n'est compté.
  */
@@ -95,7 +107,7 @@ export function relierSeances(o: {
   for (const [d, j] of prevus) {
     if (out.has(d)) continue;
     const muscu = estJourMuscu(j);
-    const t = restantes.find((x) => !utilisees.has(x) && iso10(x.date) === d && (muscu ? estMuscuEnregistree(x) : true));
+    const t = restantes.find((x) => !utilisees.has(x) && iso10(x.date) === d && (muscu ? estMuscuEnregistree(x) : correspondAuJour(j, x)));
     if (!t) continue;
     utilisees.add(t);
     out.set(d, { jourId: j.id, ...(typeof t.id === 'number' ? { trainingId: t.id } : {}), source: 'seance' });

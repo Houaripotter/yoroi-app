@@ -180,7 +180,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'muscle',
     materiel: 'salle',
     joursParSemaine: 6,
-    dureeMin: 60,
+    dureeMin: 50,
     semaines: 8,
     principes: [
       'Ordre : Push A, Pull A, Legs A, puis Push B, Pull B, Legs B. Le dimanche, repos.',
@@ -279,7 +279,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'muscle',
     materiel: 'salle',
     joursParSemaine: 5,
-    dureeMin: 60,
+    dureeMin: 55,
     semaines: 8,
     principes: [
       'Ordre : Push, Pull, Legs, un jour de repos, Upper, Lower, puis repos le week end.',
@@ -334,7 +334,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'muscle',
     materiel: 'salle',
     joursParSemaine: 4,
-    dureeMin: 60,
+    dureeMin: 55,
     semaines: 8,
     principes: [
       'Ordre : Push lundi, Pull mardi, repos mercredi, Upper jeudi, Lower vendredi, repos le week end. Tu changes tes jours quand tu veux.',
@@ -376,7 +376,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'muscle',
     materiel: 'salle',
     joursParSemaine: 4,
-    dureeMin: 60,
+    dureeMin: 55,
     semaines: 8,
     principes: [
       'Ordre : Push A, Pull A, un jour de repos, Push B, Pull B, puis repos. Par exemple lundi, mardi, jeudi, vendredi.',
@@ -597,7 +597,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'combat',
     materiel: 'salle',
     joursParSemaine: 2,
-    dureeMin: 50,
+    dureeMin: 55,
     semaines: 8,
     principes: [
       'Deux séances par semaine : le minimum conseillé par l’OMS et l’ACSM, sans voler l’énergie de tes entraînements au club.',
@@ -669,12 +669,13 @@ const PROGRAMMES_BRUTS: Programme[] = [
       {
         id: 'B',
         titre: 'Séance B',
-        muscles: ['epaules', 'triceps', 'jambes', 'fessiers', 'abdos'],
+        muscles: ['epaules', 'triceps', 'jambes', 'dos', 'abdos'],
         exos: [
           exo('Pike Push-ups', 'PECTORAUX', 3, 6, 12, 90, 'Hanches hautes : ce sont les épaules qui travaillent.', true),
           exo('Fentes Arrière', 'JAMBES', 3, 10, 15, 90, 'Compte par jambe.', true),
           exo('Dips Banc', 'TRICEPS', 3, 8, 15, 90, 'Mains sur une chaise stable.', true),
-          exo('Single Leg Hip Thrust', 'FESSIERS', 3, 8, 15, 90, 'Compte par jambe.', true),
+          // 29 novembre 2026 (audit du coach) : le dos ne travaillait qu'une séance sur deux ; un tirage à la place
+          exo('Inverted Row', 'DOS', 3, 6, 12, 90, 'Sous une table solide : corps gainé, poitrine vers le bord.', true),
           exo('Relevé de jambes (Sol)', 'ABDOS', 3, 10, 15, 90, undefined, true),
         ],
       },
@@ -801,7 +802,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'force',
     materiel: 'salle',
     joursParSemaine: 3,
-    dureeMin: 60,
+    dureeMin: 45,
     semaines: 8,
     principes: [
       'Alterne les séances A et B : semaine 1 A, B, A, semaine 2 B, A, B.',
@@ -847,7 +848,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'muscle',
     materiel: 'salle',
     joursParSemaine: 4,
-    dureeMin: 60,
+    dureeMin: 45,
     semaines: 8,
     principes: [
       'Ordre conseillé : bas A, haut A, repos, bas B, haut B, deux jours de repos.',
@@ -948,12 +949,13 @@ const PROGRAMMES_BRUTS: Programme[] = [
       {
         id: 'B',
         titre: 'Séance B',
-        muscles: ['jambes', 'epaules', 'pectoraux', 'biceps', 'triceps', 'abdos'],
+        muscles: ['jambes', 'epaules', 'pectoraux', 'biceps', 'triceps', 'abdos', 'dos'],
         exos: [
           exo('Fentes Avant (Haltères)', 'JAMBES', 3, 8, 12, 120, 'Compte par jambe.'),
           exo('Développé Haltères Assis', 'ÉPAULES', 3, 8, 12, 120, 'Assis sur une chaise, dos droit.'),
           exo('Pompes (Poids du corps)', 'PECTORAUX', 3, 8, 20, 90, 'Trop dur ? Mains sur une table.', true),
-          exo('Step Up (Haltères)', 'JAMBES', 2, 10, 12, 90, 'Sur une marche ou une chaise solide. Compte par jambe.'),
+          // 29 novembre 2026 (audit du coach) : 4,5 séries de dos par semaine contre 9 de pectoraux ; un tirage de plus, à la même place
+          exo('Inverted Row', 'DOS', 3, 6, 12, 90, 'Sous une table solide ou une barre basse : corps gainé, poitrine vers le bord.', true),
           exo('Curl Marteau (Hammer)', 'BICEPS', 2, 10, 12, 90),
           exo('Extension Haltère Nuque (2 mains)', 'TRICEPS', 2, 10, 12, 90),
           exo('Relevé de jambes (Sol)', 'ABDOS', 2, 10, 15, 90, undefined, true),
@@ -1464,7 +1466,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'muscle',
     materiel: 'salle',
     joursParSemaine: 4,
-    dureeMin: 65,
+    dureeMin: 60,
     semaines: 12,
     principes: [
       'Sans manger plus que tu ne dépenses, tu ne prendras pas de poids. Vise environ 10 à 20 % de plus que ton entretien, soit souvent 350 à 500 kcal par jour.',
@@ -1667,7 +1669,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'muscle',
     materiel: 'salle',
     joursParSemaine: 4,
-    dureeMin: 65,
+    dureeMin: 50,
     semaines: 8,
     principes: [
       'Les pectoraux reçoivent environ 17 séries par semaine, réparties sur deux séances : chez les pratiquants entraînés, la zone utile est de 12 à 20 séries par muscle.',
@@ -1742,7 +1744,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'forme',
     materiel: 'salle',
     joursParSemaine: 4,
-    dureeMin: 50,
+    dureeMin: 40,
     semaines: 12,
     principes: [
       'Fessiers : le hip thrust et le squat profond les font grossir autant l’un que l’autre. Le squat fait aussi grossir les cuisses : si tu veux surtout les fessiers, le hip thrust est ton exercice principal.',
@@ -2115,7 +2117,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
     objectif: 'muscle',
     materiel: 'maison',
     joursParSemaine: 3,
-    dureeMin: 45,
+    dureeMin: 50,
     semaines: 8,
     principes: [
       'Il te faut une barre de traction et des barres parallèles, au parc ou chez toi.',
