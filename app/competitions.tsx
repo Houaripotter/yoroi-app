@@ -34,9 +34,12 @@ import { Icon } from '@/components/yoroi/v2/seances/Icon';
 import { BackButton, BigButton, SectionTitle, tap } from '@/components/yoroi/v2/seances/ui';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { P, blancA } from '@/components/yoroi/livePalette';
-import { traduire } from '@/lib/i18n/tr';
+import { LOCALE, traduire } from '@/lib/i18n/tr';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { LIBELLE_PHASE, campPossible, phaseDuCamp, poidsDeForme, semaineDuCamp } from '@/lib/v2/programmes/camp';
+import { PROGRAMME_CHANGED_EVENT, chargerProgrammeActif, demarrerProgramme } from '@/lib/v2/programmes/suivi';
+import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 
 const SCENE = require('@/assets/avatars/app/monde/scenes/bataille.webp');
 
@@ -51,6 +54,14 @@ export default function CompetitionsScreen() {
   const [extras, setExtras] = useState<Record<string, CompetitionExtra>>({});
   const [withCombats, setWithCombats] = useState<Set<number>>(new Set());
   const [loaded, setLoaded] = useState(false);
+  // 29 novembre 2026 : ton programme en cours, pour savoir si un camp de combat prépare déjà ce combat (camp.ts)
+  const [actif, setActif] = useState<ProgrammeActif | null>(null);
+  useEffect(() => {
+    const lire = () => void chargerProgrammeActif().then(setActif).catch(() => setActif(null));
+    lire();
+    const sub = DeviceEventEmitter.addListener(PROGRAMME_CHANGED_EVENT, lire);
+    return () => sub.remove();
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -89,6 +100,26 @@ export default function CompetitionsScreen() {
   const sport = next?.sport || mainSportOf(trainings) || past[0]?.sport || 'jjb';
   const nextDays = next ? calculateDaysUntil(next.date) : 0;
   const gap = next?.poids_max && next.poids_max < 900 && lastWeight ? lastWeight.weight - next.poids_max : null;
+  // 29 novembre 2026 : le camp de combat de ce combat, et le rythme de perte de poids qu'il demande
+  const campDeCe = !!next && actif?.id === 'camp-combat-8sem' && actif.camp?.date === next.date.slice(0, 10);
+  const semaineCamp = next ? semaineDuCamp(next.date.slice(0, 10), today) : 0;
+  const rythme = next && gap !== null && gap > 0 && lastWeight ? poidsDeForme({ poidsKg: lastWeight.weight, poidsMaxKg: next.poids_max!, joursRestants: nextDays }) : null;
+  const lancerCamp = () => {
+    if (!next) return;
+    tap();
+    const partir = async () => {
+      await demarrerProgramme('camp-combat-8sem', undefined, null, null, null, {
+        camp: { date: next.date.slice(0, 10), nom: next.nom, competitionId: next.id, ...(next.poids_max && next.poids_max < 900 ? { poidsMax: next.poids_max } : {}) },
+      });
+      router.push({ pathname: '/programmes/[id]' as any, params: { id: 'camp-combat-8sem' } });
+    };
+    if (actif && actif.id !== 'camp-combat-8sem') {
+      appAlert(traduire('Préparer ce combat'), traduire('Le camp de combat remplace ton programme en cours. Tes séances et tes progrès restent enregistrés.'), [
+        { text: traduire('Annuler'), style: 'cancel' },
+        { text: traduire('Commencer le camp'), onPress: () => void partir() },
+      ]);
+    } else void partir();
+  };
 
   const go = (x: Competition) => {
     tap();
@@ -208,6 +239,27 @@ export default function CompetitionsScreen() {
               </>
             )}
           </Pressable>
+
+          {next && (campDeCe || campPossible({ nom: next.nom, date: next.date.slice(0, 10) }, today)) ? (
+            <Pressable
+              onPress={campDeCe ? () => { tap(); router.push({ pathname: '/programmes/[id]' as any, params: { id: 'camp-combat-8sem' } }); } : lancerCamp}
+              accessibilityRole="button"
+              accessibilityLabel={campDeCe ? traduire('Ton camp de combat, semaine {0} sur 8', semaineCamp) : traduire('Préparer ce combat avec un camp de 8 semaines')}
+              style={({ pressed }) => ({ borderRadius: 22, backgroundColor: pressed ? P.white : blancA(0.92), borderWidth: 1, borderColor: c.divider, padding: 16, gap: 6 })}
+            >
+              <Ink size={13} weight="bold" color={c.textSecondary}>{traduire('Camp de combat')}</Ink>
+              <Ink size={17} weight="black">{campDeCe ? traduire('Semaine {0} sur 8', semaineCamp) : traduire('Prépare ce combat en 8 semaines')}</Ink>
+              <Ink size={13} weight="bold" color={c.textSecondary}>
+                {campDeCe ? traduire(LIBELLE_PHASE[phaseDuCamp(semaineCamp)]) : traduire('Force, cardio au format de tes rounds, puis deux semaines d’affûtage pour arriver frais.')}
+              </Ink>
+              {rythme ? (
+                <Ink size={13} weight="bold" color={rythme.verdict === 'trop_rapide' ? c.danger : c.textSecondary}>
+                  {traduire('{0} kg à perdre, environ {1} % de ton poids par semaine.', formatKg(rythme.aPerdreKg), rythme.pctParSemaine.toLocaleString(LOCALE))} {traduire(rythme.texte)}
+                </Ink>
+              ) : null}
+              <Ink size={13.5} weight="extraBold" color={c.accentText} style={{ marginTop: 2 }}>{campDeCe ? traduire('Voir mon camp') : traduire('Commencer le camp')}</Ink>
+            </Pressable>
+          ) : null}
 
           <BigButton label={traduire("Ajouter une compétition")} icon="plus" onPress={() => router.push('/add-competition' as any)} />
 

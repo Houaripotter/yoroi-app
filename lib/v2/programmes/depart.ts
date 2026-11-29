@@ -20,6 +20,7 @@ import { programmeParId } from './catalogue';
 import { MODULES_OBJECTIF, PRIORITE_BASE, conseillerProgramme } from './choix';
 import type { ConseilMulti, ObjectifChoix, Reponses } from './choix';
 import { joursValides } from './coach';
+import { campPossible } from './camp';
 import { moduleUtile, normaliserModules } from './modules';
 import type { ModuleId } from './modules';
 import { joursConseilles } from './suivi';
@@ -64,6 +65,14 @@ export const AUTRES_SPORTS: { key: AutreSport; label: string }[] = [
   { key: 'autre', label: 'Un autre sport' },
 ];
 
+/** 29 novembre 2026 : tes séances de club par semaine, quand ton autre sport est un sport de combat */
+export type ClubSemaine = 'peu' | 'moyen' | 'beaucoup';
+export const CLUB_SEMAINE: { key: ClubSemaine; label: string }[] = [
+  { key: 'peu', label: '1 ou 2 par semaine' },
+  { key: 'moyen', label: '3 ou 4 par semaine' },
+  { key: 'beaucoup', label: '5 ou plus' },
+];
+
 export type ReponsesDepart = {
   objectifs: ObjectifChoix[];
   /** absent : « Je n'y connais rien » (débutant) */
@@ -73,6 +82,10 @@ export type ReponsesDepart = {
   temps?: TempsSeance;
   sport?: AutreSport;
   lieu: Materiel;
+  /** 29 novembre 2026 : tes séances de club par semaine (sport de combat) */
+  club?: ClubSemaine;
+  /** 29 novembre 2026 : la compétition à préparer (camp de combat, camp.ts) */
+  combat?: { date: string; nom: string } | null;
 };
 
 export type ConseilDepart = ConseilMulti & {
@@ -80,11 +93,16 @@ export type ConseilDepart = ConseilMulti & {
   jours: number[];
   /** le programme dure plus que ton temps, rien de plus court ne convient : la séance express est là */
   dureeTropLongue: boolean;
-  /** le programme a changé pour ton temps ou pour ton sport */
-  change?: 'temps' | 'sport';
+  /** le programme a changé pour ton temps, pour ton sport ou pour ton combat */
+  change?: 'temps' | 'sport' | 'combat';
   /** une règle du programme qui parle de ton sport (match, club), à montrer telle quelle */
   principeSport?: string;
 };
+
+/** 29 novembre 2026 : le plus de séances de salle conseillé à côté du club (la récupération compte autant que l'effort) */
+export function salleMaxAvecClub(club: ClubSemaine | undefined): number | null {
+  return club === 'beaucoup' ? 2 : club === 'moyen' ? 3 : null;
+}
 
 /** Ton sport à côté devient un objectif de plus */
 export function objectifsAvecSport(objectifs: readonly ObjectifChoix[], sport?: AutreSport): ObjectifChoix[] {
@@ -131,6 +149,13 @@ export function conseilDepart(r: ReponsesDepart): ConseilDepart {
     change = 'sport';
   }
 
+  // 1 bis. 29 novembre 2026 : un combat à préparer, au moins 14 jours avant : le camp de combat (camp.ts)
+  const camp = programmeParId('camp-combat-8sem');
+  if (r.sport === 'combat' && r.combat && camp && niveau !== 'debutant' && r.lieu === 'salle' && campPossible({ nom: r.combat.nom, date: r.combat.date }, jourIso())) {
+    remplacer(camp, 'Ton combat arrive : huit semaines comptées à rebours, avec deux semaines d’affûtage pour arriver frais.');
+    change = 'combat';
+  }
+
   // 2. ton temps par séance
   let p = programmeParId(conseil.id);
   let dureeTropLongue = false;
@@ -156,12 +181,20 @@ export function conseilDepart(r: ReponsesDepart): ConseilDepart {
   // 3. 29 novembre 2026 (audit du coach) : tu débutes et tu as un club de combat. Deux séances de salle suffisent au
   // début : sans jour choisi, le programme passe sur 2 jours (ses séances s'enchaînent dans l'ordre, conseilJours)
   const debutantClub = r.sport === 'combat' && niveau === 'debutant' && !!p && p.joursParSemaine > 2 && (!choisis || choisis.length > 2);
+  // 4. 29 novembre 2026 : beaucoup de club, moins de salle (3 ou 4 séances de club : 3 au plus ; 5 ou plus : 2 au plus)
+  const max = r.sport === 'combat' ? salleMaxAvecClub(r.club) : null;
+  const tropDeSalle = !debutantClub && max !== null && !!p && p.joursParSemaine > max && (!choisis || choisis.length > max);
   const principeSport = debutantClub
     ? 'Avec ton club, deux séances de salle suffisent au début.'
-    : sportJambes && p ? p.principes.find((x) => /match|club/i.test(x)) : undefined;
+    : tropDeSalle
+      ? max === 2
+        ? 'Avec 5 séances de club ou plus, deux séances de salle suffisent : la récupération compte autant que l’effort.'
+        : 'Avec 3 ou 4 séances de club, trois séances de salle au plus : la récupération compte autant que l’effort.'
+      : sportJambes && p ? p.principes.find((x) => /match|club/i.test(x)) : undefined;
+  const joursAuto = debutantClub ? 2 : tropDeSalle ? max! : p?.joursParSemaine ?? 3;
   return {
     ...conseil,
-    jours: choisis ?? (p ? joursConseilles(debutantClub ? 2 : p.joursParSemaine) : joursConseilles(3)),
+    jours: choisis ?? joursConseilles(joursAuto),
     dureeTropLongue,
     ...(change ? { change } : {}),
     ...(principeSport ? { principeSport } : {}),
@@ -292,4 +325,8 @@ export function propositionsDepart(r: ReponsesDepart, conseil: ConseilDepart, ma
     });
   }
   return out;
+}
+
+function jourIso(d = new Date()): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }

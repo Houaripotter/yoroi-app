@@ -69,11 +69,14 @@ import { etapesPreselection, joursLePlusProche, joursProposes, lieuDuMateriel, m
 import type { EtapePre, Envies, QuestionPre } from '@/lib/v2/programmes/preselection';
 import { DEBUTANT, OBJECTIFS_CHOIX } from '@/lib/v2/programmes/choix';
 import type { ObjectifChoix } from '@/lib/v2/programmes/choix';
-import { AUTRES_SPORTS, TEMPS_SEANCE, conseilDepart, ecrireDepart, lireDepart, objectifsAvecSport, propositionsDepart } from '@/lib/v2/programmes/depart';
+import { AUTRES_SPORTS, CLUB_SEMAINE, TEMPS_SEANCE, conseilDepart, ecrireDepart, lireDepart, objectifsAvecSport, propositionsDepart } from '@/lib/v2/programmes/depart';
 import { etapesConnues, lireProfilCoach } from '@/lib/v2/programmes/profilCoach';
 import type { ProfilCoach } from '@/lib/v2/programmes/profilCoach';
 import { joursTexte } from '@/components/yoroi/v2/espace/JoursPicker';
-import type { AutreSport, Proposition, TempsSeance } from '@/lib/v2/programmes/depart';
+import type { AutreSport, ClubSemaine, Proposition, TempsSeance } from '@/lib/v2/programmes/depart';
+import { campPossible, joursAvant, prochaineCompetition } from '@/lib/v2/programmes/camp';
+import type { CompetitionVue } from '@/lib/v2/programmes/camp';
+import { getCompetitions } from '@/lib/fighterModeService';
 import { aDesJoursMarche } from '@/lib/v2/programmes/finSeance';
 import { ReglagesFin } from '@/components/yoroi/v2/programmes/ReglagesFin';
 import type { DetailsFin } from '@/components/yoroi/v2/programmes/ReglagesFin';
@@ -156,6 +159,25 @@ export default function CoachDepart() {
   const [jours, setJours] = useState<number[]>([]);
   const [temps, setTemps] = useState<TempsSeance>(60);
   const [sport, setSport] = useState<AutreSport>('non');
+  // 29 novembre 2026 : tes séances de club, et ta prochaine compétition à préparer (camp de combat, camp.ts)
+  const [club, setClub] = useState<ClubSemaine | undefined>(undefined);
+  const [compet, setCompet] = useState<CompetitionVue | null>(null);
+  const [preparer, setPreparer] = useState(false);
+  useEffect(() => {
+    let vivant = true;
+    void getCompetitions()
+      .then((l) => {
+        if (!vivant) return;
+        const d = new Date();
+        const auj = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const c = prochaineCompetition((l ?? []).map((x) => ({ id: x.id, nom: x.nom, date: String(x.date).slice(0, 10), sport: x.sport, poids_max: x.poids_max, statut: x.statut === 'a_venir' ? 'a_venir' : 'termine' })), auj);
+        setCompet(c && campPossible(c, auj) ? c : null);
+      })
+      .catch(() => {});
+    return () => {
+      vivant = false;
+    };
+  }, []);
   const [lieu, setLieu] = useState<Materiel>('salle');
   const [groupe, setGroupe] = useState(GROUPES_PROGRAMMES[0].id);
   const [choisi, setChoisi] = useState<string | null>(null);
@@ -214,8 +236,11 @@ export default function CoachDepart() {
   // 27 octobre 2026 : le Guide demande ton expérience (guide.ts) ; sans réponse (chemin liste), comme avant
   const debuter = experience ? niveauDuGuide(experience).debuter : objectifs.includes('debuter');
   const reponses = useMemo(
-    () => (experience ? reponsesDuGuide({ experience, objectifs, jours, temps, sport, lieu }) : { objectifs, niveau: debuter ? undefined : niveau, jours, temps, sport, lieu }),
-    [experience, objectifs, niveau, debuter, jours, temps, sport, lieu],
+    () => {
+      const base = experience ? reponsesDuGuide({ experience, objectifs, jours, temps, sport, lieu }) : { objectifs, niveau: debuter ? undefined : niveau, jours, temps, sport, lieu };
+      return { ...base, ...(sport === 'combat' && club ? { club } : {}), ...(sport === 'combat' && preparer && compet ? { combat: { date: compet.date, nom: compet.nom } } : {}) };
+    },
+    [experience, objectifs, niveau, debuter, jours, temps, sport, lieu, club, preparer, compet],
   );
   // aussi sans objectif : l'encart « Ton programme pour l'instant » suit chaque réponse
   const conseil = useMemo(() => (reponses.objectifs.length || experience ? conseilDepart(reponses) : null), [reponses, experience]);
@@ -427,7 +452,7 @@ export default function CoachDepart() {
     if (!prog) return;
     const go = async () => {
       await garderMateriel();
-      const a = await demarrerProgramme(prog.id, joursEff, { choix: 'rien', minutes, ...details, ...(sansMarche ? { sansMarche: true } : {}) }, modules.filter((m) => possibles.some((x) => x.id === m)), planRes, { ...(chemin === 'quiz' ? { douleurs: regionsGuide } : {}), semaine: semaineRes, duree: dureeRes });
+      const a = await demarrerProgramme(prog.id, joursEff, { choix: 'rien', minutes, ...details, ...(sansMarche ? { sansMarche: true } : {}) }, modules.filter((m) => possibles.some((x) => x.id === m)), planRes, { ...(chemin === 'quiz' ? { douleurs: regionsGuide } : {}), semaine: semaineRes, duree: dureeRes, ...(prog.id === 'camp-combat-8sem' && preparer && compet ? { camp: { date: compet.date, nom: compet.nom, ...(typeof compet.id === 'number' ? { competitionId: compet.id } : {}), ...(compet.poids_max && compet.poids_max < 900 ? { poidsMax: compet.poids_max } : {}) } } : {}) });
       if (!a) return;
       await ecrireDepart('fait');
       sortir('coach');
@@ -659,6 +684,26 @@ export default function CoachDepart() {
         {AUTRES_SPORTS.map((s, k) => (
           <CarteChoix key={s.key} role="radio" icone={ICONE_SPORT[s.key] ?? 'medal'} teinte={k} label={traduire(s.label)} on={sport === s.key} onPress={() => { tap(); setSport(s.key); }} />
         ))}
+        {/* 29 novembre 2026 : ton club et ton prochain combat, pour placer la salle autour (depart.ts, camp.ts) */}
+        {sport === 'combat' ? (
+          <>
+            <View style={{ marginTop: 6 }}><Capitales texte={traduire('Combien de séances au club ?')} couleur={pa.bleu.titre} /></View>
+            {CLUB_SEMAINE.map((x, k) => (
+              <CarteChoix key={x.key} role="radio" icone="glove" teinte={k} label={traduire(x.label)} on={club === x.key} onPress={() => { tap(); setClub(x.key); }} />
+            ))}
+            {compet ? (
+              <CarteChoix
+                role="checkbox"
+                icone="trophy"
+                teinte={2}
+                label={traduire('Préparer {0}', compet.nom)}
+                sous={traduire('Dans {0} jours : un camp de combat calé sur cette date', joursAvant(compet.date, (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })()))}
+                on={preparer}
+                onPress={() => { tap(); setPreparer((v) => !v); }}
+              />
+            ) : null}
+          </>
+        ) : null}
         {apercu}
       </View>
     );

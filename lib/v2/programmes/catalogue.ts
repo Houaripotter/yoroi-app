@@ -2246,6 +2246,77 @@ const PROGRAMMES_BRUTS: Programme[] = [
       },
     ],
   },
+  {
+    // 29 novembre 2026 (audit du coach) : le camp de combat, calé sur la date d'une compétition (camp.ts)
+    id: 'camp-combat-8sem',
+    titre: 'Camp de combat, 8 semaines',
+    accroche: 'Huit semaines calées sur la date de ton combat : force, cardio au format de tes rounds, puis deux semaines d’affûtage pour arriver frais.',
+    niveau: 'intermediaire',
+    objectif: 'combat',
+    materiel: 'salle',
+    camp: true,
+    ordreFixe: true,
+    joursParSemaine: 3,
+    dureeMin: 50,
+    semaines: 8,
+    principes: [
+      'Le camp se cale sur la date de ton combat : la semaine 8 est celle du combat.',
+      'Le club reste la priorité : la salle sert à arriver plus fort et plus frais, pas à te fatiguer.',
+      'Semaines 1 à 3 : la base. Semaines 4 à 6 : le cardio prend le format de tes rounds. Semaines 7 et 8 : l’affûtage.',
+      'Affûtage : moitié moins de séries, même charge. YOROI le fait tout seul les deux dernières semaines.',
+      'Pas de séance lourde dans les trois derniers jours avant le combat.',
+      'Ta catégorie de poids : YOROI compare ton poids au poids maximum de la compétition et te dit si le rythme est tenable.',
+      PROGRESSION,
+    ],
+    sources: ['james2016', 'slimani2017', 'davis2014', 'bosquet2007', 'helgerud2007', 'garthe2011', 'reale2017'],
+    jours: [
+      {
+        id: 'force-a',
+        titre: 'Force A',
+        muscles: ['jambes', 'dos', 'pectoraux', 'abdos'],
+        exos: [
+          exo('Box Jumps', 'EXPLOSIVITÉ', 3, 3, 5, 120, 'Saute le plus haut possible, atterris doucement. Repos complet.', true),
+          exo('Trap Bar Deadlift', 'DOS', 3, 3, 5, 180, 'Lourd et propre, la barre monte vite.'),
+          exo('Tractions (Pronation)', 'DOS', 3, 4, 8, 150, 'Trop dur ? Fais le tirage poitrine à la place.'),
+          exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 5, 8, 150),
+          exo('Pallof Press', 'ABDOS', 2, 10, 12, 90, 'Le buste ne tourne pas : tu gaines contre la rotation.'),
+        ],
+      },
+      {
+        id: 'conditionnement',
+        titre: 'Cardio du combat',
+        muscles: ['jambes'],
+        exos: [],
+        cardio: {
+          sport: 'hiit',
+          minutes: 40,
+          consigne: '10 min faciles, puis 5 rounds de 3 min dur avec 1 min de récupération. Finis par 5 min faciles.',
+          semaines: [
+            { minutes: 35, consigne: 'Base. 35 minutes faciles en continu, en course, vélo ou rameur : tu dois pouvoir parler.' },
+            { minutes: 40, consigne: 'Base. 40 minutes faciles en continu, en course, vélo ou rameur : tu dois pouvoir parler.' },
+            { minutes: 40, consigne: '10 min faciles. Puis 4 fois : 4 min dur, 3 min faciles. Finis par 5 min faciles.' },
+            { minutes: 35, consigne: 'Format des rounds. 10 min faciles, puis 5 rounds de 3 min dur avec 1 min de récupération. Finis par 5 min faciles.' },
+            { minutes: 38, consigne: 'Format des rounds. 10 min faciles, puis 6 rounds de 3 min dur avec 1 min de récupération. Finis par 5 min faciles.' },
+            { minutes: 40, consigne: 'La durée de ton combat, plus un round : par exemple 4 rounds de 5 min en MMA, ou 6 rounds de 3 min en boxe, avec 1 min de récupération. 10 min faciles avant, 5 après.' },
+            { minutes: 30, consigne: 'Affûtage. 10 min faciles, puis 4 rounds de 2 min vifs avec 2 min de récupération. Finis par 5 min faciles.' },
+            { minutes: 20, consigne: 'Semaine du combat. 15 min faciles et 4 accélérations de 15 secondes, au plus tard trois jours avant le combat.' },
+          ],
+        },
+      },
+      {
+        id: 'force-b',
+        titre: 'Force B',
+        muscles: ['jambes', 'epaules', 'dos', 'fessiers'],
+        exos: [
+          exo('Kettlebell Swings', 'CHAÎNE POST.', 3, 8, 10, 120, 'Explosif : ce sont les hanches qui lancent la kettlebell.'),
+          exo('Front Squat', 'JAMBES', 3, 3, 5, 180),
+          exo('Push Press', 'ÉPAULES', 3, 3, 5, 180, 'Les jambes lancent la barre, comme elles lancent tes coups.'),
+          exo('Rowing Haltère (One Arm)', 'DOS', 3, 6, 10, 120),
+          exo('Cou Isométrique (4 directions)', 'COU', 2, 10, 20, 90, 'Main contre la tête, tu pousses, la tête ne bouge pas. Une série dans chaque direction.', true, true),
+        ],
+      },
+    ],
+  },
 ];
 
 /**
@@ -2259,7 +2330,7 @@ export const PROGRAMMES: Programme[] = PROGRAMMES_BRUTS.map((p) =>
 );
 
 /** Ordre d'affichage : du plus simple au plus specialise */
-const ORDRE = ['debutant-fullbody-3j', 'fullbody-2j', 'fullbody-3j', 'ppl-3j', 'ppl-6j', 'ppl-ul-5j', 'pp-ul-4j', 'haut-bas-4j', 'split-5j', 'bas-du-corps-4j', 'fessiers-ventre-4j', 'pecs-priorite-4j', 'prise-de-masse-4j', 'perte-poids-4j', 'seche-4j', 'course-5km-8sem', 'course-10km-8sem', 'hyrox-4j', 'foot-prevention-2j', 'padel-raquette-2j', 'mobilite-3j', 'force-3j', 'street-workout-3j', 'combat-force-2j', 'prepa-grappling-2j', 'prepa-pieds-poings-2j', 'grip-2j', 'cou-combat-2j', 'sac-debutant-3j', 'sac-cardio-3j', 'sac-mma-3j', 'sac-hiit-4sem', 'halteres-maison-3j', 'maison-3j'];
+const ORDRE = ['debutant-fullbody-3j', 'fullbody-2j', 'fullbody-3j', 'ppl-3j', 'ppl-6j', 'ppl-ul-5j', 'pp-ul-4j', 'haut-bas-4j', 'split-5j', 'bas-du-corps-4j', 'fessiers-ventre-4j', 'pecs-priorite-4j', 'prise-de-masse-4j', 'perte-poids-4j', 'seche-4j', 'course-5km-8sem', 'course-10km-8sem', 'hyrox-4j', 'foot-prevention-2j', 'padel-raquette-2j', 'mobilite-3j', 'force-3j', 'street-workout-3j', 'combat-force-2j', 'camp-combat-8sem', 'prepa-grappling-2j', 'prepa-pieds-poings-2j', 'grip-2j', 'cou-combat-2j', 'sac-debutant-3j', 'sac-cardio-3j', 'sac-mma-3j', 'sac-hiit-4sem', 'halteres-maison-3j', 'maison-3j'];
 PROGRAMMES.sort((a, b) => (ORDRE.indexOf(a.id) + 100) % 100 - (ORDRE.indexOf(b.id) + 100) % 100);
 
 export function programmeParId(id: string | null | undefined): Programme | undefined {

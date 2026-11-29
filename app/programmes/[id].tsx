@@ -106,6 +106,8 @@ import { couverturePrevue, suggestionsSemaine } from '@/lib/v2/programmes/procha
 import type { JourPrevu } from '@/lib/v2/programmes/prochainesSeances';
 import { alternanceAffichee, seanceDeBase } from '@/lib/v2/programmes/alternance';
 import { avecAB } from '@/lib/v2/programmes/semaineLibre';
+import { compteARebours, joursAvant } from '@/lib/v2/programmes/camp';
+import { localISO } from '@/lib/v2/accueil/hydration';
 import { changerExerciceLe, enregistrerSemaine, peutGarder, semaineEffective } from '@/lib/v2/programmes/suivi';
 import type { ProgrammePerso } from '@/lib/v2/programmes/monProgramme';
 import { musclesDesExercices } from '@/lib/v2/seances/musclesExercices';
@@ -323,7 +325,10 @@ export default function ProgrammeDetail() {
   // les trois tuiles : en cours, tes chiffres ; avant de commencer, ceux du programme
   const tuiles: Tuile[] = enCours && actif
     ? [
-        { label: traduire('Semaine'), valeur: String(semaineDuProgramme(actif)), sur: semainesDuProgramme(actif, p) ? String(semainesDuProgramme(actif, p)) : undefined },
+        // 29 novembre 2026 : un camp de combat montre le compte à rebours jusqu'au combat (camp.ts)
+        actif.camp?.date && p.camp
+          ? { label: traduire('Combat'), valeur: compteARebours(actif.camp.date, localISO()), accessibilityLabel: traduire('{0} jours avant ton combat', Math.max(0, joursAvant(actif.camp.date, localISO()))) }
+          : { label: traduire('Semaine'), valeur: String(semaineDuProgramme(actif)), sur: semainesDuProgramme(actif, p) ? String(semainesDuProgramme(actif, p)) : undefined },
         { label: traduire('Séances'), valeur: String(faitsCetteSemaine(actif)), sur: String(jours.length), accessibilityLabel: traduire('{0} séances sur {1} cette semaine', faitsCetteSemaine(actif), jours.length) },
         tuileCharge(gainMoyen(progresDesCharges(p, trainings, actif.debut, actif)), pal, () => {
           if (progresY.current !== null) defilement.current?.scrollTo({ y: Math.max(0, progresY.current - insets.top - 8), animated: true });

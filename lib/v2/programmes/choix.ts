@@ -221,7 +221,7 @@ function conseillerUn(r: Reponses): Conseil {
     return {
       id: 'combat-force-2j',
       pourquoi: 'Deux séances de force à côté de ton club : assez pour progresser sans voler l’énergie de tes entraînements.',
-      autres: r.niveau === 'debutant' ? ['debutant-fullbody-3j', 'sac-debutant-3j'] : ['prepa-grappling-2j', 'prepa-pieds-poings-2j', 'grip-2j', 'cou-combat-2j', 'sac-cardio-3j', 'force-3j', 'pp-ul-4j'],
+      autres: r.niveau === 'debutant' ? ['debutant-fullbody-3j', 'sac-debutant-3j'] : ['prepa-grappling-2j', 'prepa-pieds-poings-2j', 'camp-combat-8sem', 'grip-2j', 'cou-combat-2j', 'sac-cardio-3j', 'force-3j', 'pp-ul-4j'],
     };
   }
   if (r.niveau === 'debutant') {

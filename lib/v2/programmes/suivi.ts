@@ -6,6 +6,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DeviceEventEmitter } from 'react-native';
 import { programmeParId, sportDuProgramme } from './catalogue';
+import { SEMAINES_CAMP, joursAvant, phaseDuCamp, semaineDuCamp } from './camp';
 import { familleDeSport, track, type TypeProgramme } from '@/utils/telemetry';
 import { TOUT_LE_MATERIEL } from './materiel';
 import type { Equipement } from './materiel';
@@ -95,7 +96,23 @@ export type ProgrammeActif = {
    * (« date|jourId|index » -> nom, perso.ts). Les dates passées tombent à la lecture.
    */
   changementsDates?: ChangementsDates;
+  /** 29 novembre 2026 : le combat que prépare ton camp (camp.ts) : sa date, son nom, son poids maximum */
+  camp?: CampActif;
 };
+
+export type CampActif = { date: string; nom?: string; competitionId?: number; poidsMax?: number };
+
+/** Le camp lu sans faire confiance au stockage */
+export function lireCamp(v: unknown): CampActif | undefined {
+  const c = v as CampActif;
+  if (!c || typeof c !== 'object' || typeof c.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(c.date.slice(0, 10))) return undefined;
+  return {
+    date: c.date.slice(0, 10),
+    ...(typeof c.nom === 'string' && c.nom.trim() ? { nom: c.nom.trim().slice(0, 80) } : {}),
+    ...(Number.isInteger(c.competitionId) ? { competitionId: c.competitionId } : {}),
+    ...(typeof c.poidsMax === 'number' && c.poidsMax > 0 && c.poidsMax < 400 ? { poidsMax: c.poidsMax } : {}),
+  };
+}
 
 /** Les zones du Guide, lues sans faire confiance au stockage */
 export function lireDouleurs(v: unknown): Region[] | undefined {
@@ -165,7 +182,9 @@ export async function chargerProgrammeActif(): Promise<ProgrammeActif | null> {
       return null;
     }
     // fin de seance : absente dans les anciennes versions, illisible = ignoree
-    const { fin: _f, modules: _m, plan: _p, douleurs: _d, semaine: _s, duree: _du, points: _pt, ponctuel: _pc, jusquau: _ju, changementsDates: _cd, ...reste } = brut;
+    const { fin: _f, modules: _m, plan: _p, douleurs: _d, semaine: _s, duree: _du, points: _pt, ponctuel: _pc, jusquau: _ju, changementsDates: _cd, camp: _camp, ...reste } = brut;
+    // 29 novembre 2026 : le combat préparé par ton camp, lu strictement
+    const camp = lireCamp(brut.camp);
     // 1er novembre 2026 : tes exercices changés pour une seule séance à venir, lus strictement (dates passées : tombées)
     const changementsDates = lireChangementsDates(brut.changementsDates, auj);
     const fin = lireFinSeance(brut.fin);
@@ -184,6 +203,7 @@ export async function chargerProgrammeActif(): Promise<ProgrammeActif | null> {
     // Ton programme construit : toujours la semaine que tu as construite (modifiée ou non depuis)
     const plan = planDuProgrammePerso(p) ?? planValide(p, brut.plan, fin);
     const a: ProgrammeActif = { ...reste, ...(fin ? { fin } : {}), ...(modules ? { modules } : {}), ...(douleurs ? { douleurs } : {}), ...(plan ? { plan, jours: joursDuPlan(plan) } : {}), ...(semaineUtile(semaine) ? { semaine } : {}), ...(duree !== undefined ? { duree } : {}), ...(points.length ? { points } : {}), ...(ponctuel ? { ponctuel } : {}), ...(jusquau ? { jusquau } : {}), ...(changementsDates ? { changementsDates } : {}), faits: Array.isArray(brut.faits) ? brut.faits : [], prochain: 0 };
+    if (camp) a.camp = camp;
     if (a.semaine) {
       const j = joursDeLaSemaine(a, p, new Date(), false);
       if (j.length) a.jours = j;
@@ -256,7 +276,7 @@ async function ecrire(a: ProgrammeActif | null): Promise<void> {
  * `modules` (26 octobre 2026) : la liste complete choisie au depart (Questionnaire.tsx). Donnee, elle decide aussi
  * des abdos et du cardio ; `fin` garde alors la duree du cardio et les seances de marche.
  */
-async function demarrerProgramme_(id: string, jours?: number[], fin?: FinSeance | null, modules?: readonly ModuleId[] | null, plan?: readonly number[] | null, options?: { douleurs?: readonly Region[] | null; semaine?: SemaineLibre | null; duree?: number | null; jusquau?: string | null }): Promise<ProgrammeActif | null> {
+async function demarrerProgramme_(id: string, jours?: number[], fin?: FinSeance | null, modules?: readonly ModuleId[] | null, plan?: readonly number[] | null, options?: { douleurs?: readonly Region[] | null; semaine?: SemaineLibre | null; duree?: number | null; jusquau?: string | null; camp?: CampActif | null }): Promise<ProgrammeActif | null> {
   if (estProgrammePerso(id)) await chargerProgrammesPerso();
   const p = programmeParId(id);
   if (!p) return null;
@@ -285,6 +305,8 @@ async function demarrerProgramme_(id: string, jours?: number[], fin?: FinSeance 
   const d = lireDuree(options?.duree);
   if (d !== undefined) a.duree = d;
   if (estIso(options?.jusquau)) a.jusquau = options!.jusquau!;
+  const camp = lireCamp(options?.camp);
+  if (camp && p.camp) a.camp = camp;
   a.prochain = indexGarde(p, a, 0);
   await ecrire(a);
   return a;
@@ -1013,6 +1035,8 @@ export function semaineDuProgramme(a: ProgrammeActif, aujourdhui = new Date()): 
   const t = new Date(jourLocal(aujourdhui) + 'T12:00:00');
   const jours = Math.max(0, Math.round((t.getTime() - d.getTime()) / 86400000));
   const calendrier = Math.floor(jours / 7) + 1;
+  // 29 novembre 2026 : un camp de combat se compte à rebours depuis la date du combat (camp.ts)
+  if (a.camp?.date && programmeParId(a.id)?.camp) return Math.min(SEMAINES_CAMP, semaineDuCamp(a.camp.date, jourLocal(aujourdhui)));
   // 29 novembre 2026 (audit du coach) : un plan qui avance de semaine en semaine (course, marche) avance avec tes
   // séances faites, pas avec le calendrier. Deux semaines sans courir : tu reprends là où tu t'étais arrêté, pas deux
   // semaines plus dur (une hausse trop rapide du volume de course va avec plus de blessures, nielsen2014, damsted2019)
@@ -1049,7 +1073,17 @@ export function plusJours(iso: string, n: number): string {
 
 /** Semaine legere en cours aujourd'hui */
 export function estSemaineLegere(a: ProgrammeActif, aujourdhui = new Date()): boolean {
+  if (estAffutage(a, aujourdhui)) return true;
   return !!a.legereJusquau && jourLocal(aujourdhui) <= a.legereJusquau;
+}
+
+/** 29 novembre 2026 : les deux dernières semaines d'un camp de combat, l'affûtage (camp.ts, bosquet2007) */
+export function estAffutage(a: ProgrammeActif, aujourdhui = new Date()): boolean {
+  if (!programmeParId(a.id)?.camp) return false;
+  // sans date de combat (camp commencé depuis la liste des programmes) : les semaines 7 et 8 du calendrier
+  if (!a.camp?.date) return phaseDuCamp(semaineDuProgramme(a, aujourdhui)) === 'affutage';
+  const iso = jourLocal(aujourdhui);
+  return joursAvant(a.camp.date, iso) >= 0 && phaseDuCamp(semaineDuCamp(a.camp.date, iso)) === 'affutage';
 }
 
 /**
@@ -1058,6 +1092,8 @@ export function estSemaineLegere(a: ProgrammeActif, aujourdhui = new Date()): bo
  */
 export function proposerSemaineLegere(a: ProgrammeActif, aujourdhui = new Date()): boolean {
   if (estSemaineLegere(a, aujourdhui)) return false;
+  // un camp de combat a son propre affûtage
+  if (a.camp && programmeParId(a.id)?.camp) return false;
   const derniere = (a.legeres ?? []).slice(-1)[0] ?? a.debut;
   const jours = Math.round((new Date(jourLocal(aujourdhui) + 'T12:00:00').getTime() - new Date(derniere + 'T12:00:00').getTime()) / 86400000);
   if (jours < 28) return false;

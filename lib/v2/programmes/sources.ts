@@ -1006,6 +1006,24 @@ export const SOURCES: Source[] = [
   },
   // 29 novembre 2026 (audit du coach) : titre, revue et DOI vérifiés sur PubMed avant ajout
   {
+    id: 'bosquet2007',
+    auteurs: 'Bosquet L, Montpetit J, Arvisais D, Mujika I',
+    annee: 2007,
+    titre: 'Effects of tapering on performance: a meta-analysis',
+    revue: 'Medicine and Science in Sports and Exercise 39(8):1358-1365',
+    lien: 'https://doi.org/10.1249/mss.0b013e31806010e0',
+    apport: 'Avant une compétition, deux semaines avec 41 à 60 % de volume en moins, en gardant l’intensité : c’est l’affûtage qui marche le mieux.',
+  },
+  {
+    id: 'reale2017',
+    auteurs: 'Reale R, Slater G, Burke LM',
+    annee: 2017,
+    titre: 'Acute-Weight-Loss Strategies for Combat Sports and Applications to Olympic Success',
+    revue: 'International Journal of Sports Physiology and Performance 12(2):142-151',
+    lien: 'https://doi.org/10.1123/ijspp.2016-0211',
+    apport: 'Le poids se perd surtout en gras, en amont ; la perte rapide juste avant la pesée a un coût sur la performance.',
+  },
+  {
     id: 'knowles2018',
     auteurs: 'Knowles OE, Drinkwater EJ, Urwin CS, Lamon S, Aisbett B',
     annee: 2018,

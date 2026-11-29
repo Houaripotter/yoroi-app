@@ -60,7 +60,7 @@ import { ExplicationExo } from '@/components/yoroi/v2/programmes/ExplicationExo'
 import { AideBarre } from '@/components/yoroi/v2/seance/AideBarre';
 import { proposer, proposerLegere, proposerLibre, seancesDeLExo } from '@/lib/v2/programmes/progression';
 import { seriesEchauffement } from '@/lib/v2/programmes/echauffement';
-import { chargerMachines, chargerMateriel, chargerProgrammeActif, estSemaineLegere, marquerJourFait, plusJours } from '@/lib/v2/programmes/suivi';
+import { chargerMachines, chargerMateriel, chargerProgrammeActif, estAffutage, estSemaineLegere, marquerJourFait, plusJours } from '@/lib/v2/programmes/suivi';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import { seanceExpress } from '@/lib/v2/programmes/express';
 import { lireZones, seanceZones, titreZones } from '@/lib/v2/programmes/zones';
@@ -389,7 +389,7 @@ export default function SeanceMuscu() {
             });
             // 1er novembre 2026, soir : la vraie version de la seance, « Push B », quand tes seances alternent (alternance.ts)
             const titreJour = avecVersion(traduire(jour.titre), jourDuProg);
-            if (!label) label = !prog ? jour.titre : express > 0 ? traduire('{0}, express {1} min', titreJour, express) : allegee ? traduire('{0}, séance allégée', titreJour) : legere ? traduire('{0}, semaine légère', titreJour) : `${traduire(prog.titre)}, ${titreJour}`;
+            if (!label) label = !prog ? jour.titre : express > 0 ? traduire('{0}, express {1} min', titreJour, express) : allegee ? traduire('{0}, séance allégée', titreJour) : legere && actif && estAffutage(actif) ? traduire('{0}, affûtage', titreJour) : legere ? traduire('{0}, semaine légère', titreJour) : `${traduire(prog.titre)}, ${titreJour}`;
             if (prog) programme = { id: prog.id, jourId: jour.id };
             // 30 octobre 2026 (J) : le cardio de fin de seance, un vrai exercice en dernier, apres les abdos
             if (jour.finCardio) exercises = [...exercises, exoCardio(jour.finCardio.minutes, nomCardioFin((await chargerEcartes().catch(() => [])).map((x) => x.nom)))];

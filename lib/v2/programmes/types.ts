@@ -112,6 +112,11 @@ export type Programme = {
   semaineLibre?: SemaineLibre;
   /** 28 octobre 2026 : sans fin, la semaine se répète (« semaine 14 », jamais « sur 8 ») */
   sansFin?: boolean;
+  /**
+   * 29 novembre 2026 : camp de combat (camp.ts). Le programme se cale sur la date d'une compétition : ses semaines
+   * suivent le calendrier jusqu'au combat, et les deux dernières sont plus légères (affûtage, bosquet2007).
+   */
+  camp?: boolean;
 };
 
 export type Source = {
