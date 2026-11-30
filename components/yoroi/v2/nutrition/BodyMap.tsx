@@ -8,7 +8,7 @@ import Svg, { Circle, Ellipse, G, Path } from 'react-native-svg';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { BODY_ZONES_BACK, BODY_ZONES_FRONT } from '@/constants/bodyZones';
 import type { BodyZone } from '@/constants/bodyZones';
-import { painColor, painWord } from '@/lib/v2/nutrition/formulas';
+import { carteDuChiffre, painColor, painWord } from '@/lib/v2/nutrition/formulas';
 import { P, tap } from './ui';
 import { traduire, LOCALE } from '@/lib/i18n/tr';
 
@@ -130,6 +130,80 @@ export function PainScale({ value, onChange }: { value: number | null; onChange:
           </View>
         ))}
       </View>
+    </View>
+  );
+}
+
+/**
+ * 30 novembre 2026 (Houari choisit la maquette C) : la douleur se choisit par ce qu'elle t'empêche de faire.
+ * Chaque carte couvre deux crans (1 et 2, 3 et 4...) ; une fois la carte choisie, deux pastilles affinent le chiffre.
+ * Repères de fonction, proches des échelles douleur et activité utilisées en kiné, sans prétention de diagnostic.
+ */
+function cartesDouleur(): { haut: number; titre: string; detail: string }[] {
+  return [
+    { haut: 0, titre: traduire('Rien'), detail: traduire('Je m’entraîne normalement') },
+    { haut: 2, titre: traduire('Je la sens un peu'), detail: traduire('Elle ne me gêne pas') },
+    { haut: 4, titre: traduire('Elle me gêne'), detail: traduire('J’adapte certains gestes') },
+    { haut: 6, titre: traduire('Elle me freine'), detail: traduire('J’évite des exercices') },
+    { haut: 8, titre: traduire('Elle m’arrête'), detail: traduire('Je ne peux pas m’entraîner') },
+    { haut: 10, titre: traduire('Insupportable'), detail: traduire('Même au repos') },
+  ];
+}
+
+
+export function PainCartes({ value, onChange }: { value: number | null; onChange: (v: number) => void }) {
+  const choisie = value === null ? null : carteDuChiffre(value);
+  return (
+    <View style={{ gap: 8 }}>
+      {cartesDouleur().map((k) => {
+        const on = choisie === k.haut;
+        const col = painColor(k.haut);
+        return (
+          <View key={k.haut}>
+            <Pressable
+              onPress={() => {
+                tap();
+                onChange(k.haut);
+              }}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={traduire('{0}, {1}, douleur {2} sur 10', k.titre, k.detail, k.haut)}
+              style={{ minHeight: 60, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: on ? 2.5 : 1, borderColor: on ? col : P.line, backgroundColor: on ? `${col}14` : 'transparent' }}
+            >
+              <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: col, alignItems: 'center', justifyContent: 'center' }}>
+                <Ink size={17} weight="black" color="#FFFFFF">{String(on && value !== null ? value : k.haut)}</Ink>
+              </View>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Ink size={15} weight="black" color={P.ink}>{k.titre}</Ink>
+                <Ink size={13} weight="bold" color={P.ink2}>{k.detail}</Ink>
+              </View>
+            </Pressable>
+            {on && k.haut > 0 ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8, marginLeft: 66 }}>
+                <Ink size={12} weight="bold" color={P.ink2}>{traduire('Plutôt')}</Ink>
+                {[k.haut - 1, k.haut].map((n) => {
+                  const sel = value === n;
+                  return (
+                    <Pressable
+                      key={n}
+                      onPress={() => {
+                        tap();
+                        onChange(n);
+                      }}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: sel }}
+                      accessibilityLabel={traduire('Douleur {0} sur 10, {1}', n, painWord(n).toLowerCase())}
+                      style={{ minWidth: 48, minHeight: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: sel ? 2 : 1, borderColor: sel ? col : P.line, backgroundColor: sel ? col : 'transparent' }}
+                    >
+                      <Ink size={15} weight="black" color={sel ? '#FFFFFF' : P.ink}>{String(n)}</Ink>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            ) : null}
+          </View>
+        );
+      })}
     </View>
   );
 }

@@ -11,7 +11,7 @@ import { BigButton, Card, Enter, Press, RoundButton, tap } from '@/components/yo
 import { DetailScreen, EmptyState } from '@/components/yoroi/v2/ornements/screens';
 import { Badge, Bullet, H2, IconDot, KV, NIcon, Notice, P, TextField } from '@/components/yoroi/v2/nutrition/ui';
 import type { NIconName } from '@/components/yoroi/v2/nutrition/ui';
-import { BodyMap, PainScale, sentenceCase } from '@/components/yoroi/v2/nutrition/BodyMap';
+import { BodyMap, PainCartes, sentenceCase } from '@/components/yoroi/v2/nutrition/BodyMap';
 import { InkLineChart } from '@/components/yoroi/v2/progres/InkLineChart';
 import { CHART_COLORS } from '@/components/yoroi/v2/charts/core';
 import { cancelSlot, deleteInjury, getEvaHistory, getInjuryById, getWeeklyPlan } from '@/lib/database';
@@ -320,7 +320,7 @@ export default function InjuryDetailScreen() {
         <Enter i={3}>
           <H2 sub={traduire("Comment ça va aujourd’hui ?")}>{traduire("Mettre à jour ta douleur")}</H2>
           <Card style={{ marginTop: 10, gap: 14 }}>
-            <PainScale value={newEva} onChange={setNewEva} />
+            <PainCartes value={newEva} onChange={setNewEva} />
             <TextField value={evaNote} onChange={setEvaNote} placeholder={traduire("Note (facultatif)")} multiline />
             {newEva !== null && newEva !== injury.eva_score ? <BigButton label={traduire("Enregistrer {0} sur 10", newEva)} onPress={updateEva} icon="check" /> : null}
           </Card>

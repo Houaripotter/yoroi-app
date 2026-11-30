@@ -400,6 +400,12 @@ export function painColor(v: number): string {
   return '#B0282E';
 }
 
+/** Échelle de douleur en cartes (BodyMap.tsx, PainCartes) : la carte d'un chiffre : 0 seul, puis 1 et 2, 3 et 4... */
+export function carteDuChiffre(v: number): number {
+  if (v <= 0) return 0;
+  return Math.min(10, Math.ceil(v / 2) * 2);
+}
+
 export function painWord(v: number): string {
   if (v === 0) return traduire('Aucune douleur');
   if (v <= 2) return traduire('Douleur légère');

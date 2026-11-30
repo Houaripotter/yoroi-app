@@ -11,7 +11,7 @@ import { BigButton, Card, Enter, Press, tap } from '@/components/yoroi/v2/accuei
 import { DetailScreen } from '@/components/yoroi/v2/ornements/screens';
 import { Bullet, Chip, H2, NIcon, Notice, P, Stepper, TextField } from '@/components/yoroi/v2/nutrition/ui';
 import type { NIconName } from '@/components/yoroi/v2/nutrition/ui';
-import { BodyMap, PainScale, sentenceCase } from '@/components/yoroi/v2/nutrition/BodyMap';
+import { BodyMap, PainCartes, sentenceCase } from '@/components/yoroi/v2/nutrition/BodyMap';
 import { INJURY_CAUSES, PAIN_TYPES } from '@/constants/bodyZones';
 import type { InjuryCause, PainType } from '@/constants/bodyZones';
 import { checkZoneRecurrence, createInjury } from '@/lib/infirmaryService';
@@ -132,9 +132,9 @@ export default function InjuryEvaluationScreen() {
         </Enter>
 
         <Enter i={1}>
-          <H2 sub={traduire("De 0, aucune douleur, à 10, la pire imaginable")}>{traduire("Échelle de douleur")}</H2>
+          <H2 sub={traduire("Choisis ce qui te ressemble le plus aujourd’hui")}>{traduire("Ce que tu ressens")}</H2>
           <Card style={{ marginTop: 10 }}>
-            <PainScale value={eva} onChange={setEva} />
+            <PainCartes value={eva} onChange={setEva} />
           </Card>
         </Enter>
 
