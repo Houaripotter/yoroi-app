@@ -236,7 +236,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         exos: [
           exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 8, 12, 120),
           exo('Développé Haltères Assis', 'ÉPAULES', 3, 8, 12, 120),
-          exo('Chest Press (Machine)', 'PECTORAUX', 3, 10, 12, 90),
+          exo('Chest Press (Machine)', 'PECTORAUX', 3, 10, 12, 120),
           exo('Élévations Latérales (Machine)', 'ÉPAULES', 3, 12, 15, 90),
           exo('Écartés à la Poulie Haute', 'PECTORAUX', 3, 12, 15, 90),
           exo('Extension Triceps Poulie (Corde)', 'TRICEPS', 3, 10, 15, 90),
@@ -250,7 +250,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         exos: [
           exo('Tirage Poitrine (Lat Pulldown)', 'DOS', 3, 10, 12, 120),
           exo('Tirage Horizontal (Seated Row)', 'DOS', 3, 10, 12, 120),
-          exo('Rowing Haltère (One Arm)', 'DOS', 3, 8, 12, 90),
+          exo('Rowing Haltère (One Arm)', 'DOS', 3, 8, 12, 120),
           exo('Oiseau Machine (Reverse Pec Deck)', 'ÉPAULES', 3, 12, 15, 90),
           exo('Curl Marteau (Hammer)', 'BICEPS', 3, 10, 12, 90),
           exo('Curl Poulie Basse', 'BICEPS', 2, 12, 15, 90),
@@ -413,7 +413,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         exos: [
           exo('Tirage Poitrine (Lat Pulldown)', 'DOS', 4, 8, 12, 120),
           exo('Tirage Horizontal (Seated Row)', 'DOS', 3, 10, 12, 120),
-          exo('Rowing Haltère (One Arm)', 'DOS', 3, 8, 12, 90),
+          exo('Rowing Haltère (One Arm)', 'DOS', 3, 8, 12, 120),
           exo('Oiseau Machine (Reverse Pec Deck)', 'ÉPAULES', 3, 12, 15, 90),
           exo('Curl Incliné (Haltères)', 'BICEPS', 3, 10, 12, 90),
           exo('Curl Poulie Basse', 'BICEPS', 2, 12, 15, 90),
@@ -660,7 +660,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         muscles: ['pectoraux', 'jambes', 'dos', 'fessiers', 'abdos'],
         exos: [
           exo('Pompes (Poids du corps)', 'PECTORAUX', 3, 8, 20, 90, 'Trop dur ? Mains sur une table.', true),
-          exo('Squat Bulgare', 'JAMBES', 3, 8, 15, 90, 'Pied arrière sur une chaise. Compte par jambe.', true),
+          exo('Squat Bulgare', 'JAMBES', 3, 8, 15, 120, 'Pied arrière sur une chaise. Compte par jambe.', true),
           exo('Inverted Row', 'DOS', 3, 6, 12, 90, 'Sous une table solide, tire ta poitrine vers le bord.', true),
           exo('Hip Thrust (Poids Corps)', 'FESSIERS', 3, 12, 20, 90, undefined, true),
           exo('Dead Bug', 'ABDOS', 3, 8, 12, 90, undefined, true),
@@ -819,7 +819,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         titre: 'Séance A',
         muscles: ['jambes', 'pectoraux', 'dos', 'abdos'],
         exos: [
-          exo('Squat Barre Libre', 'JAMBES', 3, 3, 5, 180),
+          exo('Squat Barre Libre', 'JAMBES', 3, 3, 5, 240),
           exo('Développé Couché (Barre)', 'PECTORAUX', 3, 3, 5, 180),
           exo('Rowing Barre (Bent Over)', 'DOS', 3, 5, 8, 150),
           exo('Face Pull', 'DOS', 2, 12, 15, 90),
@@ -831,7 +831,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         titre: 'Séance B',
         muscles: ['dos', 'epaules', 'jambes', 'abdos'],
         exos: [
-          exo('Deadlift (Soulevé de terre)', 'DOS', 3, 3, 5, 180, 'Barre contre les tibias, dos plat, pousse le sol avec les jambes.'),
+          exo('Deadlift (Soulevé de terre)', 'DOS', 3, 3, 5, 240, 'Barre contre les tibias, dos plat, pousse le sol avec les jambes.'),
           exo('Développé Militaire (Barre)', 'ÉPAULES', 3, 3, 5, 180),
           exo('Tractions (Pronation)', 'DOS', 3, 5, 8, 150, 'Facile ? Ajoute du poids avec une ceinture.'),
           exo('Split Squat', 'JAMBES', 2, 6, 10, 120, 'Compte les répétitions par jambe.'),
@@ -1767,7 +1767,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
           exo('Hip Thrust Barre', 'FESSIERS', 4, 8, 12, 120, 'Menton rentré, serre les fessiers en haut une seconde.'),
           exo('Goblet Squat', 'JAMBES', 3, 8, 12, 120, 'Descends le plus bas possible en gardant le dos droit.'),
           exo('Romanian Deadlift (Haltères)', 'ISCHIOS', 3, 8, 12, 120, 'Hanches en arrière, dos plat, haltères le long des cuisses.'),
-          exo('Tirage Poitrine (Lat Pulldown)', 'DOS', 2, 10, 12, 90),
+          exo('Tirage Poitrine (Lat Pulldown)', 'DOS', 2, 10, 12, 120),
           exo('Dead Bug', 'ABDOS', 2, 8, 12, 90, 'Bas du dos collé au sol pendant tout le mouvement.', true),
         ],
       },
@@ -1795,7 +1795,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
           exo('Squat Bulgare', 'JAMBES', 3, 8, 12, 120, 'Buste un peu penché en avant pour les fessiers. Compte par jambe.', true),
           exo('Hip Thrust Machine', 'FESSIERS', 3, 10, 12, 120),
           exo('Presse à Cuisses', 'JAMBES', 3, 10, 12, 120, 'Descends loin, genoux vers la poitrine.'),
-          exo('Développé Haltères Assis', 'ÉPAULES', 2, 10, 12, 90),
+          exo('Développé Haltères Assis', 'ÉPAULES', 2, 10, 12, 120),
           exo('Pallof Press', 'ABDOS', 2, 10, 12, 90),
         ],
       },
@@ -1842,7 +1842,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
           exo('Nordic Curl', 'ISCHIOS', 2, 5, 10, 120, 'Genoux calés, descends le plus lentement possible et amortis avec les mains. Semaine 1 : 2 séries de 5.', true),
           exo('Copenhagen Plank', 'ABDOS', 2, 15, 30, 90, 'Une série par côté. Jambe du dessus sur un banc, corps aligné. Trop dur : genou sur le banc.', true, true),
           exo('Box Jumps', 'EXPLOSIVITÉ', 3, 5, 6, 120, 'Saute sur une caisse stable, reçois toi en douceur, redescends en marchant.', true),
-          exo('Single Leg Deadlift', 'ISCHIOS', 2, 8, 10, 90, 'Sur une jambe, dos droit : l’équilibre sur une jambe fait partie du FIFA 11+.'),
+          exo('Single Leg Deadlift', 'ISCHIOS', 2, 8, 10, 120, 'Sur une jambe, dos droit : l’équilibre sur une jambe fait partie du FIFA 11+.'),
           exo('Gainage Latéral', 'ABDOS', 2, 20, 40, 90, 'Un côté puis l’autre, le corps bien aligné.', true, true),
         ],
       },
@@ -2187,8 +2187,8 @@ const PROGRAMMES_BRUTS: Programme[] = [
         titre: 'Puissance et frappe',
         muscles: ['abdos', 'jambes', 'pectoraux', 'dos', 'epaules'],
         exos: [
-          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
-          exo('Medicine Ball Chest Pass', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Contre un mur, le plus vite possible : c’est ton direct à deux mains.', true),
+          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 120, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
+          exo('Medicine Ball Chest Pass', 'EXPLOSIVITÉ', 3, 5, 5, 120, 'Contre un mur, le plus vite possible : c’est ton direct à deux mains.', true),
           exo('Front Squat', 'JAMBES', 3, 3, 5, 180),
           exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 5, 8, 150, 'Pour repousser et cadrer au sol.'),
           exo('Rowing Haltère (One Arm)', 'DOS', 3, 6, 10, 120),
@@ -2260,7 +2260,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         titre: 'Puissance, hanches et cou',
         muscles: ['jambes', 'fessiers', 'pectoraux', 'abdos'],
         exos: [
-          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
+          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 120, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
           exo('Kettlebell Swings', 'CHAÎNE POST.', 3, 8, 10, 120, 'Explosif : ce sont les hanches qui lancent la kettlebell, pas les bras.'),
           exo('Front Squat', 'JAMBES', 4, 3, 5, 180),
           exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 5, 8, 150, 'Pour repousser et cadrer au sol.'),
@@ -2299,7 +2299,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         muscles: ['jambes', 'epaules', 'dos', 'mollets', 'abdos'],
         exos: [
           exo('Box Jumps', 'EXPLOSIVITÉ', 3, 3, 5, 120, 'Saute le plus haut possible, atterris doucement.', true),
-          exo('Medicine Ball Chest Pass', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Contre un mur, le plus vite possible : c’est ton direct à deux mains. Ballon de 3 à 6 kg.', true),
+          exo('Medicine Ball Chest Pass', 'EXPLOSIVITÉ', 3, 5, 5, 120, 'Contre un mur, le plus vite possible : c’est ton direct à deux mains. Ballon de 3 à 6 kg.', true),
           exo('Trap Bar Deadlift', 'DOS', 3, 3, 5, 180),
           exo('Push Press', 'ÉPAULES', 3, 3, 5, 180, 'Les jambes lancent la barre, comme elles lancent ton direct.'),
           exo('Rowing Haltère (One Arm)', 'DOS', 3, 6, 10, 120),
@@ -2311,7 +2311,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         titre: 'Rotation et haut du corps',
         muscles: ['abdos', 'jambes', 'pectoraux', 'dos', 'epaules'],
         exos: [
-          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
+          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 120, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
           exo('Landmine Rotation', 'ABDOS', 3, 6, 8, 120, 'Pivote sur le pied arrière, comme sur un crochet. Vite et contrôlé.'),
           exo('Front Squat', 'JAMBES', 3, 4, 6, 180),
           exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 5, 8, 150),
@@ -2491,7 +2491,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         muscles: ['jambes', 'dos', 'pectoraux', 'abdos'],
         exos: [
           exo('Box Jumps', 'EXPLOSIVITÉ', 3, 3, 5, 120, 'Saute le plus haut possible, atterris doucement. Repos complet.', true),
-          exo('Medicine Ball Chest Pass', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Contre un mur, le plus vite possible : c’est ton direct à deux mains. Ballon de 3 à 6 kg.', true),
+          exo('Medicine Ball Chest Pass', 'EXPLOSIVITÉ', 3, 5, 5, 120, 'Contre un mur, le plus vite possible : c’est ton direct à deux mains. Ballon de 3 à 6 kg.', true),
           exo('Trap Bar Deadlift', 'DOS', 3, 3, 5, 180, 'Lourd et propre, la barre monte vite.'),
           exo('Tractions (Pronation)', 'DOS', 3, 4, 8, 150, 'Trop dur ? Fais le tirage poitrine à la place.'),
           exo('Développé Couché (Haltères)', 'PECTORAUX', 3, 5, 8, 150),
@@ -2524,7 +2524,7 @@ const PROGRAMMES_BRUTS: Programme[] = [
         titre: 'Force B',
         muscles: ['jambes', 'epaules', 'dos', 'fessiers'],
         exos: [
-          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 90, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
+          exo('Medicine Ball Rotational Throw', 'EXPLOSIVITÉ', 3, 5, 5, 120, 'Cinq lancers de chaque côté, la hanche lance le ballon. Ballon de 3 à 6 kg.', true),
           exo('Kettlebell Swings', 'CHAÎNE POST.', 3, 8, 10, 120, 'Explosif : ce sont les hanches qui lancent la kettlebell.'),
           exo('Front Squat', 'JAMBES', 3, 3, 5, 180),
           exo('Push Press', 'ÉPAULES', 3, 3, 5, 180, 'Les jambes lancent la barre, comme elles lancent tes coups.'),
