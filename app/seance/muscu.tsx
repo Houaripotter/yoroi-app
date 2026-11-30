@@ -111,6 +111,7 @@ import { encouragement, etatSerie, nouvelleSerie, remettreSerie, reporterSerie, 
 import { chargerMinuteurRepos, enregistrerMinuteurRepos, reposApresSerie } from '@/lib/v2/seances/minuteurRepos';
 import { objectifExo, seriesVisees, texteReps, texteSerie } from '@/lib/v2/seances/objectifExo';
 import { chargerReglages, enregistrerCran, typeReglage, CRAN_MAX } from '@/lib/v2/seances/reglagesMachine';
+import { chargerPasPile, enregistrerPasPile, pasDe, surLaPile, PAS_PILE, type PasPile } from '@/lib/v2/seances/pasPile';
 import { cranAffiche, cranAvant, indexReperes, libelleCharge, recordBattu, recordPlaquesBattuEnSeance, reperesDe, serieDerniereFois } from '@/lib/v2/seances/reperesExo';
 import { avecChoix, chargerUnites, enregistrerUnite, modeOuverture, type UnitesCharge } from '@/lib/v2/seances/plaques';
 import { exerciceEnPlaques, kgDePlaques, libelleKgParPlaque, libellePlaques, libelleSeriePlaques, motPlaques, plaquesDe, recordPlaquesBattu, serieEnMode, KG_PAR_PLAQUE_MAX, PLAQUES_MAX, type ModePlaques } from '@/lib/v2/seances/plaquesSerie';
@@ -636,6 +637,12 @@ export default function SeanceMuscu() {
 
   /* (D) le cran de la machine de la derniere fois, lu une fois a l'ouverture (lib/v2/seances/reglagesMachine.ts) */
   const [cransAvant, setCransAvant] = useState<Reglages>({});
+  // 30 novembre 2026 : le pas de la pile de la machine (pile en livres : 2,3, 4,5, 6,8 kg...), par exercice (pasPile.ts)
+  const [pasPile, setPasPile] = useState<PasPile>({});
+  const [pasPileOuvert, setPasPileOuvert] = useState(false);
+  useEffect(() => {
+    chargerPasPile().then(setPasPile, () => {});
+  }, []);
   const [reglageOuvert, setReglageOuvert] = useState<string[]>([]);
   useEffect(() => {
     chargerReglages().then(setCransAvant, () => {});
@@ -1945,7 +1952,19 @@ export default function SeanceMuscu() {
                         {current.plaques ? (
                           <Stepper layout="stack" value={s.plaques ?? 0} step={1} saut={5} max={PLAQUES_MAX} unit={traduire('plaques')} size={38} button={50} hint={motPlaques(s.plaques ?? 0)} onChange={(v) => setValue(current.id, s.id, { plaques: v, weight: kgDePlaques(v, current.plaques?.kgParPlaque) })} />
                         ) : (
-                          <Stepper layout="stack" value={saisieDepuisKg(s.weight, unite)} step={lb ? 2 : 1} fine={lb ? 1 : 0.5} saut={lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: kgDepuisSaisie(v, unite) })} />
+                          (() => {
+                            const pas = lb ? null : pasDe(pasPile, current.name);
+                            return (
+                              <>
+                                <Stepper layout="stack" value={saisieDepuisKg(s.weight, unite)} step={pas ?? (lb ? 2 : 1)} fine={pas ? undefined : lb ? 1 : 0.5} saut={pas ? pas * 4 : lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: pas ? surLaPile(kgDepuisSaisie(v, unite), pas) : kgDepuisSaisie(v, unite) })} />
+                                {!lb ? (
+                                  <Pressable onPress={() => setPasPileOuvert(true)} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'center', minHeight: 32, justifyContent: 'center', marginTop: 4 }}>
+                                    <Ink size={12} weight="extraBold" color={c.accentText}>{pas === 2.25 || pas === 4.5 ? traduire('Pile en livres, touche pour changer') : pas ? traduire('Pile de {0} en {0} kg', fmtNum(pas)) : traduire('Ta machine a d’autres chiffres ?')}</Ink>
+                                  </Pressable>
+                                ) : null}
+                              </>
+                            );
+                          })()
                         )}
                       </View>
                       <View style={{ width: 1, backgroundColor: c.divider, marginVertical: 6 }} />
@@ -2320,6 +2339,26 @@ export default function SeanceMuscu() {
       {!draft.form ? <FeuilleDebut visible={debutOuvert} debut={draft.startedAt} maintenant={Date.now()} suggestions={suggDebut.liste} lecture={suggDebut.lecture} onValider={changerDebut} onClose={() => setDebutOuvert(false)} /> : null}
       {/* 31 octobre 2026 : « Ton cardio », type, duree, ou passer (components/yoroi/v2/seance/cardio/FeuilleChoixCardio.tsx) */}
       <FeuilleChoixCardio visible={!!exoChoixCardio} depart={departCardio} onValider={validerChoixCardio} onPasser={passerCardio} onFermer={() => setChoixCardioFor(null)} />
+
+      {/* 30 novembre 2026 : le pas de la pile de la machine, garde pour cet exercice (lib/v2/seances/pasPile.ts) */}
+      <Sheet visible={pasPileOuvert && !!current} onClose={() => setPasPileOuvert(false)} title={traduire('Les chiffres de ta machine')}>
+        {current ? (
+          <View style={{ gap: 12 }}>
+            <Ink size={14} color={c.textSecondary}>{traduire('Choisis l’écart entre deux plaques de la pile. Les boutons moins et plus suivront exactement les chiffres écrits sur la machine.')}</Ink>
+            <ChoiceRow
+              options={[{ value: 0, label: traduire('Normal, 0,5 kg') }, ...PAS_PILE.map((p) => ({ value: p, label: p === 2.25 ? traduire('Pile en livres : 2,3, 4,5, 6,8 kg') : p === 4.5 ? traduire('Pile en livres : 4,5, 9, 13,5 kg') : traduire('{0} kg', fmtNum(p)) }))]}
+              columns={1}
+              value={pasDe(pasPile, current.name) ?? 0}
+              onChange={(v) => {
+                const pas = v ? Number(v) : null;
+                setPasPileOuvert(false);
+                void enregistrerPasPile(current.name, pas).then(setPasPile);
+                if (pas) updateExercise(current.id, (e) => ({ ...e, sets: e.sets.map((x) => (x.done ? x : { ...x, weight: surLaPile(x.weight, pas) })) }));
+              }}
+            />
+          </View>
+        ) : null}
+      </Sheet>
 
       <Sheet visible={!!menuEx} onClose={() => setMenuFor(null)} title={traduire(menuEx?.name)}>
         {menuEx ? (
