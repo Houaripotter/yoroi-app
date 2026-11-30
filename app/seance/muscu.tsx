@@ -56,7 +56,7 @@ import { intensite, niveauRpe } from '@/lib/v2/intensite';
 import { traduire } from '@/lib/i18n/tr';
 import { programmeParId, libelleRepos } from '@/lib/v2/programmes/catalogue';
 import { ExoDemo } from '@/components/yoroi/v2/seance/ExoDemo';
-import { ExplicationExo } from '@/components/yoroi/v2/programmes/ExplicationExo';
+import { GuideExo } from '@/components/yoroi/v2/programmes/GuideExo';
 import { AideBarre } from '@/components/yoroi/v2/seance/AideBarre';
 import { proposer, proposerLegere, proposerLibre, seancesDeLExo } from '@/lib/v2/programmes/progression';
 import { seriesEchauffement } from '@/lib/v2/programmes/echauffement';
@@ -1726,7 +1726,7 @@ export default function SeanceMuscu() {
             </View>
 
             {/* 30 octobre 2026 : position, mouvement, à éviter, en trois lignes (lib/v2/programmes/explications.ts) */}
-            <ExplicationExo nom={sansPrise(current.name).base} style={{ marginHorizontal: 4 }} />
+            <GuideExo nom={sansPrise(current.name).base} style={{ marginHorizontal: 4 }} />
 
             {/* 30 octobre 2026 (D) : le cran de la machine ou de la poulie, et la hauteur de la poulie quand elle est standard */}
             {(() => {

@@ -11,6 +11,7 @@ import { Ink } from '@/components/yoroi/v2/Ink';
 import { carteBlanche, ton } from '@/components/yoroi/v2/seance/pastel';
 import { explicationDe } from '@/lib/v2/programmes/explications';
 import { traduire } from '@/lib/i18n/tr';
+import { TexteGuide } from './GuideExo';
 
 /** `fond` : la couleur de la carte (blanc du thème par défaut) ; `style` : marges de l'écran qui l'accueille */
 export function ExplicationExo({ nom, fond, style }: { nom: string; fond?: string; style?: StyleProp<ViewStyle> }) {
@@ -29,7 +30,7 @@ export function ExplicationExo({ nom, fond, style }: { nom: string; fond?: strin
       {blocs.map(([titre, texte]) => (
         <View key={titre} style={{ gap: 3 }} accessible accessibilityLabel={`${traduire(titre)}. ${traduire(texte)}`}>
           <Ink size={11} weight="black" color={indigo} style={{ letterSpacing: 0.8 }}>{traduire(titre).toLocaleUpperCase()}</Ink>
-          <Ink size={13} color={c.textSecondary} style={{ lineHeight: 19 }}>{traduire(texte)}</Ink>
+          <TexteGuide texte={texte} couleur={titre === 'À éviter' ? c.danger : indigo} base={c.textSecondary} taille={13} />
         </View>
       ))}
     </View>
