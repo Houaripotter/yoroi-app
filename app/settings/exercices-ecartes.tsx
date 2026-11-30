@@ -34,7 +34,7 @@ export default function ExercicesEcartes() {
   };
 
   return (
-    <EspaceScreen title={traduire('Exercices écartés')} subtitle={traduire('Ceux que tu as écartés en séance. Ils ne te sont plus proposés.')} gap={14}>
+    <EspaceScreen title={traduire('Exercices écartés')} subtitle={traduire('Ceux que tu n’aimes pas, qui ne sont pas dans ta salle ou qui te font mal. Ils ne te sont plus proposés.')} gap={14}>
       <Card>
         {liste && liste.length === 0 ? (
           <View style={{ paddingVertical: 16, paddingHorizontal: 4, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -44,7 +44,7 @@ export default function ExercicesEcartes() {
         ) : null}
         {(liste ?? []).map((e, i) => (
           <View key={e.nom} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingVertical: 8, borderTopWidth: i === 0 ? 0 : 1, borderColor: c.divider }}>
-            <StickerOuIcone sticker={e.raison === 'salle' ? 'barre' : 'recuperation'} icon={e.raison === 'salle' ? 'dumbbell' : 'heart'} size={36} />
+            <StickerOuIcone sticker={e.raison === 'salle' ? 'barre' : e.raison === 'naime' ? 'noter' : 'recuperation'} icon={e.raison === 'salle' ? 'dumbbell' : e.raison === 'naime' ? 'close' : 'heart'} size={36} />
             <View style={{ flex: 1, gap: 2 }}>
               <Ink size={15} weight="extraBold" numberOfLines={2}>{sansTiret(traduire(nomFr(e.nom)))}</Ink>
               <Ink size={12.5} color={c.textSecondary}>{traduire(LIBELLE_RAISON[e.raison])}</Ink>

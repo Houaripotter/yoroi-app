@@ -9,12 +9,14 @@ import { signalerASynchroniser } from '@/lib/v2/synchro/cles';
 
 export const CLE_EXERCICES_ECARTES = 'yoroi_exercices_ecartes_v1';
 
-export type RaisonEcart = 'salle' | 'douleur';
+export type RaisonEcart = 'salle' | 'douleur' | 'naime';
 export type Ecarte = { nom: string; raison: RaisonEcart; le: string };
 
 export const LIBELLE_RAISON: Record<RaisonEcart, string> = {
   salle: 'Pas dans ma salle',
   douleur: 'Ça me fait mal',
+  // 30 novembre 2026 (Houari : « chaque utilisateur a des exercices qu'il n'aime pas »)
+  naime: 'Je ne l’aime pas',
 };
 
 function nettoyer(x: unknown): Ecarte[] {
@@ -24,7 +26,7 @@ function nettoyer(x: unknown): Ecarte[] {
   for (const e of x) {
     if (!e || typeof e !== 'object') continue;
     const nom = typeof e.nom === 'string' ? e.nom.trim() : '';
-    const raison = e.raison === 'salle' || e.raison === 'douleur' ? e.raison : null;
+    const raison = e.raison === 'salle' || e.raison === 'douleur' || e.raison === 'naime' ? e.raison : null;
     if (!nom || !raison || vus.has(nom)) continue;
     vus.add(nom);
     out.push({ nom, raison, le: typeof e.le === 'string' ? e.le : '' });

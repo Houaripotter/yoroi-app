@@ -1027,7 +1027,8 @@ export default function SeanceMuscu() {
     if (portee === 'jour') return;
     // « Toujours » : l'ancien n'est plus propose, et le programme en cours garde le choix dans sa case
     const original = sansPrise(ex.name).base;
-    void ecarterExercice(original, 'salle').then((l) => setEcartes(nomsEcartes(l)));
+    // 30 novembre 2026 : un exercice deja ecarte (« Je ne l'aime pas ») garde sa raison
+    if (!ecartes.has(original)) void ecarterExercice(original, 'salle').then((l) => setEcartes(nomsEcartes(l)));
     const prog = draft.programme;
     const cas = ex.caseProg;
     if (prog && cas) {
@@ -2334,6 +2335,15 @@ export default function SeanceMuscu() {
               <MenuRow icon="lien" label={traduire('Lier à l’exercice suivant')} onPress={() => { setMenuFor(null); update((d) => ({ ...d, exercises: lierAuSuivant(d.exercises, menuEx.id) })); }} />
             ) : null}
             <MenuRow icon="swap" label={sansPrise(menuEx.name).prise ? traduire('Prise : {0}', traduire(PRISES.find((x) => x.id === sansPrise(menuEx.name).prise)?.label ?? '')) : traduire('Prise')} onPress={() => { setMenuFor(null); setPriseFor(menuEx.id); }} />
+            {/* 30 novembre 2026 : « Je n'aime pas cet exercice » : il ne t'est plus proposé, et tu choisis par quoi le remplacer */}
+            {!draft.form && !menuEx.cardio ? (
+              <MenuRow icon="close" label={traduire('Je n’aime pas cet exercice')} onPress={() => {
+                const nom = sansPrise(menuEx.name).base;
+                setMenuFor(null);
+                void ecarterExercice(nom, 'naime').then((l) => setEcartes(nomsEcartes(l)));
+                setChangerFor({ id: menuEx.id, mode: 'changer' });
+              }} />
+            ) : null}
             <MenuRow icon="trash" label={traduire("Supprimer l’exercice")} danger onPress={() => removeExercise(menuEx.id)} />
           </View>
         ) : null}

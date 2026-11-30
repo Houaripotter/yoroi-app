@@ -25,7 +25,8 @@ import { traduire } from '@/lib/i18n/tr';
 import { noterRecherche } from '@/lib/v2/seance/recherchesIntrouvables';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
-import { chargerEcartes, ecartesEnBas } from '@/lib/v2/seances/exercicesEcartes';
+import { chargerEcartes, ecarterExercice, ecartesEnBas, remettreExercice } from '@/lib/v2/seances/exercicesEcartes';
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { sansPrise } from '@/lib/v2/seance/prise';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import { FILTRES_MATERIEL, seFaitAvec, type MaterielFiltre } from '@/lib/v2/seance/materielBiblio';
@@ -330,6 +331,18 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
             return (
               <Pressable
                 onPress={() => pick(item.name, item.muscle)}
+                // 30 novembre 2026 : appui long, « Je n'aime pas cet exercice » (il passe en bas et n'est plus proposé), ou le remettre
+                onLongPress={() => {
+                  const nom = sansPrise(item.name).base;
+                  const ecarte = estEcarte(item);
+                  appAlert(sansTiret(traduire(item.name)), ecarte ? traduire('Il te sera de nouveau proposé.') : traduire('Il ne te sera plus proposé, ni dans tes programmes ni comme remplaçant.'), [
+                    { text: traduire('Annuler'), style: 'cancel' },
+                    ecarte
+                      ? { text: traduire('Le remettre'), onPress: () => { void remettreExercice(nom).then((l) => setEcartes(new Set(l.map((e) => normName(e.nom))))); } }
+                      : { text: traduire('Je ne l’aime pas'), style: 'destructive', onPress: () => { void ecarterExercice(nom, 'naime').then((l) => setEcartes(new Set(l.map((e) => normName(e.nom))))); } },
+                  ]);
+                }}
+                accessibilityHint={traduire('Appui long : je n’aime pas cet exercice')}
                 accessibilityRole="button"
                 accessibilityLabel={traduire("Ajouter {0}", sansTiret(traduire(item.name)))}
                 style={({ pressed }) => ({ minHeight: 64, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: pressed ? c.fillSubtle : c.surface, ...OMBRE_CARTE })}
