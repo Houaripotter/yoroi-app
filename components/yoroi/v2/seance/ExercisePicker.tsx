@@ -28,6 +28,22 @@ import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { chargerEcartes, ecartesEnBas } from '@/lib/v2/seances/exercicesEcartes';
 import { sansPrise } from '@/lib/v2/seance/prise';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
+import { FILTRES_MATERIEL, seFaitAvec, type MaterielFiltre } from '@/lib/v2/seance/materielBiblio';
+
+// en toutes lettres pour que chaque libellé soit traduit
+function libelleMateriel(id: MaterielFiltre): string {
+  switch (id) {
+    case 'barre': return traduire('Barre');
+    case 'halteres': return traduire('Haltères');
+    case 'machine': return traduire('Machine');
+    case 'poulie': return traduire('Poulie');
+    case 'corps': return traduire('Poids du corps');
+    case 'kettlebell': return traduire('Kettlebell');
+    case 'elastique': return traduire('Élastique');
+    case 'sangles': return traduire('Sangles TRX');
+    case 'accessoire': return traduire('Petit matériel');
+  }
+}
 
 type Item = { key: string; name: string; autre?: string; muscle: string; history?: ExerciseHistory; count?: number; rang?: number };
 type Ligne = { kind: 'titre'; key: string; muscle: string; n: number } | { kind: 'exo'; key: string; item: Item };
@@ -62,6 +78,8 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState<string | null>(recent.length > 0 ? 'recents' : null);
   const [machines, setMachines] = useState(false);
+  // 30 novembre 2026 : filtre par matériel, en plus du muscle et de la recherche
+  const [materiel, setMateriel] = useState<MaterielFiltre | null>(null);
   // 13 novembre 2026 (ecran noir apres un exercice de poulie) : un exercice choisi dans « Trouve ta machine »
   // fermait les deux fenetres en meme temps (celle des machines, posee sur celle-ci). Sur iPhone, l'app restait
   // bloquee sur un fond noir. On ferme d'abord la fenetre des machines, puis on ajoute l'exercice.
@@ -109,15 +127,17 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
   }, [visible]);
   const estEcarte = useCallback((i: Item) => ecartes.has(i.key) || ecartes.has(normName(sansPrise(i.name).base)) || (!!i.autre && ecartes.has(normName(i.autre))), [ecartes]);
 
+  const avecMateriel = useCallback((l: Item[]) => (materiel ? l.filter((i) => seFaitAvec(i.name, materiel) || (!!i.autre && seFaitAvec(i.autre, materiel))) : l), [materiel]);
+
   const list = useMemo<Item[]>(() => {
-    // en tapant, on cherche partout : le filtre de muscle ne cache plus rien
-    if (query.trim()) return ecartesEnBas(chercherExos(all, query), estEcarte);
+    // en tapant, on cherche partout : le filtre de muscle ne cache plus rien (le filtre de matériel, lui, reste)
+    if (query.trim()) return ecartesEnBas(avecMateriel(chercherExos(all, query)), estEcarte);
     if (group === 'recents') {
-      return ecartesEnBas(recent.map((k) => all.find((i) => i.key === k)).filter((i): i is Item => !!i).slice(0, 40), estEcarte);
+      return ecartesEnBas(avecMateriel(recent.map((k) => all.find((i) => i.key === k)).filter((i): i is Item => !!i)).slice(0, 40), estEcarte);
     }
-    const base = group ? all.filter((i) => i.muscle === group) : all;
+    const base = avecMateriel(group ? all.filter((i) => i.muscle === group) : all);
     return ecartesEnBas([...base].sort((a, b) => (b.history?.count ?? 0) - (a.history?.count ?? 0) || a.name.localeCompare(b.name, 'fr')), estEcarte);
-  }, [all, query, group, recent, estEcarte]);
+  }, [all, query, group, recent, estEcarte, avecMateriel]);
 
   // « Tous » sans recherche : un titre par muscle, dans l'ordre des muscles
   const lignes = useMemo<Ligne[]>(() => {
@@ -142,10 +162,11 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
   const nbResultats = list.length;
   useEffect(() => {
     const q = query.trim();
-    if (q.length < 3 || nbResultats > 0) return;
+    // avec un filtre de matériel, zéro résultat ne veut pas dire que l'exercice manque
+    if (q.length < 3 || nbResultats > 0 || materiel) return;
     const t = setTimeout(() => noter(q), PAUSE_RECHERCHE_MS);
     return () => clearTimeout(t);
-  }, [query, nbResultats]);
+  }, [query, nbResultats, materiel]);
 
   function noter(q: string) {
     const k = q.toLowerCase();
@@ -232,6 +253,19 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
           </ScrollView>
         </View>
 
+        <View style={{ height: 50, marginTop: -6 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 6, paddingHorizontal: 22, alignItems: 'center' }}>
+            {FILTRES_MATERIEL.map((f) => {
+              const on = materiel === f.id;
+              return (
+                <Pressable key={f.id} onPress={() => setMateriel(on ? null : f.id)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={traduire('Matériel : {0}', libelleMateriel(f.id))} style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: 12, justifyContent: 'center', borderWidth: 1.5, borderColor: on ? c.primary : c.border, backgroundColor: on ? c.fillSubtle : 'transparent' }}>
+                  <Ink size={12} weight={on ? 'extraBold' : 'bold'} color={on ? c.ink : c.textSecondary}>{libelleMateriel(f.id)}</Ink>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        </View>
+
         {/* 16 octobre : retrouver l'exercice par l'image de la machine, ou par une photo. Cache pendant la recherche. */}
         {query.trim() ? null : (
           <View style={{ marginHorizontal: 22, marginBottom: 8 }}>
@@ -258,7 +292,7 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
             ) : (
               <View style={{ paddingVertical: 40, alignItems: 'center', gap: 12 }}>
                 {illus.stickers ? <Image source={illus.img('carnet_vide')} style={{ width: 64, height: 64 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
-                <Ink size={15} color={c.textSecondary}>{traduire("Aucun exercice ici pour l’instant.")}</Ink>
+                <Ink size={15} color={c.textSecondary}>{materiel ? traduire("Aucun exercice avec ce matériel ici.") : traduire("Aucun exercice ici pour l’instant.")}</Ink>
               </View>
             )
           }
