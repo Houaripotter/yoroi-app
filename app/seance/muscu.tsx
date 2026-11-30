@@ -68,7 +68,7 @@ import { marquerFaite, maSeanceParId, seriesPrevues } from '@/lib/v2/seance/mesS
 import { terminerActiviteSeance, useActiviteSeance } from '@/lib/v2/widgets/activiteSeance';
 import type { EtatSeance } from '@/lib/v2/widgets/activiteSeance';
 import { appliquerActionsIle, ecouterActionsIle, planIle, prendreActionsHorsEcran, reposDe } from '@/lib/v2/seance/actionsIle';
-import { avecRetenu, chargerReposRetenus, objectifRepos, raisonRepos, reposConseille, reposRetenuDe, retenirReposExo, titreRepos, REPOS_MAX, REPOS_MIN, type ObjectifRepos, type ReposRetenus } from '@/lib/v2/seances/reposConseille';
+import { avecRetenu, chargerReposRetenus, objectifRepos, phraseReps, raisonRepos, repsConseillees, reposConseille, reposRetenuDe, retenirReposExo, titreRepos, REPOS_MAX, REPOS_MIN, type ObjectifRepos, type ReposRetenus } from '@/lib/v2/seances/reposConseille';
 import { coachSeance } from '@/lib/v2/seance/coachSeance';
 import type { TextesIle } from '@/lib/v2/seance/actionsIle';
 import { LIBELLE_REGION, regionsDesBlessures, unirRegions } from '@/lib/v2/programmes/blessures';
@@ -1581,18 +1581,30 @@ export default function SeanceMuscu() {
           </Pressable>
         ) : (
           <View style={{ flex: 1 }}>
-            <Ink size={14} weight="bold" color={c.textSecondary} numberOfLines={1}>{traduire(title)}</Ink>
-            <ChronoSeance debut={draft.startedAt} />
+            <Ink size={15} weight="extraBold" color={c.textSecondary} numberOfLines={2}>{traduire(title)}</Ink>
           </View>
         )}
         {!draft.form ? <BoutonCoachVocal /> : null}
         <BoutonPrincipal onPress={() => setFinishOpen(true)} hauteur={46} rayon={16} compact tailleTexte={15} lignes={1} label={draft.form ? traduire('Enregistrer') : traduire('Terminer')} />
       </View>
 
-      {/* 7 novembre 2026 : « J'ai commencé plus tôt », sous le chrono (aligné sur le titre) */}
+      {/* 30 novembre 2026 (Houari : « un gros chrono au milieu, et combien d'exercices il me reste ») */}
       {!draft.form ? (
-        <View style={{ paddingStart: 72, paddingEnd: 16, marginTop: 4, flexDirection: 'row' }}>
-          <PastilleDebut debut={draft.startedAt} onPress={ouvrirDebut} />
+        <View style={{ alignItems: 'center', marginTop: 8, gap: 6 }}>
+          <ChronoSeance debut={draft.startedAt} taille={52} />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'center', paddingHorizontal: 16 }}>
+            <PastilleDebut debut={draft.startedAt} onPress={ouvrirDebut} />
+            {draft.exercises.length > 0 ? (() => {
+              const reste = draft.exercises.filter((e) => !(e.sets.length > 0 && e.sets.every((s) => s.done))).length;
+              return (
+                <View style={{ minHeight: 28, paddingHorizontal: 10, borderRadius: 11, justifyContent: 'center', backgroundColor: c.accentTint }}>
+                  <Ink size={13} weight="extraBold" color={c.accent} numberOfLines={1}>
+                    {reste === 0 ? traduire('Tous les exercices sont faits') : reste === 1 ? traduire('Dernier exercice') : traduire('Encore {0} exercices sur {1}', reste, draft.exercises.length)}
+                  </Ink>
+                </View>
+              );
+            })() : null}
+          </View>
         </View>
       ) : null}
 
@@ -1755,6 +1767,12 @@ export default function SeanceMuscu() {
                 <View style={{ flex: 1, gap: 2 }}>
                   <Ink size={15} weight="extraBold">{titreRepos({ sec: reposAffiche, raison: current.repos.raison })}</Ink>
                   <Ink size={12} weight="bold" color={c.textMuted}>{raisonRepos(current.repos.raison)}</Ink>
+                  {/* 30 novembre 2026 : sans programme, les répétitions conseillées selon ton objectif (reposConseille.ts) */}
+                  {!current.cible && ctxRepos ? (() => {
+                    const obj = objectifRepos({ programme: ctxRepos.programme, onboarding: ctxRepos.onboarding });
+                    const r = repsConseillees(current.name, current.muscle, obj);
+                    return r ? <Ink size={13} weight="extraBold" color={c.accent}>{phraseReps(r, obj)}</Ink> : null;
+                  })() : null}
                 </View>
                 <Pressable onPress={() => changeRest(-15)} accessibilityLabel={traduire("Moins 15 secondes de repos")} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, backgroundColor: pressed ? c.border : c.fillSoft, alignItems: 'center', justifyContent: 'center' })}>
                   <Icon name="minus" size={16} strokeWidth={2.8} />
@@ -1890,9 +1908,9 @@ export default function SeanceMuscu() {
                         <Ink size={15} weight="black" color={c.onPrimary}>{String(i + 1)}</Ink>
                       </View>
                       <View style={{ flex: 1, gap: 1 }}>
-                        <Ink size={16} weight="black">{s.type === 'dropset' ? traduire('Drop set, charge baissée') : !draft.form && objectif ? texteSerie(objectif, i + 1 - current.sets.slice(0, i).filter((x) => x.type === 'warmup' || x.type === 'dropset').length) : traduire("Série {0}", i + 1)}</Ink>
+                        <Ink size={16} weight="black">{s.type === 'warmup' ? traduire('Échauffement {0} sur {1}', current.sets.slice(0, i + 1).filter((x) => x.type === 'warmup').length, current.sets.filter((x) => x.type === 'warmup').length) : s.type === 'dropset' ? traduire('Drop set, charge baissée') : !draft.form && objectif ? texteSerie(objectif, i + 1 - current.sets.slice(0, i).filter((x) => x.type === 'warmup' || x.type === 'dropset').length) : traduire("Série {0}", i + 1)}</Ink>
                         {/* 30 octobre 2026 (C) : les repetitions visees, seulement quand le programme ou ta seance les donne */}
-                        {!draft.form && objectif && texteReps(objectif) ? <Ink size={13} weight="extraBold" color={c.accent}>{texteReps(objectif)}</Ink> : null}
+                        {s.type === 'warmup' ? <Ink size={13} weight="extraBold" color={c.accent}>{traduire('Série légère pour te préparer, elle ne compte pas')}</Ink> : !draft.form && objectif && texteReps(objectif) ? <Ink size={13} weight="extraBold" color={c.accent}>{texteReps(objectif)}</Ink> : null}
                       </View>
                       {s.prevWeight !== undefined ? <Ink size={12} weight="bold" color={c.textMuted} numberOfLines={1}>{traduire("la dernière fois {0}", setLabel({ weight: s.prevWeight, reps: s.prevReps ?? 0, ...(s.prevPlaques !== undefined ? { plaques: s.prevPlaques } : {}) }, unite))}</Ink> : null}
                       {current.sets.length > 1 ? (
@@ -1931,7 +1949,7 @@ export default function SeanceMuscu() {
                       </View>
                       <View style={{ width: 1, backgroundColor: c.divider, marginVertical: 6 }} />
                       <View style={{ flex: 1 }}>
-                        <Stepper layout="stack" value={s.reps} step={1} max={200} unit={traduire("répétitions")} size={38} button={50} hint={i > 0 && s.prevReps === undefined ? traduire("comme la série {0}", i) : traduire('répétitions')} onChange={(v) => setValue(current.id, s.id, { reps: v })} />
+                        <Stepper layout="stack" value={s.reps} step={1} max={200} unit={traduire("répétitions")} size={38} button={50} hint={i > 0 && s.prevReps === undefined && s.type !== 'warmup' && current.sets[i - 1]?.type !== 'warmup' ? traduire("comme la série {0}", i) : traduire('répétitions')} onChange={(v) => setValue(current.id, s.id, { reps: v })} />
                       </View>
                     </View>
                     {/* en saisie apres coup, le bouton reste dans la carte ; en direct, il est dans la barre fixe du bas,
@@ -2003,7 +2021,7 @@ export default function SeanceMuscu() {
                   <SeriePrevue
                     key={s.id}
                     numero={i + 1}
-                    titre={traduire('Série {0}', i + 1)}
+                    titre={s.type === 'warmup' ? traduire('Échauffement {0}', current.sets.slice(0, i + 1).filter((x) => x.type === 'warmup').length) : traduire('Série {0}', i + 1)}
                     detail={detail}
                     nouvelle={serieAjoutee === s.id}
                     alerte={serieManquante(i)}
@@ -2597,9 +2615,9 @@ function BarreAction({ bottom, etape, aSuivre, onValider, onSuivant, onTerminer,
  * 1er novembre 2026 (audit de performance) : ce qui bouge chaque seconde a sa propre horloge.
  * Avant, useNow(1000) en haut de l'ecran redessinait toutes les cartes et toutes les series chaque seconde.
  */
-const ChronoSeance = React.memo(function ChronoSeance({ debut }: { debut: number }) {
+const ChronoSeance = React.memo(function ChronoSeance({ debut, taille = 26 }: { debut: number; taille?: number }) {
   const now = useNow(1000);
-  return <Ink size={26} weight="black" style={{ fontVariant: ['tabular-nums'] }}>{fmtClock(Math.floor((now - debut) / 1000))}</Ink>;
+  return <Ink size={taille} weight="black" tight style={{ fontVariant: ['tabular-nums'], textAlign: taille > 26 ? 'center' : 'left' }}>{fmtClock(Math.floor((now - debut) / 1000))}</Ink>;
 });
 
 /** duree de la feuille de fin : fixe pour une seance saisie, en direct sinon */

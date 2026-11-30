@@ -80,7 +80,14 @@ type SerieRecopiable = SerieSaisie & { type?: string; plaques?: number };
 export function reporterSerie<S extends SerieRecopiable>(sets: readonly S[], index: number): S[] {
   const ref = sets[index];
   const out = [...sets];
-  if (!ref || ref.type === 'warmup' || ref.type === 'dropset') return out;
+  // 30 novembre 2026 (retour de Houari : échauffement noté 34 kg × 12, puis l'app proposait 23 kg × 4) :
+  // un échauffement validé plus lourd que les échauffements suivants pas encore faits les rend inutiles, ils sont
+  // retirés et la série de travail arrive tout de suite. Les séries de travail gardent leurs valeurs.
+  if (ref && ref.type === 'warmup') {
+    const poids = Number(ref.weight) || 0;
+    return out.filter((s, i) => !(i > index && !s.done && s.type === 'warmup' && (Number(s.weight) || 0) <= poids && poids > 0));
+  }
+  if (!ref || ref.type === 'dropset') return out;
   for (let i = index + 1; i < out.length; i++) {
     const s = out[i];
     if (s.done) break;

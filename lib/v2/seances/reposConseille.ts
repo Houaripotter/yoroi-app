@@ -193,3 +193,35 @@ export function retenirReposExo(nom: string, sec: number): Promise<void> {
   file = p.catch(() => undefined);
   return p;
 }
+
+/**
+ * 30 novembre 2026 (Houari : « conseille moi combien de répétitions faire selon mon objectif »).
+ * Répétitions conseillées en séance libre, quand aucun programme ne les donne. Même objectif et même type de
+ * mouvement que le repos. Sources : Schoenfeld BJ, Grgic J, Van Every DW, Plotkin DL, « Loading recommendations
+ * for muscle strength, hypertrophy, and local endurance: a re-examination of the repetition continuum »,
+ * Sports 2021;9(2):32 (force : charges lourdes, peu de répétitions ; muscle : large fourchette, 6 à 15 la plus
+ * pratique ; endurance : 15 et plus) ; ACSM 2026 (Currier et al., Med Sci Sports Exerc 58(4):851-872).
+ */
+export const REPS_CONSEILLEES: Record<ObjectifRepos, Record<TypeMouvement, readonly [number, number]>> = {
+  force: { lourd: [3, 6], poly: [5, 8], isolation: [8, 12] },
+  muscle: { lourd: [6, 10], poly: [8, 12], isolation: [10, 15] },
+  endurance: { lourd: [12, 15], poly: [12, 15], isolation: [15, 20] },
+};
+
+/** les exercices tenus ou portés se comptent en secondes ou en mètres : pas de répétitions conseillées */
+const TENU = /planche|plank|gainage|hold|hollow|dead hang|suspension|carry|walk|marche|wall sit|chaise/;
+
+export function repsConseillees(nom: string, muscle: string | null | undefined, objectif: ObjectifRepos): { min: number; max: number } | null {
+  if (TENU.test(plier(nom))) return null;
+  const [min, max] = REPS_CONSEILLEES[objectif][typeMouvement(nom, muscle)];
+  return { min, max };
+}
+
+/** « Conseil : 8 à 12 répétitions pour prendre du muscle » */
+export function phraseReps(r: { min: number; max: number }, objectif: ObjectifRepos): string {
+  switch (objectif) {
+    case 'force': return traduire('Conseil : {0} à {1} répétitions pour gagner en force', r.min, r.max);
+    case 'endurance': return traduire('Conseil : {0} à {1} répétitions pour l’endurance et la perte de poids', r.min, r.max);
+    default: return traduire('Conseil : {0} à {1} répétitions pour prendre du muscle', r.min, r.max);
+  }
+}
