@@ -68,6 +68,7 @@ import type { CleTuile } from '@/components/yoroi/v2/seance/fin/logique';
 import { LANG, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { carteBlanche } from '@/components/yoroi/v2/seance/pastel';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { equivalentPoids, phraseEquivalent } from '@/lib/v2/seance/equivalentPoids';
 
 type Reward = { xp: number; records: string[]; weekHeld: boolean; weekXp: number; state: ArmureState };
 type RankParty = { data: CelebrationData; personnage: string };
@@ -341,6 +342,13 @@ export default function SeanceFin() {
             {cardio ? (
               <Ink size={15} weight="extraBold" color={c.textSecondary} style={{ marginTop: 10, paddingHorizontal: 24, textAlign: 'center' }}>{traduire('Puis {0}', libelleCardio(cardio.type, cardio.minutes))}</Ink>
             ) : null}
+            {/* 30 novembre 2026 : le tonnage dit en objets connus, seulement quand on a vraiment soulevé */}
+            {(() => {
+              const eq = equivalentPoids(result?.tonnage ?? 0);
+              return eq ? (
+                <Ink size={15} weight="extraBold" color={c.textSecondary} style={{ marginTop: 10, paddingHorizontal: 24, textAlign: 'center' }}>{phraseEquivalent(eq)}</Ink>
+              ) : null;
+            })()}
             <RecordsSeance lignes={records} anime={anime} />
 
             {/* 3. Un seul bloc de progression */}
