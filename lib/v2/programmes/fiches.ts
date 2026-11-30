@@ -7,8 +7,9 @@
  */
 
 export type FicheExo = { consignes: string[]; erreurs: string[]; securite?: string };
+import { FICHES_BIBLIO } from './fichesBiblio';
 
-export const FICHES_EXO: Record<string, FicheExo> = {
+const FICHES_PROG: Record<string, FicheExo> = {
   // PECTORAUX
   'Développé Couché (Barre)': {
     consignes: [
@@ -1989,6 +1990,9 @@ export const FICHES_EXO: Record<string, FicheExo> = {
     securite: 'Utilise un ballon prévu pour être lancé au sol, qui ne rebondit pas.',
   },
 };
+
+/** 30 novembre 2026 : les fiches des programmes, puis celles du reste de la bibliothèque (fichesBiblio.ts) */
+export const FICHES_EXO: Record<string, FicheExo> = { ...FICHES_PROG, ...FICHES_BIBLIO };
 
 /** La fiche technique d’un exercice, par son nom exact */
 export function ficheDe(nom: string): FicheExo | undefined {
