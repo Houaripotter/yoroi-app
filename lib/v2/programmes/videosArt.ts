@@ -127,6 +127,7 @@ const EXO: Record<string, string> = {
   'guillotine_press': '004512',
   'stiff_leg_deadlift': '154312',
   'sdt_jambes_tendues': '154312',
+  'one_arm_push_up': '072512',
   // 1er décembre 2026 : la marche inclinée (cardio de fin de séance), vidéo en ligne
   'marche_inclinee_sur_tapis': '366612',
   'marche_inclinee_matrix': '366612',
