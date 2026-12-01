@@ -8,6 +8,7 @@
  * ces muscles, avec leur nom ; tu ajoutes, retires ou changes ce que tu veux, puis tu l'enregistres.
  */
 import React, { useEffect, useRef, useState } from 'react';
+import { aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { Image, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -28,7 +29,6 @@ import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import { carteBlanche, tonDuRang } from '@/components/yoroi/v2/seance/pastel';
 import { getTrainings } from '@/lib/database';
 import { logger } from '@/lib/security/logger';
-import { demoDe } from '@/lib/v2/programmes/demos';
 import { niceGroup } from '@/lib/v2/seance/format';
 import { buildExerciseHistory, normName } from '@/lib/v2/seance/history';
 import type { ExerciseHistory } from '@/lib/v2/seance/history';
@@ -232,7 +232,7 @@ export default function ModifierMaSeance() {
                       {[traduire('{0} séries de {1}', e.series, e.reps), e.muscle ? traduire(niceGroup(e.muscle)) : ''].filter(Boolean).join(', ')}
                     </Ink>
                   </View>
-                  {demoDe(e.nom) ? <ExoDemo nom={e.nom} largeur={52} hauteur={40} arrondi={12} bordure={false} /> : null}
+                  {aUneVideo(e.nom) ? <ExoDemo nom={e.nom} largeur={52} hauteur={40} arrondi={12} bordure={false} /> : null}
                   <Poignee couleur={P.poignee} ouverte={ouverte} />
                 </Pressable>
 

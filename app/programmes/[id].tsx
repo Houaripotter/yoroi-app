@@ -18,6 +18,7 @@
  * _archive_ancien_design_2026-10-09/programme_page_2026-11-01/.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { DeviceEventEmitter, Image, Pressable, ScrollView, View } from 'react-native';
 import { illustration } from '@/components/yoroi/v2/stickers';
 import { OMBRE_CARTE, carteBlanche, tonDuRang } from '@/components/yoroi/v2/seance/pastel';
@@ -66,7 +67,6 @@ import { noterDetailsPage } from '@/lib/v2/nav/RouvrirDernierePage';
 import { prendreDetailRestaure } from '@/lib/v2/nav/dernierePage';
 import { ficheDe } from '@/lib/v2/programmes/fiches';
 import { DUREES_EXPRESS, dureeEstimee, seanceExpress } from '@/lib/v2/programmes/express';
-import { demoDe } from '@/lib/v2/programmes/demos';
 import { PROGRAMME_CHANGED_EVENT, arreterProgramme, basculerFavori, chargerFavoris, chargerMachines, chargerMateriel, chargerProgrammeActif, demarrerProgramme, enregistrerFin, faitsCetteSemaine, prochainJour, remplacerExercice, joursConseilles, joursDuProgramme, planEffectif, semaineDeLaFin, semaineDuProgramme, semainesDuProgramme, enregistrerDuree, estTemporaire, garderTemporaire } from '@/lib/v2/programmes/suivi';
 import { DUREES, jourDuProgramme, joursDeLaLigne, planDepuisSemaine, seancesDeLaLigne, semaineUtile } from '@/lib/v2/programmes/semaineLibre';
 import type { SemaineLibre } from '@/lib/v2/programmes/semaineLibre';
@@ -1117,7 +1117,7 @@ function LigneExo({ e, premier, raison, onChanger, onRevenir, carte, k = 0 }: { 
           : null;
   const details = deplie ? (
     <View style={{ gap: 8, padding: 14, borderRadius: 16, backgroundColor: carte ? pal.page : c.fillSoft }}>
-      {carte && demoDe(e.nom) ? <ExoDemo nom={e.nom} taille={88} arrondi={16} /> : null}
+      {carte && aUneVideo(e.nom) ? <ExoDemo nom={e.nom} taille={88} arrondi={16} /> : null}
       {/* 30 octobre 2026 : position, mouvement, à éviter, en trois lignes (lib/v2/programmes/explications.ts) */}
       <ExplicationExo nom={e.nom} />
       {g.niveau === 'tenu' ? null : (
@@ -1197,7 +1197,7 @@ function LigneExo({ e, premier, raison, onChanger, onRevenir, carte, k = 0 }: { 
         accessibilityLabel={`${sansTiret(traduire(nomFr(e.nom)))}. ${phrase}`}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, opacity: pressed ? 0.75 : 1 })}
       >
-        {demoDe(e.nom) ? <ExoDemo nom={e.nom} taille={56} arrondi={14} /> : null}
+        {aUneVideo(e.nom) ? <ExoDemo nom={e.nom} taille={56} arrondi={14} /> : null}
         <View style={{ flex: 1, gap: 6 }}>
           <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
             <Ink size={15} weight="extraBold" style={{ flex: 1 }} numberOfLines={2}>{sansTiret(traduire(nomFr(e.nom)))}</Ink>

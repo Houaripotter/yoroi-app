@@ -10,6 +10,7 @@
  * Toutes les donnees viennent de lib/v2/seances/changerExo.ts (rien d'invente).
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { VideoExo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { videoExoDe } from '@/lib/v2/programmes/videosExo';
 import { FlatList, Image, Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
@@ -25,7 +26,6 @@ import { fondAjouter, PlusPastille } from '@/components/yoroi/v2/accueil/kit';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
-import { demoDe } from '@/lib/v2/programmes/demos';
 import { traduire } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { niceGroup } from '@/lib/v2/seance/format';
@@ -132,7 +132,7 @@ export function ChangerExercice({ visible, onClose, mode, nom, muscle, deja, his
   const vignette = (e: Equivalent, taille: number) => {
     // 1er décembre 2026 : la vidéo d'abord, pour voir l'exercice sans l'ouvrir
     if (!e.perso && videoExoDe(e.nom) != null) return <VideoExo nom={e.nom} hauteur={taille} arrondi={16} style={{ width: taille }} />;
-    if (!e.perso && demoDe(e.nom)) return <ExoDemo nom={e.nom} taille={taille} arrondi={16} />;
+    if (!e.perso && aUneVideo(e.nom)) return <ExoDemo nom={e.nom} taille={taille} arrondi={16} />;
     const t = ton(TON_FAMILLE[e.famille]);
     // la famille se voit a l'image (machine, haltere, poids du corps), le muscle est dans l'etiquette
     const sticker = STICKER_FAMILLE[e.famille];
@@ -201,7 +201,7 @@ export function ChangerExercice({ visible, onClose, mode, nom, muscle, deja, his
     <View style={{ gap: 14, paddingBottom: 6 }}>
       {/* l'exercice de depart */}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 22, backgroundColor: c.surface, ...OMBRE_CARTE }}>
-        {demoDe(base) ? <ExoDemo nom={base} taille={56} arrondi={16} /> : (
+        {aUneVideo(base) ? <ExoDemo nom={base} taille={56} arrondi={16} /> : (
           <View style={{ width: 56, height: 56, borderRadius: 16, backgroundColor: c.fillSoft, alignItems: 'center', justifyContent: 'center' }}>
             {illus.stickers ? <Image source={illus.img((muscleDepart && STICKER_MUSCLE[muscleDepart]) || 'musculation')} style={{ width: 42, height: 42 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
           </View>

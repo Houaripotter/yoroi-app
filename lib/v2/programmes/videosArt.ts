@@ -123,6 +123,10 @@ const LOCALES: Record<string, number> = {
 
 /** demoSlug(nom) -> identifiant Gym visual */
 const EXO: Record<string, string> = {
+  // 1er décembre 2026, vérification complète : vidéos exactes retrouvées dans le pack
+  'guillotine_press': '004512',
+  'stiff_leg_deadlift': '154312',
+  'sdt_jambes_tendues': '154312',
   // 1er décembre 2026 : la marche inclinée (cardio de fin de séance), vidéo en ligne
   'marche_inclinee_sur_tapis': '366612',
   'marche_inclinee_matrix': '366612',

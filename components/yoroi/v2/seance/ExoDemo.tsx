@@ -6,13 +6,12 @@
  * sur le même fond papier que l'image, donc sans bord visible.
  */
 import React, { useEffect } from 'react';
+import { VideoExo, aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { Image, View } from 'react-native';
 import { Image as ImageAnimee } from 'expo-image';
 import type { ImageSourcePropType } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useYoroiTheme } from '@/components/yoroi';
-import { demoDe } from '@/lib/v2/programmes/demos';
-import { useSourceDemos } from '@/lib/v2/programmes/demosTest';
 import { traduire } from '@/lib/i18n/tr';
 
 const FONDU = 450;
@@ -20,21 +19,12 @@ const POSE = 700;
 export const FOND_DEMO = '#F2F1EC';
 
 export function ExoDemo({ nom, taille = 96, arrondi = 18, largeur, hauteur, bordure = true }: { nom: string; taille?: number; arrondi?: number; largeur?: number; hauteur?: number; bordure?: boolean }) {
-  const source = useSourceDemos();
-  const images = React.useMemo(() => demoDe(nom), [nom, source]);
-  if (!images) return null;
-  return (
-    <DemoPaire
-      images={images}
-      label={traduire('Animation de l’exercice {0}', traduire(nom))}
-      taille={taille}
-      arrondi={arrondi}
-      largeur={largeur}
-      hauteur={hauteur}
-      bordure={bordure}
-      contenir
-    />
-  );
+  // 1er décembre 2026 : les anciennes animations sont retirées, seule la vidéo Gym visual s'affiche (VideoExo)
+  void bordure;
+  if (!aUneVideo(nom)) return null;
+  const w = largeur ?? taille;
+  const h = hauteur ?? taille;
+  return <VideoExo nom={nom} hauteur={h} arrondi={arrondi} style={{ width: w }} />;
 }
 
 /** Deux images (depart, arrivee) en fondu et en boucle ; une seule image reste fixe */

@@ -23,6 +23,7 @@
  * unique, ne change pas.
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { videoExoDe } from '@/lib/v2/programmes/videosExo';
 import { VideoExo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { DeviceEventEmitter, Image, Pressable, View } from 'react-native';
@@ -50,7 +51,7 @@ import { scoreRecupFiable } from '@/lib/v2/recuperation';
 import { formatDuration } from '@/lib/v2/trainingWeek';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import { resumeDuJour, routeDuJour } from '@/lib/v2/programmes/lancer';
-import { demoDe, demoSlug } from '@/lib/v2/programmes/demos';
+import { demoSlug } from '@/lib/v2/programmes/demos';
 import { machineArt } from '@/lib/v2/seance/machinesArt';
 import type { ExoProgramme } from '@/lib/v2/programmes/types';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
@@ -197,7 +198,7 @@ function VisuelExo({ e, teinte }: { e: ExoProgramme; teinte: 'bleu' | 'creme' | 
   const bord = theme.isDark ? 'rgba(255,255,255,0.12)' : '#FFFFFF';
   // 1er décembre 2026 : la vidéo de l'exercice d'abord
   if (videoExoDe(e.nom) != null) return <VideoExo nom={e.nom} hauteur={64} arrondi={18} style={{ width: 64 }} />;
-  if (demoDe(e.nom)) return <ExoDemo nom={e.nom} taille={64} arrondi={18} />;
+  if (aUneVideo(e.nom)) return <ExoDemo nom={e.nom} taille={64} arrondi={18} />;
   const art = machineArt(demoSlug(e.nom));
   if (art) {
     return (

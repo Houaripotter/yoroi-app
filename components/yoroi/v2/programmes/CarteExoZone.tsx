@@ -5,6 +5,7 @@
  * technique complète à déplier.
  */
 import React, { useState } from 'react';
+import { aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -14,7 +15,6 @@ import { ExoDemo, FOND_DEMO } from '@/components/yoroi/v2/seance/ExoDemo';
 import { FicheTechnique } from '@/components/yoroi/v2/programmes/FicheTechnique';
 import { ExplicationExo } from '@/components/yoroi/v2/programmes/ExplicationExo';
 import { blancA } from '@/components/yoroi/livePalette';
-import { demoDe } from '@/lib/v2/programmes/demos';
 import { useSourceDemos } from '@/lib/v2/programmes/demosTest';
 import { ficheDe } from '@/lib/v2/programmes/fiches';
 import { preuveDe } from '@/lib/v2/programmes/preuves';
@@ -43,7 +43,7 @@ export function CarteExoZone({ exo, numero, total, zone, marge = 44 }: { exo: Ex
   const [ouvert, setOuvert] = useState(false);
   const largeur = Math.max(200, width - marge);
   useSourceDemos();
-  const animee = !!demoDe(exo.nom);
+  const animee = !!aUneVideo(exo.nom);
   const fiche = !!ficheDe(exo.nom);
   const preuve = preuveDe(exo.nom);
   const reps = `${exo.repsMin} ${traduire('à')} ${exo.repsMax}`;
