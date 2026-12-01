@@ -6,6 +6,8 @@
  * maSeance (une seance de « Mes séances », 25 octobre 2026).
  */
 import { PRECISION_EXO } from '@/lib/v2/programmes/musclesExos';
+import { VideoExo, aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
+import { FicheExercice, type ExoFiche } from '@/components/yoroi/v2/programmes/FicheExercice';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { seFaitAvec } from '@/lib/v2/seance/materielBiblio';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -582,6 +584,9 @@ export default function SeanceMuscu() {
     const n = draft.exercises.filter(finiE).length;
     if (n < draft.exercises.length) setBravo({ n, total: draft.exercises.length });
   }, [draft]);
+  // 1er décembre 2026, Houari : voir un exercice (le sien ou le suivant) sans changer d'exercice
+  const [apercu, setApercu] = useState<{ id: string; fiche: ExoFiche } | null>(null);
+  const ouvrirApercu = (e: LiveExercise) => setApercu({ id: e.id, fiche: { nom: sansPrise(e.name).base, muscle: e.muscle ?? '', series: e.cible ? e.sets.length : 0, repsMin: e.cible?.repsMin ?? 0, repsMax: e.cible?.repsMax ?? 0, reposSec: e.repos?.sec ?? e.cible?.reposSec ?? 0 } });
   const exoVu = useRef<string | null>(null);
   useEffect(() => {
     const id = current?.id ?? null;
@@ -1617,6 +1622,13 @@ export default function SeanceMuscu() {
         <BoutonPrincipal onPress={() => setFinishOpen(true)} hauteur={46} rayon={16} compact tailleTexte={15} lignes={1} label={draft.form ? traduire('Enregistrer') : traduire('Terminer')} />
       </View>
 
+      <FicheExercice exo={apercu?.fiche ?? null} onClose={() => setApercu(null)}>
+        {apercu && apercu.id !== current?.id ? (
+          <Pressable onPress={() => { const id = apercu.id; setApercu(null); update((d) => allerAExercice(d, id)); }} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 54, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.accentText : c.primary })}>
+            <Ink size={16} weight="black" color={c.onPrimary}>{traduire('Faire cet exercice maintenant')}</Ink>
+          </Pressable>
+        ) : null}
+      </FicheExercice>
       <Modal visible={!!bravo} transparent animationType="fade" onRequestClose={() => setBravo(null)}>
         <View style={{ flex: 1, backgroundColor: 'rgba(10,14,30,0.45)', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
           <View style={[carteBlanche(c.surface, c.divider), { width: '100%', maxWidth: 380, padding: 24, alignItems: 'center', gap: 10 }]}>
@@ -1647,7 +1659,15 @@ export default function SeanceMuscu() {
       {/* 30 novembre 2026 (Houari : « un gros chrono au milieu, et combien d'exercices il me reste ») */}
       {!draft.form ? (
         <View style={{ alignItems: 'center', marginTop: 8, gap: 6 }}>
-          <ChronoSeance debut={draft.startedAt} taille={52} />
+          {/* 1er décembre 2026 : la vidéo de l'exercice en cours toujours visible en haut, à côté du chrono */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+            {current && !current.cardio && aUneVideo(sansPrise(current.name).base) ? (
+              <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice')}>
+                <VideoExo nom={sansPrise(current.name).base} hauteur={64} arrondi={16} style={{ width: 64 }} />
+              </Pressable>
+            ) : null}
+            <ChronoSeance debut={draft.startedAt} taille={52} />
+          </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'center', paddingHorizontal: 16 }}>
             <PastilleDebut debut={draft.startedAt} onPress={ouvrirDebut} />
             {draft.exercises.length > 0 ? (() => {
@@ -2234,7 +2254,9 @@ export default function SeanceMuscu() {
                   return (
                     <Pressable key={e.id} onPress={() => update((d) => allerAExercice(d, e.id))} accessibilityRole="button" style={({ pressed }) => [carteBlanche(c.surface, c.divider), { minHeight: 70, flexDirection: 'row', alignItems: 'center', padding: 12, gap: 12, opacity: all ? 0.6 : pressed ? 0.85 : 1 }]}>
                       {/* 1er décembre 2026 : la vidéo de l'exercice, son rang en pastille */}
-                      <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={58} numero={i + 1} />
+                      <Pressable onPress={() => ouvrirApercu(e)} accessibilityRole="button" accessibilityLabel={traduire('Voir l’exercice')} hitSlop={4}>
+                        <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={58} numero={i + 1} />
+                      </Pressable>
                       <View style={{ flex: 1, gap: 3 }}>
                         <Ink size={15.5} weight="black" tight color={all ? c.textMuted : c.ink} numberOfLines={2}>{sansTiret(traduire(e.name))}</Ink>
                         <PastilleGroupe exercises={draft.exercises} id={e.id} />
