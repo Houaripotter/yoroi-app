@@ -19,19 +19,26 @@ export default function TousLesExercices() {
   const { theme } = useYoroiTheme();
   const router = useRouter();
   const [fiche, setFiche] = useState<ExoFiche | null>(null);
+  // une seule fenêtre à la fois sur iPhone : la liste se ferme, puis la fiche s'ouvre (et l'inverse)
+  const [liste, setListe] = useState(true);
+  const ATTENTE = 450;
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <Stack.Screen options={{ headerShown: false }} />
       <ExercisePicker
-        visible
+        visible={liste}
         titre={traduire('Tous les exercices')}
         onClose={() => router.back()}
-        onPick={(name, muscle) => setFiche({ nom: sansPrise(name).base, muscle: muscle ?? '', series: 0, repsMin: 0, repsMax: 0, reposSec: 0 })}
+        onPick={(name, muscle) => {
+          const exo: ExoFiche = { nom: sansPrise(name).base, muscle: muscle ?? '', series: 0, repsMin: 0, repsMax: 0, reposSec: 0 };
+          setListe(false);
+          setTimeout(() => setFiche(exo), ATTENTE);
+        }}
         history={VIDE}
         recent={[]}
         already={[]}
       />
-      <FicheExercice exo={fiche} onClose={() => setFiche(null)} />
+      <FicheExercice exo={fiche} onClose={() => { setFiche(null); setTimeout(() => setListe(true), ATTENTE); }} />
     </View>
   );
 }

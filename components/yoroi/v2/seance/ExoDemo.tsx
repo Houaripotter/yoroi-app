@@ -6,6 +6,7 @@
  * sur le même fond papier que l'image, donc sans bord visible.
  */
 import React, { useEffect } from 'react';
+import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { VideoExo, aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { Image, View } from 'react-native';
 import { Image as ImageAnimee } from 'expo-image';
@@ -24,6 +25,8 @@ export function ExoDemo({ nom, taille = 96, arrondi = 18, largeur, hauteur, bord
   if (!aUneVideo(nom)) return null;
   const w = largeur ?? taille;
   const h = hauteur ?? taille;
+  // petite vignette dans une liste : image fixe (fluide) ; grande : la vidéo qui tourne
+  if (Math.max(w, h) < 110) return <VignetteExo nom={nom} taille={Math.max(w, h)} arrondi={arrondi} />;
   return <VideoExo nom={nom} hauteur={h} arrondi={arrondi} style={{ width: w }} />;
 }
 

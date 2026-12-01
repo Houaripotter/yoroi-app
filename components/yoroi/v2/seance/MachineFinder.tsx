@@ -6,8 +6,8 @@
  * Rien n'est envoye par l'app. Catalogue et lecture du bloc : lib/v2/seance/machines.ts.
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { videoExoDe } from '@/lib/v2/programmes/videosExo';
-import { VideoExo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { AppState, FlatList, Image, Modal, Pressable, ScrollView, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
@@ -180,7 +180,7 @@ export function MachineFinder({ visible, onClose, onPick, nommer = nomFr }: Prop
     const art = machineArt(m.id);
     // 1er décembre 2026 : la vidéo du premier exercice de la machine qui en a une, sinon le dessin
     const exoVideo = m.exercices.find((e) => videoExoDe(e) != null);
-    if (exoVideo) return <VideoExo nom={exoVideo} hauteur={size} arrondi={16} style={{ width: size }} />;
+    if (exoVideo) return <VignetteExo nom={exoVideo} taille={size} arrondi={16} />;
     return (
       <View style={{ width: size, height: size, borderRadius: 16, overflow: 'hidden', backgroundColor: PAPIER, borderWidth: 1, borderColor: c.divider }}>
         {art ? <Image source={art} style={{ width: size, height: size }} resizeMode="cover" accessibilityIgnoresInvertColors /> : <Placeholder size={size} color={c.textMuted} />}

@@ -288,6 +288,15 @@ export default function Seances() {
           </View>
         </View>
 
+        {/* 1er décembre 2026 (Houari : « un endroit où voir tous les exercices ») : la bibliothèque avec les vidéos */}
+        <Pressable onPress={() => router.push('/exercices' as never)} accessibilityRole="button" accessibilityLabel={traduire('Tous les exercices')} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingHorizontal: 16, borderRadius: 22, backgroundColor: pressed ? c.fillSubtle : c.surface, borderWidth: 1, borderColor: c.divider })}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Ink size={16} weight="black">{traduire('Tous les exercices')}</Ink>
+            <Ink size={13} color={c.textSecondary}>{traduire('Avec leur vidéo, par muscle et par matériel')}</Ink>
+          </View>
+          <Icon name="chevron" size={18} color={c.textMuted} />
+        </Pressable>
+
         {/* Importer mes seances : visible en haut tant que rien ne vient de Sante */}
         {importSante && loaded && trainings.length > 0 && importedCount === 0 ? <CarteImportSeances onPress={() => setImportOpen(true)} /> : null}
 
@@ -417,15 +426,6 @@ export default function Seances() {
             </TourAnchor>
             </Case>
           ) : null}
-
-          {/* 1er décembre 2026 (Houari : « un endroit où voir tous les exercices ») : la bibliothèque avec les vidéos */}
-          <Pressable onPress={() => router.push('/exercices' as never)} accessibilityRole="button" accessibilityLabel={traduire('Tous les exercices')} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingHorizontal: 16, borderRadius: 22, backgroundColor: pressed ? c.fillSubtle : c.surface, borderWidth: 1, borderColor: c.divider })}>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Ink size={16} weight="black">{traduire('Tous les exercices')}</Ink>
-              <Ink size={13} color={c.textSecondary}>{traduire('Avec leur vidéo, par muscle et par matériel')}</Ink>
-            </View>
-            <Icon name="chevron" size={18} color={c.textMuted} />
-          </Pressable>
 
           {mesSeances ? (
             <Case>

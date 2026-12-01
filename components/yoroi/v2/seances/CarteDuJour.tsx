@@ -23,9 +23,9 @@
  * unique, ne change pas.
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { videoExoDe } from '@/lib/v2/programmes/videosExo';
-import { VideoExo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { DeviceEventEmitter, Image, Pressable, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path } from 'react-native-svg';
@@ -197,7 +197,7 @@ function VisuelExo({ e, teinte }: { e: ExoProgramme; teinte: 'bleu' | 'creme' | 
   const { theme } = useYoroiTheme();
   const bord = theme.isDark ? 'rgba(255,255,255,0.12)' : '#FFFFFF';
   // 1er décembre 2026 : la vidéo de l'exercice d'abord
-  if (videoExoDe(e.nom) != null) return <VideoExo nom={e.nom} hauteur={64} arrondi={18} style={{ width: 64 }} />;
+  if (videoExoDe(e.nom) != null) return <VignetteExo nom={e.nom} taille={64} arrondi={18} />;
   if (aUneVideo(e.nom)) return <ExoDemo nom={e.nom} taille={64} arrondi={18} />;
   const art = machineArt(demoSlug(e.nom));
   if (art) {

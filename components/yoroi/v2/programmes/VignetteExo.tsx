@@ -6,8 +6,8 @@
  * Jamais de case vide. `numero` : le rang de l'exercice, posé en petite pastille sur le coin.
  */
 import React from 'react';
-import { videoExoDe } from '@/lib/v2/programmes/videosExo';
-import { VideoExo } from './VideoExo';
+import { idVideoExo } from '@/lib/v2/programmes/videosExo';
+import { vignetteVideo } from '@/lib/v2/programmes/vignettesArt';
 import { DeviceEventEmitter, Image, View } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -51,9 +51,14 @@ export function VignetteExo({ nom, muscle, cardio = false, taille = 56, arrondi,
   const r = arrondi ?? Math.round(taille * 0.3);
   let dessin: React.ReactNode;
   // 1er décembre 2026 : la vidéo Gym visual passe avant tout le reste, même dans les petites vignettes
-  const video = React.useMemo(() => videoExoDe(nom), [nom]);
-  if (video != null) {
-    dessin = <VideoExo nom={nom} hauteur={taille} arrondi={r} style={{ width: taille }} />;
+  // les listes montrent une image fixe de la vidéo (fluide), la vidéo tourne dans la fiche
+  const image = React.useMemo(() => { const id = idVideoExo(nom); return id ? vignetteVideo(id) : null; }, [nom]);
+  if (image) {
+    dessin = (
+      <View style={{ width: taille, height: taille, borderRadius: r, backgroundColor: '#FFFFFF', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+        <Image source={image} style={{ width: taille, height: taille }} resizeMode="contain" accessibilityIgnoresInvertColors />
+      </View>
+    );
   } else if (v.type === 'animation') {
     dessin = <DemoPaire images={v.images} label={traduire('Animation de l’exercice {0}', traduire(nom))} taille={taille} arrondi={r} bordure={false} contenir />;
   } else if (v.type === 'machine') {

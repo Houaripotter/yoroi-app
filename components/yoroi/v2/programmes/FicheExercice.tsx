@@ -155,6 +155,10 @@ export function FicheExercice({ exo, charge, onClose, onChanger, children }: {
             <View style={{ alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: c.divider }} />
 
             <GrandVisuel e={exo} largeur={largeur} />
+            {/* 1er décembre 2026 : pas encore de vidéo pour cet exercice, on le dit ; la façon de le faire est écrite dessous */}
+            {exo && !cardio && videoExoDe(exo.nom) == null ? (
+              <Ink size={13} weight="extraBold" color={c.danger} style={{ textAlign: 'center' }}>{traduire('Vidéo bientôt disponible')}</Ink>
+            ) : null}
 
             <View style={{ gap: 2 }}>
               {groupe ? <Ink size={12} weight="extraBold" color={c.textSecondary} style={{ letterSpacing: 1.2 }}>{groupe.toLocaleUpperCase()}</Ink> : null}
