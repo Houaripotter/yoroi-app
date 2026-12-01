@@ -5,10 +5,11 @@
 import React from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { videoExoDe } from '@/lib/v2/programmes/videosExo';
+import { idVideoExo, videoExoDe, type SourceVideo } from '@/lib/v2/programmes/videosExo';
+import { garderVideo } from '@/lib/v2/programmes/videosEnLigne';
 import { traduire } from '@/lib/i18n/tr';
 
-function Lecteur({ source, hauteur, arrondi }: { source: number; hauteur: number; arrondi: number }) {
+function Lecteur({ source, hauteur, arrondi }: { source: SourceVideo; hauteur: number; arrondi: number }) {
   const player = useVideoPlayer(source, (p) => {
     p.loop = true;
     p.muted = true;
@@ -35,10 +36,17 @@ export function aUneVideo(nom: string | null | undefined): boolean {
 
 export function VideoExo({ nom, hauteur = 220, arrondi = 20, style }: { nom: string | null | undefined; hauteur?: number; arrondi?: number; style?: StyleProp<ViewStyle> }) {
   const source = React.useMemo(() => videoExoDe(nom), [nom]);
+  React.useEffect(() => {
+    // une vidéo en ligne est gardée sur le téléphone pour la prochaine fois
+    if (source != null && typeof source !== 'number') {
+      const id = idVideoExo(nom);
+      if (id) garderVideo(id);
+    }
+  }, [source, nom]);
   if (source == null) return null;
   return (
     <View style={style}>
-      <Lecteur key={String(source)} source={source} hauteur={hauteur} arrondi={arrondi} />
+      <Lecteur key={typeof source === 'number' ? String(source) : source.uri} source={source} hauteur={hauteur} arrondi={arrondi} />
     </View>
   );
 }
