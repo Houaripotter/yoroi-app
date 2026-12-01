@@ -19,7 +19,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Laurier } from '@/components/yoroi/v2/premium/Preuve';
 import { FREE_FOREVER, formatMoney, storeRating } from '@/lib/v2/premium/offer';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
-import { Bouton, ND, PhraseColoree, Txt, alpha } from './kit';
+import { Bouton, ChiffresColores, ND, PhraseColoree, Txt, alpha } from './kit';
 import type { EtatFormules } from './formules';
 import { FONT, useNuit } from './theme';
 
@@ -117,7 +117,7 @@ export function Promesse({ formules, onNext, onBack, onReessayer, reprise }: {
               </View>
               <Laurier height={44} color={T.orFonce} mirrored />
             </View>
-            <Txt style={[st.notesTxt, { color: T.sub }]}>{traduirePluriel(note.total, note.total > 1, '{0} sur {1} · {2} note', '{0} sur {1} · {2} notes', note.note, note.stores, note.total)}</Txt>
+            <ChiffresColores style={[st.notesTxt, { color: T.sub }]} couleur={T.acc} texte={traduirePluriel(note.total, note.total > 1, '{0} sur {1} · {2} note', '{0} sur {1} · {2} notes', note.note, note.stores, note.total)} />
           </View>
         ) : null}
       </Animated.ScrollView>
@@ -131,9 +131,9 @@ export function Promesse({ formules, onNext, onBack, onReessayer, reprise }: {
         {sansOffre && formules.statut !== 'loading' ? (
           <Bouton label={traduire('Réessayer')} onPress={onReessayer} />
         ) : (
-          <Bouton label={essai ? traduire('Essayer gratuitement') : traduire('Continuer')} onPress={onNext} chargement={sansOffre && formules.statut === 'loading'} />
+          <Bouton label={essai ? traduire('Essayer gratuitement') : traduire('Continuer')} onPress={onNext} chargement={sansOffre && formules.statut === 'loading'} chevron />
         )}
-        {prix ? <Txt style={[st.prix, { color: T.sub }]}>{prix}</Txt> : null}
+        {prix ? <ChiffresColores style={[st.prix, { color: T.sub }]} couleur={T.acc} texte={prix} /> : null}
         {formules.exemple ? <Txt style={[st.prix, { color: T.sub, marginTop: 4 }]}>{traduire('Aperçu, prix d’exemple')}</Txt> : null}
       </View>
     </View>
@@ -182,7 +182,7 @@ export function Rappel({ essaiJours, onNext, onBack }: { essaiJours: number; onN
           ))}
         </View>
         <View style={{ flex: 1 }} />
-        <Bouton label={traduire('Continuer')} onPress={onNext} />
+        <Bouton label={traduire('Continuer')} onPress={onNext} chevron />
       </Animated.View>
     </View>
   );

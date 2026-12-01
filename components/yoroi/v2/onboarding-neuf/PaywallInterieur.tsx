@@ -389,6 +389,7 @@ export function PaywallInterieur({ origine, compteur = null, apercu, onFini }: {
           onPress={() => (selection ? void acheter() : reessayer())}
           actif={!!selection || !(formules.statut === 'unavailable' && !formules.exemple)}
           chargement={occupe || (!selection && formules.statut === 'loading')}
+          chevron
         />
         {lignePrix ? <Txt style={[s.lignePrix, { color: T.sub }]} numberOfLines={2}>{lignePrix}</Txt> : null}
         <View style={s.liens}>

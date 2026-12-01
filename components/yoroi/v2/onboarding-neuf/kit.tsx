@@ -196,6 +196,16 @@ export function Haut({ total, progres, onBack, onClose }: { etape?: number; tota
  * Le mot cle de la phrase en couleur. La phrase et le mot arrivent traduits ; si le mot n'est pas dans la phrase
  * (une langue l'ecrit autrement), la phrase s'affiche simplement, sans couleur.
  */
+/** Les chiffres et les prix d'une phrase deja traduite, en couleur et en gras (comme dans INRO) */
+export function ChiffresColores({ texte, couleur, style }: { texte: string; couleur: string; style: StyleProp<TextStyle> }) {
+  const morceaux = texte.split(/(\d[\d\s\u00A0\u202F.,]*\d(?:\s?[€$£%])?|\d(?:\s?[€$£%])?|[€$£]\s?\d[\d.,]*)/g);
+  return (
+    <Txt style={style}>
+      {morceaux.map((m, k) => (k % 2 === 1 ? <Txt key={k} style={{ color: couleur, fontWeight: '800' }}>{m}</Txt> : m))}
+    </Txt>
+  );
+}
+
 export function PhraseColoree({ phrase: brute, mot, couleur, style }: { phrase: string; mot?: string | null; couleur: string; style: StyleProp<TextStyle> }) {
   // « combien ? » : le point d'interrogation ne part jamais seul a la ligne
   const phrase = insecables(brute);
@@ -357,8 +367,11 @@ export function Bas({ label, onPress, oeil, actif = true, lienBas, onLienBas, ch
   );
 }
 
-/** Le bouton principal : eteint (le pastel de l'app) tant que la reponse manque, puis bleu nuit plein */
-export function Bouton({ label, onPress, actif = true, fond, encre, chargement }: { label: string; onPress: () => void; actif?: boolean; fond?: string; encre?: string; chargement?: boolean }) {
+/**
+ * Le bouton principal : eteint (le pastel de l'app) tant que la reponse manque, puis bleu nuit plein.
+ * 1er decembre 2026 (Houari, comme INRO) : `chevron` ajoute un petit « › » a droite du texte, sur les boutons des paywalls.
+ */
+export function Bouton({ label, onPress, actif = true, fond, encre, chargement, chevron = false }: { label: string; onPress: () => void; actif?: boolean; fond?: string; encre?: string; chargement?: boolean; chevron?: boolean }) {
   const T = useNuit();
   const K = useK();
   return (
@@ -375,6 +388,11 @@ export function Bouton({ label, onPress, actif = true, fond, encre, chargement }
     >
       {chargement ? (
         <Points couleur={encre ?? T.accInk} />
+      ) : chevron ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+          <Txt numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[K.boutonTxt, { color: actif ? encre ?? T.accInk : alpha(T.ink, 0.36), flexShrink: 1 }]}>{label}</Txt>
+          <Txt allowFontScaling={false} style={[K.boutonTxt, { color: actif ? encre ?? T.accInk : alpha(T.ink, 0.36), fontSize: 26, lineHeight: 28, marginTop: -3 }]}>›</Txt>
+        </View>
       ) : (
         <Txt numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[K.boutonTxt, { color: actif ? encre ?? T.accInk : alpha(T.ink, 0.36) }]}>{label}</Txt>
       )}

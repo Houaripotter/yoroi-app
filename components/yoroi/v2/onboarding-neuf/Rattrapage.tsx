@@ -222,7 +222,7 @@ export function Rattrapage({ formules, apercu, mesure, onAchat, onFermer, onCond
               <ActivityIndicator color={T.ink} />
             </View>
           ) : (
-            <Bouton label={traduire('Continuer')} onPress={() => void acheter()} />
+            <Bouton label={traduire('Continuer')} onPress={() => void acheter()} chevron />
           )}
           {ancien ? <Txt style={[st.renouvelle, { color: T.ink }]}>{traduire('Se renouvelle à {0} par an après la première année', ancien)}</Txt> : null}
           <View style={st.liens}>

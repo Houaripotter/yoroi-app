@@ -285,7 +285,7 @@ export function PaywallOffre({ formules, apercu, onAchat, onFermer, onAnnule, on
         <Txt style={[f.mention, { color: T.sub }]}>{mention}</Txt>
         <View style={{ marginTop: 10 }}>
           {selection ? (
-            <Bouton label={traduire('Continuer')} onPress={() => void acheter()} chargement={attente} />
+            <Bouton label={traduire('Continuer')} onPress={() => void acheter()} chargement={attente} chevron />
           ) : (
             <Bouton label={traduire('Réessayer')} onPress={onReessayer} chargement={formules.statut === 'loading'} />
           )}

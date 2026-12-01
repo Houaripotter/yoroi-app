@@ -26,15 +26,17 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { Alerte, Bouton, Ecran, ND, Txt, alpha } from './kit';
 import { ECRANS_APP, FONT, useNuit, type Palette } from './theme';
 
+// 1er decembre 2026 (Houari, comme INRO le 27 novembre) : environ 3 secondes au lieu de 8. Le bouton attend
+// toujours que l'enregistrement soit fini (fini), pour ne jamais partir avant que le profil soit sauve.
 const BORNES = [
-  { debut: 0, fin: 1900 },
-  { debut: 1900, fin: 4300 },
-  { debut: 4300, fin: 7200 },
+  { debut: 0, fin: 900 },
+  { debut: 900, fin: 1800 },
+  { debut: 1800, fin: 2500 },
 ];
-const T_PASTILLES_FIN = 4300;
-const T_CARTES = 4650;
-const T_PRET = 7500;
-const T_BOUTON = 8000;
+const T_PASTILLES_FIN = 1800;
+const T_CARTES = 1650;
+const T_PRET = 2500;
+const T_BOUTON = 2900;
 
 const PLACES: [number, number, number][] = [
   [0.06, 0.04, -4], [0.5, 0.11, 3], [0.2, 0.26, -2], [0.47, 0.37, 4],
