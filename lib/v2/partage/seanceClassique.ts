@@ -1,0 +1,91 @@
+/**
+ * Les chiffres des cartes de partage classiques d'une séance de musculation (1er décembre 2026, Houari :
+ * « que les utilisateurs retrouvent les cartes qu'ils avaient avant, sans trop innover »).
+ * Durée, volume, records, exercices et leurs séries, muscles travaillés, groupes pour le radar, 7 derniers jours.
+ * Données pures, aucun composant.
+ */
+import { getTrainingById, getTrainings } from '@/lib/database';
+import type { Training } from '@/lib/database';
+import { getSportName } from '@/lib/sports';
+import { logger } from '@/lib/security/logger';
+import { durationOf, exercisesOf, tonnage, workSetsOf } from '@/lib/v2/trainingWeek';
+import { dedupeTrainings } from '@/lib/v2/seances/dedupe';
+import { recordsDe, trier } from '@/lib/v2/cartes/exploits';
+import { musclesDeSeance } from '@/lib/v2/cartes/donneesEnPlus';
+import { jourDe } from '@/lib/v2/dateLocale';
+import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { traduire } from '@/lib/i18n/tr';
+import type { ZoneId } from '@/lib/v2/programmes/zones';
+
+export type GroupeRadar = 'Pectoraux' | 'Dos' | 'Épaules' | 'Bras' | 'Jambes' | 'Abdos';
+export const GROUPES_RADAR: GroupeRadar[] = ['Dos', 'Jambes', 'Pectoraux', 'Bras', 'Abdos', 'Épaules'];
+
+export type SeanceClassique = {
+  titre: string;
+  dureeMin: number;
+  volumeKg: number;
+  exercices: { nom: string; series: number }[];
+  records: { valeur: string; unite: string; exercice: string }[];
+  zones: ZoneId[];
+  radar: Record<GroupeRadar, number>;
+  /** les 7 derniers jours jusqu'au jour de la séance, du plus ancien au plus récent */
+  jours: { lettre: string; fait: boolean }[];
+};
+
+/** « 1h 8min », « 45min » */
+export function dureeTexte(min: number): string {
+  const m = Math.max(0, Math.round(min));
+  const h = Math.floor(m / 60);
+  return h > 0 ? `${h}h ${m % 60}min` : `${m}min`;
+}
+
+/** « 6 815 » */
+export function milliers(n: number): string {
+  return String(Math.round(Math.max(0, n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
+function moinsJours(iso: string, n: number): string {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() - n);
+  return jourDe(d);
+}
+
+export async function chargerSeanceClassique(id: number): Promise<SeanceClassique | null> {
+  const t = await getTrainingById(id);
+  if (!t) return null;
+  let tous: Training[] = [];
+  try {
+    tous = dedupeTrainings((await getTrainings()) ?? []);
+  } catch (e) {
+    logger.warn('[cartes classiques] séances', e);
+  }
+  if (!tous.some((x) => x.id === id)) tous = [...tous, t];
+  const tries = trier(tous);
+  const avant = tries.slice(0, Math.max(0, tries.findIndex((x) => x.id === id)));
+  const exercices = exercisesOf(t)
+    .map((e) => ({ nom: sansTiret(traduire(e.name ?? '')), series: workSetsOf(e).length }))
+    .filter((e) => e.nom && e.series > 0);
+  const records = recordsDe(t, avant)
+    .filter((r) => r.type === 'record_charge')
+    .map((r) => ({ valeur: r.hero.value, unite: r.hero.unit ?? 'kg', exercice: r.accroche }));
+  const m = musclesDeSeance(t);
+  const radar = Object.fromEntries(GROUPES_RADAR.map((g) => [g, 0])) as Record<GroupeRadar, number>;
+  for (const g of m?.groupes ?? []) if (g.nom in radar) radar[g.nom as GroupeRadar] += g.series;
+  const jour = jourDe(t.date);
+  const faits = new Set(tous.map((x) => jourDe(x.date)));
+  const lettres = traduire('D,L,M,M,J,V,S').split(',');
+  const jours = [6, 5, 4, 3, 2, 1, 0].map((n) => {
+    const d = moinsJours(jour, n);
+    return { lettre: lettres[new Date(`${d}T12:00:00`).getDay()] ?? '', fait: faits.has(d) };
+  });
+  return {
+    titre: getSportName(t.sport) || traduire('Musculation'),
+    dureeMin: durationOf(t),
+    volumeKg: tonnage(t),
+    exercices,
+    records,
+    zones: (m?.zones ?? []) as ZoneId[],
+    radar,
+    jours,
+  };
+}

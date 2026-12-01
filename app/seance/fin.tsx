@@ -406,7 +406,7 @@ export default function SeanceFin() {
       </ScrollView>
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 22, paddingTop: 12, paddingBottom: insets.bottom + 16, backgroundColor: c.background, flexDirection: 'row', gap: 10 }}>
-        <BoutonCarte onPress={() => router.push((bilan?.carte ? lienCarteBilan(`seance:${id}`) : `/carte?moment=seance&id=${id}`) as any)} />
+        <BoutonCarte onPress={() => router.push(((result?.tonnage ?? 0) > 0 ? `/partage-seance?id=${id}` : bilan?.carte ? lienCarteBilan(`seance:${id}`) : `/carte?moment=seance&id=${id}`) as any)} />
         <BoutonPrincipal onPress={close} label={traduire("Terminer")} hauteur={58} rayon={22} tailleTexte={17} style={{ flex: 1 }} />
       </View>
 
