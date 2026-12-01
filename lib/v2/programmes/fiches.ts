@@ -8,6 +8,7 @@
 
 export type FicheExo = { consignes: string[]; erreurs: string[]; securite?: string };
 import { FICHES_BIBLIO } from './fichesBiblio';
+import { LANG, traduire } from '@/lib/i18n/tr';
 
 const FICHES_PROG: Record<string, FicheExo> = {
   // PECTORAUX
@@ -1996,5 +1997,9 @@ export const FICHES_EXO: Record<string, FicheExo> = { ...FICHES_PROG, ...FICHES_
 
 /** La fiche technique d’un exercice, par son nom exact */
 export function ficheDe(nom: string): FicheExo | undefined {
-  return FICHES_EXO[nom];
+  const f = FICHES_EXO[nom];
+  // 1er décembre 2026 : dans une autre langue, une fiche pas encore traduite ne s'affiche pas (jamais de français
+  // au milieu d'une app en japonais) ; la vidéo, elle, reste
+  if (f && LANG !== 'fr' && f.consignes.length > 0 && traduire(f.consignes[0]) === f.consignes[0]) return undefined;
+  return f;
 }
