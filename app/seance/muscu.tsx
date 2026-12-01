@@ -86,7 +86,6 @@ import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSe
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
 import { BoutonCoachVocal, useCoachVocal } from '@/components/yoroi/v2/seance/CoachVocal';
 import { PeseeSeanceRapide } from '@/components/yoroi/v2/corps/PeseeSeance';
-import { cibleDefilement } from '@/lib/v2/seances/defilementExo';
 import { completerExercice } from '@/lib/v2/seances/exerciceEnregistre';
 import { DUREE_MESSAGE_MS, decisionFinRepos, retirerReposFini } from '@/lib/v2/seances/finRepos';
 import { alternativesCardio, annulerFinCardio, estCardioFin, demarrer as demarrerChrono, dureeFinaleSec, ecouleMs, enCours as chronoEnCours, finObjectifMs, nomCardioFin, nouveauChrono, objectifAtteint, pause as pauseChrono, programmerFinCardio, suiteFinCardio } from '@/lib/v2/seances/cardioFin';
@@ -574,11 +573,10 @@ export default function SeanceMuscu() {
     if (exoVu.current === id) return;
     exoVu.current = id;
     serieBas.current = null;
-    // la nouvelle page se mesure d'abord (onLayout), puis on defile en douceur
+    // 1er décembre 2026, Houari : un nouvel exercice s'ouvre toujours en haut de la page (vidéo, guide, puis séries)
     const t = setTimeout(() => {
-      const y = cibleDefilement({ scrollY: scrollY.current, vueH: vueH.current, basMasque: basMasque.current, carteY: carteY.current, serieBas: serieBas.current });
-      if (y !== null) scrollRef.current?.scrollTo({ y, animated: true });
-    }, 120);
+      scrollRef.current?.scrollTo({ y: 0, animated: false });
+    }, 60);
     return () => clearTimeout(t);
   }, [current?.id]);
 
