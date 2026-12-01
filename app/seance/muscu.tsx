@@ -1661,11 +1661,6 @@ export default function SeanceMuscu() {
         <View style={{ alignItems: 'center', marginTop: 8, gap: 6 }}>
           {/* 1er décembre 2026 : la vidéo de l'exercice en cours toujours visible en haut, à côté du chrono */}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            {current && !current.cardio && aUneVideo(sansPrise(current.name).base) ? (
-              <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice')}>
-                <VideoExo nom={sansPrise(current.name).base} hauteur={96} arrondi={20} style={{ width: 96 }} />
-              </Pressable>
-            ) : null}
             <ChronoSeance debut={draft.startedAt} taille={52} />
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'center', paddingHorizontal: 16 }}>
@@ -1798,7 +1793,12 @@ export default function SeanceMuscu() {
               </Pressable>
             </View>
 
-            {/* 1er décembre 2026 : la vidéo n'est montrée qu'une fois, en haut à côté du chrono */}
+            {/* 1er décembre 2026 : une seule vidéo, en grand sous le nom de l'exercice ; la toucher ouvre la fiche */}
+            {aUneVideo(sansPrise(current.name).base) ? (
+              <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice')}>
+                <VideoExo nom={sansPrise(current.name).base} hauteur={230} arrondi={22} style={{ marginHorizontal: 4 }} />
+              </Pressable>
+            ) : null}
 
             {/* 30 octobre 2026 : position, mouvement, à éviter, en trois lignes (lib/v2/programmes/explications.ts) */}
             <GuideExo nom={sansPrise(current.name).base} sansVideo style={{ marginHorizontal: 4 }} />
