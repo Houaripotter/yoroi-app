@@ -51,7 +51,7 @@ export function VignetteExo({ nom, muscle, cardio = false, taille = 56, arrondi,
   const r = arrondi ?? Math.round(taille * 0.3);
   let dessin: React.ReactNode;
   // 1er décembre 2026 : la vidéo Gym visual passe avant tout le reste, même dans les petites vignettes
-  const video = React.useMemo(() => (cardio ? null : videoExoDe(nom)), [nom, cardio]);
+  const video = React.useMemo(() => videoExoDe(nom), [nom]);
   if (video != null) {
     dessin = <VideoExo nom={nom} hauteur={taille} arrondi={r} style={{ width: taille }} />;
   } else if (v.type === 'animation') {

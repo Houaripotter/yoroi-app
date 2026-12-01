@@ -123,6 +123,10 @@ const LOCALES: Record<string, number> = {
 
 /** demoSlug(nom) -> identifiant Gym visual */
 const EXO: Record<string, string> = {
+  // 1er décembre 2026 : la marche inclinée (cardio de fin de séance), vidéo en ligne
+  'marche_inclinee': '366612',
+  'marche_inclinee_sur_tapis': '366612',
+  'marche_inclinee_matrix': '366612',
   '1000m_rameur': '116112',
   '1000m_skierg': '214212',
   '100_wall_balls': '516112',
