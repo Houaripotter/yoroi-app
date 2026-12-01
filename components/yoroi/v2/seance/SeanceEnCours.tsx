@@ -3,8 +3,8 @@
  * passé sur l'accueil, elle reste visible partout, avec le chrono, l'exercice et la série. Un toucher la reprend.
  * Houari : « il faut qu'on voie qu'une séance est en cours ». Lit le brouillon (lib/v2/seance/model.ts).
  */
-import React, { useCallback, useEffect, useState } from 'react';
-import { AppState, Pressable, View } from 'react-native';
+import React, { useCallback, useEffect, useState, useMemo, useRef } from 'react';
+import { AppState, Pressable, View, Animated as AnimatedRN, PanResponder, useWindowDimensions } from 'react-native';
 import { usePathname, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
@@ -36,6 +36,9 @@ export function ligneEnCours(d: SeanceDraft): string {
   return i >= 0 ? traduire('{0}, série {1} sur {2}', nom, i + 1, cur.sets.length) : traduire('{0}, bouclé', nom);
 }
 
+/** la place du bandeau choisie en le faisant glisser (0 = au dessus de la barre d'onglets) */
+let positionBandeau = 0;
+
 export function SeanceEnCours() {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
@@ -49,6 +52,16 @@ export function SeanceEnCours() {
   const [chrono, setChrono] = useState<BrouillonChrono | null>(null);
   const [anciens, setAnciens] = useState<SeanceDraft[]>([]);
   const [now, setNow] = useState(Date.now());
+  // 1er décembre 2026, Houari : « il faut que je puisse la bouger » ; on la fait glisser vers le haut ou le bas,
+  // elle garde sa place d'un écran à l'autre (le temps que l'app reste ouverte)
+  const { height: hauteurEcran } = useWindowDimensions();
+  const decalage = useRef(new AnimatedRN.Value(positionBandeau)).current;
+  const glisser = useMemo(() => PanResponder.create({
+    onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dy) > 8 && Math.abs(g.dy) > Math.abs(g.dx),
+    onPanResponderMove: (_, g) => decalage.setValue(Math.min(0, Math.max(-hauteurEcran * 0.65, positionBandeau + g.dy))),
+    onPanResponderRelease: (_, g) => { positionBandeau = Math.min(0, Math.max(-hauteurEcran * 0.65, positionBandeau + g.dy)); },
+    onPanResponderTerminate: (_, g) => { positionBandeau = Math.min(0, Math.max(-hauteurEcran * 0.65, positionBandeau + g.dy)); },
+  }), [decalage, hauteurEcran]);
 
   const lire = useCallback(() => {
     chargerBrouillonChrono()
@@ -147,7 +160,7 @@ export function SeanceEnCours() {
   };
 
   return (
-    <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: Math.max(insets.bottom - 8, 0) + 14 + 64 + 10 }}>
+    <AnimatedRN.View pointerEvents="box-none" {...glisser.panHandlers} style={{ position: 'absolute', left: 0, right: 0, bottom: Math.max(insets.bottom - 8, 0) + 14 + 64 + 10, transform: [{ translateY: decalage }] }}>
       <Pressable
         onPress={ouvrir}
         accessibilityRole="button"
@@ -184,6 +197,6 @@ export function SeanceEnCours() {
           <Icon name="chevron" size={16} color={c.onPrimary} />
         </View>
       </Pressable>
-    </View>
+    </AnimatedRN.View>
   );
 }
