@@ -11,11 +11,12 @@
  *  - lecture impossible du stockage : rien (on ne derange pas au moindre doute) ;
  *  - marquee vue quand la personne la ferme.
  */
+import type { NomSticker } from '@/components/yoroi/v2/stickers';
 
 /** La version dont l'utilisateur a deja vu les nouveautes */
 export const QUOI_DE_NEUF_VU_KEY = '@yoroi_quoi_de_neuf_vu_version';
 /** La version que decrit la fenetre (la liste NOUVEAUTES ci dessous) */
-export const VERSION_NOUVEAUTES = '3.0.3';
+export const VERSION_NOUVEAUTES = '3.0.4';
 
 /** Compare deux versions « 3.0.2 » : negatif si a < b */
 export function comparerVersionsApp(a: string, b: string): number {
@@ -89,14 +90,14 @@ export async function marquerQuoiDeNeufVu(p: PortsQuoiDeNeuf): Promise<void> {
   }
 }
 
-// ── Les nouveautes de la 3.0.3 (12 novembre 2026) ──────────────────────────
-// Reprend les notes de version 3.0.3 (~/Desktop/YOROI_store_2026/notes_3.0.3/NOTES_FR.md), rien de plus.
+// ── Les nouveautes de la 3.0.4 (1er décembre 2026) ─────────────────────────
+// Ce qui arrive avec la 3.0.4, rien de plus. Les rubriques de la 3.0.3 restent dans l'historique git.
 // plateforme : rubrique reservee a iOS ou a Android (jamais Apple, iCloud ni Apple Watch sur Android).
 // Textes en francais, passes par traduire() a l'affichage.
 
 export type Nouveaute = {
   id: string;
-  sticker: 'sauvegarde' | 'coffre_ouvert' | 'chrono' | 'sport_marche' | 'sablier' | 'records' | 'langue';
+  sticker: NomSticker;
   ton: 'peche' | 'menthe' | 'creme' | 'lilas' | 'ciel';
   titre: string;
   texte: string;
@@ -106,65 +107,46 @@ export type Nouveaute = {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
-    id: 'sauvegarde_ios',
-    plateforme: 'ios',
-    sticker: 'sauvegarde',
-    ton: 'menthe',
-    titre: 'Ta sauvegarde, automatique',
-    texte: 'Une copie sur iCloud après chaque séance et chaque pesée. Tes photos ne quittent jamais ton téléphone.',
-  },
-  {
-    id: 'sauvegarde_android',
-    plateforme: 'android',
-    sticker: 'sauvegarde',
-    ton: 'menthe',
-    titre: 'Ta sauvegarde, automatique',
-    texte: 'Une copie dans ton cloud après chaque séance et chaque pesée. Tes photos ne quittent jamais ton téléphone.',
-  },
-  {
-    id: 'retrouver',
-    sticker: 'coffre_ouvert',
+    id: 'videos',
+    sticker: 'videos',
     ton: 'ciel',
-    titre: 'Tes données, retrouvées en un geste',
-    texte: 'Choisis ta sauvegarde dans la liste et tout revient.',
+    titre: 'Chaque exercice en vidéo',
+    texte: 'Plus de 500 exercices montrés en vidéo, dans ta séance et dans chaque fiche. Elle tourne sans couper ta musique.',
   },
   {
-    id: 'repos_montre',
-    plateforme: 'ios',
+    id: 'tous_les_exercices',
+    sticker: 'recherche',
+    ton: 'menthe',
+    titre: 'Tous les exercices, au même endroit',
+    texte: 'En haut de Séances : cherche par nom, filtre par muscle, touche un exercice pour voir sa fiche.',
+  },
+  {
+    id: 'guide',
+    sticker: 'carnet',
+    ton: 'creme',
+    titre: 'Comment bien le faire',
+    texte: 'Pour chaque exercice : les gestes clés en couleur, ce qu’il faut éviter et les conseils de sécurité.',
+  },
+  {
+    id: 'seance_claire',
     sticker: 'chrono',
     ton: 'peche',
-    titre: 'Le même repos sur ta montre et ton iPhone',
-    texte: 'Avec le nom de l’exercice, et un clap en bois à 10 secondes de la fin.',
+    titre: 'Une séance plus claire',
+    texte: 'Un grand chrono, l’exercice où tu en es, les répétitions conseillées pour ton objectif et un bravo à chaque exercice terminé.',
   },
   {
-    id: 'cardio_montre',
-    plateforme: 'ios',
-    sticker: 'sport_marche',
+    id: 'cartes_partage',
+    sticker: 'partager',
     ton: 'lilas',
-    titre: 'Ta marche et ton cardio de l’Apple Watch',
-    texte: 'Reprends les dans ta séance, et corrige l’heure de début.',
+    titre: 'De nouvelles cartes à partager',
+    texte: 'Neuf cartes pour ta séance : muscles travaillés, exercices, radar, ta semaine, tes records et ce que tu as soulevé.',
   },
   {
-    id: 'heure_debut',
-    plateforme: 'android',
-    sticker: 'sablier',
-    ton: 'lilas',
-    titre: 'Tu as commencé plus tôt ?',
-    texte: 'Corrige l’heure de début de ta séance.',
-  },
-  {
-    id: 'plaques',
-    sticker: 'records',
-    ton: 'creme',
-    titre: 'Tes records en plaques',
-    texte: 'Ils arrivent dans Progrès.',
-  },
-  {
-    id: 'langues',
-    sticker: 'langue',
+    id: 'a_ta_main',
+    sticker: 'reglage_machine',
     ton: 'ciel',
-    titre: 'YOROI parle 28 langues',
-    texte: 'Dont l’arabe. L’app suit la langue de ton téléphone.',
+    titre: 'Une séance à ta main',
+    texte: 'Un exercice que tu n’aimes pas ? Écarte le, il ne te sera plus proposé. Ta machine affiche 2,3 ou 6,8 kg ? Règle sa pile.',
   },
 ];
 
