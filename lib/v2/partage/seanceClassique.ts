@@ -14,7 +14,7 @@ import { recordsDe, trier } from '@/lib/v2/cartes/exploits';
 import { musclesDeSeance } from '@/lib/v2/cartes/donneesEnPlus';
 import { jourDe } from '@/lib/v2/dateLocale';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
-import { traduire } from '@/lib/i18n/tr';
+import { LANG, LANGUES_INFO, traduire } from '@/lib/i18n/tr';
 import type { ZoneId } from '@/lib/v2/programmes/zones';
 
 export type GroupeRadar = 'Pectoraux' | 'Dos' | 'Épaules' | 'Bras' | 'Jambes' | 'Abdos';
@@ -40,8 +40,9 @@ export function dureeTexte(min: number): string {
 }
 
 /** « 6 815 » */
+  // séparateur des milliers de la langue du téléphone (6 815 en français, 6,815 en japonais)
 export function milliers(n: number): string {
-  return String(Math.round(Math.max(0, n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return String(Math.round(Math.max(0, n))).replace(/\B(?=(\d{3})+(?!\d))/g, LANGUES_INFO[LANG].milliers);
 }
 
 function moinsJours(iso: string, n: number): string {
