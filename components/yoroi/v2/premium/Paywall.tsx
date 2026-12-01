@@ -51,7 +51,7 @@ import { usePremium, type PremiumPackage } from '@/context/PremiumContext';
 import { PREVIEW_PURCHASE_MESSAGE } from '@/lib/v2/creator/purchasePreview';
 import { EXAMPLE_PACKAGES, previewTrial, usePaywallVariant } from '@/lib/v2/creator/paywallVariant';
 import * as Notifications from 'expo-notifications';
-import { savingsPercent, sortOffers, trialFor, type OfferInfo } from '@/lib/v2/premium/offer';
+import { FREE_FOREVER, savingsPercent, sortOffers, storeRating, trialFor, type OfferInfo } from '@/lib/v2/premium/offer';
 import { offresEvent, paywallEvent } from '@/lib/v2/premium/events';
 import { SOURCES, estSourcePremium, type SourcePaywall, type SourcePremium } from '@/lib/v2/premium/sources';
 import { longDate, scheduleTrialReminder, storeName } from '@/lib/v2/onboarding/trial';
@@ -77,8 +77,9 @@ import { safeOpenURL } from '@/lib/security/validators';
 import { playLevelUpSound } from '@/lib/soundManager';
 import { ChargementPetit } from '@/components/yoroi/v2/chargement/Chargement';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
-import { traduire, LANG } from '@/lib/i18n/tr';
+import { traduire, traduirePluriel, LANG } from '@/lib/i18n/tr';
 import { sticker } from '@/components/yoroi/v2/stickers';
+import { Laurier } from '@/components/yoroi/v2/premium/Preuve';
 
 const CASTLE = require('@/assets/avatars/app/monde/fonds/verticale_chateau.webp');
 const APPLE_EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
@@ -604,6 +605,15 @@ export function Paywall({ source, origine, compteur, preview, recap, onFinish, o
         : maintient && me.start != null
           ? traduire('Ton plan pour garder {0} kg.', kg(me.start))
           : traduire('Ton plan, en entier.');
+  // 1er decembre 2026 (Houari, « comme INRO ») : le titre d'INRO, YOROI en bleu, au centre
+  const [titreAvant = '', titreApres = ''] = (heroTrial ? traduire('On veut que tu essaies {0} gratuitement.', '\u0000') : traduire('Découvre tout {0}, sans limite.', '\u0000')).split('\u0000');
+  const titreInro = !isPremium && !mur;
+  // les trois coches d'INRO : un mot en couleur dans chaque phrase
+  const coches: { titre: string; mt: string; sous: string; ms: string }[] = [
+    { titre: traduire('Tes courbes en entier'), mt: traduire('en entier'), sous: traduire('Poids, mesures, force et santé, sur 6 mois, 1 an et tout ton historique'), ms: traduire('tout ton historique') },
+    { titre: traduire('Tes analyses'), mt: traduire('analyses'), sous: traduire('Ton poids projeté, ton radar de performance et ton bilan en PDF'), ms: traduire('radar de performance') },
+    { titre: traduire('Tout le monde samouraï'), mt: traduire('samouraï'), sous: traduire('Toutes les scènes et tous les personnages, sans attendre'), ms: traduire('sans attendre') },
+  ];
   const subtitle = isPremium
     ? traduire('Tout ce qui est marqué Premium est ouvert.')
     : !mur && (ciblePlan || maintient)
@@ -794,16 +804,26 @@ export function Paywall({ source, origine, compteur, preview, recap, onFinish, o
 
         <View style={{ paddingHorizontal: GUTTER, paddingTop: small ? 10 : 14 }}>
           {/* 2. Le titre : la couronne et YOROI PREMIUM en bleu, ton chemin vers ton cap, ce qui reste gratuit */}
-          <Animated.View entering={ENTREE} style={{ gap: 6 }}>
+          <Animated.View entering={ENTREE} style={{ gap: 8, alignItems: 'center' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <Icon name="crown" size={13} color={pw.bleu} />
               <Ink size={11} weight="black" color={pw.bleu} style={{ letterSpacing: 1.5 }}>{traduire("YOROI PREMIUM")}</Ink>
             </View>
-            <Ink size={small ? 25 : 29} weight="black" tight color={pw.encre} style={{ lineHeight: small ? 29 : 33 }} accessibilityRole="header">
-              {heroTitle}
-              {titleBottom ? <Ink size={small ? 25 : 29} weight="black" tight color={pw.bleu}>{`\n${titleBottom}`}</Ink> : null}
-            </Ink>
-            <Ink size={small ? 13.5 : 14} weight="bold" color={pw.gris} style={{ lineHeight: small ? 19 : 20 }}>{subtitle}</Ink>
+            {titreInro ? (
+              <Ink size={small ? 26 : 29} weight="black" color={pw.encre} style={{ lineHeight: small ? 32 : 35, textAlign: 'center', paddingHorizontal: 6 }} accessibilityRole="header">
+                {titreAvant}
+                <Ink size={small ? 26 : 29} weight="black" color={pw.bleu}>YOROI</Ink>
+                {titreApres}
+              </Ink>
+            ) : (
+              <>
+                <Ink size={small ? 25 : 28} weight="black" color={pw.encre} style={{ lineHeight: small ? 31 : 34, textAlign: 'center' }} accessibilityRole="header">
+                  {heroTitle}
+                  {titleBottom ? <Ink size={small ? 25 : 28} weight="black" color={pw.bleu}>{`\n${titleBottom}`}</Ink> : null}
+                </Ink>
+                <Ink size={small ? 13.5 : 14} weight="bold" color={pw.gris} style={{ lineHeight: small ? 19 : 20, textAlign: 'center' }}>{subtitle}</Ink>
+              </>
+            )}
           </Animated.View>
 
           {isPremium ? (
@@ -830,28 +850,24 @@ export function Paywall({ source, origine, compteur, preview, recap, onFinish, o
             </View>
           )}
 
-          {/* 4. Ce qui t'y mene plus vite : ta courbe jusqu'au torii, tes macros par jour */}
-          <Capitales texte={traduire('Ce qui t’y mène plus vite')} couleur={pw.bleu} style={{ marginTop: 18, marginBottom: 8, marginHorizontal: 2 }} />
-          <View style={{ flexDirection: 'row', gap: 10, alignItems: 'stretch' }}>
-            <TuileCourbe courbe={courbeTuile} />
-            <TuileMacros d={apercuNutri} />
-          </View>
-
-          {/* 5. Et tout le reste : sport par sport, ton monde, tes progres, ton combat (seulement si tu en fais) */}
-          <Capitales texte={traduire('Et tout le reste')} couleur={pw.bleu} style={{ marginTop: 18, marginBottom: 8, marginHorizontal: 2 }} />
-          <View style={{ gap: 10 }}>
-            {rangees.map((r) => (
-              <View key={r.map((x) => x.cle).join('')} style={{ flexDirection: 'row', gap: 10 }}>
-                {r.map((x) => <React.Fragment key={x.cle}>{x.node}</React.Fragment>)}
+          {/* 4. Comme INRO : trois coches au centre, un mot en couleur ; ce qui reste gratuit dessous */}
+          <View style={{ marginTop: 26, gap: 22 }}>
+            {coches.map((x) => (
+              <View key={x.titre} style={{ alignItems: 'center', gap: 4, paddingHorizontal: 8 }}>
+                <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: pw.bleu, alignItems: 'center', justifyContent: 'center', marginBottom: 4 }}>
+                  <Icon name="check" size={15} color="#FFFFFF" stroke={3} />
+                </View>
+                <Colore phrase={x.titre} mot={x.mt} couleur={pw.bleu} size={18.5} weight="black" color={pw.encre} />
+                <Colore phrase={x.sous} mot={x.ms} couleur={pw.bleu} size={14} weight="bold" color={pw.gris} />
               </View>
             ))}
           </View>
+          {!isPremium ? <Ink size={12.5} weight="medium" color={pw.gris} style={{ textAlign: 'center', marginTop: 18, lineHeight: 17, paddingHorizontal: 16 }}>{FREE_FOREVER}</Ink> : null}
 
           {/* 6. La vraie note des stores, en une ligne */}
-          {!isPremium ? <View style={{ marginTop: 12 }}><NoteLigne /></View> : null}
+          {!isPremium ? <View style={{ marginTop: 22 }}><NoteLauriers couleur={pw.bleu} gris={pw.gris} /></View> : null}
 
           {/* 7. Gratuit pour toujours (maquette C), juste avant le choix, pour rassurer */}
-          {!isPremium ? <View style={{ marginTop: 18 }}><CarteGratuit /></View> : null}
 
           {/* 8. Le choix de l'offre : l'annuel mis en avant, le mensuel dessous ; prix et essai du store seulement */}
           {isPremium ? null : (
@@ -927,14 +943,18 @@ export function Paywall({ source, origine, compteur, preview, recap, onFinish, o
           <BoutonPrincipal label={traduire("Continuer")} onPress={() => onFinish('premium')} hauteur={58} />
         ) : (
           <>
+            {selected && trial ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 10 }}>
+                <Icon name="check" size={18} color={pw.bleu} stroke={3} />
+                <Ink size={16} weight="extraBold" color={pw.encre}>{traduire('Rien à payer aujourd’hui')}</Ink>
+              </View>
+            ) : null}
             {selected ? (
               <BoutonPrincipal accessibilityLabel={buyLabel} onPress={() => void buy()} loading={busy} hauteur={58} tailleTexte={17}>
                 {(couleur) => (
                   <>
                     <Ink size={17} weight="extraBold" color={couleur} numberOfLines={1} style={{ flexShrink: 1 }}>{buyLabel}</Ink>
-                    <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' }}>
-                      <Svg width={14} height={14} viewBox="0 0 24 24"><Path d="M5 12h13M13 6l6 6-6 6" stroke={couleur} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" /></Svg>
-                    </View>
+                    <Ink size={26} weight="extraBold" color={couleur} allowFontScaling={false} style={{ lineHeight: 28, marginTop: -3 }}>›</Ink>
                   </>
                 )}
               </BoutonPrincipal>
@@ -948,10 +968,7 @@ export function Paywall({ source, origine, compteur, preview, recap, onFinish, o
               />
             )}
             {selected ? (
-              <Ink size={13} weight="bold" color={pw.gris} style={{ marginTop: 8, textAlign: 'center', lineHeight: 18 }}>
-                <Ink size={13} weight="black" color={pw.encre}>{priceBold}</Ink>
-                {priceRest}
-              </Ink>
+              <ChiffresInk texte={`${priceBold}${priceRest}`} couleur={pw.bleu} size={13} weight="bold" color={pw.gris} style={{ marginTop: 10, textAlign: 'center', lineHeight: 18 }} />
             ) : (
               <View style={{ marginTop: 6, gap: 2, alignItems: 'center' }} accessibilityLiveRegion="polite">
                 <Ink size={13} weight="bold" color={!waiting && offersStatus === 'error' ? c.ink : c.textSecondary} style={{ textAlign: 'center', lineHeight: 17 }}>{noOfferLine}</Ink>
@@ -977,6 +994,51 @@ export function Paywall({ source, origine, compteur, preview, recap, onFinish, o
           onDone={() => void finishCelebration()}
         />
       ) : null}
+    </View>
+  );
+}
+
+/** La phrase deja traduite, avec le mot cle (traduit lui aussi) en couleur, comme INRO */
+function Colore({ phrase, mot, couleur, size, weight, color }: { phrase: string; mot: string; couleur: string; size: number; weight: 'bold' | 'black'; color: string }) {
+  const i = mot ? phrase.toLocaleLowerCase().indexOf(mot.toLocaleLowerCase()) : -1;
+  const style = { textAlign: 'center' as const, lineHeight: Math.round(size * 1.35) };
+  if (i < 0) return <Ink size={size} weight={weight} color={color} style={style}>{phrase}</Ink>;
+  return (
+    <Ink size={size} weight={weight} color={color} style={style}>
+      {phrase.slice(0, i)}
+      <Ink size={size} weight={weight} color={couleur}>{phrase.slice(i, i + mot.length)}</Ink>
+      {phrase.slice(i + mot.length)}
+    </Ink>
+  );
+}
+
+/** Les chiffres et les prix d'une phrase, en couleur et en gras, comme INRO */
+function ChiffresInk({ texte, couleur, size, weight, color, style }: { texte: string; couleur: string; size: number; weight: 'bold' | 'medium'; color: string; style?: object }) {
+  const morceaux = texte.split(/(\d[\d\s\u00A0\u202F.,]*\d(?:\s?[€$£%])?|\d(?:\s?[€$£%])?|[€$£]\s?\d[\d.,]*)/g);
+  return (
+    <Ink size={size} weight={weight} color={color} style={style}>
+      {morceaux.map((m, k) => (k % 2 === 1 ? <Ink key={k} size={size} weight="black" color={couleur}>{m}</Ink> : m))}
+    </Ink>
+  );
+}
+
+/** La vraie note des stores entre deux lauriers, les chiffres en couleur, comme INRO */
+function NoteLauriers({ couleur, gris }: { couleur: string; gris: string }) {
+  const note = storeRating();
+  if (!note) return null;
+  const texte = traduirePluriel(note.total, note.total > 1, '{0} sur {1} · {2} note', '{0} sur {1} · {2} notes', note.note, note.stores, note.total);
+  return (
+    <View style={{ alignItems: 'center' }} accessible accessibilityLabel={texte}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+        <Laurier height={48} />
+        <View style={{ flexDirection: 'row', gap: 4 }}>
+          {[0, 1, 2, 3, 4].map((k) => (
+            <Svg key={k} width={24} height={24} viewBox="0 0 24 24"><Path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#F5C04A" /></Svg>
+          ))}
+        </View>
+        <Laurier height={48} mirrored />
+      </View>
+      <ChiffresInk texte={texte} couleur={couleur} size={13} weight="medium" color={gris} style={{ marginTop: 8, textAlign: 'center' }} />
     </View>
   );
 }
