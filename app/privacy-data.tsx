@@ -234,6 +234,9 @@ export default function PrivacyDataScreen() {
         </View>
         <Ink size={13} color={c.textSecondary}>
           {traduire("Seulement ce que tu choisis : Apple Santé ou Health Connect si tu l’autorises, ta sauvegarde si tu choisis un dossier cloud, tes exports et tes partages. Quand tu touches « Ma position » sur une séance, ton téléphone demande le nom du lieu à son service de cartes, et la position est gardée avec la séance. Le détail est dans la politique de confidentialité.")}</Ink>
+        {/* 1er décembre 2026 : les vidéos d'exercices qui ne sont pas rangées dans l'app viennent de Cloudflare */}
+        <Ink size={13} color={c.textSecondary}>
+          {traduire("Les vidéos d’exercices qui ne sont pas déjà dans l’app se téléchargent une fois depuis notre hébergeur, Cloudflare. Il reçoit seulement l’adresse internet de ton téléphone et le nom de la vidéo, comme pour n’importe quelle page web. Rien sur toi ni sur tes séances. Ensuite la vidéo reste sur ton téléphone.")}</Ink>
       </Card>
 
       <MesureConfidentialite />
