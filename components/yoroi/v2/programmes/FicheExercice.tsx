@@ -187,8 +187,8 @@ export function FicheExercice({ exo, charge, onClose, onChanger, children }: {
             {zones.length ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 22, backgroundColor: c.surface, borderWidth: 1, borderColor: c.divider }}>
                 <View style={{ flexDirection: 'row', gap: 4 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-                  <CarteMuscles vue="face" largeur={corps} choisies={zones} accent={rouge} libelle />
-                  <CarteMuscles vue="dos" largeur={corps} choisies={zones} accent={rouge} libelle />
+                  <CarteMuscles vue="face" largeur={corps} choisies={zones} accent={rouge} libelle teinteCalque="#2F6BEA" />
+                  <CarteMuscles vue="dos" largeur={corps} choisies={zones} accent={rouge} libelle teinteCalque="#2F6BEA" />
                 </View>
                 <View style={{ flex: 1, minWidth: 0, gap: 6 }} accessible>
                   <Ink size={11} weight="black" color={rouge} style={{ letterSpacing: 1 }}>{traduire('Muscles ciblés').toLocaleUpperCase()}</Ink>

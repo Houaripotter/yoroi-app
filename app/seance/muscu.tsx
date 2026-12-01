@@ -6,6 +6,7 @@
  * maSeance (une seance de « Mes séances », 25 octobre 2026).
  */
 import { PRECISION_EXO } from '@/lib/v2/programmes/musclesExos';
+import { seFaitAvec } from '@/lib/v2/seance/materielBiblio';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { accordSouleve, formatTonnage, tonnageOfSets } from '@/lib/v2/trainingWeek';
 import { AppState, Image, Pressable, ScrollView, TextInput, Vibration, View } from 'react-native';
@@ -54,7 +55,7 @@ import { carteBlanche, ton, tonDuRang } from '@/components/yoroi/v2/seance/paste
 import type { TonSeance } from '@/components/yoroi/v2/seance/pastel';
 import { intensite, niveauRpe } from '@/lib/v2/intensite';
 import { traduire } from '@/lib/i18n/tr';
-import { programmeParId, libelleRepos } from '@/lib/v2/programmes/catalogue';
+import { programmeParId } from '@/lib/v2/programmes/catalogue';
 import { ExoDemo } from '@/components/yoroi/v2/seance/ExoDemo';
 import { GuideExo } from '@/components/yoroi/v2/programmes/GuideExo';
 import { AideBarre } from '@/components/yoroi/v2/seance/AideBarre';
@@ -1602,10 +1603,12 @@ export default function SeanceMuscu() {
             <PastilleDebut debut={draft.startedAt} onPress={ouvrirDebut} />
             {draft.exercises.length > 0 ? (() => {
               const reste = draft.exercises.filter((e) => !(e.sets.length > 0 && e.sets.every((s) => s.done))).length;
+              // 1er décembre 2026 : la place de l'exercice en cours, plus parlant que les exercices pas encore finis
+              const rang = Math.max(1, draft.exercises.findIndex((e) => e.id === current?.id) + 1);
               return (
                 <View style={{ minHeight: 28, paddingHorizontal: 10, borderRadius: 11, justifyContent: 'center', backgroundColor: c.accentTint }}>
                   <Ink size={13} weight="extraBold" color={c.accent} numberOfLines={1}>
-                    {reste === 0 ? traduire('Tous les exercices sont faits') : reste === 1 ? traduire('Dernier exercice') : traduire('Encore {0} exercices sur {1}', reste, draft.exercises.length)}
+                    {reste === 0 ? traduire('Tous les exercices sont faits') : rang === draft.exercises.length ? traduire('Dernier exercice') : traduire('Exercice {0} sur {1}', rang, draft.exercises.length)}
                   </Ink>
                 </View>
               );
@@ -1793,10 +1796,10 @@ export default function SeanceMuscu() {
               <View style={{ marginHorizontal: 4, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 18, backgroundColor: c.accentTint, gap: 3 }}>
                 <Ink size={13} weight="extraBold" color={c.accent}>
                   {current.cible.secondes
-                    ? traduire('Objectif : tenir {0} à {1} secondes, repos {2}. Note les secondes dans la colonne Répétitions.', current.cible.repsMin, current.cible.repsMax, libelleRepos(reposAffiche))
+                    ? traduire('Objectif : tenir {0} à {1} secondes. Note les secondes dans la colonne Répétitions.', current.cible.repsMin, current.cible.repsMax)
                     : current.cible.repsMin === current.cible.repsMax
-                    ? traduire('Objectif : {0} répétitions, repos {1}', current.cible.repsMin, libelleRepos(reposAffiche))
-                    : traduire('Objectif : {0} à {1} répétitions, repos {2}', current.cible.repsMin, current.cible.repsMax, libelleRepos(reposAffiche))}
+                    ? traduire('Objectif : {0} répétitions', current.cible.repsMin)
+                    : traduire('Objectif : {0} à {1} répétitions', current.cible.repsMin, current.cible.repsMax)}
                 </Ink>
                 {current.cible.raison === 'monte' && current.cible.nouvelleCharge && !enPlaques ? (
                   <Ink size={13} color={c.textSecondary}>{lb ? traduire('Haut de la fourchette deux fois de suite : on monte à {0} livres.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite))) : traduire('Haut de la fourchette deux fois de suite : on monte à {0} kilos.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite)))}</Ink>
@@ -1952,9 +1955,11 @@ export default function SeanceMuscu() {
                         ) : (
                           (() => {
                             const pas = lb ? null : pasDe(pasPile, current.name);
+                            // 1er décembre 2026 : au poids du corps, on ne montre pas « 0 kg » seul
+                            const pdc = current.cible?.raison === 'poids_du_corps' || (seFaitAvec(current.name, 'corps') && !seFaitAvec(current.name, 'machine'));
                             return (
                               <>
-                                <Stepper layout="stack" value={saisieDepuisKg(s.weight, unite)} step={pas ?? (lb ? 2 : 1)} fine={pas ? undefined : lb ? 1 : 0.5} saut={pas ? pas * 4 : lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: pas ? surLaPile(kgDepuisSaisie(v, unite), pas) : kgDepuisSaisie(v, unite) })} />
+                                <Stepper layout="stack" hint={pdc ? (s.weight > 0 ? traduire('de lest en plus de ton poids') : traduire('Poids du corps, ajoute du lest si tu veux')) : undefined} value={saisieDepuisKg(s.weight, unite)} step={pas ?? (lb ? 2 : 1)} fine={pas ? undefined : lb ? 1 : 0.5} saut={pas ? pas * 4 : lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: pas ? surLaPile(kgDepuisSaisie(v, unite), pas) : kgDepuisSaisie(v, unite) })} />
                                 {!lb ? (
                                   <Pressable onPress={() => setPasPileOuvert(true)} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'center', minHeight: 32, justifyContent: 'center', marginTop: 4 }}>
                                     <Ink size={12} weight="extraBold" color={c.accentText}>{pas === 2.25 || pas === 4.5 ? traduire('Pile en livres, touche pour changer') : pas ? traduire('Pile de {0} en {0} kg', fmtNum(pas)) : traduire('Ta machine a d’autres chiffres ?')}</Ink>

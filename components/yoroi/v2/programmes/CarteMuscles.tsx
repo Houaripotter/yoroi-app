@@ -71,7 +71,7 @@ export const ACCENT_MUSCLES = '#6684F2';
 const FOND_SOMBRE = '#222838';
 const RATIO = HAUTEUR_CORPS / LARGEUR_CORPS;
 
-export function CarteMuscles({ vue, largeur, choisies = [], onToggle, accent = ACCENT_MUSCLES, muscles = true, point, libelle }: {
+export function CarteMuscles({ vue, largeur, choisies = [], onToggle, accent = ACCENT_MUSCLES, muscles = true, point, libelle, teinteCalque }: {
   vue: VueCorps;
   largeur: number;
   choisies?: readonly ZoneId[];
@@ -84,6 +84,8 @@ export function CarteMuscles({ vue, largeur, choisies = [], onToggle, accent = A
   point?: [number, number];
   /** « FACE », « DOS » en petites capitales sous la silhouette */
   libelle?: boolean;
+  /** 1er décembre 2026 : la couleur des muscles choisis (bleu à côté des vidéos), rouge sinon */
+  teinteCalque?: string;
 }) {
   const pa = usePastel();
   const { isDark } = useYoroiTheme();
@@ -111,7 +113,7 @@ export function CarteMuscles({ vue, largeur, choisies = [], onToggle, accent = A
         if (!calque) return null;
         return (
           <Animated.View key={z} entering={FadeIn.duration(260)} exiting={FadeOut.duration(160)} pointerEvents="none" style={plein}>
-            <Image source={calque} style={{ width: largeur, height: hauteur }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Image source={calque} style={{ width: largeur, height: hauteur, ...(teinteCalque ? { tintColor: teinteCalque } : null) }} resizeMode="contain" accessibilityIgnoresInvertColors />
           </Animated.View>
         );
       })}
