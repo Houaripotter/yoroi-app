@@ -79,8 +79,9 @@ export type SourceVisuel = 'gymvisual' | 'maison' | 'everkinetic' | 'machine' | 
 
 /** L'ordre de recherche : Gym visual en tête seulement en mode créateur, le sticker toujours en dernier */
 export function ordreVisuels(modeCreateur: boolean): SourceVisuel[] {
-  const suite: SourceVisuel[] = ['maison', 'everkinetic', 'machine', 'sticker'];
-  // 29 novembre 2026 : les GIF de test Gym visual sont supprimés, en attendant les vidéos achetées
+  // 1er décembre 2026, Houari : toutes les anciennes animations (maison, Everkinetic) sont retirées avant de brancher
+  // les vidéos Gym visual achetées. Il reste l'illustration de la machine, puis le sticker du muscle.
+  const suite: SourceVisuel[] = ['machine', 'sticker'];
   void modeCreateur;
   return suite;
 }

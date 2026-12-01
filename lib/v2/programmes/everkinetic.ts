@@ -14,7 +14,7 @@ import { resoudreDemo } from './demos';
 import { CORRESPONDANCE_EVERKINETIC, IMAGES_EVERKINETIC } from './everkineticArt';
 
 /** L'interrupteur unique : false le jour où Gym visual est acheté */
-export const EVERKINETIC_ACTIF = true;
+export const EVERKINETIC_ACTIF = false; // 1er décembre 2026 : retiré, Gym visual acheté
 
 /** Ce que demande la licence : nom, lien, licence, adaptation signalée */
 export const CREDIT_EVERKINETIC = {
