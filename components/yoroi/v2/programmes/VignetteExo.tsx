@@ -6,6 +6,8 @@
  * Jamais de case vide. `numero` : le rang de l'exercice, posé en petite pastille sur le coin.
  */
 import React from 'react';
+import { videoExoDe } from '@/lib/v2/programmes/videosExo';
+import { VideoExo } from './VideoExo';
 import { DeviceEventEmitter, Image, View } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -48,7 +50,11 @@ export function VignetteExo({ nom, muscle, cardio = false, taille = 56, arrondi,
   const v = React.useMemo(() => visuelExo(nom, muscle, cardio, test), [nom, muscle, cardio, test]);
   const r = arrondi ?? Math.round(taille * 0.3);
   let dessin: React.ReactNode;
-  if (v.type === 'animation') {
+  // 1er décembre 2026 : la vidéo Gym visual passe avant tout le reste, même dans les petites vignettes
+  const video = React.useMemo(() => (cardio ? null : videoExoDe(nom)), [nom, cardio]);
+  if (video != null) {
+    dessin = <VideoExo nom={nom} hauteur={taille} arrondi={r} style={{ width: taille }} />;
+  } else if (v.type === 'animation') {
     dessin = <DemoPaire images={v.images} label={traduire('Animation de l’exercice {0}', traduire(nom))} taille={taille} arrondi={r} bordure={false} contenir />;
   } else if (v.type === 'machine') {
     dessin = (
