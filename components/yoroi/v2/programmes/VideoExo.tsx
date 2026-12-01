@@ -13,8 +13,17 @@ function Lecteur({ source, hauteur, arrondi }: { source: SourceVideo; hauteur: n
   const player = useVideoPlayer(source, (p) => {
     p.loop = true;
     p.muted = true;
+    // 1er décembre 2026, Houari : la vidéo ne coupe jamais ta musique, elle se mélange au son du téléphone
+    p.audioMixingMode = 'mixWithOthers';
     p.play();
   });
+  // elle tourne en continu : si iOS la met en pause (musique, appel, retour dans l'app), on la relance
+  React.useEffect(() => {
+    const sub = player.addListener('playingChange', ({ isPlaying }) => {
+      if (!isPlaying) setTimeout(() => { try { player.play(); } catch { /* lecteur déjà libéré */ } }, 300);
+    });
+    return () => sub.remove();
+  }, [player]);
   return (
     <View style={{ height: hauteur, borderRadius: arrondi, backgroundColor: '#FFFFFF', overflow: 'hidden' }}>
       <VideoView

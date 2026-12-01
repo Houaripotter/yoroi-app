@@ -5,6 +5,7 @@
  * Parametres : id (seance), demo=1 (exemple de course pour les captures).
  */
 import { usePersonnageUtilisateur } from '@/components/yoroi/v2/perso/usePersonnageUtilisateur';
+import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { couleurNote, noteSeance } from '@/lib/v2/seance/note';
 import { PerteEauSeance } from '@/components/yoroi/v2/corps/PeseeSeance';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -581,7 +582,9 @@ export default function WorkoutDetailScreen() {
                 const cardioSeance = !!cardio || (ex.muscle_group === 'CARDIO' && (ex.duration ?? 0) > 0);
                 return (
                   <Glass key={`${ex.name}${idx}`} style={{ gap: 10 }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                      {/* 1er décembre 2026 : la vidéo de l'exercice à côté de son nom */}
+                      {ex.name ? <VignetteExo nom={ex.name} muscle={ex.muscle_group} cardio={cardioSeance} taille={64} /> : null}
                       <View style={{ flex: 1 }}>
                         <Ink size={17} weight="black" tight>{sansTiret(ex.name) || traduire('Exercice')}</Ink>
                         {ex.muscle_group ? <Ink size={12} weight="bold" color={c.textMuted}>{sansTiret(ex.muscle_group)}</Ink> : null}

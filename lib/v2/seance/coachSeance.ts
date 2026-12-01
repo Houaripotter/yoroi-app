@@ -43,11 +43,13 @@ export function coachSeance(d: MuscuDraft, opts: { femme: boolean; maintenant: n
   if (d.restEndsAt != null && d.restEndsAt > opts.maintenant) {
     if (prochaine && prochaine.reps > 0) {
       const c = prochaine.weight > 0 ? opts.charge(prochaine.weight) : '';
+      // 1er décembre 2026 : avec un objectif en fourchette, le coach annonce la fourchette (6 à 10), pas un seul chiffre
+      const reps = ex.cible && ex.cible.repsMax > ex.cible.repsMin ? traduire('{0} à {1}', ex.cible.repsMin, ex.cible.repsMax) : prochaine.reps;
       return {
         moment: 'repos',
         texte: c
-          ? traduire('Respire. Prochaine série : {0}, {1} répétitions à {2}.', nom, prochaine.reps, c)
-          : traduire('Respire. Prochaine série : {0}, {1} répétitions.', nom, prochaine.reps),
+          ? traduire('Respire. Prochaine série : {0}, {1} répétitions à {2}.', nom, reps, c)
+          : traduire('Respire. Prochaine série : {0}, {1} répétitions.', nom, reps),
       };
     }
     return { moment: 'repos', texte: traduire(pick(REPOS_SANS), ch) };

@@ -6,10 +6,11 @@
  * maSeance (une seance de « Mes séances », 25 octobre 2026).
  */
 import { PRECISION_EXO } from '@/lib/v2/programmes/musclesExos';
+import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { seFaitAvec } from '@/lib/v2/seance/materielBiblio';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { accordSouleve, formatTonnage, tonnageOfSets } from '@/lib/v2/trainingWeek';
-import { AppState, Image, Pressable, ScrollView, TextInput, Vibration, View } from 'react-native';
+import { Modal, AppState, Image, Pressable, ScrollView, TextInput, Vibration, View } from 'react-native';
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -69,7 +70,7 @@ import { marquerFaite, maSeanceParId, seriesPrevues } from '@/lib/v2/seance/mesS
 import { terminerActiviteSeance, useActiviteSeance } from '@/lib/v2/widgets/activiteSeance';
 import type { EtatSeance } from '@/lib/v2/widgets/activiteSeance';
 import { appliquerActionsIle, ecouterActionsIle, planIle, prendreActionsHorsEcran, reposDe } from '@/lib/v2/seance/actionsIle';
-import { avecRetenu, chargerReposRetenus, objectifRepos, phraseReps, raisonRepos, repsConseillees, reposConseille, reposRetenuDe, retenirReposExo, titreRepos, REPOS_MAX, REPOS_MIN, type ObjectifRepos, type ReposRetenus } from '@/lib/v2/seances/reposConseille';
+import { libelleDureeRepos, avecRetenu, chargerReposRetenus, objectifRepos, phraseReps, raisonRepos, repsConseillees, reposConseille, reposRetenuDe, retenirReposExo, titreRepos, REPOS_MAX, REPOS_MIN, type ObjectifRepos, type ReposRetenus } from '@/lib/v2/seances/reposConseille';
 import { coachSeance } from '@/lib/v2/seance/coachSeance';
 import type { TextesIle } from '@/lib/v2/seance/actionsIle';
 import { LIBELLE_REGION, regionsDesBlessures, unirRegions } from '@/lib/v2/programmes/blessures';
@@ -564,6 +565,23 @@ export default function SeanceMuscu() {
   const [serieCorrigee, setSerieCorrigee] = useState<string | null>(null);
   const minuteurCorrige = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (minuteurCorrige.current) clearTimeout(minuteurCorrige.current); }, []);
+  // 1er décembre 2026, Houari : « quand on valide un exercice, un pop up bravo, et on passe au suivant »
+  const [bravo, setBravo] = useState<{ n: number; total: number } | null>(null);
+  const bravoVus = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    if (!draft || draft.form) return;
+    const finiE = (e: { sets: { done?: boolean }[] }) => e.sets.length > 0 && e.sets.every((x) => x.done);
+    if (!bravoVus.current) {
+      // séance reprise : les exercices déjà finis n'ont pas de bravo
+      bravoVus.current = new Set(draft.exercises.filter(finiE).map((e) => e.id));
+      return;
+    }
+    const neuf = draft.exercises.find((e) => finiE(e) && !bravoVus.current!.has(e.id));
+    if (!neuf) return;
+    bravoVus.current.add(neuf.id);
+    const n = draft.exercises.filter(finiE).length;
+    if (n < draft.exercises.length) setBravo({ n, total: draft.exercises.length });
+  }, [draft]);
   const exoVu = useRef<string | null>(null);
   useEffect(() => {
     const id = current?.id ?? null;
@@ -1562,6 +1580,10 @@ export default function SeanceMuscu() {
   // 26 octobre 2026 : un exercice laisse (passe apres au moins une serie) n'est plus repropose
   // 31 octobre 2026 : la regle est dans lib/v2/seances/cardioSeance.ts (testee : abdos en superset, puis le cardio)
   const nextEx = current ? exerciceSuivant(draft.exercises, current.id) : undefined;
+  // 1er décembre 2026 : exercice au poids du corps (« Poids du corps » au lieu de 0 kg)
+  const pdcEnCours = !!current && (current.cible?.raison === 'poids_du_corps' || (seFaitAvec(current.name, 'corps') && !seFaitAvec(current.name, 'machine')));
+  // 1er décembre 2026, Houari : un bravo à chaque exercice terminé, puis on passe au suivant
+  const finis = draft.exercises.filter((e) => e.sets.length > 0 && e.sets.every((x) => x.done)).length;
   const menuEx = draft.exercises.find((e) => e.id === menuFor) ?? null;
   const noteEx = draft.exercises.find((e) => e.id === noteFor) ?? null;
   const priseEx = draft.exercises.find((e) => e.id === priseFor) ?? null;
@@ -1594,6 +1616,33 @@ export default function SeanceMuscu() {
         {!draft.form ? <BoutonCoachVocal /> : null}
         <BoutonPrincipal onPress={() => setFinishOpen(true)} hauteur={46} rayon={16} compact tailleTexte={15} lignes={1} label={draft.form ? traduire('Enregistrer') : traduire('Terminer')} />
       </View>
+
+      <Modal visible={!!bravo} transparent animationType="fade" onRequestClose={() => setBravo(null)}>
+        <View style={{ flex: 1, backgroundColor: 'rgba(10,14,30,0.45)', alignItems: 'center', justifyContent: 'center', padding: 28 }}>
+          <View style={[carteBlanche(c.surface, c.divider), { width: '100%', maxWidth: 380, padding: 24, alignItems: 'center', gap: 10 }]}>
+            <Ink size={44}>🎉</Ink>
+            <Ink size={26} weight="black" tight style={{ textAlign: 'center' }}>{traduire('Bravo !')}</Ink>
+            <Ink size={16} weight="bold" color={c.textSecondary} style={{ textAlign: 'center' }}>
+              {bravo && bravo.n === 1 ? traduire('Premier exercice terminé.') : traduire('{0} exercices sur {1} terminés.', bravo?.n ?? 0, bravo?.total ?? 0)}
+            </Ink>
+            <Pressable
+              onPress={() => {
+                setBravo(null);
+                if (!draft || !current) return;
+                const suite = exerciceSuivant(draft.exercises, current.id);
+                if (suite) update((d) => allerAExercice(d, suite.id));
+              }}
+              accessibilityRole="button"
+              style={({ pressed }) => ({ marginTop: 8, alignSelf: 'stretch', minHeight: 54, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.accentText : c.primary })}
+            >
+              <Ink size={16} weight="black" color={c.onPrimary}>{traduire('Exercice suivant')}</Ink>
+            </Pressable>
+            <Pressable onPress={() => setBravo(null)} accessibilityRole="button" hitSlop={8} style={{ minHeight: 40, justifyContent: 'center' }}>
+              <Ink size={14} weight="extraBold" color={c.textSecondary}>{traduire('Rester sur cet exercice')}</Ink>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
 
       {/* 30 novembre 2026 (Houari : « un gros chrono au milieu, et combien d'exercices il me reste ») */}
       {!draft.form ? (
@@ -1776,6 +1825,17 @@ export default function SeanceMuscu() {
                 <View style={{ flex: 1, gap: 2 }}>
                   <Ink size={15} weight="extraBold">{titreRepos({ sec: reposAffiche, raison: current.repos.raison })}</Ink>
                   <Ink size={12} weight="bold" color={c.textMuted}>{raisonRepos(current.repos.raison)}</Ink>
+                  {/* 1er décembre 2026 : quand tu changes le repos, le conseil reste écrit, avec de quoi y revenir */}
+                  {current.repos.raison === 'toi' && ctxRepos ? (() => {
+                    const obj = objectifRepos({ programme: (draft.programme ? programmeParId(draft.programme.id)?.objectif : null) ?? ctxRepos.programme, onboarding: ctxRepos.onboarding });
+                    const conseil = reposConseille({ nom: current.name, muscle: current.muscle, objectif: obj, reposProgramme: current.cible?.reposSec });
+                    if (conseil.sec === reposAffiche) return null;
+                    return (
+                      <Pressable onPress={() => { updateExercise(current.id, (e) => ({ ...e, repos: conseil })); setCtxRepos((x) => (x ? { ...x, retenus: avecRetenu(x.retenus, current.name, conseil.sec) } : x)); void retenirReposExo(current.name, conseil.sec); }} accessibilityRole="button" hitSlop={6}>
+                        <Ink size={13} weight="extraBold" color={c.accentText}>{traduire('Conseillé : {0}, touche pour y revenir', libelleDureeRepos(conseil.sec))}</Ink>
+                      </Pressable>
+                    );
+                  })() : null}
                   {/* 30 novembre 2026 : sans programme, les répétitions conseillées selon ton objectif (reposConseille.ts) */}
                   {!current.cible && ctxRepos ? (() => {
                     const obj = objectifRepos({ programme: ctxRepos.programme, onboarding: ctxRepos.onboarding });
@@ -2071,7 +2131,11 @@ export default function SeanceMuscu() {
                   {typeof s.plaques === 'number' ? (
                     <Ink size={20} weight={pending ? 'bold' : 'black'} color={pending ? c.textMuted : c.ink} style={{ flex: 1, textAlign: 'center' }}>{s.plaques}<Ink size={14} weight="black" color={pending ? c.textMuted : c.ink}>{` ${motPlaques(s.plaques)}`}</Ink></Ink>
                   ) : (
+                    pdcEnCours && !(s.weight > 0) ? (
+                      <Ink size={14} weight="black" color={pending ? c.textMuted : c.ink} style={{ flex: 1, textAlign: 'center' }}>{traduire('Poids du corps')}</Ink>
+                    ) : (
                     <Ink size={20} weight={pending ? 'bold' : 'black'} color={pending ? c.textMuted : c.ink} style={{ flex: 1, textAlign: 'center' }}>{fmtNum(saisieDepuisKg(s.weight, unite))}<Ink size={14} weight="black" color={pending ? c.textMuted : c.ink}>{` ${lb ? traduire('LB') : traduire('KG')}`}</Ink></Ink>
+                    )
                   )}
                   <Ink size={20} weight={pending ? 'bold' : 'black'} color={pending ? c.textMuted : c.ink} style={{ flex: 1, textAlign: 'center' }}>{s.reps}</Ink>
                   <View style={{ width: 48, alignItems: 'center' }}>
@@ -2169,9 +2233,8 @@ export default function SeanceMuscu() {
                   const manque = !!et && et.etat === 'incomplet';
                   return (
                     <Pressable key={e.id} onPress={() => update((d) => allerAExercice(d, e.id))} accessibilityRole="button" style={({ pressed }) => [carteBlanche(c.surface, c.divider), { minHeight: 70, flexDirection: 'row', alignItems: 'center', padding: 12, gap: 12, opacity: all ? 0.6 : pressed ? 0.85 : 1 }]}>
-                      <View style={{ width: 46, height: 46, borderRadius: 16, backgroundColor: tonDuRang(i).fond, alignItems: 'center', justifyContent: 'center' }}>
-                        <Ink size={17} weight="black" color={tonDuRang(i).encre}>{String(i + 1)}</Ink>
-                      </View>
+                      {/* 1er décembre 2026 : la vidéo de l'exercice, son rang en pastille */}
+                      <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={58} numero={i + 1} />
                       <View style={{ flex: 1, gap: 3 }}>
                         <Ink size={15.5} weight="black" tight color={all ? c.textMuted : c.ink} numberOfLines={2}>{sansTiret(traduire(e.name))}</Ink>
                         <PastilleGroupe exercises={draft.exercises} id={e.id} />
@@ -2186,7 +2249,6 @@ export default function SeanceMuscu() {
                           </View>
                         ) : null}
                       </View>
-                      <ExoDemo nom={sansPrise(e.name).base} taille={44} arrondi={12} />
                       {manque ? null : <Ink size={13} weight="bold" color={all ? c.successText : c.textMuted}>{all ? traduire('fait') : doneCount > 0 ? traduire("{0} sur {1}", doneCount, e.sets.length) : traduire("{0} séries", e.sets.length)}</Ink>}
                     </Pressable>
                   );
