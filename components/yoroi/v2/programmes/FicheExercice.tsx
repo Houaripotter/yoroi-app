@@ -39,6 +39,8 @@ import { sansPrise } from '@/lib/v2/seance/prise';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import type { ZoneId } from '@/lib/v2/programmes/zones';
 import { traduire } from '@/lib/i18n/tr';
+import { videoExoDe } from '@/lib/v2/programmes/videosExo';
+import { VideoExo } from './VideoExo';
 
 export type ExoFiche = Pick<ExoProgramme, 'nom' | 'muscle' | 'series' | 'repsMin' | 'repsMax' | 'reposSec' | 'secondes' | 'minutes'>;
 
@@ -64,6 +66,8 @@ function GrandVisuel({ e, largeur }: { e: ExoFiche; largeur: number }) {
   const cardio = typeof e.minutes === 'number' && e.minutes > 0;
   const v = React.useMemo(() => visuelExo(e.nom, e.muscle, cardio, test), [e.nom, e.muscle, cardio, test]);
   const hauteur = Math.round(Math.min(260, largeur * 0.7));
+  // 1er décembre 2026 : la vidéo Gym visual passe avant tout le reste
+  if (videoExoDe(e.nom) != null) return <VideoExo nom={e.nom} hauteur={hauteur} arrondi={24} style={{ width: largeur }} />;
   if (v.type === 'animation') {
     const demo = <DemoPaire images={v.images} label={traduire('Animation de l’exercice {0}', traduire(e.nom))} largeur={largeur} hauteur={hauteur} arrondi={24} bordure={false} contenir />;
     if (v.source !== 'everkinetic') return demo;

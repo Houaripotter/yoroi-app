@@ -7,6 +7,7 @@
  * Le guide se replie d'une touche pour laisser la place aux séries.
  */
 import React, { useState } from 'react';
+import { VideoExo } from './VideoExo';
 import { Pressable, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -44,6 +45,7 @@ export function GuideExo({ nom, style }: { nom: string; style?: StyleProp<ViewSt
         <Ink size={15} weight="black">{traduire('Comment bien le faire')}</Ink>
         <Ink size={13} weight="extraBold" color={c.accentText}>{ouvert ? traduire('Replier') : traduire('Voir le guide')}</Ink>
       </Pressable>
+      {ouvert ? <VideoExo nom={nom} hauteur={200} /> : null}
       {!ouvert ? null : f ? (
         <>
           <View style={{ gap: 8 }}>
