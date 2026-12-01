@@ -4,6 +4,7 @@
  * Liste gardee sur ce telephone (lib/v2/seances/exercicesEcartes.ts).
  */
 import React, { useCallback, useState } from 'react';
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { Pressable, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { selectionAsync } from 'expo-haptics';
@@ -27,10 +28,13 @@ export default function ExercicesEcartes() {
     }, []),
   );
 
+  // 2 décembre 2026, Houari : « me demander si je suis sûr avant de le remettre »
   const remettre = (nom: string) => {
     selectionAsync().catch(() => {});
-    setListe((l) => (l ?? []).filter((e) => e.nom !== nom));
-    remettreExercice(nom).then(setListe, () => {});
+    appAlert(traduire('Tu es sûr de vouloir le remettre ?'), traduire('{0} te sera de nouveau proposé, dans tes programmes et comme remplaçant.', sansTiret(traduire(nom))), [
+      { text: traduire('Annuler'), style: 'cancel' },
+      { text: traduire('Le remettre'), onPress: () => { setListe((l) => (l ?? []).filter((e) => e.nom !== nom)); remettreExercice(nom).then(setListe, () => {}); } },
+    ]);
   };
 
   return (
