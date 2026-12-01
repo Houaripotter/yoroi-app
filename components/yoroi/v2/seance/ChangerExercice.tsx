@@ -94,18 +94,35 @@ export function ChangerExercice({ visible, onClose, mode, nom, muscle, deja, his
   const liste = useMemo(() => equivalents(base, { muscle, perso, ecartes, deja, compte }), [base, muscle, perso, ecartes, deja, compte]);
   const trouves = useMemo(() => (query.trim() ? chercherPourChanger(query, { perso, compte }).filter((e) => normName(e.nom) !== normName(base)) : []), [query, perso, compte, base]);
 
-  type Ligne = { kind: 'titre'; key: string; famille: FamilleChange } | { kind: 'exo'; key: string; e: Equivalent; affiche: string };
+  type Ligne = { kind: 'titre'; key: string; famille: FamilleChange } | { kind: 'conseil'; key: string } | { kind: 'exo'; key: string; e: Equivalent; affiche: string };
+  // 2 décembre 2026, Houari : « conseille 5 exercices pour compenser, et en dessous le reste ». Les 5 meilleurs
+  // remplaçants (même muscle d'abord, déjà classés par ressemblance et par ce que tu fais), pris tour à tour dans
+  // chaque famille (machine, poids libres, poids du corps) pour qu'il y en ait un faisable dans toutes les salles
+  const conseilles = useMemo(() => {
+    const ordre = [...liste.filter((e) => e.meme), ...liste.filter((e) => !e.meme)];
+    const parFamille = ORDRE_FAMILLES.map((f) => ordre.filter((e) => e.famille === f));
+    const out: Equivalent[] = [];
+    for (let i = 0; out.length < 5 && parFamille.some((l) => l.length > i); i++) {
+      for (const l of parFamille) if (l[i] && out.length < 5) out.push(l[i]);
+    }
+    return out;
+  }, [liste]);
   const lignes = useMemo<Ligne[]>(() => {
     if (query.trim()) return trouves.map((e) => ({ kind: 'exo', key: `q-${e.nom}`, e, affiche: e.affiche }));
     const out: Ligne[] = [];
+    const pris = new Set(conseilles.map((e) => e.nom));
+    if (conseilles.length) {
+      out.push({ kind: 'conseil', key: 'conseil' });
+      conseilles.forEach((e) => out.push({ kind: 'exo', key: `c-${e.nom}`, e, affiche: e.perso ? e.nom : nomFr(e.nom) }));
+    }
     for (const f of ORDRE_FAMILLES) {
-      const l = liste.filter((e) => e.famille === f);
+      const l = liste.filter((e) => e.famille === f && !pris.has(e.nom));
       if (!l.length) continue;
       out.push({ kind: 'titre', key: `t-${f}`, famille: f });
       l.forEach((e) => out.push({ kind: 'exo', key: `e-${e.nom}`, e, affiche: e.perso ? e.nom : nomFr(e.nom) }));
     }
     return out;
-  }, [query, trouves, liste]);
+  }, [query, trouves, liste, conseilles]);
 
   const choisir = (n: string, m: string) => {
     onChoisir(n, m, portees ? portee : 'toujours');
@@ -306,6 +323,14 @@ export function ChangerExercice({ visible, onClose, mode, nom, muscle, deja, his
           }
           ListFooterComponent={boutonAjout}
           renderItem={({ item: l }) => {
+            if (l.kind === 'conseil') {
+              return (
+                <View style={{ paddingTop: 12, paddingHorizontal: 2, gap: 2 }} accessibilityRole="header">
+                  <Ink size={16} weight="black" color={c.accentText}>{traduire('Nos 5 conseils pour le remplacer')}</Ink>
+                  <Ink size={13} color={c.textSecondary}>{traduire('Le même travail, avec ce que ta salle a. Tous les autres sont en dessous.')}</Ink>
+                </View>
+              );
+            }
             if (l.kind === 'titre') {
               const t = ton(TON_FAMILLE[l.famille]);
               return (
