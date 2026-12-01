@@ -1663,7 +1663,7 @@ export default function SeanceMuscu() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
             {current && !current.cardio && aUneVideo(sansPrise(current.name).base) ? (
               <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice')}>
-                <VideoExo nom={sansPrise(current.name).base} hauteur={64} arrondi={16} style={{ width: 64 }} />
+                <VideoExo nom={sansPrise(current.name).base} hauteur={96} arrondi={20} style={{ width: 96 }} />
               </Pressable>
             ) : null}
             <ChronoSeance debut={draft.startedAt} taille={52} />
@@ -1798,13 +1798,10 @@ export default function SeanceMuscu() {
               </Pressable>
             </View>
 
-            {/* 24 octobre 2026 : animation de l'exercice, si ses deux images existent */}
-            <View style={{ alignItems: 'center' }}>
-              <ExoDemo nom={sansPrise(current.name).base} taille={150} arrondi={22} />
-            </View>
+            {/* 1er décembre 2026 : la vidéo n'est montrée qu'une fois, en haut à côté du chrono */}
 
             {/* 30 octobre 2026 : position, mouvement, à éviter, en trois lignes (lib/v2/programmes/explications.ts) */}
-            <GuideExo nom={sansPrise(current.name).base} style={{ marginHorizontal: 4 }} />
+            <GuideExo nom={sansPrise(current.name).base} sansVideo style={{ marginHorizontal: 4 }} />
 
             {/* 30 octobre 2026 (D) : le cran de la machine ou de la poulie, et la hauteur de la poulie quand elle est standard */}
             {(() => {

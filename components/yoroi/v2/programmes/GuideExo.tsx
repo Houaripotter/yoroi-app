@@ -28,7 +28,7 @@ export function TexteGuide({ texte, couleur, base, taille = 14 }: { texte: strin
   );
 }
 
-export function GuideExo({ nom, style }: { nom: string; style?: StyleProp<ViewStyle> }) {
+export function GuideExo({ nom, style, sansVideo = false }: { nom: string; style?: StyleProp<ViewStyle>; /** la vidéo est déjà ailleurs à l'écran (séance) */ sansVideo?: boolean }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const [ouvert, setOuvert] = useState(true);
@@ -45,7 +45,7 @@ export function GuideExo({ nom, style }: { nom: string; style?: StyleProp<ViewSt
         <Ink size={15} weight="black">{traduire('Comment bien le faire')}</Ink>
         <Ink size={13} weight="extraBold" color={c.accentText}>{ouvert ? traduire('Replier') : traduire('Voir le guide')}</Ink>
       </Pressable>
-      {ouvert ? (aUneVideo(nom) ? <VideoExo nom={nom} hauteur={200} /> : <Ink size={13} weight="extraBold" color={c.danger}>{traduire('Vidéo bientôt disponible')}</Ink>) : null}
+      {ouvert && !sansVideo ? (aUneVideo(nom) ? <VideoExo nom={nom} hauteur={200} /> : <Ink size={13} weight="extraBold" color={c.danger}>{traduire('Vidéo bientôt disponible')}</Ink>) : null}
       {!ouvert ? null : f ? (
         <>
           <View style={{ gap: 8 }}>
