@@ -166,13 +166,13 @@ export function FicheExercice({ exo, charge, onClose, onChanger, children }: {
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 {cardio ? (
                   <Repere valeur={traduire('{0} min', exo.minutes)} libelle={traduire('Cardio')} />
-                ) : (
+                ) : exo.series > 0 ? (
                   <>
                     <Repere valeur={String(exo.series)} libelle={traduire('séries')} />
                     <Repere valeur={reps} libelle={exo.secondes ? traduire('secondes') : traduire('répétitions')} />
                     <Repere valeur={libelleRepos(exo.reposSec)} libelle={traduire('de repos')} />
                   </>
-                )}
+                ) : null}
               </View>
               {charge ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 16, backgroundColor: c.fillSoft }}>

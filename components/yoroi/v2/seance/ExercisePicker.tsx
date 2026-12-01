@@ -7,6 +7,7 @@
  * (lib/v2/seance/recherchesIntrouvables.ts) pour ajouter les exercices manquants a la prochaine mise a jour.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { FlatList, Image, Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -347,6 +348,8 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
                 accessibilityLabel={traduire("Ajouter {0}", sansTiret(traduire(item.name)))}
                 style={({ pressed }) => ({ minHeight: 64, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: pressed ? c.fillSubtle : c.surface, ...OMBRE_CARTE })}
               >
+                {/* 1er décembre 2026 : la vidéo de l'exercice, pour le reconnaître sans l'ouvrir */}
+                <VignetteExo nom={sansPrise(item.name).base} muscle={item.muscle} taille={52} />
                 <View style={{ flex: 1, gap: 2 }}>
                   <Ink size={16} weight="extraBold" numberOfLines={1}>{sansTiret(traduire(item.name))}</Ink>
                   <Ink size={12} color={c.textMuted} numberOfLines={1}>
