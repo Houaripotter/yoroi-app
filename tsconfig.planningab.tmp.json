@@ -1,0 +1,21 @@
+{
+ "extends": "./tsconfig.json",
+ "include": [
+  "expo-env.d.ts",
+  "lib/v2/programmes/alternance.ts",
+  "lib/v2/programmes/monProgramme.ts",
+  "lib/v2/programmes/prochainesActions.ts",
+  "lib/v2/programmes/prochainesSeances.ts",
+  "components/yoroi/v2/programmes/TesJours.tsx",
+  "components/yoroi/v2/programmes/ProchainesSeances.tsx",
+  "app/programmes/prochaines.tsx",
+  "components/yoroi/v2/programmes/Habillage.tsx",
+  "app/programmes/[id].tsx",
+  "components/yoroi/v2/seances/CarteDuJour.tsx",
+  "components/yoroi/v2/seances/ProgrammeCard.tsx",
+  "components/yoroi/v2/frequence/CarteDeuxFois.tsx",
+  "lib/v2/widgetsGrands/sources.ts",
+  "app/seance/muscu.tsx",
+  "app/workout-detail.tsx"
+ ]
+}

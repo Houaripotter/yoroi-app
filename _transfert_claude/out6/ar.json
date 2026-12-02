@@ -1,0 +1,1880 @@
+{
+ "langue": "ar",
+ "nom": "العربية",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mes machines",
+   "ou": "app/mes-machines.tsx:45",
+   "trad": "أجهزتي"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} جهاز"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} جهاز"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte Apple Santé pour lire les entraînements de ta montre.",
+   "ou": "app/seance/muscu.tsx:866",
+   "trad": "اربط تطبيق الصحة من Apple لقراءة تمارين ساعتك."
+  },
+  {
+   "type": "phrase",
+   "fr": "Apple Santé n’est pas lisible dans cette version de l’app.",
+   "ou": "app/seance/muscu.tsx:867",
+   "trad": "لا يمكن قراءة تطبيق الصحة من Apple في هذا الإصدار من التطبيق."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices à toi, et en ajouter plusieurs d’un coup",
+   "ou": "app/(tabs)/seances.tsx:670",
+   "trad": "تمارينك الخاصة، وإضافة عدة تمارين دفعة واحدة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis {0}, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "استرجاع كل شيء من {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis une autre app, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "استرجاع كل شيء من تطبيق آخر"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine en semaine A et B, tes machines à toi",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "حصصك، روتينك في الأسبوع A وB، أجهزتك الخاصة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver une sauvegarde",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "استعادة نسخة احتياطية"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes copies, sans chercher de fichier",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "نسخك، دون البحث عن ملف"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ouvre tes raccourcis : Pesée, Muscu, Combat, Chrono et Tout",
+   "ou": "components/yoroi/v2/InkTabBar.tsx:423",
+   "trad": "افتح اختصاراتك: قياس الوزن، القوة، القتال، ساعة الإيقاف، والكل"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton iPhone sonne, ta montre affiche le repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:47",
+   "trad": "يرن iPhone، وتعرض ساعتك وقت الراحة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre sonne, ton iPhone prend le relais si elle ne répond pas",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:48",
+   "trad": "ترن ساعتك، ويتولى iPhone الأمر إن لم تستجب"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos : {0}",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:78",
+   "trad": "نهاية الراحة: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:91",
+   "trad": "نهاية الراحة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}. Modifier",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:25",
+   "trad": "البدء في {0}. تعديل"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:26",
+   "trad": "البدء في {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "J’ai commencé plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:56",
+   "trad": "بدأتُ في وقت أبكر"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:59",
+   "trad": "البدء في"
+  },
+  {
+   "type": "phrase",
+   "fr": "Il y a {0} min",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:61",
+   "trad": "منذ ⁦{0} min⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:65",
+   "trad": "أبكر"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "أبكر بـ {0} دقيقة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tard",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "متأخرًا بـ {0} دقيقة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Jusqu’à 3 heures avant maintenant.",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:84",
+   "trad": "حتى 3 ساعات قبل الآن."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture de ta montre",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:88",
+   "trad": "قراءة ساعتك"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} commencée à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:96",
+   "trad": "ساعتك: {0} بدأت في {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:101",
+   "trad": "ساعتك: {0} في {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prendre cette heure",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:102",
+   "trad": "اعتماد هذا الوقت"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sonne sur ta montre",
+   "ou": "components/yoroi/v2/seance/RestBar.tsx:118",
+   "trad": "يرن على ساعتك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} kcal",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:32",
+   "trad": "⁦{0} kcal⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} bpm",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:34",
+   "trad": "⁦{0} bpm⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer depuis ta montre",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:48",
+   "trad": "استرجاع من ساعتك"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:73",
+   "trad": "استرجاع"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lequel est ton cardio ?",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:112",
+   "trad": "أيها تمرين الكارديو الخاص بك؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre en a plusieurs pendant ta séance.",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:113",
+   "trad": "لدى ساعتك عدة تمارين خلال حصتك."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, de {1} à {2}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:119",
+   "trad": "{0}، من {1} إلى {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} à {1}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:125",
+   "trad": "من {0} إلى {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver tes données du {0} ?",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:28",
+   "trad": "استعادة بياناتك بتاريخ {0}؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta dernière sauvegarde YOROI est dans ton iCloud. Tes séances, tes pesées et ton Dojo reviennent sur ce téléphone.",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:36",
+   "trad": "آخر نسخة احتياطية لك من YOROI موجودة في iCloud. ستعود حصصك وقياسات وزنك والدوجو إلى هذا الهاتف."
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:39",
+   "trad": "استعادة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencer à zéro",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:41",
+   "trad": "البدء من الصفر"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche les jours où tu te pèses. Le nombre suit tout seul.",
+   "ou": "components/yoroi/v2/onboarding/Moment.tsx:202",
+   "trad": "اضغط على الأيام التي تزن فيها نفسك. يتحدّث العدد تلقائيًا."
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} kilos aujourd’hui à {1} kilos, paliers à {2}",
+   "ou": "components/yoroi/v2/onboarding/CheminPaliers.tsx:71",
+   "trad": "من ⁦{0} kg⁩ اليوم إلى ⁦{1} kg⁩، مراحل كل {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ? Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1013",
+   "trad": "هل أتيت من تطبيق آخر لتدريب القوة؟ انقل كل شيء"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ?",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1016",
+   "trad": "هل أتيت من تطبيق آخر لتدريب القوة؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1017",
+   "trad": "انقل كل شيء"
+  },
+  {
+   "type": "phrase",
+   "fr": "ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:59",
+   "trad": "مجلدك المرتبط"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour une sauvegarde venue d’ailleurs, comme un export fait à la main.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:138",
+   "trad": "لنسخة احتياطية من مصدر آخر، مثل تصدير يدوي."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je cherche tes sauvegardes dans {0}…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:147",
+   "trad": "أبحث عن نسخك الاحتياطية في {0}…"
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "iCloud غير متاح"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "لا يوجد مجلد مرتبط"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone. Tes copies automatiques apparaîtront ici, sans rien chercher.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:158",
+   "trad": "سجّل الدخول إلى iCloud وفعّل iCloud Drive في إعدادات iPhone. ستظهر نسخك الاحتياطية التلقائية هنا، دون أي بحث."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relie un dossier (Google Drive, par exemple) pour que tes copies automatiques y partent. Elles apparaîtront ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:159",
+   "trad": "اربط مجلدًا (Google Drive مثلًا) لتُحفظ فيه نسخك الاحتياطية التلقائية. ستظهر هنا."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relier un dossier",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:161",
+   "trad": "ربط مجلد"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune sauvegarde trouvée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "لم يتم العثور على أي نسخة احتياطية"
+  },
+  {
+   "type": "phrase",
+   "fr": "Rien dans {0} pour l’instant. La première copie automatique part toute seule, puis elle apparaît ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "لا شيء في {0} حاليًا. تنطلق أول نسخة احتياطية تلقائية وحدها، ثم تظهر هنا."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "في iCloud الخاص بك"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "في مجلدك المرتبط"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche celle que tu veux remettre",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:188",
+   "trad": "اضغط على النسخة التي تريد استعادتها"
+  },
+  {
+   "type": "phrase",
+   "fr": "Abîmée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "تالفة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Encore dans iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "ما زالت في iCloud"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore lue",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "لم تُقرأ بعد"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:238",
+   "trad": "جارٍ القراءة…"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas pu être remise",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "تعذرت استعادة النسخة الاحتياطية"
+  },
+  {
+   "type": "phrase",
+   "fr": "Remettre tes données du {0} ?",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "استعادة بياناتك بتاريخ {0}؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données actuelles n’ont pas bougé.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:295",
+   "trad": "بياناتك الحالية لم تتغير."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce qui manque sur ce téléphone revient, rien n’est effacé. Une copie de sécurité de tes données actuelles est faite avant.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:296",
+   "trad": "ما ينقص على هذا الهاتف سيعود، ولن يُحذف شيء. تُنشأ قبل ذلك نسخة أمان من بياناتك الحالية."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je remets tes données…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:308",
+   "trad": "أستعيد بياناتك…"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données sont revenues",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:330",
+   "trad": "عادت بياناتك"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, tes pesées et ton Dojo sont de nouveau sur ce téléphone. La copie de sécurité de tes données d’avant reste gardée ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:331",
+   "trad": "حصصك وقياسات وزنك والدوجو عادت إلى هذا الهاتف. تبقى نسخة الأمان من بياناتك السابقة محفوظة هنا."
+  },
+  {
+   "type": "phrase",
+   "fr": "P{0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "م{0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Palier {0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "المرحلة {0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Toi, {0} kg",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:179",
+   "trad": "أنت، ⁦{0} kg⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} sans place : tu as déjà {1} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:66",
+   "trad": "{0} دون مكان: بلغت الحد الأقصى للأجهزة ({1})"
+  },
+  {
+   "type": "phrase",
+   "fr": "Enregistrement impossible. Réessaie dans un instant.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:72",
+   "trad": "تعذر الحفظ. أعد المحاولة بعد قليل."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute d’autres machines d’un coup",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:80",
+   "trad": "أضف أجهزة أخرى دفعة واحدة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les exercices que tu as créés dans ton ancienne app, ou qui sont seulement dans tes routines, ne sont pas dans l’export des séances. Écris les ici, un par ligne. Tu peux aussi dicter avec le micro du clavier.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:81",
+   "trad": "التمارين التي أنشأتها في تطبيقك القديم، أو الموجودة فقط في روتيناتك، ليست في تصدير الحصص. اكتبها هنا، تمرينًا في كل سطر. يمكنك أيضًا الإملاء بميكروفون لوحة المفاتيح."
+  },
+  {
+   "type": "phrase",
+   "fr": "Presse convergente Poulie vis à vis de ma salle Vélo assis",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:86",
+   "trad": "جهاز الضغط المتقارب كيبل كروس أوفر في صالتي دراجة ثابتة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes machines, une par ligne",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:89",
+   "trad": "أجهزتك، جهاز في كل سطر"
+  },
+  {
+   "type": "phrase",
+   "fr": "Consigne copiée : envoie la à ton IA avec tes captures, puis colle sa réponse ici",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "تم نسخ التعليمات: أرسلها إلى الذكاء الاصطناعي الخاص بك مع لقطات الشاشة، ثم الصق رده هنا"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu as des captures de tes routines ? Copie la consigne pour ton IA",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "لديك لقطات شاشة لروتيناتك؟ انسخ التعليمات للذكاء الاصطناعي الخاص بك"
+  },
+  {
+   "type": "phrase",
+   "fr": "Quel muscle ?",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:105",
+   "trad": "أي عضلة؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines, {1} attendent leur muscle",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:128",
+   "trad": "إضافة الأجهزة ({0})، {1} بانتظار تحديد العضلة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ajoutée",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "تمت إضافة {0} جهاز"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "تمت إضافة {0} جهاز"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "موجود مسبقًا في أجهزتك: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "موجود مسبقًا في YOROI ({0}): {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machine",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "إضافة {0} جهاز"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "إضافة {0} جهاز"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "روتيني {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "روتيني"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas ce fichier. Choisis l’export des séances de ton app, en fichier CSV.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:225",
+   "trad": "لا يتعرف YOROI على هذا الملف. اختر تصدير الحصص من تطبيقك، كملف CSV."
+  },
+  {
+   "type": "phrase",
+   "fr": "Fichier illisible. Réessaie avec le fichier exporté depuis ton app.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:238",
+   "trad": "ملف غير قابل للقراءة. أعد المحاولة بالملف المصدَّر من تطبيقك."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune séance lue avec ces colonnes. Vérifie la date et l’exercice.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:248",
+   "trad": "لم تُقرأ أي حصة بهذه الأعمدة. تحقق من التاريخ والتمرين."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis déjà un programme",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "أنت تتبع برنامجًا بالفعل"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis « {0} ». Ta routine le remplace, ou tu gardes les deux ? Rien n’est effacé.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "أنت تتبع «{0}». هل يحل روتينك محله، أم تحتفظ بالاثنين؟ لن يُحذف شيء."
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder les deux",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:310",
+   "trad": "الاحتفاظ بالاثنين"
+  },
+  {
+   "type": "phrase",
+   "fr": "Chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:328",
+   "trad": "كل أسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} et {1} réunies",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:334",
+   "trad": "دمج {0} و{1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière fois incomplète : charges et répétitions de la fois d’avant",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:335",
+   "trad": "المرة الأخيرة غير مكتملة: الأوزان والتكرارات من المرة السابقة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Repos réglé sur ton rythme : environ {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:336",
+   "trad": "راحة مضبوطة على إيقاعك: حوالي {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les fichiers d’export ne contiennent ni les routines elles-mêmes, ni les temps de repos, ni les exercices jamais faits en séance : ajoute ces exercices avec la liste à la fin.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:363",
+   "trad": "ملفات التصدير لا تحتوي على الروتينات نفسها، ولا أوقات الراحة، ولا التمارين التي لم تُؤدَّ أبدًا في حصة: أضف هذه التمارين بالقائمة في النهاية."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis ton ancienne app",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:372",
+   "trad": "انقل كل شيء من تطبيقك القديم"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Choisis ton app pour voir où trouver l’export.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:373",
+   "trad": "حصصك وروتينك وأجهزتك الخاصة وأرقامك القياسية. اختر تطبيقك لترى أين تجد التصدير."
+  },
+  {
+   "type": "phrase",
+   "fr": "Une autre app, un tableur",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:379",
+   "trad": "تطبيق آخر، جدول بيانات"
+  },
+  {
+   "type": "phrase",
+   "fr": "Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:384",
+   "trad": "الملف لا يغادر هاتفك: يقرؤه YOROI هنا، دون اتصال."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:393",
+   "trad": "انقل كل شيء من {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Tout reste sur ton téléphone.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:394",
+   "trad": "حصصك وروتينك وأجهزتك الخاصة وأرقامك القياسية. كل شيء يبقى على هاتفك."
+  },
+  {
+   "type": "phrase",
+   "fr": "Les noms des menus peuvent changer un peu selon la version de ton app. Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:409",
+   "trad": "قد تختلف أسماء القوائم قليلًا حسب إصدار تطبيقك. الملف لا يغادر هاتفك: يقرؤه YOROI هنا، دون اتصال."
+  },
+  {
+   "type": "phrase",
+   "fr": "Choisis tes colonnes",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:417",
+   "trad": "اختر أعمدتك"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas l’app de ce fichier. Dis lui quelle colonne porte la date, l’exercice, la charge et les répétitions.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:418",
+   "trad": "لا يتعرف YOROI على التطبيق الذي جاء منه هذا الملف. أخبره أي عمود يحمل التاريخ والتمرين والوزن والتكرارات."
+  },
+  {
+   "type": "phrase",
+   "fr": "Colonne {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:428",
+   "trad": "العمود {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en livres",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "الأوزان بالرطل"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en kilos",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "الأوزان بالكيلوغرام"
+  },
+  {
+   "type": "phrase",
+   "fr": "EST-CE BIEN ÇA ?",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:452",
+   "trad": "هل هذا صحيح؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "relié à {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "مرتبط بـ {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI propose {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "يقترح YOROI {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder mon nom",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:459",
+   "trad": "الاحتفاظ باسمي"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:505",
+   "trad": "روتينك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances par semaine en moyenne sur tes 8 dernières semaines d’entraînement",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:510",
+   "trad": "متوسط {0} حصة في الأسبوع خلال آخر 8 أسابيع من تدريبك"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes jours changent d’une semaine à l’autre : chaque séance est posée le jour où tu la faisais le plus. Touche un jour pour la déplacer.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "تتغير أيامك من أسبوع لآخر: وُضعت كل حصة في اليوم الذي كنت تؤديها فيه أكثر. اضغط على يوم لنقلها."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta semaine est prête. Touche un jour pour déplacer une séance.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "أسبوعك جاهز. اضغط على يوم لنقل حصة."
+  },
+  {
+   "type": "phrase",
+   "fr": "Semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:519",
+   "trad": "الأسبوع A والأسبوع B"
+  },
+  {
+   "type": "phrase",
+   "fr": "sûr",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "مؤكد"
+  },
+  {
+   "type": "phrase",
+   "fr": "à vérifier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "للتحقق"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sans titre : nom tiré de tes muscles, touche pour renommer",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:539",
+   "trad": "بلا عنوان: اسم مستمد من عضلاتك، اضغط لإعادة التسمية"
+  },
+  {
+   "type": "phrase",
+   "fr": "Nom de ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:568",
+   "trad": "اسم روتينك"
+  },
+  {
+   "type": "phrase",
+   "fr": "Mettre à jour ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "تحديث روتيني"
+  },
+  {
+   "type": "phrase",
+   "fr": "Créer ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "إنشاء روتيني"
+  },
+  {
+   "type": "phrase",
+   "fr": "Juste l’historique",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "السجل فقط"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce fichier ne nomme pas tes séances : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "هذا الملف لا يسمي حصصك: نحتفظ بسجلك، وتبني روتينك لاحقًا."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas de séance qui revient sur tes 12 dernières semaines : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "لا توجد حصة تتكرر في آخر 12 أسبوعًا: نحتفظ بسجلك، وتبني روتينك لاحقًا."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relié : ton historique rejoint l’exercice de YOROI. Garder mon nom : il reste à toi.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:595",
+   "trad": "مرتبط: ينضم سجلك إلى تمرين YOROI. الاحتفاظ باسمي: يبقى خاصًا بك."
+  },
+  {
+   "type": "phrase",
+   "fr": "Voir les {0} exercices",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:601",
+   "trad": "عرض كل التمارين ({0})"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom. Choisis le muscle principal de ceux qu’on ne devine pas.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "محفوظة باسمك. اختر العضلة الرئيسية لتلك التي لا نستطيع تخمينها."
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom, avec leur historique et leurs records.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "محفوظة باسمك، مع سجلها وأرقامها القياسية."
+  },
+  {
+   "type": "phrase",
+   "fr": "Bienvenue, tout est là",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:634",
+   "trad": "مرحبًا بك، كل شيء هنا"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine en semaine A et B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "روتينك في الأسبوع A وB"
+  },
+  {
+   "type": "phrase",
+   "fr": "AUJOURD’HUI",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "اليوم"
+  },
+  {
+   "type": "phrase",
+   "fr": "DEMAIN",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "غدًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} exercices, prête",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:652",
+   "trad": "{0}، التمارين: {1}، جاهزة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices dans ton ordre, tes séries et tes charges de la dernière fois.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:653",
+   "trad": "تمارينك بترتيبك، ومجموعاتك وأوزانك من المرة الماضية."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lancer ma séance",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:655",
+   "trad": "ابدأ حصتي"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu la lances depuis l’accueil, dès la fin de ton inscription.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:657",
+   "trad": "تبدأها من الشاشة الرئيسية، فور انتهاء تسجيلك."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:671",
+   "trad": "القراءة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lire le fichier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:673",
+   "trad": "قراءة الملف"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tout reprendre",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:675",
+   "trad": "استرجاع كل شيء"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise terminée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "اكتمل النقل"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "النقل من {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprendre mes séances",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "استرجاع حصصي"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "وجدنا {0} حصة: {1}، في الأسبوع A والأسبوع B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "وجدنا {0} حصة: {1}، في الأسبوع A والأسبوع B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "وجدنا {0} حصة: {1}، كل أسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "وجدنا {0} حصة: {1}، كل أسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance qui revient : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "وجدنا {0} حصة متكررة: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "وجدنا {0} حصة متكررة: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:327",
+   "trad": "أُجريت {0} مرة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "تم استرجاع {0} جهاز أو تمرين، منها {1} من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "تم استرجاع {0} من الأجهزة والتمارين، منها {1} من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} chose pas reprise",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} عنصر لم يُسترجع"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} عنصر لم يُسترجع"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} حصة فردية محفوظة في سجلك، لا في الروتين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} حصة فردية محفوظة في سجلك، لا في الروتين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercice à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} تمرين من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} تمرين من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance récupérée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "{0} حصة مسترجعة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "{0} حصة مسترجعة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} record",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} رقم قياسي"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} رقم قياسي"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séance par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "روتينك، {0} حصة في الأسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "روتينك، {0} حصة في الأسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta marche de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:212",
+   "trad": "مشيك لمدة ⁦{0} min⁩ موجود على ساعتك. هل تسترجعه؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta randonnée de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:213",
+   "trad": "رحلة المشي لمدة ⁦{0} min⁩ موجودة على ساعتك. هل تسترجعها؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta course de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:214",
+   "trad": "جريك لمدة ⁦{0} min⁩ موجود على ساعتك. هل تسترجعه؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton vélo de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:215",
+   "trad": "ركوب الدراجة لمدة ⁦{0} min⁩ موجود على ساعتك. هل تسترجعه؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton rameur de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:216",
+   "trad": "تجديفك لمدة ⁦{0} min⁩ موجود على ساعتك. هل تسترجعه؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton elliptique de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:217",
+   "trad": "تمرينك على الجهاز البيضاوي لمدة ⁦{0} min⁩ موجود على ساعتك. هل تسترجعه؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes escaliers de {0} min sont sur ta montre. Les récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:218",
+   "trad": "تمرين الدرج لمدة ⁦{0} min⁩ موجود على ساعتك. هل تسترجعه؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta corde à sauter de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:219",
+   "trad": "نط الحبل لمدة ⁦{0} min⁩ موجود على ساعتك. هل تسترجعه؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton cardio de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:220",
+   "trad": "تمرين الكارديو لمدة ⁦{0} min⁩ موجود على ساعتك. هل تسترجعه؟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun entraînement trouvé. Termine-le sur ta montre puis réessaie.",
+   "ou": "lib/v2/seance/montreCardio.ts:241",
+   "trad": "لم يتم العثور على أي تمرين. أنهِه على ساعتك ثم أعد المحاولة."
+  },
+  {
+   "type": "phrase",
+   "fr": "Hier, {0}",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:112",
+   "trad": "أمس، {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Cet iPhone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "جهاز iPhone هذا"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce téléphone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "هذا الهاتف"
+  },
+  {
+   "type": "phrase",
+   "fr": "Un autre appareil",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:128",
+   "trad": "جهاز آخر"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ancienne copie",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:129",
+   "trad": "نسخة قديمة"
+  },
+  {
+   "type": "phrase",
+   "fr": "à l’instant",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:18",
+   "trad": "الآن"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} h",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:21",
+   "trad": "منذ ⁦{0} h⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde automatique marche sur le téléphone, pas sur le web.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:29",
+   "trad": "النسخ الاحتياطي التلقائي يعمل على الهاتف، لا على الويب."
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible sur ce téléphone. Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:32",
+   "trad": "iCloud غير متاح على هذا الهاتف. سجّل الدخول إلى iCloud وفعّل iCloud Drive في إعدادات iPhone."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier Google Drive relié : tes sauvegardes restent sur ce téléphone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:33",
+   "trad": "لا يوجد مجلد Google Drive مرتبط: نسخك الاحتياطية تبقى على هذا الهاتف."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore de sauvegarde {0}. La première part toute seule.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:41",
+   "trad": "لا توجد نسخة احتياطية {0} بعد. تنطلق الأولى وحدها."
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde {0} n’a encore jamais marché.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:42",
+   "trad": "النسخ الاحتياطي {0} لم ينجح أبدًا حتى الآن."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière sauvegarde {0} : {1}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:45",
+   "trad": "آخر نسخة احتياطية {0}: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas marché depuis le {0}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:46",
+   "trad": "لم ينجح النسخ الاحتياطي منذ {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jour",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:23",
+   "trad": "منذ {0} يوم"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}Vérifie qu’il reste de la place dans ton iCloud, puis réessaie.",
+   "ou": "lib/v2/sauvegarde/textesCopie.ts:26",
+   "trad": "{0}تحقق من وجود مساحة كافية في iCloud، ثم أعد المحاولة."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "تم اجتياز {0} مرحلة من أصل {1}، تبقى ⁦{2} kg⁩ قبل هدفك ⁦{3} kg⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "تم اجتياز {0} مرحلة من أصل {1}، تبقى ⁦{2} kg⁩ قبل هدفك ⁦{3} kg⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} min {1}",
+   "ou": "lib/v2/seances/reposConseille.ts:110",
+   "trad": "⁦{0} min⁩ {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton choix, gardé pour cet exercice",
+   "ou": "lib/v2/seances/reposConseille.ts:121",
+   "trad": "اختيارك، محفوظ لهذا التمرين"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prévu par ton programme",
+   "ou": "lib/v2/seances/reposConseille.ts:122",
+   "trad": "مقرر في برنامجك"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, force",
+   "ou": "lib/v2/seances/reposConseille.ts:123",
+   "trad": "حركة كبيرة ثقيلة، قوة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, force",
+   "ou": "lib/v2/seances/reposConseille.ts:124",
+   "trad": "تمرين مركب، قوة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, force",
+   "ou": "lib/v2/seances/reposConseille.ts:125",
+   "trad": "عزل، قوة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:126",
+   "trad": "حركة كبيرة ثقيلة، بناء العضلات"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:127",
+   "trad": "تمرين مركب، بناء العضلات"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:128",
+   "trad": "عزل، بناء العضلات"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:130",
+   "trad": "تمرين مركب، تحمّل وخسارة وزن"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:131",
+   "trad": "عزل، تحمّل وخسارة وزن"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines§few",
+   "pluriel": "few",
+   "singulier": "{0} machine",
+   "aide": "Forme « few » du pluriel de « {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} أجهزة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées§few",
+   "pluriel": "few",
+   "singulier": "{0} machine ajoutée",
+   "aide": "Forme « few » du pluriel de « {0} machines ajoutées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "تمت إضافة {0} أجهزة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines§few",
+   "pluriel": "few",
+   "singulier": "{0} déjà dans tes machines",
+   "aide": "Forme « few » du pluriel de « {0} déjà dans tes machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "موجود مسبقًا في أجهزتك: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}§few",
+   "pluriel": "few",
+   "singulier": "{0} déjà dans YOROI : {1}",
+   "aide": "Forme « few » du pluriel de « {0} déjà dans YOROI : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "موجود مسبقًا في YOROI ({0}): {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines§few",
+   "pluriel": "few",
+   "singulier": "Ajouter {0} machine",
+   "aide": "Forme « few » du pluriel de « Ajouter {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "إضافة {0} أجهزة"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B§few",
+   "pluriel": "few",
+   "singulier": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "aide": "Forme « few » du pluriel de « On a trouvé {0} séances : {1}, en semaine A et semaine B » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "وجدنا {0} حصص: {1}، في الأسبوع A والأسبوع B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine§few",
+   "pluriel": "few",
+   "singulier": "On a trouvé {0} séance : {1}, chaque semaine",
+   "aide": "Forme « few » du pluriel de « On a trouvé {0} séances : {1}, chaque semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "وجدنا {0} حصص: {1}، كل أسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}§few",
+   "pluriel": "few",
+   "singulier": "On a trouvé {0} séance qui revient : {1}",
+   "aide": "Forme « few » du pluriel de « On a trouvé {0} séances qui reviennent : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "وجدنا {0} حصص متكررة: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois§few",
+   "pluriel": "few",
+   "singulier": "faite {0} fois",
+   "aide": "Forme « few » du pluriel de « faite {0} fois » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "أُجريت {0} مرات"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi§few",
+   "pluriel": "few",
+   "singulier": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "aide": "Forme « few » du pluriel de « {0} machines et exercices récupérés, dont {1} à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "تم استرجاع {0} من الأجهزة والتمارين، منها {1} من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises§few",
+   "pluriel": "few",
+   "singulier": "{0} chose pas reprise",
+   "aide": "Forme « few » du pluriel de « {0} choses pas reprises » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} عناصر لم تُسترجع"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine§few",
+   "pluriel": "few",
+   "singulier": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "aide": "Forme « few » du pluriel de « {0} séances uniques gardées dans ton historique, pas dans la routine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} حصص فردية محفوظة في سجلك، لا في الروتين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi§few",
+   "pluriel": "few",
+   "singulier": "{0} exercice à toi",
+   "aide": "Forme « few » du pluriel de « {0} exercices à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} تمارين من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées§few",
+   "pluriel": "few",
+   "singulier": "{0} séance récupérée",
+   "aide": "Forme « few » du pluriel de « {0} séances récupérées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} حصص مسترجعة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records§few",
+   "pluriel": "few",
+   "singulier": "{0} record",
+   "aide": "Forme « few » du pluriel de « {0} records » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} أرقام قياسية"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine§few",
+   "pluriel": "few",
+   "singulier": "Ta routine, {0} séance par semaine",
+   "aide": "Forme « few » du pluriel de « Ta routine, {0} séances par semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "روتينك، {0} حصص في الأسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jours§few",
+   "pluriel": "few",
+   "singulier": "il y a {0} jour",
+   "aide": "Forme « few » du pluriel de « il y a {0} jours » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "منذ {0} أيام"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg§few",
+   "pluriel": "few",
+   "singulier": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "aide": "Forme « few » du pluriel de « {0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "تم اجتياز {0} مراحل من أصل {1}، تبقى ⁦{2} kg⁩ قبل هدفك ⁦{3} kg⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "pour {0} répétitions§few",
+   "pluriel": "few",
+   "singulier": "pour {0} répétition",
+   "aide": "Forme « few » du pluriel de « pour {0} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "لـ {0} تكرارات"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines§many",
+   "pluriel": "many",
+   "singulier": "{0} machine",
+   "aide": "Forme « many » du pluriel de « {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} جهازًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées§many",
+   "pluriel": "many",
+   "singulier": "{0} machine ajoutée",
+   "aide": "Forme « many » du pluriel de « {0} machines ajoutées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "تمت إضافة {0} جهازًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines§many",
+   "pluriel": "many",
+   "singulier": "{0} déjà dans tes machines",
+   "aide": "Forme « many » du pluriel de « {0} déjà dans tes machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "موجود مسبقًا في أجهزتك: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}§many",
+   "pluriel": "many",
+   "singulier": "{0} déjà dans YOROI : {1}",
+   "aide": "Forme « many » du pluriel de « {0} déjà dans YOROI : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "موجود مسبقًا في YOROI ({0}): {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines§many",
+   "pluriel": "many",
+   "singulier": "Ajouter {0} machine",
+   "aide": "Forme « many » du pluriel de « Ajouter {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "إضافة {0} جهازًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B§many",
+   "pluriel": "many",
+   "singulier": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "aide": "Forme « many » du pluriel de « On a trouvé {0} séances : {1}, en semaine A et semaine B » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "وجدنا {0} حصةً: {1}، في الأسبوع A والأسبوع B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine§many",
+   "pluriel": "many",
+   "singulier": "On a trouvé {0} séance : {1}, chaque semaine",
+   "aide": "Forme « many » du pluriel de « On a trouvé {0} séances : {1}, chaque semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "وجدنا {0} حصةً: {1}، كل أسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}§many",
+   "pluriel": "many",
+   "singulier": "On a trouvé {0} séance qui revient : {1}",
+   "aide": "Forme « many » du pluriel de « On a trouvé {0} séances qui reviennent : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "وجدنا {0} حصةً متكررةً: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois§many",
+   "pluriel": "many",
+   "singulier": "faite {0} fois",
+   "aide": "Forme « many » du pluriel de « faite {0} fois » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "أُجريت {0} مرةً"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi§many",
+   "pluriel": "many",
+   "singulier": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "aide": "Forme « many » du pluriel de « {0} machines et exercices récupérés, dont {1} à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "تم استرجاع {0} من الأجهزة والتمارين، منها {1} من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises§many",
+   "pluriel": "many",
+   "singulier": "{0} chose pas reprise",
+   "aide": "Forme « many » du pluriel de « {0} choses pas reprises » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} عنصرًا لم يُسترجع"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine§many",
+   "pluriel": "many",
+   "singulier": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "aide": "Forme « many » du pluriel de « {0} séances uniques gardées dans ton historique, pas dans la routine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} حصةً فرديةً محفوظةً في سجلك، لا في الروتين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi§many",
+   "pluriel": "many",
+   "singulier": "{0} exercice à toi",
+   "aide": "Forme « many » du pluriel de « {0} exercices à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} تمرينًا من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées§many",
+   "pluriel": "many",
+   "singulier": "{0} séance récupérée",
+   "aide": "Forme « many » du pluriel de « {0} séances récupérées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} حصةً مسترجعةً"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records§many",
+   "pluriel": "many",
+   "singulier": "{0} record",
+   "aide": "Forme « many » du pluriel de « {0} records » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} رقمًا قياسيًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine§many",
+   "pluriel": "many",
+   "singulier": "Ta routine, {0} séance par semaine",
+   "aide": "Forme « many » du pluriel de « Ta routine, {0} séances par semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "روتينك، {0} حصةً في الأسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jours§many",
+   "pluriel": "many",
+   "singulier": "il y a {0} jour",
+   "aide": "Forme « many » du pluriel de « il y a {0} jours » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "منذ {0} يومًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg§many",
+   "pluriel": "many",
+   "singulier": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "aide": "Forme « many » du pluriel de « {0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "تم اجتياز {0} مرحلةً من أصل {1}، تبقى ⁦{2} kg⁩ قبل هدفك ⁦{3} kg⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "pour {0} répétitions§many",
+   "pluriel": "many",
+   "singulier": "pour {0} répétition",
+   "aide": "Forme « many » du pluriel de « pour {0} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "لـ {0} تكرارًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines§two",
+   "pluriel": "two",
+   "singulier": "{0} machine",
+   "aide": "Forme « two » du pluriel de « {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "{0} جهازان"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées§two",
+   "pluriel": "two",
+   "singulier": "{0} machine ajoutée",
+   "aide": "Forme « two » du pluriel de « {0} machines ajoutées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "تمت إضافة {0} جهازين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines§two",
+   "pluriel": "two",
+   "singulier": "{0} déjà dans tes machines",
+   "aide": "Forme « two » du pluriel de « {0} déjà dans tes machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "موجود مسبقًا في أجهزتك: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}§two",
+   "pluriel": "two",
+   "singulier": "{0} déjà dans YOROI : {1}",
+   "aide": "Forme « two » du pluriel de « {0} déjà dans YOROI : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "موجود مسبقًا في YOROI ({0}): {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines§two",
+   "pluriel": "two",
+   "singulier": "Ajouter {0} machine",
+   "aide": "Forme « two » du pluriel de « Ajouter {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "إضافة {0} جهازين"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B§two",
+   "pluriel": "two",
+   "singulier": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "aide": "Forme « two » du pluriel de « On a trouvé {0} séances : {1}, en semaine A et semaine B » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "وجدنا {0} حصتين: {1}، في الأسبوع A والأسبوع B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine§two",
+   "pluriel": "two",
+   "singulier": "On a trouvé {0} séance : {1}, chaque semaine",
+   "aide": "Forme « two » du pluriel de « On a trouvé {0} séances : {1}, chaque semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "وجدنا {0} حصتين: {1}، كل أسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}§two",
+   "pluriel": "two",
+   "singulier": "On a trouvé {0} séance qui revient : {1}",
+   "aide": "Forme « two » du pluriel de « On a trouvé {0} séances qui reviennent : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "وجدنا {0} حصتين متكررتين: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois§two",
+   "pluriel": "two",
+   "singulier": "faite {0} fois",
+   "aide": "Forme « two » du pluriel de « faite {0} fois » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "أُجريت {0} مرتين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi§two",
+   "pluriel": "two",
+   "singulier": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "aide": "Forme « two » du pluriel de « {0} machines et exercices récupérés, dont {1} à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "تم استرجاع {0} من الأجهزة والتمارين، منها {1} من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises§two",
+   "pluriel": "two",
+   "singulier": "{0} chose pas reprise",
+   "aide": "Forme « two » du pluriel de « {0} choses pas reprises » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "{0} عنصران لم يُسترجعا"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine§two",
+   "pluriel": "two",
+   "singulier": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "aide": "Forme « two » du pluriel de « {0} séances uniques gardées dans ton historique, pas dans la routine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "{0} حصتان فرديتان محفوظتان في سجلك، لا في الروتين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi§two",
+   "pluriel": "two",
+   "singulier": "{0} exercice à toi",
+   "aide": "Forme « two » du pluriel de « {0} exercices à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "{0} تمرينان من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées§two",
+   "pluriel": "two",
+   "singulier": "{0} séance récupérée",
+   "aide": "Forme « two » du pluriel de « {0} séances récupérées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "{0} حصتان مسترجعتان"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records§two",
+   "pluriel": "two",
+   "singulier": "{0} record",
+   "aide": "Forme « two » du pluriel de « {0} records » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "{0} رقمان قياسيان"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine§two",
+   "pluriel": "two",
+   "singulier": "Ta routine, {0} séance par semaine",
+   "aide": "Forme « two » du pluriel de « Ta routine, {0} séances par semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "روتينك، {0} حصتان في الأسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jours§two",
+   "pluriel": "two",
+   "singulier": "il y a {0} jour",
+   "aide": "Forme « two » du pluriel de « il y a {0} jours » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "منذ {0} يومين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg§two",
+   "pluriel": "two",
+   "singulier": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "aide": "Forme « two » du pluriel de « {0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "تم اجتياز {0} مرحلتين من أصل {1}، تبقى ⁦{2} kg⁩ قبل هدفك ⁦{3} kg⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "pour {0} répétitions§two",
+   "pluriel": "two",
+   "singulier": "pour {0} répétition",
+   "aide": "Forme « two » du pluriel de « pour {0} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "لـ {0} تكرارين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines§zero",
+   "pluriel": "zero",
+   "singulier": "{0} machine",
+   "aide": "Forme « zero » du pluriel de « {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "{0} أجهزة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées§zero",
+   "pluriel": "zero",
+   "singulier": "{0} machine ajoutée",
+   "aide": "Forme « zero » du pluriel de « {0} machines ajoutées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "تمت إضافة {0} أجهزة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines§zero",
+   "pluriel": "zero",
+   "singulier": "{0} déjà dans tes machines",
+   "aide": "Forme « zero » du pluriel de « {0} déjà dans tes machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "موجود مسبقًا في أجهزتك: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}§zero",
+   "pluriel": "zero",
+   "singulier": "{0} déjà dans YOROI : {1}",
+   "aide": "Forme « zero » du pluriel de « {0} déjà dans YOROI : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "موجود مسبقًا في YOROI ({0}): {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines§zero",
+   "pluriel": "zero",
+   "singulier": "Ajouter {0} machine",
+   "aide": "Forme « zero » du pluriel de « Ajouter {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "إضافة {0} أجهزة"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B§zero",
+   "pluriel": "zero",
+   "singulier": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "aide": "Forme « zero » du pluriel de « On a trouvé {0} séances : {1}, en semaine A et semaine B » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "وجدنا {0} حصص: {1}، في الأسبوع A والأسبوع B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine§zero",
+   "pluriel": "zero",
+   "singulier": "On a trouvé {0} séance : {1}, chaque semaine",
+   "aide": "Forme « zero » du pluriel de « On a trouvé {0} séances : {1}, chaque semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "وجدنا {0} حصص: {1}، كل أسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}§zero",
+   "pluriel": "zero",
+   "singulier": "On a trouvé {0} séance qui revient : {1}",
+   "aide": "Forme « zero » du pluriel de « On a trouvé {0} séances qui reviennent : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "وجدنا {0} حصص متكررة: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois§zero",
+   "pluriel": "zero",
+   "singulier": "faite {0} fois",
+   "aide": "Forme « zero » du pluriel de « faite {0} fois » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "أُجريت {0} مرات"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi§zero",
+   "pluriel": "zero",
+   "singulier": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "aide": "Forme « zero » du pluriel de « {0} machines et exercices récupérés, dont {1} à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "تم استرجاع {0} من الأجهزة والتمارين، منها {1} من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises§zero",
+   "pluriel": "zero",
+   "singulier": "{0} chose pas reprise",
+   "aide": "Forme « zero » du pluriel de « {0} choses pas reprises » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "{0} عناصر لم تُسترجع"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine§zero",
+   "pluriel": "zero",
+   "singulier": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "aide": "Forme « zero » du pluriel de « {0} séances uniques gardées dans ton historique, pas dans la routine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "{0} حصص فردية محفوظة في سجلك، لا في الروتين"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi§zero",
+   "pluriel": "zero",
+   "singulier": "{0} exercice à toi",
+   "aide": "Forme « zero » du pluriel de « {0} exercices à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "{0} تمارين من إنشائك"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées§zero",
+   "pluriel": "zero",
+   "singulier": "{0} séance récupérée",
+   "aide": "Forme « zero » du pluriel de « {0} séances récupérées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "{0} حصص مسترجعة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records§zero",
+   "pluriel": "zero",
+   "singulier": "{0} record",
+   "aide": "Forme « zero » du pluriel de « {0} records » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "{0} أرقام قياسية"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine§zero",
+   "pluriel": "zero",
+   "singulier": "Ta routine, {0} séance par semaine",
+   "aide": "Forme « zero » du pluriel de « Ta routine, {0} séances par semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "روتينك، {0} حصص في الأسبوع"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jours§zero",
+   "pluriel": "zero",
+   "singulier": "il y a {0} jour",
+   "aide": "Forme « zero » du pluriel de « il y a {0} jours » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "منذ {0} أيام"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg§zero",
+   "pluriel": "zero",
+   "singulier": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "aide": "Forme « zero » du pluriel de « {0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "تم اجتياز {0} مراحل من أصل {1}، تبقى ⁦{2} kg⁩ قبل هدفك ⁦{3} kg⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "pour {0} répétitions§zero",
+   "pluriel": "zero",
+   "singulier": "pour {0} répétition",
+   "aide": "Forme « zero » du pluriel de « pour {0} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "لـ {0} تكرارات"
+  }
+ ]
+}

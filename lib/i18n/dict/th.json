@@ -23313,5 +23313,15 @@
 "Boxe Lourd léger": "มวย ครุยเซอร์เวท",
 "Boxe Lourd": "มวย หนัก",
 "JJB Meio Pesado": "BJJ Meio Pesado",
-"JJB Super Pesado": "BJJ Super Pesado"
+"JJB Super Pesado": "BJJ Super Pesado",
+"Une autre app": "แอปอื่น",
+"Laquelle ? (facultatif)": "แอปไหน? (ไม่บังคับ)",
+"J’ai déjà le fichier": "มีไฟล์แล้ว",
+"Une publicité": "โฆษณา",
+"Dis nous où (3 lettres minimum)": "บอกเราว่าที่ไหน (อย่างน้อย 3 ตัวอักษร)",
+"Dans Hevy, touche Profil en bas à droite, puis ouvre les Réglages.": "ใน Hevy แตะโปรไฟล์ที่มุมขวาล่าง แล้วเปิดการตั้งค่า",
+"Descends dans les Réglages et touche Exporter et importer des données.": "เลื่อนลงในการตั้งค่า แล้วแตะส่งออกและนำเข้าข้อมูล",
+"Touche Exporter les Données, puis le bouton bleu Exporter les entraînements.": "แตะส่งออกข้อมูล แล้วแตะปุ่มสีน้ำเงินส่งออกการออกกำลังกาย",
+"Attends quelques secondes : le fichier workout_data.csv apparaît. Touche Enregistrer dans Fichiers.": "รอสักครู่ ไฟล์ workout_data.csv จะปรากฏ แตะบันทึกไปยังไฟล์",
+"Choisis ton personnage": "เลือกตัวละครของคุณ"
 }

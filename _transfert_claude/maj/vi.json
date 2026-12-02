@@ -1,0 +1,221 @@
+{
+ "langue": "vi",
+ "nom": "Tiếng Việt",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mode créateur : rien n’est relié ni enregistré.",
+   "ou": "app/onboarding.tsx:563",
+   "trad": "Chế độ nhà sáng tạo: không có gì được kết nối hay lưu lại."
+  },
+  {
+   "type": "phrase",
+   "fr": "Claquettes à 10 secondes",
+   "ou": "app/timer.tsx:871",
+   "trad": "Tiếng gõ báo 10 giây"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du repos : ta série arrive",
+   "ou": "app/timer.tsx:889",
+   "trad": "Cạch cạch cạch khi còn 10 s là hết nghỉ: hiệp tiếp theo sắp đến"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque round et de chaque repos, comme à la salle",
+   "ou": "app/timer.tsx:913",
+   "trad": "Cạch cạch cạch khi còn 10 s là hết mỗi round và mỗi lần nghỉ, như ở phòng tập"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin des efforts et des repos de plus de 10 s",
+   "ou": "app/timer.tsx:936",
+   "trad": "Cạch cạch cạch khi còn 10 s là hết các lượt tập và các lần nghỉ dài hơn 10 s"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque minute",
+   "ou": "app/timer.tsx:951",
+   "trad": "Cạch cạch cạch khi còn 10 s là hết mỗi phút"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du temps donné",
+   "ou": "app/timer.tsx:967",
+   "trad": "Cạch cạch cạch khi còn 10 s là hết thời gian đã đặt"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ferme puis rouvre YOROI",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Đóng rồi mở lại YOROI"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour afficher l'app dans le sens de lecture de ta langue, ferme YOROI puis rouvre la.",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Để hiển thị ứng dụng theo chiều đọc của ngôn ngữ bạn chọn, hãy đóng YOROI rồi mở lại."
+  },
+  {
+   "type": "phrase",
+   "fr": "Première fois en plaques sur cet exercice. Ce que tu fais aujourd’hui devient ta référence.",
+   "ou": "app/seance/muscu.tsx:1476",
+   "trad": "Lần đầu tính bằng tấm tạ cho bài tập này. Những gì bạn làm hôm nay sẽ là mốc tham chiếu của bạn."
+  },
+  {
+   "type": "phrase",
+   "fr": "Charge en",
+   "ou": "app/seance/muscu.tsx:1603",
+   "trad": "Mức tạ tính bằng"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en plaques de la pile",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Tính bằng số tấm tạ trên cột tạ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en livres",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Tính bằng pound"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en kilos",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Tính bằng kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plaques",
+   "ou": "app/seance/muscu.tsx:1616",
+   "trad": "Tấm tạ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Poids d’une plaque",
+   "ou": "app/seance/muscu.tsx:1626",
+   "trad": "Cân nặng một tấm tạ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séries comptent aussi en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Các hiệp của bạn cũng được tính bằng kg."
+  },
+  {
+   "type": "phrase",
+   "fr": "Facultatif. Sans lui, rien ne compte en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Không bắt buộc. Nếu bỏ trống, sẽ không có gì được tính bằng kg."
+  },
+  {
+   "type": "phrase",
+   "fr": "kilos par plaque",
+   "ou": "app/seance/muscu.tsx:1629",
+   "trad": "kg mỗi tấm tạ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu connais le poids d’une plaque ? Ajoute le",
+   "ou": "app/seance/muscu.tsx:1633",
+   "trad": "Bạn biết cân nặng một tấm tạ? Thêm vào"
+  },
+  {
+   "type": "phrase",
+   "fr": "Série {0} pas validée",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Hiệp {0} chưa hoàn thành"
+  },
+  {
+   "type": "phrase",
+   "fr": "Séries {0} pas validées",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Hiệp {0} chưa hoàn thành"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute une série pour atteindre ton objectif.",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Hãy thêm một hiệp để đạt mục tiêu của bạn."
+  },
+  {
+   "type": "phrase",
+   "fr": "PLAQUES",
+   "ou": "app/seance/muscu.tsx:1648",
+   "trad": "TẤM TẠ"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques",
+   "ou": "app/seance/muscu.tsx:1696",
+   "trad": "tấm tạ"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétition",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} cho {2} lần"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} cho {2} lần"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaque",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} tấm tạ"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} tấm tạ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Exercice validé",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:34",
+   "trad": "Đã hoàn thành bài tập"
+  },
+  {
+   "type": "phrase",
+   "fr": "VALIDÉ",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:43",
+   "trad": "HOÀN THÀNH"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} série manquante",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "Thiếu {0} hiệp"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "Thiếu {0} hiệp"
+  },
+  {
+   "type": "phrase",
+   "fr": "1 plaque = {0} kg",
+   "ou": "lib/v2/seances/plaquesSerie.ts:63",
+   "trad": "1 tấm tạ = {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaque",
+   "ou": "lib/v2/seances/plaquesSerie.ts:58",
+   "trad": "tấm tạ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Livres",
+   "trad": "Pound"
+  }
+ ]
+}

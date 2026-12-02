@@ -59,6 +59,7 @@ import { choisirUnivers, choixUniversDe, genreDuPersonnage } from '@/lib/v2/dojo
 import { SILHOUETTES, calculerSilhouetteAuto, silhouetteActive, silhouetteNom, type SilhouetteId, type SilhouetteMode } from '@/lib/v2/silhouette';
 import { universAffiche } from './universAffiche';
 import { traduire } from '@/lib/i18n/tr';
+import { imageTeinteBase } from '@/lib/v2/dojo/teintesBase';
 
 /* ---------- mesures de la maquette B ---------- */
 const HERO_H = 290;
@@ -234,8 +235,9 @@ export function Vestiaire() {
   /* ---------- les 5 rangs : l'armure (ou la tenue) reelle de chaque rang ---------- */
   const imageDuRang = (i: number): ImageSourcePropType => {
     if (actuel.kind === 'pack' && actuel.pack.kind === 'legende') return packImage(actuel.pack, genre, packLevel(actuel.pack, i, {}), actuel.teinte ?? null);
-    if (actuel.kind === 'classique' || (actuel.kind !== 'guerrier' && univers === 'classique')) return classiqueImage(genre, i);
-    return guerrierImage(genre, i);
+    const teinte = actuel.kind === 'guerrier' || actuel.kind === 'classique' ? actuel.teinte ?? null : null;
+    if (actuel.kind === 'classique' || (actuel.kind !== 'guerrier' && univers === 'classique')) return imageTeinteBase('classique', teinte, genre, i) ?? classiqueImage(genre, i);
+    return imageTeinteBase('guerrier', teinte, genre, i) ?? guerrierImage(genre, i);
   };
   const rangActuel = RANG_NOMS[univers][Math.max(0, Math.min(4, rankIndex))];
   const sousTitre =

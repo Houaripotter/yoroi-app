@@ -85,6 +85,15 @@ function famillePrincipale(sports: string[]): Famille | null {
   return (Object.entries(compte).sort((a, b) => b[1] - a[1])[0][0]) as Famille;
 }
 
+/**
+ * Le nom de l'autre app tape a l'onboarding, avant de partir dans la mesure : minuscules, lettres, chiffres et espaces
+ * seulement, 30 caracteres au plus. Vide si rien de lisible.
+ */
+export function nomAppLibre(brut: string | null | undefined): string {
+  if (!brut) return '';
+  return brut.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 30);
+}
+
 /** A appeler quand on quitte un ecran vers l'avant. nomEcran : nom interne (NAMES de app/onboarding.tsx). */
 export function choixOnboarding(nomEcran: string, d: Draft): void {
   const etape = ETAPES[nomEcran];
@@ -99,10 +108,13 @@ export function choixOnboarding(nomEcran: string, d: Draft): void {
       choix(d.trancheAge ? 'renseigne' : 'passe');
       setProprietes({ tranche_age: d.trancheAge ?? 'non_renseigne' });
       return;
-    case 'source':
-      choix(d.source ?? 'passe');
+    case 'source': {
+      const autre = d.source === 'autre' ? nomAppLibre(d.sourceAutre) : '';
+      if (autre) track('onboarding_choix', { etape, choix: 'autre', source_autre: autre });
+      else choix(d.source ?? 'passe');
       setProprietes({ source_connu: d.source ?? 'non_renseigne' });
       return;
+    }
     case 'univers':
       choix(d.univers);
       setProprietes({ univers: d.univers });
@@ -140,9 +152,12 @@ export function choixOnboarding(nomEcran: string, d: Draft): void {
     case 'rythme':
       track('onboarding_choix', { etape, tranche_nombre: trancheNombre(d.jours.length) });
       return;
-    case 'ancienne_app':
-      choix(d.ancienneApp ?? 'passe');
+    case 'ancienne_app': {
+      const nom = d.ancienneApp === 'autre' ? nomAppLibre(d.ancienneAppNom) : '';
+      if (nom) track('onboarding_choix', { etape, choix: 'autre', app_nom: nom });
+      else choix(d.ancienneApp ?? 'passe');
       return;
+    }
     case 'moment':
       choix(d.peseeMoment && d.peseeMoment !== 'inconnu' ? d.peseeMoment : 'passe');
       return;

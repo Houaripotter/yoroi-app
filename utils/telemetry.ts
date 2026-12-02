@@ -123,7 +123,8 @@ export interface Evenements {
   // onboarding
   /** 21 novembre 2026 : temps, la tranche du temps passe sur l'ecran (nouvel onboarding, envoye en le quittant) */
   onboarding_etape: { etape: EtapeOnboarding; temps?: TempsEcran };
-  onboarding_choix: { etape: EtapeOnboarding; choix?: ChoixOnboarding; famille?: Famille; tranche_nombre?: TrancheNombre };
+  /** app_nom : le seul texte libre, le nom de l'autre app tape a l'onboarding, nettoye par nomAppLibre (lib/v2/onboarding/events.ts) */
+  onboarding_choix: { etape: EtapeOnboarding; choix?: ChoixOnboarding; famille?: Famille; tranche_nombre?: TrancheNombre; app_nom?: string; source_autre?: string };
   onboarding_restauration: { resultat: Resultat };
   onboarding_termine: { statut: Statut };
   /** 21 novembre 2026 : nouvel onboarding, les rappels acceptes ou refuses (aucune autre donnee) */

@@ -16,7 +16,8 @@ import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanim
 import type { ImageSourcePropType } from 'react-native';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { guerrierImage, sceneMeta } from '@/components/yoroi/v2/espace/assets';
-import { CLASSIQUE_IMAGES, GUERRIER_IMAGES } from '@/lib/v2/dojo/personnages';
+import { CLASSIQUE_IMAGES, classiqueImage, guerrierImage as guerrierDojo } from '@/lib/v2/dojo/personnages';
+import { lireTeinteCourante } from '@/lib/v2/dojo/teintesBase';
 import { UNIVERS_CHOIX } from '@/lib/v2/dojo/univers';
 import type { ChoixUnivers } from '@/lib/v2/dojo/choisirUnivers';
 import { ChoiceCard, MainButton, Shell, useColors } from './ui';
@@ -25,8 +26,8 @@ import { traduire } from '@/lib/i18n/tr';
 
 /** Japon : Samourai, Ronin, Shogun (les tenues de l'ecran « Ravi de te connaitre », pas le kimono de sport) */
 function japonSerie(g: 'h' | 'f'): ImageSourcePropType[] {
-  const G = GUERRIER_IMAGES[g];
-  return [G[3], G[2], G[4]].filter((x) => !!x);
+  // 23 novembre 2026 : guerrierImage suit la teinte choisie a l'ecran Toi
+  return [guerrierDojo(g, 3, null), guerrierDojo(g, 2, null), guerrierDojo(g, 4, null)].filter((x) => !!x);
 }
 
 /** Classique : le meme Sportif ou la meme Sportive, plusieurs teintes de peau (meme tenue, meme pose, 600 x 800) */
@@ -44,6 +45,8 @@ const CLASSIQUE_TEINTES: Record<'h' | 'f', ImageSourcePropType[]> = {
 };
 
 function classiqueSerie(g: 'h' | 'f'): ImageSourcePropType[] {
+  // 23 novembre 2026 : un personnage choisi a l'ecran Toi, plus de defile des teintes
+  if (lireTeinteCourante()) return [classiqueImage(g, 0, null)];
   return [CLASSIQUE_IMAGES[g][0], ...CLASSIQUE_TEINTES[g]].filter((x) => !!x);
 }
 

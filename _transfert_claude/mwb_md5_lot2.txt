@@ -1,0 +1,11 @@
+086d257632b9dbeafb865f256a94be5f  ios/YoroiWatch/Composants/Formats.swift
+2dc72ce0f218b4647aad3c7520c6e8de  ios/YoroiWatch/Vues/AujourdhuiVue.swift
+f4e6f635650f127c0a0238e35e2e2e1e  ios/YoroiWatch/Vues/PeserVue.swift
+09351abd33e495b804998d069755d943  ios/YoroiWatch/Vues/EntrainementVue.swift
+4ec3262becfa3a93725d61d86cb7d0e3  ios/YoroiWatch/Vues/MinuteursVue.swift
+0dde9f4864c1e4449e4b95cacd2fc4e0  ios/YoroiWatch/Vues/ChronoVue.swift
+8431b29176faa6900e9448fcc7e61f8f  ios/YoroiWatchWidgets/VuesWidgets.swift
+09b9c280538d207fb96fd231baf3afb5  ios/YoroiWidgets/Morceaux.swift
+a4d2c97e763fbf649888911c5daff3c3  ios/YoroiWidgets/ActiviteChrono.swift
+e5911e31dd27f75cb76956928cde982d  assets/widgets/apercu_d_clair.jpg
+50b476f8f16c224e5b96e7709aa206db  assets/widgets/apercu_d_sombre.jpg

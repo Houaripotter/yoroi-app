@@ -1,0 +1,15 @@
+app/(tabs)/dojo.tsx
+utils/telemetry.ts
+components/yoroi/v2/dojo/useCoffrePret.ts
+components/yoroi/v2/dojo/Aujourdhui.tsx
+components/yoroi/v2/BarreLaterale.tsx
+components/yoroi/v2/InkTabBar.tsx
+__tests__/unit/coffreEquilibre.test.ts
+lib/v2/notifications/mesure.ts
+lib/v2/notifications/permission.ts
+lib/i18n/dict/nl.json
+lib/i18n/dict/de.json
+lib/i18n/dict/pt.json
+lib/i18n/dict/en.json
+lib/i18n/dict/it.json
+lib/i18n/dict/es.json

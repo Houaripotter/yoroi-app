@@ -56,6 +56,8 @@ export type Draft = {
   /** 26 octobre 2026 : si gender vaut 'autre', le repere choisi pour les calculs lies au sexe (sinon ignore) */
   /** 28 octobre 2026 : 'neutre', « Je préfère ne pas le dire » : aucun repere genre (genreDeCalcul vaut null) */
   genreRepere: 'homme' | 'femme' | 'neutre' | null;
+  /** 23 novembre 2026 : la teinte du personnage choisie a l'ecran Toi (null : dessin d'origine) */
+  teinte?: 'origine' | 'peau_foncee' | 'peau_mate' | 'asie' | null;
   /** 26 octobre 2026 : tranche d'age (ecran facultatif), jamais l'age exact */
   trancheAge: TrancheAge | null;
   /** objectif principal, deduit de goals (lib/v2/onboarding/objectifs.ts) pour les appelants qui n'en lisent qu'un */
@@ -89,6 +91,8 @@ export type Draft = {
   scene?: string | null;
   /** 31 octobre 2026 : ou tu as entendu parler de YOROI (ecran facultatif, liste fermee, lib/v2/onboarding/sourceConnu.ts) */
   source?: SourceConnu | null;
+  /** 22 novembre 2026 : « Autre » choisi a la source, ce que la personne a tape (3 lettres au moins) */
+  sourceAutre?: string | null;
   /** 18 novembre 2026 : arrive avec ses donnees de Hevy (RepriseHevy) : l'onboarding ne repose que l'essentiel */
   viaHevy?: boolean;
   /**
@@ -101,6 +105,8 @@ export type Draft = {
    * choisie (hevy, strong, fitnotes, autre pour un fichier CSV) ou aucune. Liste fermee, mesuree telle quelle.
    */
   ancienneApp?: AncienneApp | null;
+  /** 22 novembre 2026 : « Une autre app » choisie, le nom que la personne a tape (facultatif) */
+  ancienneAppNom?: string | null;
   /** 21 novembre 2026 : l'ecran du nouvel onboarding (components/yoroi/v2/onboarding-neuf/parcours.ts), pour la reprise */
   etapeNeuf?: string | null;
 };
@@ -195,6 +201,7 @@ export async function loadDraft(): Promise<Draft | null> {
       page,
       gender: d.gender === 'homme' || d.gender === 'femme' || d.gender === 'autre' ? d.gender : null,
       genreRepere: d.genreRepere === 'homme' || d.genreRepere === 'femme' || d.genreRepere === 'neutre' ? d.genreRepere : null,
+      teinte: d.teinte === 'origine' || d.teinte === 'peau_foncee' || d.teinte === 'peau_mate' || d.teinte === 'asie' ? d.teinte : null,
       trancheAge: isTrancheAge(d.trancheAge) ? d.trancheAge : null,
       univers: isChoixUnivers(d.univers) ? d.univers : 'japon',
       sports: Array.isArray(d.sports) ? d.sports : [],
@@ -208,9 +215,11 @@ export async function loadDraft(): Promise<Draft | null> {
       rappels: rappelsValides(d.rappels),
       scene: typeof d.scene === 'string' ? d.scene : null,
       source: isSourceConnu(d.source) ? d.source : null,
+      sourceAutre: typeof d.sourceAutre === 'string' ? d.sourceAutre.slice(0, 40) : null,
       ...(d.viaHevy === true ? { viaHevy: true } : { viaHevy: undefined }),
       reprise: repriseValide(d.reprise),
       ancienneApp: ancienneAppValide(d.ancienneApp),
+      ancienneAppNom: typeof d.ancienneAppNom === 'string' ? d.ancienneAppNom.slice(0, 40) : null,
       etapeNeuf: typeof d.etapeNeuf === 'string' ? d.etapeNeuf : null,
     };
   } catch {

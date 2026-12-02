@@ -710,6 +710,8 @@ export function OnboardingNeufEcran({ etapeDemandee }: { etapeDemandee?: string 
             nav={nav}
             value={d.ancienneApp ?? null}
             onChange={(v) => patch({ ancienneApp: v })}
+            nom={d.ancienneAppNom ?? ''}
+            onNom={(v) => patch({ ancienneAppNom: v })}
             onOuvrir={(app) => {
               m.reprise('ouverte');
               setRepriseOuverte(app);
@@ -740,7 +742,7 @@ export function OnboardingNeufEcran({ etapeDemandee }: { etapeDemandee?: string 
           />
         );
       case 'source':
-        return <Source nav={nav} value={d.source ?? null} onChange={(s: SourceConnu) => patch({ source: s })} />;
+        return <Source nav={nav} value={d.source ?? null} onChange={(s: SourceConnu) => patch({ source: s })} autre={d.sourceAutre ?? ''} onAutre={(v) => patch({ sourceAutre: v })} />;
       case 'interlude':
         return <Interlude prenom={d.name} onNext={() => suivant()} />;
       case 'objectif':
@@ -940,7 +942,7 @@ export function OnboardingNeufEcran({ etapeDemandee }: { etapeDemandee?: string 
           ) : null}
           {repriseOuverte ? (
             <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={() => setRepriseOuverte(null)}>
-              <RepriseHevy depuisOnboarding appDepart={repriseOuverte} apercu={sansEcriture} onFermer={() => setRepriseOuverte(null)} onFini={(r) => void apresReprise(r)} />
+              <RepriseHevy depuisOnboarding appDepart={repriseOuverte} apercu={sansEcriture} onFermer={() => setRepriseOuverte(null)} onPasser={() => { setRepriseOuverte(null); suivant(); }} onFini={(r) => void apresReprise(r)} />
             </Modal>
           ) : null}
         </View>

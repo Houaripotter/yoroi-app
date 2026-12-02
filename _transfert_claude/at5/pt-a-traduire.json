@@ -1,0 +1,36 @@
+{
+ "langue": "pt",
+ "nom": "Português",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": ", {0} perf",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", {0} marca"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} perfs",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", {0} marcas"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} note",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", {0} anotação"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} notes",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", {0} anotações"
+  },
+  {
+   "type": "phrase",
+   "fr": "en dessous",
+   "ou": "lib/v2/pesee/ligneDirectrice.ts:231",
+   "trad": "abaixo"
+  }
+ ]
+}

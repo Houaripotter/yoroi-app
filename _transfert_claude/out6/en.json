@@ -1,0 +1,1272 @@
+{
+ "langue": "en",
+ "nom": "English",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mes machines",
+   "ou": "app/mes-machines.tsx:45",
+   "trad": "My machines"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} machine"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} machines"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte Apple Santé pour lire les entraînements de ta montre.",
+   "ou": "app/seance/muscu.tsx:866",
+   "trad": "Connect Apple Health to read workouts from your watch."
+  },
+  {
+   "type": "phrase",
+   "fr": "Apple Santé n’est pas lisible dans cette version de l’app.",
+   "ou": "app/seance/muscu.tsx:867",
+   "trad": "Apple Health can't be read in this version of the app."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices à toi, et en ajouter plusieurs d’un coup",
+   "ou": "app/(tabs)/seances.tsx:670",
+   "trad": "Your own exercises, and add several at once"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis {0}, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "Bring everything over from {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis une autre app, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "Bring everything over from another app"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine en semaine A et B, tes machines à toi",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "Your sessions, your week A and B routine, your own machines"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver une sauvegarde",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "Find a backup"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes copies, sans chercher de fichier",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "Your backups, no file hunting"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ouvre tes raccourcis : Pesée, Muscu, Combat, Chrono et Tout",
+   "ou": "components/yoroi/v2/InkTabBar.tsx:423",
+   "trad": "Open your shortcuts: Weigh-in, Lifting, Fight, Timer and All"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton iPhone sonne, ta montre affiche le repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:47",
+   "trad": "Your iPhone rings, your watch shows the rest"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre sonne, ton iPhone prend le relais si elle ne répond pas",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:48",
+   "trad": "Your watch rings, your iPhone takes over if it doesn't respond"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos : {0}",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:78",
+   "trad": "End of rest: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:91",
+   "trad": "End of rest"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}. Modifier",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:25",
+   "trad": "Started at {0}. Edit"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:26",
+   "trad": "Started at {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "J’ai commencé plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:56",
+   "trad": "I started earlier"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:59",
+   "trad": "Started at"
+  },
+  {
+   "type": "phrase",
+   "fr": "Il y a {0} min",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:61",
+   "trad": "{0} min ago"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:65",
+   "trad": "Earlier"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "{0} minutes earlier"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tard",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "{0} minutes later"
+  },
+  {
+   "type": "phrase",
+   "fr": "Jusqu’à 3 heures avant maintenant.",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:84",
+   "trad": "Up to 3 hours before now."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture de ta montre",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:88",
+   "trad": "Reading your watch"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} commencée à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:96",
+   "trad": "Your watch: {0} started at {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:101",
+   "trad": "Your watch: {0} at {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prendre cette heure",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:102",
+   "trad": "Use this time"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sonne sur ta montre",
+   "ou": "components/yoroi/v2/seance/RestBar.tsx:118",
+   "trad": "Rings on your watch"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} kcal",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:32",
+   "trad": "{0} kcal"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} bpm",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:34",
+   "trad": "{0} bpm"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer depuis ta montre",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:48",
+   "trad": "Get it from your watch"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:73",
+   "trad": "Get it"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lequel est ton cardio ?",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:112",
+   "trad": "Which one is your cardio?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre en a plusieurs pendant ta séance.",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:113",
+   "trad": "Your watch has several during your session."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, de {1} à {2}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:119",
+   "trad": "{0}, from {1} to {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} à {1}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:125",
+   "trad": "From {0} to {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver tes données du {0} ?",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:28",
+   "trad": "Get back your data from {0}?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta dernière sauvegarde YOROI est dans ton iCloud. Tes séances, tes pesées et ton Dojo reviennent sur ce téléphone.",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:36",
+   "trad": "Your latest YOROI backup is in your iCloud. Your sessions, weigh-ins and Dojo come back to this phone."
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:39",
+   "trad": "Get it back"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencer à zéro",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:41",
+   "trad": "Start from scratch"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche les jours où tu te pèses. Le nombre suit tout seul.",
+   "ou": "components/yoroi/v2/onboarding/Moment.tsx:202",
+   "trad": "Tap the days you weigh yourself. The number follows on its own."
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} kilos aujourd’hui à {1} kilos, paliers à {2}",
+   "ou": "components/yoroi/v2/onboarding/CheminPaliers.tsx:71",
+   "trad": "From {0} kilos today to {1} kilos, milestones at {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ? Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1013",
+   "trad": "Coming from another lifting app? Bring everything"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ?",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1016",
+   "trad": "Coming from another lifting app?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1017",
+   "trad": "Bring everything"
+  },
+  {
+   "type": "phrase",
+   "fr": "ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:59",
+   "trad": "your linked folder"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour une sauvegarde venue d’ailleurs, comme un export fait à la main.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:138",
+   "trad": "For a backup from somewhere else, like a manual export."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je cherche tes sauvegardes dans {0}…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:147",
+   "trad": "Looking for your backups in {0}…"
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "iCloud isn't available"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "No linked folder"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone. Tes copies automatiques apparaîtront ici, sans rien chercher.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:158",
+   "trad": "Sign in to iCloud and turn on iCloud Drive in your iPhone Settings. Your auto backups will show up here, no searching needed."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relie un dossier (Google Drive, par exemple) pour que tes copies automatiques y partent. Elles apparaîtront ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:159",
+   "trad": "Link a folder (Google Drive, for example) so your auto backups go there. They'll show up here."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relier un dossier",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:161",
+   "trad": "Link a folder"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune sauvegarde trouvée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "No backups found"
+  },
+  {
+   "type": "phrase",
+   "fr": "Rien dans {0} pour l’instant. La première copie automatique part toute seule, puis elle apparaît ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "Nothing in {0} yet. The first auto backup goes out on its own, then it shows up here."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "In your iCloud"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "In your linked folder"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche celle que tu veux remettre",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:188",
+   "trad": "Tap the one you want to restore"
+  },
+  {
+   "type": "phrase",
+   "fr": "Abîmée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "Damaged"
+  },
+  {
+   "type": "phrase",
+   "fr": "Encore dans iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "Still in iCloud"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore lue",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "Not read yet"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:238",
+   "trad": "Reading…"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas pu être remise",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "The backup couldn't be restored"
+  },
+  {
+   "type": "phrase",
+   "fr": "Remettre tes données du {0} ?",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "Restore your data from {0}?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données actuelles n’ont pas bougé.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:295",
+   "trad": "Your current data hasn't changed."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce qui manque sur ce téléphone revient, rien n’est effacé. Une copie de sécurité de tes données actuelles est faite avant.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:296",
+   "trad": "What's missing on this phone comes back, nothing gets erased. A safety backup of your current data is made first."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je remets tes données…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:308",
+   "trad": "Restoring your data…"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données sont revenues",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:330",
+   "trad": "Your data is back"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, tes pesées et ton Dojo sont de nouveau sur ce téléphone. La copie de sécurité de tes données d’avant reste gardée ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:331",
+   "trad": "Your sessions, weigh-ins and Dojo are back on this phone. The safety backup of your previous data stays saved here."
+  },
+  {
+   "type": "phrase",
+   "fr": "P{0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "M{0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Palier {0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "Milestone {0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Toi, {0} kg",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:179",
+   "trad": "You, {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} sans place : tu as déjà {1} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:66",
+   "trad": "{0} with no room: you already have {1} machines"
+  },
+  {
+   "type": "phrase",
+   "fr": "Enregistrement impossible. Réessaie dans un instant.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:72",
+   "trad": "Couldn't save. Try again in a moment."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute d’autres machines d’un coup",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:80",
+   "trad": "Add more machines at once"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les exercices que tu as créés dans ton ancienne app, ou qui sont seulement dans tes routines, ne sont pas dans l’export des séances. Écris les ici, un par ligne. Tu peux aussi dicter avec le micro du clavier.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:81",
+   "trad": "Exercises you created in your old app, or that only live in your routines, aren't in the session export. Write them here, one per line. You can also dictate with the keyboard mic."
+  },
+  {
+   "type": "phrase",
+   "fr": "Presse convergente Poulie vis à vis de ma salle Vélo assis",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:86",
+   "trad": "Converging press My gym's cable crossover Seated bike"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes machines, une par ligne",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:89",
+   "trad": "Your machines, one per line"
+  },
+  {
+   "type": "phrase",
+   "fr": "Consigne copiée : envoie la à ton IA avec tes captures, puis colle sa réponse ici",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "Prompt copied: send it to your AI with your screenshots, then paste its answer here"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu as des captures de tes routines ? Copie la consigne pour ton IA",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "Got screenshots of your routines? Copy the prompt for your AI"
+  },
+  {
+   "type": "phrase",
+   "fr": "Quel muscle ?",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:105",
+   "trad": "Which muscle?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines, {1} attendent leur muscle",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:128",
+   "trad": "Add {0} machines, {1} waiting for their muscle"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ajoutée",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "{0} machine added"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "{0} machines added"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} already in your machines"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} already in YOROI: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machine",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "Add {0} machine"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "Add {0} machines"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "My routine {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "My routine"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas ce fichier. Choisis l’export des séances de ton app, en fichier CSV.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:225",
+   "trad": "YOROI doesn't recognize this file. Pick your app's session export, as a CSV file."
+  },
+  {
+   "type": "phrase",
+   "fr": "Fichier illisible. Réessaie avec le fichier exporté depuis ton app.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:238",
+   "trad": "Unreadable file. Try again with the file exported from your app."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune séance lue avec ces colonnes. Vérifie la date et l’exercice.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:248",
+   "trad": "No sessions read with these columns. Check the date and the exercise."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis déjà un programme",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "You're already following a program"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis « {0} ». Ta routine le remplace, ou tu gardes les deux ? Rien n’est effacé.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "You're following \"{0}\". Should your routine replace it, or keep both? Nothing gets erased."
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder les deux",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:310",
+   "trad": "Keep both"
+  },
+  {
+   "type": "phrase",
+   "fr": "Chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:328",
+   "trad": "Every week"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} et {1} réunies",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:334",
+   "trad": "{0} and {1} combined"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière fois incomplète : charges et répétitions de la fois d’avant",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:335",
+   "trad": "Last time incomplete: weights and reps from the time before"
+  },
+  {
+   "type": "phrase",
+   "fr": "Repos réglé sur ton rythme : environ {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:336",
+   "trad": "Rest set to your pace: about {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les fichiers d’export ne contiennent ni les routines elles-mêmes, ni les temps de repos, ni les exercices jamais faits en séance : ajoute ces exercices avec la liste à la fin.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:363",
+   "trad": "Export files don't include the routines themselves, rest times, or exercises never done in a session: add those exercises with the list at the end."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis ton ancienne app",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:372",
+   "trad": "Bring everything over from your old app"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Choisis ton app pour voir où trouver l’export.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:373",
+   "trad": "Your sessions, your routine, your own machines and your PRs. Pick your app to see where to find the export."
+  },
+  {
+   "type": "phrase",
+   "fr": "Une autre app, un tableur",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:379",
+   "trad": "Another app, a spreadsheet"
+  },
+  {
+   "type": "phrase",
+   "fr": "Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:384",
+   "trad": "The file never leaves your phone: YOROI reads it here, offline."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:393",
+   "trad": "Bring everything over from {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Tout reste sur ton téléphone.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:394",
+   "trad": "Your sessions, your routine, your own machines and your PRs. Everything stays on your phone."
+  },
+  {
+   "type": "phrase",
+   "fr": "Les noms des menus peuvent changer un peu selon la version de ton app. Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:409",
+   "trad": "Menu names can vary a bit depending on your app version. The file never leaves your phone: YOROI reads it here, offline."
+  },
+  {
+   "type": "phrase",
+   "fr": "Choisis tes colonnes",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:417",
+   "trad": "Pick your columns"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas l’app de ce fichier. Dis lui quelle colonne porte la date, l’exercice, la charge et les répétitions.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:418",
+   "trad": "YOROI doesn't recognize which app made this file. Tell it which column holds the date, the exercise, the weight and the reps."
+  },
+  {
+   "type": "phrase",
+   "fr": "Colonne {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:428",
+   "trad": "Column {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en livres",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "Weights in pounds"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en kilos",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "Weights in kilos"
+  },
+  {
+   "type": "phrase",
+   "fr": "EST-CE BIEN ÇA ?",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:452",
+   "trad": "IS THIS RIGHT?"
+  },
+  {
+   "type": "phrase",
+   "fr": "relié à {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "linked to {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI propose {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "YOROI suggests {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder mon nom",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:459",
+   "trad": "Keep my name"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:505",
+   "trad": "Your routine"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances par semaine en moyenne sur tes 8 dernières semaines d’entraînement",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:510",
+   "trad": "{0} sessions per week on average over your last 8 weeks of training"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes jours changent d’une semaine à l’autre : chaque séance est posée le jour où tu la faisais le plus. Touche un jour pour la déplacer.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "Your days change from week to week: each session is placed on the day you did it most. Tap a day to move it."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta semaine est prête. Touche un jour pour déplacer une séance.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "Your week is ready. Tap a day to move a session."
+  },
+  {
+   "type": "phrase",
+   "fr": "Semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:519",
+   "trad": "Week A and week B"
+  },
+  {
+   "type": "phrase",
+   "fr": "sûr",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "sure"
+  },
+  {
+   "type": "phrase",
+   "fr": "à vérifier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "to check"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sans titre : nom tiré de tes muscles, touche pour renommer",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:539",
+   "trad": "Untitled: name taken from your muscles, tap to rename"
+  },
+  {
+   "type": "phrase",
+   "fr": "Nom de ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:568",
+   "trad": "Routine name"
+  },
+  {
+   "type": "phrase",
+   "fr": "Mettre à jour ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "Update my routine"
+  },
+  {
+   "type": "phrase",
+   "fr": "Créer ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "Create my routine"
+  },
+  {
+   "type": "phrase",
+   "fr": "Juste l’historique",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "Just the history"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce fichier ne nomme pas tes séances : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "This file doesn't name your sessions: we keep your history, you'll build your routine later."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas de séance qui revient sur tes 12 dernières semaines : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "No recurring session over your last 12 weeks: we keep your history, you'll build your routine later."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relié : ton historique rejoint l’exercice de YOROI. Garder mon nom : il reste à toi.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:595",
+   "trad": "Linked: your history joins the YOROI exercise. Keep my name: it stays yours."
+  },
+  {
+   "type": "phrase",
+   "fr": "Voir les {0} exercices",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:601",
+   "trad": "See the {0} exercises"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom. Choisis le muscle principal de ceux qu’on ne devine pas.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "Kept with your name. Pick the main muscle for the ones we can't guess."
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom, avec leur historique et leurs records.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "Kept with your name, with their history and PRs."
+  },
+  {
+   "type": "phrase",
+   "fr": "Bienvenue, tout est là",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:634",
+   "trad": "Welcome, everything's here"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine en semaine A et B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "Your week A and B routine"
+  },
+  {
+   "type": "phrase",
+   "fr": "AUJOURD’HUI",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "TODAY"
+  },
+  {
+   "type": "phrase",
+   "fr": "DEMAIN",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "TOMORROW"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} exercices, prête",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:652",
+   "trad": "{0}, {1} exercises, ready"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices dans ton ordre, tes séries et tes charges de la dernière fois.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:653",
+   "trad": "Your exercises in your order, with your sets and weights from last time."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lancer ma séance",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:655",
+   "trad": "Start my session"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu la lances depuis l’accueil, dès la fin de ton inscription.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:657",
+   "trad": "You start it from the home screen, right after you sign up."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:671",
+   "trad": "Reading"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lire le fichier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:673",
+   "trad": "Read the file"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tout reprendre",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:675",
+   "trad": "Bring everything over"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise terminée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "Import done"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "Imported from {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprendre mes séances",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "Bring over my sessions"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "We found {0} session: {1}, in week A and week B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "We found {0} sessions: {1}, in week A and week B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "We found {0} session: {1}, every week"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "We found {0} sessions: {1}, every week"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance qui revient : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "We found {0} recurring session: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "We found {0} recurring sessions: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:327",
+   "trad": "done {0} times"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "{0} machine or exercise brought over, {1} of them yours"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "{0} machines and exercises brought over, {1} of them yours"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} chose pas reprise",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} thing not brought over"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} things not brought over"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} one-off session kept in your history, not in the routine"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} one-off sessions kept in your history, not in the routine"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercice à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} exercise of your own"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} exercises of your own"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance récupérée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "{0} session brought over"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "{0} sessions brought over"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} record",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} PR"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} PRs"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séance par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "Your routine, {0} session per week"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "Your routine, {0} sessions per week"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta marche de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:212",
+   "trad": "Your {0} min walk is on your watch. Get it?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta randonnée de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:213",
+   "trad": "Your {0} min hike is on your watch. Get it?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta course de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:214",
+   "trad": "Your {0} min run is on your watch. Get it?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton vélo de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:215",
+   "trad": "Your {0} min ride is on your watch. Get it?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton rameur de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:216",
+   "trad": "Your {0} min row is on your watch. Get it?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton elliptique de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:217",
+   "trad": "Your {0} min elliptical session is on your watch. Get it?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes escaliers de {0} min sont sur ta montre. Les récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:218",
+   "trad": "Your {0} min stair climb is on your watch. Get it?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta corde à sauter de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:219",
+   "trad": "Your {0} min jump rope session is on your watch. Get it?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton cardio de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:220",
+   "trad": "Your {0} min cardio is on your watch. Get it?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun entraînement trouvé. Termine-le sur ta montre puis réessaie.",
+   "ou": "lib/v2/seance/montreCardio.ts:241",
+   "trad": "No workout found. Finish it on your watch, then try again."
+  },
+  {
+   "type": "phrase",
+   "fr": "Hier, {0}",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:112",
+   "trad": "Yesterday, {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Cet iPhone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "This iPhone"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce téléphone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "This phone"
+  },
+  {
+   "type": "phrase",
+   "fr": "Un autre appareil",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:128",
+   "trad": "Another device"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ancienne copie",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:129",
+   "trad": "Old backup"
+  },
+  {
+   "type": "phrase",
+   "fr": "à l’instant",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:18",
+   "trad": "just now"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} h",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:21",
+   "trad": "{0} h ago"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde automatique marche sur le téléphone, pas sur le web.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:29",
+   "trad": "Auto backup works on the phone, not on the web."
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible sur ce téléphone. Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:32",
+   "trad": "iCloud isn't available on this phone. Sign in to iCloud and turn on iCloud Drive in your iPhone Settings."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier Google Drive relié : tes sauvegardes restent sur ce téléphone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:33",
+   "trad": "No Google Drive folder linked: your backups stay on this phone."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore de sauvegarde {0}. La première part toute seule.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:41",
+   "trad": "No {0} backup yet. The first one goes out on its own."
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde {0} n’a encore jamais marché.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:42",
+   "trad": "The {0} backup has never worked yet."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière sauvegarde {0} : {1}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:45",
+   "trad": "Last {0} backup: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas marché depuis le {0}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:46",
+   "trad": "The backup hasn't worked since {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jour",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:23",
+   "trad": "{0} day ago"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}Vérifie qu’il reste de la place dans ton iCloud, puis réessaie.",
+   "ou": "lib/v2/sauvegarde/textesCopie.ts:26",
+   "trad": "{0}Check there's space left in your iCloud, then try again."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "{0} of {1} milestones cleared, {2} kg to go to your {3} kg goal"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "{0} of {1} milestones cleared, {2} kg to go to your {3} kg goal"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} min {1}",
+   "ou": "lib/v2/seances/reposConseille.ts:110",
+   "trad": "{0} min {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton choix, gardé pour cet exercice",
+   "ou": "lib/v2/seances/reposConseille.ts:121",
+   "trad": "Your choice, kept for this exercise"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prévu par ton programme",
+   "ou": "lib/v2/seances/reposConseille.ts:122",
+   "trad": "Set by your program"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, force",
+   "ou": "lib/v2/seances/reposConseille.ts:123",
+   "trad": "Big heavy lift, strength"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, force",
+   "ou": "lib/v2/seances/reposConseille.ts:124",
+   "trad": "Compound, strength"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, force",
+   "ou": "lib/v2/seances/reposConseille.ts:125",
+   "trad": "Isolation, strength"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:126",
+   "trad": "Big heavy lift, muscle gain"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:127",
+   "trad": "Compound, muscle gain"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:128",
+   "trad": "Isolation, muscle gain"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:130",
+   "trad": "Compound, endurance and weight loss"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:131",
+   "trad": "Isolation, endurance and weight loss"
+  }
+ ]
+}

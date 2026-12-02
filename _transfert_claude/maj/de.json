@@ -1,0 +1,216 @@
+{
+ "langue": "de",
+ "nom": "Deutsch",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mode créateur : rien n’est relié ni enregistré.",
+   "ou": "app/onboarding.tsx:563",
+   "trad": "Creator-Modus: Nichts wird verbunden oder gespeichert."
+  },
+  {
+   "type": "phrase",
+   "fr": "Claquettes à 10 secondes",
+   "ou": "app/timer.tsx:871",
+   "trad": "Klapper bei 10 Sekunden"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du repos : ta série arrive",
+   "ou": "app/timer.tsx:889",
+   "trad": "Klack klack klack 10 s vor Ende der Pause: dein Satz kommt"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque round et de chaque repos, comme à la salle",
+   "ou": "app/timer.tsx:913",
+   "trad": "Klack klack klack 10 s vor Ende jeder Runde und jeder Pause, wie im Gym"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin des efforts et des repos de plus de 10 s",
+   "ou": "app/timer.tsx:936",
+   "trad": "Klack klack klack 10 s vor Ende der Belastungen und der Pausen über 10 s"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque minute",
+   "ou": "app/timer.tsx:951",
+   "trad": "Klack klack klack 10 s vor Ende jeder Minute"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du temps donné",
+   "ou": "app/timer.tsx:967",
+   "trad": "Klack klack klack 10 s vor Ablauf der Zeit"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ferme puis rouvre YOROI",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Schließ YOROI und öffne es neu"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour afficher l'app dans le sens de lecture de ta langue, ferme YOROI puis rouvre la.",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Damit die App in der Leserichtung deiner Sprache erscheint, schließ YOROI und öffne es neu."
+  },
+  {
+   "type": "phrase",
+   "fr": "Première fois en plaques sur cet exercice. Ce que tu fais aujourd’hui devient ta référence.",
+   "ou": "app/seance/muscu.tsx:1476",
+   "trad": "Zum ersten Mal mit Platten bei dieser Übung. Was du heute schaffst, wird deine Referenz."
+  },
+  {
+   "type": "phrase",
+   "fr": "Charge en",
+   "ou": "app/seance/muscu.tsx:1603",
+   "trad": "Gewicht in"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en plaques de la pile",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "In Platten vom Stapel zählen"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en livres",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "In Pfund zählen"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en kilos",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "In Kilo zählen"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plaques",
+   "ou": "app/seance/muscu.tsx:1616",
+   "trad": "Platten"
+  },
+  {
+   "type": "phrase",
+   "fr": "Poids d’une plaque",
+   "ou": "app/seance/muscu.tsx:1626",
+   "trad": "Gewicht einer Platte"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séries comptent aussi en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Deine Sätze zählen auch in Kilo."
+  },
+  {
+   "type": "phrase",
+   "fr": "Facultatif. Sans lui, rien ne compte en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Optional. Ohne diese Angabe zählt nichts in Kilo."
+  },
+  {
+   "type": "phrase",
+   "fr": "kilos par plaque",
+   "ou": "app/seance/muscu.tsx:1629",
+   "trad": "Kilo pro Platte"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu connais le poids d’une plaque ? Ajoute le",
+   "ou": "app/seance/muscu.tsx:1633",
+   "trad": "Du kennst das Gewicht einer Platte? Trag es ein"
+  },
+  {
+   "type": "phrase",
+   "fr": "Série {0} pas validée",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Satz {0} nicht erledigt"
+  },
+  {
+   "type": "phrase",
+   "fr": "Séries {0} pas validées",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Sätze {0} nicht erledigt"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute une série pour atteindre ton objectif.",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Füg einen Satz hinzu, um dein Ziel zu erreichen."
+  },
+  {
+   "type": "phrase",
+   "fr": "PLAQUES",
+   "ou": "app/seance/muscu.tsx:1648",
+   "trad": "PLATTEN"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques",
+   "ou": "app/seance/muscu.tsx:1696",
+   "trad": "Platten"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétition",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} für {2} Wiederholung"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} für {2} Wiederholungen"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaque",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} Platte"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} Platten"
+  },
+  {
+   "type": "phrase",
+   "fr": "Exercice validé",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:34",
+   "trad": "Übung erledigt"
+  },
+  {
+   "type": "phrase",
+   "fr": "VALIDÉ",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:43",
+   "trad": "ERLEDIGT"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} série manquante",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "{0} Satz fehlt"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "{0} Sätze fehlen"
+  },
+  {
+   "type": "phrase",
+   "fr": "1 plaque = {0} kg",
+   "ou": "lib/v2/seances/plaquesSerie.ts:63",
+   "trad": "1 Platte = {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaque",
+   "ou": "lib/v2/seances/plaquesSerie.ts:58",
+   "trad": "Platte"
+  }
+ ]
+}

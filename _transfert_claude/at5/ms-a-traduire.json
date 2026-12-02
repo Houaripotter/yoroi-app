@@ -1,0 +1,36 @@
+{
+ "langue": "ms",
+ "nom": "Bahasa Melayu",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": ", {0} perf",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", {0} prestasi"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} perfs",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", {0} prestasi"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} note",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", {0} catatan"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} notes",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", {0} catatan"
+  },
+  {
+   "type": "phrase",
+   "fr": "en dessous",
+   "ou": "lib/v2/pesee/ligneDirectrice.ts:231",
+   "trad": "di bawah"
+  }
+ ]
+}

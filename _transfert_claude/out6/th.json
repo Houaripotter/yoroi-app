@@ -1,0 +1,1272 @@
+{
+ "langue": "th",
+ "nom": "ไทย",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mes machines",
+   "ou": "app/mes-machines.tsx:45",
+   "trad": "เครื่องของฉัน"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} เครื่อง"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} เครื่อง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte Apple Santé pour lire les entraînements de ta montre.",
+   "ou": "app/seance/muscu.tsx:866",
+   "trad": "เชื่อมต่อ Apple Health เพื่ออ่านการฝึกจากนาฬิกาของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Apple Santé n’est pas lisible dans cette version de l’app.",
+   "ou": "app/seance/muscu.tsx:867",
+   "trad": "แอปเวอร์ชันนี้อ่าน Apple Health ไม่ได้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices à toi, et en ajouter plusieurs d’un coup",
+   "ou": "app/(tabs)/seances.tsx:670",
+   "trad": "ท่าของคุณเอง และเพิ่มหลายท่าได้ในครั้งเดียว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis {0}, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "ย้ายทุกอย่างมาจาก {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis une autre app, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "ย้ายทุกอย่างมาจากแอปอื่น"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine en semaine A et B, tes machines à toi",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "เซสชัน กิจวัตรสัปดาห์ A และ B และเครื่องของคุณเอง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver une sauvegarde",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "กู้คืนข้อมูลสำรอง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes copies, sans chercher de fichier",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "ข้อมูลสำรองของคุณ โดยไม่ต้องหาไฟล์"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ouvre tes raccourcis : Pesée, Muscu, Combat, Chrono et Tout",
+   "ou": "components/yoroi/v2/InkTabBar.tsx:423",
+   "trad": "เปิดทางลัด: ชั่งน้ำหนัก เวท การต่อสู้ ตัวจับเวลา และทั้งหมด"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton iPhone sonne, ta montre affiche le repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:47",
+   "trad": "iPhone ดัง นาฬิกาแสดงเวลาพัก"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre sonne, ton iPhone prend le relais si elle ne répond pas",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:48",
+   "trad": "นาฬิกาดัง และ iPhone รับช่วงต่อถ้านาฬิกาไม่ตอบสนอง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos : {0}",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:78",
+   "trad": "หมดเวลาพัก: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:91",
+   "trad": "หมดเวลาพัก"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}. Modifier",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:25",
+   "trad": "เริ่มเมื่อ {0} แก้ไข"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:26",
+   "trad": "เริ่มเมื่อ {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "J’ai commencé plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:56",
+   "trad": "ฉันเริ่มก่อนหน้านี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:59",
+   "trad": "เริ่มเมื่อ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Il y a {0} min",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:61",
+   "trad": "{0} นาทีที่แล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:65",
+   "trad": "เร็วขึ้น"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "เร็วขึ้น {0} นาที"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tard",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "ช้าลง {0} นาที"
+  },
+  {
+   "type": "phrase",
+   "fr": "Jusqu’à 3 heures avant maintenant.",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:84",
+   "trad": "ย้อนได้สูงสุด 3 ชั่วโมงจากตอนนี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture de ta montre",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:88",
+   "trad": "กำลังอ่านนาฬิกาของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} commencée à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:96",
+   "trad": "นาฬิกาของคุณ: {0} เริ่มเมื่อ {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:101",
+   "trad": "นาฬิกาของคุณ: {0} เวลา {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prendre cette heure",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:102",
+   "trad": "ใช้เวลานี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sonne sur ta montre",
+   "ou": "components/yoroi/v2/seance/RestBar.tsx:118",
+   "trad": "ดังบนนาฬิกา"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} kcal",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:32",
+   "trad": "{0} kcal"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} bpm",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:34",
+   "trad": "{0} bpm"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer depuis ta montre",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:48",
+   "trad": "ดึงข้อมูลจากนาฬิกา"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:73",
+   "trad": "ดึงข้อมูล"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lequel est ton cardio ?",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:112",
+   "trad": "อันไหนคือคาร์ดิโอของคุณ?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre en a plusieurs pendant ta séance.",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:113",
+   "trad": "นาฬิกาของคุณมีหลายรายการระหว่างเซสชัน"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, de {1} à {2}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:119",
+   "trad": "{0} จาก {1} ถึง {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} à {1}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:125",
+   "trad": "จาก {0} ถึง {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver tes données du {0} ?",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:28",
+   "trad": "กู้คืนข้อมูลของคุณจากวันที่ {0} ไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta dernière sauvegarde YOROI est dans ton iCloud. Tes séances, tes pesées et ton Dojo reviennent sur ce téléphone.",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:36",
+   "trad": "ข้อมูลสำรอง YOROI ล่าสุดของคุณอยู่ใน iCloud เซสชัน การชั่งน้ำหนัก และโดโจของคุณจะกลับมาที่โทรศัพท์เครื่องนี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:39",
+   "trad": "กู้คืน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencer à zéro",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:41",
+   "trad": "เริ่มใหม่ตั้งแต่ต้น"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche les jours où tu te pèses. Le nombre suit tout seul.",
+   "ou": "components/yoroi/v2/onboarding/Moment.tsx:202",
+   "trad": "แตะวันที่คุณชั่งน้ำหนัก ตัวเลขจะปรับตามเอง"
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} kilos aujourd’hui à {1} kilos, paliers à {2}",
+   "ou": "components/yoroi/v2/onboarding/CheminPaliers.tsx:71",
+   "trad": "จาก {0} กิโลวันนี้ สู่ {1} กิโล ขั้นละ {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ? Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1013",
+   "trad": "ย้ายมาจากแอปเวทอื่นใช่ไหม? ย้ายทุกอย่างมาเลย"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ?",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1016",
+   "trad": "ย้ายมาจากแอปเวทอื่นใช่ไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1017",
+   "trad": "ย้ายทุกอย่างมา"
+  },
+  {
+   "type": "phrase",
+   "fr": "ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:59",
+   "trad": "โฟลเดอร์ที่เชื่อมไว้ของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour une sauvegarde venue d’ailleurs, comme un export fait à la main.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:138",
+   "trad": "สำหรับข้อมูลสำรองจากที่อื่น เช่น ไฟล์ที่ส่งออกเอง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Je cherche tes sauvegardes dans {0}…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:147",
+   "trad": "กำลังหาข้อมูลสำรองของคุณใน {0}…"
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "ใช้ iCloud ไม่ได้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "ไม่มีโฟลเดอร์ที่เชื่อมไว้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone. Tes copies automatiques apparaîtront ici, sans rien chercher.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:158",
+   "trad": "ลงชื่อเข้าใช้ iCloud และเปิด iCloud Drive ในการตั้งค่าของ iPhone สำรองข้อมูลอัตโนมัติจะแสดงที่นี่ ไม่ต้องหาเลย"
+  },
+  {
+   "type": "phrase",
+   "fr": "Relie un dossier (Google Drive, par exemple) pour que tes copies automatiques y partent. Elles apparaîtront ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:159",
+   "trad": "เชื่อมโฟลเดอร์ (เช่น Google Drive) เพื่อให้สำรองข้อมูลอัตโนมัติไปเก็บที่นั่น แล้วจะแสดงที่นี่"
+  },
+  {
+   "type": "phrase",
+   "fr": "Relier un dossier",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:161",
+   "trad": "เชื่อมโฟลเดอร์"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune sauvegarde trouvée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "ไม่พบข้อมูลสำรอง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Rien dans {0} pour l’instant. La première copie automatique part toute seule, puis elle apparaît ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "ยังไม่มีอะไรใน {0} สำรองข้อมูลอัตโนมัติครั้งแรกจะเริ่มเอง แล้วจะแสดงที่นี่"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "ใน iCloud ของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "ในโฟลเดอร์ที่เชื่อมไว้ของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche celle que tu veux remettre",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:188",
+   "trad": "แตะข้อมูลสำรองที่คุณต้องการกู้คืน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Abîmée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "เสียหาย"
+  },
+  {
+   "type": "phrase",
+   "fr": "Encore dans iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "ยังอยู่ใน iCloud"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore lue",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "ยังไม่ได้อ่าน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:238",
+   "trad": "กำลังอ่าน…"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas pu être remise",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "กู้คืนข้อมูลสำรองไม่ได้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Remettre tes données du {0} ?",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "กู้คืนข้อมูลของคุณจากวันที่ {0} ไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données actuelles n’ont pas bougé.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:295",
+   "trad": "ข้อมูลปัจจุบันของคุณไม่ได้เปลี่ยนแปลง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce qui manque sur ce téléphone revient, rien n’est effacé. Une copie de sécurité de tes données actuelles est faite avant.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:296",
+   "trad": "ข้อมูลที่ขาดในโทรศัพท์เครื่องนี้จะกลับมา ไม่มีอะไรถูกลบ ระบบจะสำรองข้อมูลปัจจุบันของคุณไว้ก่อน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Je remets tes données…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:308",
+   "trad": "กำลังกู้คืนข้อมูลของคุณ…"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données sont revenues",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:330",
+   "trad": "ข้อมูลของคุณกลับมาแล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, tes pesées et ton Dojo sont de nouveau sur ce téléphone. La copie de sécurité de tes données d’avant reste gardée ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:331",
+   "trad": "เซสชัน การชั่งน้ำหนัก และโดโจของคุณกลับมาที่โทรศัพท์เครื่องนี้แล้ว ข้อมูลสำรองของข้อมูลเดิมยังเก็บไว้ที่นี่"
+  },
+  {
+   "type": "phrase",
+   "fr": "P{0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "ข.{0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Palier {0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "ขั้น {0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Toi, {0} kg",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:179",
+   "trad": "คุณ {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} sans place : tu as déjà {1} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:66",
+   "trad": "{0} รายการไม่มีที่ว่าง: คุณมี {1} เครื่องแล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Enregistrement impossible. Réessaie dans un instant.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:72",
+   "trad": "บันทึกไม่ได้ ลองอีกครั้งในอีกสักครู่"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute d’autres machines d’un coup",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:80",
+   "trad": "เพิ่มเครื่องอื่นๆ ในครั้งเดียว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les exercices que tu as créés dans ton ancienne app, ou qui sont seulement dans tes routines, ne sont pas dans l’export des séances. Écris les ici, un par ligne. Tu peux aussi dicter avec le micro du clavier.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:81",
+   "trad": "ท่าที่คุณสร้างในแอปเก่า หรือท่าที่มีแค่ในกิจวัตร จะไม่อยู่ในไฟล์ส่งออกเซสชัน เขียนไว้ที่นี่ บรรทัดละหนึ่งท่า หรือพูดผ่านไมค์ของคีย์บอร์ดก็ได้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Presse convergente Poulie vis à vis de ma salle Vélo assis",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:86",
+   "trad": "เครื่องเพรสแบบ Converging เคเบิลครอสโอเวอร์ที่ยิมของฉัน จักรยานแบบนั่งพิง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes machines, une par ligne",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:89",
+   "trad": "เครื่องของคุณ บรรทัดละหนึ่งเครื่อง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Consigne copiée : envoie la à ton IA avec tes captures, puis colle sa réponse ici",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "คัดลอกคำสั่งแล้ว: ส่งให้ AI ของคุณพร้อมภาพหน้าจอ แล้ววางคำตอบที่นี่"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu as des captures de tes routines ? Copie la consigne pour ton IA",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "มีภาพหน้าจอกิจวัตรของคุณไหม? คัดลอกคำสั่งสำหรับ AI"
+  },
+  {
+   "type": "phrase",
+   "fr": "Quel muscle ?",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:105",
+   "trad": "กล้ามเนื้อส่วนไหน?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines, {1} attendent leur muscle",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:128",
+   "trad": "เพิ่ม {0} เครื่อง, {1} เครื่องรอเลือกกล้ามเนื้อ"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ajoutée",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "เพิ่ม {0} เครื่องแล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "เพิ่ม {0} เครื่องแล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} รายการมีอยู่ในเครื่องของคุณแล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} รายการมีอยู่ใน YOROI แล้ว: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machine",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "เพิ่ม {0} เครื่อง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "เพิ่ม {0} เครื่อง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "กิจวัตรของฉัน {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "กิจวัตรของฉัน"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas ce fichier. Choisis l’export des séances de ton app, en fichier CSV.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:225",
+   "trad": "YOROI ไม่รู้จักไฟล์นี้ เลือกไฟล์ส่งออกเซสชันจากแอปของคุณ เป็นไฟล์ CSV"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fichier illisible. Réessaie avec le fichier exporté depuis ton app.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:238",
+   "trad": "อ่านไฟล์ไม่ได้ ลองอีกครั้งด้วยไฟล์ที่ส่งออกจากแอปของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune séance lue avec ces colonnes. Vérifie la date et l’exercice.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:248",
+   "trad": "อ่านเซสชันจากคอลัมน์เหล่านี้ไม่ได้เลย ตรวจสอบวันที่และท่า"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis déjà un programme",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "คุณกำลังทำตามโปรแกรมอยู่แล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis « {0} ». Ta routine le remplace, ou tu gardes les deux ? Rien n’est effacé.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "คุณกำลังทำตาม “{0}” จะให้กิจวัตรของคุณแทนที่ หรือเก็บไว้ทั้งสองอย่าง? ไม่มีอะไรถูกลบ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder les deux",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:310",
+   "trad": "เก็บไว้ทั้งสองอย่าง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:328",
+   "trad": "ทุกสัปดาห์"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} et {1} réunies",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:334",
+   "trad": "รวม {0} และ {1} แล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière fois incomplète : charges et répétitions de la fois d’avant",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:335",
+   "trad": "ครั้งล่าสุดไม่ครบ: ใช้น้ำหนักและจำนวนครั้งจากครั้งก่อนหน้านั้น"
+  },
+  {
+   "type": "phrase",
+   "fr": "Repos réglé sur ton rythme : environ {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:336",
+   "trad": "ตั้งเวลาพักตามจังหวะของคุณ: ประมาณ {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les fichiers d’export ne contiennent ni les routines elles-mêmes, ni les temps de repos, ni les exercices jamais faits en séance : ajoute ces exercices avec la liste à la fin.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:363",
+   "trad": "ไฟล์ส่งออกไม่มีตัวกิจวัตร ไม่มีเวลาพัก และไม่มีท่าที่ไม่เคยทำในเซสชัน: เพิ่มท่าเหล่านี้ด้วยรายการตอนท้าย"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis ton ancienne app",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:372",
+   "trad": "ย้ายทุกอย่างมาจากแอปเก่าของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Choisis ton app pour voir où trouver l’export.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:373",
+   "trad": "เซสชัน กิจวัตร เครื่องของคุณเอง และสถิติส่วนตัว เลือกแอปของคุณเพื่อดูว่าหาไฟล์ส่งออกได้ที่ไหน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Une autre app, un tableur",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:379",
+   "trad": "แอปอื่น หรือสเปรดชีต"
+  },
+  {
+   "type": "phrase",
+   "fr": "Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:384",
+   "trad": "ไฟล์ไม่ออกจากโทรศัพท์ของคุณ: YOROI อ่านที่นี่ โดยไม่ต้องเชื่อมต่อเน็ต"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:393",
+   "trad": "ย้ายทุกอย่างมาจาก {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Tout reste sur ton téléphone.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:394",
+   "trad": "เซสชัน กิจวัตร เครื่องของคุณเอง และสถิติส่วนตัว ทุกอย่างอยู่ในโทรศัพท์ของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les noms des menus peuvent changer un peu selon la version de ton app. Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:409",
+   "trad": "ชื่อเมนูอาจต่างกันเล็กน้อยตามเวอร์ชันของแอป ไฟล์ไม่ออกจากโทรศัพท์ของคุณ: YOROI อ่านที่นี่ โดยไม่ต้องเชื่อมต่อเน็ต"
+  },
+  {
+   "type": "phrase",
+   "fr": "Choisis tes colonnes",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:417",
+   "trad": "เลือกคอลัมน์ของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas l’app de ce fichier. Dis lui quelle colonne porte la date, l’exercice, la charge et les répétitions.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:418",
+   "trad": "YOROI ไม่รู้ว่าไฟล์นี้มาจากแอปไหน บอกว่าคอลัมน์ไหนคือวันที่ ท่า น้ำหนัก และจำนวนครั้ง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Colonne {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:428",
+   "trad": "คอลัมน์ {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en livres",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "น้ำหนักเป็นปอนด์"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en kilos",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "น้ำหนักเป็นกิโล"
+  },
+  {
+   "type": "phrase",
+   "fr": "EST-CE BIEN ÇA ?",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:452",
+   "trad": "ใช่แบบนี้ไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "relié à {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "เชื่อมกับ {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI propose {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "YOROI แนะนำ {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder mon nom",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:459",
+   "trad": "ใช้ชื่อของฉัน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:505",
+   "trad": "กิจวัตรของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances par semaine en moyenne sur tes 8 dernières semaines d’entraînement",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:510",
+   "trad": "เฉลี่ย {0} เซสชันต่อสัปดาห์ ใน 8 สัปดาห์ล่าสุดที่คุณฝึก"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes jours changent d’une semaine à l’autre : chaque séance est posée le jour où tu la faisais le plus. Touche un jour pour la déplacer.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "วันฝึกของคุณเปลี่ยนไปทุกสัปดาห์: แต่ละเซสชันถูกวางไว้ในวันที่คุณทำบ่อยที่สุด แตะวันเพื่อย้าย"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta semaine est prête. Touche un jour pour déplacer une séance.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "สัปดาห์ของคุณพร้อมแล้ว แตะวันเพื่อย้ายเซสชัน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:519",
+   "trad": "สัปดาห์ A และสัปดาห์ B"
+  },
+  {
+   "type": "phrase",
+   "fr": "sûr",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "แน่นอน"
+  },
+  {
+   "type": "phrase",
+   "fr": "à vérifier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "ต้องตรวจสอบ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sans titre : nom tiré de tes muscles, touche pour renommer",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:539",
+   "trad": "ไม่มีชื่อ: ตั้งชื่อจากกล้ามเนื้อ แตะเพื่อเปลี่ยนชื่อ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Nom de ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:568",
+   "trad": "ชื่อกิจวัตรของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Mettre à jour ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "อัปเดตกิจวัตรของฉัน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Créer ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "สร้างกิจวัตรของฉัน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Juste l’historique",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "แค่ประวัติ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce fichier ne nomme pas tes séances : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "ไฟล์นี้ไม่ได้ตั้งชื่อเซสชัน: เราเก็บประวัติของคุณไว้ แล้วคุณค่อยสร้างกิจวัตรทีหลัง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas de séance qui revient sur tes 12 dernières semaines : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "ไม่มีเซสชันที่ทำซ้ำใน 12 สัปดาห์ล่าสุด: เราเก็บประวัติของคุณไว้ แล้วคุณค่อยสร้างกิจวัตรทีหลัง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Relié : ton historique rejoint l’exercice de YOROI. Garder mon nom : il reste à toi.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:595",
+   "trad": "เชื่อม: ประวัติของคุณรวมเข้ากับท่าของ YOROI ใช้ชื่อของฉัน: ท่านั้นยังเป็นของคุณเอง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Voir les {0} exercices",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:601",
+   "trad": "ดูทั้ง {0} ท่า"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom. Choisis le muscle principal de ceux qu’on ne devine pas.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "เก็บไว้ด้วยชื่อของคุณ เลือกกล้ามเนื้อหลักให้ท่าที่เราเดาไม่ได้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom, avec leur historique et leurs records.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "เก็บไว้ด้วยชื่อของคุณ พร้อมประวัติและสถิติส่วนตัว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Bienvenue, tout est là",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:634",
+   "trad": "ยินดีต้อนรับ ทุกอย่างอยู่ครบ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine en semaine A et B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "กิจวัตรสัปดาห์ A และ B ของคุณ"
+  },
+  {
+   "type": "phrase",
+   "fr": "AUJOURD’HUI",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "วันนี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "DEMAIN",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "พรุ่งนี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} exercices, prête",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:652",
+   "trad": "{0}, {1} ท่า, พร้อมแล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices dans ton ordre, tes séries et tes charges de la dernière fois.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:653",
+   "trad": "ท่าตามลำดับของคุณ เซ็ตและน้ำหนักจากครั้งล่าสุด"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lancer ma séance",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:655",
+   "trad": "เริ่มเซสชันของฉัน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu la lances depuis l’accueil, dès la fin de ton inscription.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:657",
+   "trad": "คุณเริ่มได้จากหน้าหลัก ทันทีที่สมัครเสร็จ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:671",
+   "trad": "อ่าน"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lire le fichier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:673",
+   "trad": "อ่านไฟล์"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tout reprendre",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:675",
+   "trad": "ย้ายทุกอย่างมา"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise terminée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "ย้ายเสร็จแล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "ย้ายมาจาก {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprendre mes séances",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "ย้ายเซสชันของฉันมา"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "พบ {0} เซสชัน: {1} แบ่งเป็นสัปดาห์ A และสัปดาห์ B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "พบ {0} เซสชัน: {1} แบ่งเป็นสัปดาห์ A และสัปดาห์ B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "พบ {0} เซสชัน: {1} ทุกสัปดาห์"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "พบ {0} เซสชัน: {1} ทุกสัปดาห์"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance qui revient : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "พบ {0} เซสชันที่ทำซ้ำ: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "พบ {0} เซสชันที่ทำซ้ำ: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:327",
+   "trad": "ทำ {0} ครั้ง"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "ได้เครื่องหรือท่ากลับมา {0} รายการ เป็นของคุณเอง {1} รายการ"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "ได้เครื่องและท่ากลับมา {0} รายการ เป็นของคุณเอง {1} รายการ"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} chose pas reprise",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} รายการย้ายมาไม่ได้"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} รายการย้ายมาไม่ได้"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} เซสชันที่ทำครั้งเดียวเก็บไว้ในประวัติ ไม่อยู่ในกิจวัตร"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} เซสชันที่ทำครั้งเดียวเก็บไว้ในประวัติ ไม่อยู่ในกิจวัตร"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercice à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "ท่าของคุณเอง {0} ท่า"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "ท่าของคุณเอง {0} ท่า"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance récupérée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "ได้ {0} เซสชันกลับมา"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "ได้ {0} เซสชันกลับมา"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} record",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "สถิติส่วนตัว {0} รายการ"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "สถิติส่วนตัว {0} รายการ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séance par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "กิจวัตรของคุณ {0} เซสชันต่อสัปดาห์"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "กิจวัตรของคุณ {0} เซสชันต่อสัปดาห์"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta marche de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:212",
+   "trad": "การเดิน {0} นาทีของคุณอยู่บนนาฬิกา ดึงข้อมูลมาไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta randonnée de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:213",
+   "trad": "การเดินป่า {0} นาทีของคุณอยู่บนนาฬิกา ดึงข้อมูลมาไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta course de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:214",
+   "trad": "การวิ่ง {0} นาทีของคุณอยู่บนนาฬิกา ดึงข้อมูลมาไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton vélo de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:215",
+   "trad": "การปั่นจักรยาน {0} นาทีของคุณอยู่บนนาฬิกา ดึงข้อมูลมาไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton rameur de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:216",
+   "trad": "การพายเรือบก {0} นาทีของคุณอยู่บนนาฬิกา ดึงข้อมูลมาไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton elliptique de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:217",
+   "trad": "อีลิปติคอล {0} นาทีของคุณอยู่บนนาฬิกา ดึงข้อมูลมาไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes escaliers de {0} min sont sur ta montre. Les récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:218",
+   "trad": "การขึ้นบันได {0} นาทีของคุณอยู่บนนาฬิกา ดึงข้อมูลมาไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta corde à sauter de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:219",
+   "trad": "การกระโดดเชือก {0} นาทีของคุณอยู่บนนาฬิกา ดึงข้อมูลมาไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton cardio de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:220",
+   "trad": "คาร์ดิโอ {0} นาทีของคุณอยู่บนนาฬิกา ดึงข้อมูลมาไหม?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun entraînement trouvé. Termine-le sur ta montre puis réessaie.",
+   "ou": "lib/v2/seance/montreCardio.ts:241",
+   "trad": "ไม่พบการฝึก จบการฝึกบนนาฬิกาก่อน แล้วลองอีกครั้ง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Hier, {0}",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:112",
+   "trad": "เมื่อวาน {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Cet iPhone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "iPhone เครื่องนี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce téléphone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "โทรศัพท์เครื่องนี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Un autre appareil",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:128",
+   "trad": "อุปกรณ์อื่น"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ancienne copie",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:129",
+   "trad": "ข้อมูลสำรองเก่า"
+  },
+  {
+   "type": "phrase",
+   "fr": "à l’instant",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:18",
+   "trad": "เมื่อสักครู่"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} h",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:21",
+   "trad": "{0} ชม. ที่แล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde automatique marche sur le téléphone, pas sur le web.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:29",
+   "trad": "สำรองข้อมูลอัตโนมัติทำงานบนโทรศัพท์ ไม่ใช่บนเว็บ"
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible sur ce téléphone. Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:32",
+   "trad": "ใช้ iCloud บนโทรศัพท์เครื่องนี้ไม่ได้ ลงชื่อเข้าใช้ iCloud และเปิด iCloud Drive ในการตั้งค่าของ iPhone"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier Google Drive relié : tes sauvegardes restent sur ce téléphone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:33",
+   "trad": "ไม่มีโฟลเดอร์ Google Drive ที่เชื่อมไว้: ข้อมูลสำรองของคุณอยู่ในโทรศัพท์เครื่องนี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore de sauvegarde {0}. La première part toute seule.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:41",
+   "trad": "ยังไม่มีข้อมูลสำรอง {0} ครั้งแรกจะเริ่มเอง"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde {0} n’a encore jamais marché.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:42",
+   "trad": "สำรองข้อมูล {0} ยังไม่เคยสำเร็จเลย"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière sauvegarde {0} : {1}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:45",
+   "trad": "สำรองข้อมูล {0} ล่าสุด: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas marché depuis le {0}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:46",
+   "trad": "สำรองข้อมูลไม่สำเร็จตั้งแต่วันที่ {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jour",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:23",
+   "trad": "{0} วันที่แล้ว"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}Vérifie qu’il reste de la place dans ton iCloud, puis réessaie.",
+   "ou": "lib/v2/sauvegarde/textesCopie.ts:26",
+   "trad": "{0}ตรวจสอบว่า iCloud ของคุณยังมีพื้นที่เหลือ แล้วลองอีกครั้ง"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "ผ่าน {0} จาก {1} ขั้นแล้ว อีก {2} kg ถึงเป้าหมาย {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "ผ่าน {0} จาก {1} ขั้นแล้ว อีก {2} kg ถึงเป้าหมาย {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} min {1}",
+   "ou": "lib/v2/seances/reposConseille.ts:110",
+   "trad": "{0} นาที {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton choix, gardé pour cet exercice",
+   "ou": "lib/v2/seances/reposConseille.ts:121",
+   "trad": "ตัวเลือกของคุณ บันทึกไว้สำหรับท่านี้"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prévu par ton programme",
+   "ou": "lib/v2/seances/reposConseille.ts:122",
+   "trad": "ตามที่โปรแกรมของคุณกำหนด"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, force",
+   "ou": "lib/v2/seances/reposConseille.ts:123",
+   "trad": "ท่าใหญ่หนัก, ความแข็งแรง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, force",
+   "ou": "lib/v2/seances/reposConseille.ts:124",
+   "trad": "ท่าหลายข้อต่อ, ความแข็งแรง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, force",
+   "ou": "lib/v2/seances/reposConseille.ts:125",
+   "trad": "ท่าแยกส่วน, ความแข็งแรง"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:126",
+   "trad": "ท่าใหญ่หนัก, สร้างกล้ามเนื้อ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:127",
+   "trad": "ท่าหลายข้อต่อ, สร้างกล้ามเนื้อ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:128",
+   "trad": "ท่าแยกส่วน, สร้างกล้ามเนื้อ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:130",
+   "trad": "ท่าหลายข้อต่อ, ความอึดและลดน้ำหนัก"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:131",
+   "trad": "ท่าแยกส่วน, ความอึดและลดน้ำหนัก"
+  }
+ ]
+}

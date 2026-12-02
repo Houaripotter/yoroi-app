@@ -9,6 +9,7 @@
 import type { ImageSourcePropType } from 'react-native';
 import { CLASSIQUE_IMAGES, GUERRIER_IMAGES, VIE_PERSONNAGES, packById, packImage } from '@/lib/v2/dojo/personnages';
 import { imageTeinte, type VarianteTeinte } from '@/lib/v2/dojo/packsTeintes';
+import { imageTeinteBase } from '@/lib/v2/dojo/teintesBase';
 
 export type Tenue = { nom: string; image: ImageSourcePropType };
 
@@ -51,6 +52,23 @@ function serie(g: 'h' | 'f'): Tenue[] {
 }
 
 export const DEFILE: Record<'h' | 'f', Tenue[]> = { h: serie('h'), f: serie('f') };
+
+/**
+ * 23 novembre 2026 (Houari) : une fois le personnage choisi, les cartes ne montrent plus que des personnages de
+ * cette teinte. Le Sportif et le Guerrier de la teinte (lib/v2/dojo/teintesBase.ts), puis les personnages Vie reelle.
+ * null : la serie d'origine.
+ */
+export function defilePour(g: 'h' | 'f', teinte: VarianteTeinte | null): Tenue[] {
+  if (!teinte) return DEFILE[g];
+  const sportif = imageTeinteBase('classique', teinte, g, 1);
+  const guerrier = imageTeinteBase('guerrier', teinte, g, 2);
+  const liste: Tenue[] = [
+    ...(sportif ? [{ nom: 'Sport', image: sportif }] : []),
+    ...VIE_PERSONNAGES.flatMap((p) => vie(p.id, g, teinte)),
+    ...(guerrier ? [{ nom: 'Samouraï', image: guerrier }] : []),
+  ];
+  return liste.length ? liste : DEFILE[g];
+}
 
 /** Intervalle entre deux changements : les deux cartes changent a tour de role, chacune toutes les 2,6 s */
 export const DEFILE_PAS_MS = 1300;

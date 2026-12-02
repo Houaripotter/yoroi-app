@@ -1,0 +1,1272 @@
+{
+ "langue": "ko",
+ "nom": "한국어",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mes machines",
+   "ou": "app/mes-machines.tsx:45",
+   "trad": "내 머신"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "머신 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "머신 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte Apple Santé pour lire les entraînements de ta montre.",
+   "ou": "app/seance/muscu.tsx:866",
+   "trad": "워치의 운동을 불러오려면 Apple 건강을 연결하세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Apple Santé n’est pas lisible dans cette version de l’app.",
+   "ou": "app/seance/muscu.tsx:867",
+   "trad": "이 버전의 앱에서는 Apple 건강을 읽을 수 없어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices à toi, et en ajouter plusieurs d’un coup",
+   "ou": "app/(tabs)/seances.tsx:670",
+   "trad": "나만의 운동, 여러 개를 한 번에 추가"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis {0}, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "{0}에서 모두 가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis une autre app, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "다른 앱에서 모두 가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine en semaine A et B, tes machines à toi",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "세션, A주·B주 루틴, 나만의 머신"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver une sauvegarde",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "백업 찾기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes copies, sans chercher de fichier",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "파일을 찾지 않고 백업 보기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ouvre tes raccourcis : Pesée, Muscu, Combat, Chrono et Tout",
+   "ou": "components/yoroi/v2/InkTabBar.tsx:423",
+   "trad": "바로가기 열기: 체중 측정, 웨이트, 격투, 타이머, 전체"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton iPhone sonne, ta montre affiche le repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:47",
+   "trad": "iPhone이 울리고, 워치에 휴식이 표시돼요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre sonne, ton iPhone prend le relais si elle ne répond pas",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:48",
+   "trad": "워치가 울리고, 반응이 없으면 iPhone이 이어받아요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos : {0}",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:78",
+   "trad": "휴식 종료: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:91",
+   "trad": "휴식 종료"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}. Modifier",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:25",
+   "trad": "{0}에 시작. 수정"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:26",
+   "trad": "{0}에 시작"
+  },
+  {
+   "type": "phrase",
+   "fr": "J’ai commencé plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:56",
+   "trad": "더 일찍 시작했어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:59",
+   "trad": "시작 시간"
+  },
+  {
+   "type": "phrase",
+   "fr": "Il y a {0} min",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:61",
+   "trad": "{0}분 전"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:65",
+   "trad": "더 일찍"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "{0}분 더 일찍"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tard",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "{0}분 더 늦게"
+  },
+  {
+   "type": "phrase",
+   "fr": "Jusqu’à 3 heures avant maintenant.",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:84",
+   "trad": "지금부터 최대 3시간 전까지."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture de ta montre",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:88",
+   "trad": "워치 읽는 중"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} commencée à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:96",
+   "trad": "워치: {0}, {1}에 시작"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:101",
+   "trad": "워치: {0}, {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prendre cette heure",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:102",
+   "trad": "이 시간으로 하기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sonne sur ta montre",
+   "ou": "components/yoroi/v2/seance/RestBar.tsx:118",
+   "trad": "워치에서 울림"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} kcal",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:32",
+   "trad": "{0} kcal"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} bpm",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:34",
+   "trad": "{0} bpm"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer depuis ta montre",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:48",
+   "trad": "워치에서 가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:73",
+   "trad": "가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lequel est ton cardio ?",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:112",
+   "trad": "어떤 게 내 유산소인가요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre en a plusieurs pendant ta séance.",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:113",
+   "trad": "세션 중에 워치에 기록된 운동이 여러 개 있어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, de {1} à {2}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:119",
+   "trad": "{0}, {1}부터 {2}까지"
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} à {1}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:125",
+   "trad": "{0}부터 {1}까지"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver tes données du {0} ?",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:28",
+   "trad": "{0}의 데이터를 되찾을까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta dernière sauvegarde YOROI est dans ton iCloud. Tes séances, tes pesées et ton Dojo reviennent sur ce téléphone.",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:36",
+   "trad": "최근 YOROI 백업이 iCloud에 있어요. 세션, 체중 측정, 도장이 이 휴대폰으로 돌아와요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:39",
+   "trad": "되찾기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencer à zéro",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:41",
+   "trad": "처음부터 시작"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche les jours où tu te pèses. Le nombre suit tout seul.",
+   "ou": "components/yoroi/v2/onboarding/Moment.tsx:202",
+   "trad": "체중을 재는 요일을 누르세요. 횟수는 자동으로 따라와요."
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} kilos aujourd’hui à {1} kilos, paliers à {2}",
+   "ou": "components/yoroi/v2/onboarding/CheminPaliers.tsx:71",
+   "trad": "오늘 {0}킬로그램에서 {1}킬로그램까지, {2}마다 단계"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ? Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1013",
+   "trad": "다른 웨이트 앱에서 왔나요? 모두 가져오세요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ?",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1016",
+   "trad": "다른 웨이트 앱에서 왔나요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1017",
+   "trad": "모두 가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:59",
+   "trad": "연결한 폴더"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour une sauvegarde venue d’ailleurs, comme un export fait à la main.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:138",
+   "trad": "직접 내보낸 파일처럼 다른 곳에서 온 백업용이에요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je cherche tes sauvegardes dans {0}…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:147",
+   "trad": "{0}에서 백업을 찾는 중…"
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "iCloud를 사용할 수 없어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "연결한 폴더가 없어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone. Tes copies automatiques apparaîtront ici, sans rien chercher.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:158",
+   "trad": "iCloud에 로그인하고 iPhone 설정에서 iCloud Drive를 켜세요. 자동 백업이 찾지 않아도 여기에 나타나요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relie un dossier (Google Drive, par exemple) pour que tes copies automatiques y partent. Elles apparaîtront ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:159",
+   "trad": "폴더(예: Google Drive)를 연결하면 자동 백업이 그곳에 저장돼요. 여기에 나타나요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relier un dossier",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:161",
+   "trad": "폴더 연결"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune sauvegarde trouvée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "백업을 찾지 못했어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Rien dans {0} pour l’instant. La première copie automatique part toute seule, puis elle apparaît ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "아직 {0}에 아무것도 없어요. 첫 자동 백업이 알아서 만들어지고 여기에 나타나요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "내 iCloud에"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "연결한 폴더에"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche celle que tu veux remettre",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:188",
+   "trad": "복원할 백업을 누르세요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Abîmée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "손상됨"
+  },
+  {
+   "type": "phrase",
+   "fr": "Encore dans iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "아직 iCloud에 있음"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore lue",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "아직 읽지 않음"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:238",
+   "trad": "읽는 중…"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas pu être remise",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "백업을 복원하지 못했어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Remettre tes données du {0} ?",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "{0}의 데이터를 복원할까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données actuelles n’ont pas bougé.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:295",
+   "trad": "현재 데이터는 그대로예요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce qui manque sur ce téléphone revient, rien n’est effacé. Une copie de sécurité de tes données actuelles est faite avant.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:296",
+   "trad": "이 휴대폰에 없는 데이터가 돌아오고, 아무것도 지워지지 않아요. 먼저 현재 데이터의 안전 백업을 만들어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je remets tes données…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:308",
+   "trad": "데이터를 복원하는 중…"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données sont revenues",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:330",
+   "trad": "데이터가 돌아왔어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, tes pesées et ton Dojo sont de nouveau sur ce téléphone. La copie de sécurité de tes données d’avant reste gardée ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:331",
+   "trad": "세션, 체중 측정, 도장이 다시 이 휴대폰에 있어요. 이전 데이터의 안전 백업은 여기에 보관돼요."
+  },
+  {
+   "type": "phrase",
+   "fr": "P{0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "{0}단 · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Palier {0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "{0}단계 · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Toi, {0} kg",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:179",
+   "trad": "나, {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} sans place : tu as déjà {1} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:66",
+   "trad": "{0}개는 자리가 없어요: 이미 머신이 {1}개 있어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Enregistrement impossible. Réessaie dans un instant.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:72",
+   "trad": "저장할 수 없어요. 잠시 후 다시 시도하세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute d’autres machines d’un coup",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:80",
+   "trad": "다른 머신을 한 번에 추가"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les exercices que tu as créés dans ton ancienne app, ou qui sont seulement dans tes routines, ne sont pas dans l’export des séances. Écris les ici, un par ligne. Tu peux aussi dicter avec le micro du clavier.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:81",
+   "trad": "예전 앱에서 만든 운동이나 루틴에만 있는 운동은 세션 내보내기에 들어 있지 않아요. 한 줄에 하나씩 여기에 적으세요. 키보드 마이크로 말해도 돼요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Presse convergente Poulie vis à vis de ma salle Vélo assis",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:86",
+   "trad": "컨버징 프레스 우리 헬스장 케이블 크로스오버 리컴번트 바이크"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes machines, une par ligne",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:89",
+   "trad": "머신, 한 줄에 하나씩"
+  },
+  {
+   "type": "phrase",
+   "fr": "Consigne copiée : envoie la à ton IA avec tes captures, puis colle sa réponse ici",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "안내문 복사됨: 캡처와 함께 AI에게 보내고, 답변을 여기에 붙여 넣으세요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu as des captures de tes routines ? Copie la consigne pour ton IA",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "루틴 캡처가 있나요? AI용 안내문 복사"
+  },
+  {
+   "type": "phrase",
+   "fr": "Quel muscle ?",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:105",
+   "trad": "어떤 근육인가요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines, {1} attendent leur muscle",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:128",
+   "trad": "머신 {0}개 추가, {1}개는 근육 선택 대기 중"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ajoutée",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "머신 {0}개 추가됨"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "머신 {0}개 추가됨"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0}개는 이미 내 머신에 있어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0}개는 이미 YOROI에 있어요: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machine",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "머신 {0}개 추가"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "머신 {0}개 추가"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "내 루틴 {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "내 루틴"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas ce fichier. Choisis l’export des séances de ton app, en fichier CSV.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:225",
+   "trad": "YOROI가 이 파일을 인식하지 못해요. 앱의 세션 내보내기를 CSV 파일로 선택하세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Fichier illisible. Réessaie avec le fichier exporté depuis ton app.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:238",
+   "trad": "파일을 읽을 수 없어요. 앱에서 내보낸 파일로 다시 시도하세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune séance lue avec ces colonnes. Vérifie la date et l’exercice.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:248",
+   "trad": "이 열로는 세션을 읽지 못했어요. 날짜와 운동을 확인하세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis déjà un programme",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "이미 프로그램을 진행 중이에요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis « {0} ». Ta routine le remplace, ou tu gardes les deux ? Rien n’est effacé.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "« {0} » 진행 중이에요. 루틴으로 바꿀까요, 아니면 둘 다 둘까요? 아무것도 지워지지 않아요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder les deux",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:310",
+   "trad": "둘 다 유지"
+  },
+  {
+   "type": "phrase",
+   "fr": "Chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:328",
+   "trad": "매주"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} et {1} réunies",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:334",
+   "trad": "{0}와 {1} 합침"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière fois incomplète : charges et répétitions de la fois d’avant",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:335",
+   "trad": "지난번 미완료: 그 전의 무게와 반복 횟수 사용"
+  },
+  {
+   "type": "phrase",
+   "fr": "Repos réglé sur ton rythme : environ {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:336",
+   "trad": "내 리듬에 맞춘 휴식: 약 {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les fichiers d’export ne contiennent ni les routines elles-mêmes, ni les temps de repos, ni les exercices jamais faits en séance : ajoute ces exercices avec la liste à la fin.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:363",
+   "trad": "내보내기 파일에는 루틴 자체, 휴식 시간, 세션에서 한 번도 하지 않은 운동이 들어 있지 않아요. 이런 운동은 마지막 목록에서 추가하세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis ton ancienne app",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:372",
+   "trad": "예전 앱에서 모두 가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Choisis ton app pour voir où trouver l’export.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:373",
+   "trad": "세션, 루틴, 나만의 머신, 개인 기록. 앱을 선택하면 내보내기 위치를 알려 드려요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Une autre app, un tableur",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:379",
+   "trad": "다른 앱, 스프레드시트"
+  },
+  {
+   "type": "phrase",
+   "fr": "Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:384",
+   "trad": "파일은 휴대폰 밖으로 나가지 않아요. YOROI가 여기서 오프라인으로 읽어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:393",
+   "trad": "{0}에서 모두 가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Tout reste sur ton téléphone.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:394",
+   "trad": "세션, 루틴, 나만의 머신, 개인 기록. 모두 휴대폰에 남아요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Les noms des menus peuvent changer un peu selon la version de ton app. Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:409",
+   "trad": "메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요. 파일은 휴대폰 밖으로 나가지 않아요. YOROI가 여기서 오프라인으로 읽어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Choisis tes colonnes",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:417",
+   "trad": "열 선택"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas l’app de ce fichier. Dis lui quelle colonne porte la date, l’exercice, la charge et les répétitions.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:418",
+   "trad": "YOROI가 이 파일의 앱을 인식하지 못해요. 날짜, 운동, 무게, 반복 횟수가 어느 열인지 알려 주세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Colonne {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:428",
+   "trad": "{0}열"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en livres",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "무게 단위: 파운드"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en kilos",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "무게 단위: 킬로그램"
+  },
+  {
+   "type": "phrase",
+   "fr": "EST-CE BIEN ÇA ?",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:452",
+   "trad": "이게 맞나요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "relié à {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "{0}에 연결됨"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI propose {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "YOROI 추천: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder mon nom",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:459",
+   "trad": "내 이름 유지"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:505",
+   "trad": "내 루틴"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances par semaine en moyenne sur tes 8 dernières semaines d’entraînement",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:510",
+   "trad": "최근 8주 운동 기준 주 평균 {0}회 세션"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes jours changent d’une semaine à l’autre : chaque séance est posée le jour où tu la faisais le plus. Touche un jour pour la déplacer.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "요일이 주마다 달라요. 각 세션을 가장 자주 한 요일에 놓았어요. 요일을 누르면 옮길 수 있어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta semaine est prête. Touche un jour pour déplacer une séance.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "한 주가 준비됐어요. 요일을 누르면 세션을 옮길 수 있어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:519",
+   "trad": "A주와 B주"
+  },
+  {
+   "type": "phrase",
+   "fr": "sûr",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "확실"
+  },
+  {
+   "type": "phrase",
+   "fr": "à vérifier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "확인 필요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sans titre : nom tiré de tes muscles, touche pour renommer",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:539",
+   "trad": "제목 없음: 근육으로 이름을 정했어요. 눌러서 이름 변경"
+  },
+  {
+   "type": "phrase",
+   "fr": "Nom de ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:568",
+   "trad": "루틴 이름"
+  },
+  {
+   "type": "phrase",
+   "fr": "Mettre à jour ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "내 루틴 업데이트"
+  },
+  {
+   "type": "phrase",
+   "fr": "Créer ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "내 루틴 만들기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Juste l’historique",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "기록만"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce fichier ne nomme pas tes séances : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "이 파일에는 세션 이름이 없어요. 기록은 남기고, 루틴은 나중에 만들면 돼요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas de séance qui revient sur tes 12 dernières semaines : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "최근 12주 동안 반복된 세션이 없어요. 기록은 남기고, 루틴은 나중에 만들면 돼요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relié : ton historique rejoint l’exercice de YOROI. Garder mon nom : il reste à toi.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:595",
+   "trad": "연결: 기록이 YOROI의 운동으로 합쳐져요. 내 이름 유지: 나만의 운동으로 남아요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Voir les {0} exercices",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:601",
+   "trad": "운동 {0}개 모두 보기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom. Choisis le muscle principal de ceux qu’on ne devine pas.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "내 이름으로 저장했어요. 추측하지 못한 운동은 주요 근육을 선택하세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom, avec leur historique et leurs records.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "내 이름으로, 기록과 개인 기록까지 함께 저장했어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Bienvenue, tout est là",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:634",
+   "trad": "환영해요, 모두 준비됐어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine en semaine A et B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "A주·B주 루틴"
+  },
+  {
+   "type": "phrase",
+   "fr": "AUJOURD’HUI",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "오늘"
+  },
+  {
+   "type": "phrase",
+   "fr": "DEMAIN",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "내일"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} exercices, prête",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:652",
+   "trad": "{0}, 운동 {1}개, 준비 완료"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices dans ton ordre, tes séries et tes charges de la dernière fois.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:653",
+   "trad": "내 순서대로의 운동, 지난번 세트와 무게."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lancer ma séance",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:655",
+   "trad": "세션 시작"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu la lances depuis l’accueil, dès la fin de ton inscription.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:657",
+   "trad": "가입이 끝나면 바로 홈에서 시작할 수 있어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:671",
+   "trad": "읽기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lire le fichier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:673",
+   "trad": "파일 읽기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tout reprendre",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:675",
+   "trad": "모두 가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise terminée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "가져오기 완료"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "{0}에서 가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprendre mes séances",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "내 세션 가져오기"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "세션 {0}개를 찾았어요: {1}, A주와 B주"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "세션 {0}개를 찾았어요: {1}, A주와 B주"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "세션 {0}개를 찾았어요: {1}, 매주"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "세션 {0}개를 찾았어요: {1}, 매주"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance qui revient : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "반복되는 세션 {0}개를 찾았어요: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "반복되는 세션 {0}개를 찾았어요: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:327",
+   "trad": "{0}회 수행"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "머신·운동 {0}개 가져옴, 그중 {1}개는 나만의 것"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "머신·운동 {0}개 가져옴, 그중 {1}개는 나만의 것"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} chose pas reprise",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0}개 항목은 가져오지 못했어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0}개 항목은 가져오지 못했어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "한 번만 한 세션 {0}개는 루틴이 아닌 기록에 저장했어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "한 번만 한 세션 {0}개는 루틴이 아닌 기록에 저장했어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercice à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "나만의 운동 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "나만의 운동 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance récupérée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "세션 {0}개 가져옴"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "세션 {0}개 가져옴"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} record",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "개인 기록 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "개인 기록 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séance par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "내 루틴, 주 {0}회 세션"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "내 루틴, 주 {0}회 세션"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta marche de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:212",
+   "trad": "{0}분 걷기가 워치에 있어요. 가져올까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta randonnée de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:213",
+   "trad": "{0}분 하이킹이 워치에 있어요. 가져올까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta course de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:214",
+   "trad": "{0}분 러닝이 워치에 있어요. 가져올까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton vélo de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:215",
+   "trad": "{0}분 사이클이 워치에 있어요. 가져올까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton rameur de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:216",
+   "trad": "{0}분 로잉이 워치에 있어요. 가져올까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton elliptique de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:217",
+   "trad": "{0}분 일립티컬이 워치에 있어요. 가져올까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes escaliers de {0} min sont sur ta montre. Les récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:218",
+   "trad": "{0}분 스텝밀이 워치에 있어요. 가져올까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta corde à sauter de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:219",
+   "trad": "{0}분 줄넘기가 워치에 있어요. 가져올까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton cardio de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:220",
+   "trad": "{0}분 유산소가 워치에 있어요. 가져올까요?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun entraînement trouvé. Termine-le sur ta montre puis réessaie.",
+   "ou": "lib/v2/seance/montreCardio.ts:241",
+   "trad": "운동을 찾지 못했어요. 워치에서 운동을 끝낸 뒤 다시 시도하세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Hier, {0}",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:112",
+   "trad": "어제, {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Cet iPhone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "이 iPhone"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce téléphone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "이 휴대폰"
+  },
+  {
+   "type": "phrase",
+   "fr": "Un autre appareil",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:128",
+   "trad": "다른 기기"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ancienne copie",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:129",
+   "trad": "이전 백업"
+  },
+  {
+   "type": "phrase",
+   "fr": "à l’instant",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:18",
+   "trad": "방금"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} h",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:21",
+   "trad": "{0}시간 전"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde automatique marche sur le téléphone, pas sur le web.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:29",
+   "trad": "자동 백업은 웹이 아닌 휴대폰에서 작동해요."
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible sur ce téléphone. Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:32",
+   "trad": "이 휴대폰에서는 iCloud를 사용할 수 없어요. iCloud에 로그인하고 iPhone 설정에서 iCloud Drive를 켜세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier Google Drive relié : tes sauvegardes restent sur ce téléphone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:33",
+   "trad": "연결된 Google Drive 폴더가 없어요. 백업은 이 휴대폰에 남아요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore de sauvegarde {0}. La première part toute seule.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:41",
+   "trad": "아직 {0} 백업이 없어요. 첫 백업은 알아서 만들어져요."
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde {0} n’a encore jamais marché.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:42",
+   "trad": "{0} 백업이 아직 한 번도 성공하지 않았어요."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière sauvegarde {0} : {1}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:45",
+   "trad": "마지막 {0} 백업: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas marché depuis le {0}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:46",
+   "trad": "{0} 이후로 백업이 되지 않았어요"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jour",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:23",
+   "trad": "{0}일 전"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}Vérifie qu’il reste de la place dans ton iCloud, puis réessaie.",
+   "ou": "lib/v2/sauvegarde/textesCopie.ts:26",
+   "trad": "{0}iCloud 저장 공간이 남아 있는지 확인한 뒤 다시 시도하세요."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "{1}단계 중 {0}단계 통과, 목표 {3} kg까지 {2} kg 남음"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "{1}단계 중 {0}단계 통과, 목표 {3} kg까지 {2} kg 남음"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} min {1}",
+   "ou": "lib/v2/seances/reposConseille.ts:110",
+   "trad": "{0}분 {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton choix, gardé pour cet exercice",
+   "ou": "lib/v2/seances/reposConseille.ts:121",
+   "trad": "내 선택, 이 운동에 저장됨"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prévu par ton programme",
+   "ou": "lib/v2/seances/reposConseille.ts:122",
+   "trad": "프로그램에서 정한 값"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, force",
+   "ou": "lib/v2/seances/reposConseille.ts:123",
+   "trad": "무거운 큰 동작, 근력"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, force",
+   "ou": "lib/v2/seances/reposConseille.ts:124",
+   "trad": "다관절, 근력"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, force",
+   "ou": "lib/v2/seances/reposConseille.ts:125",
+   "trad": "고립, 근력"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:126",
+   "trad": "무거운 큰 동작, 근육 증가"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:127",
+   "trad": "다관절, 근육 증가"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:128",
+   "trad": "고립, 근육 증가"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:130",
+   "trad": "다관절, 지구력과 체중 감량"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:131",
+   "trad": "고립, 지구력과 체중 감량"
+  }
+ ]
+}

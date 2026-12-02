@@ -1,0 +1,4 @@
+c5a469e34bd2827bc561d99301330f81  android/app/src/main/res/values-night/yw_couleurs_d.xml
+a07a1517525e51224411afb6c4c1bb0d  ios/YoroiWidgets/TableauDuJour.swift
+a4d2c97e763fbf649888911c5daff3c3  ios/YoroiWidgets/ActiviteChrono.swift
+5c5f585f34b1b13953f73184ba12cff6  ios/YoroiWidgets/Habillage.swift

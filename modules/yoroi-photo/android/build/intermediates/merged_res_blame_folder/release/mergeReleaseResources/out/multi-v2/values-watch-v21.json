@@ -1,0 +1,36 @@
+{
+    "logs": [
+        {
+            "outputFile": "expo.modules.yoroiphoto.yoroi-photo-mergeReleaseResources-19:/values-watch-v21/values-watch-v21.xml",
+            "map": [
+                {
+                    "source": "/Users/houari/.gradle/caches/8.14.3/transforms/2a3ede1dfdf6c256e367591bca7b3a73/transformed/appcompat-1.6.1/res/values-watch-v21/values-watch-v21.xml",
+                    "from": {
+                        "startLines": "2,6,10",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,271,499",
+                        "endLines": "5,9,13",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "266,494,724"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "expo.modules.yoroiphoto.yoroi-photo-release-21:/values-watch-v21/values-watch-v21.xml",
+            "map": [
+                {
+                    "source": "/Users/houari/.gradle/caches/8.14.3/transforms/2a3ede1dfdf6c256e367591bca7b3a73/transformed/appcompat-1.6.1/res/values-watch-v21/values-watch-v21.xml",
+                    "from": {
+                        "startLines": "2,6,10",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,271,499",
+                        "endLines": "5,9,13",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "266,494,724"
+                    }
+                }
+            ]
+        }
+    ]
+}

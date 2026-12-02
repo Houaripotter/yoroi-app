@@ -1,0 +1,285 @@
+{
+ "langue": "ru",
+ "nom": "Русский",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mode créateur : rien n’est relié ni enregistré.",
+   "ou": "app/onboarding.tsx:563",
+   "trad": "Режим создателя: ничего не подключено и не сохраняется."
+  },
+  {
+   "type": "phrase",
+   "fr": "Claquettes à 10 secondes",
+   "ou": "app/timer.tsx:871",
+   "trad": "Щелчки за 10 секунд"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du repos : ta série arrive",
+   "ou": "app/timer.tsx:889",
+   "trad": "Щёлк-щёлк-щёлк за 10 s до конца отдыха: скоро твой подход"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque round et de chaque repos, comme à la salle",
+   "ou": "app/timer.tsx:913",
+   "trad": "Щёлк-щёлк-щёлк за 10 s до конца каждого раунда и каждого отдыха, как в зале"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin des efforts et des repos de plus de 10 s",
+   "ou": "app/timer.tsx:936",
+   "trad": "Щёлк-щёлк-щёлк за 10 s до конца работы и отдыха длиннее 10 s"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque minute",
+   "ou": "app/timer.tsx:951",
+   "trad": "Щёлк-щёлк-щёлк за 10 s до конца каждой минуты"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du temps donné",
+   "ou": "app/timer.tsx:967",
+   "trad": "Щёлк-щёлк-щёлк за 10 s до конца заданного времени"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ferme puis rouvre YOROI",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Закрой и снова открой YOROI"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour afficher l'app dans le sens de lecture de ta langue, ferme YOROI puis rouvre la.",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Чтобы приложение отображалось в направлении письма твоего языка, закрой YOROI и открой снова."
+  },
+  {
+   "type": "phrase",
+   "fr": "Première fois en plaques sur cet exercice. Ce que tu fais aujourd’hui devient ta référence.",
+   "ou": "app/seance/muscu.tsx:1476",
+   "trad": "Впервые в плитках на этом упражнении. Сегодняшний результат станет твоей точкой отсчёта."
+  },
+  {
+   "type": "phrase",
+   "fr": "Charge en",
+   "ou": "app/seance/muscu.tsx:1603",
+   "trad": "Единицы веса"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en plaques de la pile",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Считать в плитках грузоблока"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en livres",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Считать в фунтах"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en kilos",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Считать в килограммах"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plaques",
+   "ou": "app/seance/muscu.tsx:1616",
+   "trad": "Плитки"
+  },
+  {
+   "type": "phrase",
+   "fr": "Poids d’une plaque",
+   "ou": "app/seance/muscu.tsx:1626",
+   "trad": "Вес одной плитки"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séries comptent aussi en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Твои подходы считаются и в килограммах."
+  },
+  {
+   "type": "phrase",
+   "fr": "Facultatif. Sans lui, rien ne compte en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Необязательно. Без него ничего не считается в килограммах."
+  },
+  {
+   "type": "phrase",
+   "fr": "kilos par plaque",
+   "ou": "app/seance/muscu.tsx:1629",
+   "trad": "килограммов на плитку"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu connais le poids d’une plaque ? Ajoute le",
+   "ou": "app/seance/muscu.tsx:1633",
+   "trad": "Знаешь вес одной плитки? Добавь его"
+  },
+  {
+   "type": "phrase",
+   "fr": "Série {0} pas validée",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Подход {0} не выполнен"
+  },
+  {
+   "type": "phrase",
+   "fr": "Séries {0} pas validées",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Подходы {0} не выполнены"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute une série pour atteindre ton objectif.",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Добавь подход, чтобы достичь цели."
+  },
+  {
+   "type": "phrase",
+   "fr": "PLAQUES",
+   "ou": "app/seance/muscu.tsx:1648",
+   "trad": "ПЛИТКИ"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques",
+   "ou": "app/seance/muscu.tsx:1696",
+   "trad": "плиток"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétition",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} на {2} повторение"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} на {2} повторений"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaque",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} плитка"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} плиток"
+  },
+  {
+   "type": "phrase",
+   "fr": "Exercice validé",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:34",
+   "trad": "Упражнение выполнено"
+  },
+  {
+   "type": "phrase",
+   "fr": "VALIDÉ",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:43",
+   "trad": "ВЫПОЛНЕНО"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} série manquante",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "Остался {0} подход"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "Осталось {0} подходов"
+  },
+  {
+   "type": "phrase",
+   "fr": "1 plaque = {0} kg",
+   "ou": "lib/v2/seances/plaquesSerie.ts:63",
+   "trad": "1 плитка = {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaque",
+   "ou": "lib/v2/seances/plaquesSerie.ts:58",
+   "trad": "плитка"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions§few",
+   "pluriel": "few",
+   "singulier": "{0}, {1} pour {2} répétition",
+   "aide": "Forme « few » du pluriel de « {0}, {1} pour {2} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0}, {1} на {2} повторения"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques§few",
+   "pluriel": "few",
+   "singulier": "{0} plaque",
+   "aide": "Forme « few » du pluriel de « {0} plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} плитки"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes§few",
+   "pluriel": "few",
+   "singulier": "{0} série manquante",
+   "aide": "Forme « few » du pluriel de « {0} séries manquantes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Осталось {0} подхода"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques§few",
+   "pluriel": "few",
+   "singulier": "plaque",
+   "aide": "Forme « few » du pluriel de « plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "плитки"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions§many",
+   "pluriel": "many",
+   "singulier": "{0}, {1} pour {2} répétition",
+   "aide": "Forme « many » du pluriel de « {0}, {1} pour {2} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0}, {1} на {2} повторений"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques§many",
+   "pluriel": "many",
+   "singulier": "{0} plaque",
+   "aide": "Forme « many » du pluriel de « {0} plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} плиток"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes§many",
+   "pluriel": "many",
+   "singulier": "{0} série manquante",
+   "aide": "Forme « many » du pluriel de « {0} séries manquantes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Осталось {0} подходов"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques§many",
+   "pluriel": "many",
+   "singulier": "plaque",
+   "aide": "Forme « many » du pluriel de « plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "плиток"
+  },
+  {
+   "type": "phrase",
+   "fr": "Livres",
+   "trad": "Фунты"
+  }
+ ]
+}

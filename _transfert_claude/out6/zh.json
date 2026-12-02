@@ -1,0 +1,1272 @@
+{
+ "langue": "zh",
+ "nom": "简体中文",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mes machines",
+   "ou": "app/mes-machines.tsx:45",
+   "trad": "我的器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} 台器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} 台器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte Apple Santé pour lire les entraînements de ta montre.",
+   "ou": "app/seance/muscu.tsx:866",
+   "trad": "连接 Apple 健康，读取你手表上的训练。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Apple Santé n’est pas lisible dans cette version de l’app.",
+   "ou": "app/seance/muscu.tsx:867",
+   "trad": "此版本的 App 无法读取 Apple 健康。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices à toi, et en ajouter plusieurs d’un coup",
+   "ou": "app/(tabs)/seances.tsx:670",
+   "trad": "你自己的动作，一次添加多个"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis {0}, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "从 {0} 全部迁移"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis une autre app, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "从其他 App 全部迁移"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine en semaine A et B, tes machines à toi",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "你的训练、A 周和 B 周的训练安排、你自己的器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver une sauvegarde",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "找回备份"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes copies, sans chercher de fichier",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "无需找文件，直接查看你的备份"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ouvre tes raccourcis : Pesée, Muscu, Combat, Chrono et Tout",
+   "ou": "components/yoroi/v2/InkTabBar.tsx:423",
+   "trad": "打开快捷方式：称重、力量、格斗、计时器和全部"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton iPhone sonne, ta montre affiche le repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:47",
+   "trad": "iPhone 响铃，手表显示休息"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre sonne, ton iPhone prend le relais si elle ne répond pas",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:48",
+   "trad": "手表响铃，如果没反应就由 iPhone 接手"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos : {0}",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:78",
+   "trad": "休息结束：{0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:91",
+   "trad": "休息结束"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}. Modifier",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:25",
+   "trad": "开始于 {0}。修改"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:26",
+   "trad": "开始于 {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "J’ai commencé plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:56",
+   "trad": "我开始得更早"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:59",
+   "trad": "开始于"
+  },
+  {
+   "type": "phrase",
+   "fr": "Il y a {0} min",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:61",
+   "trad": "{0} 分钟前"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:65",
+   "trad": "更早"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "提前 {0} 分钟"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tard",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "推后 {0} 分钟"
+  },
+  {
+   "type": "phrase",
+   "fr": "Jusqu’à 3 heures avant maintenant.",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:84",
+   "trad": "最多到现在之前 3 小时。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture de ta montre",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:88",
+   "trad": "正在读取你的手表"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} commencée à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:96",
+   "trad": "你的手表：{0}，开始于 {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:101",
+   "trad": "你的手表：{0}，{1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prendre cette heure",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:102",
+   "trad": "使用这个时间"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sonne sur ta montre",
+   "ou": "components/yoroi/v2/seance/RestBar.tsx:118",
+   "trad": "在手表上响铃"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} kcal",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:32",
+   "trad": "{0} kcal"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} bpm",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:34",
+   "trad": "{0} bpm"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer depuis ta montre",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:48",
+   "trad": "从手表导入"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:73",
+   "trad": "导入"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lequel est ton cardio ?",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:112",
+   "trad": "哪一个是你的有氧？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre en a plusieurs pendant ta séance.",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:113",
+   "trad": "你的手表在这次训练期间有多条记录。"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, de {1} à {2}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:119",
+   "trad": "{0}，{1} 至 {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} à {1}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:125",
+   "trad": "{0} 至 {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver tes données du {0} ?",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:28",
+   "trad": "找回你 {0} 的数据？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta dernière sauvegarde YOROI est dans ton iCloud. Tes séances, tes pesées et ton Dojo reviennent sur ce téléphone.",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:36",
+   "trad": "你最近的 YOROI 备份在 iCloud 中。你的训练、称重和道场会回到这部手机上。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:39",
+   "trad": "找回"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencer à zéro",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:41",
+   "trad": "从零开始"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche les jours où tu te pèses. Le nombre suit tout seul.",
+   "ou": "components/yoroi/v2/onboarding/Moment.tsx:202",
+   "trad": "点选你称重的日子。次数会自动更新。"
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} kilos aujourd’hui à {1} kilos, paliers à {2}",
+   "ou": "components/yoroi/v2/onboarding/CheminPaliers.tsx:71",
+   "trad": "从今天的 {0} 公斤到 {1} 公斤，每 {2} 一个阶段"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ? Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1013",
+   "trad": "你从其他力量训练 App 过来？全部带过来"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ?",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1016",
+   "trad": "你从其他力量训练 App 过来？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1017",
+   "trad": "全部带过来"
+  },
+  {
+   "type": "phrase",
+   "fr": "ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:59",
+   "trad": "你关联的文件夹"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour une sauvegarde venue d’ailleurs, comme un export fait à la main.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:138",
+   "trad": "用于来自其他地方的备份，比如手动导出的文件。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Je cherche tes sauvegardes dans {0}…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:147",
+   "trad": "正在 {0} 中查找你的备份…"
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "iCloud 不可用"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "没有关联的文件夹"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone. Tes copies automatiques apparaîtront ici, sans rien chercher.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:158",
+   "trad": "登录 iCloud，并在 iPhone 设置中开启 iCloud 云盘。你的自动备份会显示在这里，不用去找。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Relie un dossier (Google Drive, par exemple) pour que tes copies automatiques y partent. Elles apparaîtront ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:159",
+   "trad": "关联一个文件夹（例如 Google Drive），让自动备份存到那里。它们会显示在这里。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Relier un dossier",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:161",
+   "trad": "关联文件夹"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune sauvegarde trouvée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "未找到备份"
+  },
+  {
+   "type": "phrase",
+   "fr": "Rien dans {0} pour l’instant. La première copie automatique part toute seule, puis elle apparaît ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "{0} 中暂时没有内容。第一次自动备份会自己完成，然后显示在这里。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "在你的 iCloud 中"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "在你关联的文件夹中"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche celle que tu veux remettre",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:188",
+   "trad": "点选你想恢复的备份"
+  },
+  {
+   "type": "phrase",
+   "fr": "Abîmée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "已损坏"
+  },
+  {
+   "type": "phrase",
+   "fr": "Encore dans iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "仍在 iCloud 中"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore lue",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "尚未读取"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:238",
+   "trad": "读取中…"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas pu être remise",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "无法恢复备份"
+  },
+  {
+   "type": "phrase",
+   "fr": "Remettre tes données du {0} ?",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "恢复你 {0} 的数据？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données actuelles n’ont pas bougé.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:295",
+   "trad": "你当前的数据没有变动。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce qui manque sur ce téléphone revient, rien n’est effacé. Une copie de sécurité de tes données actuelles est faite avant.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:296",
+   "trad": "这部手机上缺少的数据会回来，不会删除任何内容。恢复前会先为你当前的数据做一份安全备份。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Je remets tes données…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:308",
+   "trad": "正在恢复你的数据…"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données sont revenues",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:330",
+   "trad": "你的数据回来了"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, tes pesées et ton Dojo sont de nouveau sur ce téléphone. La copie de sécurité de tes données d’avant reste gardée ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:331",
+   "trad": "你的训练、称重和道场已回到这部手机上。你之前数据的安全备份仍保存在这里。"
+  },
+  {
+   "type": "phrase",
+   "fr": "P{0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "第{0}阶 · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Palier {0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "第 {0} 阶段 · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Toi, {0} kg",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:179",
+   "trad": "你，{0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} sans place : tu as déjà {1} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:66",
+   "trad": "{0} 个放不下：你已有 {1} 台器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "Enregistrement impossible. Réessaie dans un instant.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:72",
+   "trad": "无法保存。请稍后再试。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute d’autres machines d’un coup",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:80",
+   "trad": "一次添加更多器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les exercices que tu as créés dans ton ancienne app, ou qui sont seulement dans tes routines, ne sont pas dans l’export des séances. Écris les ici, un par ligne. Tu peux aussi dicter avec le micro du clavier.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:81",
+   "trad": "你在旧 App 中创建的动作，或只存在于训练安排中的动作，不在训练导出文件里。在这里写下它们，每行一个。也可以用键盘上的麦克风口述。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Presse convergente Poulie vis à vis de ma salle Vélo assis",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:86",
+   "trad": "汇聚式推胸 我健身房的龙门架夹胸 卧式单车"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes machines, une par ligne",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:89",
+   "trad": "你的器械，每行一个"
+  },
+  {
+   "type": "phrase",
+   "fr": "Consigne copiée : envoie la à ton IA avec tes captures, puis colle sa réponse ici",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "提示词已复制：连同截图发给你的 AI，然后把它的回复粘贴到这里"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu as des captures de tes routines ? Copie la consigne pour ton IA",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "你有训练安排的截图吗？复制给 AI 的提示词"
+  },
+  {
+   "type": "phrase",
+   "fr": "Quel muscle ?",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:105",
+   "trad": "哪块肌肉？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines, {1} attendent leur muscle",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:128",
+   "trad": "添加 {0} 台器械，{1} 台待选肌肉"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ajoutée",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "已添加 {0} 台器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "已添加 {0} 台器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} 个已在你的器械中"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} 个已在 YOROI 中：{1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machine",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "添加 {0} 台器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "添加 {0} 台器械"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "我的训练安排 {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "我的训练安排"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas ce fichier. Choisis l’export des séances de ton app, en fichier CSV.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:225",
+   "trad": "YOROI 无法识别这个文件。请选择你 App 的训练导出文件，CSV 格式。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fichier illisible. Réessaie avec le fichier exporté depuis ton app.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:238",
+   "trad": "文件无法读取。请用从你 App 导出的文件再试一次。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune séance lue avec ces colonnes. Vérifie la date et l’exercice.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:248",
+   "trad": "用这些列没有读到任何训练。请检查日期和动作。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis déjà un programme",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "你已经在跟练一个训练计划"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis « {0} ». Ta routine le remplace, ou tu gardes les deux ? Rien n’est effacé.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "你在跟练「{0}」。用你的训练安排替换它，还是两个都保留？不会删除任何内容。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder les deux",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:310",
+   "trad": "两个都保留"
+  },
+  {
+   "type": "phrase",
+   "fr": "Chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:328",
+   "trad": "每周"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} et {1} réunies",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:334",
+   "trad": "{0} 和 {1} 已合并"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière fois incomplète : charges et répétitions de la fois d’avant",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:335",
+   "trad": "上次未完成：沿用再上一次的重量和次数"
+  },
+  {
+   "type": "phrase",
+   "fr": "Repos réglé sur ton rythme : environ {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:336",
+   "trad": "休息已按你的节奏调整：约 {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les fichiers d’export ne contiennent ni les routines elles-mêmes, ni les temps de repos, ni les exercices jamais faits en séance : ajoute ces exercices avec la liste à la fin.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:363",
+   "trad": "导出文件不包含训练安排本身、休息时间，以及从未在训练中做过的动作：请用最后的列表添加这些动作。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis ton ancienne app",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:372",
+   "trad": "从你的旧 App 全部带过来"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Choisis ton app pour voir où trouver l’export.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:373",
+   "trad": "你的训练、训练安排、自己的器械和纪录。选择你的 App，看看去哪里找导出文件。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Une autre app, un tableur",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:379",
+   "trad": "其他 App、电子表格"
+  },
+  {
+   "type": "phrase",
+   "fr": "Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:384",
+   "trad": "文件不会离开你的手机：YOROI 在这里离线读取。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:393",
+   "trad": "从 {0} 全部带过来"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Tout reste sur ton téléphone.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:394",
+   "trad": "你的训练、训练安排、自己的器械和纪录。一切都留在你的手机上。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les noms des menus peuvent changer un peu selon la version de ton app. Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:409",
+   "trad": "菜单名称可能因 App 版本略有不同。文件不会离开你的手机：YOROI 在这里离线读取。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Choisis tes colonnes",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:417",
+   "trad": "选择你的列"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas l’app de ce fichier. Dis lui quelle colonne porte la date, l’exercice, la charge et les répétitions.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:418",
+   "trad": "YOROI 无法识别这个文件来自哪个 App。告诉它哪一列是日期、动作、重量和次数。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Colonne {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:428",
+   "trad": "第 {0} 列"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en livres",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "重量单位：磅"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en kilos",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "重量单位：公斤"
+  },
+  {
+   "type": "phrase",
+   "fr": "EST-CE BIEN ÇA ?",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:452",
+   "trad": "是这样吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "relié à {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "已关联到 {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI propose {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "YOROI 建议 {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder mon nom",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:459",
+   "trad": "保留我的名称"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:505",
+   "trad": "你的训练安排"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances par semaine en moyenne sur tes 8 dernières semaines d’entraînement",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:510",
+   "trad": "过去 8 周训练中平均每周 {0} 次训练"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes jours changent d’une semaine à l’autre : chaque séance est posée le jour où tu la faisais le plus. Touche un jour pour la déplacer.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "你每周的训练日都不同：每次训练都放在你最常做它的那天。点选某一天即可移动。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta semaine est prête. Touche un jour pour déplacer une séance.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "你的一周已准备好。点选某一天即可移动训练。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:519",
+   "trad": "A 周和 B 周"
+  },
+  {
+   "type": "phrase",
+   "fr": "sûr",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "确定"
+  },
+  {
+   "type": "phrase",
+   "fr": "à vérifier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "待确认"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sans titre : nom tiré de tes muscles, touche pour renommer",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:539",
+   "trad": "无标题：名称取自你的肌肉，点选可重命名"
+  },
+  {
+   "type": "phrase",
+   "fr": "Nom de ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:568",
+   "trad": "训练安排名称"
+  },
+  {
+   "type": "phrase",
+   "fr": "Mettre à jour ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "更新我的训练安排"
+  },
+  {
+   "type": "phrase",
+   "fr": "Créer ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "创建我的训练安排"
+  },
+  {
+   "type": "phrase",
+   "fr": "Juste l’historique",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "仅保留历史记录"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce fichier ne nomme pas tes séances : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "这个文件没有为训练命名：我们会保留你的历史记录，训练安排你之后再建。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas de séance qui revient sur tes 12 dernières semaines : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "过去 12 周没有重复出现的训练：我们会保留你的历史记录，训练安排你之后再建。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Relié : ton historique rejoint l’exercice de YOROI. Garder mon nom : il reste à toi.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:595",
+   "trad": "关联：你的历史记录并入 YOROI 的动作。保留我的名称：它仍属于你自己。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Voir les {0} exercices",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:601",
+   "trad": "查看全部 {0} 个动作"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom. Choisis le muscle principal de ceux qu’on ne devine pas.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "已用你的名称保留。对我们猜不出的动作，请选择主要肌肉。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom, avec leur historique et leurs records.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "已用你的名称保留，连同它们的历史记录和纪录。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Bienvenue, tout est là",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:634",
+   "trad": "欢迎，一切都在"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine en semaine A et B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "A 周和 B 周的训练安排"
+  },
+  {
+   "type": "phrase",
+   "fr": "AUJOURD’HUI",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "今天"
+  },
+  {
+   "type": "phrase",
+   "fr": "DEMAIN",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "明天"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} exercices, prête",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:652",
+   "trad": "{0}，{1} 个动作，已就绪"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices dans ton ordre, tes séries et tes charges de la dernière fois.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:653",
+   "trad": "按你的顺序排列的动作，以及上次的组数和重量。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lancer ma séance",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:655",
+   "trad": "开始我的训练"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu la lances depuis l’accueil, dès la fin de ton inscription.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:657",
+   "trad": "完成注册后，就能在首页直接开始。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:671",
+   "trad": "读取"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lire le fichier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:673",
+   "trad": "读取文件"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tout reprendre",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:675",
+   "trad": "全部迁移"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise terminée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "迁移完成"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "从 {0} 迁移"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprendre mes séances",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "迁移我的训练"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "找到 {0} 次训练：{1}，分 A 周和 B 周"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "找到 {0} 次训练：{1}，分 A 周和 B 周"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "找到 {0} 次训练：{1}，每周"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "找到 {0} 次训练：{1}，每周"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance qui revient : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "找到 {0} 次重复的训练：{1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "找到 {0} 次重复的训练：{1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:327",
+   "trad": "做过 {0} 次"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "已导入 {0} 个器械或动作，其中 {1} 个是你自己的"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "已导入 {0} 个器械和动作，其中 {1} 个是你自己的"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} chose pas reprise",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} 项未迁移"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} 项未迁移"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} 次单次训练保留在历史记录中，不在训练安排里"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} 次单次训练保留在历史记录中，不在训练安排里"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercice à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} 个你自己的动作"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} 个你自己的动作"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance récupérée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "已导入 {0} 次训练"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "已导入 {0} 次训练"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} record",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} 项纪录"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} 项纪录"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séance par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "你的训练安排，每周 {0} 次训练"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "你的训练安排，每周 {0} 次训练"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta marche de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:212",
+   "trad": "你 {0} 分钟的步行在手表上。要导入吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta randonnée de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:213",
+   "trad": "你 {0} 分钟的徒步在手表上。要导入吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta course de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:214",
+   "trad": "你 {0} 分钟的跑步在手表上。要导入吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton vélo de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:215",
+   "trad": "你 {0} 分钟的骑行在手表上。要导入吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton rameur de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:216",
+   "trad": "你 {0} 分钟的划船在手表上。要导入吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton elliptique de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:217",
+   "trad": "你 {0} 分钟的椭圆机在手表上。要导入吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes escaliers de {0} min sont sur ta montre. Les récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:218",
+   "trad": "你 {0} 分钟的爬楼梯在手表上。要导入吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta corde à sauter de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:219",
+   "trad": "你 {0} 分钟的跳绳在手表上。要导入吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton cardio de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:220",
+   "trad": "你 {0} 分钟的有氧在手表上。要导入吗？"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun entraînement trouvé. Termine-le sur ta montre puis réessaie.",
+   "ou": "lib/v2/seance/montreCardio.ts:241",
+   "trad": "未找到训练。请在手表上结束训练后再试。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Hier, {0}",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:112",
+   "trad": "昨天，{0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Cet iPhone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "这部 iPhone"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce téléphone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "这部手机"
+  },
+  {
+   "type": "phrase",
+   "fr": "Un autre appareil",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:128",
+   "trad": "另一台设备"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ancienne copie",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:129",
+   "trad": "旧备份"
+  },
+  {
+   "type": "phrase",
+   "fr": "à l’instant",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:18",
+   "trad": "刚刚"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} h",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:21",
+   "trad": "{0} 小时前"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde automatique marche sur le téléphone, pas sur le web.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:29",
+   "trad": "自动备份只在手机上运行，网页版不支持。"
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible sur ce téléphone. Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:32",
+   "trad": "这部手机上 iCloud 不可用。登录 iCloud，并在 iPhone 设置中开启 iCloud 云盘。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier Google Drive relié : tes sauvegardes restent sur ce téléphone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:33",
+   "trad": "未关联 Google Drive 文件夹：你的备份保留在这部手机上。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore de sauvegarde {0}. La première part toute seule.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:41",
+   "trad": "还没有 {0} 备份。第一次会自动开始。"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde {0} n’a encore jamais marché.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:42",
+   "trad": "{0} 备份还从未成功过。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière sauvegarde {0} : {1}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:45",
+   "trad": "最近一次 {0} 备份：{1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas marché depuis le {0}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:46",
+   "trad": "自 {0} 起备份一直未成功"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jour",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:23",
+   "trad": "{0} 天前"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}Vérifie qu’il reste de la place dans ton iCloud, puis réessaie.",
+   "ou": "lib/v2/sauvegarde/textesCopie.ts:26",
+   "trad": "{0}检查你的 iCloud 是否还有空间，然后再试一次。"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "已跨过 {1} 个阶段中的 {0} 个，距离 {3} kg 的目标还差 {2} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "已跨过 {1} 个阶段中的 {0} 个，距离 {3} kg 的目标还差 {2} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} min {1}",
+   "ou": "lib/v2/seances/reposConseille.ts:110",
+   "trad": "{0} 分 {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton choix, gardé pour cet exercice",
+   "ou": "lib/v2/seances/reposConseille.ts:121",
+   "trad": "你的选择，已为此动作保存"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prévu par ton programme",
+   "ou": "lib/v2/seances/reposConseille.ts:122",
+   "trad": "按你的训练计划设定"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, force",
+   "ou": "lib/v2/seances/reposConseille.ts:123",
+   "trad": "大重量复合动作，力量"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, force",
+   "ou": "lib/v2/seances/reposConseille.ts:124",
+   "trad": "多关节动作，力量"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, force",
+   "ou": "lib/v2/seances/reposConseille.ts:125",
+   "trad": "孤立动作，力量"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:126",
+   "trad": "大重量复合动作，增肌"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:127",
+   "trad": "多关节动作，增肌"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:128",
+   "trad": "孤立动作，增肌"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:130",
+   "trad": "多关节动作，耐力与减重"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:131",
+   "trad": "孤立动作，耐力与减重"
+  }
+ ]
+}

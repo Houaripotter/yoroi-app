@@ -13,6 +13,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Image, Platform, Pressable, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SPORT_ILLUS } from '@/components/yoroi/v2/espace/assets';
+import { SvgXml } from 'react-native-svg';
 import { LogoMarque, type MarqueId } from '@/components/yoroi/v2/onboarding/LogosMarques';
 import { libelleSource } from '@/components/yoroi/v2/onboarding/Source';
 import { illustrationUnivers } from '@/components/yoroi/v2/onboarding/Univers';
@@ -126,8 +127,8 @@ export function Prenom({ nav, value, onChange, auto = true }: { nav: Nav; value:
 /** « Je préfère ne pas dire » : le genre « autre » avec le repere neutre qui existe deja (lib/genreCalcul.ts) */
 export type ChoixGenre = 'homme' | 'femme' | 'autre' | 'non_dit';
 
-/** Un choix en pilule, son numero dans un rond a gauche ; choisi, le rond devient une coche (INRO, ChoixNumero) */
-function ChoixNumero({ numero, label, on, onPress }: { numero: number; label: string; on: boolean; onPress: () => void }) {
+/** Un choix en pilule, texte centre (22 novembre 2026 : plus de numero a gauche) ; choisi, la pilule se colore */
+function ChoixNumero({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
   const T = useNuit();
   return (
     <Pressable
@@ -140,10 +141,7 @@ function ChoixNumero({ numero, label, on, onPress }: { numero: number; label: st
       accessibilityState={{ selected: on }}
       accessibilityLabel={label}
     >
-      <View style={[st.numero, { backgroundColor: on ? T.acc : T.line }]}>
-        {on ? <Ionicons name="checkmark" size={18} color={T.accInk} /> : <Txt style={[st.numeroTxt, { color: T.sub }]}>{numero}</Txt>}
-      </View>
-      <Txt style={[st.piluleTxt, { color: T.ink }]}>{label}</Txt>
+      <Txt style={[st.piluleTxt, { color: on ? T.acc : T.ink }]}>{label}</Txt>
     </Pressable>
   );
 }
@@ -170,7 +168,6 @@ export function Genre({ nav, value, repere, onChange, onRepere }: {
       {choix.map((g, n) => (
         <Apparait key={g.id} rang={n}>
           <ChoixNumero
-            numero={n + 1}
             label={g.label}
             on={value === g.id}
             onPress={() => (g.id === 'autre' ? onChange('autre') : avance(() => onChange(g.id)))}
@@ -242,13 +239,30 @@ const MARQUES: Partial<Record<SourceConnu, MarqueId>> = {
   tiktok: 'tiktok', instagram: 'instagram', youtube: 'youtube', facebook: 'facebook', google: 'google',
   app_store: 'app_store', google_play: 'google_play', snapchat: 'snapchat', x: 'x',
 };
-const STICKER_SOURCE: Partial<Record<SourceConnu, NomSticker>> = { ia: 'cerveau', amis: 'groupe', club: 'gants', autre: 'etincelles' };
+const STICKER_SOURCE: Partial<Record<SourceConnu, NomSticker>> = { amis: 'groupe', club: 'gants', pub: 'haut_parleur', autre: 'etincelles' };
 
-export function Source({ nav, value, onChange }: { nav: Nav; value: SourceConnu | null; onChange: (v: SourceConnu) => void }) {
-  const avance = useAvance(nav);
-  const liste = sourcesPour(Platform.OS);
+/** 22 novembre 2026 : le logo de ChatGPT repris d'INRO (components/onboarding-nuit/Questions.tsx, simple-icons CC0), en noir */
+const LOGO_CHATGPT = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#000000" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>';
+
+function LogoChatGPT({ taille }: { taille: number }) {
   return (
-    <Question nav={nav} titre={traduire('Tu as connu YOROI comment ?')} mot="YOROI" sous={traduire('Une seule réponse. Ça nous aide à faire connaître YOROI.')} actif={!!value}>
+    <View style={{ width: taille, height: taille, borderRadius: taille * 0.22, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(0,0,0,0.08)' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+      <SvgXml xml={LOGO_CHATGPT} width={taille * 0.66} height={taille * 0.66} />
+    </View>
+  );
+}
+
+/** Le texte d'« Autre » : 3 lettres au moins pour continuer */
+const autreValide = (t: string) => (t.match(/\p{L}/gu) ?? []).length >= 3;
+
+export function Source({ nav, value, onChange, autre, onAutre }: { nav: Nav; value: SourceConnu | null; onChange: (v: SourceConnu) => void; autre: string; onAutre: (v: string) => void }) {
+  const avance = useAvance(nav);
+  const T = useNuit();
+  const [focus, setFocus] = useState(false);
+  const liste = sourcesPour(Platform.OS);
+  const pret = !!value && (value !== 'autre' || autreValide(autre));
+  return (
+    <Question nav={nav} titre={traduire('Tu as connu YOROI comment ?')} mot="YOROI" sous={traduire('Une seule réponse. Ça nous aide à faire connaître YOROI.')} actif={pret}>
       {liste.map((x, n) => {
         const marque = MARQUES[x];
         return (
@@ -256,12 +270,33 @@ export function Source({ nav, value, onChange }: { nav: Nav; value: SourceConnu 
             <Choix
               label={libelleSource(x)}
               on={value === x}
-              onPress={() => avance(() => onChange(x))}
-              gauche={marque ? <LogoMarque id={marque} taille={34} /> : <Sticker nom={STICKER_SOURCE[x] ?? 'etincelles'} taille={34} />}
+              onPress={() => (x === 'autre' ? onChange('autre') : avance(() => onChange(x)))}
+              gauche={marque ? <LogoMarque id={marque} taille={34} /> : x === 'ia' ? <LogoChatGPT taille={34} /> : <Sticker nom={STICKER_SOURCE[x] ?? 'etincelles'} taille={34} />}
             />
           </Apparait>
         );
       })}
+      {value === 'autre' ? (
+        <View style={[st.champAutre, { borderColor: focus ? T.acc : T.line, borderWidth: focus ? 2 : 1.5, backgroundColor: T.card }]}>
+          <TextInput
+            value={autre}
+            onChangeText={(v) => onAutre(v.slice(0, 40))}
+            onFocus={() => setFocus(true)}
+            onBlur={() => setFocus(false)}
+            placeholder={traduire('Dis nous où (3 lettres minimum)')}
+            placeholderTextColor={T.sub}
+            selectionColor={T.acc}
+            cursorColor={T.acc}
+            autoFocus
+            autoCorrect={false}
+            returnKeyType="next"
+            onSubmitEditing={() => {
+              if (autreValide(autre)) nav.onNext();
+            }}
+            style={[st.champAutreTxt, { color: T.ink }]}
+          />
+        </View>
+      ) : null}
     </Question>
   );
 }
@@ -352,9 +387,10 @@ export function Sports({ nav, value, onToggle, genre, combat, categorie, onCateg
                 accessibilityState={{ checked: on }}
                 accessibilityLabel={label}
               >
-                <Image source={genre === 'f' ? s.f : s.h} style={{ width: 38, height: 44 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-                <Txt style={[st.carteTxt, { color: T.ink }, on && { fontFamily: FONT.texteSemi }]} numberOfLines={2}>{label}</Txt>
-                <View style={[K.caseBox, { marginLeft: 0 }, on && K.caseOn]}>{on ? <Ionicons name="checkmark" size={15} color={T.accInk} /> : null}</View>
+                {/* 22 novembre 2026 : le personnage en grand, le nom dessous, la case en haut a droite */}
+                <View style={[K.caseBox, st.carteCase, on && K.caseOn]}>{on ? <Ionicons name="checkmark" size={15} color={T.accInk} /> : null}</View>
+                <Image source={genre === 'f' ? s.f : s.h} style={{ width: 92, height: 108 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+                <Txt style={[st.carteTxt, { color: T.ink }, on && { fontFamily: FONT.texteSemi }]} numberOfLines={1}>{label}</Txt>
               </Pressable>
             </Apparait>
           );
@@ -439,19 +475,20 @@ export function Univers({ nav, value, onChange, genre, genreConnu }: { nav: Nav;
 }
 
 const st = StyleSheet.create({
+  champAutre: { height: 52, borderRadius: 14, justifyContent: 'center', paddingHorizontal: 16, marginTop: 4 },
+  champAutreTxt: { fontSize: 16 },
   champ: { height: 56, borderRadius: 14, justifyContent: 'center', paddingHorizontal: 16, marginTop: 44 },
   input: { fontFamily: FONT.texteMedium, fontSize: 17, paddingVertical: 0 },
-  pilule: { flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 64, borderRadius: 32, borderWidth: 1.5, paddingHorizontal: 16, marginBottom: 12 },
-  numero: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  numeroTxt: { fontFamily: FONT.texteSemi, fontSize: 15 },
-  piluleTxt: { flex: 1, fontFamily: FONT.texteSemi, fontSize: 17 },
+  pilule: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 16, minHeight: 64, borderRadius: 32, borderWidth: 1.5, paddingHorizontal: 16, marginBottom: 12 },
+  piluleTxt: { flex: 1, fontFamily: FONT.texteSemi, fontSize: 17, textAlign: 'center' },
   aide: { fontFamily: FONT.texte, fontSize: 13.5, lineHeight: 19, marginTop: 8, marginBottom: 10 },
   ligneMax: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, paddingHorizontal: 2 },
   max: { fontFamily: FONT.titreBold, fontSize: 10.5, letterSpacing: 1.2 },
   compte: { fontFamily: FONT.texteSemi, fontSize: 12.5 },
   grille: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
-  carte: { minHeight: 62, borderRadius: 16, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 8, paddingRight: 10, paddingVertical: 8 },
-  carteTxt: { flex: 1, fontFamily: FONT.texteMedium, fontSize: 14, lineHeight: 18 },
+  carte: { borderRadius: 18, borderWidth: 1, alignItems: 'center', gap: 6, paddingTop: 14, paddingBottom: 12, paddingHorizontal: 8 },
+  carteCase: { position: 'absolute', top: 10, right: 10, marginLeft: 0 },
+  carteTxt: { fontFamily: FONT.texteMedium, fontSize: 15, lineHeight: 19, textAlign: 'center' },
   pastilles: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   lien: { fontFamily: FONT.texteSemi, fontSize: 14 },
   recherche: { height: 50, borderRadius: 14, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14 },

@@ -15,6 +15,9 @@ import { Ink } from '@/components/yoroi/v2/Ink';
 import { Icon } from '@/components/yoroi/v2/espace/ui';
 import { traduire } from '@/lib/i18n/tr';
 import { ORDRE_ONBOARDING, compteurEcran, ecranPrecedent, ecranSuivant, positionEcran } from '@/lib/v2/onboarding/ordreEcrans';
+import { router } from 'expo-router';
+import { ONBOARDING_NEUF_ACTIF } from '@/lib/v2/onboarding/interrupteur';
+import { NOMS_ETAPES, ORDRE as ORDRE_INRO } from '@/components/yoroi/v2/onboarding-neuf/parcours';
 
 // Vague 45 : « Ton univers » apres Toi
 // 3 novembre 2026 : libelles par numero interne de app/onboarding.tsx, affiches dans l'ordre reel du parcours
@@ -177,6 +180,26 @@ export function PreviewBar({ enabled = true, page, onGo, onClose, children }: { 
                   </Pressable>
                 );
               })}
+              {/* 23 novembre 2026 (Houari) : les pages facon INRO, pas encore dans le parcours, visibles d'ici */}
+              {ONBOARDING_NEUF_ACTIF ? null : (
+                <>
+                  <Ink size={13} weight="extraBold" color={c.textMuted} style={{ marginTop: 14, marginBottom: 2 }}>{traduire('Pages façon INRO, pas encore dans le parcours')}</Ink>
+                  {ORDRE_INRO.map((etape, i) => (
+                    <Pressable
+                      key={`inro-${etape}`}
+                      onPress={tapIt(() => {
+                        setGrid(false);
+                        router.push({ pathname: '/onboarding', params: { preview: 'true', etape } } as never);
+                      })}
+                      accessibilityRole="button"
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingHorizontal: 14, borderRadius: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderStyle: 'dashed' }}
+                    >
+                      <Ink size={14} weight="black" color={c.textMuted} style={{ width: 22 }}>{String(i + 1)}</Ink>
+                      <Ink size={15} weight="bold" color={c.ink}>{NOMS_ETAPES[etape]}</Ink>
+                    </Pressable>
+                  ))}
+                </>
+              )}
             </ScrollView>
           </Pressable>
         </Pressable>

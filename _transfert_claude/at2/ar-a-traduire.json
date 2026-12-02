@@ -1,0 +1,70 @@
+{
+ "langue": "ar",
+ "nom": "العربية",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": ", {0} déjà présents§few",
+   "pluriel": "few",
+   "singulier": ", {0} déjà présent",
+   "aide": "Forme « few » du pluriel de « , {0} déjà présents » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "، {0} موجودة بالفعل"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière copie il y a {0} jours.§few",
+   "pluriel": "few",
+   "singulier": "Dernière copie il y a {0} jour.",
+   "aide": "Forme « few » du pluriel de « Dernière copie il y a {0} jours. » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "آخر نسخة منذ {0} أيام."
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} déjà présents§many",
+   "pluriel": "many",
+   "singulier": ", {0} déjà présent",
+   "aide": "Forme « many » du pluriel de « , {0} déjà présents » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "، {0} موجودة بالفعل"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière copie il y a {0} jours.§many",
+   "pluriel": "many",
+   "singulier": "Dernière copie il y a {0} jour.",
+   "aide": "Forme « many » du pluriel de « Dernière copie il y a {0} jours. » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "آخر نسخة منذ {0} يومًا."
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} déjà présents§two",
+   "pluriel": "two",
+   "singulier": ", {0} déjà présent",
+   "aide": "Forme « two » du pluriel de « , {0} déjà présents » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "، {0} موجودتان بالفعل"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière copie il y a {0} jours.§two",
+   "pluriel": "two",
+   "singulier": "Dernière copie il y a {0} jour.",
+   "aide": "Forme « two » du pluriel de « Dernière copie il y a {0} jours. » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "آخر نسخة منذ {0} يوم."
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} déjà présents§zero",
+   "pluriel": "zero",
+   "singulier": ", {0} déjà présent",
+   "aide": "Forme « zero » du pluriel de « , {0} déjà présents » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "، {0} موجودة بالفعل"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière copie il y a {0} jours.§zero",
+   "pluriel": "zero",
+   "singulier": "Dernière copie il y a {0} jour.",
+   "aide": "Forme « zero » du pluriel de « Dernière copie il y a {0} jours. » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "آخر نسخة منذ {0} يوم."
+  }
+ ]
+}

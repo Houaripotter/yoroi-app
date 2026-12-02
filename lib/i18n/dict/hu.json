@@ -23313,5 +23313,15 @@
 "Boxe Lourd léger": "Boksz Cirkálósúly",
 "Boxe Lourd": "Boksz Nehéz",
 "JJB Meio Pesado": "BJJ Meio Pesado",
-"JJB Super Pesado": "BJJ Super Pesado"
+"JJB Super Pesado": "BJJ Super Pesado",
+"Une autre app": "Egy másik app",
+"Laquelle ? (facultatif)": "Melyik? (nem kötelező)",
+"J’ai déjà le fichier": "Már megvan a fájl",
+"Une publicité": "Egy hirdetés",
+"Dis nous où (3 lettres minimum)": "Írd meg, hol (legalább 3 betű)",
+"Dans Hevy, touche Profil en bas à droite, puis ouvre les Réglages.": "A Hevyben koppints jobbra lent a Profilra, majd nyisd meg a Beállításokat.",
+"Descends dans les Réglages et touche Exporter et importer des données.": "Görgess le a Beállításokban, és koppints az Adatok exportálása és importálása elemre.",
+"Touche Exporter les Données, puis le bouton bleu Exporter les entraînements.": "Koppints az Adatok exportálása, majd a kék Edzések exportálása gombra.",
+"Attends quelques secondes : le fichier workout_data.csv apparaît. Touche Enregistrer dans Fichiers.": "Várj pár másodpercet: megjelenik a workout_data.csv fájl. Koppints a Mentés a Fájlokba gombra.",
+"Choisis ton personnage": "Válaszd ki a karaktered"
 }

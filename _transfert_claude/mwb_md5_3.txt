@@ -1,0 +1,8 @@
+bba29e0e8e4cd1b67ab5726ab4109da2  ios/YoroiWatch/Services/MinuteurMoteur.swift
+ff4e2598deac83dd47d88ae24739f3a7  ios/YoroiWatch/Vues/RacineVue.swift
+09351abd33e495b804998d069755d943  ios/YoroiWatch/Vues/EntrainementVue.swift
+2dc72ce0f218b4647aad3c7520c6e8de  ios/YoroiWatch/Vues/AujourdhuiVue.swift
+618a251430edaffa6b50639b2156fd16  ios/YoroiWatch/Services/Seance.swift
+362ce6f311d7231ac7ea07311a00c7e1  ios/YoroiWatch/Vues/SemaineVue.swift
+b04441b1db44098817fd1756cf9b63f9  ios/YoroiWatch/Vues/CombatVue.swift
+b8ed93687db1cb070777b7dd4394f98c  ios/YoroiWatch/Vues/EauVue.swift

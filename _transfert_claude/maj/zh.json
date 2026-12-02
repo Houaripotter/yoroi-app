@@ -1,0 +1,216 @@
+{
+ "langue": "zh",
+ "nom": "简体中文",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mode créateur : rien n’est relié ni enregistré.",
+   "ou": "app/onboarding.tsx:563",
+   "trad": "创作者模式：不会连接或保存任何内容。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Claquettes à 10 secondes",
+   "ou": "app/timer.tsx:871",
+   "trad": "最后 10 秒拍板提示"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du repos : ta série arrive",
+   "ou": "app/timer.tsx:889",
+   "trad": "休息结束前 10 秒哒哒哒：下一组要来了"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque round et de chaque repos, comme à la salle",
+   "ou": "app/timer.tsx:913",
+   "trad": "每个回合和每次休息结束前 10 秒哒哒哒，就像在训练馆一样"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin des efforts et des repos de plus de 10 s",
+   "ou": "app/timer.tsx:936",
+   "trad": "训练段和超过 10 秒的休息结束前 10 秒哒哒哒"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque minute",
+   "ou": "app/timer.tsx:951",
+   "trad": "每分钟结束前 10 秒哒哒哒"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du temps donné",
+   "ou": "app/timer.tsx:967",
+   "trad": "设定时间结束前 10 秒哒哒哒"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ferme puis rouvre YOROI",
+   "ou": "app/_layout.tsx:158",
+   "trad": "关闭并重新打开 YOROI"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour afficher l'app dans le sens de lecture de ta langue, ferme YOROI puis rouvre la.",
+   "ou": "app/_layout.tsx:158",
+   "trad": "要让 App 按你的语言的阅读方向显示，关闭 YOROI 后重新打开即可。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Première fois en plaques sur cet exercice. Ce que tu fais aujourd’hui devient ta référence.",
+   "ou": "app/seance/muscu.tsx:1476",
+   "trad": "第一次在这个动作上按配重片计数。你今天的表现就是你的基准。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charge en",
+   "ou": "app/seance/muscu.tsx:1603",
+   "trad": "负重单位"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en plaques de la pile",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "按配重片数计数"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en livres",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "按磅计数"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en kilos",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "按公斤计数"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plaques",
+   "ou": "app/seance/muscu.tsx:1616",
+   "trad": "配重片"
+  },
+  {
+   "type": "phrase",
+   "fr": "Poids d’une plaque",
+   "ou": "app/seance/muscu.tsx:1626",
+   "trad": "每片重量"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séries comptent aussi en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "你的组也会按公斤计算。"
+  },
+  {
+   "type": "phrase",
+   "fr": "Facultatif. Sans lui, rien ne compte en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "可选。不填的话，不会按公斤计算。"
+  },
+  {
+   "type": "phrase",
+   "fr": "kilos par plaque",
+   "ou": "app/seance/muscu.tsx:1629",
+   "trad": "每片公斤数"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu connais le poids d’une plaque ? Ajoute le",
+   "ou": "app/seance/muscu.tsx:1633",
+   "trad": "知道每片的重量吗？添加"
+  },
+  {
+   "type": "phrase",
+   "fr": "Série {0} pas validée",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "第 {0} 组未完成"
+  },
+  {
+   "type": "phrase",
+   "fr": "Séries {0} pas validées",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "第 {0} 组未完成"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute une série pour atteindre ton objectif.",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "再加一组，达成你的目标。"
+  },
+  {
+   "type": "phrase",
+   "fr": "PLAQUES",
+   "ou": "app/seance/muscu.tsx:1648",
+   "trad": "配重片"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques",
+   "ou": "app/seance/muscu.tsx:1696",
+   "trad": "片"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétition",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}，{1} 做 {2} 次"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}，{1} 做 {2} 次"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaque",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} 片"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} 片"
+  },
+  {
+   "type": "phrase",
+   "fr": "Exercice validé",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:34",
+   "trad": "动作完成"
+  },
+  {
+   "type": "phrase",
+   "fr": "VALIDÉ",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:43",
+   "trad": "已完成"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} série manquante",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "还差 {0} 组"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "还差 {0} 组"
+  },
+  {
+   "type": "phrase",
+   "fr": "1 plaque = {0} kg",
+   "ou": "lib/v2/seances/plaquesSerie.ts:63",
+   "trad": "1 片 = {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaque",
+   "ou": "lib/v2/seances/plaquesSerie.ts:58",
+   "trad": "片"
+  }
+ ]
+}

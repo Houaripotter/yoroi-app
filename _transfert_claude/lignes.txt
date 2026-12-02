@@ -1,0 +1,213 @@
+app/(tabs)/dojo.tsx:753| <Ink size={11} color={c.textMuted} numberOfLines={2}>{b.next ? traduire("encore {0} pour {1}", b.remaining, b.next.name) : 'sommet atteint'}</Ink>
+app/backup-history.tsx:380| <Ink size={12} color={c.textMuted}>{b.protegee ? `${formatTime(b.modifiedAt)}, ${formatSize(b.size)}` : `${formatTime(b.modifiedAt)}, ${formatSize(b.size)}, version ${b.version}`}</Ink>
+app/backup-history.tsx:472| <Ink size={13} color={c.textMuted}>{preview.protegee ? `${formatTime(preview.modifiedAt)}, ${formatSize(preview.size)}` : `${formatTime(preview.modifiedAt)}, ${formatSize(preview.size)}, version ${preview.version}`}</Ink>
+app/balance-photo.tsx:648| accessibilityLabel={`Garder ${p.label}`}
+app/balance-photo.tsx:702| ? `Remplacer ${p.old}`
+app/charge.tsx:76| return { idx: Math.min(idx, 3), n: 3, name: 'Au dessus de ton habitude', get color() { return intensite(3).text; }, description: traduire("Un peu plus chargé que d’habitude : {0} % de plus.", pct), advice: traduire('Soigne ton sommeil et ta récupération cette semaine.') };
+app/combat-analytics.tsx:232| {`drilling, ${plural(ratio.drilling, traduire('séance'))}`}
+app/combat-analytics.tsx:240| {`sparring, ${plural(ratio.sparring, traduire('séance'))}`}
+app/combat-timer.tsx:278| <ScreenHead title={traduire("Session terminée")} subtitle={config.partnerName.trim() ? `Contre ${config.partnerName.trim()}` : traduire('Beau travail sur le tatami')} onBack={newSession} />
+app/competition-detail.tsx:372| {` contre ${c.adversaire_nom}`}
+app/competition-detail.tsx:402| {`Bilan : ${plural(wins, 'victoire')}, ${plural(losses, traduire('défaite'))}.`}
+app/drill-tracker.tsx:105| {step.n < STEPS ? traduire("Palier {0} sur {1}, encore {2} répétitions", step.n, STEPS, step.toNext.toLocaleString(LOCALE)) : `Palier ${STEPS} atteint`}
+app/game-plan.tsx:86| titre={params.partnerName ? `Plan contre ${params.partnerName}` : traduire('Mon plan de jeu')}
+app/game-plan.tsx:160| {[item.partner ? `contre ${item.partner}` : null, shortDate(item.date)].filter(Boolean).join(', ')}
+app/health-connect.tsx:402| {Platform.OS === 'ios' ? <ActionRow icon="search" title={diagnosing ? 'Diagnostic en cours' : traduire('Diagnostiquer mes séances')} sub={traduire("Comprendre pourquoi les séances ne s'importent pas")} onPress={diagnose} busy={diagnosing} color={S.indigo} tint={S.indigoSoft} /> : null}
+app/health-connect.tsx:403| <ActionRow icon="spark" title={askingMore ? 'Autorisation en cours' : traduire('Autoriser les nouvelles mesures')} sub={Platform.OS === 'android' ? traduire('Tension, nutrition, puissance, historique complet') : traduire('Poignet, lumière du jour, nutrition, récupération')} onPress={askMore} busy={askingMore} color={S.gold} t
+app/health-connect.tsx:411| <ActionRow icon="sync" title={watchSyncing ? 'Envoi en cours' : traduire('Envoyer à la montre maintenant')} onPress={watchSync} busy={watchSyncing} color={S.accent} tint={S.accentSoft} />
+app/health-connect.tsx:496| {native ? <ActionRow icon="external" title={`Ouvrir ${provider}`} sub={traduire("Vérifier les autorisations de YOROI")} onPress={openApp} /> : null}
+app/health-connect.tsx:517| { label: `${provider} disponible`, ok: check.available },
+app/import-csv.tsx:247| <ParsedRow key={idx} ok={row.valid} title={row.preview || `Ligne ${row.lineNumber}`} error={row.error} />
+app/import-csv.tsx:290| <ParsedRow key={idx} ok={false} title={`Ligne ${row.lineNumber}, ${ADV_LABELS[row.type as CSVRowType] ?? 'type inconnu'}`} error={row.error} />
+app/mat-time.tsx:167| <Stat value={hm(s.month)} label={`en ${monthLong(new Date().getMonth())}`} />
+app/match-tracker.tsx:94| <Press onPress={onPress} haptic="none" accessibilityRole="button" accessibilityLabel={`${traduire(a.label)}${a.points ? `, ${a.points} points` : ''}`} style={{ width: '31.5%' }}>
+app/notification-center.tsx:316| <Ink size={12} weight="bold" color={c.textMuted}>{`${g.list.length} notification${g.list.length > 1 ? 's' : ''}`}</Ink>
+app/notifications.tsx:510| preview={{ title: LANG === 'fr' ? `Bonjour${NB}!` : traduire('Bonjour !'), body: traduire('Ta série, ton dernier poids et ce qui est prévu aujourd’hui.'), when: sayTime(briefing.time) }}
+app/partners.tsx:80| {item.instagram ? (Array.isArray(item.instagram) ? `${item.instagram.length} comptes Instagram` : item.instagram) : item.featured ? traduire('Coup de cœur') : traduire('Voir la fiche')}
+app/quick-log.tsx:611| <Pressable onPress={() => { tap(); set({ learned: form.learned.filter((x) => x !== l) }); }} accessibilityRole="button" accessibilityLabel={`Retirer ${l.label}`} hitSlop={4} style={{ width: 32, height: 36, alignItems: 'center', justifyContent: 'center' }}>
+app/quick-log.tsx:711| note={pace ? `allure ${form.paceSaid ? '' : traduire('calculée ')}${pace}` : undefined}
+app/quick-log.tsx:833| <Pressable onPress={() => { tap(); onClear(); }} accessibilityRole="button" accessibilityLabel={`Vider : ${label}`} hitSlop={6} style={{ minHeight: 36, paddingHorizontal: 10, justifyContent: 'center' }}>
+app/quick-log.tsx:904| {[ex.load ? CHARGE_LABEL[ex.load] : '', ex.missing?.length ? `à compléter : ${ex.missing.map((m) => (m === 'sets' ? 'séries' : m === 'reps' ? 'répétitions' : 'charge')).join(', ')}` : ''].filter(Boolean).join(', ')}
+app/quick-log.tsx:908| <Pressable onPress={onRemove} accessibilityRole="button" accessibilityLabel={`Retirer ${ex.name}`} hitSlop={6} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+app/quick-log.tsx:915| <NumBox value={ex.max ? 0 : ex.reps} label={ex.max ? 'reps (max)' : 'reps'} missing={ex.missing?.includes('reps')} onChange={(v) => onChange({ reps: v, max: v ? undefined : ex.max, missing: v ? dropMissing(ex, 'reps') : ex.missing })} />
+app/quick-log.tsx:916| <NumBox value={ex.weight} label={ex.load === 'pdc' ? 'lest kg' : 'kg'} decimals missing={ex.missing?.includes('weight')} onChange={(v) => onChange({ weight: v, missing: v ? dropMissing(ex, 'weight') : ex.missing })} />
+app/quick-log.tsx:944| <Pressable onPress={() => remove(list, t.id)} accessibilityRole="button" accessibilityLabel={`Retirer ${t.label}`} hitSlop={4} style={{ width: 32, height: 36, alignItems: 'center', justifyContent: 'center' }}>
+app/records.tsx:388| <Ink size={15} weight="extraBold">{lastStamp ? `Dernier record, ${longDate(lastStamp.date)}` : traduire("Ta meilleure marque, {0}", longDate(current.date))}</Ink>
+app/records.tsx:440| <Tile label={traduire("Soumissions placées")} value={String(combat.submissionsTotal)} sub={combat.submissions[0] ? `Surtout : ${combat.submissions[0].technique.trim().charAt(0).toUpperCase()}${combat.submissions[0].technique.trim().slice(1)}` : undefined} />
+app/sante/montre.tsx:367| <DetailScreen title={traduire("Ta montre et YOROI")} subtitle={ANDROID ? 'Via Health Connect' : traduire('Via l’app Santé de ton téléphone')}>
+app/seance/index.tsx:217| over: `Comme ${relativeDay(last.date)}`,
+app/seance/index.tsx:415| <Ink size={15} weight="extraBold" numberOfLines={2}>{sync === 'idle' ? traduire('Récupérer tes séances') : sync === 'busy' ? 'Synchro en cours...' : sync}</Ink>
+app/settings/courbes.tsx:76| <Ink size={13} weight="bold" color={c.textSecondary} style={{ textAlign: 'center' }}>{`Style ${style.id}, ${style.nom}`}</Ink>
+app/settings/courbes.tsx:81| <ValueRow first tint={TUILE.bleu} sticker="bilan" icon="pulse" label={traduire("Style de la courbe")} value={`Style ${style.id}`} onPress={() => setPicker('style')} />
+app/settings/donnees.tsx:372| <Ink size={15} weight="extraBold">{Platform.OS === 'ios' ? '2. Autorisations' : '1. Autorisations'}</Ink>
+app/settings/index.tsx:279| <ValueRow first tint={TUILE.mousse} icon="heart" sticker="sante_appareils" label={traduire("Santé et appareils")} sub={Platform.OS === 'android' ? 'Health Connect, montre, balance' : traduire('Apple Santé, montre, balance')} value={santeValue} valueColor={sante?.mode === 'live' ? c.successText : undefined} onPress={() => go('/
+app/settings/style.tsx:510| <Ink size={12.5} weight="bold" color={c.textSecondary} numberOfLines={1}>{`Style ${styleCourbe.id}, ${styleCourbe.nom.toLowerCase()}, ${couleur.nom.toLowerCase()}`}</Ink>
+app/settings/style.tsx:525| accessibilityLabel={`Style ${s.id}, ${s.nom}`}
+app/settings/style.tsx:531| <Ink size={11.5} weight={actif ? 'black' : 'bold'} color={actif ? c.accent : c.textSecondary} numberOfLines={1}>{`Style ${s.id}`}</Ink>
+app/sleep-detail.tsx:327| {` bpm, moyenne ${coeur ? coeur.moy : Math.round(fcStockee!.avg)}`}
+app/sleep-detail.tsx:371| {`Source : ${n.source}${n.sources.length > 1 ? traduirePluriel(n.sources.length, n.sources.length > 2, ". Comme Santé, une seule source par nuit ({0} autre ignorée).", ". Comme Santé, une seule source par nuit ({0} autres ignorées).", n.sources.length - 1) : '.'}`}
+app/sleep.tsx:262| <Stat value={stats ? (stats.trend === 'improving' ? 'en hausse' : stats.trend === 'declining' ? 'en baisse' : 'stable') : 'stable'} label="tendance" color={stats?.trend === 'declining' ? intensite(4).text : stats?.trend === 'improving' ? P.mossText : P.ink} />
+app/sparring-ranking.tsx:152| { t: 'up' as const, l: 'En progression' },
+app/sparring-ranking.tsx:154| { t: 'down' as const, l: 'En baisse' },
+app/timer.tsx:924| <ChoiceGrid items={TABATA_PRESETS.map((p) => ({ key: p.rounds, title: `${p.rounds} efforts`, sub: humanSeconds(p.rounds * (p.work + p.rest) - p.rest) }))} value={tabataWork === 20 && tabataRest === 10 ? tabataRounds : null} onPick={(r) => { const p = TABATA_PRESETS.find((x) => x.rounds === r)!; setTabataRounds(p.rounds); setTaba
+app/workout-detail.tsx:594| {s.type === 'dropset' ? <Ink size={12} weight="bold" color={c.textMuted}>{traduire('  dégressive')}</Ink> : s.type === 'superset' ? <Ink size={12} weight="bold" color={c.textMuted}>{'  superset'}</Ink> : null}
+app/workout-detail.tsx:970| {details?.airQualityIndex != null ? <Stat value={String(details.airQualityIndex)} label={details.airQualityCategory ? `Air, ${traduire(details.airQualityCategory).toLowerCase()}` : traduire('Qualité de l’air')} /> : null}
+components/BJJBodyMap.tsx:146| { label: 'Quasi soumission', pts: 1, desc: 'Near submission' },
+components/BJJBodyMap.tsx:147| { label: 'Quasi sweep', pts: 1, desc: 'Near sweep' },
+components/BJJBodyMap.tsx:148| { label: 'Quasi takedown', pts: 1, desc: 'Near takedown' },
+components/BJJBodyMap.tsx:149| { label: 'Quasi passe', pts: 1, desc: 'Near guard pass' },
+components/BackupFaqAccordion.tsx:92| accessibilityLabel={`Question : ${item.q}`}
+components/BackupStatusHeader.tsx:94| {lastBackup ? `Dernier backup ${formatRelative(lastBackup)}` : traduire('Jamais sauvegardé')}
+components/BodyMap.tsx:366| {debug ? 'Mode Chirurgien' : traduire('Sélecteur')}
+components/RatingPopup.tsx:217| {t('rating.greeting') || 'Salut Champion !'}
+components/SafetyBackupRestoreButton.tsx:112| {restoring ? 'Restauration…' : traduire('Annuler la dernière restauration')}
+components/social-cards/DuelCard.tsx:116| {topMethodGiven ? <Ink size={11} weight="extraBold" color={p.panelInk} numberOfLines={1}>{`Arme : ${topMethodGiven}`}</Ink> : null}
+components/social-cards/UniversalShareCard.tsx:161| badge: distNum >= 42.195 ? 'MARATHON' : distNum >= 21.1 ? 'SEMI MARATHON' : distNum >= 10 ? '10 KM+' : null,
+components/social-cards/WeeklyRecapCard.tsx:132| {`NIV. ${userLevel}`}
+components/social-cards/WeeklyRecapCard.tsx:137| {`NIV. ${userLevel}`}
+components/social-cards/YearCounterCard.tsx:114| {stats.currentStreak > 0 ? traduire('Streak actuel') : 'Meilleur streak'}
+components/yoroi/v2/accueil/Blocs.tsx:465| <Press onPress={() => router.push('/records' as any)} accessibilityRole="button" accessibilityLabel={record ? `Dernier record : ${sansTiret(record.exercise)}` : traduire('Tes records')}>
+components/yoroi/v2/accueil/Blocs.tsx:471| {`Dernier record, ${relativeDay(record.date)}`}
+components/yoroi/v2/accueil/CarteSante.tsx:135| principal={reglages ? { label: `Ouvrir ${app}`, onPress: ouvrir } : { label: traduire('Autoriser'), onPress: autoriser, busy, busyLabel: traduire('Un instant…') }}
+components/yoroi/v2/accueil/Today.tsx:41| sub: [n > 0 ? `${n} exercice${n > 1 ? 's' : ''}` : null, dur > 0 ? `environ ${formatDuration(dur)}` : null].filter(Boolean).join(', ') || undefined,
+components/yoroi/v2/bilan/AvisFeuille.tsx:27| export const nomDuStore = () => (Platform.OS === 'android' ? 'Google Play' : 'l’App Store');
+components/yoroi/v2/carnet/EntrySheet.tsx:178| {e.rpe ? <Ink size={12} weight="bold" color={P.muted}>{`effort ${e.rpe}`}</Ink> : null}
+components/yoroi/v2/carnet/EntrySheet.tsx:275| <Press onPress={() => setRpe(v)} accessibilityRole="button" accessibilityLabel={`Effort ${v}`} accessibilityState={{ selected: v === rpe }}>
+components/yoroi/v2/carnet/RecordShareSheet.tsx:225| <Press key={f} onPress={() => setFormat(f)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={f === 'story' ? 'Format story' : traduire('Format carré')}>
+components/yoroi/v2/carnet/RecordShareSheet.tsx:239| <Press key={f.key} onPress={() => setFond(f.key)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`Fond ${f.label}`}>
+components/yoroi/v2/carnet/RecordsView.tsx:163| <Ink size={12} weight="bold" color={P.record}>{`Dernier record battu, ${relative(lb.date)}`}</Ink>
+components/yoroi/v2/carnet/RecordsView.tsx:285| accessibilityLabel={`${name}, record ${perfText(b, s.pr)}${s.beaten ? ', record battu' : ''}`}
+components/yoroi/v2/carnet/RecordsView.tsx:315| <Ink size={11} weight="bold" color={P.muted}>{`${s.count} perfs`}</Ink>
+components/yoroi/v2/carnet/RecordsView.tsx:327| {s.lastIsBest && s.pr ? `Record battu ${relative(s.pr.date)}` : s.last && s.pr && s.last.id !== s.pr.id ? traduire("Dernière : {0}, {1}", perfText(b, s.last), relative(s.last.date)) : s.last ? traduire("Noté {0}", relative(s.last.date)) : ''}
+components/yoroi/v2/carnet/chrono/setup.tsx:80| <Press onPress={onPress} haptic="medium" accessibilityRole="button" accessibilityLabel={`Reprendre : ${resume}`}>
+components/yoroi/v2/carnet/tabs/AlluresView.tsx:20| { label: 'Semi marathon', km: 21.1, tolerance: 2 },
+components/yoroi/v2/carnet/tabs/AlluresView.tsx:87| {p.count > 0 ? <Ink size={12} weight="bold" color={P.muted}>{`${p.count} sortie${p.count > 1 ? 's' : ''}`}</Ink> : null}
+components/yoroi/v2/carnet/tabs/CompetitionsView.tsx:145| <Ink size={16} weight="extraBold" numberOfLines={1}>{`Contre ${last.adversaire_nom ?? traduire('un adversaire')}`}</Ink>
+components/yoroi/v2/carnet/tabs/ProgressionView.tsx:79| <Ink size={12} weight="bold" color={P.muted}>{`${l.entries.length} perf${l.entries.length > 1 ? 's' : ''}${l.best ? traduire(", record le {0}", shortDate(l.best.date)) : ''}`}</Ink>
+components/yoroi/v2/carnet/tabs/ProgressionView.tsx:84| <Ink size={12} weight="extraBold" color={l.trend === 'up' ? P.mossText : l.trend === 'down' ? P.danger : P.goldDark}>{l.trend === 'up' ? traduire('En progrès') : l.trend === 'down' ? 'En baisse' : 'Stable'}</Ink>
+components/yoroi/v2/carnet/tabs/SparringParts.tsx:37| <Press onPress={() => onSelect(p)} accessibilityRole="button" accessibilityLabel={`${p.name}, place ${ranks[i]}`}>
+components/yoroi/v2/carnet/tabs/SparringParts.tsx:81| {p.submissionsTaken > 0 ? <Tag text={`${p.submissionsTaken} subies`} color={P.danger} /> : null}
+components/yoroi/v2/carnet/tabs/SparringParts.tsx:85| {p.lastSession ? <Ink size={12} weight="bold" color={P.muted}>{`Dernier sparring ${relative(p.lastSession)}`}</Ink> : <View />}
+components/yoroi/v2/carnet/tabs/SparringView.tsx:298| <Ink size={12} weight="bold" color={P.muted}>{`record ${streak.best}`}</Ink>
+components/yoroi/v2/carnet/tabs/SparringView.tsx:478| {s.taken > 0 ? <Ink size={13} weight="extraBold" color={P.danger}>{`${s.taken} subie${s.taken > 1 ? 's' : ''}`}</Ink> : null}
+components/yoroi/v2/carnet/tabs/StationsView.tsx:112| <Ink size={12} weight="bold" color={P.muted}>{`${l.total} perf${l.total > 1 ? 's' : ''}, ${shortDate(l.best!.date)}`}</Ink>
+components/yoroi/v2/carnet/tabs/VoiesView.tsx:73| <Ink size={13} weight="bold" color={P.ink2}>{`${d.count} voie${d.count > 1 ? 's' : ''}`}</Ink>
+components/yoroi/v2/cartes/Directions.tsx:1281| return { titre: traduire('Temps au km'), lignes: s.splits.slice(0, 10).map((x) => ({ g: `KM ${x.km}`, dr: allureTexte(x.secondes), top: x.secondes === best })) };
+components/yoroi/v2/charts/CourbePoids.tsx:772| {`  ${quand}${p.week ? ', moyenne' : ''}`}
+components/yoroi/v2/charts/CourbePoids.tsx:798| {'torii, '}
+components/yoroi/v2/combat/partner/PartnerDetail.tsx:221| const done: TacticalNote = { id: makeId(), date: new Date().toISOString(), content: `Objectif atteint : ${p.activeGoal?.text ?? ''}` };
+components/yoroi/v2/combat/partner/sections.tsx:266| <Section title={traduire("Sceaux gagnés")} sub={`${badges.length} contre ${p.name}`} />
+components/yoroi/v2/combat/ui.tsx:246| accessibilityLabel={`Retirer ${it}`}
+components/yoroi/v2/competition/ObjectivesTab.tsx:245| <Press onPress={() => complete(o)} accessibilityRole="button" accessibilityLabel={`Marquer ${o.title} comme atteint`} style={{ flex: 1.3 }}>
+components/yoroi/v2/competition/ObjectivesTab.tsx:337| <Field value={title} onChangeText={setTitle} placeholder={type === 'competition' ? traduire('Ex : Championnat de France') : type === 'weight' ? 'Ex : Atteindre 75 kg' : traduire("Titre de l'objectif")} icon="flag" maxLength={80} />
+components/yoroi/v2/competition/ObjectivesTab.tsx:349| {type === 'competition' || type === 'travel' ? <Field label={traduire("Lieu")} value={location} onChangeText={setLocation} placeholder={type === 'travel' ? 'Ex : Tokyo, Japon' : 'Ville, pays'} icon="flag" maxLength={80} /> : null}
+components/yoroi/v2/competition/Savoir.tsx:284| {`${i + 1}. ${r.author} (${r.year}). ${r.journal}.${r.doi ? ` DOI ${r.doi}` : ''}`}
+components/yoroi/v2/competition/WeighIn.tsx:36| {categorie ? (open ? traduire("{0}, sans limite", categorie) : `${categorie}, ${formatKg(poidsMax!)} kg max`) : traduire('Catégorie à choisir')}
+components/yoroi/v2/corps/libelles.ts:23| autre: { label: 'Autre moment', sticker: 'sablier' },
+components/yoroi/v2/dojo/Aujourdhui.tsx:185| {coffre.etat === 'ouvert' ? (coffre.grand ? 'Grand coffre ouvert' : 'Coffre ouvert') : coffre.grand ? traduire('Ton grand coffre') : traduire('Ton coffre du jour')}
+components/yoroi/v2/dojo/Bienvenue.tsx:40| if (summary.records > 0) rows.push({ key: 'records', label: plural(summary.records, 'record personnel', 'records personnels') });
+components/yoroi/v2/dojo/Bienvenue.tsx:43| if (summary.badges > 0) rows.push({ key: 'badges', label: `${plural(summary.badges, 'ancien badge', 'anciens badges')}, ${formatXp(summary.badgesXp)} XP` });
+components/yoroi/v2/dojo/Celebration.tsx:150| <View key={s.id} style={{ width: '33.333%', alignItems: 'center', gap: 6, paddingHorizontal: 4 }} accessible accessibilityLabel={`Sceau ${nomSceau(s, u)}`}>
+components/yoroi/v2/dojo/OuvertureCoffre.tsx:227| <Pressable onPress={toucher} accessibilityRole="button" accessibilityLabel={ouvert ? 'Coffre ouvert' : traduire('Ouvrir le coffre')} style={{ width: ray, height: ray, alignItems: 'center', justifyContent: 'center' }}>
+components/yoroi/v2/nuit/Periodes.tsx:31| accessibilityLabel={`Vue ${NOM[p]}`}
+components/yoroi/v2/objectifs/GoalsChecklist.tsx:98| <Press onPress={() => toggle(g.id)} accessibilityRole="checkbox" accessibilityState={{ checked: g.completed }} accessibilityLabel={g.completed ? traduire("{0}, atteint. Annuler", g.title) : `${g.title}. Marquer comme atteint`}>
+components/yoroi/v2/objectifs/GoalsChecklist.tsx:151| <SectionTitle>{`En cours, ${active.length}`}</SectionTitle>
+components/yoroi/v2/objectifs/GoalsChecklist.tsx:158| <SectionTitle>{`Atteints, ${done.length}`}</SectionTitle>
+components/yoroi/v2/onboarding/Moment.tsx:255| ? `Touche ${freq === 1 ? traduire('ton jour') : traduire("tes {0} jours", freq)}.`
+components/yoroi/v2/photos/CarteAvantApres.tsx:63| <Ink size={13 * f} weight="bold" color={GRIS}>{days === 0 ? traduire('le même jour') : `en ${dureeTexte(days)}`}</Ink>
+components/yoroi/v2/progres/AnneeSection.tsx:76| {streaks.current > 1 && streaks.current < streaks.best ? `, en cours ${streaks.current}` : streaks.current > 1 && streaks.current === streaks.best ? traduire(', et elle est en cours') : ''}
+components/yoroi/v2/progres/HealthNutritionCards.tsx:279| ? { value: `J-${Math.max(0, daysDiff(today, compet.date.slice(0, 10)))}`, sub: compet.poids_max ? `${compet.nom}, ${num(compet.poids_max, 1)} kg maximum.` : `${compet.nom}.` }
+components/yoroi/v2/progres/HealthNutritionCards.tsx:326| <AccessCard key="k" icon="calc" tint={c.fillSoft} title={traduire("Calculateurs")} preview={bmi ? { value: `IMC ${num(bmi, 1, false)}`, sub: traduire('Et tes besoins, ta fréquence maximale, tes protéines.') } : { cta: traduire('Calculer'), sub: traduire('IMC, besoins, fréquence maximale, protéines, eau.') }} href="/calculato
+components/yoroi/v2/progres/TrainingCharts.tsx:55| {sel !== null ? traduire("Semaine du {0} : {1}", dayShort(weeks[sel]), readOut(bars[sel].value)) : avg !== null ? `${sub}, en moyenne ${format(avg)}` : sub}
+components/yoroi/v2/sante/Bridge.tsx:44| <Node icon="watch" title={traduire("Tes appareils")} sub={android ? 'Fitbit, Garmin, Samsung, Withings' : 'Apple Watch, Garmin, Withings, Fitbit'} color={S.accent} tint={S.accentSoft} />
+components/yoroi/v2/sante/Hub.tsx:115| {p.baseline ? `${p.delta}, moyenne ${p.baseline}` : p.delta}
+components/yoroi/v2/seance/Details.tsx:246| <Pressable key={cl.id} onPress={() => pickClub(cl.id ?? null)} accessibilityRole="button" accessibilityLabel={`Club ${cl.name}`} accessibilityState={{ selected: on }} style={{ ...chosen(on), maxWidth: '100%', minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 6, paddingRight: 12, paddingVertical: 6, 
+components/yoroi/v2/seance/Details.tsx:306| placeholder={cadre === 'salle' && !club ? traduire('Nom de la salle, facultatif') : 'Parc, plage, stade, facultatif'}
+components/yoroi/v2/seance/Details.tsx:326| <Pressable key={p.name} onPress={() => onChange({ place: p.name, lat: p.lat, lon: p.lon })} accessibilityRole="button" accessibilityLabel={`Endroit ${p.name}`} accessibilityState={{ selected: on }} style={{ minHeight: 40, maxWidth: '100%', paddingHorizontal: 12, borderRadius: 12, justifyContent: 'center', backgroundColor: on ? d
+components/yoroi/v2/seance/MachineFinder.tsx:315| placeholder={`${MACHINE_HEADER}\nmachine: ...\nFIN`}
+components/yoroi/v2/seance/MachineFinder.tsx:402| {entete('En photo', () => setPhoto(false))}
+components/yoroi/v2/seances/ImportSeances.tsx:66| return { k: 'souci', titre: `${source} indisponible`, texte: android ? traduire('Installe Health Connect depuis le Play Store, puis réessaie.') : traduire('L’app Santé n’existe pas sur cet appareil.'), reglages: false };
+constants/bodyZones.ts:33| { id: 'forearm_l', name: 'Avant bras Gauche', x: 90, y: 52, size: 8, injuries: ['Tendinite', 'Contracture', 'Contusion'] },
+constants/bodyZones.ts:34| { id: 'forearm_r', name: 'Avant bras Droit', x: 10, y: 52, size: 8, injuries: ['Tendinite', 'Contracture', 'Contusion'] },
+constants/bodyZones.ts:148| { id: 'medication', label: 'Anti inflammatoire', icon: 'Pill' },
+lib/backupEncryption.ts:174| throw new DecryptionError('INVALID_FORMAT', "Le fichier n'est pas un backup Yoroi chiffré");
+lib/backupEncryption.ts:180| throw new DecryptionError('INVALID_FORMAT', 'Format de fichier chiffré invalide');
+lib/backupEncryption.ts:197| throw new DecryptionError('WRONG_PASSWORD', 'Mot de passe incorrect ou fichier altéré');
+lib/backupEncryption.ts:209| throw new DecryptionError('WRONG_PASSWORD', 'Déchiffrement impossible');
+lib/backupEncryption.ts:216| throw new DecryptionError('TAMPERED', 'Données incohérentes après déchiffrement');
+lib/backupEncryption.ts:224| throw new DecryptionError('JSON_INVALID', 'Les données déchiffrées ne sont pas un JSON valide');
+lib/backupEncryption.ts:252| throw new DecryptionError('JSON_INVALID', 'Les données déchiffrées ne sont pas un JSON valide');
+lib/badges.ts:213| name: 'Heros mi parcours',
+lib/badges.ts:267| name: 'Mi chemin',
+lib/badges.ts:392| name: 'Leve tot',
+lib/fighterMode.ts:80| { id: 'mi_lourd', name: 'Mi lourd', maxWeight: 93 },
+lib/fighterMode.ts:86| { id: 'mini_mouche', name: 'Mini mouche', maxWeight: 47.6 },
+lib/fighterMode.ts:88| { id: 'super_mouche', name: 'Super mouche', maxWeight: 52.2 },
+lib/fighterMode.ts:90| { id: 'super_coq', name: 'Super coq', maxWeight: 55.3 },
+lib/fighterMode.ts:92| { id: 'super_plume', name: 'Super plume', maxWeight: 59 },
+lib/fighterMode.ts:94| { id: 'super_leger', name: 'Super léger', maxWeight: 63.5 },
+lib/fighterMode.ts:96| { id: 'super_welter', name: 'Super welter', maxWeight: 69.9 },
+lib/fighterMode.ts:98| { id: 'super_moyen', name: 'Super moyen', maxWeight: 76.2 },
+lib/fighterMode.ts:99| { id: 'mi_lourd', name: 'Mi lourd', maxWeight: 79.4 },
+lib/fighterMode.ts:100| { id: 'lourd_leger', name: 'Lourd léger', maxWeight: 90.7 },
+lib/fighterMode.ts:106| { id: 'mini_mouche', name: 'Mini mouche', maxWeight: 47.6 },
+lib/fighterMode.ts:111| { id: 'super_leger', name: 'Super léger', maxWeight: 63.5 },
+lib/fighterMode.ts:113| { id: 'super_welter', name: 'Super welter', maxWeight: 71 },
+lib/fighterMode.ts:115| { id: 'super_moyen', name: 'Super moyen', maxWeight: 79 },
+lib/fighterMode.ts:116| { id: 'mi_lourd', name: 'Mi lourd', maxWeight: 86 },
+lib/fighterMode.ts:118| { id: 'super_lourd', name: 'Super lourd', maxWeight: 999, minWeight: 95 },
+lib/healthConnect.ios.ts:5004| 'alerte-son-ambiant': { id: 'HKCategoryTypeIdentifierEnvironmentalAudioExposureEvent', title: () => 'Bruit ambiant trop fort' },
+lib/healthConnect.ios.ts:5393| 32: traduire('agacé'), 33: 'confiant', 34: traduire('épuisé'), 35: 'plein d’espoir', 36: traduire('indifférent'), 37: traduire('débordé'), 38: 'satisfait',
+lib/notificationService.ts:273| const LEGACY_REMINDER_TITLES = new Set(['\u2696\ufe0f Pes\u00e9e YOROI', 'Pes\u00e9e YOROI', 'Entra\u00eenement YOROI', 'YOROI']);
+lib/nutrition.ts:190| source: 'Adapté pour sensibilité insuline',
+lib/nutrition.ts:199| source: 'Régime cétogène standard',
+lib/nutrition.ts:209| source: "Recommandations pour athlètes d'endurance",
+lib/partnerInsightsService.ts:117| text: `${target.winrate}% (${target.total} rounds). ${target.winrate >= 40 ? traduire('Tu tiens la') : 'Zone a travailler'}.`,
+lib/partnerInsightsService.ts:148| text: `${top.name} : ${top.total} rounds. ${top.winrate != null ? traduire("Taux de victoire {0}%.", top.winrate) : ''}`,
+lib/radarService.ts:194| source: "ACSM (2009) : deux à trois séances par semaine pour débuter le renforcement",
+lib/radarService.ts:203| source: "OMS (2020) : 150 à 300 minutes d'activité modérée par semaine pour un adulte",
+lib/radarService.ts:301| source: "Lignes directrices de l'OMS sur l'activité physique, 2020",
+lib/sleepService.ts:213| throw new Error(`Format heure de réveil invalide: "${wakeTime}". Utilisez HH:MM (ex: 07:00)`);
+lib/sleepService.ts:232| throw new Error(`Durée de sommeil irréaliste (${Math.round(durationMinutes / 60)}h). Vérifiez vos horaires.`);
+lib/trainingExportService.ts:230| if (log.sets) content += `Séries : ${log.sets}\n`;
+lib/v2/accueil/citations.ts:59| 'L’esprit calme frappe juste.',
+lib/v2/balance/format.ts:132| label: `Graisse ${s.label}`,
+lib/v2/balance/format.ts:147| label: `Muscle ${s.label}`,
+lib/v2/balance/format.ts:163| label: `Graisse ${s.label}`,
+lib/v2/balance/format.ts:179| label: `Muscle ${s.label}`,
+lib/v2/bilan/texte.ts:684| { label: `en ${annee}`, value: ordinal(k.annee) },
+lib/v2/bilan/texte.ts:725| ? riche('annee', traduire("Sur ton objectif de {0}, tu as ", annee), seg('objectif', `${a.ecart} ${pluriel(a.ecart, traduire('séance'), traduire('séances'))} d’avance`), traduire(' sur ton rythme ('), seg('fort', traduire("{0} sur {1}", a.fait, a.total)), ').')
+lib/v2/cartes/avantApres.ts:60| sousTitre: jours > 0 ? `En ${dureeTexte(jours)}` : traduire('Le même jour'),
+lib/v2/cartes/demo.ts:232| ex({ type: 'record_allure', date: '2026-10-11', surtitre: 'Record d’allure', hero: { value: '4\'52', unit: '/km' }, avant: { value: '5\'06', unit: '/km' }, accroche: traduire('Ma meilleure allure sur 10 km ou plus'), detail: traduire('14 secondes de mieux au kilomètre'), record: true, priorite: 12 }, traduire('Dimanche 11 oct
+lib/v2/cartes/demo.ts:249| ex({ type: 'objectif_poids', date: '2026-12-02', surtitre: traduire('Objectif atteint'), hero: { value: '80', unit: 'kg' }, accroche: 'Je l’ai fait', detail: traduire('Parti de 91,2 kg'), detailPoids: true, cotes: [{ label: traduire('perdus depuis le début'), value: '−11,2', unit: 'kg' }], masque: { ecart: { hero: { value: 
+lib/v2/cartes/directions.ts:91| elephant: { kg: 6000, source: 'WWF, African elephant : jusqu’à 6 tonnes' },
+lib/v2/cartes/directions.ts:92| bison: { kg: 900, source: 'US National Park Service, Yellowstone : bison mâle jusqu’à 2 000 livres' },
+lib/v2/cartes/exploits.ts:628| if (cotes.length < 3 && top) cotes.push({ label: `en ${top[0].toLowerCase()}`, value: String(top[1]) });
+lib/v2/competition/savoirData.ts:84| sourceName: "Consensus : ISSN Position Stand (2017)",
+lib/v2/competition/savoirData.ts:97| sourceName: "Recherche : Slavin (2005), Nutrition",
+lib/v2/competition/savoirData.ts:162| sourceName: "Position Stand : ISSN (2017), J Int Soc Sports Nutr",
+lib/v2/competition/savoirData.ts:188| sourceName: "Review : Aragon & Schoenfeld (2013), J Int Soc Sports Nutr",
+lib/v2/competition/savoirData.ts:214| sourceName: "Review : Behm & Chaouachi (2011), Eur J Appl Physiol",
+lib/v2/competition/savoirData.ts:240| sourceName: "Position Stand : ISSN (2021), J Int Soc Sports Nutr",
+lib/v2/competition/savoirData.ts:253| sourceName: "Principe : Kraemer & Ratamess (2004), Med Sci Sports Exerc",
+lib/v2/competition/savoirData.ts:514| "Respiration nasale uniquement (test)"
+lib/v2/competition/savoirData.ts:655| "Redescends : 8 reps → 10 reps → 12 reps",
+lib/v2/competition/savoirData.ts:712| duration: "2h post training",
+lib/v2/nutrition/formulas.ts:362| { name: 'Mi moyen', maxKg: 77.1 },
+lib/v2/nutrition/formulas.ts:364| { name: 'Mi lourd', maxKg: 93 },
+lib/v2/nutrition/formulas.ts:373| { name: 'Meio Pesado', maxKg: 88.3 },
+lib/v2/nutrition/formulas.ts:375| { name: 'Super Pesado', maxKg: 100.5 },
+lib/v2/nutrition/formulas.ts:376| { name: 'Ultra Pesado', maxKg: null },
+lib/v2/nutrition/formulas.ts:383| { name: 'Super léger', maxKg: 63.5 },
+lib/v2/nutrition/formulas.ts:386| { name: 'Lourd léger', maxKg: 79.4 },
+lib/v2/programmes/catalogue.ts:1493| titre: `Sortie ${n}`,
+lib/v2/programmes/guide.ts:60| { key: 'nulle', label: 'Nulle part' },
+lib/v2/programmes/prochainesSeances.ts:218| Abdos: 'd’abdos',
+lib/v2/seance/machines.ts:78| { id: 'rowing_tbar', nom: 'Rowing T bar', synonymes: ['t bar', 'tbar', 'rowing t', 'rowing t bar', 'rowing barre en t', 'landmine row machine'], groupe: 'DOS', muscles: ['Dos', 'Trapèzes', 'Biceps'], exercices: ['Rowing T-Bar'], dessin: 'T-bar row machine with an inclined chest support pad, foot platform and a lever arm loaded 
+lib/v2/seance/machines.ts:79| { id: 'pull_over_machine', nom: 'Pull over machine', synonymes: ['pull over', 'pullover', 'pull over machine', 'pullover assis'], groupe: 'DOS', muscles: ['Grand dorsal', 'Pectoraux'], exercices: ['Pull-over machine'], dessin: 'seated pullover machine: a seat with a belt, elbow pads on a rotating arm behind the head; the figure 
+lib/v2/seances/appleZonesSync.ts:165| name: `Zone ${i + 1}`,
+lib/v2/seances/cardioJour.ts:54| elliptique: '{0} min d’elliptique',
+lib/v2/seances/cardioJour.ts:55| escalier: '{0} min d’escalier',
+lib/v2/seances/muscles.ts:27| { id: 'ischio_jambiers', label: 'Ischio jambiers', group: 'Jambes' },
+lib/v2/seances/records.ts:226| const NOT_A_SUBMISSION = new Set(['points', 'aux points', 'ko', 'tko', 'décision', 'decision', 'avantages', 'arrêt de l’arbitre', 'abandon', 'dq']);
+lib/v2/studio/bibliothequesLibres.ts:28| export const INFO_GV = { nom: 'Gym visual', licence: 'Test privé seulement : pour le public, il faut acheter une licence Gym visual', mention: '© Gym visual, gymvisual.com' };

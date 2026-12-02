@@ -23959,5 +23959,15 @@
 "Boxe Lourd léger": "Бокс Первый тяжёлый вес",
 "Boxe Lourd": "Бокс Тяжёлый вес",
 "JJB Meio Pesado": "БЖЖ Meio Pesado",
-"JJB Super Pesado": "БЖЖ Super Pesado"
+"JJB Super Pesado": "БЖЖ Super Pesado",
+"Une autre app": "Другое приложение",
+"Laquelle ? (facultatif)": "Какое? (необязательно)",
+"J’ai déjà le fichier": "У меня уже есть файл",
+"Une publicité": "Реклама",
+"Dis nous où (3 lettres minimum)": "Напиши, где (минимум 3 буквы)",
+"Dans Hevy, touche Profil en bas à droite, puis ouvre les Réglages.": "В Hevy нажми Профиль справа внизу, затем открой Настройки.",
+"Descends dans les Réglages et touche Exporter et importer des données.": "Прокрути Настройки вниз и нажми Экспорт и импорт данных.",
+"Touche Exporter les Données, puis le bouton bleu Exporter les entraînements.": "Нажми Экспорт данных, затем синюю кнопку Экспорт тренировок.",
+"Attends quelques secondes : le fichier workout_data.csv apparaît. Touche Enregistrer dans Fichiers.": "Подожди несколько секунд: появится файл workout_data.csv. Нажми Сохранить в Файлы.",
+"Choisis ton personnage": "Выбери своего персонажа"
 }

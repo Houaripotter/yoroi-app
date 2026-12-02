@@ -1,0 +1,36 @@
+{
+ "langue": "ko",
+ "nom": "한국어",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": ", {0} perf",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", 기록 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} perfs",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", 기록 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} note",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", 메모 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} notes",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", 메모 {0}개"
+  },
+  {
+   "type": "phrase",
+   "fr": "en dessous",
+   "ou": "lib/v2/pesee/ligneDirectrice.ts:231",
+   "trad": "아래"
+  }
+ ]
+}

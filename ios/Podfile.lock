@@ -4261,7 +4261,7 @@ SPEC CHECKSUMS:
   glog: 5683914934d5b6e4240e497e0f4a3b42d1854183
   GoogleAppMeasurement: d70df385587c4175fc0836c11e413d5cbcaa3c7b
   GoogleUtilities: 7dc09b3fa9ecb5c2298b952313d14628b61b9da3
-  hermes-engine: ffd4d41e0b13b1281436e6b7a7d13141a22b9913
+  hermes-engine: 0f8c6dd70e12878fb0d1443e5233c85cd3f51aba
   libavif: 5f8e715bea24debec477006f21ef9e95432e254d
   libdav1d: 23581a4d8ec811ff171ed5e2e05cd27bad64c39f
   libwebp: af5937a13536ef73f3784d69cc342b98961acf33

@@ -749,7 +749,10 @@ export function Accroche({
   onClose,
   offre,
   onHevy,
+  sansAvis = false,
 }: {
+  /** 23 novembre 2026 : sans les avis qui defilent ni la note (la nouvelle premiere page passe avant) */
+  sansAvis?: boolean;
   genre: 'h' | 'f';
   onStart: () => void;
   onRestoreBackup: () => void;
@@ -771,7 +774,6 @@ export function Accroche({
   const apercu = useApercuVisible();
   const visible = useEcranVisible();
   const [held, setHeld] = useState(false);
-  const [rangeeTenue, setRangeeTenue] = useState<number | null>(null);
   const [i, setI] = useState(0);
   const [pagerH, setPagerH] = useState(0);
   const rows = useMemo(() => buildRows(genre), [genre]);
@@ -873,8 +875,9 @@ export function Accroche({
               elle se fait aussi glisser au doigt (Defilement draggable) */}
           <View style={{ gap: ROW_GAP }}>
             {shown.map((r, k) => (
-              <View key={k} onTouchStart={() => setRangeeTenue(k)} onTouchEnd={() => setRangeeTenue(null)} onTouchCancel={() => setRangeeTenue(null)}>
-                <Defilement speed={speeds[k]} direction={k % 2 === 0 ? 'left' : 'right'} paused={!visible || i !== 0 || rangeeTenue === k} start={[0, 0.4, 0.7][k]} draggable>
+              // 23 novembre 2026 (Houari) : les rangees ne se font plus glisser au doigt, le doigt change de page
+              <View key={k} pointerEvents="none">
+                <Defilement speed={speeds[k]} direction={k % 2 === 0 ? 'left' : 'right'} paused={!visible || i !== 0} start={[0, 0.4, 0.7][k]}>
                   {r.map((t, j) => (
                     <TileView key={j} t={t} h={tileH} />
                   ))}
@@ -999,17 +1002,23 @@ export function Accroche({
       {/* Avis reels, note, bouton, pastilles, liens : fixes sous le carrousel */}
       <View style={{ paddingTop: tiny ? 2 : 4, paddingBottom: insets.bottom + 6 }}>
         {/* vague 31 : les avis defilent sur tous les ecrans, en cartes basses sous 900 points de haut */}
-        <View onTouchStart={() => setHeld(true)} onTouchEnd={() => setHeld(false)} onTouchCancel={() => setHeld(false)}>
-          <AvisDefilants paused={!visible || held} compact={!avis} draggable />
-        </View>
-        {tiny ? <View style={{ height: 6 }} /> : <View style={{ height: 1, backgroundColor: c.divider, marginHorizontal: 28, marginTop: 10, marginBottom: short ? 6 : 8 }} />}
-        <NoteLauriers compact={short} />
+        {/* 23 novembre 2026 (Houari) : apres la nouvelle premiere page, plus d'avis qui defilent ni de note ici */}
+        {sansAvis ? null : (
+          <>
+            <View onTouchStart={() => setHeld(true)} onTouchEnd={() => setHeld(false)} onTouchCancel={() => setHeld(false)}>
+              <AvisDefilants paused={!visible || held} compact={!avis} draggable />
+            </View>
+            {tiny ? <View style={{ height: 6 }} /> : <View style={{ height: 1, backgroundColor: c.divider, marginHorizontal: 28, marginTop: 10, marginBottom: short ? 6 : 8 }} />}
+            <NoteLauriers compact={short} />
+          </>
+        )}
         <View style={{ paddingHorizontal: GUTTER, paddingTop: tiny ? 8 : short ? 10 : 12, gap: tiny ? 6 : short ? 8 : 10 }}>
           <MainButton label={traduire("Commencer")} onPress={onStart} />
           {/* 18 novembre 2026 (Houari : « ils ne veulent pas changer, il faut que ton app reprenne tout ») : juste sous
               Commencer, le chemin de ceux qui viennent d'une autre app ; aucun nom d'app ici (Houari : « ne marque pas
               Hevy »). « J'ai déjà une sauvegarde » reste en haut */}
-          {onHevy ? (
+          {/* 23 novembre 2026 (Houari) : sansAvis, seul le bouton Commencer reste en bas (le reste est sur la page aux photos) */}
+          {onHevy && !sansAvis ? (
             <Pressable onPress={onHevy} accessibilityRole="button" accessibilityLabel={traduire('Tu viens d’une autre app de muscu ? Ramène tout')} hitSlop={4} style={({ pressed }) => ({ minHeight: 40, borderRadius: 999, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: pressed ? c.fillSubtle : 'transparent' })}>
               <Icon name="download" size={14} color={c.accent} />
               <Ink size={13.5} color={c.textSecondary}>
@@ -1018,6 +1027,8 @@ export function Accroche({
               </Ink>
             </Pressable>
           ) : null}
+          {sansAvis ? null : (
+            <>
           {/* vague 30 : les vrais atouts, en grand (plus de « Version gratuite » : l'app est freemium) */}
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 4, marginHorizontal: -8 }}>
             {/* 27 octobre 2026 (Houari : « trop neutres ») : un sticker et un texte dans sa couleur pastel */}
@@ -1045,6 +1056,8 @@ export function Accroche({
               ]}
             />
           </View>
+            </>
+          )}
         </View>
       </View>
       </ScrollView>

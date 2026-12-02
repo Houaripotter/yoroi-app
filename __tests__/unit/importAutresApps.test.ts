@@ -187,13 +187,13 @@ describe('les noms des apps', () => {
     if (!AFFICHER_NOMS_APPS) return;
     expect(nomDuFormat('strong', false)).toBe('Strong');
     expect(guideDe('strong', false).map((e) => e.texte).join(' ')).toContain('Export Strong Data');
-    expect(guideDe('hevy', false).map((e) => e.texte).join(' ')).toContain('Exporter les séances');
+    expect(guideDe('hevy', false).map((e) => e.texte).join(' ')).toContain('Exporter les entraînements');
     expect(guideDe('fitnotes', false)[0].texte).toContain('FitNotes');
   });
   it('22 novembre 2026 : l app choisie a la question de l onboarding ouvre son propre guide, avec son nom', () => {
     if (!AFFICHER_NOMS_APPS) return;
     expect(nomsVisibles(true, true)).toBe(true);
-    expect(guideDe('hevy', true, true).map((e) => e.texte).join(' ')).toContain('Exporter les séances');
+    expect(guideDe('hevy', true, true).map((e) => e.texte).join(' ')).toContain('Exporter les entraînements');
     expect(guideDe('strong', true, true)[0].texte).toContain('Strong');
     expect(guideDe('autre', true, true)).toEqual(APPS.find((a) => a.id === 'autre')!.etapes);
     expect(nomDuFormat('hevy', true, true)).toBe('Hevy');

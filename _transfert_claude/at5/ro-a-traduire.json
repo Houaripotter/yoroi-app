@@ -1,0 +1,52 @@
+{
+ "langue": "ro",
+ "nom": "Română",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": ", {0} perf",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", {0} performanță"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} perfs",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", {0} de performanțe"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} note",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", {0} notiță"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} notes",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", {0} de notițe"
+  },
+  {
+   "type": "phrase",
+   "fr": "en dessous",
+   "ou": "lib/v2/pesee/ligneDirectrice.ts:231",
+   "trad": "sub"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} perfs§few",
+   "pluriel": "few",
+   "singulier": ", {0} perf",
+   "aide": "Forme « few » du pluriel de « , {0} perfs » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": ", {0} performanțe"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} notes§few",
+   "pluriel": "few",
+   "singulier": ", {0} note",
+   "aide": "Forme « few » du pluriel de « , {0} notes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": ", {0} notițe"
+  }
+ ]
+}

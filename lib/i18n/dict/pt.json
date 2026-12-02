@@ -23313,5 +23313,15 @@
 "Boxe Lourd léger": "Boxe Cruzador",
 "Boxe Lourd": "Boxe Pesado",
 "JJB Meio Pesado": "Jiu-Jitsu Meio Pesado",
-"JJB Super Pesado": "Jiu-Jitsu Super Pesado"
+"JJB Super Pesado": "Jiu-Jitsu Super Pesado",
+"Une autre app": "Outro app",
+"Laquelle ? (facultatif)": "Qual? (opcional)",
+"J’ai déjà le fichier": "Já tenho o arquivo",
+"Une publicité": "Um anúncio",
+"Dis nous où (3 lettres minimum)": "Diga onde (mínimo 3 letras)",
+"Dans Hevy, touche Profil en bas à droite, puis ouvre les Réglages.": "No Hevy, toque em Perfil no canto inferior direito e abra os Ajustes.",
+"Descends dans les Réglages et touche Exporter et importer des données.": "Role os Ajustes para baixo e toque em Exportar e importar dados.",
+"Touche Exporter les Données, puis le bouton bleu Exporter les entraînements.": "Toque em Exportar dados e depois no botão azul Exportar treinos.",
+"Attends quelques secondes : le fichier workout_data.csv apparaît. Touche Enregistrer dans Fichiers.": "Espere alguns segundos: o arquivo workout_data.csv aparece. Toque em Salvar em Arquivos.",
+"Choisis ton personnage": "Escolha seu personagem"
 }

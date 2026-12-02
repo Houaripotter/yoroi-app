@@ -1,0 +1,248 @@
+{
+ "langue": "ro",
+ "nom": "Română",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mode créateur : rien n’est relié ni enregistré.",
+   "ou": "app/onboarding.tsx:563",
+   "trad": "Mod creator: nimic nu este conectat sau salvat."
+  },
+  {
+   "type": "phrase",
+   "fr": "Claquettes à 10 secondes",
+   "ou": "app/timer.tsx:871",
+   "trad": "Clacheta la 10 secunde"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du repos : ta série arrive",
+   "ou": "app/timer.tsx:889",
+   "trad": "Clac clac clac cu 10 s înainte de finalul pauzei: urmează setul tău"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque round et de chaque repos, comme à la salle",
+   "ou": "app/timer.tsx:913",
+   "trad": "Clac clac clac cu 10 s înainte de finalul fiecărei runde și al fiecărei pauze, ca în sală"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin des efforts et des repos de plus de 10 s",
+   "ou": "app/timer.tsx:936",
+   "trad": "Clac clac clac cu 10 s înainte de finalul eforturilor și al pauzelor mai lungi de 10 s"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque minute",
+   "ou": "app/timer.tsx:951",
+   "trad": "Clac clac clac cu 10 s înainte de finalul fiecărui minut"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du temps donné",
+   "ou": "app/timer.tsx:967",
+   "trad": "Clac clac clac cu 10 s înainte de finalul timpului stabilit"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ferme puis rouvre YOROI",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Închide și redeschide YOROI"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour afficher l'app dans le sens de lecture de ta langue, ferme YOROI puis rouvre la.",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Ca să afișezi aplicația în sensul de citire al limbii tale, închide YOROI, apoi redeschide aplicația."
+  },
+  {
+   "type": "phrase",
+   "fr": "Première fois en plaques sur cet exercice. Ce que tu fais aujourd’hui devient ta référence.",
+   "ou": "app/seance/muscu.tsx:1476",
+   "trad": "Prima dată în plăci la acest exercițiu. Ce faci azi devine reperul tău."
+  },
+  {
+   "type": "phrase",
+   "fr": "Charge en",
+   "ou": "app/seance/muscu.tsx:1603",
+   "trad": "Greutate în"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en plaques de la pile",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Numără în plăci din stivă"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en livres",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Numără în livre"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en kilos",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Numără în kilograme"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plaques",
+   "ou": "app/seance/muscu.tsx:1616",
+   "trad": "Plăci"
+  },
+  {
+   "type": "phrase",
+   "fr": "Poids d’une plaque",
+   "ou": "app/seance/muscu.tsx:1626",
+   "trad": "Greutatea unei plăci"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séries comptent aussi en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Seturile tale se calculează și în kilograme."
+  },
+  {
+   "type": "phrase",
+   "fr": "Facultatif. Sans lui, rien ne compte en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Opțional. Fără ea, nimic nu se calculează în kilograme."
+  },
+  {
+   "type": "phrase",
+   "fr": "kilos par plaque",
+   "ou": "app/seance/muscu.tsx:1629",
+   "trad": "kilograme pe placă"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu connais le poids d’une plaque ? Ajoute le",
+   "ou": "app/seance/muscu.tsx:1633",
+   "trad": "Știi greutatea unei plăci? Adaug-o"
+  },
+  {
+   "type": "phrase",
+   "fr": "Série {0} pas validée",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Setul {0} nevalidat"
+  },
+  {
+   "type": "phrase",
+   "fr": "Séries {0} pas validées",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Seturile {0} nevalidate"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute une série pour atteindre ton objectif.",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Adaugă un set ca să-ți atingi obiectivul."
+  },
+  {
+   "type": "phrase",
+   "fr": "PLAQUES",
+   "ou": "app/seance/muscu.tsx:1648",
+   "trad": "PLĂCI"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques",
+   "ou": "app/seance/muscu.tsx:1696",
+   "trad": "plăci"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétition",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} pentru {2} repetare"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} pentru {2} de repetări"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaque",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} placă"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} de plăci"
+  },
+  {
+   "type": "phrase",
+   "fr": "Exercice validé",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:34",
+   "trad": "Exercițiu validat"
+  },
+  {
+   "type": "phrase",
+   "fr": "VALIDÉ",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:43",
+   "trad": "VALIDAT"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} série manquante",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "{0} set lipsă"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "{0} de seturi lipsă"
+  },
+  {
+   "type": "phrase",
+   "fr": "1 plaque = {0} kg",
+   "ou": "lib/v2/seances/plaquesSerie.ts:63",
+   "trad": "1 placă = {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaque",
+   "ou": "lib/v2/seances/plaquesSerie.ts:58",
+   "trad": "placă"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions§few",
+   "pluriel": "few",
+   "singulier": "{0}, {1} pour {2} répétition",
+   "aide": "Forme « few » du pluriel de « {0}, {1} pour {2} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0}, {1} pentru {2} repetări"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques§few",
+   "pluriel": "few",
+   "singulier": "{0} plaque",
+   "aide": "Forme « few » du pluriel de « {0} plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} plăci"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes§few",
+   "pluriel": "few",
+   "singulier": "{0} série manquante",
+   "aide": "Forme « few » du pluriel de « {0} séries manquantes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} seturi lipsă"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques§few",
+   "pluriel": "few",
+   "singulier": "plaque",
+   "aide": "Forme « few » du pluriel de « plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "plăci"
+  }
+ ]
+}

@@ -103,6 +103,10 @@ export const PHOTOS: Record<string, ImageSourcePropType> = {
   photo_16: require('@/assets/onboarding-neuf/photo_16.jpg'),
   photo_17: require('@/assets/onboarding-neuf/photo_17.jpg'),
   photo_18: require('@/assets/onboarding-neuf/photo_18.jpg'),
+  photo_19: require('@/assets/onboarding-neuf/photo_19.jpg'),
+  photo_20: require('@/assets/onboarding-neuf/photo_20.jpg'),
+  photo_21: require('@/assets/onboarding-neuf/photo_21.jpg'),
+  photo_22: require('@/assets/onboarding-neuf/photo_22.jpg'),
 };
 export type CleePhoto = keyof typeof PHOTOS;
 
@@ -126,10 +130,14 @@ export const MINIS: Record<string, ImageSourcePropType> = {
   photo_16: require('@/assets/onboarding-neuf/mini/photo_16.jpg'),
   photo_17: require('@/assets/onboarding-neuf/mini/photo_17.jpg'),
   photo_18: require('@/assets/onboarding-neuf/mini/photo_18.jpg'),
+  photo_19: require('@/assets/onboarding-neuf/mini/photo_19.jpg'),
+  photo_20: require('@/assets/onboarding-neuf/mini/photo_20.jpg'),
+  photo_21: require('@/assets/onboarding-neuf/mini/photo_21.jpg'),
+  photo_22: require('@/assets/onboarding-neuf/mini/photo_22.jpg'),
 };
 
-/** L'entree : 9 plans, photos 1 a 9 */
-export const PLANS_ENTREE: CleePhoto[] = ['photo_01', 'photo_02', 'photo_03', 'photo_04', 'photo_05', 'photo_06', 'photo_07', 'photo_08', 'photo_09'];
+/** L'entree : 12 plans, photos 1 a 9 sans la 6, plus le ruban (19) et les photos 20 a 22 */
+export const PLANS_ENTREE: CleePhoto[] = ['photo_01', 'photo_02', 'photo_03', 'photo_20', 'photo_04', 'photo_05', 'photo_19', 'photo_07', 'photo_21', 'photo_08', 'photo_22', 'photo_09'];
 /** Le mur de l'interlude : 17 photos uniques, photos 1 a 17 */
 export const MUR: CleePhoto[] = [
   'photo_01', 'photo_02', 'photo_03', 'photo_04', 'photo_05', 'photo_06', 'photo_07', 'photo_08', 'photo_09',

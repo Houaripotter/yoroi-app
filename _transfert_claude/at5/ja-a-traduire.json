@@ -1,0 +1,36 @@
+{
+ "langue": "ja",
+ "nom": "日本語",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": ", {0} perf",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", 記録{0}件"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} perfs",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", 記録{0}件"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} note",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", メモ{0}件"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} notes",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", メモ{0}件"
+  },
+  {
+   "type": "phrase",
+   "fr": "en dessous",
+   "ou": "lib/v2/pesee/ligneDirectrice.ts:231",
+   "trad": "下回る"
+  }
+ ]
+}

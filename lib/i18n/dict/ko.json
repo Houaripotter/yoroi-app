@@ -23313,5 +23313,15 @@
 "Boxe Lourd léger": "복싱 크루저급",
 "Boxe Lourd": "복싱 헤비",
 "JJB Meio Pesado": "주짓수 Meio Pesado",
-"JJB Super Pesado": "주짓수 Super Pesado"
+"JJB Super Pesado": "주짓수 Super Pesado",
+"Une autre app": "다른 앱",
+"Laquelle ? (facultatif)": "어떤 앱인가요? (선택)",
+"J’ai déjà le fichier": "이미 파일이 있어요",
+"Une publicité": "광고",
+"Dis nous où (3 lettres minimum)": "어디서 알게 됐는지 알려줘 (최소 3글자)",
+"Dans Hevy, touche Profil en bas à droite, puis ouvre les Réglages.": "Hevy에서 오른쪽 아래 프로필을 누른 뒤 설정을 열어.",
+"Descends dans les Réglages et touche Exporter et importer des données.": "설정에서 아래로 내려 데이터 내보내기 및 가져오기를 눌러.",
+"Touche Exporter les Données, puis le bouton bleu Exporter les entraînements.": "데이터 내보내기를 누르고 파란색 운동 내보내기 버튼을 눌러.",
+"Attends quelques secondes : le fichier workout_data.csv apparaît. Touche Enregistrer dans Fichiers.": "몇 초 기다리면 workout_data.csv 파일이 나타나. 파일에 저장을 눌러.",
+"Choisis ton personnage": "캐릭터를 골라"
 }

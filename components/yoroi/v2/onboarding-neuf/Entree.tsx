@@ -5,8 +5,8 @@
  * fait de 9 plans (photos 1 a 9) de 2 300 ms chacun, fondu de 380 ms, zoom lent et leger glissement en lineaire.
  * Le plan d'avant reste dessous le temps du fondu. Voile noir en haut et en bas pour lire le logo et les boutons.
  * En haut : YOROI en blanc et la phrase. En bas : le bouton blanc « Commencer », le lien de la sauvegarde,
- * « Restaurer mes achats » et la ligne des conditions. En haut a gauche, la langue de l'app (code seulement, pas de
- * drapeau emoji). 22 novembre 2026 : plus rien sur la reprise ici, elle passe par la premiere question du parcours
+ * « Restaurer mes achats » et la ligne des conditions. En haut a gauche, la langue de l'app (drapeau
+ * puis code). 22 novembre 2026 : plus rien sur la reprise ici, elle passe par la premiere question du parcours
  * (AncienneApp.tsx, « Tu utilises déjà une app pour tes séances ? »).
  */
 
@@ -125,6 +125,7 @@ export function Entree({ onStart, onSauvegarde, onRestaurerAchats, onConditions,
         marque: { fontFamily: FONT.titre, fontSize: 52, lineHeight: 60, letterSpacing: 2, color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.55)', textShadowRadius: 16, textShadowOffset: { width: 0, height: 2 } },
         phrase: { fontFamily: FONT.texteSemi, fontSize: 14.5, lineHeight: 20, color: '#FFFFFF', textAlign: 'center', marginTop: 4, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 10 },
         langue: { position: 'absolute', left: 14, flexDirection: 'row', alignItems: 'center', gap: 5, height: 32, paddingHorizontal: 11, borderRadius: 16, backgroundColor: 'rgba(0,0,0,0.35)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)' },
+        langueDrapeau: { fontSize: 15, lineHeight: 18 },
         langueCode: { fontFamily: FONT.texteSemi, fontSize: 12.5, color: '#FFFFFF', letterSpacing: 0.4 },
         voile: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center', padding: 24 },
         fenetre: { width: '100%', maxWidth: 380, borderRadius: 24, backgroundColor: '#FFFFFF', paddingTop: 18, paddingBottom: 8, overflow: 'hidden' },
@@ -181,7 +182,7 @@ export function Entree({ onStart, onSauvegarde, onRestaurerAchats, onConditions,
         accessibilityRole="button"
         accessibilityLabel={LANGUES_INFO[LANG].nom}
       >
-        <Ionicons name="globe-outline" size={14} color="#FFFFFF" />
+        <Txt style={e.langueDrapeau}>{LANGUES_INFO[LANG].drapeau}</Txt>
         <Txt style={e.langueCode}>{LANGUES_INFO[LANG].code}</Txt>
         <Ionicons name="chevron-down" size={13} color="rgba(255,255,255,0.85)" />
       </Pressable>

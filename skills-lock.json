@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "react-native-expert": {
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react-native-expert/SKILL.md",
+      "computedHash": "6a6812c7d6c4fb4851e802ced39f58ff9467a5a14bca1f2587c713e28c5fa3a0"
+    }
+  }
+}

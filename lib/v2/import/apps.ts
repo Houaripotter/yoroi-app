@@ -16,7 +16,8 @@ import type { NomSticker } from '@/components/yoroi/v2/stickers';
 export const AFFICHER_NOMS_APPS = true;
 
 export type IdApp = 'hevy' | 'strong' | 'fitnotes' | 'autre';
-export type EtapeGuide = { sticker: NomSticker; texte: string };
+/** toucher : le mot exact du bouton a toucher dans l'autre app, montre en grand dans le guide pas a pas */
+export type EtapeGuide = { sticker: NomSticker; texte: string; toucher?: string };
 export type AppReconnue = { id: IdApp; nom: string; etapes: EtapeGuide[] };
 
 const FIN: EtapeGuide = { sticker: 'telephone', texte: 'Reviens ici et choisis le fichier.' };
@@ -26,10 +27,11 @@ export const APPS: AppReconnue[] = [
     id: 'hevy',
     nom: 'Hevy',
     etapes: [
-      { sticker: 'profil', texte: 'Dans Hevy, ouvre ton Profil, puis les Réglages.' },
-      { sticker: 'engrenage', texte: 'Touche Exporter et importer les données, puis Exporter les données.' },
-      { sticker: 'tableur', texte: 'Choisis Exporter les séances : Hevy prépare un fichier CSV.' },
-      { sticker: 'partager', texte: 'Enregistre le fichier dans Fichiers, ou envoie le toi.' },
+      // 22 novembre 2026 : chemin verifie sur la video de Houari (Hevy en francais, iPhone)
+      { sticker: 'profil', texte: 'Dans Hevy, touche Profil en bas à droite, puis ouvre les Réglages.', toucher: 'Profil' },
+      { sticker: 'engrenage', texte: 'Descends dans les Réglages et touche Exporter et importer des données.', toucher: 'Exporter et importer des données' },
+      { sticker: 'tableur', texte: 'Touche Exporter les Données, puis le bouton bleu Exporter les entraînements.', toucher: 'Exporter les entraînements' },
+      { sticker: 'partager', texte: 'Attends quelques secondes : le fichier workout_data.csv apparaît. Touche Enregistrer dans Fichiers.', toucher: 'Enregistrer dans Fichiers' },
       FIN,
     ],
   },

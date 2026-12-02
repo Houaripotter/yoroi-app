@@ -180,15 +180,15 @@ export function Riche({ text, size = 14, color, ink, dateInk = OR_PROFOND, weigh
  * 26 octobre 2026 (Houari : « réduire la taille du texte ») : 29 (25 sur petit iPhone), agrandissement du systeme
  * plafonne a 1,15 pour que l'ecran se lise en entier sans defiler.
  */
-export function Titre({ text, sub, ink, petit, echelle = 1 }: { text: string; sub?: string; ink?: string; petit?: boolean; echelle?: number }) {
+export function Titre({ text, sub, ink, petit, echelle = 1, centre = false }: { text: string; sub?: string; ink?: string; petit?: boolean; echelle?: number; centre?: boolean }) {
   const c = useColors();
   const fs = Math.round((petit ? 25 : 29) * echelle);
   return (
     <View style={{ gap: 8 }}>
-      <Ink size={fs} weight="black" tight maxFontSizeMultiplier={1.15} style={{ lineHeight: Math.round(fs * 1.18) }} accessibilityRole="header" accessibilityLabel={text.replace(/\*\*|\^\^/g, '')}>
+      <Ink size={fs} weight="black" tight maxFontSizeMultiplier={1.15} style={{ lineHeight: Math.round(fs * 1.18), textAlign: centre ? 'center' : 'auto' }} accessibilityRole="header" accessibilityLabel={text.replace(/\*\*|\^\^/g, '')}>
         {decouper(text).map((m, i) => (m.cle ? <Ink key={i} size={fs} weight="black" tight maxFontSizeMultiplier={1.15} color={ink ?? c.accent}>{m.txt}</Ink> : m.txt))}
       </Ink>
-      {sub ? <Riche text={sub} size={15} weight="medium" lineHeight={21} ink={ink ?? c.accent} maxFontSizeMultiplier={1.2} /> : null}
+      {sub ? <Riche text={sub} size={15} weight="medium" lineHeight={21} ink={ink ?? c.accent} maxFontSizeMultiplier={1.2} style={centre ? { textAlign: 'center' } : undefined} /> : null}
     </View>
   );
 }
@@ -211,6 +211,7 @@ export function Shell({
   onFin,
   echelle = 1,
   centrer = false,
+  titreCentre = false,
 }: {
   progress?: number | null;
   onBack?: () => void;
@@ -234,6 +235,8 @@ export function Shell({
   echelle?: number;
   /** 3 novembre 2026 (Houari, ecran 7 « Ce qui te freine ») : les reponses centrees dans la place libre sous le titre */
   centrer?: boolean;
+  /** 23 novembre 2026 : titre et sous titre centres */
+  titreCentre?: boolean;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -245,7 +248,7 @@ export function Shell({
   };
   const apercu = useApercuVisible();
   const petit = useWindowDimensions().height < 720;
-  const head = title ? <Titre text={title} sub={sub} ink={titleInk} petit={petit} echelle={echelle} /> : null;
+  const head = title ? <Titre text={title} sub={sub} ink={titleInk} petit={petit} echelle={echelle} centre={titreCentre} /> : null;
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       {fond ? <FondEpoque fond={fond} voile="clair" /> : null}

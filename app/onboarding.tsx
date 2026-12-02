@@ -91,6 +91,9 @@ import {
 } from '@/lib/v2/onboarding/save';
 // vague 29 : l'accroche remplace l'ouverture (Ouverture.tsx garde l'ancienne version)
 import { Accroche } from '@/components/yoroi/v2/onboarding/Accroche';
+// 23 novembre 2026 (Houari) : la premiere page aux photos qui tournent, avant l'Accroche
+import { Entree } from '@/components/yoroi/v2/onboarding-neuf/Entree';
+import { teinteOnboarding } from '@/lib/v2/dojo/teintesBase';
 import { Prenom } from '@/components/yoroi/v2/onboarding/Prenom';
 import { Toi } from '@/components/yoroi/v2/onboarding/Toi';
 import { Age } from '@/components/yoroi/v2/onboarding/Age';
@@ -181,8 +184,9 @@ const round1 = (v: number) => Math.round(v * 10) / 10;
  * Le mode retour des utilisateurs existants (?mode=retour) garde toujours l'ancien parcours.
  */
 export default function OnboardingScreen() {
-  const params = useLocalSearchParams<{ mode?: string }>();
-  if (ONBOARDING_NEUF_ACTIF && params.mode !== 'retour') return <OnboardingNeufEcran />;
+  const params = useLocalSearchParams<{ mode?: string; etape?: string; preview?: string }>();
+  // 23 novembre 2026 : l'apercu d'un ecran du parcours INRO (Studio) reste possible avec l'onboarding de base
+  if ((ONBOARDING_NEUF_ACTIF && params.mode !== 'retour') || (params.preview === 'true' && !!params.etape)) return <OnboardingNeufEcran />;
   return <AncienOnboarding />;
 }
 
@@ -193,7 +197,9 @@ function AncienOnboarding() {
   const isPreview = params.preview === 'true';
   // 28 octobre 2026 : mode retour de la 3.0 (jamais en apercu)
   const retour = params.mode === 'retour' && !isPreview;
-  const { isPremium } = usePremium();
+  const { isPremium, restore } = usePremium();
+  // 23 novembre 2026 : la page aux photos qui tournent passe avant l'Accroche (pas au retour ni en apercu d'un ecran)
+  const [entreeVue, setEntreeVue] = useState(false);
   const { isCreator, ready: createurPret } = useCreatorMode();
   // 3 novembre 2026 : mode createur, la vue « Nouvel utilisateur » est un bac a sable (tes donnees sont remises au retour)
   const [vueNouvel, setVueNouvel] = useState<boolean | null>(isPreview ? false : null);
@@ -489,8 +495,24 @@ function AncienOnboarding() {
     forcerIllustrations(page >= UNIVERS ? (univers === 'japon' ? 'encre' : 'stickers') : null);
   }, [page, univers]);
   useEffect(() => () => forcerIllustrations(null), []);
+  // 23 novembre 2026 : le personnage choisi a l'ecran Toi (africain, asiatique...) suit tous les ecrans suivants
+  useEffect(() => {
+    if (!retour) teinteOnboarding(d.teinte ?? null);
+  }, [d.teinte, retour]);
+  useEffect(() => () => teinteOnboarding(undefined), []);
 
   // ===== Ouverture =====
+  // 23 novembre 2026 : « Restaurer mes achats » de la page aux photos (meme message que l'Accroche)
+  const restaurerAchatsEntree = async () => {
+    if (isPreview) {
+      appAlert(traduire('Aperçu'), traduire('Aperçu, aucun achat possible.'));
+      return;
+    }
+    const res = await restore().catch(() => ({ success: false, restored: false, error: traduire('Réessaie dans un instant.') }));
+    if (res.success && res.restored) appAlert(traduire('Ton Premium est de retour'), traduire('Ton abonnement est actif. Termine ton profil, tout sera ouvert.'));
+    else if (res.success) appAlert(traduire('Aucun achat trouvé'), traduire('Aucun abonnement actif n’est associé à ce compte {0}.', Platform.OS === 'android' ? 'Google Play' : 'App Store'));
+    else appAlert(traduire('Restauration impossible'), res.error ?? traduire('Réessaie dans un instant.'));
+  };
   const start = async () => {
     if (!sansEcriture) await AsyncStorage.setItem(LEGAL_ACCEPTED_KEY, 'true').catch(() => {});
     onboardingEvent('reponse', { ecran: 'ouverture', question: 'commencer' });
@@ -900,8 +922,26 @@ function AncienOnboarding() {
       case ACCUEIL_RETOUR:
         return <Retour name={d.name} onContinue={() => { onboardingEvent('reponse', { ecran: 'retour_accueil', question: 'continuer' }); goTo(PRENOM); }} onPlusTard={plusTard} />;
       case OUVERTURE:
+        if (!entreeVue && !retour) {
+          return (
+            <Entree
+              onStart={() => {
+                onboardingEvent('reponse', { ecran: 'ouverture', question: 'entree' });
+                setEntreeVue(true);
+              }}
+              onSauvegarde={handleRestoreBackup}
+              onRestaurerAchats={() => void restaurerAchatsEntree()}
+              onConditions={() => (Platform.OS === 'ios' ? void safeOpenURL(APPLE_EULA_URL) : router.push('/terms' as any))}
+              onConfidentialite={() => router.push('/privacy-policy' as any)}
+              onClose={isPreview ? closePreview : undefined}
+              restauration={restoring}
+              offre={offre ? { modifiedAt: offre.modifiedAt, onRetrouver: retrouverOffre, onZero: () => setOffre(null) } : undefined}
+            />
+          );
+        }
         return (
           <Accroche
+            sansAvis
             genre={genre}
             preview={isPreview}
             onStart={start}
@@ -910,7 +950,7 @@ function AncienOnboarding() {
             onOpenTerms={() => (Platform.OS === 'ios' ? void safeOpenURL(APPLE_EULA_URL) : router.push('/terms' as any))}
             onOpenPrivacy={() => router.push('/privacy-policy' as any)}
             onClose={isPreview ? closePreview : undefined}
-            offre={offre ? { modifiedAt: offre.modifiedAt, onRetrouver: retrouverOffre, onZero: () => setOffre(null) } : undefined}
+            offre={offre && entreeVue ? undefined : offre ? { modifiedAt: offre.modifiedAt, onRetrouver: retrouverOffre, onZero: () => setOffre(null) } : undefined}
             onHevy={retour ? undefined : ouvrirHevy}
           />
         );
@@ -925,11 +965,13 @@ function AncienOnboarding() {
             repere={d.genreRepere}
             onPick={(g) => answer('genre', { gender: g, ...(g === 'autre' ? {} : { genreRepere: null }) })}
             onRepere={(r) => answer('genre_repere', { genreRepere: r })}
+            teinte={d.teinte ?? null}
+            onTeinte={(t) => patch({ teinte: t })}
             onNext={() => goTo(AGE)}
           />
         );
       case AGE:
-        return <Age nav={nav({ skip: () => skip({ trancheAge: null }, UNIVERS) })} value={d.trancheAge} onPick={(t) => answer('tranche_age', { trancheAge: t })} onNext={() => goTo(UNIVERS)} />;
+        return <Age nav={nav({ skip: () => skip({ trancheAge: null }, UNIVERS) })} value={d.trancheAge} onPick={(t) => answer('tranche_age', { trancheAge: t })} onNext={() => goTo(UNIVERS)} onNonDit={() => skip({ trancheAge: null }, UNIVERS)} />;
       case SOURCE:
         // 7 novembre 2026 : apres Ton plan. Le profil est deja enregistre : la reponse est posee ici, en quittant l'ecran
         return (

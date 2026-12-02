@@ -1,0 +1,344 @@
+{
+ "langue": "ar",
+ "nom": "العربية",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mode créateur : rien n’est relié ni enregistré.",
+   "ou": "app/onboarding.tsx:563",
+   "trad": "وضع المبدع: لا يتم ربط أي شيء ولا حفظه."
+  },
+  {
+   "type": "phrase",
+   "fr": "Claquettes à 10 secondes",
+   "ou": "app/timer.tsx:871",
+   "trad": "تصفيق قبل 10 ثوان"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du repos : ta série arrive",
+   "ou": "app/timer.tsx:889",
+   "trad": "طق طق طق قبل ⁦10 s⁩ من نهاية الراحة: مجموعتك قادمة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque round et de chaque repos, comme à la salle",
+   "ou": "app/timer.tsx:913",
+   "trad": "طق طق طق قبل ⁦10 s⁩ من نهاية كل جولة وكل راحة، كما في النادي"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin des efforts et des repos de plus de 10 s",
+   "ou": "app/timer.tsx:936",
+   "trad": "طق طق طق قبل ⁦10 s⁩ من نهاية فترات الجهد وفترات الراحة التي تزيد على ⁦10 s⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque minute",
+   "ou": "app/timer.tsx:951",
+   "trad": "طق طق طق قبل ⁦10 s⁩ من نهاية كل دقيقة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du temps donné",
+   "ou": "app/timer.tsx:967",
+   "trad": "طق طق طق قبل ⁦10 s⁩ من نهاية الوقت المحدد"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ferme puis rouvre YOROI",
+   "ou": "app/_layout.tsx:158",
+   "trad": "أغلق YOROI ثم افتحه من جديد"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour afficher l'app dans le sens de lecture de ta langue, ferme YOROI puis rouvre la.",
+   "ou": "app/_layout.tsx:158",
+   "trad": "لعرض التطبيق باتجاه القراءة في لغتك، أغلق YOROI ثم افتحه من جديد."
+  },
+  {
+   "type": "phrase",
+   "fr": "Première fois en plaques sur cet exercice. Ce que tu fais aujourd’hui devient ta référence.",
+   "ou": "app/seance/muscu.tsx:1476",
+   "trad": "أول مرة بالألواح في هذا التمرين. ما تفعله اليوم يصبح مرجعك."
+  },
+  {
+   "type": "phrase",
+   "fr": "Charge en",
+   "ou": "app/seance/muscu.tsx:1603",
+   "trad": "الوزن بـ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en plaques de la pile",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "الحساب بألواح الجهاز"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en livres",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "الحساب بالباوند"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en kilos",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "الحساب بالكيلوغرام"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plaques",
+   "ou": "app/seance/muscu.tsx:1616",
+   "trad": "ألواح"
+  },
+  {
+   "type": "phrase",
+   "fr": "Poids d’une plaque",
+   "ou": "app/seance/muscu.tsx:1626",
+   "trad": "وزن اللوح الواحد"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séries comptent aussi en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "تحسب مجموعاتك بالكيلوغرام أيضًا."
+  },
+  {
+   "type": "phrase",
+   "fr": "Facultatif. Sans lui, rien ne compte en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "اختياري. بدونه، لا يحسب شيء بالكيلوغرام."
+  },
+  {
+   "type": "phrase",
+   "fr": "kilos par plaque",
+   "ou": "app/seance/muscu.tsx:1629",
+   "trad": "كيلوغرام لكل لوح"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu connais le poids d’une plaque ? Ajoute le",
+   "ou": "app/seance/muscu.tsx:1633",
+   "trad": "هل تعرف وزن اللوح؟ أضفه"
+  },
+  {
+   "type": "phrase",
+   "fr": "Série {0} pas validée",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "المجموعة {0} غير مكتملة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Séries {0} pas validées",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "المجموعات {0} غير مكتملة"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute une série pour atteindre ton objectif.",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "أضف مجموعة لبلوغ هدفك."
+  },
+  {
+   "type": "phrase",
+   "fr": "PLAQUES",
+   "ou": "app/seance/muscu.tsx:1648",
+   "trad": "ألواح"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques",
+   "ou": "app/seance/muscu.tsx:1696",
+   "trad": "لوح"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétition",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}، {1} لـ {2} تكرار"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}، {1} لـ {2} تكرار"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaque",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} لوح"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} لوح"
+  },
+  {
+   "type": "phrase",
+   "fr": "Exercice validé",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:34",
+   "trad": "التمرين مكتمل"
+  },
+  {
+   "type": "phrase",
+   "fr": "VALIDÉ",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:43",
+   "trad": "مكتمل"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} série manquante",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "{0} مجموعة ناقصة"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "{0} مجموعة ناقصة"
+  },
+  {
+   "type": "phrase",
+   "fr": "1 plaque = {0} kg",
+   "ou": "lib/v2/seances/plaquesSerie.ts:63",
+   "trad": "لوح واحد = ⁦{0} kg⁩"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaque",
+   "ou": "lib/v2/seances/plaquesSerie.ts:58",
+   "trad": "لوح"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions§few",
+   "pluriel": "few",
+   "singulier": "{0}, {1} pour {2} répétition",
+   "aide": "Forme « few » du pluriel de « {0}, {1} pour {2} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0}، {1} لـ {2} تكرارات"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques§few",
+   "pluriel": "few",
+   "singulier": "{0} plaque",
+   "aide": "Forme « few » du pluriel de « {0} plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} ألواح"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes§few",
+   "pluriel": "few",
+   "singulier": "{0} série manquante",
+   "aide": "Forme « few » du pluriel de « {0} séries manquantes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} مجموعات ناقصة"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques§few",
+   "pluriel": "few",
+   "singulier": "plaque",
+   "aide": "Forme « few » du pluriel de « plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "ألواح"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions§many",
+   "pluriel": "many",
+   "singulier": "{0}, {1} pour {2} répétition",
+   "aide": "Forme « many » du pluriel de « {0}, {1} pour {2} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0}، {1} لـ {2} تكرارًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques§many",
+   "pluriel": "many",
+   "singulier": "{0} plaque",
+   "aide": "Forme « many » du pluriel de « {0} plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} لوحًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes§many",
+   "pluriel": "many",
+   "singulier": "{0} série manquante",
+   "aide": "Forme « many » du pluriel de « {0} séries manquantes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} مجموعة ناقصة"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques§many",
+   "pluriel": "many",
+   "singulier": "plaque",
+   "aide": "Forme « many » du pluriel de « plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "لوحًا"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions§two",
+   "pluriel": "two",
+   "singulier": "{0}, {1} pour {2} répétition",
+   "aide": "Forme « two » du pluriel de « {0}, {1} pour {2} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "{0}، {1} لـ {2} تكراران"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques§two",
+   "pluriel": "two",
+   "singulier": "{0} plaque",
+   "aide": "Forme « two » du pluriel de « {0} plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "{0} لوحان"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes§two",
+   "pluriel": "two",
+   "singulier": "{0} série manquante",
+   "aide": "Forme « two » du pluriel de « {0} séries manquantes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "{0} مجموعتان ناقصتان"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques§two",
+   "pluriel": "two",
+   "singulier": "plaque",
+   "aide": "Forme « two » du pluriel de « plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §two ».",
+   "trad": "لوحان"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions§zero",
+   "pluriel": "zero",
+   "singulier": "{0}, {1} pour {2} répétition",
+   "aide": "Forme « zero » du pluriel de « {0}, {1} pour {2} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "{0}، {1} لـ {2} تكرار"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques§zero",
+   "pluriel": "zero",
+   "singulier": "{0} plaque",
+   "aide": "Forme « zero » du pluriel de « {0} plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "{0} لوح"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes§zero",
+   "pluriel": "zero",
+   "singulier": "{0} série manquante",
+   "aide": "Forme « zero » du pluriel de « {0} séries manquantes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "{0} مجموعة ناقصة"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques§zero",
+   "pluriel": "zero",
+   "singulier": "plaque",
+   "aide": "Forme « zero » du pluriel de « plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §zero ».",
+   "trad": "لوح"
+  }
+ ]
+}

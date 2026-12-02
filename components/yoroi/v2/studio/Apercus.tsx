@@ -23,6 +23,7 @@ import { NOMS_ETAPES, ORDRE as ORDRE_NEUF } from '@/components/yoroi/v2/onboardi
 import { Chip, ChipWrap, KV, Note, SmallAction, StudioSection, SubTitle, useStudio } from './parts';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { traduire } from '@/lib/i18n/tr';
+import { EssaiAnimations } from './EssaiAnimations';
 
 type Router = ReturnType<typeof useRouter>;
 
@@ -106,6 +107,20 @@ export function Apercus() {
         </ChipWrap>
         <Note>{traduire("Une barre en bas te fait passer d’un écran à l’autre, la croix ferme. Aucune réponse, pesée ou achat n’est enregistré.")}</Note>
       </Card>
+
+      <EssaiAnimations />
+
+      {/* 23 novembre 2026 : les pages du parcours facon INRO restent visibles en apercu, meme avec l'onboarding de base */}
+      {ONBOARDING_NEUF_ACTIF ? null : (
+        <Card style={{ padding: 14, gap: 10 }}>
+          <Ink size={15} weight="extraBold">{traduire("Parcours façon INRO, en aperçu")}</Ink>
+          <ChipWrap>
+            {ORDRE_NEUF.map((e, i) => (
+              <Chip key={e} label={`${i + 1}. ${NOMS_ETAPES[e]}`} accessibilityLabel={traduire("Ouvrir l’écran {0}, {1}", i + 1, NOMS_ETAPES[e])} onPress={() => openOnboardingNeufPreview(router, e)} />
+            ))}
+          </ChipWrap>
+        </Card>
+      )}
 
       <Card style={{ padding: 14, gap: 10 }}>
         <Ink size={15} weight="extraBold">{traduire("Paywall, en aperçu sans achat")}</Ink>

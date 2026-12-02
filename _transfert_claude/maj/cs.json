@@ -1,0 +1,280 @@
+{
+ "langue": "cs",
+ "nom": "Čeština",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mode créateur : rien n’est relié ni enregistré.",
+   "ou": "app/onboarding.tsx:563",
+   "trad": "Režim tvůrce: nic se nepropojuje ani neukládá."
+  },
+  {
+   "type": "phrase",
+   "fr": "Claquettes à 10 secondes",
+   "ou": "app/timer.tsx:871",
+   "trad": "Tleskání 10 sekund před koncem"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du repos : ta série arrive",
+   "ou": "app/timer.tsx:889",
+   "trad": "Klap klap klap 10 s před koncem odpočinku: blíží se tvoje série"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque round et de chaque repos, comme à la salle",
+   "ou": "app/timer.tsx:913",
+   "trad": "Klap klap klap 10 s před koncem každého kola a každého odpočinku, jako v tělocvičně"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin des efforts et des repos de plus de 10 s",
+   "ou": "app/timer.tsx:936",
+   "trad": "Klap klap klap 10 s před koncem úseků zátěže a odpočinků delších než 10 s"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin de chaque minute",
+   "ou": "app/timer.tsx:951",
+   "trad": "Klap klap klap 10 s před koncem každé minuty"
+  },
+  {
+   "type": "phrase",
+   "fr": "Clac clac clac à 10 s de la fin du temps donné",
+   "ou": "app/timer.tsx:967",
+   "trad": "Klap klap klap 10 s před koncem nastaveného času"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ferme puis rouvre YOROI",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Zavři a znovu otevři YOROI"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour afficher l'app dans le sens de lecture de ta langue, ferme YOROI puis rouvre la.",
+   "ou": "app/_layout.tsx:158",
+   "trad": "Aby se aplikace zobrazila ve směru čtení tvého jazyka, zavři YOROI a znovu ji otevři."
+  },
+  {
+   "type": "phrase",
+   "fr": "Première fois en plaques sur cet exercice. Ce que tu fais aujourd’hui devient ta référence.",
+   "ou": "app/seance/muscu.tsx:1476",
+   "trad": "Poprvé počítáš tento cvik v destičkách. Co dnes uděláš, bude tvoje měřítko."
+  },
+  {
+   "type": "phrase",
+   "fr": "Charge en",
+   "ou": "app/seance/muscu.tsx:1603",
+   "trad": "Zátěž v"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en plaques de la pile",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Počítat v destičkách ze sloupce závaží"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en livres",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Počítat v librách"
+  },
+  {
+   "type": "phrase",
+   "fr": "Compter en kilos",
+   "ou": "app/seance/muscu.tsx:1613",
+   "trad": "Počítat v kilogramech"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plaques",
+   "ou": "app/seance/muscu.tsx:1616",
+   "trad": "Destičky"
+  },
+  {
+   "type": "phrase",
+   "fr": "Poids d’une plaque",
+   "ou": "app/seance/muscu.tsx:1626",
+   "trad": "Hmotnost destičky"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séries comptent aussi en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Tvoje série se počítají i v kilogramech."
+  },
+  {
+   "type": "phrase",
+   "fr": "Facultatif. Sans lui, rien ne compte en kilos.",
+   "ou": "app/seance/muscu.tsx:1627",
+   "trad": "Nepovinné. Bez něj se nic nepočítá v kilogramech."
+  },
+  {
+   "type": "phrase",
+   "fr": "kilos par plaque",
+   "ou": "app/seance/muscu.tsx:1629",
+   "trad": "kilogramů na destičku"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu connais le poids d’une plaque ? Ajoute le",
+   "ou": "app/seance/muscu.tsx:1633",
+   "trad": "Znáš hmotnost destičky? Přidej ji"
+  },
+  {
+   "type": "phrase",
+   "fr": "Série {0} pas validée",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Série {0} nesplněna"
+  },
+  {
+   "type": "phrase",
+   "fr": "Séries {0} pas validées",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Série {0} nesplněny"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute une série pour atteindre ton objectif.",
+   "ou": "app/seance/muscu.tsx:1642",
+   "trad": "Přidej sérii a dosáhni svého cíle."
+  },
+  {
+   "type": "phrase",
+   "fr": "PLAQUES",
+   "ou": "app/seance/muscu.tsx:1648",
+   "trad": "DESTIČKY"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques",
+   "ou": "app/seance/muscu.tsx:1696",
+   "trad": "destiček"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétition",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} na {2} opakování"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0}, {1} na {2} opakování"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaque",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} destička"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques",
+   "ou": "app/seance/fin.tsx:251",
+   "trad": "{0} destiček"
+  },
+  {
+   "type": "phrase",
+   "fr": "Exercice validé",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:34",
+   "trad": "Cvik splněn"
+  },
+  {
+   "type": "phrase",
+   "fr": "VALIDÉ",
+   "ou": "components/yoroi/v2/seance/EtatExercice.tsx:43",
+   "trad": "SPLNĚNO"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} série manquante",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "{0} chybějící série"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes",
+   "ou": "lib/v2/seances/etatExo.ts:45",
+   "trad": "{0} chybějících sérií"
+  },
+  {
+   "type": "phrase",
+   "fr": "1 plaque = {0} kg",
+   "ou": "lib/v2/seances/plaquesSerie.ts:63",
+   "trad": "1 destička = {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaque",
+   "ou": "lib/v2/seances/plaquesSerie.ts:58",
+   "trad": "destička"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions§few",
+   "pluriel": "few",
+   "singulier": "{0}, {1} pour {2} répétition",
+   "aide": "Forme « few » du pluriel de « {0}, {1} pour {2} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0}, {1} na {2} opakování"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques§few",
+   "pluriel": "few",
+   "singulier": "{0} plaque",
+   "aide": "Forme « few » du pluriel de « {0} plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} destičky"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes§few",
+   "pluriel": "few",
+   "singulier": "{0} série manquante",
+   "aide": "Forme « few » du pluriel de « {0} séries manquantes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} chybějící série"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques§few",
+   "pluriel": "few",
+   "singulier": "plaque",
+   "aide": "Forme « few » du pluriel de « plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "destičky"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} pour {2} répétitions§many",
+   "pluriel": "many",
+   "singulier": "{0}, {1} pour {2} répétition",
+   "aide": "Forme « many » du pluriel de « {0}, {1} pour {2} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0}, {1} na {2} opakování"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} plaques§many",
+   "pluriel": "many",
+   "singulier": "{0} plaque",
+   "aide": "Forme « many » du pluriel de « {0} plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} destičky"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séries manquantes§many",
+   "pluriel": "many",
+   "singulier": "{0} série manquante",
+   "aide": "Forme « many » du pluriel de « {0} séries manquantes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} chybějící série"
+  },
+  {
+   "type": "phrase",
+   "fr": "plaques§many",
+   "pluriel": "many",
+   "singulier": "plaque",
+   "aide": "Forme « many » du pluriel de « plaques » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "destičky"
+  }
+ ]
+}

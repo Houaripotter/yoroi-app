@@ -1,0 +1,6562 @@
+[
+{
+"f": "app/(tabs)/index.tsx",
+"line": 464,
+"kind": "str",
+"ctx": "bloc",
+"text": "poids7",
+"cat": "ecrans"
+},
+{
+"f": "app/(tabs)/progres.tsx",
+"line": 345,
+"kind": "str",
+"ctx": "cle",
+"text": "corps-historique",
+"cat": "ecrans"
+},
+{
+"f": "app/(tabs)/progres.tsx",
+"line": 345,
+"kind": "str",
+"ctx": "bloc",
+"text": "historique",
+"cat": "ecrans"
+},
+{
+"f": "app/(tabs)/progres.tsx",
+"line": 722,
+"kind": "str",
+"ctx": "sticker",
+"text": "objectifs",
+"cat": "ecrans"
+},
+{
+"f": "app/(tabs)/seances.tsx",
+"line": 535,
+"kind": "tpl",
+"ctx": "traduirePluriel",
+"text": "de {x}",
+"cat": "ecrans"
+},
+{
+"f": "app/ajouter.tsx",
+"line": 128,
+"kind": "str",
+"ctx": "registerTourScroller",
+"text": "ajouter",
+"cat": "ecrans"
+},
+{
+"f": "app/balance-photo.tsx",
+"line": 388,
+"kind": "str",
+"ctx": "traduire",
+"text": "Consigne copiée. Le partage n’est pas disponible : dans ton IA, ajoute tes photos depuis ta galerie, de la plus ancienne à la plus récente, puis colle la consig",
+"cat": "ecrans"
+},
+{
+"f": "app/balance-photo.tsx",
+"line": 391,
+"kind": "str",
+"ctx": "traduire",
+"text": "Consigne copiée. Le document n’a pas pu être préparé : dans ton IA, ajoute tes photos depuis ta galerie, de la plus ancienne à la plus récente, puis colle la co",
+"cat": "ecrans"
+},
+{
+"f": "app/balance-photo.tsx",
+"line": 492,
+"kind": "str",
+"ctx": "traduire",
+"text": "Il manque ton poids : il n’est pas sur les photos et aucune pesée n’est notée ce jour. Écris ton poids dans la ligne Poids, ou décoche les valeurs de la balance",
+"cat": "ecrans"
+},
+{
+"f": "app/balance-photo.tsx",
+"line": 1373,
+"kind": "str",
+"ctx": "traduire",
+"text": "Une valeur déjà notée n’est jamais écrasée, sauf si tu coches Remplacer. Source notée : Balance (photo). Les balances à impédance donnent une estimation : compa",
+"cat": "ecrans"
+},
+{
+"f": "app/calculators.tsx",
+"line": 326,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ces pourcentages sont un repère courant, pas une recommandation officielle. Pour les protéines, vise plutôt 1,4 à 2 g par kilo et par jour, selon la source plus",
+"cat": "ecrans"
+},
+{
+"f": "app/calculators.tsx",
+"line": 340,
+"kind": "str",
+"ctx": "traduire",
+"text": "Repère simple et courant, pas une recommandation officielle. Adapte ce repère à ta transpiration et à la chaleur. Pendant l’effort, évite de perdre plus de 2 % ",
+"cat": "ecrans"
+},
+{
+"f": "app/coach-depart.tsx",
+"line": 108,
+"kind": "str",
+"ctx": "",
+"text": "objectifs",
+"cat": "ecrans"
+},
+{
+"f": "app/coach-depart.tsx",
+"line": 239,
+"kind": "str",
+"ctx": "(['experience', 'objectifs', 'jours', 'temps', 'lieu', 'douleur', 'sport', 'resultat'] as Etape[]).filter",
+"text": "objectifs",
+"cat": "ecrans"
+},
+{
+"f": "app/coach-depart.tsx",
+"line": 587,
+"kind": "str",
+"ctx": "suivante",
+"text": "objectifs",
+"cat": "ecrans"
+},
+{
+"f": "app/competition-camp.tsx",
+"line": 214,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ce plan suit une périodisation classique. Adapte ce plan à tes sensations et aux conseils de ton coach, et regarde ta récupération du jour pour ajuster la charg",
+"cat": "ecrans"
+},
+{
+"f": "app/competition-detail.tsx",
+"line": 184,
+"kind": "tpl",
+"ctx": "[SPORT_LABELS[comp.sport] ?? comp.sport, comp.type_evenement, extra.ceinture ? `ceinture ${beltLabel(extra.ceinture).toLowerCase()}` : ''].filter",
+"text": "ceinture {x}",
+"cat": "ecrans"
+},
+{
+"f": "app/creator-mode.tsx",
+"line": 99,
+"kind": "str",
+"ctx": "sticker",
+"text": "abonnement",
+"cat": "ecrans"
+},
+{
+"f": "app/creator-mode.tsx",
+"line": 134,
+"kind": "str",
+"ctx": "paywall",
+"text": "abonnement",
+"cat": "ecrans"
+},
+{
+"f": "app/creator-mode.tsx",
+"line": 135,
+"kind": "str",
+"ctx": "premium",
+"text": "abonnement",
+"cat": "ecrans"
+},
+{
+"f": "app/creator-mode.tsx",
+"line": 281,
+"kind": "str",
+"ctx": "traduire",
+"text": "La saison revient à la date du jour, l’horloge à l’heure réelle, et les captures, la vue gratuite et les variantes du paywall sont coupées. Tes données ne bouge",
+"cat": "ecrans"
+},
+{
+"f": "app/dojo/rangs.tsx",
+"line": 213,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ton XP ne baisse jamais. Supprimer une séance ne retire rien. Une séance notée plus de 7 jours après sa date ne rapporte pas d’XP (30 jours pour l’app Santé de ",
+"cat": "ecrans"
+},
+{
+"f": "app/dojo/sceaux.tsx",
+"line": 63,
+"kind": "tpl",
+"ctx": "traduire",
+"text": ", le {x}",
+"cat": "ecrans"
+},
+{
+"f": "app/fasting.tsx",
+"line": 78,
+"kind": "str",
+"ctx": "traduire",
+"text": "Consulte un médecin avant de jeûner si tu as un problème de santé, un traitement, un diabète, si tu es enceinte ou si tu allaites. Arrête si tu as des vertiges,",
+"cat": "ecrans"
+},
+{
+"f": "app/forme-matin.tsx",
+"line": 126,
+"kind": "str",
+"ctx": "traduire",
+"text": "Score de forme : tes 5 réponses ramenées sur 100, plus haut = mieux. Indice de Hooper : la somme du sommeil, de la fatigue, du stress et des courbatures, de 4 à",
+"cat": "ecrans"
+},
+{
+"f": "app/health-connect.tsx",
+"line": 243,
+"kind": "str",
+"ctx": "traduire",
+"text": "Health Connect n'a renvoyé aucune séance. Cause la plus fréquente : l'accès Exercice n'est pas autorisé pour YOROI. Ouvre Health Connect, Autorisations des appl",
+"cat": "ecrans"
+},
+{
+"f": "app/health-connect.tsx",
+"line": 244,
+"kind": "str",
+"ctx": "traduire",
+"text": "{0} n'a renvoyé aucune séance. Cause la plus fréquente : l'accès Entraînements n'est pas activé pour YOROI. Va dans Réglages, Santé, Accès aux données et appare",
+"cat": "ecrans"
+},
+{
+"f": "app/heart-zones-settings.tsx",
+"line": 547,
+"kind": "str",
+"ctx": "traduire",
+"text": "App Watch de ton iPhone, onglet Ma montre, Exercice, Zones de fréquence cardiaque. En automatique, Apple y affiche aussi la FC max et la FC au repos qu’il utili",
+"cat": "ecrans"
+},
+{
+"f": "app/heart-zones-settings.tsx",
+"line": 552,
+"kind": "str",
+"ctx": "traduire",
+"text": "Garmin Connect : Appareils Garmin, ton appareil, Paramètres utilisateur, Zones de fréquence cardiaque. Samsung Health : Exercice, une activité, Paramètres, Zone",
+"cat": "ecrans"
+},
+{
+"f": "app/injury-detail.tsx",
+"line": 225,
+"kind": "tpl",
+"ctx": "cancelSlot",
+"text": "Blessure: {x}",
+"cat": "ecrans"
+},
+{
+"f": "app/injury-detail.tsx",
+"line": 438,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ta douleur est à {0} sur 10 : tu restes à l’étape {1} tant qu’elle ne baisse pas. Note ta douleur chaque jour ; si elle ne baisse pas, demande l’avis d’un profe",
+"cat": "ecrans"
+},
+{
+"f": "app/photos.tsx",
+"line": 368,
+"kind": "str",
+"ctx": "traduire",
+"text": "Une photo par mois suffit. Même lumière, même tenue, même cadrage : face, profil et dos. La prochaine fois, la caméra te montre ta dernière photo en transparenc",
+"cat": "ecrans"
+},
+{
+"f": "app/plis.tsx",
+"line": 85,
+"kind": "str",
+"ctx": "traduire",
+"text": "Calcul : densité du corps par les équations de Jackson et Pollock (somme des plis, son carré et ton âge), puis % de graisse = 495 ÷ densité − 450 (Siri). Source",
+"cat": "ecrans"
+},
+{
+"f": "app/privacy-data.tsx",
+"line": 236,
+"kind": "str",
+"ctx": "traduire",
+"text": "Seulement ce que tu choisis : Apple Santé ou Health Connect si tu l’autorises, ta sauvegarde si tu choisis un dossier cloud, tes exports et tes partages. Quand ",
+"cat": "ecrans"
+},
+{
+"f": "app/profile.tsx",
+"line": 520,
+"kind": "str",
+"ctx": "sticker",
+"text": "objectifs",
+"cat": "ecrans"
+},
+{
+"f": "app/programmes/[id].tsx",
+"line": 575,
+"kind": "str",
+"ctx": "traduire",
+"text": "Si tu as un problème de santé, une douleur ou une blessure, demande l’avis d’un médecin avant de commencer. Le questionnaire PAR Q+ t’aide à savoir si c’est néc",
+"cat": "ecrans"
+},
+{
+"f": "app/programmes/[id].tsx",
+"line": 1022,
+"kind": "str",
+"ctx": "traduire",
+"text": "Si tu as un problème de santé, une douleur ou une blessure, demande l’avis d’un médecin avant de commencer. Le questionnaire PAR Q+ t’aide à savoir si c’est néc",
+"cat": "ecrans"
+},
+{
+"f": "app/programmes/index.tsx",
+"line": 217,
+"kind": "str",
+"ctx": "illus.img",
+"text": "objectifs",
+"cat": "ecrans"
+},
+{
+"f": "app/programmes/zones.tsx",
+"line": 405,
+"kind": "str",
+"ctx": "traduire",
+"text": "Chez la plupart des débutants, le muscle commence déjà à grossir, même si ça ne se voit pas encore : une étude l’a mesuré à l’échographie après 20 jours, à 3 sé",
+"cat": "ecrans"
+},
+{
+"f": "app/quick-log.tsx",
+"line": 303,
+"kind": "tpl",
+"ctx": "src",
+"text": "exercice:{x}",
+"cat": "ecrans"
+},
+{
+"f": "app/quick-log.tsx",
+"line": 507,
+"kind": "str",
+"ctx": "traduire",
+"text": "Je comprends le sport, le jour, l’heure, la durée, ton ressenti, les rounds avec tes partenaires, les finitions, les techniques apprises, ton grade, la distance",
+"cat": "ecrans"
+},
+{
+"f": "app/quick-log.tsx",
+"line": 904,
+"kind": "tpl",
+"ctx": "[ex.load ? CHARGE_LABEL[ex.load] : '', ex.missing?.length ? `à compléter : ${ex.missing.map((m) => (m === 'sets' ? 'séries' : m === 'reps' ? 'répétitions' : 'charge')).join(', ')}` : ''].filter",
+"text": "à compléter : {x}",
+"cat": "ecrans"
+},
+{
+"f": "app/sante/montre.tsx",
+"line": 309,
+"kind": "str",
+"ctx": "traduire",
+"text": "À la connexion, {0} demande {1}. Les {2} mesures avancées (marche, alertes du cœur, sons, autres sports, nutriments) ne sont demandées que si tu touches le bout",
+"cat": "ecrans"
+},
+{
+"f": "app/seance/muscu.tsx",
+"line": 1978,
+"kind": "str",
+"ctx": "quoi",
+"text": "ajouter",
+"cat": "ecrans"
+},
+{
+"f": "app/seance/muscu.tsx",
+"line": 1980,
+"kind": "str",
+"ctx": "quoi",
+"text": "valider",
+"cat": "ecrans"
+},
+{
+"f": "app/seance/muscu.tsx",
+"line": 1983,
+"kind": "str",
+"ctx": "quoi",
+"text": "terminer",
+"cat": "ecrans"
+},
+{
+"f": "app/settings/aide.tsx",
+"line": 47,
+"kind": "str",
+"ctx": "sticker",
+"text": "partager",
+"cat": "ecrans"
+},
+{
+"f": "app/settings/copies-securite.tsx",
+"line": 80,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ce qui manque sur ce téléphone est ajouté. Rien n’est effacé, rien n’est remplacé, et ce qui est déjà là n’est pas recopié deux fois. Ce que tu as supprimé depu",
+"cat": "ecrans"
+},
+{
+"f": "app/settings/donnees.tsx",
+"line": 279,
+"kind": "str",
+"ctx": "sticker",
+"text": "partager",
+"cat": "ecrans"
+},
+{
+"f": "app/settings/index.tsx",
+"line": 270,
+"kind": "str",
+"ctx": "sticker",
+"text": "objectifs",
+"cat": "ecrans"
+},
+{
+"f": "app/settings/index.tsx",
+"line": 291,
+"kind": "str",
+"ctx": "sticker",
+"text": "abonnement",
+"cat": "ecrans"
+},
+{
+"f": "app/sparring-partners.tsx",
+"line": 287,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "Ceinture {x}",
+"cat": "ecrans"
+},
+{
+"f": "app/terms.tsx",
+"line": 61,
+"kind": "str",
+"ctx": "traduire",
+"text": "Les courbes, prédictions, plans de coupe et calculs de calories sont des estimations. Avant un régime, une coupe de poids ou un effort intense, demande l’avis d",
+"cat": "ecrans"
+},
+{
+"f": "app/terms.tsx",
+"line": 79,
+"kind": "str",
+"ctx": "traduire",
+"text": "La version gratuite a quelques limites, toujours annoncées à l’endroit concerné : tes courbes sur {0} mois au plus, un nombre limité de compétitions à venir et ",
+"cat": "ecrans"
+},
+{
+"f": "app/terms.tsx",
+"line": 80,
+"kind": "str",
+"ctx": "traduire",
+"text": "YOROI Premium est un abonnement facultatif qui ajoute des fonctions. Le prix, la durée et un éventuel essai gratuit sont affichés dans l’app avant l’achat, tels",
+"cat": "ecrans"
+},
+{
+"f": "app/transformation.tsx",
+"line": 276,
+"kind": "str",
+"ctx": "traduire",
+"text": "Les lignes t’aident à mettre épaules, nombril et hanches à la même hauteur. Touche deux fois pour revenir. « Aligner pareil » donne le même cadrage à la photo a",
+"cat": "ecrans"
+},
+{
+"f": "app/transformation.tsx",
+"line": 276,
+"kind": "str",
+"ctx": "traduire",
+"text": "Les lignes t’aident à mettre épaules, nombril et hanches à la même hauteur. Touche deux fois pour revenir. « Aligner pareil » donne le même cadrage à la photo a",
+"cat": "ecrans"
+},
+{
+"f": "app/transformation.tsx",
+"line": 301,
+"kind": "tpl",
+"ctx": "traduire",
+"text": ", {x} jours",
+"cat": "ecrans"
+},
+{
+"f": "app/weight-predictions.tsx",
+"line": 104,
+"kind": "str",
+"ctx": "traduire",
+"text": "Estimation à partir de tes {0} pesées des {1} dernières semaines, pas une promesse. La fourchette s’élargit avec le temps : plus on regarde loin, moins c’est sû",
+"cat": "ecrans"
+},
+{
+"f": "app/weight-predictions.tsx",
+"line": 111,
+"kind": "str",
+"ctx": "traduire",
+"text": "À ton rythme actuel : la pente de tes pesées des 4 dernières semaines, mesurée pour qu’une pesée bizarre (sel, eau, balance) ne la tire pas. Vers ton cap, la pe",
+"cat": "ecrans"
+},
+{
+"f": "components/BackupFaqAccordion.tsx",
+"line": 27,
+"kind": "str",
+"ctx": "traduire",
+"text": "Elle protège toutes tes données (pesées, séances, photos, partenaires, records…) en cas de casse/perte/changement de téléphone. Tu peux tout retrouver à l'ident",
+"cat": "composants"
+},
+{
+"f": "components/BackupFaqAccordion.tsx",
+"line": 31,
+"kind": "str",
+"ctx": "traduire",
+"text": "Yoroi crée un backup silencieux chaque jour à l'ouverture de l'app (si ça fait plus de 24h depuis le dernier). Si tu as configuré iCloud/Google Drive, il est au",
+"cat": "composants"
+},
+{
+"f": "components/BackupFaqAccordion.tsx",
+"line": 35,
+"kind": "str",
+"ctx": "traduire",
+"text": "• Localement sur ton téléphone (10 derniers gardés) • Dans ton iCloud Drive ou Google Drive si configuré • Jamais sur des serveurs externes, tes données restent",
+"cat": "composants"
+},
+{
+"f": "components/BackupFaqAccordion.tsx",
+"line": 39,
+"kind": "str",
+"ctx": "traduire",
+"text": "Oui, toutes les photos (profil, clubs, transformation, sparring partners, avatars custom…) sont converties en base64 et incluses dans le fichier JSON. Tu retrou",
+"cat": "composants"
+},
+{
+"f": "components/BackupFaqAccordion.tsx",
+"line": 43,
+"kind": "str",
+"ctx": "traduire",
+"text": "Oui. Quand les 2 devices sont proches (même WiFi ou Bluetooth), la sync est instantanée (peerSync). Sinon, via iCloud : le prochain device qui ouvre l'app voit ",
+"cat": "composants"
+},
+{
+"f": "components/BackupFaqAccordion.tsx",
+"line": 47,
+"kind": "str",
+"ctx": "traduire",
+"text": "Va dans « Mes sauvegardes » → « Migrer vers un autre appareil ». Crée un backup léger (sans photos, ~300 KB), envoie le fichier par email ou WhatsApp, tu l’ouvr",
+"cat": "composants"
+},
+{
+"f": "components/BackupFaqAccordion.tsx",
+"line": 51,
+"kind": "str",
+"ctx": "traduire",
+"text": "Option pour protéger tes backups avec un mot de passe. Personne ne peut lire le fichier sans ce mot de passe, même s'il fuite. Utile si tu stockes tes backups s",
+"cat": "composants"
+},
+{
+"f": "components/BackupFaqAccordion.tsx",
+"line": 59,
+"kind": "str",
+"ctx": "traduire",
+"text": "Oui, automatiquement. Dès qu'une donnée change (pesée, séance, objectif), la montre reçoit la mise à jour en quelques secondes. Streak, stats du mois, dernière ",
+"cat": "composants"
+},
+{
+"f": "components/BackupFaqAccordion.tsx",
+"line": 63,
+"kind": "str",
+"ctx": "traduire",
+"text": "Utilise « Tester un backup (dry run) ». L'app vérifie qu'un fichier est valide SANS modifier tes données actuelles. Tu peux le faire à tout moment pour être ras",
+"cat": "composants"
+},
+{
+"f": "components/BackupStatusHeader.tsx",
+"line": 140,
+"kind": "str",
+"ctx": "sticker",
+"text": "partager",
+"cat": "composants"
+},
+{
+"f": "components/CrossPlatformMigration.tsx",
+"line": 36,
+"kind": "str",
+"ctx": "traduire",
+"text": "Un écran de partage s'ouvre. Choisis comment envoyer : • Email (à ton adresse) • WhatsApp (à ton numéro) • Google Drive / iCloud Drive • AirDrop (entre iPhone e",
+"cat": "composants"
+},
+{
+"f": "components/RatingPopup.tsx",
+"line": 227,
+"kind": "str",
+"ctx": "traduire",
+"text": "Pardon de t'interrompre... Je sais que ton temps est precieux. Mais si Yoroi t'aide dans ta progression, une petite note sur le Store m'aiderait enormement a fa",
+"cat": "composants"
+},
+{
+"f": "components/SafetyBackupRestoreButton.tsx",
+"line": 50,
+"kind": "str",
+"ctx": "traduire",
+"text": "Tu vas revenir à l'état de tes données avant la dernière action risquée ({0}, {1}). Les modifications faites depuis seront remplacées. Une nouvelle sauvegarde d",
+"cat": "composants"
+},
+{
+"f": "components/VictoryShareModal.tsx",
+"line": 435,
+"kind": "str",
+"ctx": "sticker",
+"text": "objectifs",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "components/VictoryShareModal.tsx",
+"line": 798,
+"kind": "str",
+"ctx": "sticker",
+"text": "partager",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "components/social-cards/DuelCard.tsx",
+"line": 68,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "Ceinture {x}",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "components/social-cards/UniversalShareCard.tsx",
+"line": 443,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "SUR {x}",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "components/social-cards/YearCounterCard.tsx",
+"line": 131,
+"kind": "str",
+"ctx": "sticker",
+"text": "objectifs",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "components/yoroi/v2/accueil/BlocsGrandEcran.tsx",
+"line": 345,
+"kind": "str",
+"ctx": "sorte",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/BlocsGrandEcran.tsx",
+"line": 356,
+"kind": "str",
+"ctx": "sticker",
+"text": "partager",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/CartePoids.tsx",
+"line": 746,
+"kind": "tpl",
+"ctx": "traduire",
+"text": ", date du cap le {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/CartePoids.tsx",
+"line": 828,
+"kind": "tpl",
+"ctx": "traduire",
+"text": ", date du cap le {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/Conseil.tsx",
+"line": 35,
+"kind": "str",
+"ctx": "target",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/Grille.tsx",
+"line": 705,
+"kind": "tpl",
+"ctx": "traduire",
+"text": ", {x} {x} au total",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/Personnaliser.tsx",
+"line": 345,
+"kind": "str",
+"ctx": "cartes",
+"text": "partager",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/Propositions.tsx",
+"line": 469,
+"kind": "tpl",
+"ctx": "cle",
+"text": "mini:sommeil:{x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/Raccourcis.tsx",
+"line": 77,
+"kind": "str",
+"ctx": "sticker",
+"text": "partager",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/Raccourcis.tsx",
+"line": 78,
+"kind": "str",
+"ctx": "sticker",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/accueil/Today.tsx",
+"line": 41,
+"kind": "tpl",
+"ctx": "[n > 0 ? `${n} exercice${n > 1 ? 's' : ''}` : null, dur > 0 ? `environ ${formatDuration(dur)}` : null].filter",
+"text": "{x} exercice{x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/carnet/ui.tsx",
+"line": 277,
+"kind": "str",
+"ctx": "traduireSens",
+"text": "résultat",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/cartes/Bibliotheque.tsx",
+"line": 262,
+"kind": "str",
+"ctx": "sticker",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/cartes/Bibliotheque.tsx",
+"line": 262,
+"kind": "str",
+"ctx": "r",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/cartes/moteur/CarteMoteur.tsx",
+"line": 519,
+"kind": "tpl",
+"ctx": "or",
+"text": "{x}an",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/charts/CourbePoids.tsx",
+"line": 1020,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "le {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/combat/partner/PartnerDetail.tsx",
+"line": 221,
+"kind": "tpl",
+"ctx": "content",
+"text": "Objectif atteint : {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/combat/partner/PartnerDetail.tsx",
+"line": 272,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "Ceinture {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/competition/CompetitionForm.tsx",
+"line": 102,
+"kind": "str",
+"ctx": "traduire",
+"text": "Les catégories de poids du JJB gardent leurs noms portugais, de Galo, la plus légère, à Pesadíssimo, sans limite. Choisis celle dont le maximum couvre ton poids",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/corps/CompositionDetaillee.tsx",
+"line": 41,
+"kind": "str",
+"ctx": "poids_ideal_kg",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/corps/IndicesCorps.tsx",
+"line": 98,
+"kind": "str",
+"ctx": "traduire",
+"text": "Calcul : tour de taille en cm divisé par ta taille en cm. Sources : Ashwell, Gunn et Gibson, Obesity Reviews 2012 (méta-analyse) ; NICE, guide sur l’obésité CG1",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/corps/IndicesCorps.tsx",
+"line": 117,
+"kind": "str",
+"ctx": "traduire",
+"text": "Calcul : masse maigre en kg divisée par ta taille en mètres au carré. Version normalisée : FFMI + 6,1 × (1,8 − ta taille en m). Source : Kouri, Pope, Katz et Ol",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/corps/SuiviCorps.tsx",
+"line": 41,
+"kind": "str",
+"ctx": "sticker",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/dojo/VisiteDojo.tsx",
+"line": 40,
+"kind": "str",
+"ctx": "traduire",
+"text": "Choisis combien de séances tu veux faire par semaine. Chaque semaine réussie rapporte des points. Tu en rates une ? Un joker te sauve. Blessé ou malade ? Mets t",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/notifications/RappelsDiscipline.tsx",
+"line": 159,
+"kind": "str",
+"ctx": "traduire",
+"text": "Les notifications de YOROI sont coupées sur ton téléphone. Pour recevoir tes rappels, autorise les notifications dans Réglages{0}: tu pourras revenir ici ensuit",
+"cat": "notifications"
+},
+{
+"f": "components/yoroi/v2/nuit/BarresMinMax.tsx",
+"line": 53,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "{x} à {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/nutrition/WeightCutHub.tsx",
+"line": 639,
+"kind": "str",
+"ctx": "traduire",
+"text": "Cette coupe dépasse les limites de sécurité recommandées. Risques : déshydratation sévère, troubles cardiaques, baisse de performance. Consulte absolument un mé",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/onboarding/ApercuProgres.tsx",
+"line": 225,
+"kind": "str",
+"ctx": "",
+"text": "tout",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/onboarding/PlanSport.tsx",
+"line": 61,
+"kind": "str",
+"ctx": "",
+"text": "tout",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/onboarding/PlanSport.tsx",
+"line": 76,
+"kind": "str",
+"ctx": "traduirePluriel",
+"text": "{0} séance, ce peut être une marche ou un tabata. Pour le gras perdu, cardio tranquille et fractionné font **à peu près pareil** : le fractionné fait surtout **",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/onboarding/PlanSport.tsx",
+"line": 76,
+"kind": "str",
+"ctx": "traduirePluriel",
+"text": "{0} séances, ce peut être des marches ou des tabata. Pour le gras perdu, cardio tranquille et fractionné font **à peu près pareil** : le fractionné fait surtout",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/onboarding/PlanSport.tsx",
+"line": 101,
+"kind": "str",
+"ctx": "traduire",
+"text": "Repère : **150 à 250 minutes** de sport par semaine pour une perte modeste, **plus de 250** pour une perte nette. Et le sport aide beaucoup à **ne pas reprendre",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/onboarding/PlanSport.tsx",
+"line": 122,
+"kind": "str",
+"ctx": "traduire",
+"text": "Sport seul : environ 2 kg en moyenne. Alimentation seule : le plus gros effet sur la balance. Alimentation et sport : 5 à 6 kg de plus que le sport seul. Sport,",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/onboarding/PlanSport.tsx",
+"line": 139,
+"kind": "str",
+"ctx": "traduire",
+"text": "Les trois premières longueurs sont indicatives, d’après les moyennes des études. La dernière n’est pas un chiffre : YOROI ne promet pas de kilos, il t’aide à te",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/ornements/images.ts",
+"line": 68,
+"kind": "str",
+"ctx": "illustration",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/pesee/CompositionSection.tsx",
+"line": 133,
+"kind": "str",
+"ctx": "traduire",
+"text": "{0} reçoit de ta balance le poids, la masse grasse et la masse maigre. La masse musculaire, l’eau, l’os et la graisse viscérale n’y passent pas : recopie ces me",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/pesee/CompositionSection.tsx",
+"line": 133,
+"kind": "str",
+"ctx": "traduire",
+"text": "{0} reçoit de ta balance le poids, la masse grasse et la masse maigre. La masse musculaire, l’eau, l’os et la graisse viscérale n’y passent pas : recopie ces me",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/premium/ApercuMur.tsx",
+"line": 44,
+"kind": "str",
+"ctx": "objectifs_dates",
+"text": "objectifs",
+"cat": "paywall_premium"
+},
+{
+"f": "components/yoroi/v2/premium/ApercuMur.tsx",
+"line": 97,
+"kind": "str",
+"ctx": "stickers",
+"text": "partager",
+"cat": "paywall_premium"
+},
+{
+"f": "components/yoroi/v2/premium/Paywall.tsx",
+"line": 708,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le paiement est débité sur ton compte {0} {1}. L’abonnement se renouvelle automatiquement au même prix, sauf résiliation au moins 24 heures avant la fin de la p",
+"cat": "paywall_premium"
+},
+{
+"f": "components/yoroi/v2/premium/PlanA.tsx",
+"line": 110,
+"kind": "str",
+"ctx": "target",
+"text": "objectifs",
+"cat": "paywall_premium"
+},
+{
+"f": "components/yoroi/v2/premium/TonPlan.tsx",
+"line": 21,
+"kind": "str",
+"ctx": "target",
+"text": "objectifs",
+"cat": "paywall_premium"
+},
+{
+"f": "components/yoroi/v2/programmes/Habillage.tsx",
+"line": 274,
+"kind": "str",
+"ctx": "illus.img",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/programmes/TesJours.tsx",
+"line": 494,
+"kind": "str",
+"ctx": "illustration",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/programmes/stickersGuides.ts",
+"line": 15,
+"kind": "str",
+"ctx": "prendre-du-poids",
+"text": "prendre-du-poids",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/programmes/stickersGuides.ts",
+"line": 18,
+"kind": "str",
+"ctx": "voir-resultats",
+"text": "voir-resultats",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/programmes/stickersIcones.ts",
+"line": 16,
+"kind": "str",
+"ctx": "target",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/progres/Biomarkers.tsx",
+"line": 212,
+"kind": "str",
+"ctx": "traduire",
+"text": "Statut affiché seulement quand un repère reconnu existe : OMS pour l’IMC, Gallagher 2000 selon ton sexe et ton âge pour la masse grasse, Tanita pour l’eau et la",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/progres/CorpsSection.tsx",
+"line": 426,
+"kind": "str",
+"ctx": "voir",
+"text": "historique",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/progres/CourbePrevision.tsx",
+"line": 113,
+"kind": "tpl",
+"ctx": "traduire",
+"text": ". Ta ligne arrive à {x} au torii, le {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/progres/explain.ts",
+"line": 70,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le maximum estimé est la charge que tu pourrais soulever une seule fois. YOROI le calcule par la formule d’Epley à partir de ta meilleure série du jour, sans qu",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/reglages/MesureConfidentialite.tsx",
+"line": 39,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ce qui ne part jamais : ton poids, tes mensurations, tes calories, ta fréquence cardiaque, tes séances en détail, tes données Apple Santé ou Health Connect, ce ",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/sante/Bridge.tsx",
+"line": 52,
+"kind": "str",
+"ctx": "traduire",
+"text": "YOROI ne se branche pas directement sur ta montre : chaque marque envoie ses mesures à Health Connect, et YOROI les lit là. Fitbit, Garmin, Samsung et Withings ",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/sante/Bridge.tsx",
+"line": 53,
+"kind": "str",
+"ctx": "traduire",
+"text": "YOROI ne se branche pas directement sur ta montre : chaque marque envoie ses mesures à l’app Santé de ton téléphone, et YOROI les lit là. Apple Watch, Garmin, W",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/sante/Hub.tsx",
+"line": 279,
+"kind": "str",
+"ctx": "traduire",
+"text": "Facultatif : marche et équilibre, alertes du cœur, ECG, respiration, sons et UV, autres sports, glycémie, humeur, vitamines et minéraux. Rien ne sert au suivi d",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/seances/EnTeteSeance.tsx",
+"line": 229,
+"kind": "str",
+"ctx": "illus.img",
+"text": "partager",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/seances/PlanClubs.tsx",
+"line": 130,
+"kind": "str",
+"ctx": "nom",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/seances/PlanMonth.tsx",
+"line": 206,
+"kind": "tpl",
+"ctx": "daySlots.map",
+"text": "à {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/seances/WeekHero.tsx",
+"line": 246,
+"kind": "tpl",
+"ctx": "traduirePluriel",
+"text": "sur {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/stickers.ts",
+"line": 414,
+"kind": "str",
+"ctx": "apercu",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/stickers.ts",
+"line": 415,
+"kind": "str",
+"ctx": "apercu",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Ambiance.tsx",
+"line": 110,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le jour de l’armure, les semaines, la semaine des séances et l’accueil suivent cette horloge. Le reste de l’app garde l’heure réelle. Elle revient à l’heure rée",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Apercus.tsx",
+"line": 122,
+"kind": "str",
+"ctx": "traduire",
+"text": "La variante vit en mémoire et ne s’applique qu’en aperçu : achat et restauration sont bloqués, le store n’est jamais appelé pour acheter. Sans offres du store (",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/BancPhoto.tsx",
+"line": 94,
+"kind": "tpl",
+"ctx": "setEtat",
+"text": "Analyse {x} sur {x} : {x}, {x} px",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/BancPhoto.tsx",
+"line": 163,
+"kind": "tpl",
+"ctx": "setEtat",
+"text": "Arrêté : {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Demo.tsx",
+"line": 179,
+"kind": "str",
+"ctx": "traduire",
+"text": "Avant Heny, chaque table de la base est copiée dans la même base, avec tes réglages, ton XP et tes clés sécurisées. Au retour, tout est remis ligne par ligne, p",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Diagnostic.tsx",
+"line": 40,
+"kind": "str",
+"ctx": "traduire",
+"text": "Nouveau, pour tout le monde",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Gamification.tsx",
+"line": 126,
+"kind": "tpl",
+"ctx": "traduire",
+"text": ", actuel : {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Gamification.tsx",
+"line": 144,
+"kind": "str",
+"ctx": "traduire",
+"text": "XP, rang, dan, avatar et reprise se règlent seulement sur Heny, pour ne jamais toucher à tes vraies XP. Elles reviennent intactes quand tu remets tes vraies don",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/NouvelUtilisateur.tsx",
+"line": 30,
+"kind": "str",
+"ctx": "traduire",
+"text": "Tes vraies données sont copiées sur ce téléphone puis vérifiées une par une : profil, séances, pesées, mensurations, réglages, scène, personnage, XP du Dojo. Si",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/NouvelUtilisateur.tsx",
+"line": 31,
+"kind": "str",
+"ctx": "traduire",
+"text": "L’app repart vide, comme une installation neuve : onboarding complet, paywall en version gratuite (aucun achat possible), accueil vide et Dojo au rang de départ",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/PreviewBar.tsx",
+"line": 27,
+"kind": "str",
+"ctx": "traduire",
+"text": "Où as-tu connu YOROI",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/RepartirDeZero.tsx",
+"line": 59,
+"kind": "str",
+"ctx": "traduire",
+"text": "Tout ce que YOROI garde sur ce téléphone part : séances, pesées, mensurations, photos, programmes, combats, réglages, sauvegardes locales, notifications, appare",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/RepartirDeZero.tsx",
+"line": 60,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ton jeton créateur et le cache de l’abonnement partent aussi : il faudra recoller le jeton pour rouvrir le Studio. Un abonnement payé reste chez Apple ou Google",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Tests.tsx",
+"line": 120,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le choix vaut aussi pour ton accueil, jusqu’à la fermeture de l’app. Périodes : {0}. Halloween : chauves souris puis fantôme toutes les 15 secondes, squelette t",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Tests.tsx",
+"line": 120,
+"kind": "tpl",
+"ctx": "FENETRES_SAISONS.map",
+"text": "{x} du {x} au {x}",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Tests.tsx",
+"line": 193,
+"kind": "str",
+"ctx": "traduire",
+"text": "Tu repars sur l’onboarding complet depuis le premier écran puis le paywall, comme après une réinstallation. Rien n’est effacé : ton profil, tes séances et tes p",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/Tests.tsx",
+"line": 328,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le store décide seul d’afficher la demande d’avis : Apple la limite à trois fois par an et ne la montre pas dans TestFlight. Si rien ne s’ouvre, ce n’est pas un",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/EtatsGalerie.tsx",
+"line": 342,
+"kind": "str",
+"ctx": "traduire",
+"text": "Un morceau d’écran plante volontairement dans son propre cadre. Tu vois l’écran d’erreur de l’app, puis Réessayer le remonte. Le bouton Retour à l’accueil ramèn",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 457,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/desert_jour.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 458,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/mer_jour.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 459,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/mer_nuit.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 460,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/parc_jour.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 461,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/parc_nuit.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 462,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/piste_jour.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 463,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/piste_nuit.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 464,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/salle_jour.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 465,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/salle_nuit.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 466,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/ville_jour.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 467,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/classique/scenes/ville_nuit.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 512,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/nature/scenes/desert_nuit.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 514,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/nature/scenes/mer_nuit.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 515,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/nature/scenes/mer_nuit_miroir.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 517,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/nature/scenes/plage_jour.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 518,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/nature/scenes/ville_jour.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 519,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/nature/scenes/ville_nuit.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 890,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/scenes_voyages/sc04_passage_niveau_mer.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 905,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/scenes_voyages/sc19_corniche_heure_bleue.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 907,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/abonnement.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 926,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/ceinture_nouee.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 935,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/combat.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 979,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/mes_sports.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 987,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/objectif_semaine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 988,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/objectifs.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 990,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/partager.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 992,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/perte.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 994,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/poids.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1014,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/sommeil.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1021,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/sport_cible.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1038,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/sport_vitesse.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1041,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/tampons/frein_blessures.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1051,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/tampons/objectif_combat.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1052,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/tampons/objectif_maintien.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1053,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/tampons/objectif_muscle.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1054,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/tampons/objectif_perdre.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1056,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/tampons/record_combat.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1059,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/tampons/record_poids.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1062,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/avatars/app/stickers/tampons/victoire.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1100,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/ab_crunch.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1101,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/abducteurs.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1102,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/adducteurs.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1103,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/banc_abdos.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1104,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/banc_developpe.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1105,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/banc_incline.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1106,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/banc_lombaires.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1107,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/banc_reglable.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1108,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/barres_paralleles.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1109,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/belt_squat.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1110,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/cage.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1111,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/chaise_romaine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1112,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/chest_press.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1113,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/chest_press_incline.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1114,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/curl_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1115,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/dips_assistes.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1116,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/elevations_laterales_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1117,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/ghd.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1118,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/hack_squat.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1119,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/hip_thrust_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1120,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/kickback_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1121,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/landmine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1122,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/leg_curl_allonge.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1123,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/leg_curl_assis.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1124,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/leg_curl_debout.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1125,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/leg_extension.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1126,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/lombaires_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1127,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/mollets_assis.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1128,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/mollets_debout.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1129,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/oiseau_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1130,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/pec_deck.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1131,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/pendulum_squat.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1132,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/poulie_haute_triceps.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1133,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/poulie_reglable.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1134,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/poulie_vis_a_vis.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1135,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/presse_cuisses.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1136,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/presse_horizontale.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1137,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/pull_over_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1138,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/pupitre.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1139,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/rotation_buste.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1140,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/rowing_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1141,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/rowing_tbar.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1142,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/shoulder_press.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1143,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/shrug_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1144,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/smith_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1145,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/tirage_convergent.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1146,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/tirage_horizontal.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1147,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/tirage_vertical.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1148,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/tractions_assistees.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/studio/galeries/catalogue.generated.ts",
+"line": 1149,
+"kind": "str",
+"ctx": "chemin",
+"text": "assets/exercices/machines/triceps_machine.webp",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/tour/VisiteGuidee.tsx",
+"line": 179,
+"kind": "str",
+"ctx": "",
+"text": "ajouter",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/tour/etapes.ts",
+"line": 72,
+"kind": "str",
+"ctx": "traduire",
+"text": "Tout en bas, personnalise ton accueil : Tes blocs, pour montrer, cacher et ranger ce que tu vois, et Tout personnaliser, pour ta scène, tes courbes, tes widgets",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/ui/StickerIcone.tsx",
+"line": 21,
+"kind": "str",
+"ctx": "share",
+"text": "partager",
+"cat": "composants"
+},
+{
+"f": "components/yoroi/v2/ui/StickerIcone.tsx",
+"line": 42,
+"kind": "str",
+"ctx": "target",
+"text": "objectifs",
+"cat": "composants"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 79,
+"kind": "str",
+"ctx": "",
+"text": "Poids (kg)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 82,
+"kind": "str",
+"ctx": "",
+"text": "Eau (%)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 88,
+"kind": "str",
+"ctx": "",
+"text": "Tour de taille (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 90,
+"kind": "str",
+"ctx": "",
+"text": "Tour de hanches (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 99,
+"kind": "str",
+"ctx": "",
+"text": "Avant-bras gauche (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 100,
+"kind": "str",
+"ctx": "",
+"text": "Avant-bras droit (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 112,
+"kind": "str",
+"ctx": "Poids (kg)",
+"text": "Poids (kg)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 118,
+"kind": "str",
+"ctx": "Poids(kg)",
+"text": "Poids(kg)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 141,
+"kind": "str",
+"ctx": "Eau (%)",
+"text": "Eau (%)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 163,
+"kind": "str",
+"ctx": "Age métabolique",
+"text": "Age métabolique",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 183,
+"kind": "str",
+"ctx": "Tour de taille (cm)",
+"text": "Tour de taille (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 185,
+"kind": "str",
+"ctx": "Taille (cm)",
+"text": "Taille (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 198,
+"kind": "str",
+"ctx": "Tour de hanches (cm)",
+"text": "Tour de hanches (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 244,
+"kind": "str",
+"ctx": "Avant-bras gauche (cm)",
+"text": "Avant-bras gauche (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 245,
+"kind": "str",
+"ctx": "Avant-bras G (cm)",
+"text": "Avant-bras G (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 250,
+"kind": "str",
+"ctx": "Avant-bras droit (cm)",
+"text": "Avant-bras droit (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 251,
+"kind": "str",
+"ctx": "Avant-bras D (cm)",
+"text": "Avant-bras D (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 258,
+"kind": "str",
+"ctx": "Épaules (cm)",
+"text": "Épaules (cm)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 441,
+"kind": "str",
+"ctx": "['15/01/2025','82.5','18.2','42.1','55.3','3.2','8','35','1850','102','78','82','97','36','37','58','59','38','39','120','38','30','30.5','EXEMPLE - supprimer cette ligne'].join",
+"text": "EXEMPLE - supprimer cette ligne",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 442,
+"kind": "str",
+"ctx": "['20/01/2025','81.8','','','','','','','','','','','','','','','','','','','','','','EXEMPLE - supprimer cette ligne'].join",
+"text": "EXEMPLE - supprimer cette ligne",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 443,
+"kind": "str",
+"ctx": "['25/01/2025','80.0','17.5','44.0','56.0','3.3','7','34','1870','100','77','81','96','35','36','57','58','37','38','','','','','EXEMPLE - supprimer cette ligne'].join",
+"text": "EXEMPLE - supprimer cette ligne",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 567,
+"kind": "str",
+"ctx": "error",
+"text": "Au moins un poids ou une mensuration requis",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 981,
+"kind": "str",
+"ctx": "",
+"text": "Type séance",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/csvTemplates.ts",
+"line": 981,
+"kind": "str",
+"ctx": "",
+"text": "Intensité (RPE)",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/database.native.ts",
+"line": 1146,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "UPDATE trainings SET calories_source = ?, calories_appareil = ?, calories_mesurees = ? WHERE id = ? AND calories IS NULL",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.native.ts",
+"line": 1155,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "UPDATE trainings SET distance = COALESCE(distance, ?), calories = COALESCE(calories, ?), heart_rate = COALESCE(heart_rate, ?), max_heart_rate = COALESCE(max_hea",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.native.ts",
+"line": 1177,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "INSERT INTO trainings (club_id, sport, session_type, date, start_time, duration_minutes, notes, muscles, exercises, technique_rating, is_outdoor, distance, calo",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.native.ts",
+"line": 1227,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "UPDATE trainings SET club_id = ?, sport = ?, session_type = ?, date = ?, start_time = ?, duration_minutes = ?, notes = ?, muscles = ?, exercises = ?, technique_",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.native.ts",
+"line": 1287,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "UPDATE trainings SET calories_source = ?, calories_appareil = ?, calories_mesurees = ? WHERE id = ?",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.native.ts",
+"line": 1432,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "INSERT INTO trash_trainings (original_id, club_id, sport, session_type, date, start_time, duration_minutes, notes, muscles, exercises, technique_rating, is_outd",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.native.ts",
+"line": 1440,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "INSERT INTO trash_trainings (original_id, club_id, sport, session_type, date, start_time, duration_minutes, notes, muscles, exercises, technique_rating, is_outd",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.native.ts",
+"line": 2582,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "INSERT INTO trainings (club_id, sport, session_type, date, start_time, duration_minutes, notes, muscles, exercises, technique_rating, distance, calories, intens",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.ts",
+"line": 371,
+"kind": "str",
+"ctx": "",
+"text": "ALTER TABLE trash_trainings ADD COLUMN calories_source TEXT",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.ts",
+"line": 372,
+"kind": "str",
+"ctx": "",
+"text": "ALTER TABLE trash_trainings ADD COLUMN calories_appareil TEXT",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.ts",
+"line": 373,
+"kind": "str",
+"ctx": "",
+"text": "ALTER TABLE trash_trainings ADD COLUMN calories_mesurees INTEGER",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.ts",
+"line": 1351,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "UPDATE trainings SET calories_source = ?, calories_appareil = ?, calories_mesurees = ? WHERE id = ?",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.ts",
+"line": 1381,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "UPDATE trainings SET club_id = ?, sport = ?, session_type = ?, date = ?, start_time = ?, duration_minutes = ?, notes = ?, muscles = ?, exercises = ?, technique_",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.ts",
+"line": 1422,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "INSERT INTO trainings (club_id, sport, session_type, date, start_time, duration_minutes, notes, muscles, exercises, technique_rating, is_outdoor, distance, calo",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.ts",
+"line": 1644,
+"kind": "str",
+"ctx": "",
+"text": "CREATE TABLE IF NOT EXISTS trash_trainings (id INTEGER PRIMARY KEY AUTOINCREMENT, original_id INTEGER, club_id INTEGER, sport TEXT, session_type TEXT, date TEXT",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.ts",
+"line": 1667,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "INSERT INTO trash_trainings (original_id, club_id, sport, session_type, date, start_time, duration_minutes, notes, muscles, exercises, technique_rating, is_outd",
+"cat": "logique_lib"
+},
+{
+"f": "lib/database.ts",
+"line": 1740,
+"kind": "str",
+"ctx": "database.runAsync",
+"text": "INSERT INTO trainings (club_id, sport, session_type, date, start_time, duration_minutes, notes, muscles, exercises, technique_rating, distance, calories, intens",
+"cat": "logique_lib"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 203,
+"kind": "str",
+"ctx": "",
+"text": "Triangle depuis garde fermee",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 224,
+"kind": "str",
+"ctx": "notes",
+"text": "Référence technique. Jeu de garde redoutable, passages précis.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 226,
+"kind": "str",
+"ctx": "notes",
+"text": "Partenaire régulier. Jeu fluide, beaucoup de triangles.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 227,
+"kind": "str",
+"ctx": "notes",
+"text": "Jeune, explosif, enchaînements rapides. En progrès.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 228,
+"kind": "str",
+"ctx": "notes",
+"text": "Style wrestling, takedowns agressifs, peu de guard pull.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 229,
+"kind": "str",
+"ctx": "notes",
+"text": "Énorme pressure, étranglements mortels, patience inégalée.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 243,
+"kind": "str",
+"ctx": "label",
+"text": "Balayage De la Riva",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 260,
+"kind": "str",
+"ctx": "",
+"text": "Jouer la garde fermée et chercher le triangle",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 261,
+"kind": "str",
+"ctx": "",
+"text": "Passage knee-cut depuis combat grip",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 263,
+"kind": "str",
+"ctx": "",
+"text": "Pressure top, étouffer et chercher la mount",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 265,
+"kind": "str",
+"ctx": "",
+"text": "Prendre le dos tôt dans le round",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 269,
+"kind": "str",
+"ctx": "",
+"text": "Belle entrée en garde fermée, j'ai enchaîné sur un triangle",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 270,
+"kind": "str",
+"ctx": "",
+"text": "Passage propre après feinte, j'ai bien contrôlé la hanche",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 271,
+"kind": "str",
+"ctx": "",
+"text": "Back take après balayage, le contrôle du dos a tenu",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 272,
+"kind": "str",
+"ctx": "",
+"text": "Bon setup de kimura depuis demi-garde",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 273,
+"kind": "str",
+"ctx": "",
+"text": "Pressure en top, j'ai vidé son gaz",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 277,
+"kind": "str",
+"ctx": "",
+"text": "Je me suis laissé passer la demi-garde trop vite",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 278,
+"kind": "str",
+"ctx": "",
+"text": "Mon étranglement n'était pas assez serré",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 279,
+"kind": "str",
+"ctx": "",
+"text": "Trop statique, je n'ai pas créé de mouvement",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 280,
+"kind": "str",
+"ctx": "",
+"text": "Grip cassé trop tôt",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 281,
+"kind": "str",
+"ctx": "",
+"text": "J'ai laissé l'underhook, il est passé direct",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 285,
+"kind": "str",
+"ctx": "",
+"text": "Travailler le contrôle des grips avant la tentative",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 286,
+"kind": "str",
+"ctx": "",
+"text": "Caler le grappling timing sur le rythme adverse",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 287,
+"kind": "str",
+"ctx": "",
+"text": "Drill la sortie de dos 15min par session",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 288,
+"kind": "str",
+"ctx": "",
+"text": "Améliorer la pression en top",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 289,
+"kind": "str",
+"ctx": "",
+"text": "Meilleure gestion du cardio sur les gros rounds",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 381,
+"kind": "str",
+"ctx": "pick",
+"text": "passé ma garde en knee-cut",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 381,
+"kind": "str",
+"ctx": "pick",
+"text": "pris mon dos sur une erreur de hanche",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 381,
+"kind": "str",
+"ctx": "pick",
+"text": "utilisé un crossface pour m'écraser",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 381,
+"kind": "str",
+"ctx": "pick",
+"text": "enchaîné sur un étranglement arrière",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 409,
+"kind": "str",
+"ctx": "strengths",
+"text": "Contrôle des grips imparable",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 410,
+"kind": "str",
+"ctx": "strengths",
+"text": "Passage de garde pressure incroyable",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 411,
+"kind": "str",
+"ctx": "strengths",
+"text": "Lecture du sparring, toujours 2 coups d'avance",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 412,
+"kind": "str",
+"ctx": "strengths",
+"text": "Back take depuis n'importe quelle position",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 415,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "(aucune vraie faiblesse, ceinture noire 3e degré)",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 418,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Rester calme et ne pas paniquer quand il prend la position",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 419,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Bouger constamment les hanches pour ne pas se faire figer",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 420,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Survivre les 5min est déjà une victoire",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 423,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Il casse toujours les grips en serrant les doigts, pas en tirant. Contre-grip intérieur.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 425,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Si je bouge trop vite, il m'attend. Si je bouge trop lentement, il passe. Trouver le juste milieu.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 426,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Aujourd'hui il m'a chopé 3 fois sur le même triangle setup. À drill.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 427,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Il m'a dit : \"Tes grips sont bons mais tu les poses trop tôt. Attend le bon moment.\"",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 431,
+"kind": "str",
+"ctx": "activeGoal",
+"text": "Survivre 5 rounds complets sans soumission",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 435,
+"kind": "str",
+"ctx": "strengths",
+"text": "Top pressure énorme, impossible à pousser",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 436,
+"kind": "str",
+"ctx": "strengths",
+"text": "Crossface dévastateur",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 438,
+"kind": "str",
+"ctx": "strengths",
+"text": "Calme absolu, ne se précipite jamais",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 441,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "(ceinture noire, cherche pas de faiblesses)",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 444,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Le frame précoce avant qu'il ne pose la pression",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 445,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Ne pas accepter la mount passivement",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 446,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Donner les grips, ne pas se battre pour des grips qu'on va perdre",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 449,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Style completement opposé à Prof Sandro. Lui c'est pressure, Sandro c'est technique.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 450,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Son heel hook vient toujours depuis saddle / 411. Éviter cette position en no-gi.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 451,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Il m'a soumis 4 fois aujourd'hui, toutes des étranglements.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 452,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Il est généreux avec les feedbacks pendant les rounds. Écouter à fond.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 453,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Ses passages de garde : \"Ne pousse pas les jambes, décolle le bas du dos.\"",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 457,
+"kind": "str",
+"ctx": "activeGoal",
+"text": "Tenir un round entier sans perdre la position dominante",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 462,
+"kind": "str",
+"ctx": "strengths",
+"text": "Étranglements arrière très propres",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 463,
+"kind": "str",
+"ctx": "strengths",
+"text": "Cardio infini (il est frais au round 10)",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 464,
+"kind": "str",
+"ctx": "strengths",
+"text": "Jeu mental : il attend ton erreur, il ne force jamais",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 467,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Moins à l'aise en garde ouverte quand il est en dessous",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 468,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Takedowns basiques, pas de wrestling avancé",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 469,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Transitions latérales un peu lentes",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 472,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Jouer la garde ouverte tôt pour l'empêcher de poser la pression",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 473,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Bouger constamment en bottom, un Larbi statique = un Larbi qui passe",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 474,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Défendre préventivement les étranglements arrière (main sur le cou)",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 477,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Partenaire de drilling préféré. Super honnête, corrige mes erreurs techniques.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 478,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Il m'étouffe systématiquement avec le même RNC. Drill la défense en priorité.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 479,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Rounds avec lui = écoles de patience. Il m'apprend à ne pas griller le gaz.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 480,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Sa pression de passage est digne d'une ceinture noire. Il est solide pour sa ceinture.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 481,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Session d'hier : je l'ai tenu 4 minutes en demi-garde profonde. Premier vrai succès.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 485,
+"kind": "str",
+"ctx": "activeGoal",
+"text": "Atteindre 20% de winrate contre lui",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 489,
+"kind": "str",
+"ctx": "strengths",
+"text": "Triangle depuis la garde fermée redoutable",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 490,
+"kind": "str",
+"ctx": "strengths",
+"text": "Flexibilité au-dessus de la moyenne",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 492,
+"kind": "str",
+"ctx": "strengths",
+"text": "Bonne lecture du timing",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 495,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Cardio moyen, gaz après 6 rounds",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 500,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Rester actif, créer des scrambles pour griller son gaz",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 501,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Dominer debout pour le forcer en défense dès le départ",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 502,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Défendre tôt les triangles, garder posture haute en garde",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 505,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Partenaire régulier depuis 8 mois. Les rolls avec lui me font progresser.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 506,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Son triangle m'a chopé 6 fois avant que je trouve la défense.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 507,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Il est trop confortable quand je lui donne la garde. Ne jamais pull guard contre lui.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 508,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Weekend open mat : 3 wins / 2 losses sur 5 rounds. Match équilibré.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 509,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Il bosse le berimbolo en ce moment. Attention aux entrées DLR.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 513,
+"kind": "str",
+"ctx": "activeGoal",
+"text": "Gagner 60% des rounds",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 518,
+"kind": "str",
+"ctx": "strengths",
+"text": "Double-leg en force de la nature",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 519,
+"kind": "str",
+"ctx": "strengths",
+"text": "Jeu top avec beaucoup d'énergie",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 522,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Très peu de jeu de garde, se fait passer facilement",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 523,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Étranglements subis facilement",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 524,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Gestion du cardio médiocre",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 525,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Pas patient, il force tout",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 528,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Défense de takedown : whizzer + sprawl dès qu'il change de niveau",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 529,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Guillotine sur son shoot (il plonge tête en avant)",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 530,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Le laisser se fatiguer, attendre la bonne ouverture",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 531,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Préparer un gameplan de soumission pour le round 1 avant qu'il ne gaze",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 534,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Gagne souvent le takedown mais perd souvent au sol. Le laisser en top puis balayer.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 535,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Sa guillotine à lui est faible, pas d'inquiétude si on saute dans sa garde.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 536,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Je l'ai guillotiné 2 fois cette semaine sur son double-leg. Il apprend pas.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 537,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Ultra-motivé, toujours à fond. Respecte mais attention : dangereux si on le sous-estime.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 544,
+"kind": "str",
+"ctx": "strengths",
+"text": "Explosivité et rapidité",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 545,
+"kind": "str",
+"ctx": "strengths",
+"text": "Bon instinct pour les balayages",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 546,
+"kind": "str",
+"ctx": "strengths",
+"text": "Jeune, motivé, progresse vite",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 549,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Technique encore en construction",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 550,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Manque d'expérience en sparring long",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 551,
+"kind": "str",
+"ctx": "weaknesses",
+"text": "Panique quand il est dominé",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 554,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Le calmer dès le premier round en imposant un rythme technique",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 555,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Attendre ses erreurs, il en fait beaucoup",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 556,
+"kind": "str",
+"ctx": "whatWorks",
+"text": "Le pousser en défense tôt, avant qu'il ne se sente confortable",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 559,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Ceinture bleue récente, énergie débordante. Bon partenaire pour drill les soumissions.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 560,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Super positif, bonne mentalité. Toujours partant pour un roll supplémentaire.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 561,
+"kind": "str",
+"ctx": "tacticalNotes",
+"text": "Je dois le forcer à ralentir pour qu'il apprenne vraiment, pas juste qu'il encaisse.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 606,
+"kind": "str",
+"ctx": "",
+"text": "Focus sur la garde fermée et le triangle. Garder les grips longs.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 607,
+"kind": "str",
+"ctx": "",
+"text": "Travailler le passage knee-cut tout le long. Pas de pull guard.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 608,
+"kind": "str",
+"ctx": "",
+"text": "Jouer le dos dès que possible, drill berimbolo en isolation au warm-up.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 609,
+"kind": "str",
+"ctx": "",
+"text": "Pressure passing + mount. Pas jouer la garde ce soir.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 610,
+"kind": "str",
+"ctx": "",
+"text": "Rester calme, économiser le gaz, jouer défensif puis contre-attaquer.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 611,
+"kind": "str",
+"ctx": "",
+"text": "Spam les étranglements arrière. Build le dos fort.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 612,
+"kind": "str",
+"ctx": "",
+"text": "Travailler la demi-garde profonde et la remontée. Pas de garde fermée.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 613,
+"kind": "str",
+"ctx": "",
+"text": "Tester les leg entries en no-gi. Objectif : 3 tentatives par round.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 614,
+"kind": "str",
+"ctx": "",
+"text": "Focus lutte debout. Prendre 1 takedown par round minimum.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 615,
+"kind": "str",
+"ctx": "",
+"text": "Récupération active : rouler léger, technique uniquement, 0 ego.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 616,
+"kind": "str",
+"ctx": "",
+"text": "Pratiquer les retournements depuis side control. 10 mouvements par round.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 617,
+"kind": "str",
+"ctx": "",
+"text": "Cours du jour : spider guard. Appliquer direct en sparring.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 621,
+"kind": "str",
+"ctx": "",
+"text": "Le triangle depuis la garde fermée est resté solide toute la session.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 622,
+"kind": "str",
+"ctx": "",
+"text": "Bonne lecture des timings sur les passages. Plus fluide que d'habitude.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 623,
+"kind": "str",
+"ctx": "",
+"text": "Garde fermée + étranglement cross collar a fonctionné 2 fois.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 624,
+"kind": "str",
+"ctx": "",
+"text": "J'ai tenu le dos pendant 4 rounds d'affilée, gros progrès.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 625,
+"kind": "str",
+"ctx": "",
+"text": "Le Prof Sandro m'a corrigé les grips, différence énorme.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 626,
+"kind": "str",
+"ctx": "",
+"text": "Kimura depuis demi-garde plus propre grâce aux drills de la semaine.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 627,
+"kind": "str",
+"ctx": "",
+"text": "La récupération entre rounds est 2x meilleure qu'il y a un mois.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 628,
+"kind": "str",
+"ctx": "",
+"text": "Passage knee-cut automatique maintenant, ça sort sans réfléchir.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 629,
+"kind": "str",
+"ctx": "",
+"text": "Mental solide contre les profs, aucune frustration.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 630,
+"kind": "str",
+"ctx": "",
+"text": "Setup de back take depuis demi-garde validé 3 fois.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 631,
+"kind": "str",
+"ctx": "",
+"text": "Défense du triangle améliorée, plus aucune prise ce soir.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 632,
+"kind": "str",
+"ctx": "",
+"text": "Score de points constant sur les passages, bon timing.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 636,
+"kind": "str",
+"ctx": "",
+"text": "Toujours trop statique en garde. Il faut créer des mouvements.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 637,
+"kind": "str",
+"ctx": "",
+"text": "Cardio en baisse sur les 2 derniers rounds, je tombe en qualité.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 638,
+"kind": "str",
+"ctx": "",
+"text": "Je laisse passer Yanis sur le takedown double-leg à chaque fois.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 639,
+"kind": "str",
+"ctx": "",
+"text": "Mes grips lâchent trop vite face à Larbi. À travailler.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 640,
+"kind": "str",
+"ctx": "",
+"text": "Le berimbolo manque de propreté, je me retrouve en side control.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 641,
+"kind": "str",
+"ctx": "",
+"text": "Défense des back takes médiocre contre les profs.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 642,
+"kind": "str",
+"ctx": "",
+"text": "Trop d'énergie dépensée sur les premiers rounds, je paye à la fin.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 643,
+"kind": "str",
+"ctx": "",
+"text": "Je tiens trop la garde fermée, je dois ouvrir plus vite pour scorer.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 644,
+"kind": "str",
+"ctx": "",
+"text": "Les grips cassent trop facilement face aux ceintures supérieures.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 645,
+"kind": "str",
+"ctx": "",
+"text": "Hésitation sur les leg entries, à drill en iso.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 646,
+"kind": "str",
+"ctx": "",
+"text": "Sortie de side control pas assez fluide, plusieurs positions bloquées.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 647,
+"kind": "str",
+"ctx": "",
+"text": "Spam des mêmes techniques, il faut diversifier pour surprendre.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 665,
+"kind": "str",
+"ctx": "Triangle",
+"text": "Prof. Sandro : couper l'angle à 45° AVANT de serrer. Sans ça, l'adversaire se dégage.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 666,
+"kind": "str",
+"ctx": "Triangle",
+"text": "Toujours contrôler la tête AVEC le bras extérieur, sinon il sort postures.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 667,
+"kind": "str",
+"ctx": "Triangle",
+"text": "Drill : 50 reps de finition depuis la garde fermée. Ça a tout changé.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 668,
+"kind": "str",
+"ctx": "Triangle",
+"text": "Si il se redresse, je bascule direct sur omoplata.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 669,
+"kind": "str",
+"ctx": "Triangle",
+"text": "Note session contre Larbi : son truc c'est de plonger en avant, je dois reculer les hanches en même temps que je serre.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 672,
+"kind": "str",
+"ctx": "Kimura",
+"text": "Prof. Lucas : verrouillage double-main AVANT tout mouvement de hanches.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 673,
+"kind": "str",
+"ctx": "Kimura",
+"text": "Depuis demi-garde top : coller l'épaule au sol pour l'immobiliser avant de tourner.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 674,
+"kind": "str",
+"ctx": "Kimura",
+"text": "Éviter de chercher le tap trop tôt. Build la position d'abord.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 675,
+"kind": "str",
+"ctx": "Kimura",
+"text": "Contre Hedi : il défend bien en flexion, je dois le forcer à étendre le bras.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 678,
+"kind": "str",
+"ctx": "Garde Fermée",
+"text": "Les hanches sont l'arme, pas les bras. Push-pull constant.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 679,
+"kind": "str",
+"ctx": "Garde Fermée",
+"text": "Grips : col + manche opposée. Toujours.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 680,
+"kind": "str",
+"ctx": "Garde Fermée",
+"text": "Open la garde seulement pour setup une soum ou un balayage, jamais par fatigue.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 681,
+"kind": "str",
+"ctx": "Garde Fermée",
+"text": "Contre Prof. Sandro : il casse les grips en 2 secondes. Solution = chainer vite.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 684,
+"kind": "str",
+"ctx": "Demi-Garde",
+"text": "Underhook = or. Sans underhook, je meurs.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 685,
+"kind": "str",
+"ctx": "Demi-Garde",
+"text": "Knee-shield plus haut pour bloquer le passage en force de Prof. Lucas.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 686,
+"kind": "str",
+"ctx": "Demi-Garde",
+"text": "Depuis deep half : bascule direct sur le single leg.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 689,
+"kind": "str",
+"ctx": "Single Leg",
+"text": "Tête dedans, pas en dehors. Sinon tu prends une guillotine.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 690,
+"kind": "str",
+"ctx": "Single Leg",
+"text": "Chain du takedown même si le premier run rate. Ne pas abandonner à mi-chemin.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 691,
+"kind": "str",
+"ctx": "Single Leg",
+"text": "Yanis me passe à travers quand je baisse les yeux. Keep posture.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 694,
+"kind": "str",
+"ctx": "Mount Escape",
+"text": "Le upa fonctionne seulement si les bras sont piégés. Sinon shrimp.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 695,
+"kind": "str",
+"ctx": "Mount Escape",
+"text": "Framer tôt, avant qu'il ne stabilise la high mount.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 696,
+"kind": "str",
+"ctx": "Mount Escape",
+"text": "Prof. Lucas : \"Une sortie de mount commence AVANT le mount.\" Sentir l'entrée.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 697,
+"kind": "str",
+"ctx": "Mount Escape",
+"text": "Contre Larbi : il m'étouffe en 10s si je bouge pas. Reflexe à drill.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 700,
+"kind": "str",
+"ctx": "Side Control Escape",
+"text": "Replacer le coude intérieur en priorité. Sans ça, tout le reste casse.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 701,
+"kind": "str",
+"ctx": "Side Control Escape",
+"text": "Knee-elbow escape quand il est dépressuré, underhook quand il est posé.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 702,
+"kind": "str",
+"ctx": "Side Control Escape",
+"text": "Ne jamais pousser les épaules. C'est le piège n°1.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 705,
+"kind": "str",
+"ctx": "Back Control",
+"text": "Hooks + body lock = contrôle total. Pas de raccourci.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 706,
+"kind": "str",
+"ctx": "Back Control",
+"text": "Garder la tête collée à la sienne, sinon il retourne en escape.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 707,
+"kind": "str",
+"ctx": "Back Control",
+"text": "Setup favori : étranglement cross collar → RNC si échec.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 713,
+"kind": "str",
+"ctx": "De la Riva",
+"text": "Encore du mal avec le grip de la manche. À retravailler.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 714,
+"kind": "str",
+"ctx": "De la Riva",
+"text": "Le DLR X-guard transition est pas encore automatique.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 715,
+"kind": "str",
+"ctx": "De la Riva",
+"text": "Prof. Sandro m'a montré le berimbolo setup, je dois drill.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 718,
+"kind": "str",
+"ctx": "Knee Cut",
+"text": "Le shoulder-to-shoulder contact n'est pas assez serré, je perds la pression.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 719,
+"kind": "str",
+"ctx": "Knee Cut",
+"text": "Quand l'adversaire fait framing, je dois passer sur le knee-slice strict.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 721,
+"kind": "str",
+"ctx": "Cle de Bras (Armbar)",
+"text": "Cle de Bras (Armbar)",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 722,
+"kind": "str",
+"ctx": "Cle de Bras (Armbar)",
+"text": "Depuis la mount ça passe. Depuis la garde c'est plus dur.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 723,
+"kind": "str",
+"ctx": "Cle de Bras (Armbar)",
+"text": "Serrer le genou contre la tête avant de tirer le bras.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 726,
+"kind": "str",
+"ctx": "Etranglement Arriere (RNC)",
+"text": "Hooks profonds, pas de crochets cassés.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 727,
+"kind": "str",
+"ctx": "Etranglement Arriere (RNC)",
+"text": "Main under chin, pas sur la mâchoire. Sinon il va dormir pour de mauvaises raisons.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 730,
+"kind": "str",
+"ctx": "Heel Hook",
+"text": "Pas autorisé en gi dans la plupart des compétitions. Je drill en no-gi open mat.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 731,
+"kind": "str",
+"ctx": "Heel Hook",
+"text": "Encore flou sur les positions d'entrée, besoin de séance dédiée avec Prof. Lucas.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 734,
+"kind": "str",
+"ctx": "Double Leg",
+"text": "Level change trop lent, je me fais sprawl systématiquement.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 735,
+"kind": "str",
+"ctx": "Double Leg",
+"text": "Drill le changement de niveau seul, 30 reps/jour.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 738,
+"kind": "str",
+"ctx": "Berimbolo",
+"text": "Setup depuis De la Riva, pas depuis la garde fermée.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 739,
+"kind": "str",
+"ctx": "Berimbolo",
+"text": "Prof. Sandro a montré la bascule arrière en 3 phases. À drill 100 reps.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 740,
+"kind": "str",
+"ctx": "Berimbolo",
+"text": "Pas encore clean contre résistance. Je finis en side control.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 743,
+"kind": "str",
+"ctx": "Spider Guard",
+"text": "Grips sur les manches, pas les bouts de manche.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 744,
+"kind": "str",
+"ctx": "Spider Guard",
+"text": "Jambes actives, pas passives. Si tu sens les jambes immobiles, tu vas te faire passer.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 745,
+"kind": "str",
+"ctx": "Spider Guard",
+"text": "Bonne setup pour triangle et omoplata.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 748,
+"kind": "str",
+"ctx": "Ezekiel Choke",
+"text": "Plus facile depuis la mount que depuis la garde adverse.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 749,
+"kind": "str",
+"ctx": "Ezekiel Choke",
+"text": "Mieux marcher le positionnement du poignet intérieur.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 750,
+"kind": "str",
+"ctx": "Ezekiel Choke",
+"text": "Hedi m'a chopé là-dessus au dernier open mat. À pratiquer.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 753,
+"kind": "str",
+"ctx": "Guillotine",
+"text": "Arrière du cou, pas la nuque. C'est le détail qui change tout.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 754,
+"kind": "str",
+"ctx": "Guillotine",
+"text": "Bon anti-takedown face à Yanis qui fonce tête en avant.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 755,
+"kind": "str",
+"ctx": "Guillotine",
+"text": "Garder les coudes vers l'intérieur sinon pas de squeeze.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 760,
+"kind": "str",
+"ctx": "",
+"text": "Notes prises après session sparring.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 761,
+"kind": "str",
+"ctx": "",
+"text": "À retravailler en drilling la semaine prochaine.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 762,
+"kind": "str",
+"ctx": "",
+"text": "Vidéo regardée : technique différente de ce qu'on fait au club.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 763,
+"kind": "str",
+"ctx": "",
+"text": "Premier succès en sparring ce soir, sensation validée.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 805,
+"kind": "str",
+"ctx": "",
+"text": "Open de Marseille JJB",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 807,
+"kind": "str",
+"ctx": "",
+"text": "Coupe de France Grappling",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 809,
+"kind": "str",
+"ctx": "",
+"text": "Open de la Côte",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 810,
+"kind": "str",
+"ctx": "",
+"text": "Open de Toulouse",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 811,
+"kind": "str",
+"ctx": "",
+"text": "Open de Corse",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 813,
+"kind": "str",
+"ctx": "",
+"text": "Open de Guilherand-Granges",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 814,
+"kind": "str",
+"ctx": "",
+"text": "Open de Chilly Mazarin",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 817,
+"kind": "str",
+"ctx": "",
+"text": "Open des Lavandes",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 818,
+"kind": "str",
+"ctx": "",
+"text": "Open des Garrigues",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 819,
+"kind": "str",
+"ctx": "",
+"text": "Tournoi des Collines",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1369,
+"kind": "str",
+"ctx": "weatherCondition",
+"text": "Ensoleillé",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1544,
+"kind": "str",
+"ctx": "label",
+"text": "Course sur la Corniche",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1703,
+"kind": "str",
+"ctx": "pick",
+"text": "Aller et retour sur la Corniche, la mer à gauche puis à droite.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1703,
+"kind": "str",
+"ctx": "pick",
+"text": "Départ des Catalans, demi-tour au Prophète. Bonnes jambes.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1703,
+"kind": "str",
+"ctx": "pick",
+"text": "Sortie facile au lever du soleil, fini plus vite que parti.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1734,
+"kind": "str",
+"ctx": "location_name",
+"text": "Terrain de foot à 5",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1737,
+"kind": "str",
+"ctx": "pick",
+"text": "Foot à 5 avec les collègues.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1737,
+"kind": "str",
+"ctx": "pick",
+"text": "Five du dimanche soir avec les collègues, bonne ambiance.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1737,
+"kind": "str",
+"ctx": "pick",
+"text": "Five avec les collègues, trois buts et deux passes.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1761,
+"kind": "str",
+"ctx": "cancel_reason",
+"text": "Réunion au travail",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1830,
+"kind": "str",
+"ctx": "adversaire_club",
+"text": "Clan du Mistral",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1830,
+"kind": "str",
+"ctx": "notes",
+"text": "Victoire 6 à 2 : un balayage depuis la demi-garde et un passage en knee cut. Bon contrôle jusqu’au bout.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1831,
+"kind": "str",
+"ctx": "adversaire_club",
+"text": "Cercle des Pins",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1831,
+"kind": "str",
+"ctx": "notes",
+"text": "Il a voulu passer debout, j’ai attrapé le bras et fermé le triangle. Exactement le drill de la semaine.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1832,
+"kind": "str",
+"ctx": "adversaire_club",
+"text": "Académie des Cigales",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1832,
+"kind": "str",
+"ctx": "notes",
+"text": "Finale perdue 2 à 4. Sa De la Riva m’a gêné tout le combat. Médaille d’argent, à retravailler : la défense de la DLR.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1833,
+"kind": "str",
+"ctx": "notes",
+"text": "Kimura depuis la demi-garde du dessus, en verrouillant l’épaule au sol d’abord.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1834,
+"kind": "str",
+"ctx": "adversaire_club",
+"text": "Clan du Mistral",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1834,
+"kind": "str",
+"ctx": "notes",
+"text": "Victoire 9 à 0 : takedown, passage et prise du dos. Le cardio a tenu.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1835,
+"kind": "str",
+"ctx": "adversaire_club",
+"text": "Académie des Cigales",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1835,
+"kind": "str",
+"ctx": "notes",
+"text": "Finale gagnée : dos pris sur un scramble, crochets posés, étranglement propre. Médaille d’or.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1899,
+"kind": "str",
+"ctx": "cause",
+"text": "Doigt pris dans le kimono en sparring",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1899,
+"kind": "str",
+"ctx": "notes",
+"text": "Strapping deux semaines, plus de douleur. Reprise du sparring sans gêne.",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1900,
+"kind": "str",
+"ctx": "cause",
+"text": "Développé couché lourd sans assez d’échauffement",
+"cat": "donnees"
+},
+{
+"f": "lib/demoDataService.ts",
+"line": 1900,
+"kind": "str",
+"ctx": "notes",
+"text": "Gêne légère à l’échauffement. Élastiques avant chaque séance, charge gardée.",
+"cat": "donnees"
+},
+{
+"f": "lib/exportService.ts",
+"line": 864,
+"kind": "str",
+"ctx": "traduire",
+"text": "C’est une copie de sécurité automatique{0}. Ce qui manque sur ce téléphone est ajouté. Rien n’est effacé, rien n’est remplacé, et ce qui est déjà là n’est pas r",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/exportService.ts",
+"line": 936,
+"kind": "str",
+"ctx": "traduire",
+"text": "Cette sauvegarde vient d’une version plus récente de YOROI. Ce que cette version connaît sera ajouté, le reste sera ignoré. Mets l’app à jour pour tout récupére",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/exportService.ts",
+"line": 968,
+"kind": "str",
+"ctx": "traduire",
+"text": "Elle contient : {0} Tout est ajouté à ce qui est déjà sur ce téléphone. Rien n’est effacé, rien n’est remplacé, et ce qui est déjà là n’est pas recopié deux foi",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/exportService.ts",
+"line": 2207,
+"kind": "str",
+"ctx": "",
+"text": "date;poitrine;taille;hanches;bras_gauche;bras_droit;cuisse_gauche;cuisse_droit;mollet_gauche;mollet_droit;epaules;cou;avant_bras_gauche;avant_bras_droit",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/fighterModeService.native.ts",
+"line": 436,
+"kind": "tpl",
+"ctx": "",
+"text": "UPDATE combats SET {x} WHERE id = ?",
+"cat": "donnees"
+},
+{
+"f": "lib/fighterModeService.native.ts",
+"line": 568,
+"kind": "tpl",
+"ctx": "",
+"text": "UPDATE objectifs_poids SET {x} WHERE id = ?",
+"cat": "donnees"
+},
+{
+"f": "lib/fighterModeService.ts",
+"line": 434,
+"kind": "tpl",
+"ctx": "",
+"text": "UPDATE combats SET {x} WHERE id = ?",
+"cat": "donnees"
+},
+{
+"f": "lib/fighterModeService.ts",
+"line": 566,
+"kind": "tpl",
+"ctx": "",
+"text": "UPDATE objectifs_poids SET {x} WHERE id = ?",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 59,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le pourcentage de masse grasse mesure la proportion de graisse par rapport au poids total. CLASSIFICATION (Gallagher et al. 2000, n=1626 sujets): • 3 à 13% : At",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 93,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le pourcentage de masse grasse mesure la proportion de graisse par rapport au poids total. CLASSIFICATION (Gallagher et al. 2000): • 10 à 20% : Athlete, niveau ",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 126,
+"kind": "str",
+"ctx": "traduire",
+"text": "La masse musculaire squelettique (SMM) represente les muscles volontaires de ton corps. CLASSIFICATION (Janssen et al. 2000, etude IRM sur 468 sujets): • <38% :",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 161,
+"kind": "str",
+"ctx": "traduire",
+"text": "La masse musculaire squelettique (SMM) represente les muscles volontaires de ton corps. CLASSIFICATION (Janssen et al. 2000): • <31% : Faible, sarcopenie probab",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 194,
+"kind": "str",
+"ctx": "traduire",
+"text": "L'eau corporelle totale (TBW) represente environ 60% du poids chez l'homme adulte et 50 à 55% chez la femme. CLASSIFICATION (Watson et al. 1980): • <50% : Deshy",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 233,
+"kind": "str",
+"ctx": "traduire",
+"text": "La graisse viscerale est la graisse profonde qui entoure les organes (foie, intestins, coeur). CLASSIFICATION SCIENTIFIQUE: • Score 1 à 9 : Optimal, risque card",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 271,
+"kind": "str",
+"ctx": "traduire",
+"text": "La VFC (HRV) mesure les variations entre chaque battement cardiaque en millisecondes. CLASSIFICATION (RMSSD, valeurs moyennes): • 70+ ms : Excellent, récupérati",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 315,
+"kind": "str",
+"ctx": "traduire",
+"text": "La fréquence cardiaque au repos est un predicteur independant de mortalite cardiovasculaire. CLASSIFICATION (Fox et al. 2007, meta analyse 46 etudes): • 40 à 60",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 351,
+"kind": "str",
+"ctx": "traduire",
+"text": "La durée de sommeil optimale pour la santé. CLASSIFICATION (Cappuccio et al. 2010, meta analyse 16 etudes): • <6h : Insuffisant, +48% risque mortalite • 6 à 7h ",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 389,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le score de récupération estime ta capacite a performer et t'entrainer. CLASSIFICATION: • 0 à 33% : Rouge, repos recommande • 34 à 66% : Jaune, entraînement mod",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 427,
+"kind": "str",
+"ctx": "traduire",
+"text": "L'Indice de Masse Corporelle (IMC) = Poids (kg) / Taille au carre (m2) CLASSIFICATION (Prospective Studies Collaboration 2009): Meta analyse de 57 etudes, 894 5",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 466,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le tour de taille mesure la graisse abdominale, facteur de risque cardiovasculaire. ATTENTION: Les seuils absolus (90cm, 102cm) sont des reperes GENERAUX. METHO",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 503,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le tour de taille mesure la graisse abdominale, facteur de risque cardiovasculaire. ATTENTION: Les seuils absolus (80cm, 88cm) sont des reperes GENERAUX. METHOD",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 543,
+"kind": "str",
+"ctx": "traduire",
+"text": "La masse osseuse represente le poids mineral de ton squelette. CLASSIFICATION (proportionnelle au poids corporel): • <2.8 kg : Faible, risque osteoporotique • 2",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 582,
+"kind": "str",
+"ctx": "traduire",
+"text": "La masse osseuse represente le poids mineral de ton squelette. CLASSIFICATION (proportionnelle au poids corporel): • <2.2 kg : Faible, risque osteoporotique • 2",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 642,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le metabolisme de base (BMR) = énergie brulee au repos complet pendant 24h. TON BMR ESTIME: environ {0} kcal/jour (Base sur: {1}kg, {2}cm, {3} ans) EQUATION MIF",
+"cat": "donnees"
+},
+{
+"f": "lib/healthRanges.ts",
+"line": 662,
+"kind": "str",
+"ctx": "traduire",
+"text": "L'intensite d'entraînement mesure l'effort relatif par rapport a ta capacite maximale. CLASSIFICATION (Banister TRIMP model): • 0 à 50% : Leger, récupération ac",
+"cat": "donnees"
+},
+{
+"f": "lib/notificationService.ts",
+"line": 589,
+"kind": "str",
+"ctx": "identifier",
+"text": "yoroi-deux-fois",
+"cat": "notifications"
+},
+{
+"f": "lib/partnerPdfService.ts",
+"line": 51,
+"kind": "str",
+"ctx": "traduire",
+"text": "<!DOCTYPE html> <html> <head> <meta charset=\"utf-8\" /> <title>Fiche {0}</title> <style> body { font-family: -apple-system, Helvetica, sans-serif; color: #111; m",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/pdfExport.ts",
+"line": 76,
+"kind": "str",
+"ctx": "traduire",
+"text": "<!DOCTYPE html> <html> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <style> * { margin: 0; padding: 0; b",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/pdfExport.ts",
+"line": 76,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "<div class=\"stat-item\"> <div class=\"stat-value\">{x}</div> <div class=\"stat-label\">IMC actuel</div> </div>",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/pdfExport.ts",
+"line": 81,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "<!-- HISTORIQUE POIDS --> <h2>Historique des pesees ({x} entrees)</h2> <table> <thead> <tr> <th>Date</th> <th>Poids (kg)</th> <th>Graisse (%)</th> <th>Muscle (%",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/pdfExport.ts",
+"line": 106,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "<p style=\"font-size: 11px; color: #9CA3AF; margin-top: 8px;\">Affichage des 20 dernieres entrees sur {x}</p>",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/pdfExport.ts",
+"line": 112,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "<div class=\"measurement-row\" style=\"border-bottom: 2px solid #E5E7EB; padding-bottom: 16px; margin-bottom: 12px;\"> <span style=\"font-weight: 600;\">Mesure</span>",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/slotInjuryService.ts",
+"line": 111,
+"kind": "tpl",
+"ctx": "cancelSlot",
+"text": "Blessure: {x} (EVA {x}/10)",
+"cat": "logique_lib"
+},
+{
+"f": "lib/trainingExportService.ts",
+"line": 230,
+"kind": "tpl",
+"ctx": "logs.forEach",
+"text": "Séries : {x}",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/trainingExportService.ts",
+"line": 232,
+"kind": "tpl",
+"ctx": "logs.forEach",
+"text": "Poids : {x}kg",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/trainingExportService.ts",
+"line": 233,
+"kind": "tpl",
+"ctx": "logs.forEach",
+"text": "Distance : {x}km",
+"cat": "exports_pdf_partage"
+},
+{
+"f": "lib/v2/armure.ts",
+"line": 1066,
+"kind": "tpl",
+"ctx": "add",
+"text": "semaine:{x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/armure.ts",
+"line": 1274,
+"kind": "tpl",
+"ctx": "keys.has",
+"text": "migration:rang{x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/armure.ts",
+"line": 1276,
+"kind": "tpl",
+"ctx": "add",
+"text": "migration:rang{x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/format.ts",
+"line": 203,
+"kind": "tpl",
+"ctx": "s.names.flatMap",
+"text": "eau_{x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/format.ts",
+"line": 203,
+"kind": "tpl",
+"ctx": "s.names.flatMap",
+"text": "{x}_eau",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/format.ts",
+"line": 203,
+"kind": "tpl",
+"ctx": "s.names.flatMap",
+"text": "eau_{x}_l",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/format.ts",
+"line": 288,
+"kind": "str",
+"ctx": "traduire",
+"text": "Compléments, à respecter aussi : 13. Si l'heure de la mesure est visible, ajoute dans le bloc la ligne heure: HH:MM. Deux pesées le même jour à des heures diffé",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/format.ts",
+"line": 294,
+"kind": "str",
+"ctx": "traduire",
+"text": "19. Mensurations en plus au mètre ruban, en cm, chacune en ligne autre avec ces noms : Tour de poignet, Tour de cheville, Tour de genou, Tour de fessiers, Taill",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/format.ts",
+"line": 301,
+"kind": "str",
+"ctx": "traduire",
+"text": "20. Le contexte de la pesée, seulement s'il est écrit ou affiché : moment: reveil, avant_seance, apres_seance ou autre, et a_jeun: oui ou non. 21. Biomarqueurs,",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/format.ts",
+"line": 303,
+"kind": "str",
+"ctx": "traduire",
+"text": "Je t'envoie des photos pour mon application YOROI, parfois tout un dossier pris à des dates différentes : écrans de balance (toute marque), captures d'une appli",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/photoPrep.ts",
+"line": 128,
+"kind": "str",
+"ctx": "traduire",
+"text": "<!doctype html><html><head><meta charset=\"utf-8\"><style> @page { margin: 24px; } body { margin: 0; font-family: -apple-system, Helvetica, Arial, sans-serif; col",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/photos.ts",
+"line": 146,
+"kind": "tpl",
+"ctx": "",
+"text": "sans-date_{x}.{x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/photos.ts",
+"line": 157,
+"kind": "tpl",
+"ctx": "",
+"text": "YOROI_photos_{x}_au_{x}.pdf",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/photos.ts",
+"line": 179,
+"kind": "str",
+"ctx": "traduire",
+"text": "Les photos sont numérotées dans cet ordre, de la plus ancienne à la plus récente. Elles peuvent arriver dans un document PDF, une photo par page avec son numéro",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/balance/photos.ts",
+"line": 180,
+"kind": "str",
+"ctx": "traduire",
+"text": "Pour la date d'un bloc : si une date est visible sur l'écran, la capture, le ticket ou la note photographiés, elle prime (date_source: ecran ou ticket). Si aucu",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/cartes/avantApres.ts",
+"line": 62,
+"kind": "tpl",
+"ctx": "cle",
+"text": "avant_apres:{x}:{x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/cartes/demo.ts",
+"line": 140,
+"kind": "str",
+"ctx": "cle",
+"text": "semaine:demo2",
+"cat": "donnees"
+},
+{
+"f": "lib/v2/cartes/demo.ts",
+"line": 153,
+"kind": "str",
+"ctx": "cle",
+"text": "mois:demo",
+"cat": "donnees"
+},
+{
+"f": "lib/v2/cartes/demo.ts",
+"line": 163,
+"kind": "str",
+"ctx": "cle",
+"text": "mois:demo2",
+"cat": "donnees"
+},
+{
+"f": "lib/v2/cartes/exemples.ts",
+"line": 134,
+"kind": "str",
+"ctx": "cle",
+"text": "avant_apres:exemple",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/cartes/moteur/critereAplus.ts",
+"line": 573,
+"kind": "tpl",
+"ctx": "raisons.push",
+"text": "{x} coupe{x} dans les cheveux (creux de {x} px au plus)",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/cartes/moteur/familles.ts",
+"line": 392,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "Ceinture {x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/cartes/moteur/grille.ts",
+"line": 108,
+"kind": "str",
+"ctx": "",
+"text": "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~àâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒÆ−’«»·…°",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/cartes/periode.ts",
+"line": 321,
+"kind": "str",
+"ctx": "",
+"text": "objectifs",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 43,
+"kind": "str",
+"ctx": "traduire",
+"text": "Marcher en pente fait travailler ton cœur à intensité modérée, sans les chocs de la course. Une étude sur 12 adultes en surpoids montre qu'en marchant plus lent",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 56,
+"kind": "str",
+"ctx": "traduire",
+"text": "C'est la Première Loi de la Thermodynamique. Peu importe le régime (Keto, Jeûne, Paleo), s'il n'y a pas de déficit, il n'y a pas de perte de gras. Les travaux d",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 69,
+"kind": "str",
+"ctx": "traduire",
+"text": "San Millán et Brooks ont comparé des cyclistes professionnels, des personnes modérément actives et des personnes avec un syndrome métabolique. Plus le lactate m",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 82,
+"kind": "str",
+"ctx": "traduire",
+"text": "L'Effet Thermique (TEF) des protéines est de 20 à 30%. Pour 100kcal ingérées, 25 sont brûlées par la digestion (contre 3% pour le gras). De plus, elles sont les",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 95,
+"kind": "str",
+"ctx": "traduire",
+"text": "Les fibres solubles gonflent dans l'estomac et déclenchent la libération de GLP 1 (l'hormone de satiété imitée par un médicament contre le diabète utilisé pour ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 108,
+"kind": "str",
+"ctx": "traduire",
+"text": "Chez des sportifs adolescents, dormir moins de 8 h était associé à un risque de blessure 1,7 fois plus élevé. Le manque de sommeil élève le cortisol (cataboliqu",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 121,
+"kind": "str",
+"ctx": "traduire",
+"text": "Boire de l'eau augmente un peu ta dépense d'énergie, mais l'effet est faible. Une première étude sur 14 personnes avait trouvé +30 % après 500 ml d'eau. Ce chif",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 134,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le Dr Levine a observé que des personnes sédentaires en légère obésité restaient assises environ 2 h de plus par jour que des personnes minces. Bouger autant qu",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 147,
+"kind": "str",
+"ctx": "traduire",
+"text": "Une méta analyse de 2022 (16 études d'observation) montre que la musculation est associée à un risque de mortalité toutes causes environ 15 % plus bas. Le plus ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 160,
+"kind": "str",
+"ctx": "traduire",
+"text": "C'est le complément le plus étudié et l'un des plus efficaces pour les efforts courts et intenses. Après une phase de charge, la performance sur des efforts int",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 161,
+"kind": "str",
+"ctx": "traduire",
+"text": "5g par jour, tous les jours. Monohydrate (la forme la moins chère est la meilleure). Pas besoin de phase de charge : sans elle, tes réserves se remplissent en 3",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 173,
+"kind": "str",
+"ctx": "traduire",
+"text": "Dans une étude de Schoenfeld sur 21 hommes entraînés pendant 8 semaines, ceux qui se reposaient 3 minutes ont gagné plus de force que ceux qui se reposaient 1 m",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 199,
+"kind": "str",
+"ctx": "traduire",
+"text": "Après un effort intense, une récupération active (footing ou vélo léger) fait baisser le lactate dans le sang plus vite que rester assis. Dans une petite étude ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 212,
+"kind": "str",
+"ctx": "traduire",
+"text": "Behm montre que des étirements statiques longs juste avant l'effort peuvent baisser un peu la force. Des étirements courts (moins de 90 s au total par muscle) e",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 225,
+"kind": "str",
+"ctx": "traduire",
+"text": "Au repos, 1 kg de muscle brûle environ 13 kcal par jour, contre 4,5 kcal pour la graisse. Gagner 5 kg de muscle représente environ 65 kcal de plus par jour. C'e",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 238,
+"kind": "str",
+"ctx": "traduire",
+"text": "3 à 6 mg/kg de caféine améliore la performance d'endurance d'environ 2 à 4 % en moyenne. Les effets sur la force et le sprint existent aussi, mais varient plus.",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 264,
+"kind": "str",
+"ctx": "traduire",
+"text": "Chez des femmes en bonne santé, celles qui stockaient plus de graisse au niveau du ventre sécrétaient plus de cortisol face à un stress. L'étude montre un lien,",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 277,
+"kind": "str",
+"ctx": "traduire",
+"text": "Lally et al. (2010) ont suivi 96 personnes pendant 12 semaines. Résultat : 66 jours en médiane pour atteindre l'automaticité. La fourchette va de 18 à 254 jours",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 278,
+"kind": "str",
+"ctx": "traduire",
+"text": "Commence petit (2 min d'exercice suffit). Attache la nouvelle habitude à une existante (après le café du matin). Ne casse jamais la chaîne 2 jours de suite. Soi",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 289,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le sommeil profond (stade N3) est la phase où ton corps récupère le plus physiquement. Une grande partie de l'hormone de croissance de la journée est sécrétée p",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 290,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le sommeil fixe les gestes techniques appris dans la journée. Dans une étude de Walker (2002), une séquence de doigts apprise le soir était environ 20 % plus ra",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 291,
+"kind": "str",
+"ctx": "traduire",
+"text": "Évite l'alcool le soir : il fragmente la fin de nuit et réduit le sommeil paradoxal. Fais du sport, mais évite un effort intense juste avant de dormir. Maintien",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 303,
+"kind": "str",
+"ctx": "traduire",
+"text": "11 basketteurs universitaires ont visé 10 h au lit par nuit pendant 5 à 7 semaines. Leur sprint est passé de 16,2 à 15,5 secondes et leur adresse aux lancers fr",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 304,
+"kind": "str",
+"ctx": "traduire",
+"text": "Dors 7 à 9 h, et allonge tes nuits en période de charge si tu peux. Te lever trop tôt coupe les derniers cycles, les plus riches en sommeil paradoxal. L'alcool ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 319,
+"kind": "str",
+"ctx": "traduire",
+"text": "Tableau officiel des points du règlement international de JJB. +2 pts : amenée au sol, renversement, genou sur l'estomac. +3 pts : passage de garde. +4 pts : mo",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 320,
+"kind": "str",
+"ctx": "traduire",
+"text": "La hiérarchie des positions dicte ta stratégie de match. Une montée (4 pts) vaut deux takedowns. En fin de match serré, les avantages (tiebreaker) décident avan",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 321,
+"kind": "str",
+"ctx": "traduire",
+"text": "Priorité stratégique : cherche les 4 pts (montée, dos) depuis le passage de garde (3 pts). En cas d'égalité, cumule les avantages. Ne sois jamais passif, les pé",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 332,
+"kind": "str",
+"ctx": "traduire",
+"text": "2 points pour deux actions distinctes. Amenée au sol : projeter/emmener l'adversaire au sol depuis debout en gardant une position de contrôle. Renversement : re",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 333,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ce sont les actions de transition debout → sol. Maîtriser l'amenée au sol donne 2 pts + position avantageuse immédiatement. Depuis la garde adverse, un renverse",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 334,
+"kind": "str",
+"ctx": "traduire",
+"text": "Amenée au sol : single leg, double leg, arm drag, projections judo. Renversement : butterfly sweep, tripod, scissor sweep, hip bump, berimbolo. Condition obliga",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 345,
+"kind": "str",
+"ctx": "traduire",
+"text": "2 points pour placer son genou sur l'estomac/ventre de l'adversaire en position de contrôle. L'adversaire est au sol, tu es en appui avec ton genou posé sur son",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 346,
+"kind": "str",
+"ctx": "traduire",
+"text": "Position de transition stratégique entre side control et montée. Elle force l'adversaire à réagir, créant des opportunités de finition ou de progression vers le",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 347,
+"kind": "str",
+"ctx": "traduire",
+"text": "Chaîne classique : side control → genou sur l'estomac (2 pts) → montée (4 pts). Contrôle la ceinture + col/nuque pour maintenir la pression. Attention : le geno",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 358,
+"kind": "str",
+"ctx": "traduire",
+"text": "3 points pour dépasser la garde de l'adversaire et stabiliser une position de contrôle latéral (side control, north south) pendant 3 secondes. L'adversaire ne d",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 359,
+"kind": "str",
+"ctx": "traduire",
+"text": "Action la plus fréquente en compétition, porte d'entrée vers les positions dominantes 4 pts. 3 pts vs 2 pts = avantage potentiellement décisif. En bas niveau, b",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 360,
+"kind": "str",
+"ctx": "traduire",
+"text": "Techniques clés : toreando, leg drag, knee cut, smash pass, over under, stack pass, bull fighter, headquarters. Clé : stabiliser 3 secondes complètes SANS que l",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 371,
+"kind": "str",
+"ctx": "traduire",
+"text": "4 points, valeur maximale, pour deux positions distinctes. Montée : être assis sur le torse adverse, cuisses de chaque côté, face à sa tête. Contrôle du dos : ê",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 372,
+"kind": "str",
+"ctx": "traduire",
+"text": "Positions les plus haut cotées car elles offrent les meilleures opportunités de soumission. Une montée réussie oblige l'adversaire à dépenser énormément d'énerg",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 373,
+"kind": "str",
+"ctx": "traduire",
+"text": "Montée : depuis side control ou KoS → montée. Contrôle du dos : prise de dos depuis turtle, berimbolo, ou basculement depuis la montée. Il faut les deux crochet",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 384,
+"kind": "str",
+"ctx": "traduire",
+"text": "L'avantage est un tiebreaker, il ne s'additionne PAS au score principal. Accordé pour quasi actions non finalisées : quasi soumission, quasi renversement, quasi",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 385,
+"kind": "str",
+"ctx": "traduire",
+"text": "Décisifs en compétition, beaucoup de matchs haut niveau se terminent à égalité de points. Un avantage obtenu à la 1ère minute peut décider du résultat à la dern",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 386,
+"kind": "str",
+"ctx": "traduire",
+"text": "Obtenir un avantage : tenter une soumission (même ratée), menacer une passe de garde sans finaliser, quasi sweep. Rappel : 2ème pénalité adversaire = +1 avantag",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 397,
+"kind": "str",
+"ctx": "traduire",
+"text": "Système progressif en 4 niveaux. 1ère pénalité : avertissement simple (aucun point accordé). 2ème pénalité : +1 avantage accordé à l'adversaire. 3ème pénalité :",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 398,
+"kind": "str",
+"ctx": "traduire",
+"text": "Conçues pour punir la passivité, la fuite, les prises dangereuses ou déloyales. Un compétiteur qui accumule 3 pénalités offre 2 pts à l'adversaire, ce qui peut ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 399,
+"kind": "str",
+"ctx": "traduire",
+"text": "Éviter : passivité prolongée, fuir hors du tapis, retarder intentionnellement, techniques interdites à son grade. Surveiller les pénalités adversaire : à sa 2èm",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 410,
+"kind": "str",
+"ctx": "traduire",
+"text": "Les techniques autorisées varient selon le grade. Chez les adultes, en blanche : étranglements, clés de bras (armbar, kimura, americana, omoplata) et clé de che",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 411,
+"kind": "str",
+"ctx": "traduire",
+"text": "Appliquer une technique interdite à son grade = disqualification immédiate, même si c'est involontaire. En plus, certaines soumissions peuvent blesser un parten",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/competition/savoirData.ts",
+"line": 412,
+"kind": "str",
+"ctx": "traduire",
+"text": "Règle pratique : jusqu'à la violette, la seule attaque de jambe permise est la clé de cheville droite. Kneebar et toe hold attendent la marron. Le heel hook res",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/creator/migrations.ts",
+"line": 49,
+"kind": "tpl",
+"ctx": "traduirePluriel",
+"text": "le {x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/creator/migrations.ts",
+"line": 49,
+"kind": "tpl",
+"ctx": "traduirePluriel",
+"text": ", remises le {x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/creator/nouvelUtilisateur.ts",
+"line": 139,
+"kind": "str",
+"ctx": "traduire",
+"text": "Heny est chargée. Reviens d’abord à tes vraies données, puis lance la vue nouvel utilisateur : sinon c’est Heny qui serait mise de côté à la place de tes donnée",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/creator/nouvelUtilisateur.ts",
+"line": 498,
+"kind": "tpl",
+"ctx": "pb.push",
+"text": "clé {x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/demo/logoFirstJJA.ts",
+"line": 6,
+"kind": "str",
+"ctx": "",
+"text": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAMAAABrrFhUAAAAYFBMVEUAAAAAAAD8/PwnJyeIiIjo6OjGxsYWFhZnZ2c2NjbX19d3d3eWlpa2trZXV1enp6dHR0cAAAAAAAAAAAAAAA",
+"cat": "donnees"
+},
+{
+"f": "lib/v2/mesures/sac.ts",
+"line": 193,
+"kind": "tpl",
+"ctx": "[base.heure ? `heure: ${base.heure}` : '', base.appareil ? `appareil: ${base.appareil}` : ''].filter",
+"text": "heure: {x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/montre/contexte.ts",
+"line": 192,
+"kind": "str",
+"ctx": "",
+"text": "tout",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/nav/RouvrirDernierePage.tsx",
+"line": 211,
+"kind": "str",
+"ctx": "finir",
+"text": "pas d’arrivée sur l’accueil",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/nav/RouvrirDernierePage.tsx",
+"line": 225,
+"kind": "str",
+"ctx": "finir",
+"text": "donnée absente, accueil",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/nav/depuisLePlus.ts",
+"line": 26,
+"kind": "str",
+"ctx": "",
+"text": "add-combat",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/nav/depuisLePlus.ts",
+"line": 29,
+"kind": "str",
+"ctx": "",
+"text": "add-combat-session",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/notifications/rappels.ts",
+"line": 38,
+"kind": "str",
+"ctx": "traduire",
+"text": "YOROI te prévient les jours et à l’heure que tu choisis, rien de plus. Jamais de chiffre de santé sur l’écran verrouillé. Ton téléphone va te demander l’autoris",
+"cat": "notifications"
+},
+{
+"f": "lib/v2/nouveautes/quoiDeNeuf.ts",
+"line": 147,
+"kind": "str",
+"ctx": "sticker",
+"text": "partager",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/nutrition/mange.ts",
+"line": 257,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ces chiffres viennent de ton app de repas, qui les écrit dans Health Connect. YOROI les lit seulement. Pour les voir ici, active le partage avec Health Connect ",
+"cat": "donnees"
+},
+{
+"f": "lib/v2/nutrition/mange.ts",
+"line": 258,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ces chiffres viennent de ton app de repas, qui les écrit dans l’app Santé de ton téléphone. YOROI les lit seulement. Pour les voir ici, active le partage avec l",
+"cat": "donnees"
+},
+{
+"f": "lib/v2/onboarding/etatOuverture.ts",
+"line": 76,
+"kind": "tpl",
+"ctx": "l.log?.warn",
+"text": "[Ouverture] Lecture {x} echouee (essai {x}/3)",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/onboarding/etatOuverture.ts",
+"line": 96,
+"kind": "str",
+"ctx": "l.log?.info",
+"text": "[Ouverture] Simulation d'une premiere installation (Studio)",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/onboarding/etatOuverture.ts",
+"line": 177,
+"kind": "str",
+"ctx": "l.log?.info",
+"text": "[Ouverture] Reinstallation : profil du trousseau sans aucune trace locale, onboarding complet",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/onboarding/etatOuverture.ts",
+"line": 183,
+"kind": "str",
+"ctx": "l.log?.warn",
+"text": "[Ouverture] Lecture impossible : l'app s'ouvre SANS onboarding par securite",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/onboarding/etatOuverture.ts",
+"line": 186,
+"kind": "str",
+"ctx": "l.log?.info",
+"text": "[Ouverture] Aucun utilisateur : onboarding",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/onboarding/freins.ts",
+"line": 31,
+"kind": "str",
+"ctx": "traduire",
+"text": "Ils se cachent **dans les détails**. Une pesée, une mensuration, une charge notée : mises bout à bout, elles **dessinent ta courbe**. YOROI **les garde pour toi",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/perf/lireSeances.ts",
+"line": 64,
+"kind": "str",
+"ctx": "base.getFirstAsync",
+"text": "SELECT total_changes() AS c",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/photos/outils.ts",
+"line": 60,
+"kind": "tpl",
+"ctx": "traduirePluriel",
+"text": "et {x} mois",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/briques.ts",
+"line": 114,
+"kind": "str",
+"ctx": "depuis",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 130,
+"kind": "str",
+"ctx": "sources",
+"text": "schoenfeld2016repos",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 285,
+"kind": "str",
+"ctx": "principes",
+"text": "Pourquoi ce mélange : le PPL donne une grosse séance à chaque groupe, l’Upper Lower le refait travailler quelques jours plus tard. Chaque muscle passe deux fois",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 286,
+"kind": "str",
+"ctx": "principes",
+"text": "Deux passages par semaine, c’est ce qui permet de faire 12 à 16 séries par grand muscle sans séances interminables. C’est surtout le volume qui fait grandir le ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 287,
+"kind": "str",
+"ctx": "principes",
+"text": "Environ 12 à 16 séries par semaine pour les pectoraux, le dos et les cuisses, la zone conseillée chez les pratiquants entraînés. Les bras ont moins de séries di",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 331,
+"kind": "str",
+"ctx": "accroche",
+"text": "Push lundi, Pull mardi, repos mercredi, Upper jeudi, Lower vendredi. Le haut du corps deux fois par semaine, les jambes une fois : parfait si ton sport fait déj",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 340,
+"kind": "str",
+"ctx": "principes",
+"text": "Place Lower le plus loin possible de ton match ou de ta séance la plus dure. Avec un match le dimanche : Lower le mardi ou le mercredi, jamais la veille ni l’av",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 341,
+"kind": "str",
+"ctx": "principes",
+"text": "Sois honnête avec toi : tes jambes n’ont qu’une séance par semaine, environ 12 séries. À volume égal, une séance donne autant de muscle que deux, mais tu ne mon",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 343,
+"kind": "str",
+"ctx": "principes",
+"text": "Le foot et la course comptent aussi : ajoutée à la musculation, la course a freiné le muscle et la force, d’autant plus que les séances étaient longues et nombr",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 382,
+"kind": "str",
+"ctx": "principes",
+"text": "Pectoraux, dos, épaules et bras passent deux fois par semaine : travailler un muscle deux fois par semaine donne au moins autant de muscle qu’une seule fois, à ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 384,
+"kind": "str",
+"ctx": "principes",
+"text": "Sois honnête avec toi : il n’y a aucune séance de jambes. Le foot ou la course entretiennent tes jambes, mais ne les font pas gagner en force comme une séance d",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 436,
+"kind": "str",
+"ctx": "principes",
+"text": "Garde les mêmes exercices pendant 8 à 12 semaines : c’est comme ça que tu vois tes charges monter. Change un exercice seulement s’il te fait mal ou si tu stagne",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 512,
+"kind": "str",
+"ctx": "principes",
+"text": "Pectoraux, dos, épaules et jambes reçoivent 12 à 16 séries dans leur séance : la fourchette conseillée chez les pratiquants entraînés. Biceps et triceps en reço",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 749,
+"kind": "str",
+"ctx": "sources",
+"text": "schoenfeld2016repos",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 790,
+"kind": "str",
+"ctx": "principes",
+"text": "Hip thrust et squat profond font grossir les fessiers autant l’un que l’autre, le squat fait en plus les cuisses. Descends bas : en squat complet, les fessiers ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1152,
+"kind": "str",
+"ctx": "principes",
+"text": "Tu as des manchons de grip en tissu de kimono ? Attache tes manchons sur la poignée de l’haltère ou du kettlebell : marche du fermier, rowing, swings et curls m",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1153,
+"kind": "str",
+"ctx": "principes",
+"text": "Les doigts et la main sont la zone la plus blessée en JJB : arrête si une douleur apparaît dans un doigt, et ne fais pas ces séances la veille d’une compétition",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1195,
+"kind": "str",
+"ctx": "principes",
+"text": "Vise une perte d’environ 0,5 à 1 % de ton poids par semaine. Plus vite, tu perds du muscle : chez des athlètes, la perte lente a fait gagner du muscle, la rapid",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1199,
+"kind": "str",
+"ctx": "principes",
+"text": "La marche inclinée en zone 2 ajoute de la dépense avec peu de fatigue : tu récupères vite et tes séances de musculation n’en souffrent pas. Mais c’est ton défic",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1250,
+"kind": "str",
+"ctx": "consigne",
+"text": "40 minutes de marche inclinée. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complètes. Lâche les barres : t’y ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1252,
+"kind": "str",
+"ctx": "consigne",
+"text": "30 minutes de marche inclinée. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complètes. Lâche les barres : t’y ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1253,
+"kind": "str",
+"ctx": "consigne",
+"text": "35 minutes de marche inclinée. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complètes. Lâche les barres : t’y ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1254,
+"kind": "str",
+"ctx": "consigne",
+"text": "40 minutes de marche inclinée. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complètes. Lâche les barres : t’y ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1255,
+"kind": "str",
+"ctx": "consigne",
+"text": "45 minutes de marche inclinée. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complètes. Lâche les barres : t’y ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1321,
+"kind": "str",
+"ctx": "principes",
+"text": "Ce qui fait perdre du poids, c’est surtout ce que tu manges. Le sport seul fait perdre peu, environ 2 kg en moyenne : alimentation et sport ensemble font nettem",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1324,
+"kind": "str",
+"ctx": "principes",
+"text": "Plus de 150 minutes d’activité par semaine aident à perdre, plus de 250 aident à ne pas reprendre : les marches de ce programme comptent, tes pas de la journée ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1327,
+"kind": "str",
+"ctx": "principes",
+"text": "Zone 2 : un effort où tu peux encore parler en phrases complètes, environ 60 à 70 % de ta fréquence cardiaque max. Il dépense sans grosse fatigue, tu récupères ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1354,
+"kind": "str",
+"ctx": "consigne",
+"text": "40 minutes de marche inclinée. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complètes. Lâche les barres : t’y ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1356,
+"kind": "str",
+"ctx": "consigne",
+"text": "30 minutes de marche sur tapis, pente de 5 à 6 %, vers 4,5 km/h. Tu dois pouvoir parler en phrases complètes. Lâche les barres. Pas de tapis ? Marche vite en cô",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1358,
+"kind": "str",
+"ctx": "consigne",
+"text": "40 minutes de marche inclinée. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complètes. Lâche les barres : t’y ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1406,
+"kind": "str",
+"ctx": "principes",
+"text": "Prends 0,25 à 0,5 % de ton poids par semaine : le haut de la fourchette si tu débutes, le bas si tu t’entraînes depuis longtemps. Pèse toi plusieurs fois par se",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1409,
+"kind": "str",
+"ctx": "principes",
+"text": "Les gros muscles (pectoraux, dos, épaules, cuisses) travaillent deux fois par semaine avec au moins 10 séries directes. Les bras ont 6 séries directes, plus tou",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1483,
+"kind": "str",
+"ctx": "principes",
+"text": "Le plan suit le programme de 8 semaines de l’étude GRONORUN : environ 30 minutes de course la première semaine, une semaine plus douce au milieu, 30 minutes d’a",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1486,
+"kind": "str",
+"ctx": "principes",
+"text": "Un jour de repos entre deux sorties. Les débutants se blessent deux fois plus que les coureurs habitués : une douleur qui dure plus de deux jours, refais la sem",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1487,
+"kind": "str",
+"ctx": "principes",
+"text": "Au début, le temps de course double vite, mais il part de très bas : c’est le plan testé dans l’étude, et chez 532 débutants il n’a pas fait plus de blessés qu’",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1524,
+"kind": "str",
+"ctx": "principes",
+"text": "Environ 80 % du temps de course en facile, 20 % en dur : c’est la répartition des meilleurs coureurs d’endurance, et chez des coureurs loisir elle a fait gagner",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1525,
+"kind": "str",
+"ctx": "principes",
+"text": "La séance de fractionné reprend le 4 fois 4 minutes : 4 minutes dur, à 90 à 95 % de ta fréquence cardiaque max, 3 minutes en trottinant. En huit semaines, la VO",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1608,
+"kind": "str",
+"ctx": "principes",
+"text": "Les pectoraux reçoivent environ 17 séries par semaine, réparties sur deux séances : chez les pratiquants entraînés, la zone utile est de 12 à 20 séries par musc",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1609,
+"kind": "str",
+"ctx": "principes",
+"text": "Plus de séries ne veut pas dire plus de muscle : chez des pratiquants de 3 ans et plus, ajouter 30 à 60 % de séries n’a pas fait mieux. Ici le volume est fixé, ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1611,
+"kind": "str",
+"ctx": "principes",
+"text": "Progresse en charge ou en répétitions : les deux donnent autant de muscle. Ce qui ne marche pas, c’est refaire la même chose pendant des mois. YOROI te dit quan",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1612,
+"kind": "str",
+"ctx": "principes",
+"text": "Développé incliné en premier : chez des débutants, il a fait plus grossir le haut des pectoraux que le développé à plat. Pas encore prouvé chez les entraînés, m",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1683,
+"kind": "str",
+"ctx": "principes",
+"text": "Fessiers : le hip thrust et le squat profond les font grossir autant l’un que l’autre. Le squat fait aussi grossir les cuisses : si tu veux surtout les fessiers",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1687,
+"kind": "str",
+"ctx": "principes",
+"text": "Ventre plat : faire des abdos ne fait pas fondre la graisse du ventre (un bras entraîné seul n’a pas perdu plus de gras que l’autre). C’est le cardio et l’alime",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1761,
+"kind": "str",
+"ctx": "principes",
+"text": "Commence doucement : semaine 1, 2 séries de 5. Ajoute une ou deux répétitions par semaine jusqu’à 3 séries de 8 à 10 vers la sixième semaine, comme dans l’essai",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1762,
+"kind": "str",
+"ctx": "principes",
+"text": "Le gainage Copenhagen, seul exercice d’un programme testé chez 652 joueurs, a réduit de 41 % les problèmes d’aine. Douleur au delà de 3 sur 10 : prends la versi",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1763,
+"kind": "str",
+"ctx": "principes",
+"text": "Des sauts deux fois par semaine pendant au moins 7 semaines : chez les jeunes footballeurs, la détente et le sprint progressent. Atterris en douceur, genoux dan",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1810,
+"kind": "str",
+"ctx": "principes",
+"text": "Le travail de l’épaule reprend un programme testé chez 660 handballeurs, un autre sport de bras au dessus de la tête : rotateurs et omoplates. Il a réduit de 28",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1873,
+"kind": "str",
+"ctx": "consigne",
+"text": "Chaque position 2 fois 30 à 60 secondes, de chaque côté : fente basse pour l’avant de la hanche, pigeon pour le fessier, papillon assis pour l’intérieur des cui",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1884,
+"kind": "str",
+"ctx": "consigne",
+"text": "Chaque position 2 fois 30 à 60 secondes, de chaque côté : bras tendu contre un mur pour le pectoral, bras croisé devant toi pour l’arrière de l’épaule, main dan",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1895,
+"kind": "str",
+"ctx": "consigne",
+"text": "Chaque position 2 fois 30 à 60 secondes, de chaque côté : quadriceps debout talon vers la fesse, ischios assis jambe tendue, mollet contre un mur jambe tendue p",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1912,
+"kind": "str",
+"ctx": "principes",
+"text": "Un cou plus fort est associé à moins de commotions chez 6662 lycéens, mais aucun essai n’a montré qu’entraîner le cou seul en évite. Personne ne peut te promett",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1957,
+"kind": "str",
+"ctx": "",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1957,
+"kind": "str",
+"ctx": "",
+"text": "prise-de-masse-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1957,
+"kind": "str",
+"ctx": "",
+"text": "perte-poids-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1957,
+"kind": "str",
+"ctx": "",
+"text": "combat-force-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/catalogue.ts",
+"line": 1957,
+"kind": "str",
+"ctx": "",
+"text": "cou-combat-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/charge.ts",
+"line": 117,
+"kind": "str",
+"ctx": "texte",
+"text": "Ta bonne charge : tu fais les 12 proprement, et tu sens que tu en ferais encore 2 ou 3. Trop facile ? Ajoute un peu à la série suivante. La technique casse ? En",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/charge.ts",
+"line": 119,
+"kind": "str",
+"ctx": "texte",
+"text": "Haut de la fourchette sur toutes les séries, deux séances de suite : YOROI monte la charge d’environ 5 %. Au poids du corps, comme les tractions, passe à une ve",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/charge.ts",
+"line": 123,
+"kind": "str",
+"ctx": "",
+"text": "Au début, tu vas mal juger ce qu’il te reste : presque tout le monde pense être plus près de l’échec qu’en réalité. Ça s’améliore souvent avec la pratique, sans",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 113,
+"kind": "str",
+"ctx": "",
+"text": "objectifs",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 152,
+"kind": "str",
+"ctx": "pourquoi",
+"text": "Tu pars de zéro : c’est le bon départ. Tout le corps, trois fois par semaine, des exercices simples et guidés. YOROI te dit combien de séries et de répétitions ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 182,
+"kind": "str",
+"ctx": "autres",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 182,
+"kind": "str",
+"ctx": "autres",
+"text": "perte-poids-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 186,
+"kind": "str",
+"ctx": "autres",
+"text": "prise-de-masse-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 206,
+"kind": "str",
+"ctx": "autres",
+"text": "combat-force-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 209,
+"kind": "str",
+"ctx": "autres",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 218,
+"kind": "str",
+"ctx": "autres",
+"text": "cou-combat-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 222,
+"kind": "str",
+"ctx": "",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 226,
+"kind": "str",
+"ctx": "autres",
+"text": "combat-force-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 234,
+"kind": "str",
+"ctx": "autres",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/choix.ts",
+"line": 240,
+"kind": "str",
+"ctx": "autres",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 34,
+"kind": "str",
+"ctx": "points",
+"text": "Pareil ailleurs : un bras entraîné seul pendant 12 semaines n’a pas perdu plus de gras que l’autre. Une petite étude récente trouve un léger effet des abdos, à ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 69,
+"kind": "str",
+"ctx": "programmes",
+"text": "perte-poids-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 87,
+"kind": "str",
+"ctx": "points",
+"text": "Chez des grimpeurs, huit semaines de suspensions ont augmenté l’endurance du grip : +45 % en suspensions répétées, +34 % en suspensions lestées, mais seulement ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 97,
+"kind": "str",
+"ctx": "points",
+"text": "Manchons de grip en tissu de kimono : attachés sur une haltère ou un kettlebell, ils transforment la marche du fermier, le rowing, les swings ou les curls en tr",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 111,
+"kind": "str",
+"ctx": "programmes",
+"text": "combat-force-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 183,
+"kind": "str",
+"ctx": "programmes",
+"text": "combat-force-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 184,
+"kind": "str",
+"ctx": "sources",
+"text": "schoenfeld2016repos",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 220,
+"kind": "str",
+"ctx": "programmes",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 267,
+"kind": "str",
+"ctx": "points",
+"text": "Chez des pratiquants de 3 ans et plus, ajouter 30 à 60 % de séries n’a pas fait mieux que garder son volume. Si tu fais déjà 20 séries, la solution n’est pas d’",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 288,
+"kind": "str",
+"ctx": "points",
+"text": "Chez des débutants, le développé incliné a fait plus grossir le haut des pectoraux que le développé à plat. Chez les entraînés, aucune étude ne l’a encore vérif",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 290,
+"kind": "str",
+"ctx": "points",
+"text": "Pour le triceps, travailler bras au dessus de la tête a fait environ 1,4 fois plus de muscle : un muscle étiré semble mieux grossir. Pour les pectoraux, ce n’es",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 331,
+"kind": "str",
+"ctx": "programmes",
+"text": "prise-de-masse-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 361,
+"kind": "str",
+"ctx": "programmes",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 460,
+"kind": "str",
+"ctx": "points",
+"text": "Ajoutée à la musculation, la course a freiné le muscle et la force, le vélo non, et d’autant plus que le cardio était long et fréquent. La marche n’a pas été te",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/conseils.ts",
+"line": 466,
+"kind": "str",
+"ctx": "programmes",
+"text": "perte-poids-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/demosTestCorrespondances.ts",
+"line": 99,
+"kind": "str",
+"ctx": "extension_triceps_poulie_corde",
+"text": "0200-dU605di",
+"cat": "donnees"
+},
+{
+"f": "lib/v2/programmes/demosTestCorrespondances.ts",
+"line": 192,
+"kind": "str",
+"ctx": "rowing_haltere_one_arm",
+"text": "0292-C0MA9bC",
+"cat": "donnees"
+},
+{
+"f": "lib/v2/programmes/depart.ts",
+"line": 171,
+"kind": "str",
+"ctx": "['seche-4j', 'perte-poids-4j'].includes",
+"text": "perte-poids-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/depart.ts",
+"line": 172,
+"kind": "str",
+"ctx": "['perte-poids-4j', 'seche-4j', 'fessiers-ventre-4j'].includes",
+"text": "perte-poids-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/depart.ts",
+"line": 173,
+"kind": "str",
+"ctx": "['fessiers-ventre-4j', 'perte-poids-4j', 'seche-4j'].includes",
+"text": "perte-poids-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/depart.ts",
+"line": 174,
+"kind": "str",
+"ctx": "['bas-du-corps-4j', 'fessiers-ventre-4j'].includes",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/finSeance.ts",
+"line": 110,
+"kind": "str",
+"ctx": "10",
+"text": "10 minutes de marche inclinée juste après la musculation. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complèt",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/finSeance.ts",
+"line": 111,
+"kind": "str",
+"ctx": "15",
+"text": "15 minutes de marche inclinée juste après la musculation. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complèt",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/finSeance.ts",
+"line": 112,
+"kind": "str",
+"ctx": "20",
+"text": "20 minutes de marche inclinée juste après la musculation. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complèt",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/finSeance.ts",
+"line": 113,
+"kind": "str",
+"ctx": "30",
+"text": "30 minutes de marche inclinée juste après la musculation. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complèt",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/finSeance.ts",
+"line": 114,
+"kind": "str",
+"ctx": "45",
+"text": "45 minutes de marche inclinée juste après la musculation. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complèt",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/finSeance.ts",
+"line": 118,
+"kind": "str",
+"ctx": "",
+"text": "Les abdos renforcent ton tronc mais ne font pas fondre le ventre. La marche inclinée en zone 2 ajoute de la dépense avec peu de fatigue : tu dois pouvoir parler",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/finSeance.ts",
+"line": 322,
+"kind": "str",
+"ctx": "",
+"text": "Marche inclinée juste après la musculation. Sur tapis, pente de 8 à 12 %, entre 4,5 et 5,5 km/h. Zone 2 : tu peux encore parler en phrases complètes. Lâche les ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/modules.ts",
+"line": 76,
+"kind": "str",
+"ctx": "depuis",
+"text": "cou-combat-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/modules.ts",
+"line": 254,
+"kind": "str",
+"ctx": "exosDuModule",
+"text": "cou-combat-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/modules.ts",
+"line": 292,
+"kind": "str",
+"ctx": "ids",
+"text": "prise-de-masse-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/modules.ts",
+"line": 292,
+"kind": "str",
+"ctx": "ids",
+"text": "bas-du-corps-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/modules.ts",
+"line": 292,
+"kind": "str",
+"ctx": "ids",
+"text": "perte-poids-4j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/modules.ts",
+"line": 293,
+"kind": "str",
+"ctx": "ids",
+"text": "combat-force-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/modules.ts",
+"line": 293,
+"kind": "str",
+"ctx": "ids",
+"text": "cou-combat-2j",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/pourquoi.ts",
+"line": 47,
+"kind": "str",
+"ctx": "sources",
+"text": "schoenfeld2016repos",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/pourquoi.ts",
+"line": 139,
+"kind": "str",
+"ctx": "sources",
+"text": "schoenfeld2016repos",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/sources.ts",
+"line": 15,
+"kind": "str",
+"ctx": "apport",
+"text": "Tous les grands muscles au moins 2 jours par semaine, au moins 10 séries par muscle et par semaine pour le muscle, 2 à 3 séries lourdes par exercice (environ 80",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/sources.ts",
+"line": 24,
+"kind": "str",
+"ctx": "apport",
+"text": "Débutant : corps entier 2 à 3 fois par semaine, 8 à 12 répétitions. Charge augmentée de 2 à 10 % quand tu dépasses la cible deux séances de suite. Repos de 2 à ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/sources.ts",
+"line": 222,
+"kind": "str",
+"ctx": "apport",
+"text": "Chez 26 grimpeurs, 8 semaines de suspensions : endurance du grip +45 % en suspensions répétées, +34 % en suspensions lestées, seulement +7 % en mélangeant les d",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/sources.ts",
+"line": 784,
+"kind": "str",
+"ctx": "auteurs",
+"text": "Cuthbert M et al.",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/sources.ts",
+"line": 793,
+"kind": "str",
+"ctx": "auteurs",
+"text": "Harøy J, Clarsen B, Wiger EG, Øyen MG, Serner A, Thorborg K, Hölmich P, Andersen TE, Bahr R",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/sources.ts",
+"line": 811,
+"kind": "str",
+"ctx": "auteurs",
+"text": "Soligard T, Myklebust G, Steffen K, Holme I, Silvers H, Bizzini M, Junge A, Dvorak J, Bahr R, Andersen TE",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/sources.ts",
+"line": 829,
+"kind": "str",
+"ctx": "auteurs",
+"text": "Ramirez-Campillo R, Castillo D, Raya-González J, Moran J, Sáez de Villarreal E, Lloyd RS",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/sources.ts",
+"line": 924,
+"kind": "str",
+"ctx": "apport",
+"text": "13 adultes : marcher à 10 % de pente dépense plus qu’à 5 %. Tenir les barres en se penchant en arrière a fait baisser la dépense d’environ un tiers ; tenues bie",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/sources.ts",
+"line": 955,
+"kind": "str",
+"ctx": "auteurs",
+"text": "Seynnes OR, de Boer M, Narici MV",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/programmes/zones.ts",
+"line": 225,
+"kind": "str",
+"ctx": "e",
+"text": "Bras tendus devant toi, enroule la corde en tournant les poignets jusqu’à remonter le poids, puis redescends lentement. Une montée et une descente font une répé",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/rtl.ts",
+"line": 63,
+"kind": "str",
+"ctx": "expo.reloadAppAsync",
+"text": "sens de lecture",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/rtl.ts",
+"line": 71,
+"kind": "str",
+"ctx": "DevSettings.reload",
+"text": "sens de lecture",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sante/anneauxJours.ts",
+"line": 43,
+"kind": "str",
+"ctx": "tr",
+"text": "Ç",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sante/metrics.ts",
+"line": 455,
+"kind": "str",
+"ctx": "traduire",
+"text": "Pas de bonne valeur pour tout le monde : elle dépend de l'âge et de chacun. Compare tes valeurs entre elles. Une baisse nette sur plusieurs jours signale fatigu",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sante/metrics.ts",
+"line": 469,
+"kind": "str",
+"ctx": "traduire",
+"text": "Regarde l'écart à ta moyenne plutôt que le chiffre : une hausse de plusieurs dixièmes sur plusieurs nuits accompagne souvent une infection, un manque de récupér",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sante/watches.ts",
+"line": 132,
+"kind": "str",
+"ctx": "traduire",
+"text": "L’oxygène reste dans Google Health : il n’est pas écrit dans Health Connect. La température de la peau arrive dans Health Connect mais YOROI ne sait pas encore ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sauvegarde/echec.ts",
+"line": 24,
+"kind": "str",
+"ctx": "traduire",
+"text": "YOROI n’a pas réussi à préparer tes données pour cette version. Rien n’a été effacé, et une copie de sécurité a été faite sur ce téléphone juste avant. Ferme YO",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sauvegarde/echec.ts",
+"line": 25,
+"kind": "str",
+"ctx": "traduire",
+"text": "YOROI n’a pas réussi à préparer tes données pour cette version. Rien n’a été effacé. Ferme YOROI, puis ouvre YOROI de nouveau. Si ce message revient, contacte n",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sauvegarde/lectureSure.ts",
+"line": 21,
+"kind": "tpl",
+"ctx": "super",
+"text": "Valeur illisible pour {x}{x} : ecriture abandonnee pour ne rien perdre",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sauvegarde/rappel.ts",
+"line": 61,
+"kind": "str",
+"ctx": "traduire",
+"text": "YOROI n’a ni compte ni serveur : tout ce que tu notes reste sur ce téléphone. Active la copie automatique : une copie part chaque jour dans {0}, même si tu chan",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sauvegarde/rappel.ts",
+"line": 62,
+"kind": "str",
+"ctx": "traduire",
+"text": "YOROI n’a ni compte ni serveur : tout ce que tu notes reste sur ce téléphone. Une copie dans {0} le protège, même si tu changes de téléphone. Pour la remettre u",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/sauvegarde/textesCopie.ts",
+"line": 38,
+"kind": "tpl",
+"ctx": "traduire",
+"text": "et tes {x} jours d’affilée",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 621,
+"kind": "tpl",
+"ctx": "",
+"text": "(?: (?:de|d'|a|chacun de|chacune de) {x} ?{x}?| de {x}(?= |$))?",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 677,
+"kind": "tpl",
+"ctx": "",
+"text": "Séries de {x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 677,
+"kind": "tpl",
+"ctx": "",
+"text": "Fractionné {x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 682,
+"kind": "tpl",
+"ctx": "r.markM",
+"text": "exercice:{x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 1093,
+"kind": "tpl",
+"ctx": "r.mark",
+"text": "exercice:{x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 1187,
+"kind": "str",
+"ctx": "",
+"text": "echauffement|technique|drill|drilling|cardio|gainage|stretching|etirements|retour au calme|sac|shadow|corde|mobilite|abdos|sparring|randori|randoris|rolls|tapis",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 1188,
+"kind": "tpl",
+"ctx": "",
+"text": "(?:\\d {x} et (?:demie?|quart)|\\d {x}(?: \\d{1,2})?|(?:1 )?demi ?heure|\\d quarts? d'heure|quart d'heure|\\d{1,3} {x})",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 1433,
+"kind": "tpl",
+"ctx": "",
+"text": "Foot à {x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 1474,
+"kind": "str",
+"ctx": "",
+"text": "etranglements? arrieres?|etranglements? par derriere|etranglements? dans le dos|mata leao|mata leon|matalao|hadaka jime|rnc|rear naked chokes?|rear naked|sangle",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 1511,
+"kind": "str",
+"ctx": "",
+"text": "professeur|prof|coach|maitre|instructeur|sensei|mestre|entraineur|pote|ami|amie|copain|copine|frere|soeur|cousin|cousine|collegue|partenaire|ceinture (?:blanche",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 2034,
+"kind": "tpl",
+"ctx": "",
+"text": "Ceinture {x}{x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 2162,
+"kind": "tpl",
+"ctx": "res.extraNotes.push",
+"text": "{x} m de dénivelé",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 2324,
+"kind": "tpl",
+"ctx": "bits.push",
+"text": "{x} {x} à {x}",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 2327,
+"kind": "tpl",
+"ctx": "bits.push",
+"text": "{x} passes décisives",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 2327,
+"kind": "tpl",
+"ctx": "bits.push",
+"text": "{x} passe décisive",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/dictee.ts",
+"line": 2329,
+"kind": "tpl",
+"ctx": "bits.push",
+"text": "{x} essai",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/machines.ts",
+"line": 200,
+"kind": "str",
+"ctx": "traduire",
+"text": "Je t'envoie la photo d'une machine de musculation prise dans ma salle, pour mon application YOROI. Indique laquelle c'est dans la liste plus bas. Règles : 1. Re",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seance/prise.ts",
+"line": 39,
+"kind": "str",
+"ctx": "",
+"text": "La prise change un peu l’accent, pas les muscles principaux. Sur un développé : la prise neutre ménage les épaules et sollicite un peu plus l’avant de l’épaule ",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seances/alarmeRepos.ts",
+"line": 57,
+"kind": "str",
+"ctx": "",
+"text": "annuler",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/seances/records.ts",
+"line": 136,
+"kind": "tpl",
+"ctx": "push",
+"text": "distance:{x}",
+"cat": "donnees"
+},
+{
+"f": "lib/v2/sync/appairageSpake.ts",
+"line": 74,
+"kind": "str",
+"ctx": "hmac",
+"text": "cle de la paire",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/synchro/elements.ts",
+"line": 120,
+"kind": "tpl",
+"ctx": "super",
+"text": "{x} modifiee pendant la synchro, reprise a la prochaine",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/synchro/fusion.ts",
+"line": 129,
+"kind": "tpl",
+"ctx": "super",
+"text": "valeur illisible pour {x}, synchro de cette cle remise a plus tard",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/synchro/journal.ts",
+"line": 36,
+"kind": "str",
+"ctx": "training_goals",
+"text": "objectifs",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/synchro/journal.ts",
+"line": 37,
+"kind": "str",
+"ctx": "objectifs_poids",
+"text": "objectifs",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/synchro/journal.ts",
+"line": 37,
+"kind": "str",
+"ctx": "objectives",
+"text": "objectifs",
+"cat": "logique_lib"
+},
+{
+"f": "lib/v2/widgets/liens.ts",
+"line": 104,
+"kind": "str",
+"ctx": "seance-du-jour",
+"text": "seance-du-jour",
+"cat": "logique_lib"
+},
+{
+"f": "context/PremiumContext.tsx",
+"line": 419,
+"kind": "str",
+"ctx": "traduire",
+"text": "Le store a validé ton achat, mais Premium ne s’est pas encore activé. Touche Restaurer mes achats pour le récupérer. Si ça ne marche pas, écris à yoroiapp@hotma",
+"cat": "paywall_premium"
+}
+]

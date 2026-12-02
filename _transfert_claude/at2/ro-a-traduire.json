@@ -1,0 +1,22 @@
+{
+ "langue": "ro",
+ "nom": "Română",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": ", {0} déjà présents§few",
+   "pluriel": "few",
+   "singulier": ", {0} déjà présent",
+   "aide": "Forme « few » du pluriel de « , {0} déjà présents » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": ", {0} deja existente"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière copie il y a {0} jours.§few",
+   "pluriel": "few",
+   "singulier": "Dernière copie il y a {0} jour.",
+   "aide": "Forme « few » du pluriel de « Dernière copie il y a {0} jours. » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Ultimul backup acum {0} zile."
+  }
+ ]
+}

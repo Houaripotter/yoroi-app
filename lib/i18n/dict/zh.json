@@ -23313,5 +23313,15 @@
 "Boxe Lourd léger": "拳击 次重量级",
 "Boxe Lourd": "拳击 重量级",
 "JJB Meio Pesado": "巴西柔术 Meio Pesado",
-"JJB Super Pesado": "巴西柔术 Super Pesado"
+"JJB Super Pesado": "巴西柔术 Super Pesado",
+"Une autre app": "其他应用",
+"Laquelle ? (facultatif)": "哪一个？（可选）",
+"J’ai déjà le fichier": "我已经有文件了",
+"Une publicité": "广告",
+"Dis nous où (3 lettres minimum)": "告诉我们在哪里（至少3个字）",
+"Dans Hevy, touche Profil en bas à droite, puis ouvre les Réglages.": "在 Hevy 中，点右下角的个人资料，然后打开设置。",
+"Descends dans les Réglages et touche Exporter et importer des données.": "在设置中向下滑，点导出和导入数据。",
+"Touche Exporter les Données, puis le bouton bleu Exporter les entraînements.": "点导出数据，然后点蓝色的导出训练按钮。",
+"Attends quelques secondes : le fichier workout_data.csv apparaît. Touche Enregistrer dans Fichiers.": "等几秒：会出现 workout_data.csv 文件。点存储到文件。",
+"Choisis ton personnage": "选择你的角色"
 }

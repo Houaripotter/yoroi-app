@@ -1,0 +1,2 @@
+fc24b5e8f64870b99ac165a8594279d2  ios/YoroiWatch/Services/MinuteurMoteur.swift
+4ec3262becfa3a93725d61d86cb7d0e3  ios/YoroiWatch/Vues/MinuteursVue.swift

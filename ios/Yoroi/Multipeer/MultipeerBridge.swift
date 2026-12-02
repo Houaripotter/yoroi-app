@@ -62,6 +62,9 @@ class MultipeerBridge: RCTEventEmitter {
   private var monId: String = ""
   private var myPeerID: MCPeerID?
   private var session: MCSession?
+  /// 3 novembre 2026 : une MCSession liberee juste apres disconnect() fait planter iOS au retour au premier plan
+  /// (EXC_BREAKPOINT CFRunLoopSource / CFSocket, Sentry YOROI-2). On la garde quelques secondes avant de la lacher.
+  private var sessionsALiberer: [MCSession] = []
   private var advertiser: MCNearbyServiceAdvertiser?
   private var browser: MCNearbyServiceBrowser?
   private var hasListeners = false
@@ -173,8 +176,7 @@ class MultipeerBridge: RCTEventEmitter {
   /// Session neuve a chaque demarrage : une MCSession deconnectee puis reutilisee se relie mal
   private func nouvelleSession() {
     guard let peer = myPeerID else { return }
-    session?.delegate = nil
-    session?.disconnect()
+    libererPlusTard(session)
     let s = MCSession(peer: peer, securityIdentity: nil, encryptionPreference: .required)
     s.delegate = self
     session = s
@@ -204,10 +206,20 @@ class MultipeerBridge: RCTEventEmitter {
     controle = nil
     advertiser?.stopAdvertisingPeer()
     browser?.stopBrowsingForPeers()
-    session?.delegate = nil
-    session?.disconnect()
+    libererPlusTard(session)
     session = nil
     viderEtat()
+  }
+
+  /// Deconnecte la session tout de suite, mais ne la libere que 5 s plus tard
+  private func libererPlusTard(_ ancienne: MCSession?) {
+    guard let ancienne = ancienne else { return }
+    ancienne.delegate = nil
+    ancienne.disconnect()
+    sessionsALiberer.append(ancienne)
+    DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+      self?.sessionsALiberer.removeAll { $0 === ancienne }
+    }
   }
 
   private func passerEnArrierePlan() {

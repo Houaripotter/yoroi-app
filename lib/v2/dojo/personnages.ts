@@ -28,6 +28,7 @@ import { PACKS_VIE_PRETS } from './packsVie';
 import { VARIANTES_TEINTE, imageTeinte, variantesDisponibles, type VarianteTeinte } from './packsTeintes';
 import { imageTeinteLegende, variantesLegende } from './legendesTeintes';
 import { traduire } from '@/lib/i18n/tr';
+import { imageTeinteBase, teinteAppliquee } from './teintesBase';
 
 /** Passera a true quand les produits yoroi_pack_* et yoroi_collection existeront dans RevenueCat. */
 export const PACKS_STORE_READY = false;
@@ -447,8 +448,8 @@ export function packById(id: string): PackDef | undefined {
 }
 
 export type ParsedPersonnage =
-  | { kind: 'guerrier'; gender: Gender }
-  | { kind: 'classique'; gender: Gender }
+  | { kind: 'guerrier'; gender: Gender; teinte?: VarianteTeinte | null }
+  | { kind: 'classique'; gender: Gender; teinte?: VarianteTeinte | null }
   | { kind: 'aucun'; gender: Gender }
   | { kind: 'pack'; pack: PackDef; gender: Gender; teinte?: VarianteTeinte | null };
 
@@ -486,11 +487,12 @@ export function memePersonnage(a: string | null | undefined, b: string | null | 
 export function parsePersonnage(key: string | null | undefined): ParsedPersonnage {
   const { base, teinte } = separerTeinte(key ?? 'guerrier_h');
   const k = base || 'guerrier_h';
-  if (k === 'guerrier_f') return { kind: 'guerrier', gender: 'f' };
-  if (k === 'guerrier_h') return { kind: 'guerrier', gender: 'h' };
+  // 23 novembre 2026 : le Guerrier et le Classique gardent aussi leur teinte (lib/v2/dojo/teintesBase.ts)
+  if (k === 'guerrier_f') return { kind: 'guerrier', gender: 'f', teinte };
+  if (k === 'guerrier_h') return { kind: 'guerrier', gender: 'h', teinte };
   // vague 45 : le personnage Classique et le choix « Sans personnage » (lib/v2/dojo/univers.ts)
-  if (k === 'classique_f') return { kind: 'classique', gender: 'f' };
-  if (k === 'classique_h') return { kind: 'classique', gender: 'h' };
+  if (k === 'classique_f') return { kind: 'classique', gender: 'f', teinte };
+  if (k === 'classique_h') return { kind: 'classique', gender: 'h', teinte };
   if (k === SANS_PERSONNAGE || k === `${SANS_PERSONNAGE}_h` || k === `${SANS_PERSONNAGE}_f`) return { kind: 'aucun', gender: k.endsWith('_f') ? 'f' : 'h' };
   const m = /^(.*)_(h|f)$/.exec(k);
   const id = m ? m[1] : k;
@@ -598,6 +600,9 @@ export function packImage(pack: PackDef, gender: Gender, level: Level = 1, teint
 export function guerrierImage(gender: Gender, rankIndex: number, silhouette: SilhouetteId | null = silhouetteCourante()): ImageSourcePropType {
   const i = Math.max(0, Math.min(4, Math.round(Number(rankIndex) || 0)));
   const g: Gender = gender === 'f' ? 'f' : 'h';
+  // 23 novembre 2026 : la teinte choisie passe avant la silhouette
+  const teinte = imageTeinteBase('guerrier', teinteAppliquee(), g, i);
+  if (teinte) return teinte;
   if (silhouette && silhouette !== 'equilibree') {
     const img = GUERRIER_SILHOUETTES[g]?.[silhouette]?.[i];
     if (img) return img;
@@ -609,6 +614,8 @@ export function guerrierImage(gender: Gender, rankIndex: number, silhouette: Sil
 export function classiqueImage(gender: Gender, rankIndex: number, silhouette: SilhouetteId | null = silhouetteCourante()): ImageSourcePropType {
   const i = Math.max(0, Math.min(4, Math.round(Number(rankIndex) || 0)));
   const g: Gender = gender === 'f' ? 'f' : 'h';
+  const teinte = imageTeinteBase('classique', teinteAppliquee(), g, i);
+  if (teinte) return teinte;
   if (silhouette && silhouette !== 'equilibree') {
     const img = CLASSIQUE_SILHOUETTES[g]?.[silhouette]?.[i];
     if (img) return img;
@@ -624,8 +631,8 @@ export function aUnPersonnage(key: string | null | undefined): boolean {
 /** Image du personnage actif, pret a afficher (dojo, accueil, fin de seance). */
 export function personnageImage(key: string | null | undefined, rankIndex: number, sportCounts: Record<string, number> = {}): ImageSourcePropType {
   const p = parsePersonnage(key);
-  if (p.kind === 'guerrier') return guerrierImage(p.gender, rankIndex);
-  if (p.kind === 'classique') return classiqueImage(p.gender, rankIndex);
+  if (p.kind === 'guerrier') return imageTeinteBase('guerrier', p.teinte, p.gender, rankIndex) ?? guerrierImage(p.gender, rankIndex);
+  if (p.kind === 'classique') return imageTeinteBase('classique', p.teinte, p.gender, rankIndex) ?? classiqueImage(p.gender, rankIndex);
   if (p.kind === 'aucun') return IMAGE_SANS_PERSONNAGE;
   const lvl = packLevel(p.pack, rankIndex, sportCounts);
   return packImage(p.pack, p.gender, lvl, p.teinte ?? null);

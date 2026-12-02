@@ -49,6 +49,8 @@ export function libelleSource(s: SourceConnu): string {
       return traduire('Bouche à oreille');
     case 'club':
       return traduire('Salle, club ou coach');
+    case 'pub':
+      return traduire('Une publicité');
     default:
       return traduire('Autre');
   }
@@ -58,6 +60,7 @@ const STICKER_SOURCE: Partial<Record<SourceConnu, NomSticker>> = {
   ia: 'cerveau',
   amis: 'groupe',
   club: 'gants',
+  pub: 'haut_parleur',
   autre: 'etincelles',
 };
 

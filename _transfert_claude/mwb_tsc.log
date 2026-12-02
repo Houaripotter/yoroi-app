@@ -1,0 +1,22 @@
+__tests__/unit/enchainementSeries.test.ts(16,27): error TS2339: Property 'laisse' does not exist on type '{ id: string; name: string; sets: { id: string; weight: number; reps: number; done: boolean; }[]; }'.
+__tests__/unit/enchainementSeries.test.ts(22,27): error TS2339: Property 'laisse' does not exist on type '{ id: string; name: string; sets: { id: string; weight: number; reps: number; done: boolean; }[]; }'.
+__tests__/unit/enchainementSeries.test.ts(28,27): error TS2339: Property 'laisse' does not exist on type '{ id: string; name: string; sets: { id: string; weight: number; reps: number; done: boolean; }[]; }'.
+__tests__/unit/partenairesAnonymes.test.ts(7,14): error TS2352: Conversion of type '(Club | SportDoctor)[]' to type 'Record<string, unknown>[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type 'Club | SportDoctor' is not comparable to type 'Record<string, unknown>'.
+    Type 'SportDoctor' is not comparable to type 'Record<string, unknown>'.
+      Index signature for type 'string' is missing in type 'SportDoctor'.
+_propositions/_to_delete/scripts_i18n_tmp/catalogue.ts(9,64): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_propositions/_to_delete/scripts_i18n_tmp/catalogue.ts(1463,32): error TS7006: Parameter 'j' implicitly has an 'any' type.
+_propositions/_to_delete/scripts_i18n_tmp/sources.ts(5,29): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Affirmation.tsx(21,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Comparaison.tsx(23,59): error TS2307: Cannot find module './PictosEvolution' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Comparaison.tsx(25,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Demo.tsx(31,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Frein.tsx(16,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Moment.tsx(29,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Objectif.tsx(19,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Rythme.tsx(13,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Sport.tsx(13,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Toi.tsx(13,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+_verif/onboarding_17/x/components/yoroi/v2/onboarding/Univers.tsx(16,26): error TS2307: Cannot find module './types' or its corresponding type declarations.
+code 2

@@ -21,7 +21,8 @@ import { estSceneVie } from '@/lib/v2/espace/packsScenes';
 import { estSceneVoyage } from '@/lib/v2/espace/voyages';
 import { writeOldAvatar } from '@/lib/v2/watchIdentity';
 import { SANS_PERSONNAGE } from './univers';
-import { parsePersonnage } from './personnages';
+import { cleAvecTeinte, parsePersonnage } from './personnages';
+import type { VarianteTeinte } from './packsTeintes';
 
 /** Les trois choix proposes a l'utilisateur */
 export type ChoixUnivers = 'japon' | 'classique' | 'aucun';
@@ -42,13 +43,14 @@ export function choixUniversDe(e: Pick<Espace, 'personnage' | 'univers'> | null 
 /** Genre du personnage : celui de la cle (Guerrier ou Classique), sinon celui du profil */
 export function genreDuPersonnage(personnage: string | null | undefined, avatarGender?: string | null): 'h' | 'f' {
   const p = parsePersonnage(personnage);
-  if (p.kind === 'guerrier' && (personnage === 'guerrier_h' || personnage === 'guerrier_f')) return p.gender;
+  const base = (personnage ?? '').split('.')[0];
+  if (p.kind === 'guerrier' && (base === 'guerrier_h' || base === 'guerrier_f')) return p.gender;
   if (p.kind === 'classique') return p.gender;
   return avatarGender === 'femme' ? 'f' : 'h';
 }
 
 /** Applique le choix de l'univers. Renvoie l'espace enregistre. */
-export async function choisirUnivers(choix: ChoixUnivers, genre: 'h' | 'f'): Promise<Espace> {
+export async function choisirUnivers(choix: ChoixUnivers, genre: 'h' | 'f', teinte: VarianteTeinte | null = null): Promise<Espace> {
   const g: 'h' | 'f' = genre === 'f' ? 'f' : 'h';
   const e = await getEspace();
   // la scene choisie a la main (pas celle tiree au lancement par la rotation)
@@ -59,11 +61,12 @@ export async function choisirUnivers(choix: ChoixUnivers, genre: 'h' | 'f'): Pro
 
   if (choix === 'japon') {
     patch.univers = 'japon';
-    patch.personnage = `guerrier_${g}`;
+    // 23 novembre 2026 : la teinte choisie a l'onboarding (le Guerrier n'a pas de variante Asie)
+    patch.personnage = cleAvecTeinte(`guerrier_${g}`, teinte === 'asie' ? null : teinte);
     if (libre && estSceneClassique(sceneChoisie)) patch.scene = 'dojo';
   } else {
     patch.univers = 'classique';
-    patch.personnage = choix === 'classique' ? `classique_${g}` : SANS_PERSONNAGE;
+    patch.personnage = choix === 'classique' ? cleAvecTeinte(`classique_${g}`, teinte) : SANS_PERSONNAGE;
     // une scene du pack Nature et ville (ou Voyages, 18 octobre) est neutre aussi : elle reste
     if (libre && !(estSceneClassique(sceneChoisie) || estSceneNature(sceneChoisie) || estSceneVie(sceneChoisie) || estSceneVoyage(sceneChoisie))) patch.scene = 'classique_salle_jour';
   }

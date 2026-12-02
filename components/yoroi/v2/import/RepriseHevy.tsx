@@ -15,8 +15,8 @@
  *  5. Bienvenue : ce qui est revenu, ce qui manque, et « Ajoute d'autres machines d'un coup ».
  * Rien n'est envoye nulle part : le fichier est lu sur le telephone (lib/v2/import/carnet.ts, repriseHevy.ts, purs).
  */
-import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, TextInput, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Animated, Easing, Image, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -64,7 +64,7 @@ import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import type { ExoCherchable } from '@/lib/v2/seance/rechercheExo';
 import { niceGroup } from '@/lib/v2/seance/format';
 import { logger } from '@/lib/security/logger';
-import { LOCALE, traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { LANG, LOCALE, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 
 let BIBLIO: ExoCherchable[] | null = null;
@@ -121,8 +121,10 @@ type Etape = 'choix' | 'guide' | 'colonnes' | 'verif' | 'enregistrement' | 'bien
  * apercu : rien n'est lu ni ecrit (apercu du Studio, mode createur). demo : un export deja lu, pour les rendus et
  * l'apercu (l'ecran s'ouvre a l'etape demandee, sans rien enregistrer).
  */
-export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, appDepart, onFermer, onFini, onLancer }: {
+export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, appDepart, onFermer, onFini, onLancer, onPasser }: {
   depuisOnboarding?: boolean;
+  /** 22 novembre 2026 : l'onboarding, « Passer cette étape » : ferme la reprise et passe a la question suivante */
+  onPasser?: () => void;
   /** 18 novembre 2026 : « Lancer ma séance » sur Bienvenue ouvre la seance en direct (hors onboarding) */
   onLancer?: (r: RouteSeance) => void;
   apercu?: boolean;
@@ -140,6 +142,9 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
   const avecNoms = nomsVisibles(depuisOnboarding, appChoisie);
   const [app, setApp] = useState<IdApp | null>(appDepart ?? null);
   const [etape, setEtape] = useState<Etape>(avecNoms && !appDepart ? 'choix' : 'guide');
+  // 22 novembre 2026 : le guide se lit une etape a la fois
+  const [pas, setPas] = useState(0);
+  useEffect(() => setPas(0), [app]);
   const [lecture, setLecture] = useState<ResultatLecture | null>(null);
   const [brut, setBrut] = useState<SeanceLue[] | null>(null);
   const [fichier, setFichier] = useState<{ texte: string; entete: string[]; colonnes: Colonnes; livres: boolean } | null>(null);
@@ -393,26 +398,30 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
   );
 
   const nomGuide = avecNoms && app && app !== 'autre' ? APPS.find((a) => a.id === app)?.nom : null;
+  const etapesGuide = guideDe(app, depuisOnboarding, appChoisie);
+  const pasActuel = etapesGuide[Math.min(pas, etapesGuide.length - 1)];
   const guide = (
     <>
-      <View style={{ alignItems: 'center', gap: 10, paddingTop: 6 }}>
-        {sticker('carnet', 92)}
-        <Ink size={26} weight="black" tight style={{ textAlign: 'center' }} accessibilityRole="header">{nomGuide ? traduire('Ramène tout depuis {0}', nomGuide) : traduire('Ramène tout depuis ton ancienne app')}</Ink>
-        <Ink size={15} color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 21 }}>{traduire('Tes séances, ta routine, tes machines à toi et tes records. Tout reste sur ton téléphone.')}</Ink>
+      <View style={{ alignItems: 'center', gap: 8, paddingTop: 6 }}>
+        <Ink size={22} weight="black" tight style={{ textAlign: 'center' }} accessibilityRole="header">{nomGuide ? traduire('Ramène tout depuis {0}', nomGuide) : traduire('Ramène tout depuis ton ancienne app')}</Ink>
+        <View style={{ flexDirection: 'row', gap: 6, paddingTop: 4 }}>
+          {etapesGuide.map((_, i) => (
+            <View key={i} style={{ width: i === pas ? 22 : 8, height: 8, borderRadius: 4, backgroundColor: i <= pas ? c.accent : c.fillSubtle }} />
+          ))}
+        </View>
       </View>
-      <Glass style={{ gap: 14, padding: 18 }}>
-        {guideDe(app, depuisOnboarding, appChoisie).map((e, i) => (
-          <View key={`${e.sticker}${i}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            <View>
-              {sticker(e.sticker, 46)}
-              <View style={{ position: 'absolute', right: -4, top: -4, width: 22, height: 22, borderRadius: 11, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' }}>
-                <Ink size={12} weight="black" color={BLANC}>{String(i + 1)}</Ink>
-              </View>
-            </View>
-            <Ink size={15} weight="bold" style={{ flex: 1, lineHeight: 20 }}>{traduire(e.texte)}</Ink>
-          </View>
-        ))}
+      <Glass style={{ gap: 16, padding: 22, alignItems: 'center' }}>
+        <Ink size={13} weight="extraBold" color={c.accent}>{traduire('Étape {0} sur {1}', pas + 1, etapesGuide.length)}</Ink>
+        {sticker(pasActuel.sticker, 110)}
+        <Ink size={19} weight="bold" style={{ textAlign: 'center', lineHeight: 26 }}>{traduire(pasActuel.texte)}</Ink>
+        {/* le mot du menu est celui de l'app en francais : montre seulement quand YOROI est en francais */}
+        {pasActuel.toucher && LANG === 'fr' ? <BoutonAToucher label={pasActuel.toucher} accent={c.accent} /> : null}
       </Glass>
+      {pas < etapesGuide.length - 1 ? (
+        <Pressable onPress={() => void choisirFichier()} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center', paddingVertical: 6 }}>
+          <Ink size={14} weight="bold" color={c.accent}>{traduire('J’ai déjà le fichier')}</Ink>
+        </Pressable>
+      ) : null}
       <Ink size={12} color={c.textMuted} style={{ lineHeight: 17 }}>{traduire('Les noms des menus peuvent changer un peu selon la version de ton app. Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.')}</Ink>
       {erreur ? <Ink size={14} weight="bold" color={c.danger}>{erreur}</Ink> : null}
     </>
@@ -675,7 +684,18 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
   const bas = etape === 'choix'
     ? null
     : etape === 'guide'
-      ? <BigButton label={lit ? traduire('Lecture') : traduire('Choisir le fichier')} icon="download" onPress={() => void choisirFichier()} />
+      ? (
+        <View style={{ gap: 6 }}>
+          {pas < etapesGuide.length - 1
+            ? <BigButton label={traduire('Suivant')} onPress={() => setPas((p) => p + 1)} />
+            : <BigButton label={lit ? traduire('Lecture') : traduire('Choisir le fichier')} icon="download" onPress={() => void choisirFichier()} />}
+          {onPasser ? (
+            <Pressable onPress={onPasser} accessibilityRole="button" hitSlop={6} style={({ pressed }) => ({ minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 16, opacity: pressed ? 0.6 : 1 })}>
+              <Ink size={16} weight="extraBold" color={c.textSecondary}>{traduire('Passer cette étape')}</Ink>
+            </Pressable>
+          ) : null}
+        </View>
+      )
       : etape === 'colonnes'
         ? <BigButton label={traduire('Lire le fichier')} icon="check" onPress={lireColonnes} />
         : etape === 'verif'
@@ -691,6 +711,8 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
 
   const retour = etape === 'verif' || etape === 'colonnes'
     ? () => setEtape('guide')
+    : etape === 'guide' && pas > 0
+      ? () => setPas((p) => p - 1)
     : etape === 'guide' && avecNoms && !appDepart
       ? () => setEtape('choix')
       : etape === 'enregistrement'
@@ -716,3 +738,29 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
 }
 
 export default RepriseHevy;
+
+/**
+ * 22 novembre 2026 : le bouton a toucher dans l'autre app, redessine a la facon YOROI (une ligne sombre avec son mot,
+ * un contour qui bat et un doigt). Ce n'est pas une capture de l'autre app : seul le mot du menu est repris.
+ */
+function BoutonAToucher({ label, accent }: { label: string; accent: string }) {
+  const bat = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const boucle = Animated.loop(Animated.sequence([
+      Animated.timing(bat, { toValue: 1, duration: 700, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+      Animated.timing(bat, { toValue: 0, duration: 700, easing: Easing.in(Easing.quad), useNativeDriver: true }),
+    ]));
+    boucle.start();
+    return () => boucle.stop();
+  }, [bat]);
+  const echelle = bat.interpolate({ inputRange: [0, 1], outputRange: [1, 1.04] });
+  return (
+    <View style={{ alignSelf: 'stretch', alignItems: 'center' }} accessibilityLabel={label}>
+      <Animated.View style={{ alignSelf: 'stretch', transform: [{ scale: echelle }], borderRadius: 16, borderWidth: 2.5, borderColor: accent, backgroundColor: '#15171C', minHeight: 54, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Ink size={16} weight="extraBold" color="#FFFFFF" style={{ flex: 1 }}>{label}</Ink>
+        <Ink size={20} weight="bold" color="rgba(255,255,255,0.6)">›</Ink>
+      </Animated.View>
+      <Animated.Text style={{ fontSize: 30, marginTop: -8, transform: [{ translateY: bat.interpolate({ inputRange: [0, 1], outputRange: [6, -2] }) }] }}>👆</Animated.Text>
+    </View>
+  );
+}

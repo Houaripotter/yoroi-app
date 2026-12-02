@@ -1,0 +1,1576 @@
+{
+ "langue": "ru",
+ "nom": "Русский",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mes machines",
+   "ou": "app/mes-machines.tsx:45",
+   "trad": "Мои тренажёры"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} тренажёр"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} тренажёров"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte Apple Santé pour lire les entraînements de ta montre.",
+   "ou": "app/seance/muscu.tsx:866",
+   "trad": "Подключи Apple Health, чтобы получать тренировки с часов."
+  },
+  {
+   "type": "phrase",
+   "fr": "Apple Santé n’est pas lisible dans cette version de l’app.",
+   "ou": "app/seance/muscu.tsx:867",
+   "trad": "Apple Health недоступен в этой версии приложения."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices à toi, et en ajouter plusieurs d’un coup",
+   "ou": "app/(tabs)/seances.tsx:670",
+   "trad": "Свои упражнения и добавление сразу нескольких"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis {0}, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "Перенести всё из {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis une autre app, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "Перенести всё из другого приложения"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine en semaine A et B, tes machines à toi",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "Твои тренировки, рутина на неделю A и B, твои тренажёры"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver une sauvegarde",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "Восстановить резервную копию"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes copies, sans chercher de fichier",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "Твои копии, без поиска файла"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ouvre tes raccourcis : Pesée, Muscu, Combat, Chrono et Tout",
+   "ou": "components/yoroi/v2/InkTabBar.tsx:423",
+   "trad": "Открой ярлыки: Взвешивание, Силовые, Бой, Секундомер и Всё"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton iPhone sonne, ta montre affiche le repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:47",
+   "trad": "iPhone звонит, часы показывают отдых"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre sonne, ton iPhone prend le relais si elle ne répond pas",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:48",
+   "trad": "Звонят часы, а если они не ответят, подхватит iPhone"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos : {0}",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:78",
+   "trad": "Конец отдыха: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:91",
+   "trad": "Конец отдыха"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}. Modifier",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:25",
+   "trad": "Начата в {0}. Изменить"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:26",
+   "trad": "Начата в {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "J’ai commencé plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:56",
+   "trad": "Тренировка началась раньше"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:59",
+   "trad": "Начата в"
+  },
+  {
+   "type": "phrase",
+   "fr": "Il y a {0} min",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:61",
+   "trad": "{0} min назад"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:65",
+   "trad": "Раньше"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "На {0} min раньше"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tard",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "На {0} min позже"
+  },
+  {
+   "type": "phrase",
+   "fr": "Jusqu’à 3 heures avant maintenant.",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:84",
+   "trad": "Не более 3 часов назад."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture de ta montre",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:88",
+   "trad": "Чтение данных часов"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} commencée à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:96",
+   "trad": "Твои часы: {0}, начало в {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:101",
+   "trad": "Твои часы: {0} в {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prendre cette heure",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:102",
+   "trad": "Взять это время"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sonne sur ta montre",
+   "ou": "components/yoroi/v2/seance/RestBar.tsx:118",
+   "trad": "Сигнал на часах"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} kcal",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:32",
+   "trad": "{0} kcal"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} bpm",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:34",
+   "trad": "{0} bpm"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer depuis ta montre",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:48",
+   "trad": "Получить с часов"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:73",
+   "trad": "Получить"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lequel est ton cardio ?",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:112",
+   "trad": "Какое из них твоё кардио?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre en a plusieurs pendant ta séance.",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:113",
+   "trad": "На часах их несколько за время твоей тренировки."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, de {1} à {2}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:119",
+   "trad": "{0}, с {1} до {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} à {1}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:125",
+   "trad": "С {0} до {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver tes données du {0} ?",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:28",
+   "trad": "Восстановить данные от {0}?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta dernière sauvegarde YOROI est dans ton iCloud. Tes séances, tes pesées et ton Dojo reviennent sur ce téléphone.",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:36",
+   "trad": "Твоя последняя резервная копия YOROI в твоём iCloud. Твои тренировки, взвешивания и Додзё вернутся на этот телефон."
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:39",
+   "trad": "Восстановить"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencer à zéro",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:41",
+   "trad": "Начать с нуля"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche les jours où tu te pèses. Le nombre suit tout seul.",
+   "ou": "components/yoroi/v2/onboarding/Moment.tsx:202",
+   "trad": "Отмечай дни, когда взвешиваешься. Число обновится само."
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} kilos aujourd’hui à {1} kilos, paliers à {2}",
+   "ou": "components/yoroi/v2/onboarding/CheminPaliers.tsx:71",
+   "trad": "С {0} kg сегодня до {1} kg, ступени: {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ? Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1013",
+   "trad": "Переходишь из другого приложения для силовых? Перенеси всё"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ?",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1016",
+   "trad": "Переходишь из другого приложения для силовых?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1017",
+   "trad": "Перенеси всё"
+  },
+  {
+   "type": "phrase",
+   "fr": "ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:59",
+   "trad": "твоя связанная папка"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour une sauvegarde venue d’ailleurs, comme un export fait à la main.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:138",
+   "trad": "Для резервной копии из другого места, например экспорта, сделанного вручную."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je cherche tes sauvegardes dans {0}…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:147",
+   "trad": "Ищу твои резервные копии в {0}…"
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "iCloud недоступен"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "Нет связанной папки"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone. Tes copies automatiques apparaîtront ici, sans rien chercher.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:158",
+   "trad": "Войди в iCloud и включи iCloud Drive в Настройках iPhone. Твои автокопии появятся здесь, искать ничего не нужно."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relie un dossier (Google Drive, par exemple) pour que tes copies automatiques y partent. Elles apparaîtront ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:159",
+   "trad": "Свяжи папку (например, Google Drive), чтобы туда уходили твои автокопии. Они появятся здесь."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relier un dossier",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:161",
+   "trad": "Связать папку"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune sauvegarde trouvée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "Резервные копии не найдены"
+  },
+  {
+   "type": "phrase",
+   "fr": "Rien dans {0} pour l’instant. La première copie automatique part toute seule, puis elle apparaît ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "В {0} пока ничего. Первая автокопия создастся сама, а потом появится здесь."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "В твоём iCloud"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "В твоей связанной папке"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche celle que tu veux remettre",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:188",
+   "trad": "Нажми на ту, которую хочешь вернуть"
+  },
+  {
+   "type": "phrase",
+   "fr": "Abîmée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "Повреждена"
+  },
+  {
+   "type": "phrase",
+   "fr": "Encore dans iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "Ещё в iCloud"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore lue",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "Ещё не прочитана"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:238",
+   "trad": "Чтение…"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas pu être remise",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "Не удалось восстановить резервную копию"
+  },
+  {
+   "type": "phrase",
+   "fr": "Remettre tes données du {0} ?",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "Вернуть данные от {0}?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données actuelles n’ont pas bougé.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:295",
+   "trad": "Твои текущие данные не изменились."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce qui manque sur ce téléphone revient, rien n’est effacé. Une copie de sécurité de tes données actuelles est faite avant.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:296",
+   "trad": "Всё, чего не хватает на этом телефоне, вернётся, ничего не удаляется. Перед этим создаётся резервная копия твоих текущих данных."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je remets tes données…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:308",
+   "trad": "Возвращаю твои данные…"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données sont revenues",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:330",
+   "trad": "Твои данные вернулись"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, tes pesées et ton Dojo sont de nouveau sur ce téléphone. La copie de sécurité de tes données d’avant reste gardée ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:331",
+   "trad": "Твои тренировки, взвешивания и Додзё снова на этом телефоне. Резервная копия твоих прежних данных остаётся здесь."
+  },
+  {
+   "type": "phrase",
+   "fr": "P{0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "С{0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Palier {0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "Ступень {0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Toi, {0} kg",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:179",
+   "trad": "Ты, {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} sans place : tu as déjà {1} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:66",
+   "trad": "{0} без места: тренажёров у тебя уже {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Enregistrement impossible. Réessaie dans un instant.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:72",
+   "trad": "Не удалось сохранить. Попробуй ещё раз чуть позже."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute d’autres machines d’un coup",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:80",
+   "trad": "Добавь сразу несколько тренажёров"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les exercices que tu as créés dans ton ancienne app, ou qui sont seulement dans tes routines, ne sont pas dans l’export des séances. Écris les ici, un par ligne. Tu peux aussi dicter avec le micro du clavier.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:81",
+   "trad": "Упражнения, созданные в старом приложении или существующие только в твоих рутинах, не входят в экспорт тренировок. Впиши их сюда, по одному в строке. Можно и надиктовать через микрофон клавиатуры."
+  },
+  {
+   "type": "phrase",
+   "fr": "Presse convergente Poulie vis à vis de ma salle Vélo assis",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:86",
+   "trad": "Сходящийся жим Кроссовер моего зала Горизонтальный велотренажёр"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes machines, une par ligne",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:89",
+   "trad": "Твои тренажёры, по одному в строке"
+  },
+  {
+   "type": "phrase",
+   "fr": "Consigne copiée : envoie la à ton IA avec tes captures, puis colle sa réponse ici",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "Запрос скопирован: отправь его своему ИИ вместе со скриншотами, затем вставь сюда его ответ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu as des captures de tes routines ? Copie la consigne pour ton IA",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "Есть скриншоты твоих рутин? Скопируй запрос для ИИ"
+  },
+  {
+   "type": "phrase",
+   "fr": "Quel muscle ?",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:105",
+   "trad": "Какая мышца?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines, {1} attendent leur muscle",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:128",
+   "trad": "Добавить тренажёры: {0}, ждут мышцу: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ajoutée",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "Добавлен {0} тренажёр"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "Добавлено {0} тренажёров"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} уже в твоих тренажёрах"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} уже в YOROI: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machine",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "Добавить {0} тренажёр"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "Добавить {0} тренажёров"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "Моя рутина {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "Моя рутина"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas ce fichier. Choisis l’export des séances de ton app, en fichier CSV.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:225",
+   "trad": "YOROI не распознаёт этот файл. Выбери экспорт тренировок из своего приложения в формате CSV."
+  },
+  {
+   "type": "phrase",
+   "fr": "Fichier illisible. Réessaie avec le fichier exporté depuis ton app.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:238",
+   "trad": "Не удаётся прочитать файл. Попробуй ещё раз с файлом, экспортированным из твоего приложения."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune séance lue avec ces colonnes. Vérifie la date et l’exercice.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:248",
+   "trad": "С этими столбцами не найдено ни одной тренировки. Проверь дату и упражнение."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis déjà un programme",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "Ты уже следуешь программе"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis « {0} ». Ta routine le remplace, ou tu gardes les deux ? Rien n’est effacé.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "Ты следуешь «{0}». Твоя рутина её заменит или оставишь обе? Ничего не удаляется."
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder les deux",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:310",
+   "trad": "Оставить обе"
+  },
+  {
+   "type": "phrase",
+   "fr": "Chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:328",
+   "trad": "Каждую неделю"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} et {1} réunies",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:334",
+   "trad": "{0} и {1} вместе"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière fois incomplète : charges et répétitions de la fois d’avant",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:335",
+   "trad": "Прошлый раз неполный: веса и повторения с позапрошлого раза"
+  },
+  {
+   "type": "phrase",
+   "fr": "Repos réglé sur ton rythme : environ {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:336",
+   "trad": "Отдых под твой ритм: около {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les fichiers d’export ne contiennent ni les routines elles-mêmes, ni les temps de repos, ni les exercices jamais faits en séance : ajoute ces exercices avec la liste à la fin.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:363",
+   "trad": "Файлы экспорта не содержат ни самих рутин, ни времени отдыха, ни упражнений, которые ни разу не выполнялись на тренировке: добавь эти упражнения через список в конце."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis ton ancienne app",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:372",
+   "trad": "Перенеси всё из старого приложения"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Choisis ton app pour voir où trouver l’export.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:373",
+   "trad": "Твои тренировки, рутина, твои тренажёры и рекорды. Выбери своё приложение, чтобы узнать, где найти экспорт."
+  },
+  {
+   "type": "phrase",
+   "fr": "Une autre app, un tableur",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:379",
+   "trad": "Другое приложение, таблица"
+  },
+  {
+   "type": "phrase",
+   "fr": "Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:384",
+   "trad": "Файл не покидает твой телефон: YOROI читает его здесь, без интернета."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:393",
+   "trad": "Перенеси всё из {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Tout reste sur ton téléphone.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:394",
+   "trad": "Твои тренировки, рутина, твои тренажёры и рекорды. Всё остаётся на твоём телефоне."
+  },
+  {
+   "type": "phrase",
+   "fr": "Les noms des menus peuvent changer un peu selon la version de ton app. Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:409",
+   "trad": "Названия меню могут немного отличаться в зависимости от версии приложения. Файл не покидает твой телефон: YOROI читает его здесь, без интернета."
+  },
+  {
+   "type": "phrase",
+   "fr": "Choisis tes colonnes",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:417",
+   "trad": "Выбери столбцы"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas l’app de ce fichier. Dis lui quelle colonne porte la date, l’exercice, la charge et les répétitions.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:418",
+   "trad": "YOROI не распознаёт приложение этого файла. Укажи, в каком столбце дата, упражнение, вес и повторения."
+  },
+  {
+   "type": "phrase",
+   "fr": "Colonne {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:428",
+   "trad": "Столбец {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en livres",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "Веса в фунтах"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en kilos",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "Веса в килограммах"
+  },
+  {
+   "type": "phrase",
+   "fr": "EST-CE BIEN ÇA ?",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:452",
+   "trad": "ВСЁ ВЕРНО?"
+  },
+  {
+   "type": "phrase",
+   "fr": "relié à {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "связано с {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI propose {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "YOROI предлагает {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder mon nom",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:459",
+   "trad": "Оставить моё название"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:505",
+   "trad": "Твоя рутина"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances par semaine en moyenne sur tes 8 dernières semaines d’entraînement",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:510",
+   "trad": "В среднем {0} тренировок в неделю за последние 8 недель тренировок"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes jours changent d’une semaine à l’autre : chaque séance est posée le jour où tu la faisais le plus. Touche un jour pour la déplacer.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "Твои дни меняются от недели к неделе: каждая тренировка стоит в тот день, когда она бывала чаще всего. Нажми на день, чтобы перенести тренировку."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta semaine est prête. Touche un jour pour déplacer une séance.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "Твоя неделя готова. Нажми на день, чтобы перенести тренировку."
+  },
+  {
+   "type": "phrase",
+   "fr": "Semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:519",
+   "trad": "Неделя A и неделя B"
+  },
+  {
+   "type": "phrase",
+   "fr": "sûr",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "точно"
+  },
+  {
+   "type": "phrase",
+   "fr": "à vérifier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "проверить"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sans titre : nom tiré de tes muscles, touche pour renommer",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:539",
+   "trad": "Без названия: название по твоим мышцам, нажми, чтобы переименовать"
+  },
+  {
+   "type": "phrase",
+   "fr": "Nom de ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:568",
+   "trad": "Название твоей рутины"
+  },
+  {
+   "type": "phrase",
+   "fr": "Mettre à jour ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "Обновить мою рутину"
+  },
+  {
+   "type": "phrase",
+   "fr": "Créer ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "Создать мою рутину"
+  },
+  {
+   "type": "phrase",
+   "fr": "Juste l’historique",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "Только историю"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce fichier ne nomme pas tes séances : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "В этом файле у тренировок нет названий: сохраняем историю, а рутину соберёшь потом."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas de séance qui revient sur tes 12 dernières semaines : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "За последние 12 недель нет повторяющихся тренировок: сохраняем историю, а рутину соберёшь потом."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relié : ton historique rejoint l’exercice de YOROI. Garder mon nom : il reste à toi.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:595",
+   "trad": "Связано: твоя история переходит к упражнению YOROI. Оставить моё название: упражнение остаётся твоим."
+  },
+  {
+   "type": "phrase",
+   "fr": "Voir les {0} exercices",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:601",
+   "trad": "Все упражнения: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom. Choisis le muscle principal de ceux qu’on ne devine pas.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "Сохранены с твоим названием. Выбери основную мышцу для тех, что мы не угадали."
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom, avec leur historique et leurs records.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "Сохранены с твоим названием, с историей и рекордами."
+  },
+  {
+   "type": "phrase",
+   "fr": "Bienvenue, tout est là",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:634",
+   "trad": "Добро пожаловать, всё на месте"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine en semaine A et B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "Твоя рутина на неделю A и B"
+  },
+  {
+   "type": "phrase",
+   "fr": "AUJOURD’HUI",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "СЕГОДНЯ"
+  },
+  {
+   "type": "phrase",
+   "fr": "DEMAIN",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "ЗАВТРА"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} exercices, prête",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:652",
+   "trad": "{0}, упражнений: {1}, готова"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices dans ton ordre, tes séries et tes charges de la dernière fois.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:653",
+   "trad": "Твои упражнения в твоём порядке, подходы и веса с прошлого раза."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lancer ma séance",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:655",
+   "trad": "Начать тренировку"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu la lances depuis l’accueil, dès la fin de ton inscription.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:657",
+   "trad": "Запустишь её с главной сразу после регистрации."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:671",
+   "trad": "Чтение"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lire le fichier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:673",
+   "trad": "Прочитать файл"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tout reprendre",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:675",
+   "trad": "Перенести всё"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise terminée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "Перенос завершён"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "Перенос из {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprendre mes séances",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "Перенести мои тренировки"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "Найдена {0} тренировка: {1}, на неделе A и неделе B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "Найдено {0} тренировок: {1}, на неделе A и неделе B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "Найдена {0} тренировка: {1}, каждую неделю"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "Найдено {0} тренировок: {1}, каждую неделю"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance qui revient : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "Найдена {0} повторяющаяся тренировка: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "Найдено {0} повторяющихся тренировок: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:327",
+   "trad": "выполнена {0} раз"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "Перенесён {0} тренажёр или упражнение, из них своих: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "Перенесено {0} тренажёров и упражнений, из них своих: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} chose pas reprise",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} пункт не перенесён"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} пунктов не перенесено"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} разовая тренировка сохранена в истории, не в рутине"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} разовых тренировок сохранено в истории, не в рутине"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercice à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} твоё упражнение"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} твоих упражнений"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance récupérée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "Перенесена {0} тренировка"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "Перенесено {0} тренировок"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} record",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} рекорд"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} рекордов"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séance par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "Твоя рутина, {0} тренировка в неделю"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "Твоя рутина, {0} тренировок в неделю"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta marche de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:212",
+   "trad": "На часах есть твоя ходьба, {0} min. Получить её?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta randonnée de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:213",
+   "trad": "На часах есть твой поход, {0} min. Получить его?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta course de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:214",
+   "trad": "На часах есть твоя пробежка, {0} min. Получить её?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton vélo de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:215",
+   "trad": "На часах есть твой велозаезд, {0} min. Получить его?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton rameur de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:216",
+   "trad": "На часах есть твоя гребля, {0} min. Получить её?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton elliptique de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:217",
+   "trad": "На часах есть твой эллипс, {0} min. Получить его?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes escaliers de {0} min sont sur ta montre. Les récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:218",
+   "trad": "На часах есть твой степпер, {0} min. Получить его?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta corde à sauter de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:219",
+   "trad": "На часах есть твоя скакалка, {0} min. Получить её?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton cardio de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:220",
+   "trad": "На часах есть твоё кардио, {0} min. Получить его?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun entraînement trouvé. Termine-le sur ta montre puis réessaie.",
+   "ou": "lib/v2/seance/montreCardio.ts:241",
+   "trad": "Тренировка не найдена. Заверши её на часах и попробуй ещё раз."
+  },
+  {
+   "type": "phrase",
+   "fr": "Hier, {0}",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:112",
+   "trad": "Вчера, {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Cet iPhone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "Этот iPhone"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce téléphone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "Этот телефон"
+  },
+  {
+   "type": "phrase",
+   "fr": "Un autre appareil",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:128",
+   "trad": "Другое устройство"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ancienne copie",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:129",
+   "trad": "Старая копия"
+  },
+  {
+   "type": "phrase",
+   "fr": "à l’instant",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:18",
+   "trad": "только что"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} h",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:21",
+   "trad": "{0} h назад"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde automatique marche sur le téléphone, pas sur le web.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:29",
+   "trad": "Автокопирование работает на телефоне, а не в веб-версии."
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible sur ce téléphone. Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:32",
+   "trad": "iCloud недоступен на этом телефоне. Войди в iCloud и включи iCloud Drive в Настройках iPhone."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier Google Drive relié : tes sauvegardes restent sur ce téléphone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:33",
+   "trad": "Нет связанной папки Google Drive: твои резервные копии остаются на этом телефоне."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore de sauvegarde {0}. La première part toute seule.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:41",
+   "trad": "Резервной копии {0} пока нет. Первая создастся сама."
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde {0} n’a encore jamais marché.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:42",
+   "trad": "Резервное копирование {0} ещё ни разу не сработало."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière sauvegarde {0} : {1}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:45",
+   "trad": "Последняя резервная копия {0}: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas marché depuis le {0}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:46",
+   "trad": "Резервное копирование не работает с {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jour",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:23",
+   "trad": "{0} день назад"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}Vérifie qu’il reste de la place dans ton iCloud, puis réessaie.",
+   "ou": "lib/v2/sauvegarde/textesCopie.ts:26",
+   "trad": "{0}Проверь, есть ли место в твоём iCloud, и попробуй ещё раз."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "Пройдена {0} ступень из {1}, ещё {2} kg до цели {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "Пройдено {0} ступеней из {1}, ещё {2} kg до цели {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} min {1}",
+   "ou": "lib/v2/seances/reposConseille.ts:110",
+   "trad": "{0} min {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton choix, gardé pour cet exercice",
+   "ou": "lib/v2/seances/reposConseille.ts:121",
+   "trad": "Твой выбор, сохранён для этого упражнения"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prévu par ton programme",
+   "ou": "lib/v2/seances/reposConseille.ts:122",
+   "trad": "По твоей программе"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, force",
+   "ou": "lib/v2/seances/reposConseille.ts:123",
+   "trad": "Тяжёлое базовое движение, сила"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, force",
+   "ou": "lib/v2/seances/reposConseille.ts:124",
+   "trad": "Многосуставное, сила"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, force",
+   "ou": "lib/v2/seances/reposConseille.ts:125",
+   "trad": "Изоляция, сила"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:126",
+   "trad": "Тяжёлое базовое движение, набор мышц"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:127",
+   "trad": "Многосуставное, набор мышц"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:128",
+   "trad": "Изоляция, набор мышц"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:130",
+   "trad": "Многосуставное, выносливость и похудение"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:131",
+   "trad": "Изоляция, выносливость и похудение"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines§few",
+   "pluriel": "few",
+   "singulier": "{0} machine",
+   "aide": "Forme « few » du pluriel de « {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} тренажёра"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées§few",
+   "pluriel": "few",
+   "singulier": "{0} machine ajoutée",
+   "aide": "Forme « few » du pluriel de « {0} machines ajoutées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Добавлено {0} тренажёра"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines§few",
+   "pluriel": "few",
+   "singulier": "{0} déjà dans tes machines",
+   "aide": "Forme « few » du pluriel de « {0} déjà dans tes machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} уже в твоих тренажёрах"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}§few",
+   "pluriel": "few",
+   "singulier": "{0} déjà dans YOROI : {1}",
+   "aide": "Forme « few » du pluriel de « {0} déjà dans YOROI : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} уже в YOROI: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines§few",
+   "pluriel": "few",
+   "singulier": "Ajouter {0} machine",
+   "aide": "Forme « few » du pluriel de « Ajouter {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Добавить {0} тренажёра"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B§few",
+   "pluriel": "few",
+   "singulier": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "aide": "Forme « few » du pluriel de « On a trouvé {0} séances : {1}, en semaine A et semaine B » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Найдено {0} тренировки: {1}, на неделе A и неделе B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine§few",
+   "pluriel": "few",
+   "singulier": "On a trouvé {0} séance : {1}, chaque semaine",
+   "aide": "Forme « few » du pluriel de « On a trouvé {0} séances : {1}, chaque semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Найдено {0} тренировки: {1}, каждую неделю"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}§few",
+   "pluriel": "few",
+   "singulier": "On a trouvé {0} séance qui revient : {1}",
+   "aide": "Forme « few » du pluriel de « On a trouvé {0} séances qui reviennent : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Найдено {0} повторяющиеся тренировки: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois§few",
+   "pluriel": "few",
+   "singulier": "faite {0} fois",
+   "aide": "Forme « few » du pluriel de « faite {0} fois » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "выполнена {0} раза"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi§few",
+   "pluriel": "few",
+   "singulier": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "aide": "Forme « few » du pluriel de « {0} machines et exercices récupérés, dont {1} à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Перенесено {0} тренажёра и упражнения, из них своих: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises§few",
+   "pluriel": "few",
+   "singulier": "{0} chose pas reprise",
+   "aide": "Forme « few » du pluriel de « {0} choses pas reprises » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} пункта не перенесено"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine§few",
+   "pluriel": "few",
+   "singulier": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "aide": "Forme « few » du pluriel de « {0} séances uniques gardées dans ton historique, pas dans la routine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} разовые тренировки сохранены в истории, не в рутине"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi§few",
+   "pluriel": "few",
+   "singulier": "{0} exercice à toi",
+   "aide": "Forme « few » du pluriel de « {0} exercices à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} твоих упражнения"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées§few",
+   "pluriel": "few",
+   "singulier": "{0} séance récupérée",
+   "aide": "Forme « few » du pluriel de « {0} séances récupérées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Перенесено {0} тренировки"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records§few",
+   "pluriel": "few",
+   "singulier": "{0} record",
+   "aide": "Forme « few » du pluriel de « {0} records » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} рекорда"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine§few",
+   "pluriel": "few",
+   "singulier": "Ta routine, {0} séance par semaine",
+   "aide": "Forme « few » du pluriel de « Ta routine, {0} séances par semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Твоя рутина, {0} тренировки в неделю"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jours§few",
+   "pluriel": "few",
+   "singulier": "il y a {0} jour",
+   "aide": "Forme « few » du pluriel de « il y a {0} jours » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} дня назад"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg§few",
+   "pluriel": "few",
+   "singulier": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "aide": "Forme « few » du pluriel de « {0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Пройдено {0} ступени из {1}, ещё {2} kg до цели {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "pour {0} répétitions§few",
+   "pluriel": "few",
+   "singulier": "pour {0} répétition",
+   "aide": "Forme « few » du pluriel de « pour {0} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "на {0} повторения"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines§many",
+   "pluriel": "many",
+   "singulier": "{0} machine",
+   "aide": "Forme « many » du pluriel de « {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} тренажёров"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées§many",
+   "pluriel": "many",
+   "singulier": "{0} machine ajoutée",
+   "aide": "Forme « many » du pluriel de « {0} machines ajoutées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Добавлено {0} тренажёров"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines§many",
+   "pluriel": "many",
+   "singulier": "{0} déjà dans tes machines",
+   "aide": "Forme « many » du pluriel de « {0} déjà dans tes machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} уже в твоих тренажёрах"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}§many",
+   "pluriel": "many",
+   "singulier": "{0} déjà dans YOROI : {1}",
+   "aide": "Forme « many » du pluriel de « {0} déjà dans YOROI : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} уже в YOROI: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines§many",
+   "pluriel": "many",
+   "singulier": "Ajouter {0} machine",
+   "aide": "Forme « many » du pluriel de « Ajouter {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Добавить {0} тренажёров"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B§many",
+   "pluriel": "many",
+   "singulier": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "aide": "Forme « many » du pluriel de « On a trouvé {0} séances : {1}, en semaine A et semaine B » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Найдено {0} тренировок: {1}, на неделе A и неделе B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine§many",
+   "pluriel": "many",
+   "singulier": "On a trouvé {0} séance : {1}, chaque semaine",
+   "aide": "Forme « many » du pluriel de « On a trouvé {0} séances : {1}, chaque semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Найдено {0} тренировок: {1}, каждую неделю"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}§many",
+   "pluriel": "many",
+   "singulier": "On a trouvé {0} séance qui revient : {1}",
+   "aide": "Forme « many » du pluriel de « On a trouvé {0} séances qui reviennent : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Найдено {0} повторяющихся тренировок: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois§many",
+   "pluriel": "many",
+   "singulier": "faite {0} fois",
+   "aide": "Forme « many » du pluriel de « faite {0} fois » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "выполнена {0} раз"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi§many",
+   "pluriel": "many",
+   "singulier": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "aide": "Forme « many » du pluriel de « {0} machines et exercices récupérés, dont {1} à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Перенесено {0} тренажёров и упражнений, из них своих: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises§many",
+   "pluriel": "many",
+   "singulier": "{0} chose pas reprise",
+   "aide": "Forme « many » du pluriel de « {0} choses pas reprises » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} пунктов не перенесено"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine§many",
+   "pluriel": "many",
+   "singulier": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "aide": "Forme « many » du pluriel de « {0} séances uniques gardées dans ton historique, pas dans la routine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} разовых тренировок сохранено в истории, не в рутине"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi§many",
+   "pluriel": "many",
+   "singulier": "{0} exercice à toi",
+   "aide": "Forme « many » du pluriel de « {0} exercices à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} твоих упражнений"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées§many",
+   "pluriel": "many",
+   "singulier": "{0} séance récupérée",
+   "aide": "Forme « many » du pluriel de « {0} séances récupérées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Перенесено {0} тренировок"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records§many",
+   "pluriel": "many",
+   "singulier": "{0} record",
+   "aide": "Forme « many » du pluriel de « {0} records » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} рекордов"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine§many",
+   "pluriel": "many",
+   "singulier": "Ta routine, {0} séance par semaine",
+   "aide": "Forme « many » du pluriel de « Ta routine, {0} séances par semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Твоя рутина, {0} тренировок в неделю"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jours§many",
+   "pluriel": "many",
+   "singulier": "il y a {0} jour",
+   "aide": "Forme « many » du pluriel de « il y a {0} jours » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} дней назад"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg§many",
+   "pluriel": "many",
+   "singulier": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "aide": "Forme « many » du pluriel de « {0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Пройдено {0} ступеней из {1}, ещё {2} kg до цели {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "pour {0} répétitions§many",
+   "pluriel": "many",
+   "singulier": "pour {0} répétition",
+   "aide": "Forme « many » du pluriel de « pour {0} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "на {0} повторений"
+  }
+ ]
+}

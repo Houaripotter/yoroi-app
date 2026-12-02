@@ -37,8 +37,9 @@ const quoi = (v: VisuelExo): string => {
 };
 
 describe('ordreVisuels', () => {
-  it('mode créateur : Gym visual, maison, Everkinetic, machine, sticker', () => {
-    expect(ordreVisuels(true)).toEqual(['gymvisual', 'maison', 'everkinetic', 'machine', 'sticker']);
+  // 29 novembre 2026 : les GIF de test Gym visual sont supprimés, même en mode créateur
+  it('mode créateur : maison, Everkinetic, machine, sticker, plus de Gym visual de test', () => {
+    expect(ordreVisuels(true)).toEqual(['maison', 'everkinetic', 'machine', 'sticker']);
   });
   it('hors mode créateur : maison, Everkinetic, machine, sticker, jamais Gym visual', () => {
     expect(ordreVisuels(false)).toEqual(['maison', 'everkinetic', 'machine', 'sticker']);
@@ -47,9 +48,9 @@ describe('ordreVisuels', () => {
 
 describe('visuelExo en mode créateur', () => {
   const v = (nom: string) => quoi(visuelExo(nom, 'ABDOS', false, true));
-  it('Gym visual reste la priorité quand il existe', () => {
-    expect(v('tout')).toBe('gymvisual');
-    expect(v('sans_maison')).toBe('gymvisual');
+  it('29 novembre 2026 : plus jamais de GIF Gym visual de test', () => {
+    expect(v('tout')).not.toBe('gymvisual');
+    expect(v('sans_maison')).not.toBe('gymvisual');
   });
   it('sans GIF, la source suivante prend le relais au lieu du sticker', () => {
     expect(v('maison_ek_machine')).toBe('maison');

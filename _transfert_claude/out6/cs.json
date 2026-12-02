@@ -1,0 +1,1576 @@
+{
+ "langue": "cs",
+ "nom": "Čeština",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Mes machines",
+   "ou": "app/mes-machines.tsx:45",
+   "trad": "Moje stroje"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} stroj"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines",
+   "ou": "app/mes-machines.tsx:50",
+   "trad": "{0} strojů"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte Apple Santé pour lire les entraînements de ta montre.",
+   "ou": "app/seance/muscu.tsx:866",
+   "trad": "Propoj Apple Zdraví, ať můžeš načíst tréninky z hodinek."
+  },
+  {
+   "type": "phrase",
+   "fr": "Apple Santé n’est pas lisible dans cette version de l’app.",
+   "ou": "app/seance/muscu.tsx:867",
+   "trad": "Apple Zdraví nelze v této verzi aplikace číst."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices à toi, et en ajouter plusieurs d’un coup",
+   "ou": "app/(tabs)/seances.tsx:670",
+   "trad": "Tvoje vlastní cviky a přidání několika najednou"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis {0}, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "Převzít vše z {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Depuis une autre app, tout reprendre",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "Převzít vše z jiné aplikace"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine en semaine A et B, tes machines à toi",
+   "ou": "app/(tabs)/seances.tsx:682",
+   "trad": "Tvoje tréninky, rutina v týdnu A a B, tvoje vlastní stroje"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver une sauvegarde",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "Najít zálohu"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes copies, sans chercher de fichier",
+   "ou": "app/settings/sauvegardes.tsx:59",
+   "trad": "Tvoje zálohy, bez hledání souboru"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ouvre tes raccourcis : Pesée, Muscu, Combat, Chrono et Tout",
+   "ou": "components/yoroi/v2/InkTabBar.tsx:423",
+   "trad": "Otevři zkratky: Vážení, Posilování, Boj, Stopky a Vše"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton iPhone sonne, ta montre affiche le repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:47",
+   "trad": "iPhone zvoní, hodinky ukazují odpočinek"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre sonne, ton iPhone prend le relais si elle ne répond pas",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:48",
+   "trad": "Hodinky zvoní, iPhone převezme, když nereagují"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos : {0}",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:78",
+   "trad": "Konec odpočinku: {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Fin de repos",
+   "ou": "components/yoroi/v2/seance/SonnerieFinRepos.tsx:91",
+   "trad": "Konec odpočinku"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}. Modifier",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:25",
+   "trad": "Zahájeno v {0}. Upravit"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à {0}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:26",
+   "trad": "Zahájeno v {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "J’ai commencé plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:56",
+   "trad": "Trénink začal dřív"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencée à",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:59",
+   "trad": "Zahájeno v"
+  },
+  {
+   "type": "phrase",
+   "fr": "Il y a {0} min",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:61",
+   "trad": "Před {0} min"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:65",
+   "trad": "Dřív"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tôt",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "O {0} min dřív"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} minutes plus tard",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:75",
+   "trad": "O {0} min později"
+  },
+  {
+   "type": "phrase",
+   "fr": "Jusqu’à 3 heures avant maintenant.",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:84",
+   "trad": "Nejvýš 3 hodiny zpátky."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture de ta montre",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:88",
+   "trad": "Čtení z hodinek"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} commencée à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:96",
+   "trad": "Tvoje hodinky: {0} zahájeno v {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre : {0} à {1}",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:101",
+   "trad": "Tvoje hodinky: {0} v {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prendre cette heure",
+   "ou": "components/yoroi/v2/seance/DebutSeance.tsx:102",
+   "trad": "Použít tento čas"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sonne sur ta montre",
+   "ou": "components/yoroi/v2/seance/RestBar.tsx:118",
+   "trad": "Zvoní na hodinkách"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} kcal",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:32",
+   "trad": "{0} kcal"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} bpm",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:34",
+   "trad": "{0} bpm"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer depuis ta montre",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:48",
+   "trad": "Načíst z hodinek"
+  },
+  {
+   "type": "phrase",
+   "fr": "Récupérer",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:73",
+   "trad": "Načíst"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lequel est ton cardio ?",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:112",
+   "trad": "Který je tvůj kardio trénink?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta montre en a plusieurs pendant ta séance.",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:113",
+   "trad": "Hodinky jich během tvého tréninku mají několik."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, de {1} à {2}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:119",
+   "trad": "{0}, od {1} do {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} à {1}",
+   "ou": "components/yoroi/v2/seance/cardio/RecupMontre.tsx:125",
+   "trad": "Od {0} do {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver tes données du {0} ?",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:28",
+   "trad": "Obnovit tvoje data ze dne {0}?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta dernière sauvegarde YOROI est dans ton iCloud. Tes séances, tes pesées et ton Dojo reviennent sur ce téléphone.",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:36",
+   "trad": "Tvoje poslední záloha YOROI je v iCloudu. Tvoje tréninky, vážení a Dojo se vrátí do tohoto telefonu."
+  },
+  {
+   "type": "phrase",
+   "fr": "Retrouver",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:39",
+   "trad": "Obnovit"
+  },
+  {
+   "type": "phrase",
+   "fr": "Commencer à zéro",
+   "ou": "components/yoroi/v2/onboarding/OffreRetrouver.tsx:41",
+   "trad": "Začít od nuly"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche les jours où tu te pèses. Le nombre suit tout seul.",
+   "ou": "components/yoroi/v2/onboarding/Moment.tsx:202",
+   "trad": "Klepni na dny, kdy se vážíš. Počet se upraví sám."
+  },
+  {
+   "type": "phrase",
+   "fr": "De {0} kilos aujourd’hui à {1} kilos, paliers à {2}",
+   "ou": "components/yoroi/v2/onboarding/CheminPaliers.tsx:71",
+   "trad": "Z dnešních {0} kg na {1} kg, milníky po {2}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ? Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1013",
+   "trad": "Přecházíš z jiné posilovací aplikace? Přenes vše"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu viens d’une autre app de muscu ?",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1016",
+   "trad": "Přecházíš z jiné posilovací aplikace?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout",
+   "ou": "components/yoroi/v2/onboarding/Accroche.tsx:1017",
+   "trad": "Přenes vše"
+  },
+  {
+   "type": "phrase",
+   "fr": "ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:59",
+   "trad": "tvoje propojená složka"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pour une sauvegarde venue d’ailleurs, comme un export fait à la main.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:138",
+   "trad": "Pro zálohu odjinud, třeba ručně udělaný export."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je cherche tes sauvegardes dans {0}…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:147",
+   "trad": "Hledám tvoje zálohy v {0}…"
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "iCloud není dostupný"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:156",
+   "trad": "Žádná propojená složka"
+  },
+  {
+   "type": "phrase",
+   "fr": "Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone. Tes copies automatiques apparaîtront ici, sans rien chercher.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:158",
+   "trad": "Přihlas se do iCloudu a zapni iCloud Drive v Nastavení iPhonu. Tvoje automatické zálohy se tu objeví samy, nic nemusíš hledat."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relie un dossier (Google Drive, par exemple) pour que tes copies automatiques y partent. Elles apparaîtront ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:159",
+   "trad": "Propoj složku (třeba Google Drive), aby se do ní ukládaly tvoje automatické zálohy. Objeví se tady."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relier un dossier",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:161",
+   "trad": "Propojit složku"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune sauvegarde trouvée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "Žádná záloha nenalezena"
+  },
+  {
+   "type": "phrase",
+   "fr": "Rien dans {0} pour l’instant. La première copie automatique part toute seule, puis elle apparaît ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:168",
+   "trad": "V {0} zatím nic není. První automatická záloha se spustí sama a pak se objeví tady."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "V tvém iCloudu"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dans ton dossier relié",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:175",
+   "trad": "V tvé propojené složce"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche celle que tu veux remettre",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:188",
+   "trad": "Klepni na tu, kterou chceš obnovit"
+  },
+  {
+   "type": "phrase",
+   "fr": "Abîmée",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "Poškozená"
+  },
+  {
+   "type": "phrase",
+   "fr": "Encore dans iCloud",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "Ještě v iCloudu"
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore lue",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:222",
+   "trad": "Ještě nenačtená"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:238",
+   "trad": "Čtení…"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas pu être remise",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "Zálohu se nepodařilo obnovit"
+  },
+  {
+   "type": "phrase",
+   "fr": "Remettre tes données du {0} ?",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:291",
+   "trad": "Obnovit tvoje data ze dne {0}?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données actuelles n’ont pas bougé.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:295",
+   "trad": "Tvoje současná data zůstala beze změny."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce qui manque sur ce téléphone revient, rien n’est effacé. Une copie de sécurité de tes données actuelles est faite avant.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:296",
+   "trad": "Co v tomto telefonu chybí, se vrátí, nic se nesmaže. Předtím se udělá bezpečnostní záloha tvých současných dat."
+  },
+  {
+   "type": "phrase",
+   "fr": "Je remets tes données…",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:308",
+   "trad": "Obnovuji tvoje data…"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes données sont revenues",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:330",
+   "trad": "Tvoje data jsou zpět"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, tes pesées et ton Dojo sont de nouveau sur ce téléphone. La copie de sécurité de tes données d’avant reste gardée ici.",
+   "ou": "components/yoroi/v2/sauvegarde/ListeSauvegardes.tsx:331",
+   "trad": "Tvoje tréninky, vážení a Dojo jsou zase v tomto telefonu. Bezpečnostní záloha tvých předchozích dat tu zůstává uložená."
+  },
+  {
+   "type": "phrase",
+   "fr": "P{0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "M{0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Palier {0} · {1}",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:77",
+   "trad": "Milník {0} · {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Toi, {0} kg",
+   "ou": "components/yoroi/v2/accueil/MontagnePaliers.tsx:179",
+   "trad": "Ty, {0} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} sans place : tu as déjà {1} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:66",
+   "trad": "{0} bez místa: dosažen limit strojů ({1})"
+  },
+  {
+   "type": "phrase",
+   "fr": "Enregistrement impossible. Réessaie dans un instant.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:72",
+   "trad": "Uložení se nezdařilo. Zkus to za chvíli znovu."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajoute d’autres machines d’un coup",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:80",
+   "trad": "Přidej další stroje najednou"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les exercices que tu as créés dans ton ancienne app, ou qui sont seulement dans tes routines, ne sont pas dans l’export des séances. Écris les ici, un par ligne. Tu peux aussi dicter avec le micro du clavier.",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:81",
+   "trad": "Cviky vytvořené ve tvé staré aplikaci nebo ty, které jsou jen v tvých rutinách, nejsou v exportu tréninků. Napiš je sem, jeden na řádek. Můžeš je i nadiktovat mikrofonem klávesnice."
+  },
+  {
+   "type": "phrase",
+   "fr": "Presse convergente Poulie vis à vis de ma salle Vélo assis",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:86",
+   "trad": "Konvergentní tlak Crossover z mé posilovny Rotoped vsedě"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes machines, une par ligne",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:89",
+   "trad": "Tvoje stroje, jeden na řádek"
+  },
+  {
+   "type": "phrase",
+   "fr": "Consigne copiée : envoie la à ton IA avec tes captures, puis colle sa réponse ici",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "Pokyn zkopírován: pošli ho své AI se snímky obrazovky a pak sem vlož její odpověď"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu as des captures de tes routines ? Copie la consigne pour ton IA",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:92",
+   "trad": "Máš snímky svých rutin? Zkopíruj pokyn pro svou AI"
+  },
+  {
+   "type": "phrase",
+   "fr": "Quel muscle ?",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:105",
+   "trad": "Jaký sval?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines, {1} attendent leur muscle",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:128",
+   "trad": "Přidat stroje: {0}, bez svalu: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ajoutée",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "{0} stroj přidán"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:65",
+   "trad": "{0} strojů přidáno"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} už je ve tvých strojích"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:96",
+   "trad": "{0} už v YOROI: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machine",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "Přidat {0} stroj"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines",
+   "ou": "components/yoroi/v2/import/AjoutListe.tsx:127",
+   "trad": "Přidat {0} strojů"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "Moje rutina {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:155",
+   "trad": "Moje rutina"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas ce fichier. Choisis l’export des séances de ton app, en fichier CSV.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:225",
+   "trad": "YOROI tento soubor nepoznává. Vyber export tréninků ze své aplikace, jako soubor CSV."
+  },
+  {
+   "type": "phrase",
+   "fr": "Fichier illisible. Réessaie avec le fichier exporté depuis ton app.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:238",
+   "trad": "Soubor nelze přečíst. Zkus to znovu se souborem exportovaným ze své aplikace."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucune séance lue avec ces colonnes. Vérifie la date et l’exercice.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:248",
+   "trad": "S těmito sloupci se nenačetl žádný trénink. Zkontroluj datum a cvik."
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis déjà un programme",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "Už máš program"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu suis « {0} ». Ta routine le remplace, ou tu gardes les deux ? Rien n’est effacé.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:308",
+   "trad": "Máš program „{0}“. Nahradí ho tvoje rutina, nebo si necháš obojí? Nic se nesmaže."
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder les deux",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:310",
+   "trad": "Nechat obojí"
+  },
+  {
+   "type": "phrase",
+   "fr": "Chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:328",
+   "trad": "Každý týden"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} et {1} réunies",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:334",
+   "trad": "{0} a {1} sloučeny"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière fois incomplète : charges et répétitions de la fois d’avant",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:335",
+   "trad": "Minule neúplné: váhy a opakování z předminula"
+  },
+  {
+   "type": "phrase",
+   "fr": "Repos réglé sur ton rythme : environ {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:336",
+   "trad": "Odpočinek podle tvého tempa: zhruba {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Les fichiers d’export ne contiennent ni les routines elles-mêmes, ni les temps de repos, ni les exercices jamais faits en séance : ajoute ces exercices avec la liste à la fin.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:363",
+   "trad": "Exportní soubory neobsahují samotné rutiny, časy odpočinku ani cviky nikdy neodcvičené v tréninku: přidej tyto cviky přes seznam na konci."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis ton ancienne app",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:372",
+   "trad": "Přenes vše ze staré aplikace"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Choisis ton app pour voir où trouver l’export.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:373",
+   "trad": "Tvoje tréninky, rutina, vlastní stroje a rekordy. Vyber svou aplikaci a uvidíš, kde najdeš export."
+  },
+  {
+   "type": "phrase",
+   "fr": "Une autre app, un tableur",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:379",
+   "trad": "Jiná aplikace, tabulka"
+  },
+  {
+   "type": "phrase",
+   "fr": "Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:384",
+   "trad": "Soubor neopustí tvůj telefon: YOROI ho přečte tady, bez připojení."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ramène tout depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:393",
+   "trad": "Přenes vše z {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes séances, ta routine, tes machines à toi et tes records. Tout reste sur ton téléphone.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:394",
+   "trad": "Tvoje tréninky, rutina, vlastní stroje a rekordy. Vše zůstává v tvém telefonu."
+  },
+  {
+   "type": "phrase",
+   "fr": "Les noms des menus peuvent changer un peu selon la version de ton app. Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:409",
+   "trad": "Názvy nabídek se mohou podle verze tvé aplikace trochu lišit. Soubor neopustí tvůj telefon: YOROI ho přečte tady, bez připojení."
+  },
+  {
+   "type": "phrase",
+   "fr": "Choisis tes colonnes",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:417",
+   "trad": "Vyber sloupce"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI ne reconnaît pas l’app de ce fichier. Dis lui quelle colonne porte la date, l’exercice, la charge et les répétitions.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:418",
+   "trad": "YOROI nepoznává aplikaci, ze které soubor je. Řekni mu, ve kterém sloupci je datum, cvik, váha a opakování."
+  },
+  {
+   "type": "phrase",
+   "fr": "Colonne {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:428",
+   "trad": "Sloupec {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en livres",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "Váhy v librách"
+  },
+  {
+   "type": "phrase",
+   "fr": "Charges en kilos",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:438",
+   "trad": "Váhy v kilogramech"
+  },
+  {
+   "type": "phrase",
+   "fr": "EST-CE BIEN ÇA ?",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:452",
+   "trad": "SEDÍ TO?"
+  },
+  {
+   "type": "phrase",
+   "fr": "relié à {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "propojeno s {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "YOROI propose {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:455",
+   "trad": "YOROI navrhuje {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Garder mon nom",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:459",
+   "trad": "Ponechat můj název"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:505",
+   "trad": "Tvoje rutina"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances par semaine en moyenne sur tes 8 dernières semaines d’entraînement",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:510",
+   "trad": "Průměr tréninků za týden: {0}, za tvých posledních 8 týdnů tréninku"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes jours changent d’une semaine à l’autre : chaque séance est posée le jour où tu la faisais le plus. Touche un jour pour la déplacer.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "Tvoje dny se týden od týdne mění: každý trénink je ve dni, kdy probíhal nejčastěji. Klepni na den a přesuň ho."
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta semaine est prête. Touche un jour pour déplacer une séance.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:513",
+   "trad": "Tvůj týden je připravený. Klepni na den a přesuň trénink."
+  },
+  {
+   "type": "phrase",
+   "fr": "Semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:519",
+   "trad": "Týden A a týden B"
+  },
+  {
+   "type": "phrase",
+   "fr": "sûr",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "jisté"
+  },
+  {
+   "type": "phrase",
+   "fr": "à vérifier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:522",
+   "trad": "ověřit"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sans titre : nom tiré de tes muscles, touche pour renommer",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:539",
+   "trad": "Bez názvu: název podle tvých svalů, klepni pro přejmenování"
+  },
+  {
+   "type": "phrase",
+   "fr": "Nom de ta routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:568",
+   "trad": "Název tvé rutiny"
+  },
+  {
+   "type": "phrase",
+   "fr": "Mettre à jour ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "Aktualizovat moji rutinu"
+  },
+  {
+   "type": "phrase",
+   "fr": "Créer ma routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "Vytvořit moji rutinu"
+  },
+  {
+   "type": "phrase",
+   "fr": "Juste l’historique",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:575",
+   "trad": "Jen historie"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce fichier ne nomme pas tes séances : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "Tento soubor tréninky nepojmenovává: historii ponecháme, rutinu si sestavíš potom."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas de séance qui revient sur tes 12 dernières semaines : on garde ton historique, tu construiras ta routine ensuite.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:585",
+   "trad": "Za posledních 12 týdnů se žádný trénink neopakuje: historii ponecháme, rutinu si sestavíš potom."
+  },
+  {
+   "type": "phrase",
+   "fr": "Relié : ton historique rejoint l’exercice de YOROI. Garder mon nom : il reste à toi.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:595",
+   "trad": "Propojeno: tvoje historie se připojí ke cviku v YOROI. Ponechat můj název: zůstane tvůj."
+  },
+  {
+   "type": "phrase",
+   "fr": "Voir les {0} exercices",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:601",
+   "trad": "Zobrazit všechny cviky ({0})"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom. Choisis le muscle principal de ceux qu’on ne devine pas.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "Ponechány s tvým názvem. Vyber hlavní sval u těch, které neodhadneme."
+  },
+  {
+   "type": "phrase",
+   "fr": "Gardés avec ton nom, avec leur historique et leurs records.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:613",
+   "trad": "Ponechány s tvým názvem, s jejich historií a rekordy."
+  },
+  {
+   "type": "phrase",
+   "fr": "Bienvenue, tout est là",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:634",
+   "trad": "Vítej, všechno je tady"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine en semaine A et B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "Tvoje rutina v týdnu A a B"
+  },
+  {
+   "type": "phrase",
+   "fr": "AUJOURD’HUI",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "DNES"
+  },
+  {
+   "type": "phrase",
+   "fr": "DEMAIN",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:651",
+   "trad": "ZÍTRA"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} exercices, prête",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:652",
+   "trad": "{0}, cviky: {1}, připraveno"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes exercices dans ton ordre, tes séries et tes charges de la dernière fois.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:653",
+   "trad": "Tvoje cviky v tvém pořadí, série a váhy z minula."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lancer ma séance",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:655",
+   "trad": "Spustit trénink"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tu la lances depuis l’accueil, dès la fin de ton inscription.",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:657",
+   "trad": "Spustíš ho z úvodní obrazovky, hned po dokončení registrace."
+  },
+  {
+   "type": "phrase",
+   "fr": "Lecture",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:671",
+   "trad": "Čtení"
+  },
+  {
+   "type": "phrase",
+   "fr": "Lire le fichier",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:673",
+   "trad": "Přečíst soubor"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tout reprendre",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:675",
+   "trad": "Převzít vše"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise terminée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "Přenos dokončen"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprise depuis {0}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "Přenos z {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Reprendre mes séances",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:699",
+   "trad": "Převzít moje tréninky"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "Našli jsme {0} trénink: {1}, v týdnu A a týdnu B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:321",
+   "trad": "Našli jsme {0} tréninků: {1}, v týdnu A a týdnu B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "Našli jsme {0} trénink: {1}, každý týden"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:322",
+   "trad": "Našli jsme {0} tréninků: {1}, každý týden"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séance qui revient : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "Našli jsme {0} opakující se trénink: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:323",
+   "trad": "Našli jsme {0} opakujících se tréninků: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:327",
+   "trad": "provedeno {0}×"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "Načten {0} stroj nebo cvik, z toho vlastních: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:339",
+   "trad": "Načteno {0} strojů a cviků, z toho vlastních: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} chose pas reprise",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} položka nenačtena"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:345",
+   "trad": "{0} položek nenačteno"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} jednorázový trénink zůstává v historii, ne v rutině"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:511",
+   "trad": "{0} jednorázových tréninků zůstává v historii, ne v rutině"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercice à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} vlastní cvik"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:612",
+   "trad": "{0} vlastních cviků"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance récupérée",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "{0} načtený trénink"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:639",
+   "trad": "{0} načtených tréninků"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} record",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} rekord"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:640",
+   "trad": "{0} rekordů"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séance par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "Tvoje rutina, {0} trénink týdně"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine",
+   "ou": "components/yoroi/v2/import/RepriseHevy.tsx:641",
+   "trad": "Tvoje rutina, {0} tréninků týdně"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta marche de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:212",
+   "trad": "Tvoje {0} min chůze je v hodinkách. Načíst ji?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta randonnée de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:213",
+   "trad": "Tvoje {0} min turistika je v hodinkách. Načíst ji?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta course de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:214",
+   "trad": "Tvůj {0} min běh je v hodinkách. Načíst ho?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton vélo de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:215",
+   "trad": "Tvoje {0} min jízda na kole je v hodinkách. Načíst ji?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton rameur de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:216",
+   "trad": "Tvoje {0} min veslování je v hodinkách. Načíst ho?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton elliptique de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:217",
+   "trad": "Tvůj {0} min trénink na eliptickém trenažéru je v hodinkách. Načíst ho?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Tes escaliers de {0} min sont sur ta montre. Les récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:218",
+   "trad": "Tvoje {0} min schody jsou v hodinkách. Načíst je?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta corde à sauter de {0} min est sur ta montre. La récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:219",
+   "trad": "Tvoje {0} min švihadlo je v hodinkách. Načíst ho?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton cardio de {0} min est sur ta montre. Le récupérer ?",
+   "ou": "lib/v2/seance/montreCardio.ts:220",
+   "trad": "Tvoje {0} min kardio je v hodinkách. Načíst ho?"
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun entraînement trouvé. Termine-le sur ta montre puis réessaie.",
+   "ou": "lib/v2/seance/montreCardio.ts:241",
+   "trad": "Žádný trénink nenalezen. Dokonči ho na hodinkách a zkus to znovu."
+  },
+  {
+   "type": "phrase",
+   "fr": "Hier, {0}",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:112",
+   "trad": "Včera, {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Cet iPhone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "Tento iPhone"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ce téléphone",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:127",
+   "trad": "Tento telefon"
+  },
+  {
+   "type": "phrase",
+   "fr": "Un autre appareil",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:128",
+   "trad": "Jiné zařízení"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ancienne copie",
+   "ou": "lib/v2/sauvegarde/listeSauvegardes.ts:129",
+   "trad": "Starší záloha"
+  },
+  {
+   "type": "phrase",
+   "fr": "à l’instant",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:18",
+   "trad": "právě teď"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} h",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:21",
+   "trad": "před {0} h"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde automatique marche sur le téléphone, pas sur le web.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:29",
+   "trad": "Automatická záloha funguje v telefonu, ne na webu."
+  },
+  {
+   "type": "phrase",
+   "fr": "iCloud n’est pas disponible sur ce téléphone. Connecte-toi à iCloud et active iCloud Drive dans les Réglages de l’iPhone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:32",
+   "trad": "iCloud v tomto telefonu není dostupný. Přihlas se do iCloudu a zapni iCloud Drive v Nastavení iPhonu."
+  },
+  {
+   "type": "phrase",
+   "fr": "Aucun dossier Google Drive relié : tes sauvegardes restent sur ce téléphone.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:33",
+   "trad": "Žádná propojená složka Google Drive: tvoje zálohy zůstávají v tomto telefonu."
+  },
+  {
+   "type": "phrase",
+   "fr": "Pas encore de sauvegarde {0}. La première part toute seule.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:41",
+   "trad": "Zatím žádná záloha {0}. První se spustí sama."
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde {0} n’a encore jamais marché.",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:42",
+   "trad": "Záloha {0} zatím nikdy neproběhla."
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière sauvegarde {0} : {1}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:45",
+   "trad": "Poslední záloha {0}: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "La sauvegarde n’a pas marché depuis le {0}",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:46",
+   "trad": "Záloha neproběhla od {0}"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jour",
+   "ou": "lib/v2/sauvegarde/ligneEtat.ts:23",
+   "trad": "před {0} dnem"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}Vérifie qu’il reste de la place dans ton iCloud, puis réessaie.",
+   "ou": "lib/v2/sauvegarde/textesCopie.ts:26",
+   "trad": "{0}Zkontroluj, jestli máš v iCloudu volné místo, a zkus to znovu."
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "{0} milník z {1} zdolán, ještě {2} kg k tvému cíli {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg",
+   "ou": "lib/v2/accueil/montagnePaliers.ts:231",
+   "trad": "{0} milníků z {1} zdoláno, ještě {2} kg k tvému cíli {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} min {1}",
+   "ou": "lib/v2/seances/reposConseille.ts:110",
+   "trad": "{0} min {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ton choix, gardé pour cet exercice",
+   "ou": "lib/v2/seances/reposConseille.ts:121",
+   "trad": "Tvoje volba, uložená pro tento cvik"
+  },
+  {
+   "type": "phrase",
+   "fr": "Prévu par ton programme",
+   "ou": "lib/v2/seances/reposConseille.ts:122",
+   "trad": "Podle tvého programu"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, force",
+   "ou": "lib/v2/seances/reposConseille.ts:123",
+   "trad": "Velký těžký cvik, síla"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, force",
+   "ou": "lib/v2/seances/reposConseille.ts:124",
+   "trad": "Vícekloubový, síla"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, force",
+   "ou": "lib/v2/seances/reposConseille.ts:125",
+   "trad": "Izolovaný, síla"
+  },
+  {
+   "type": "phrase",
+   "fr": "Gros mouvement lourd, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:126",
+   "trad": "Velký těžký cvik, nabírání svalů"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:127",
+   "trad": "Vícekloubový, nabírání svalů"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, prise de muscle",
+   "ou": "lib/v2/seances/reposConseille.ts:128",
+   "trad": "Izolovaný, nabírání svalů"
+  },
+  {
+   "type": "phrase",
+   "fr": "Polyarticulaire, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:130",
+   "trad": "Vícekloubový, vytrvalost a hubnutí"
+  },
+  {
+   "type": "phrase",
+   "fr": "Isolation, endurance et perte de poids",
+   "ou": "lib/v2/seances/reposConseille.ts:131",
+   "trad": "Izolovaný, vytrvalost a hubnutí"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines§few",
+   "pluriel": "few",
+   "singulier": "{0} machine",
+   "aide": "Forme « few » du pluriel de « {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} stroje"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées§few",
+   "pluriel": "few",
+   "singulier": "{0} machine ajoutée",
+   "aide": "Forme « few » du pluriel de « {0} machines ajoutées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} stroje přidány"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines§few",
+   "pluriel": "few",
+   "singulier": "{0} déjà dans tes machines",
+   "aide": "Forme « few » du pluriel de « {0} déjà dans tes machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} už jsou ve tvých strojích"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}§few",
+   "pluriel": "few",
+   "singulier": "{0} déjà dans YOROI : {1}",
+   "aide": "Forme « few » du pluriel de « {0} déjà dans YOROI : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} už v YOROI: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines§few",
+   "pluriel": "few",
+   "singulier": "Ajouter {0} machine",
+   "aide": "Forme « few » du pluriel de « Ajouter {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Přidat {0} stroje"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B§few",
+   "pluriel": "few",
+   "singulier": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "aide": "Forme « few » du pluriel de « On a trouvé {0} séances : {1}, en semaine A et semaine B » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Našli jsme {0} tréninky: {1}, v týdnu A a týdnu B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine§few",
+   "pluriel": "few",
+   "singulier": "On a trouvé {0} séance : {1}, chaque semaine",
+   "aide": "Forme « few » du pluriel de « On a trouvé {0} séances : {1}, chaque semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Našli jsme {0} tréninky: {1}, každý týden"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}§few",
+   "pluriel": "few",
+   "singulier": "On a trouvé {0} séance qui revient : {1}",
+   "aide": "Forme « few » du pluriel de « On a trouvé {0} séances qui reviennent : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Našli jsme {0} opakující se tréninky: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois§few",
+   "pluriel": "few",
+   "singulier": "faite {0} fois",
+   "aide": "Forme « few » du pluriel de « faite {0} fois » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "provedeno {0}×"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi§few",
+   "pluriel": "few",
+   "singulier": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "aide": "Forme « few » du pluriel de « {0} machines et exercices récupérés, dont {1} à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Načteny {0} stroje a cviky, z toho vlastních: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises§few",
+   "pluriel": "few",
+   "singulier": "{0} chose pas reprise",
+   "aide": "Forme « few » du pluriel de « {0} choses pas reprises » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} položky nenačteny"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine§few",
+   "pluriel": "few",
+   "singulier": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "aide": "Forme « few » du pluriel de « {0} séances uniques gardées dans ton historique, pas dans la routine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} jednorázové tréninky zůstávají v historii, ne v rutině"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi§few",
+   "pluriel": "few",
+   "singulier": "{0} exercice à toi",
+   "aide": "Forme « few » du pluriel de « {0} exercices à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} vlastní cviky"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées§few",
+   "pluriel": "few",
+   "singulier": "{0} séance récupérée",
+   "aide": "Forme « few » du pluriel de « {0} séances récupérées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} načtené tréninky"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records§few",
+   "pluriel": "few",
+   "singulier": "{0} record",
+   "aide": "Forme « few » du pluriel de « {0} records » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} rekordy"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine§few",
+   "pluriel": "few",
+   "singulier": "Ta routine, {0} séance par semaine",
+   "aide": "Forme « few » du pluriel de « Ta routine, {0} séances par semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Tvoje rutina, {0} tréninky týdně"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jours§few",
+   "pluriel": "few",
+   "singulier": "il y a {0} jour",
+   "aide": "Forme « few » du pluriel de « il y a {0} jours » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "před {0} dny"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg§few",
+   "pluriel": "few",
+   "singulier": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "aide": "Forme « few » du pluriel de « {0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "{0} milníky z {1} zdolány, ještě {2} kg k tvému cíli {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "pour {0} répétitions§few",
+   "pluriel": "few",
+   "singulier": "pour {0} répétition",
+   "aide": "Forme « few » du pluriel de « pour {0} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "na {0} opakování"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines§many",
+   "pluriel": "many",
+   "singulier": "{0} machine",
+   "aide": "Forme « many » du pluriel de « {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} stroje"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines ajoutées§many",
+   "pluriel": "many",
+   "singulier": "{0} machine ajoutée",
+   "aide": "Forme « many » du pluriel de « {0} machines ajoutées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} stroje přidáno"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans tes machines§many",
+   "pluriel": "many",
+   "singulier": "{0} déjà dans tes machines",
+   "aide": "Forme « many » du pluriel de « {0} déjà dans tes machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} už je ve tvých strojích"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} déjà dans YOROI : {1}§many",
+   "pluriel": "many",
+   "singulier": "{0} déjà dans YOROI : {1}",
+   "aide": "Forme « many » du pluriel de « {0} déjà dans YOROI : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} už v YOROI: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ajouter {0} machines§many",
+   "pluriel": "many",
+   "singulier": "Ajouter {0} machine",
+   "aide": "Forme « many » du pluriel de « Ajouter {0} machines » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Přidat {0} stroje"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, en semaine A et semaine B§many",
+   "pluriel": "many",
+   "singulier": "On a trouvé {0} séance : {1}, en semaine A et semaine B",
+   "aide": "Forme « many » du pluriel de « On a trouvé {0} séances : {1}, en semaine A et semaine B » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Našli jsme {0} tréninku: {1}, v týdnu A a týdnu B"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances : {1}, chaque semaine§many",
+   "pluriel": "many",
+   "singulier": "On a trouvé {0} séance : {1}, chaque semaine",
+   "aide": "Forme « many » du pluriel de « On a trouvé {0} séances : {1}, chaque semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Našli jsme {0} tréninku: {1}, každý týden"
+  },
+  {
+   "type": "phrase",
+   "fr": "On a trouvé {0} séances qui reviennent : {1}§many",
+   "pluriel": "many",
+   "singulier": "On a trouvé {0} séance qui revient : {1}",
+   "aide": "Forme « many » du pluriel de « On a trouvé {0} séances qui reviennent : {1} » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Našli jsme {0} opakujícího se tréninku: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "faite {0} fois§many",
+   "pluriel": "many",
+   "singulier": "faite {0} fois",
+   "aide": "Forme « many » du pluriel de « faite {0} fois » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "provedeno {0}×"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} machines et exercices récupérés, dont {1} à toi§many",
+   "pluriel": "many",
+   "singulier": "{0} machine ou exercice récupéré, dont {1} à toi",
+   "aide": "Forme « many » du pluriel de « {0} machines et exercices récupérés, dont {1} à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Načteno {0} stroje a cviku, z toho vlastních: {1}"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} choses pas reprises§many",
+   "pluriel": "many",
+   "singulier": "{0} chose pas reprise",
+   "aide": "Forme « many » du pluriel de « {0} choses pas reprises » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} položky nenačteno"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances uniques gardées dans ton historique, pas dans la routine§many",
+   "pluriel": "many",
+   "singulier": "{0} séance unique gardée dans ton historique, pas dans la routine",
+   "aide": "Forme « many » du pluriel de « {0} séances uniques gardées dans ton historique, pas dans la routine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} jednorázového tréninku zůstává v historii, ne v rutině"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} exercices à toi§many",
+   "pluriel": "many",
+   "singulier": "{0} exercice à toi",
+   "aide": "Forme « many » du pluriel de « {0} exercices à toi » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} vlastního cviku"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances récupérées§many",
+   "pluriel": "many",
+   "singulier": "{0} séance récupérée",
+   "aide": "Forme « many » du pluriel de « {0} séances récupérées » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} načteného tréninku"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} records§many",
+   "pluriel": "many",
+   "singulier": "{0} record",
+   "aide": "Forme « many » du pluriel de « {0} records » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} rekordu"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ta routine, {0} séances par semaine§many",
+   "pluriel": "many",
+   "singulier": "Ta routine, {0} séance par semaine",
+   "aide": "Forme « many » du pluriel de « Ta routine, {0} séances par semaine » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Tvoje rutina, {0} tréninku týdně"
+  },
+  {
+   "type": "phrase",
+   "fr": "il y a {0} jours§many",
+   "pluriel": "many",
+   "singulier": "il y a {0} jour",
+   "aide": "Forme « many » du pluriel de « il y a {0} jours » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "před {0} dne"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg§many",
+   "pluriel": "many",
+   "singulier": "{0} palier sur {1} franchi, encore {2} kg avant ton objectif de {3} kg",
+   "aide": "Forme « many » du pluriel de « {0} paliers sur {1} franchis, encore {2} kg avant ton objectif de {3} kg » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "{0} milníku z {1} zdoláno, ještě {2} kg k tvému cíli {3} kg"
+  },
+  {
+   "type": "phrase",
+   "fr": "pour {0} répétitions§many",
+   "pluriel": "many",
+   "singulier": "pour {0} répétition",
+   "aide": "Forme « many » du pluriel de « pour {0} répétitions » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "na {0} opakování"
+  }
+ ]
+}

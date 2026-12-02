@@ -10,6 +10,7 @@ import { setSilhouetteCourante, silhouetteActive, type SilhouetteId, type Silhou
 import { LANTERNES_IDS, type LanterneSceneId } from '@/lib/v2/espace/lanternes';
 import { SAMOURAI_IDS, type SamouraiSceneId } from '@/lib/v2/espace/samourai';
 import { setUniversCourant, type Univers } from '@/lib/v2/dojo/univers';
+import { teinteDepuisCle } from '@/lib/v2/dojo/teintesBase';
 import { CLASSIQUE_SCENE_IDS, type ClassiqueSceneId } from '@/lib/v2/espace/classique';
 import { NATURE_SCENE_IDS, type NatureSceneId } from '@/lib/v2/espace/nature';
 import { VOYAGE_SCENE_IDS, type VoyageSceneId } from '@/lib/v2/espace/voyages';
@@ -281,6 +282,8 @@ async function getEspaceEnregistre(): Promise<Espace> {
     // vague 26 : la silhouette active sert a toutes les images du Guerrier (accueil, profil, Dojo, paywall)
     setSilhouetteCourante(silhouetteActive(e.silhouette, e.silhouetteAuto));
     setUniversCourant(e.univers);
+    // 23 novembre 2026 : la teinte du personnage equipe suit toutes les images du Guerrier et du Classique
+    teinteDepuisCle(e.personnage);
     return e;
   } catch {
     return DEFAULT_ESPACE;
@@ -309,6 +312,7 @@ export async function saveEspace(patch: Partial<Espace>): Promise<Espace> {
   }
   setSilhouetteCourante(silhouetteActive(next.silhouette, next.silhouetteAuto));
   setUniversCourant(next.univers);
+  teinteDepuisCle(next.personnage);
   const affiche = await avecRotation(next);
   DeviceEventEmitter.emit(ESPACE_CHANGED_EVENT, affiche);
   return affiche;

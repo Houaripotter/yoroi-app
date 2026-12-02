@@ -1,0 +1,68 @@
+{
+ "langue": "ru",
+ "nom": "Русский",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": ", {0} perf",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", {0} результат"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} perfs",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:47",
+   "trad": ", {0} результатов"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} note",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", {0} заметка"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} notes",
+   "ou": "components/yoroi/v2/carnet/TrashSheet.tsx:51",
+   "trad": ", {0} заметок"
+  },
+  {
+   "type": "phrase",
+   "fr": "en dessous",
+   "ou": "lib/v2/pesee/ligneDirectrice.ts:231",
+   "trad": "ниже"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} perfs§few",
+   "pluriel": "few",
+   "singulier": ", {0} perf",
+   "aide": "Forme « few » du pluriel de « , {0} perfs » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": ", {0} результата"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} notes§few",
+   "pluriel": "few",
+   "singulier": ", {0} note",
+   "aide": "Forme « few » du pluriel de « , {0} notes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": ", {0} заметки"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} perfs§many",
+   "pluriel": "many",
+   "singulier": ", {0} perf",
+   "aide": "Forme « many » du pluriel de « , {0} perfs » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": ", {0} результатов"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} notes§many",
+   "pluriel": "many",
+   "singulier": ", {0} note",
+   "aide": "Forme « many » du pluriel de « , {0} notes » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": ", {0} заметок"
+  }
+ ]
+}

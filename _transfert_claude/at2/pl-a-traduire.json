@@ -1,0 +1,38 @@
+{
+ "langue": "pl",
+ "nom": "Polski",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": ", {0} déjà présents§few",
+   "pluriel": "few",
+   "singulier": ", {0} déjà présent",
+   "aide": "Forme « few » du pluriel de « , {0} déjà présents » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": ", {0} już obecne"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière copie il y a {0} jours.§few",
+   "pluriel": "few",
+   "singulier": "Dernière copie il y a {0} jour.",
+   "aide": "Forme « few » du pluriel de « Dernière copie il y a {0} jours. » (règles CLDR de la langue). Traduis seulement la phrase, sans « §few ».",
+   "trad": "Ostatnia kopia {0} dni temu."
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} déjà présents§many",
+   "pluriel": "many",
+   "singulier": ", {0} déjà présent",
+   "aide": "Forme « many » du pluriel de « , {0} déjà présents » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": ", {0} już obecnych"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernière copie il y a {0} jours.§many",
+   "pluriel": "many",
+   "singulier": "Dernière copie il y a {0} jour.",
+   "aide": "Forme « many » du pluriel de « Dernière copie il y a {0} jours. » (règles CLDR de la langue). Traduis seulement la phrase, sans « §many ».",
+   "trad": "Ostatnia kopia {0} dni temu."
+  }
+ ]
+}

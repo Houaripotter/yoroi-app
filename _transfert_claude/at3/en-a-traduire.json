@@ -1,0 +1,606 @@
+{
+ "langue": "en",
+ "nom": "English",
+ "entrees": [
+  {
+   "type": "phrase",
+   "fr": "Diagnostic en cours",
+   "ou": "app/health-connect.tsx:402"
+  },
+  {
+   "type": "phrase",
+   "fr": "Autorisation en cours",
+   "ou": "app/health-connect.tsx:403"
+  },
+  {
+   "type": "phrase",
+   "fr": "Envoi en cours",
+   "ou": "app/health-connect.tsx:411"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} disponible",
+   "ou": "app/health-connect.tsx:517"
+  },
+  {
+   "type": "phrase",
+   "fr": "en hausse",
+   "ou": "app/sleep.tsx:262"
+  },
+  {
+   "type": "phrase",
+   "fr": "en baisse",
+   "ou": "app/sleep.tsx:262"
+  },
+  {
+   "type": "phrase",
+   "fr": "En progression",
+   "ou": "app/sparring-ranking.tsx:152"
+  },
+  {
+   "type": "phrase",
+   "fr": "En baisse",
+   "ou": "app/sparring-ranking.tsx:154"
+  },
+  {
+   "type": "phrase",
+   "fr": "Plan contre {0}",
+   "ou": "app/game-plan.tsx:86"
+  },
+  {
+   "type": "phrase",
+   "fr": "contre {0}",
+   "ou": "app/game-plan.tsx:160"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} notification",
+   "ou": "app/notification-center.tsx:316"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} notifications",
+   "ou": "app/notification-center.tsx:316"
+  },
+  {
+   "type": "phrase",
+   "fr": "drilling, {0}",
+   "ou": "app/combat-analytics.tsx:232"
+  },
+  {
+   "type": "phrase",
+   "fr": "sparring, {0}",
+   "ou": "app/combat-analytics.tsx:240"
+  },
+  {
+   "type": "phrase",
+   "fr": "version {0}",
+   "ou": "app/backup-history.tsx:380"
+  },
+  {
+   "type": "phrase",
+   "fr": "Palier {0} atteint",
+   "ou": "app/drill-tracker.tsx:105"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} efforts",
+   "ou": "app/timer.tsx:924"
+  },
+  {
+   "type": "phrase",
+   "fr": "Bilan : {0}, {1}.",
+   "ou": "app/competition-detail.tsx:402"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} jour",
+   "ou": "app/transformation.tsx:301"
+  },
+  {
+   "type": "phrase",
+   "fr": "Remplacer {0}",
+   "ou": "app/balance-photo.tsx:702"
+  },
+  {
+   "type": "phrase",
+   "fr": "superset",
+   "ou": "app/workout-detail.tsx:594"
+  },
+  {
+   "type": "phrase",
+   "fr": "Air, {0}",
+   "ou": "app/workout-detail.tsx:970"
+  },
+  {
+   "type": "phrase",
+   "fr": "Surtout : {0}",
+   "ou": "app/records.tsx:440"
+  },
+  {
+   "type": "phrase",
+   "fr": "bpm, moyenne {0}",
+   "ou": "app/sleep-detail.tsx:327"
+  },
+  {
+   "type": "phrase",
+   "fr": "allure {0}{1}",
+   "ou": "app/quick-log.tsx:711"
+  },
+  {
+   "type": "phrase",
+   "fr": "Vider : {0}",
+   "ou": "app/quick-log.tsx:833"
+  },
+  {
+   "type": "phrase",
+   "fr": "reps (max)",
+   "ou": "app/quick-log.tsx:915"
+  },
+  {
+   "type": "phrase",
+   "fr": "reps",
+   "ou": "app/quick-log.tsx:915"
+  },
+  {
+   "type": "phrase",
+   "fr": "lest kg",
+   "ou": "app/quick-log.tsx:916"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} compte Instagram",
+   "ou": "app/partners.tsx:80"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} comptes Instagram",
+   "ou": "app/partners.tsx:80"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ligne {0}",
+   "ou": "app/import-csv.tsx:247"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ligne {0}, {1}",
+   "ou": "app/import-csv.tsx:290"
+  },
+  {
+   "type": "phrase",
+   "fr": "type inconnu",
+   "ou": "app/import-csv.tsx:290"
+  },
+  {
+   "type": "phrase",
+   "fr": "Au dessus de ton habitude",
+   "ou": "app/charge.tsx:76"
+  },
+  {
+   "type": "phrase",
+   "fr": ", {0} points",
+   "ou": "app/match-tracker.tsx:94"
+  },
+  {
+   "type": "phrase",
+   "fr": "Via Health Connect",
+   "ou": "app/sante/montre.tsx:367"
+  },
+  {
+   "type": "phrase",
+   "fr": "Comme {0}",
+   "ou": "app/seance/index.tsx:217"
+  },
+  {
+   "type": "phrase",
+   "fr": ", environ {0}",
+   "ou": "app/seance/index.tsx:219"
+  },
+  {
+   "type": "phrase",
+   "fr": "Synchro en cours...",
+   "ou": "app/seance/index.tsx:415"
+  },
+  {
+   "type": "phrase",
+   "fr": "sommet atteint",
+   "ou": "app/(tabs)/dojo.tsx:753"
+  },
+  {
+   "type": "phrase",
+   "fr": "Style {0}, {1}",
+   "ou": "app/settings/courbes.tsx:76"
+  },
+  {
+   "type": "phrase",
+   "fr": "Style {0}",
+   "ou": "app/settings/courbes.tsx:81"
+  },
+  {
+   "type": "phrase",
+   "fr": "2. Autorisations",
+   "ou": "app/settings/donnees.tsx:372"
+  },
+  {
+   "type": "phrase",
+   "fr": "1. Autorisations",
+   "ou": "app/settings/donnees.tsx:372"
+  },
+  {
+   "type": "phrase",
+   "fr": "Style {0}, {1}, {2}",
+   "ou": "app/settings/style.tsx:510"
+  },
+  {
+   "type": "phrase",
+   "fr": "Health Connect, montre, balance",
+   "ou": "app/settings/index.tsx:279"
+  },
+  {
+   "type": "phrase",
+   "fr": "Question : {0}",
+   "ou": "components/BackupFaqAccordion.tsx:92"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernier backup {0}",
+   "ou": "components/BackupStatusHeader.tsx:94"
+  },
+  {
+   "type": "phrase",
+   "fr": "Salut Champion !",
+   "ou": "components/RatingPopup.tsx:217"
+  },
+  {
+   "type": "phrase",
+   "fr": "Restauration…",
+   "ou": "components/SafetyBackupRestoreButton.tsx:112"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, moyenne {1}",
+   "ou": "components/yoroi/v2/sante/Hub.tsx:115"
+  },
+  {
+   "type": "phrase",
+   "fr": "Vue {0}",
+   "ou": "components/yoroi/v2/nuit/Periodes.tsx:31"
+  },
+  {
+   "type": "phrase",
+   "fr": "Club {0}",
+   "ou": "components/yoroi/v2/seance/Details.tsx:246"
+  },
+  {
+   "type": "phrase",
+   "fr": "Parc, plage, stade, facultatif",
+   "ou": "components/yoroi/v2/seance/Details.tsx:306"
+  },
+  {
+   "type": "phrase",
+   "fr": "Endroit {0}",
+   "ou": "components/yoroi/v2/seance/Details.tsx:326"
+  },
+  {
+   "type": "phrase",
+   "fr": "En photo",
+   "ou": "components/yoroi/v2/seance/MachineFinder.tsx:402"
+  },
+  {
+   "type": "phrase",
+   "fr": ", moyenne",
+   "ou": "components/yoroi/v2/charts/CourbePoids.tsx:772"
+  },
+  {
+   "type": "phrase",
+   "fr": "torii,",
+   "ou": "components/yoroi/v2/charts/CourbePoids.tsx:798"
+  },
+  {
+   "type": "phrase",
+   "fr": "Touche {0}.",
+   "ou": "components/yoroi/v2/onboarding/Moment.tsx:255"
+  },
+  {
+   "type": "phrase",
+   "fr": ", moins {0} au total",
+   "ou": "components/yoroi/v2/accueil/Grille.tsx:705"
+  },
+  {
+   "type": "phrase",
+   "fr": ", plus {0} au total",
+   "ou": "components/yoroi/v2/accueil/Grille.tsx:705"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernier record : {0}",
+   "ou": "components/yoroi/v2/accueil/Blocs.tsx:465"
+  },
+  {
+   "type": "phrase",
+   "fr": "effort {0}",
+   "ou": "components/yoroi/v2/carnet/EntrySheet.tsx:178"
+  },
+  {
+   "type": "phrase",
+   "fr": "Effort {0}",
+   "ou": "components/yoroi/v2/carnet/EntrySheet.tsx:275"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernier record battu, {0}",
+   "ou": "components/yoroi/v2/carnet/RecordsView.tsx:163"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, record {1}{2}",
+   "ou": "components/yoroi/v2/carnet/RecordsView.tsx:285"
+  },
+  {
+   "type": "phrase",
+   "fr": "Record battu {0}",
+   "ou": "components/yoroi/v2/carnet/RecordsView.tsx:327"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} perf",
+   "ou": "components/yoroi/v2/carnet/RecordsView.tsx:315"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} perfs",
+   "ou": "components/yoroi/v2/carnet/RecordsView.tsx:315"
+  },
+  {
+   "type": "phrase",
+   "fr": "Format story",
+   "ou": "components/yoroi/v2/carnet/RecordShareSheet.tsx:225"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} sortie",
+   "ou": "components/yoroi/v2/carnet/tabs/AlluresView.tsx:87"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} sorties",
+   "ou": "components/yoroi/v2/carnet/tabs/AlluresView.tsx:87"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} perf, {1}",
+   "ou": "components/yoroi/v2/carnet/tabs/StationsView.tsx:112"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} perfs, {1}",
+   "ou": "components/yoroi/v2/carnet/tabs/StationsView.tsx:112"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} voie",
+   "ou": "components/yoroi/v2/carnet/tabs/VoiesView.tsx:73"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} voies",
+   "ou": "components/yoroi/v2/carnet/tabs/VoiesView.tsx:73"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, place {1}",
+   "ou": "components/yoroi/v2/carnet/tabs/SparringParts.tsx:37"
+  },
+  {
+   "type": "phrase",
+   "fr": "Dernier sparring {0}",
+   "ou": "components/yoroi/v2/carnet/tabs/SparringParts.tsx:85"
+  },
+  {
+   "type": "phrase",
+   "fr": "record {0}",
+   "ou": "components/yoroi/v2/carnet/tabs/SparringView.tsx:298"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}. Marquer comme atteint",
+   "ou": "components/yoroi/v2/objectifs/GoalsChecklist.tsx:98"
+  },
+  {
+   "type": "phrase",
+   "fr": "En cours, {0}",
+   "ou": "components/yoroi/v2/objectifs/GoalsChecklist.tsx:151"
+  },
+  {
+   "type": "phrase",
+   "fr": "Atteints, {0}",
+   "ou": "components/yoroi/v2/objectifs/GoalsChecklist.tsx:158"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, en moyenne {1}",
+   "ou": "components/yoroi/v2/progres/TrainingCharts.tsx:55"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} kg maximum.",
+   "ou": "components/yoroi/v2/progres/HealthNutritionCards.tsx:279"
+  },
+  {
+   "type": "phrase",
+   "fr": "IMC {0}",
+   "ou": "components/yoroi/v2/progres/HealthNutritionCards.tsx:326"
+  },
+  {
+   "type": "phrase",
+   "fr": ", en cours {0}",
+   "ou": "components/yoroi/v2/progres/AnneeSection.tsx:76"
+  },
+  {
+   "type": "phrase",
+   "fr": "l’App Store",
+   "ou": "components/yoroi/v2/bilan/AvisFeuille.tsx:27"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sceau {0}",
+   "ou": "components/yoroi/v2/dojo/Celebration.tsx:150"
+  },
+  {
+   "type": "phrase",
+   "fr": "record personnel",
+   "ou": "components/yoroi/v2/dojo/Bienvenue.tsx:40"
+  },
+  {
+   "type": "phrase",
+   "fr": "records personnels",
+   "ou": "components/yoroi/v2/dojo/Bienvenue.tsx:40"
+  },
+  {
+   "type": "phrase",
+   "fr": "ancien badge",
+   "ou": "components/yoroi/v2/dojo/Bienvenue.tsx:43"
+  },
+  {
+   "type": "phrase",
+   "fr": "anciens badges",
+   "ou": "components/yoroi/v2/dojo/Bienvenue.tsx:43"
+  },
+  {
+   "type": "phrase",
+   "fr": "Coffre ouvert",
+   "ou": "components/yoroi/v2/dojo/OuvertureCoffre.tsx:227"
+  },
+  {
+   "type": "phrase",
+   "fr": "Grand coffre ouvert",
+   "ou": "components/yoroi/v2/dojo/Aujourdhui.tsx:185"
+  },
+  {
+   "type": "phrase",
+   "fr": "Marquer {0} comme atteint",
+   "ou": "components/yoroi/v2/competition/ObjectivesTab.tsx:245"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ex : Atteindre 75 kg",
+   "ou": "components/yoroi/v2/competition/ObjectivesTab.tsx:337"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ex : Tokyo, Japon",
+   "ou": "components/yoroi/v2/competition/ObjectivesTab.tsx:349"
+  },
+  {
+   "type": "phrase",
+   "fr": "Ville, pays",
+   "ou": "components/yoroi/v2/competition/ObjectivesTab.tsx:349"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}, {1} kg max",
+   "ou": "components/yoroi/v2/competition/WeighIn.tsx:36"
+  },
+  {
+   "type": "phrase",
+   "fr": "Meilleur streak",
+   "ou": "components/social-cards/YearCounterCard.tsx:114"
+  },
+  {
+   "type": "phrase",
+   "fr": "SEMI MARATHON",
+   "ou": "components/social-cards/UniversalShareCard.tsx:161"
+  },
+  {
+   "type": "phrase",
+   "fr": "Arme : {0}",
+   "ou": "components/social-cards/DuelCard.tsx:116"
+  },
+  {
+   "type": "phrase",
+   "fr": "NIV. {0}",
+   "ou": "components/social-cards/WeeklyRecapCard.tsx:132"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0}% ({1} rounds). {2}.",
+   "ou": "lib/partnerInsightsService.ts:117"
+  },
+  {
+   "type": "phrase",
+   "fr": "Zone a travailler",
+   "ou": "lib/partnerInsightsService.ts:117"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} : {1} rounds.",
+   "ou": "lib/partnerInsightsService.ts:148"
+  },
+  {
+   "type": "phrase",
+   "fr": "Bruit ambiant trop fort",
+   "ou": "lib/healthConnect.ios.ts:5004"
+  },
+  {
+   "type": "phrase",
+   "fr": "confiant",
+   "ou": "lib/healthConnect.ios.ts:5393"
+  },
+  {
+   "type": "phrase",
+   "fr": "plein d’espoir",
+   "ou": "lib/healthConnect.ios.ts:5393"
+  },
+  {
+   "type": "phrase",
+   "fr": "satisfait",
+   "ou": "lib/healthConnect.ios.ts:5393"
+  },
+  {
+   "type": "phrase",
+   "fr": "Sortie {0}",
+   "ou": "lib/v2/programmes/catalogue.ts:1494"
+  },
+  {
+   "type": "phrase",
+   "fr": "tronc",
+   "ou": "lib/v2/balance/format.ts:65"
+  },
+  {
+   "type": "phrase",
+   "fr": "Graisse {0}",
+   "ou": "lib/v2/balance/format.ts:132"
+  },
+  {
+   "type": "phrase",
+   "fr": "Muscle {0}",
+   "ou": "lib/v2/balance/format.ts:147"
+  },
+  {
+   "type": "phrase",
+   "fr": "et ton {0} jour d’affilée",
+   "ou": "lib/v2/sauvegarde/textesCopie.ts:38"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séance d’avance",
+   "ou": "lib/v2/bilan/texte.ts:725"
+  },
+  {
+   "type": "phrase",
+   "fr": "{0} séances d’avance",
+   "ou": "lib/v2/bilan/texte.ts:725"
+  },
+  {
+   "type": "phrase",
+   "fr": "Record d’allure",
+   "ou": "lib/v2/cartes/demo.ts:232"
+  },
+  {
+   "type": "phrase",
+   "fr": "Je l’ai fait",
+   "ou": "lib/v2/cartes/demo.ts:249"
+  }
+ ]
+}

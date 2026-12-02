@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Volumes/P7/APP_Houari/yoroi_app/modules/yoroi-photo/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest6099549269743513504.xml:2:13-83
+INJECTED from /Volumes/P7/APP_Houari/yoroi_app/modules/yoroi-photo/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest6099549269743513504.xml:2:13-83
+	package
+		INJECTED from /Volumes/P7/APP_Houari/yoroi_app/modules/yoroi-photo/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest6099549269743513504.xml
+	xmlns:android
+		ADDED from /Volumes/P7/APP_Houari/yoroi_app/modules/yoroi-photo/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest6099549269743513504.xml:2:23-81
+uses-sdk
+INJECTED from /Volumes/P7/APP_Houari/yoroi_app/modules/yoroi-photo/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest6099549269743513504.xml reason: use-sdk injection requested
+INJECTED from /Volumes/P7/APP_Houari/yoroi_app/modules/yoroi-photo/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest6099549269743513504.xml
+INJECTED from /Volumes/P7/APP_Houari/yoroi_app/modules/yoroi-photo/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest6099549269743513504.xml
+	android:targetSdkVersion
+		INJECTED from /Volumes/P7/APP_Houari/yoroi_app/modules/yoroi-photo/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest6099549269743513504.xml
+	android:minSdkVersion
+		INJECTED from /Volumes/P7/APP_Houari/yoroi_app/modules/yoroi-photo/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest6099549269743513504.xml

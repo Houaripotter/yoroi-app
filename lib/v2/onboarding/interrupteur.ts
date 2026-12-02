@@ -10,7 +10,8 @@
  *
  * Fichier pur (aucune dependance) : lu par la mesure (utils/telemetryPostHog.ts) et par les tests.
  */
-export const ONBOARDING_NEUF_ACTIF = true;
+// 23 novembre 2026 (Houari) : retour a l'onboarding de base ; les pages INRO voulues y sont ajoutees une par une
+export const ONBOARDING_NEUF_ACTIF = false;
 
 /** Les ecrans du nouvel onboarding, dans l'ordre de la mesure : le numero d'etape PostHog suit cet ordre */
 export const ORDRE_MESURE_NEUF = [

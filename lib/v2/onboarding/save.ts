@@ -226,7 +226,7 @@ export async function saveOnboarding(d: Draft): Promise<void> {
     ...(d.jours.length ? { joursSemaine: d.jours } : {}),
   });
   // Vague 45 : l'univers choisi (Japon, Classique ou Sans personnage) pose le personnage et, si besoin, la scene
-  await choisirUnivers(d.univers ?? 'japon', genreCalcul === 'femme' ? 'f' : 'h');
+  await choisirUnivers(d.univers ?? 'japon', genreCalcul === 'femme' ? 'f' : 'h', d.teinte && d.teinte !== 'origine' ? d.teinte : null);
 
   // moment habituel de la pesee : le rappel doux ne sera programme que si les notifications sont autorisees
   if (d.peseeMoment) {

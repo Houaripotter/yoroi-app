@@ -18,21 +18,24 @@ export type SourceConnu =
   | 'x'
   | 'amis'
   | 'club'
+  | 'pub'
   | 'autre';
 
+/** 22 novembre 2026 : ordre revu (les canaux les plus probables d'abord) et « Une publicité » ajoutee */
 export const SOURCES_CONNU: readonly SourceConnu[] = [
   'tiktok',
   'instagram',
-  'youtube',
-  'facebook',
-  'google',
   'app_store',
   'google_play',
+  'google',
+  'youtube',
   'ia',
-  'snapchat',
-  'x',
   'amis',
   'club',
+  'facebook',
+  'snapchat',
+  'x',
+  'pub',
   'autre',
 ];
 

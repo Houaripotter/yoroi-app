@@ -25,6 +25,7 @@ import type { Gender } from './personnages';
 import { pieceDuRang } from './pieces';
 import { SCENES_CLASSIQUE } from '@/lib/v2/espace/classique';
 import { traduire } from '@/lib/i18n/tr';
+import { imageTeinteBase } from './teintesBase';
 
 /** Vague 45 : univers de l'espace, 'japon' par defaut (anciens utilisateurs compris) */
 export function universDe(espace: Pick<Espace, 'univers'> | null | undefined): Univers {
@@ -157,6 +158,8 @@ export function imageDuRang(personnageKey: string | null | undefined, index: num
   const p = parsePersonnage(personnageKey);
   // le premier rang n'a pas de piece a gagner (c'est le depart) : pas d'image, l'ecran montre son numero
   if (p.kind === 'aucun') return { image: index >= 1 ? pieceDuRang(index, u).image : null, piece: true };
-  if (p.kind === 'classique' || (p.kind !== 'guerrier' && u === 'classique')) return { image: classiqueImage(p.gender, index), piece: false };
-  return { image: guerrierImage(p.gender, index), piece: false };
+  // 23 novembre 2026 : la teinte choisie suit le chemin des rangs
+  const teinte = p.kind === 'guerrier' || p.kind === 'classique' ? p.teinte ?? null : null;
+  if (p.kind === 'classique' || (p.kind !== 'guerrier' && u === 'classique')) return { image: imageTeinteBase('classique', teinte, p.gender, index) ?? classiqueImage(p.gender, index), piece: false };
+  return { image: imageTeinteBase('guerrier', teinte, p.gender, index) ?? guerrierImage(p.gender, index), piece: false };
 }
