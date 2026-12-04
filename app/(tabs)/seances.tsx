@@ -613,7 +613,9 @@ export default function Seances() {
               title={traduire("Ta première séance t’attend")}
               text={traduire("Muscu, combat ou course : note ta séance, ou relie ta montre, et ton historique se remplit ici semaine après semaine.")}
             />
-            <BigButton label={traduire("Importer mes séances")} icon="download" tone="ink" onPress={() => setChoixImportOpen(true)} />
+            {/* 4 décembre 2026 : la reprise depuis l'ancienne app en un toucher, l'autre import en dessous */}
+            <BigButton label={traduire("Je viens de Hevy ou Strong : tout ramener")} icon="download" tone="ink" onPress={() => router.push('/reprise-hevy' as any)} />
+            <BigButton label={traduire("Importer d’ailleurs")} tone="soft" onPress={() => setChoixImportOpen(true)} />
             <PlusHint text={traduire("Touche + pour ta première séance")} align="center" />
             <ExampleFrame caption={traduire("Voilà à quoi ressemblera ton historique.")}>
               <View style={{ gap: 8 }}>
@@ -689,7 +691,7 @@ export default function Seances() {
         {/* 18 novembre 2026 : la reprise complete d'une autre app (historique, routine, exercices a toi, records) ;
             les noms des apps suivent lib/v2/import/apps.ts (AFFICHER_NOMS_APPS) */}
         <Row icon="dumbbell" title={AFFICHER_NOMS_APPS ? traduire("Depuis {0}, tout reprendre", APPS.filter((a) => a.id !== 'autre').map((a) => a.nom).join(', ')) : traduire("Depuis une autre app, tout reprendre")} sub={traduire("Tes séances, ta routine en semaine A et B, tes machines à toi")} onPress={() => { setChoixImportOpen(false); router.push('/reprise-hevy' as any); }} />
-        <Row icon="book" title={traduire("Depuis une autre app de muscu")} sub={traduire("Le fichier CSV exporté depuis ses réglages, ou tes notes copiées")} onPress={() => { setChoixImportOpen(false); router.push('/importer-carnet' as any); }} />
+        <Row icon="book" title={traduire("Coller tes notes")} sub={traduire("Tes séances écrites dans tes notes ou un message")} onPress={() => { setChoixImportOpen(false); router.push('/importer-carnet' as any); }} />
         <Row icon="map" title={traduire("Course ou vélo (GPX, TCX)")} sub={traduire("Un fichier de parcours depuis ta montre ou une app de course")} onPress={() => { setChoixImportOpen(false); router.push('/import-workouts' as any); }} />
       </Sheet>
       {importSante ? <ImportSeancesSheet visible={importOpen} onClose={() => setImportOpen(false)} onFini={() => { void reload(); }} /> : null}

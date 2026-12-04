@@ -100,6 +100,7 @@ import { BackupNotice } from '@/components/yoroi/v2/accueil/BackupNotice';
 import { PropositionCoach } from '@/components/yoroi/v2/onboarding/PropositionCoach';
 import { CarteSante } from '@/components/yoroi/v2/accueil/CarteSante';
 import { CarteImportSante, useCarteImportSante } from '@/components/yoroi/v2/accueil/CarteImportSante';
+import { CarteRepriseApp, useCarteRepriseApp } from '@/components/yoroi/v2/accueil/CarteRepriseApp';
 import { BlocMange } from '@/components/yoroi/v2/accueil/Mange';
 import { useMange } from '@/lib/v2/nutrition/useMange';
 import { TourAnchor, registerTourScroller } from '@/components/yoroi/v2/tour/TourAnchor';
@@ -153,6 +154,8 @@ export default function Accueil() {
   const mange = useMange(sante.series);
   // 18 octobre : « Importe tes données » (aucune pesee ni seance, ou Sante jamais reliee ; jamais en demo)
   const importSante = useCarteImportSante(sante);
+  // 4 décembre 2026 : « Tu viens de Hevy ou Strong ? » en haut pour les nouveaux (CarteRepriseApp.tsx)
+  const repriseApp = useCarteRepriseApp();
   // vague 44 : la scene suit legerement le defilement, sur le fil d'animation (aucun re-rendu)
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const scrollY = useScrollOffset(scrollRef);
@@ -458,6 +461,7 @@ export default function Accueil() {
       cle: 'invitations',
       contenu: (
         <View style={{ gap: 8 }}>
+          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} fine /> : null}
           {importSante.visible ? <CarteImportSante controle={importSante} onImporte={sante.reload} fine /> : <CarteSante sante={sante} />}
           <BackupNotice fine />
         </View>
@@ -542,6 +546,9 @@ export default function Accueil() {
               decor={saison ? <DecorScene saison={saison} largeur={largeurCarte} hauteur={hauteurScene} haut={HAUT_VOL_CARTE} scrollY={scrollY} dansCarte /> : null}
             />
           </TourAnchor>
+
+          {/* 4 décembre 2026 : tout en haut pour un nouveau, la reprise depuis son ancienne app */}
+          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : null}
 
           {/* Ton poids */}
           <Enter i={0}>
