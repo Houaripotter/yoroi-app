@@ -883,7 +883,12 @@ export function TuileCompetition({ c }: { c: NextCompetition | null }) {
       ) : null}
       <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 8, paddingHorizontal: 14, paddingBottom: 12, paddingTop: 8 }}>
         <PetitBouton libelle={traduire("Retirer")} icone="close" onPress={retirer} a11y={`Retirer ${c.name}`} />
-        <PetitBouton libelle={traduire("Ajouter")} icone="plus" plein onPress={ajouter} a11y={traduire("Ajouter une autre compétition")} />
+        {/* 5 décembre 2026 : à 6 semaines ou moins, ta coupe de poids (écran déjà existant) à la place d'« Ajouter » */}
+        {c.days <= 42 ? (
+          <PetitBouton libelle={traduire("Ma coupe de poids")} icone="scale" plein onPress={() => router.push('/weight-cut' as any)} a11y={traduire("Préparer ta coupe de poids avant la pesée")} />
+        ) : (
+          <PetitBouton libelle={traduire("Ajouter")} icone="plus" plein onPress={ajouter} a11y={traduire("Ajouter une autre compétition")} />
+        )}
       </View>
     </View>
   );

@@ -158,6 +158,7 @@ export default function Accueil() {
   const mange = useMange(sante.series);
   // 5 décembre 2026 : balance, mesures et photos au bon moment (une seule carte à la fois)
   const carteCorps = useCarteCorps();
+  const competitionProche = !!data.competition && data.competition.days <= 42;
   // 18 octobre : « Importe tes données » (aucune pesee ni seance, ou Sante jamais reliee ; jamais en demo)
   const importSante = useCarteImportSante(sante);
   // 4 décembre 2026 : « Tu viens de Hevy ou Strong ? » en haut pour les nouveaux (CarteRepriseApp.tsx)
@@ -271,8 +272,9 @@ export default function Accueil() {
       case 'mange':
         return mange?.aujourdhui ? [{ cle: 'mange', taille: 'pleine', contenu: <BlocMange resume={mange} /> }] : [];
       case 'rendezvous':
-        // 16 octobre nuit (Houari : « si y a rien, tu ne l'affiches pas ») : seulement avec une competition a venir
-        return data.competition ? [{ cle: 'competition', taille: 'pleine', contenu: <TuileCompetition c={data.competition} /> }] : [];
+        // 16 octobre nuit (Houari : « si y a rien, tu ne l'affiches pas ») : seulement avec une competition a venir ;
+        // 5 décembre 2026 : à 6 semaines ou moins, elle est déjà en haut, pas de doublon
+        return data.competition && !competitionProche ? [{ cle: 'competition', taille: 'pleine', contenu: <TuileCompetition c={data.competition} /> }] : [];
       case 'conseil':
         // 16 octobre soir : le conseil vit en une ligne sous tes outils (LigneConseil), plus dans la grille
         return [];
@@ -599,6 +601,9 @@ export default function Accueil() {
           ) : null}
 
           {/* 4 décembre 2026 : pour un nouveau, la reprise depuis son ancienne app, sous ta semaine */}
+          {/* 5 décembre 2026 : une compétition dans 6 semaines ou moins monte ici, avec ta coupe de poids */}
+          {competitionProche ? <TuileCompetition c={data.competition} /> : null}
+
           {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : <CarteCorpsAccueil controle={carteCorps} />}
 
           <BackupNotice />
