@@ -5,11 +5,13 @@
  * Sert à « Tu viens d'une autre app ? » (CarteRepriseApp) et à « Tes données vivent ici » (BackupNotice).
  */
 import React from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { paletteSombre } from '@/components/yoroi/livePalette';
 import { traduire } from '@/lib/i18n/tr';
+import { useIllustrations } from '@/components/yoroi/v2/stickers';
+import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { P, Press } from './kit';
 
 export const BLEU_ACTION = '#2B3A8F';
@@ -36,15 +38,20 @@ function Trait({ d, taille, couleur, epais = 2.2 }: { d: string; taille: number;
 
 type Props = {
   icone: string;
+  /** 5 décembre 2026 (Houari : « je préfère les stickers aux icônes ») : un sticker remplace l'icône au trait */
+  sticker?: NomSticker;
   titre: string;
   texte: string;
-  cases: { icone: string; libelle: string }[];
+  cases: { icone: string; libelle: string; sticker?: NomSticker }[];
   info?: { texte: string; alerte?: boolean } | null;
   bouton: { libelle: string; onPress: () => void; occupe?: boolean };
+  /** un second choix, en contour, sous le gros bouton */
+  bouton2?: { libelle: string; onPress: () => void } | null;
   plusTard?: () => void;
 };
 
-export function CarteInvitation({ icone, titre, texte, cases, info, bouton, plusTard }: Props) {
+export function CarteInvitation({ icone, sticker, titre, texte, cases, info, bouton, bouton2, plusTard }: Props) {
+  const illus = useIllustrations();
   const sombre = paletteSombre();
   const fond = sombre ? P.ink : P.white;
   const encre = sombre ? P.paper : P.ink;
@@ -53,9 +60,13 @@ export function CarteInvitation({ icone, titre, texte, cases, info, bouton, plus
   const trait = sombre ? '#AFC0F2' : BLEU_ACTION;
   return (
     <View style={{ borderRadius: 28, backgroundColor: fond, paddingTop: 24, paddingHorizontal: 20, paddingBottom: 14, alignItems: 'center', gap: 16, shadowColor: '#1B2A44', shadowOpacity: 0.06, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 2 }}>
-      <View style={{ width: 64, height: 64, borderRadius: 20, backgroundColor: gris, alignItems: 'center', justifyContent: 'center' }}>
-        <Trait d={icone} taille={30} couleur={trait} epais={2} />
-      </View>
+      {sticker ? (
+        <Image source={illus.img(sticker)} style={{ width: 76, height: 76 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+      ) : (
+        <View style={{ width: 64, height: 64, borderRadius: 20, backgroundColor: gris, alignItems: 'center', justifyContent: 'center' }}>
+          <Trait d={icone} taille={30} couleur={trait} epais={2} />
+        </View>
+      )}
       <View style={{ gap: 8, alignItems: 'center' }}>
         <Ink size={22} weight="black" tight color={encre} style={{ textAlign: 'center' }} accessibilityRole="header">{titre}</Ink>
         <Ink size={14} color={doux} style={{ textAlign: 'center', lineHeight: 21 }}>{texte}</Ink>
@@ -63,9 +74,13 @@ export function CarteInvitation({ icone, titre, texte, cases, info, bouton, plus
       <View style={{ flexDirection: 'row', gap: 8, alignSelf: 'stretch' }}>
         {cases.map((c) => (
           <View key={c.libelle} style={{ flex: 1, alignItems: 'center', gap: 8, paddingVertical: 14, paddingHorizontal: 6, borderRadius: 16, backgroundColor: gris }}>
-            <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: fond, alignItems: 'center', justifyContent: 'center' }}>
-              <Trait d={c.icone} taille={18} couleur={trait} />
-            </View>
+            {c.sticker ? (
+              <Image source={illus.img(c.sticker)} style={{ width: 40, height: 40 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            ) : (
+              <View style={{ width: 36, height: 36, borderRadius: 12, backgroundColor: fond, alignItems: 'center', justifyContent: 'center' }}>
+                <Trait d={c.icone} taille={18} couleur={trait} />
+              </View>
+            )}
             <Ink size={12} weight="extraBold" color={encre} numberOfLines={2} style={{ textAlign: 'center', lineHeight: 16 }}>{c.libelle}</Ink>
           </View>
         ))}
@@ -79,6 +94,11 @@ export function CarteInvitation({ icone, titre, texte, cases, info, bouton, plus
       <Press onPress={bouton.onPress} haptic="medium" accessibilityRole="button" accessibilityLabel={bouton.libelle} style={{ alignSelf: 'stretch', minHeight: 54, borderRadius: 18, backgroundColor: BLEU_ACTION, alignItems: 'center', justifyContent: 'center' }}>
         {bouton.occupe ? <ActivityIndicator color="#FFFFFF" /> : <Ink size={16} weight="black" color="#FFFFFF">{bouton.libelle}</Ink>}
       </Press>
+      {bouton2 ? (
+        <Press onPress={bouton2.onPress} accessibilityRole="button" accessibilityLabel={bouton2.libelle} style={{ alignSelf: 'stretch', minHeight: 50, borderRadius: 18, borderWidth: 1.5, borderColor: sombre ? 'rgba(255,255,255,0.25)' : '#D5DBEA', alignItems: 'center', justifyContent: 'center', marginTop: -6 }}>
+          <Ink size={15} weight="black" color={sombre ? P.paper : BLEU_ACTION}>{bouton2.libelle}</Ink>
+        </Press>
+      ) : null}
       {plusTard ? (
         <Pressable onPress={plusTard} accessibilityRole="button" hitSlop={6} style={{ minHeight: 36, justifyContent: 'center', paddingHorizontal: 10 }}>
           <Ink size={14} weight="extraBold" color={doux}>{traduire('Plus tard')}</Ink>

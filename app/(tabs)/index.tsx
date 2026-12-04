@@ -105,6 +105,7 @@ import { CarteImportSante, useCarteImportSante } from '@/components/yoroi/v2/acc
 import { BANDEAU_PROGRESSION, ProgressionBas, ProgressionHaut } from '@/components/yoroi/v2/accueil/ProgressionScene';
 import { CarteRepriseApp, useCarteRepriseApp } from '@/components/yoroi/v2/accueil/CarteRepriseApp';
 import { BlocMange } from '@/components/yoroi/v2/accueil/Mange';
+import { CarteCorpsAccueil, useCarteCorps } from '@/components/yoroi/v2/accueil/CartesCorps';
 import { useMange } from '@/lib/v2/nutrition/useMange';
 import { TourAnchor, registerTourScroller } from '@/components/yoroi/v2/tour/TourAnchor';
 import { DecorCarte, DecorScene } from '@/components/yoroi/v2/saisons/DecorSaison';
@@ -155,6 +156,8 @@ export default function Accueil() {
   const { disposition } = useDisposition();
   // 16 octobre : « Mangé aujourd'hui », null sans repas du jour (rien ne s'affiche alors)
   const mange = useMange(sante.series);
+  // 5 décembre 2026 : balance, mesures et photos au bon moment (une seule carte à la fois)
+  const carteCorps = useCarteCorps();
   // 18 octobre : « Importe tes données » (aucune pesee ni seance, ou Sante jamais reliee ; jamais en demo)
   const importSante = useCarteImportSante(sante);
   // 4 décembre 2026 : « Tu viens de Hevy ou Strong ? » en haut pour les nouveaux (CarteRepriseApp.tsx)
@@ -306,7 +309,8 @@ export default function Accueil() {
   const [voirPlus, setVoirPlus] = useState(false);
   const visite = useVisiteEnCours();
   const toutVoir = voirPlus || visite;
-  const tuilesSansProchaine = (b: BlocAccueil) => tuilesDuBloc(b).filter((t) => t.cle !== 'prochaine');
+  // 5 décembre 2026 : « Mangé aujourd'hui » monte sous ton poids sur iPhone, il ne se répète pas dans Voir plus
+  const tuilesSansProchaine = (b: BlocAccueil) => tuilesDuBloc(b).filter((t) => t.cle !== 'prochaine' && t.cle !== 'mange');
   const tuileProchaineHaut = blocs.flatMap(tuilesDuBloc).filter((t) => t.cle === 'prochaine');
   const rendreProposition = () => {
     if (proposition === 'B') {
@@ -571,6 +575,13 @@ export default function Accueil() {
             </TourAnchor>
           </Enter>
 
+          {/* 5 décembre 2026 : ce que tu as mangé aujourd'hui (lu dans Santé), seulement s'il y a des repas */}
+          {blocs.includes('mange') && mange?.aujourdhui ? (
+            <Enter i={0}>
+              <BlocMange resume={mange} />
+            </Enter>
+          ) : null}
+
           {/* 4 décembre 2026 : nouvel accueil : ta séance du jour, sous ton poids, avec « Commencer la séance » */}
           {tuileProchaineHaut.length ? (
             <Enter i={0}>
@@ -588,7 +599,7 @@ export default function Accueil() {
           ) : null}
 
           {/* 4 décembre 2026 : pour un nouveau, la reprise depuis son ancienne app, sous ta semaine */}
-          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : null}
+          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : <CarteCorpsAccueil controle={carteCorps} />}
 
           <BackupNotice />
 
