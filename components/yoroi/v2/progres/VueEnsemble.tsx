@@ -9,6 +9,7 @@
  */
 import React from 'react';
 import { Image, Pressable, View } from 'react-native';
+import type { ImageSourcePropType } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -69,6 +70,33 @@ function Carre({ sticker, titre, sous, onPress }: { sticker: NomSticker; titre: 
 
 type PhotoVignette = { uri: string; date: string; is_blurred?: boolean };
 
+/** 5 décembre 2026 (Houari) : une paire d'exemple, photos créées par IA et toujours marquées comme telles, tant que tu
+ *  n'as pas tes deux photos. Jamais présentée comme un vrai résultat. */
+const EXEMPLE_AVANT: ImageSourcePropType = require('@/assets/avatars/app/exemples/avant_exemple.webp');
+const EXEMPLE_APRES: ImageSourcePropType = require('@/assets/avatars/app/exemples/apres_exemple.webp');
+
+/** La paire d'exemple, avec le bandeau « Exemple, image créée par IA » */
+export function ExempleAvantApres({ hauteur = 64 }: { hauteur?: number }) {
+  const { c } = useCouleurs();
+  const v = (src: ImageSourcePropType, libelle: string) => (
+    <View style={{ flex: 1, height: hauteur, borderRadius: 12, overflow: 'hidden', backgroundColor: c.fillSubtle }}>
+      <Image source={src} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityIgnoresInvertColors />
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 2, backgroundColor: 'rgba(0,0,0,0.4)', alignItems: 'center' }}>
+        <Ink size={10} weight="black" color="#FFFFFF">{libelle}</Ink>
+      </View>
+    </View>
+  );
+  return (
+    <View style={{ gap: 4 }} accessible accessibilityLabel={traduire('Exemple d’avant et après, images créées par IA')}>
+      <View style={{ flexDirection: 'row', gap: 6 }}>
+        {v(EXEMPLE_AVANT, traduire('Avant'))}
+        {v(EXEMPLE_APRES, traduire('3 mois après'))}
+      </View>
+      <Ink size={10.5} weight="bold" color={c.textMuted} style={{ textAlign: 'center' }}>{traduire('Exemple, image créée par IA')}</Ink>
+    </View>
+  );
+}
+
 /** Les deux vignettes avant et après, à la place du sticker, dès que tu as deux photos */
 function VignettesAvantApres({ paire }: { paire: { avant: PhotoVignette; apres: PhotoVignette } }) {
   const { c } = useCouleurs();
@@ -92,7 +120,6 @@ function VignettesAvantApres({ paire }: { paire: { avant: PhotoVignette; apres: 
  *  avant et après et ouvre le comparateur ; sinon le sticker et l'écran des photos. */
 export function CarresCorps({ paire }: { paire?: { avant: PhotoVignette; apres: PhotoVignette } | null }) {
   const router = useRouter();
-  const illus = useIllustrations();
   const { fond, doux, c } = useCouleurs();
   return (
     <View style={{ flexDirection: 'row', gap: 12 }}>
@@ -101,9 +128,9 @@ export function CarresCorps({ paire }: { paire?: { avant: PhotoVignette; apres: 
         onPress={() => { tapLight(); router.push((paire ? '/transformation' : '/photos') as never); }}
         accessibilityRole="button"
         accessibilityLabel={paire ? traduire('Tes photos, avant et après. Ouvrir le comparateur') : traduire('Tes photos, avant et après')}
-        style={({ pressed }) => ({ flex: 1, minHeight: 132, borderRadius: 24, backgroundColor: pressed ? c.fillSubtle : fond, justifyContent: 'space-between', gap: 12, padding: paire ? 14 : 18, transform: [{ scale: pressed ? 0.98 : 1 }], ...OMBRE_CARTE })}
+        style={({ pressed }) => ({ flex: 1, minHeight: 132, borderRadius: 24, backgroundColor: pressed ? c.fillSubtle : fond, justifyContent: 'space-between', gap: 12, padding: 14, transform: [{ scale: pressed ? 0.98 : 1 }], ...OMBRE_CARTE })}
       >
-        {paire ? <VignettesAvantApres paire={paire} /> : <Image source={illus.img('appareil_photo')} style={{ width: 56, height: 56 }} resizeMode="contain" accessibilityIgnoresInvertColors />}
+        {paire ? <VignettesAvantApres paire={paire} /> : <ExempleAvantApres />}
         <View style={{ gap: 2 }}>
           <Ink size={18} weight="black" tight numberOfLines={2}>{traduire('Tes photos')}</Ink>
           <Ink size={13} color={doux} numberOfLines={2} style={{ lineHeight: 17 }}>{traduire('Avant et après')}</Ink>
@@ -114,12 +141,12 @@ export function CarresCorps({ paire }: { paire?: { avant: PhotoVignette; apres: 
 }
 
 /** Une carte d'invitation du mode nouveau : sticker, titre, phrase, un seul bouton */
-function Invitation({ sticker, titre, texte, bouton, onPress }: { sticker: NomSticker; titre: string; texte: string; bouton: string; onPress: () => void }) {
+function Invitation({ sticker, titre, texte, bouton, onPress, visuel }: { sticker: NomSticker; titre: string; texte: string; bouton: string; onPress: () => void; visuel?: React.ReactNode }) {
   const illus = useIllustrations();
   const { fond, doux } = useCouleurs();
   return (
     <View style={{ borderRadius: 28, backgroundColor: fond, paddingTop: 22, paddingHorizontal: 20, paddingBottom: 18, alignItems: 'center', gap: 12, ...OMBRE_CARTE }}>
-      <Image source={illus.img(sticker)} style={{ width: 72, height: 72 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+      {visuel ? <View style={{ alignSelf: 'stretch' }}>{visuel}</View> : <Image source={illus.img(sticker)} style={{ width: 72, height: 72 }} resizeMode="contain" accessibilityIgnoresInvertColors />}
       <View style={{ gap: 6, alignItems: 'center' }}>
         <Ink size={20} weight="black" tight style={{ textAlign: 'center' }} accessibilityRole="header">{titre}</Ink>
         <Ink size={14} color={doux} style={{ textAlign: 'center', lineHeight: 20 }}>{texte}</Ink>
@@ -170,6 +197,7 @@ export function ProgresNouveau({ pesees, seances, photos }: { pesees: number; se
           titre={traduire('Ta photo de départ')}
           texte={traduire('Une photo aujourd’hui, une autre dans un mois. C’est là que tu vois le vrai changement.')}
           bouton={traduire('Prendre ma photo')}
+          visuel={<ExempleAvantApres hauteur={190} />}
           onPress={() => router.push('/photos' as never)}
         />
       ) : null}
