@@ -1,0 +1,143 @@
+/**
+ * Onglet Progrès en deux modes (5 décembre 2026, maquettes « Progrès, habitué » et « Progrès, nouveau » validées
+ * par Houari : « intuitif à mort », « je préfère les stickers aux icônes »).
+ *
+ * Nouveau (moins de 3 séances et moins de 2 pesées) : « Ici, tu verras tout », puis une carte par chose à lancer,
+ * seulement si elle manque : ta courbe de poids (Me peser), tes records (Commencer une séance), ta photo de départ.
+ * Habitué : en haut, l'essentiel d'un coup d'œil (ta semaine, ton poids, tes records, tes muscles, mensurations et
+ * photos), puis « Tout le détail » avec les thèmes d'avant. Rien ne disparaît.
+ */
+import React from 'react';
+import { Image, Pressable, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useYoroiTheme } from '@/components/yoroi';
+import { Ink } from '@/components/yoroi/v2/Ink';
+import { useIllustrations } from '@/components/yoroi/v2/stickers';
+import type { NomSticker } from '@/components/yoroi/v2/stickers';
+import { OMBRE_CARTE } from '@/components/yoroi/v2/seance/pastel';
+import { tapLight } from '@/components/yoroi/v2/progres/ui';
+import { traduire } from '@/lib/i18n/tr';
+
+const BLEU_ACTION = '#2B3A8F';
+
+/** Nouveau : moins de 3 séances et moins de 2 pesées (une courbe a besoin de deux points) */
+export function estNouveauProgres(seances: number, pesees: number): boolean {
+  return seances < 3 && pesees < 2;
+}
+
+function useCouleurs() {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const sombre = !!theme.isDark;
+  return { c, fond: c.surface, doux: c.textSecondary, sombre, bleu: sombre ? c.accentText : BLEU_ACTION };
+}
+
+/** Le petit titre en capitales au-dessus d'un bloc, avec « Tout voir » à droite si besoin */
+export function TitreBloc({ texte, action, onAction }: { texte: string; action?: string; onAction?: () => void }) {
+  const { bleu } = useCouleurs();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 4, marginTop: 10 }}>
+      <Ink size={20} weight="black" tight accessibilityRole="header">{texte}</Ink>
+      {action && onAction ? (
+        <Pressable onPress={() => { tapLight(); onAction(); }} accessibilityRole="button" hitSlop={8} style={{ minHeight: 36, justifyContent: 'center' }}>
+          <Ink size={14} weight="extraBold" color={bleu}>{action}</Ink>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+/** Un carré : le sticker en haut à gauche, le titre et une ligne en bas (comme l'onglet Séances) */
+function Carre({ sticker, titre, sous, onPress }: { sticker: NomSticker; titre: string; sous: string; onPress: () => void }) {
+  const illus = useIllustrations();
+  const { fond, doux, c } = useCouleurs();
+  return (
+    <Pressable
+      onPress={() => { tapLight(); onPress(); }}
+      accessibilityRole="button"
+      accessibilityLabel={`${titre}, ${sous}`}
+      style={({ pressed }) => ({ flex: 1, minHeight: 132, borderRadius: 24, backgroundColor: pressed ? c.fillSubtle : fond, justifyContent: 'space-between', gap: 18, padding: 18, transform: [{ scale: pressed ? 0.98 : 1 }], ...OMBRE_CARTE })}
+    >
+      <Image source={illus.img(sticker)} style={{ width: 56, height: 56 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+      <View style={{ gap: 2 }}>
+        <Ink size={18} weight="black" tight numberOfLines={2}>{titre}</Ink>
+        <Ink size={13} color={doux} numberOfLines={2} style={{ lineHeight: 17 }}>{sous}</Ink>
+      </View>
+    </Pressable>
+  );
+}
+
+/** Habitué : Mensurations et Tes photos, deux carrés côte à côte */
+export function CarresCorps() {
+  const router = useRouter();
+  return (
+    <View style={{ flexDirection: 'row', gap: 12 }}>
+      <Carre sticker="metre_ruban" titre={traduire('Mensurations')} sous={traduire('Tour de bras, taille')} onPress={() => router.push('/measurements-detail' as never)} />
+      <Carre sticker="appareil_photo" titre={traduire('Tes photos')} sous={traduire('Avant et après')} onPress={() => router.push('/photos' as never)} />
+    </View>
+  );
+}
+
+/** Une carte d'invitation du mode nouveau : sticker, titre, phrase, un seul bouton */
+function Invitation({ sticker, titre, texte, bouton, onPress }: { sticker: NomSticker; titre: string; texte: string; bouton: string; onPress: () => void }) {
+  const illus = useIllustrations();
+  const { fond, doux } = useCouleurs();
+  return (
+    <View style={{ borderRadius: 28, backgroundColor: fond, paddingTop: 22, paddingHorizontal: 20, paddingBottom: 18, alignItems: 'center', gap: 12, ...OMBRE_CARTE }}>
+      <Image source={illus.img(sticker)} style={{ width: 72, height: 72 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+      <View style={{ gap: 6, alignItems: 'center' }}>
+        <Ink size={20} weight="black" tight style={{ textAlign: 'center' }} accessibilityRole="header">{titre}</Ink>
+        <Ink size={14} color={doux} style={{ textAlign: 'center', lineHeight: 20 }}>{texte}</Ink>
+      </View>
+      <Pressable
+        onPress={() => { tapLight(); onPress(); }}
+        accessibilityRole="button"
+        accessibilityLabel={bouton}
+        style={({ pressed }) => ({ alignSelf: 'stretch', minHeight: 54, borderRadius: 18, backgroundColor: BLEU_ACTION, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.9 : 1, marginTop: 4 })}
+      >
+        <Ink size={16} weight="black" color="#FFFFFF">{bouton}</Ink>
+      </Pressable>
+    </View>
+  );
+}
+
+/** Nouveau : « Ici, tu verras tout » puis les cartes de ce qui manque encore */
+export function ProgresNouveau({ pesees, seances, photos }: { pesees: number; seances: number; photos: number }) {
+  const router = useRouter();
+  const { bleu, doux, c } = useCouleurs();
+  return (
+    <View style={{ gap: 14 }}>
+      <View style={{ borderRadius: 24, backgroundColor: c.fillSubtle, paddingHorizontal: 18, paddingVertical: 16, gap: 4 }}>
+        <Ink size={11} weight="extraBold" color={bleu} style={{ letterSpacing: 1.4 }}>{traduire('Ici, tu verras tout').toLocaleUpperCase()}</Ink>
+        <Ink size={15} weight="bold" color={doux} style={{ lineHeight: 21 }}>{traduire('Ton poids, tes records et tes muscles, semaine après semaine.')}</Ink>
+      </View>
+      {pesees < 2 ? (
+        <Invitation
+          sticker="poids"
+          titre={traduire('Ta courbe de poids')}
+          texte={traduire('Elle commence à ta première pesée. Ensuite, tu vois ta tendance sans te prendre la tête.')}
+          bouton={traduire('Me peser')}
+          onPress={() => router.push('/pesee' as never)}
+        />
+      ) : null}
+      {seances === 0 ? (
+        <Invitation
+          sticker="trophee"
+          titre={traduire('Tes records')}
+          texte={traduire('Chaque séance note tes charges. Ton premier record arrive dès ta première séance.')}
+          bouton={traduire('Commencer une séance')}
+          onPress={() => router.push({ pathname: '/seance/muscu' as never, params: { sport: 'musculation' } } as never)}
+        />
+      ) : null}
+      {photos === 0 ? (
+        <Invitation
+          sticker="appareil_photo"
+          titre={traduire('Ta photo de départ')}
+          texte={traduire('Une photo aujourd’hui, une autre dans un mois. C’est là que tu vois le vrai changement.')}
+          bouton={traduire('Prendre ma photo')}
+          onPress={() => router.push('/photos' as never)}
+        />
+      ) : null}
+    </View>
+  );
+}

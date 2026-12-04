@@ -92,6 +92,11 @@ import { traduire } from '@/lib/i18n/tr';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
 import { Bento, Colonne, LargeurPage, Rangee, type CaseBento } from '@/components/yoroi/v2/PageLarge';
+import { CarresCorps, ProgresNouveau, TitreBloc, estNouveauProgres } from '@/components/yoroi/v2/progres/VueEnsemble';
+import { MusclesSemaine } from '@/components/yoroi/v2/seances/MusclesSemaine';
+import { musclesSemaine } from '@/lib/v2/seances/weekSummary';
+import { frequenceSemaine } from '@/lib/v2/frequence/deuxFois';
+import { useWindowDimensions } from 'react-native';
 
 /** 80 kg plutot que 80,0 kg, une decimale sinon (comme la carte Poids de l'accueil) */
 const kgShort = (v: number) => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : formatKg(v));
@@ -181,7 +186,7 @@ export default function Progres() {
   const weights = useWeightData();
   const measures = useMeasuresData();
   const photos = usePhotosData();
-  const { trainings, reload: relireSeances } = useTrainingsData();
+  const { trainings, loading: seancesEnCours, reload: relireSeances } = useTrainingsData();
   const unite = useUnitePoids();
   const [femme, setFemme] = useState(false);
   // 28 octobre 2026 : tirer pour actualiser (Sante, autre telephone, poids, mesures, photos, seances)
@@ -191,6 +196,12 @@ export default function Progres() {
   });
   const [forme, setForme] = useState<FormeResult | null>(null);
   const hasData = weights.series.length > 0 || trainings.length > 0;
+  // 5 décembre 2026 (maquettes validées) : sur iPhone, un nouveau voit ce qu'il va trouver ici, un habitué l'essentiel d'abord
+  const { width: largeurEcran } = useWindowDimensions();
+  const nouveauProgres = !weights.loading && !seancesEnCours && estNouveauProgres(trainings.length, weights.series.length);
+  const bilanMuscles = useMemo(() => musclesSemaine(trainings, today), [trainings, today]);
+  const frequenceMuscles = useMemo(() => frequenceSemaine(trainings, today), [trainings, today]);
+  const aDesMuscles = bilanMuscles.loads.some((m) => m.level > 0);
 
   useEffect(() => {
     getProfile()
@@ -448,10 +459,10 @@ export default function Progres() {
         <View style={{ paddingTop: insets.top + 8, flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
           <View style={{ flex: 1, minWidth: 0 }}>
             <Ink size={11.5} weight="black" color={teinte('bleu').encre} style={{ letterSpacing: 1.6 }}>
-              {traduire('Par thème').toUpperCase()}
+              {(grand ? traduire('Par thème') : nouveauProgres ? traduire('Ton premier jour') : traduire('Cette semaine')).toUpperCase()}
             </Ink>
             <Ink size={34} weight="black" tight accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ letterSpacing: -1, lineHeight: 40 }}>
-              {traduire('Progrès')}
+              {grand ? traduire('Progrès') : traduire('Tes progrès')}
             </Ink>
           </View>
           {hasData ? (
@@ -473,6 +484,40 @@ export default function Progres() {
           </TourAnchor>
         ) : null}
 
+        {/* 5 décembre 2026 : nouveau, les cartes de ce qui manque ; habitué, l'essentiel avant le détail par thème */}
+        {!grand && nouveauProgres ? (
+          <View style={{ marginTop: 14 }}>
+            <ProgresNouveau pesees={weights.series.length} seances={trainings.length} photos={photos.photos.length} />
+          </View>
+        ) : null}
+        {!grand && !nouveauProgres ? (
+          <View style={{ marginTop: 14, gap: 12 }}>
+            {weights.series.length > 0 ? (
+              <View style={{ marginHorizontal: -16 }}>
+                <WeightSection obj={obj} today={today} morceau="heros" />
+              </View>
+            ) : null}
+            {trainings.length > 0 ? (
+              <View style={{ gap: 8 }}>
+                <TitreBloc texte={traduire('Tes records')} action={traduire('Tout voir')} onAction={() => router.push('/records' as any)} />
+                <RecordsCard trainings={trainings} femme={femme} />
+              </View>
+            ) : null}
+            {aDesMuscles ? (
+              <View style={{ gap: 8 }}>
+                <TitreBloc texte={traduire('Tes muscles cette semaine')} />
+                <View style={{ borderRadius: 24, backgroundColor: c.surface, padding: 14 }}>
+                  <MusclesSemaine loads={bilanMuscles.loads} zones={bilanMuscles.zones} frequence={frequenceMuscles} largeur={largeurEcran - 32 - 28} />
+                </View>
+              </View>
+            ) : null}
+            <CarresCorps />
+            <TitreBloc texte={traduire('Tout le détail')} />
+          </View>
+        ) : null}
+
+        {grand || !nouveauProgres ? (
+        <>
         {/* Les cinq themes */}
         <TourAnchor
           id="progres.onglets"
@@ -488,13 +533,17 @@ export default function Progres() {
 
         {/* La phrase du theme : ses vrais chiffres, sinon ce qu'il montre */}
         {blocPhrase}
+        </>
+        ) : null}
 
         </Colonne>
         <Colonne actif={grand} largeur={colDroite} espace={0}>
+        {grand || !nouveauProgres ? (
         <View style={{ marginHorizontal: -16 }}>
           {section === 'Corps' ? (
             <>
-              <WeightSection obj={obj} today={today} />
+              {/* sur iPhone, la courbe est déjà en haut (l'essentiel) : ici seulement son détail */}
+              <WeightSection obj={obj} today={today} morceau={grand ? undefined : 'detail'} />
               <View style={{ height: 22 }} />
               <CorpsSection part="corps" pastel />
             </>
@@ -503,11 +552,14 @@ export default function Progres() {
               <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
                 <HeroForce trainings={trainings} />
               </View>
-              {/* Tes records : le seul endroit de l'app avec leur detail (Seances n'en montre qu'un apercu) */}
+              {/* Tes records : le seul endroit de l'app avec leur detail (Seances n'en montre qu'un apercu) ;
+                  5 décembre 2026 : sur iPhone ils sont déjà en haut */}
+              {grand ? (
               <TourAnchor id="progres.records" rayon={22} style={{ marginHorizontal: 16, marginTop: 20, gap: 8 }}>
                 <Capitales texte={traduire('Tes records')} couleur={teinte('bleu').encre} action={traduire('Tout voir')} onAction={() => router.push('/records' as any)} />
                 <RecordsCard trainings={trainings} femme={femme} />
               </TourAnchor>
+              ) : null}
               <ForceSection part="force" />
             </>
           ) : section === 'Cardio' ? (
@@ -531,6 +583,7 @@ export default function Progres() {
             <CorpsSection part="photos" />
           )}
         </View>
+        ) : null}
 
         {/* Tes bilans : ta semaine et ton mois, tout reuni (app/bilan-periode.tsx) */}
         {blocBilans}
