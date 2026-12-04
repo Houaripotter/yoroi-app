@@ -115,10 +115,11 @@ import { chargerMinuteurRepos, enregistrerMinuteurRepos, reposApresSerie } from 
 import { objectifExo, seriesVisees, texteReps, texteSerie } from '@/lib/v2/seances/objectifExo';
 import { chargerReglages, enregistrerCran, typeReglage, CRAN_MAX } from '@/lib/v2/seances/reglagesMachine';
 import { chargerPasPile, enregistrerPasPile, pasDe, surLaPile, PAS_PILE, type PasPile } from '@/lib/v2/seances/pasPile';
-import { cranAffiche, cranAvant, indexReperes, libelleCharge, recordBattu, recordPlaquesBattuEnSeance, reperesDe, serieDerniereFois } from '@/lib/v2/seances/reperesExo';
+import { cranAvant, indexReperes, libelleCharge, recordBattu, recordPlaquesBattuEnSeance, reperesDe, serieDerniereFois } from '@/lib/v2/seances/reperesExo';
 import { avecChoix, chargerUnites, enregistrerUnite, modeOuverture, type UnitesCharge } from '@/lib/v2/seances/plaques';
 import { exerciceEnPlaques, kgDePlaques, libelleKgParPlaque, libellePlaques, libelleSeriePlaques, motPlaques, plaquesDe, recordPlaquesBattu, serieEnMode, KG_PAR_PLAQUE_MAX, PLAQUES_MAX, type ModePlaques } from '@/lib/v2/seances/plaquesSerie';
 import { Icon as IconSeances } from '@/components/yoroi/v2/seances/Icon';
+import { CarteReperes } from '@/components/yoroi/v2/seance/CarteReperes';
 import { useGrandEcran } from '@/lib/v2/nav/useGrandEcran';
 import type { Reglages } from '@/lib/v2/seances/reglagesMachine';
 import { libelleHauteurPoulie } from '@/lib/v2/seances/hauteurPoulie';
@@ -1568,7 +1569,6 @@ export default function SeanceMuscu() {
       }
     : repTous;
   const chargeRepere = (r: { weight: number; reps: number; plaques?: number }) => (r.plaques ? libellePlaques(r.plaques) : r.weight > 0 ? libelleCharge(r.weight, unite) : traduire('{0} répétitions', r.reps));
-  const cranHaut = current ? cranAffiche(current.cran, cranAvant(cransAvant, current.name)) : null;
   const recordNeuf = !!rep?.record && !!current && !draft.form && (enPlaques ? recordPlaquesBattuEnSeance(repTous?.recordPlaques, current.sets) : recordBattu(rep.record, current.sets));
   // 30 octobre 2026 (C) : l'objectif de series de l'exercice (lib/v2/seances/objectifExo.ts)
   const objectif = current ? objectifExo(current) : null;
@@ -1732,37 +1732,6 @@ export default function SeanceMuscu() {
                     Deux lignes au plus, rien de coupe : le record et le cran (courts) d'abord, puis « Dernière fois ». */}
                 {current.cardio || !rep ? null : (
                   <>
-                    {rep.record || rep.derniere || cranHaut != null ? (
-                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 2 }}>
-                        {rep.record ? (
-                          <View
-                            accessible
-                            accessibilityLabel={recordNeuf ? traduire('Nouveau record sur cet exercice') : traduire('Ton record sur cet exercice : {0}', chargeRepere(rep.record))}
-                            style={{ flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: grandEcran ? 32 : 28, paddingLeft: 6, paddingRight: 10, borderRadius: 10, backgroundColor: recordNeuf ? c.accent : c.accentTint }}
-                          >
-                            <IconSeances name="trophy" size={grandEcran ? 18 : 16} color={recordNeuf ? c.onAccent : c.accentText} />
-                            <Ink size={grandEcran ? 14 : 13} weight="extraBold" color={recordNeuf ? c.onAccent : c.accentText} numberOfLines={1}>
-                              {recordNeuf
-                                ? traduire('Nouveau record')
-                                : traduire('Record {0}', chargeRepere(rep.record))}
-                            </Ink>
-                          </View>
-                        ) : null}
-                        {cranHaut != null ? (
-                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: grandEcran ? 32 : 28, paddingLeft: illus.stickers ? 4 : 10, paddingRight: 10, borderRadius: 10, backgroundColor: c.surface, borderWidth: 1, borderColor: c.divider }}>
-                            <StickerSinon nom="reglage_machine" taille={grandEcran ? 22 : 20} />
-                            <Ink size={grandEcran ? 14 : 13} weight="extraBold" numberOfLines={1}>{traduire('Cran {0}', cranHaut)}</Ink>
-                          </View>
-                        ) : null}
-                        {rep.derniere ? (
-                          <View style={{ flexShrink: 1, maxWidth: '100%', minHeight: grandEcran ? 32 : 28, justifyContent: 'center', paddingHorizontal: 10, borderRadius: 10, backgroundColor: c.surface, borderWidth: 1, borderColor: c.divider }}>
-                            <Ink size={grandEcran ? 14 : 13} weight="bold" color={c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-                              {traduire('Dernière fois : max {0}', setLabel(rep.derniere.max, unite))}
-                            </Ink>
-                          </View>
-                        ) : null}
-                      </View>
-                    ) : null}
                     {!rep.record && !rep.derniere ? (
                       <Ink size={14} color={c.textSecondary}>{enPlaques ? traduire('Première fois en plaques sur cet exercice. Ce que tu fais aujourd’hui devient ta référence.') : traduire('Première fois sur cet exercice. Ce que tu fais aujourd’hui devient ta référence.')}</Ink>
                     ) : null}
@@ -1793,15 +1762,16 @@ export default function SeanceMuscu() {
               </Pressable>
             </View>
 
-            {/* 1er décembre 2026 : une seule vidéo, en grand sous le nom de l'exercice ; la toucher ouvre la fiche */}
-            {aUneVideo(sansPrise(current.name).base) ? (
-              <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice')}>
-                <VideoExo nom={sansPrise(current.name).base} hauteur={230} arrondi={22} style={{ marginHorizontal: 4 }} />
-              </Pressable>
+            {/* 4 décembre 2026 (Houari : « tout est important, même le cran ») : tes repères en pleine largeur, puis le cran,
+                avant la vidéo : ton record, ta meilleure série de la dernière fois et sa date, toutes tes séries de ce jour là */}
+            {!draft.form && !current.cardio && rep ? (
+              <CarteReperes
+                grand={grandEcran}
+                record={rep.record ? { valeur: chargeRepere(rep.record), neuf: recordNeuf } : null}
+                derniere={rep.derniere ? { max: setLabel(rep.derniere.max, unite), date: rep.derniere.date } : null}
+                series={!enPlaques && rep.derniere && hCurrent && hCurrent.lastDate === rep.derniere.date.slice(0, 10) ? (hCurrent.travail ?? hCurrent.lastSets).map((x) => setLabel(x, unite)) : []}
+              />
             ) : null}
-
-            {/* 30 octobre 2026 : position, mouvement, à éviter, en trois lignes (lib/v2/programmes/explications.ts) */}
-            <GuideExo nom={sansPrise(current.name).base} sansVideo style={{ marginHorizontal: 4 }} />
 
             {/* 30 octobre 2026 (D) : le cran de la machine ou de la poulie, et la hauteur de la poulie quand elle est standard */}
             {(() => {
@@ -1825,8 +1795,8 @@ export default function SeanceMuscu() {
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                     <StickerSinon nom="reglage_machine" taille={36} />
                     <View style={{ flex: 1, gap: 2 }}>
-                      <Ink size={15} weight="extraBold">{traduire('Réglage')}</Ink>
-                      {avant != null ? <Ink size={12} weight="bold" color={c.textMuted}>{traduire('Dernière fois : cran {0}', avant)}</Ink> : null}
+                      <Ink size={15} weight="extraBold">{traduire('Cran de la machine')}</Ink>
+                      {avant != null ? <Ink size={13} weight="extraBold" color={c.accentText}>{traduire('Dernière fois : cran {0}', avant)}</Ink> : <Ink size={12} weight="bold" color={c.textMuted}>{traduire('Note le, il sera là la prochaine fois')}</Ink>}
                     </View>
                     <Stepper value={valeur ?? 0} step={1} min={0} max={CRAN_MAX} unit={traduire('cran')} size={20} button={38} format={(v) => (v > 0 ? traduire('cran {0}', v) : traduire('Aucun'))} onChange={(v) => changerCran(current, v)} />
                   </View>
@@ -1834,6 +1804,16 @@ export default function SeanceMuscu() {
                 </View>
               );
             })()}
+
+            {/* 1er décembre 2026 : une seule vidéo, en grand sous le nom de l'exercice ; la toucher ouvre la fiche */}
+            {aUneVideo(sansPrise(current.name).base) ? (
+              <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice')}>
+                <VideoExo nom={sansPrise(current.name).base} hauteur={230} arrondi={22} style={{ marginHorizontal: 4 }} />
+              </Pressable>
+            ) : null}
+
+            {/* 30 octobre 2026 : position, mouvement, à éviter, en trois lignes (lib/v2/programmes/explications.ts) */}
+            <GuideExo nom={sansPrise(current.name).base} sansVideo style={{ marginHorizontal: 4 }} />
 
             {/* 17 novembre 2026 : repos conseille pour cet exercice et son pourquoi, reglable ici (reposConseille.ts) */}
             {!draft.form && minuteurOn !== false && current.repos && !current.cardio ? (
