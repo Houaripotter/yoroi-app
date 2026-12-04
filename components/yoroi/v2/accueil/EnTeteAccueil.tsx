@@ -13,13 +13,15 @@ import { TourAnchor } from '@/components/yoroi/v2/tour/TourAnchor';
 import { libelleMode } from '@/components/yoroi/YoroiThemeProvider';
 import type { YoroiMode } from '@/components/yoroi/tokens';
 import { ENTETE_PASTEL } from '@/lib/v2/saisons/geometrie';
-import { ENTREE, P } from './kit';
+import { useRouter } from 'expo-router';
+import { ENTREE, Icon, P, Press, RondRelief } from './kit';
 import { LanterneMode } from './Lanterne';
 import { NotifBell } from './NotifBell';
 import { RondProfil, dateDuJour, greeting } from './Scene';
 import { traduire } from '@/lib/i18n/tr';
 
 export function EnTeteAccueil({ name, photo, personnage, rankIndex }: { name: string | null; photo: string | null; personnage: string; rankIndex: number }) {
+  const router = useRouter();
   const [toast, setToast] = React.useState<YoroiMode | null>(null);
   const minuteur = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   React.useEffect(() => () => {
@@ -48,6 +50,12 @@ export function EnTeteAccueil({ name, photo, personnage, rankIndex }: { name: st
           <LanterneMode sceneSombre={false} relief onChange={montrerMode} />
         </TourAnchor>
         <NotifBell relief />
+        {/* 4 décembre 2026 (Houari) : les réglages en un toucher, à droite de la cloche */}
+        <Press onPress={() => router.push('/settings' as never)} accessibilityRole="button" accessibilityLabel={traduire('Réglages')}>
+          <RondRelief taille={46}>
+            <Icon name="settings" size={19} color={P.ink} width={2} />
+          </RondRelief>
+        </Press>
       </View>
       {toast ? (
         <Animated.View entering={FadeIn.duration(160)} exiting={FadeOut.duration(220)} pointerEvents="none" style={{ position: 'absolute', right: 0, top: ENTETE_PASTEL.rangee + 6, paddingHorizontal: 12, height: 30, borderRadius: 15, justifyContent: 'center', backgroundColor: P.ink, zIndex: 5 }}>

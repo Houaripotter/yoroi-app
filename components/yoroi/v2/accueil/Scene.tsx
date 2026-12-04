@@ -168,6 +168,11 @@ type Props = {
   decor?: React.ReactNode;
   /** 30 octobre 2026 (grand ecran) : hauteur imposee de la carte ; absente, elle suit sa largeur (iPhone) */
   hauteur?: number;
+  /**
+   * 4 décembre 2026 (nouvel accueil) : ta progression posée dans la scène. bas : un bandeau en bas de la carte,
+   * sur un fondu sombre, et le personnage reste au dessus (son sol remonte d'autant) ; haut : par dessus, en haut.
+   */
+  calques?: { bas?: { hauteur: number; contenu: React.ReactNode }; haut?: React.ReactNode };
 };
 
 export function SceneHero(props: Props) {
@@ -338,7 +343,7 @@ function SceneFenetre({ top, scene, name, personnage, rankIndex, photo, scrollY,
  * 27 octobre 2026 (refonte Pastel) : la scene de l'accueil en carte arrondie. Meme image, meme video, meme son, meme
  * personnage pose sur le sol, memes touchers (le decor ouvre Ta scene, ton personnage ouvre Ton personnage) ; ni salut, ni lanterne, ni cloche.
  */
-function SceneCarte({ scene, personnage, rankIndex, largeur, decor, hauteur }: Props) {
+function SceneCarte({ scene, personnage, rankIndex, largeur, decor, hauteur, calques }: Props) {
   const router = useRouter();
   const ecran = useLargeurEcran();
   const width = largeur ?? ecran - 32;
@@ -351,12 +356,15 @@ function SceneCarte({ scene, personnage, rankIndex, largeur, decor, hauteur }: P
   const miroir = estEnMiroir(scene);
   const shift = decalageScene({ imgW, largeur: width, focus, miroir });
   // l'image remonte juste assez pour que son sol tombe dans la carte
-  const dy = remonteeScene({ H, imgH, sol: solDeScene(scene, now).sol });
+  const bandeau = calques?.bas?.hauteur ?? 0;
+  const Hsol = H - bandeau;
+  const dy = remonteeScene({ H: Hsol, imgH, sol: solDeScene(scene, now).sol });
   const videoScene = useVideoDeScene(scene);
   const { visible } = useEcranVisible();
   const animCode = animationDeScene(scene);
   // dans le repere de l'image : la carte va de dy a dy + H ; la tete reste 12 points sous le haut de la carte
-  const place = placerPersonnage({ H: H + dy, imgH, top: dy - 28, scene, personnage, date: now, plancher: PLANCHER_FENETRE });
+  const place0 = placerPersonnage({ H: Hsol + dy, imgH, top: dy - 28, scene, personnage, date: now, plancher: PLANCHER_FENETRE });
+  const place = { ...place0, bas: place0.bas + bandeau };
   const { charH, charW } = place;
   const charRight = -charW * 0.12;
   return (
@@ -405,9 +413,16 @@ function SceneCarte({ scene, personnage, rankIndex, largeur, decor, hauteur }: P
         ) : null}
         {/* le son de la scene (coupe par defaut) et son petit bouton, en bas a gauche de la carte */}
         <SonDeScene scene={scene} />
-        <View style={{ position: 'absolute', left: 12, bottom: 12 }}>
+        <View style={{ position: 'absolute', left: 12, bottom: 12 + bandeau }}>
           <BoutonSon scene={scene} sceneSombre={dark} />
         </View>
+        {calques?.bas ? (
+          <>
+            <LinearGradient pointerEvents="none" colors={['rgba(14,18,40,0)', 'rgba(14,18,40,0.72)', 'rgba(14,18,40,0.88)']} locations={[0, 0.45, 1]} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: bandeau + 40 }} />
+            <View style={{ position: 'absolute', left: 16, right: 16, bottom: 12, height: bandeau - 12, justifyContent: 'flex-end' }}>{calques.bas.contenu}</View>
+          </>
+        ) : null}
+        {calques?.haut ? <View style={{ position: 'absolute', left: 12, right: 12, top: 12 }}>{calques.haut}</View> : null}
       </View>
     </View>
   );

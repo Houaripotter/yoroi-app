@@ -102,6 +102,7 @@ import { BackupNotice } from '@/components/yoroi/v2/accueil/BackupNotice';
 import { PropositionCoach } from '@/components/yoroi/v2/onboarding/PropositionCoach';
 import { CarteSante } from '@/components/yoroi/v2/accueil/CarteSante';
 import { CarteImportSante, useCarteImportSante } from '@/components/yoroi/v2/accueil/CarteImportSante';
+import { BANDEAU_PROGRESSION, ProgressionBas, ProgressionHaut } from '@/components/yoroi/v2/accueil/ProgressionScene';
 import { CarteRepriseApp, useCarteRepriseApp } from '@/components/yoroi/v2/accueil/CarteRepriseApp';
 import { BlocMange } from '@/components/yoroi/v2/accueil/Mange';
 import { useMange } from '@/lib/v2/nutrition/useMange';
@@ -197,6 +198,8 @@ export default function Accueil() {
   // 27 octobre 2026 : la scene en carte, a 16 points des bords
   const largeurCarte = grand ? page.caseDe(2) : largeurEcran - 32;
   const hauteurScene = grand ? hauteurSceneGrand(largeurCarte) : hauteurSceneCarte(largeurCarte);
+  // 4 décembre 2026 (nouvel accueil) : sur iPhone, une scène plus grande, avec ta progression en bas
+  const hauteurSceneAccueil = Math.round(Math.min(360, Math.max(280, largeurCarte * 0.9)));
   const rankIndex = Math.max(0, Math.min(4, armure?.rank.index ?? 0));
   // 0 tant que l'utilisateur n'a pas choisi son objectif : on montre alors le nombre de seances seul
   const goal = objectifVise(espace);
@@ -547,13 +550,15 @@ export default function Accueil() {
             <SceneHero
               carte
               largeur={largeurCarte}
+              hauteur={hauteurSceneAccueil}
+              calques={{ bas: { hauteur: BANDEAU_PROGRESSION, contenu: <ProgressionBas armure={armure} /> }, haut: <ProgressionHaut armure={armure} /> }}
               top={insets.top}
               scene={espace.scene}
               name={data.name}
               personnage={espace.personnage}
               rankIndex={rankIndex}
               photo={espace.identite === 'photo' ? data.photo : null}
-              decor={saison ? <DecorScene saison={saison} largeur={largeurCarte} hauteur={hauteurScene} haut={HAUT_VOL_CARTE} scrollY={scrollY} dansCarte /> : null}
+              decor={saison ? <DecorScene saison={saison} largeur={largeurCarte} hauteur={hauteurSceneAccueil} haut={HAUT_VOL_CARTE} scrollY={scrollY} dansCarte /> : null}
             />
           </TourAnchor>
 
@@ -572,7 +577,7 @@ export default function Accueil() {
             <TourAnchor id="accueil.poids" rayon={28}>
               <CartePoids series={series} targetWeight={data.targetWeight} startWeight={data.startWeight} rankIndex={rankIndex} onPage={setPagePoids} pesee={peseeCarte} avecDecor={!!saison} />
               {/* 18 octobre 2026 v4 : decor de saison pose par dessus la carte (position absolue, aucun calcul touche) : citrouilles ou sapins entre le chiffre et l'anneau, toiles et araignees ou guirlande */}
-              {saison && series.length && pagePoids === 0 ? <DecorCarte saison={saison} largeur={largeurCarte} scrollY={scrollY} seuil={hautSceneCarte(insets.top) + hauteurScene + 480} /> : null}
+              {saison && series.length && pagePoids === 0 ? <DecorCarte saison={saison} largeur={largeurCarte} scrollY={scrollY} seuil={hautSceneCarte(insets.top) + hauteurSceneAccueil + 480} /> : null}
             </TourAnchor>
           </Enter>
 
