@@ -86,7 +86,7 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { OMBRE_CARTE } from '@/components/yoroi/v2/seance/pastel';
 import { aideKilos, libelleKilos } from '@/lib/v2/seances/kilosSouleves';
-import { ActionsRapides, PremiereSeance, TrouverIdee, useModeSeances } from '@/components/yoroi/v2/seances/HautSeances';
+import { ActionsRapides, PremiereSeance, TonTatami, TrouverIdee, useModeSeances } from '@/components/yoroi/v2/seances/HautSeances';
 import { CarteRepriseApp, useCarteRepriseApp } from '@/components/yoroi/v2/accueil/CarteRepriseApp';
 
 type Grouping = 'semaine' | 'mois';
@@ -373,6 +373,8 @@ export default function Seances() {
 
         {/* 5 décembre 2026 : deux gros carrés, séance libre et refaire la dernière, puis trouver une idée */}
         <ActionsRapides last={trainings[0]} />
+        {/* 5 décembre 2026 : pour qui fait du combat, le tatami, les positions, les partenaires et les matchs */}
+        <TonTatami trainings={trainings} />
         <TrouverIdee />
 
         <Rangee actif={grand}>

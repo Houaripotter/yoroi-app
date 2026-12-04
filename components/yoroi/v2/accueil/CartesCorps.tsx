@@ -152,6 +152,7 @@ export function CarteCorpsAccueil({ controle }: { controle: Controle }) {
         ]}
         info={{ texte: traduire('Dans l’app de ta balance, active le partage avec {0}.', sante) }}
         bouton={{ libelle: traduire('Relier ma balance'), onPress: () => router.push('/health-connect' as never) }}
+        bouton2={{ libelle: traduire('Pas d’app ? Prends-la en photo'), onPress: () => router.push('/balance-photo' as never) }}
         plusTard={() => void controle.plusTard()}
       />
     );

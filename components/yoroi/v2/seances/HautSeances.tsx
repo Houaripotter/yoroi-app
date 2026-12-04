@@ -19,7 +19,7 @@ import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { OMBRE_CARTE } from '@/components/yoroi/v2/seance/pastel';
 import { tap } from '@/components/yoroi/v2/seances/ui';
 import type { Training } from '@/lib/database';
-import { firstSport, relativeDay, sessionTitle } from '@/lib/v2/seances/sessionData';
+import { familyOf, firstSport, relativeDay, sessionTitle } from '@/lib/v2/seances/sessionData';
 import { seanceRoute } from '@/lib/v2/seance/sportVisuals';
 import { chargerMateriel, chargerProgrammeActif, enregistrerMateriel, materielDuLieu, PROGRAMME_CHANGED_EVENT } from '@/lib/v2/programmes/suivi';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
@@ -184,6 +184,57 @@ export function PremiereSeance() {
       >
         <Ink size={14} weight="extraBold" color={bleu}>{traduire('Séance libre, sans programme')}</Ink>
       </Pressable>
+    </View>
+  );
+}
+
+/**
+ * « Ton tatami » (5 décembre 2026, Houari : « mettre en avant sans faire trop chargé ») : pour qui fait du combat,
+ * une seule carte avec quatre petits carrés vers des écrans qui existaient déjà mais restaient cachés : le temps sur
+ * le tatami et la carte des positions (JJB, lutte, grappling), le classement de tes partenaires de sparring et le
+ * suivi de match. Seulement si une séance de combat a eu lieu dans les 90 derniers jours.
+ */
+export function TonTatami({ trainings }: { trainings: Training[] }) {
+  const router = useRouter();
+  const illus = useIllustrations();
+  const { fond, c } = useCouleurs();
+  const limite = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
+  const recentes = trainings.filter((t) => (t.date ?? '') >= limite);
+  const sol = recentes.some((t) => familyOf(t.sport) === 'combat_sol');
+  const pied = recentes.some((t) => familyOf(t.sport) === 'combat_pied');
+  if (!sol && !pied) return null;
+  const cases: { sticker: NomSticker; titre: string; route: string }[] = sol
+    ? [
+        { sticker: 'kimono', titre: traduire('Temps de tatami'), route: '/mat-time' },
+        { sticker: 'jjb', titre: traduire('Tes positions'), route: '/bjj-positions' },
+        { sticker: 'sparring', titre: traduire('Tes partenaires'), route: '/sparring-ranking' },
+        { sticker: 'medaille_or', titre: traduire('Tes matchs'), route: '/match-tracker' },
+      ]
+    : [
+        { sticker: 'chrono', titre: traduire('Chrono des rounds'), route: '/combat-timer' },
+        { sticker: 'sparring', titre: traduire('Tes partenaires'), route: '/sparring-ranking' },
+        { sticker: 'medaille_or', titre: traduire('Tes matchs'), route: '/match-tracker' },
+      ];
+  return (
+    <View style={{ gap: 10 }}>
+      <Titre texte={sol ? traduire('Ton tatami') : traduire('Ton combat')} />
+      <View style={{ flexDirection: 'row', gap: 8, padding: 8, borderRadius: 24, backgroundColor: fond, ...OMBRE_CARTE }}>
+        {cases.map((x) => (
+          <Pressable
+            key={x.route}
+            onPress={() => {
+              tap();
+              router.push(x.route as never);
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={x.titre}
+            style={({ pressed }) => ({ flex: 1, minHeight: 92, borderRadius: 18, backgroundColor: pressed ? c.fillSoft : c.fillSubtle, alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 4, paddingVertical: 10 })}
+          >
+            <Image source={illus.img(x.sticker)} style={{ width: 40, height: 40 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Ink size={11.5} weight="extraBold" numberOfLines={2} style={{ textAlign: 'center', lineHeight: 14 }} color={c.ink}>{x.titre}</Ink>
+          </Pressable>
+        ))}
+      </View>
     </View>
   );
 }
