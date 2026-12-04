@@ -901,7 +901,15 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
               </Ink>
             </View>
           </View>
-          <Image source={illus.img('balance')} style={{ width: 60, height: 60, marginTop: -6, marginRight: -6 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+          {/* 4 décembre 2026 (nouvel accueil, Houari) : « Me peser » à la place du sticker balance, même place */}
+          {demo ? (
+            <Image source={illus.img('balance')} style={{ width: 60, height: 60, marginTop: -6, marginRight: -6 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+          ) : (
+            <Press onPress={() => router.push('/pesee' as any)} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Me peser')} style={{ width: 64, height: 64, marginTop: -4, marginRight: -4, borderRadius: 20, backgroundColor: '#2B3A8F', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+              <Icon name="plus" size={22} color="#FFFFFF" width={2.6} />
+              <Ink size={11} weight="black" color="#FFFFFF" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{traduire('Me peser')}</Ink>
+            </Press>
+          )}
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2, minHeight: 18 }}>
           {ligneDebut}
