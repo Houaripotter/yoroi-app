@@ -61,6 +61,7 @@ import { Apparition, ArcJauge, Barres7, ChiffreAnime, Courbe, RangeeSemaines, Tr
 import { CitationDuJour } from './Citation';
 import { FeuilleConseil } from './FeuilleConseil';
 import { fondAjouter, Icon, P, PlusPastille, Press } from './kit';
+import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { carteNeutre, teinte, domaineDuLien } from './domaines';
 import type { Domaine } from './domaines';
 import { traduire, traduirePluriel, DECIMAL, LOCALE, JOURS_LETTRES } from '@/lib/i18n/tr';
@@ -396,59 +397,52 @@ function ProchaineDuProgramme({ v, d }: { v: NonNullable<ProgrammeAccueil['proch
     const r = routeDuJour(d.p, v.jp.jour!, semaineDuProgramme(d.actif, new Date(`${v.jp.date}T12:00:00`)));
     router.push({ pathname: r.pathname as any, params: r.params });
   };
-  const ligne = sombre ? 'rgba(26,30,41,0.18)' : 'rgba(255,255,255,0.22)';
+  // 4 décembre 2026 (nouvel accueil, Houari : « je déteste, c'est mal organisé ») : une carte blanche, carrée,
+  // l'étiquette « Ta séance du jour », le nom, les trois premiers exercices avec leur image, alignés en colonne,
+  // un seul gros bouton sur toute la largeur, puis « Voir le programme » centré.
+  const fond = sombre ? P.ink : P.white;
+  const texte = sombre ? P.paper : P.ink;
+  const doux2 = sombre ? 'rgba(255,255,255,0.65)' : P.ink2;
+  const reste = Math.max(0, exos.length - trois.length);
   return (
-    <Press onPress={voir} haptic="light" accessible={false} style={{ flex: 1 }}>
-    <Cadre domaine="seances" plein a11y={traduire("Ta prochaine séance : {0}, {1}{2}", quand, nom, v.lettre ? ` ${v.lettre}` : '')} style={{ padding: 16, gap: 6 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 24 }}>
-        <Image source={illus.img('calendrier')} style={{ width: 24, height: 24 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-        <Ink size={13} weight="extraBold" color={t.surPlein} numberOfLines={1} style={{ flex: 1 }}>
-          {traduire("Ta prochaine séance")}
-        </Ink>
+    <View accessible={false} style={{ flex: 1, borderRadius: 28, backgroundColor: fond, padding: 20, gap: 14, shadowColor: '#1B2A44', shadowOpacity: 0.06, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 2 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <Ink size={11} weight="black" color={t.texte} style={{ letterSpacing: 1.6 }}>{traduire('TA SÉANCE DU JOUR').toLocaleUpperCase()}</Ink>
+        <Ink size={13} weight="bold" color={doux2} numberOfLines={1}>{quand}</Ink>
       </View>
-      <Ink size={30} weight="black" tight color={t.surPlein} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
-        {quand}
-      </Ink>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Ink size={18} weight="extraBold" tight color={t.surPlein} numberOfLines={1} style={{ flexShrink: 1 }}>
-          {nom}
-        </Ink>
-        {v.lettre ? <BadgeLettre lettre={v.lettre} taille={22} /> : null}
+      <View style={{ gap: 4 }}>
+        <Ink size={24} weight="black" tight color={texte} numberOfLines={2} accessibilityRole="header">{nom}</Ink>
+        {detail ? <Ink size={13} weight="bold" color={doux2} numberOfLines={1}>{sansTiret(detail)}</Ink> : null}
       </View>
-      {detail ? (
-        <Ink size={13} weight="bold" color={doux} numberOfLines={1}>
-          {sansTiret(detail)}
-        </Ink>
-      ) : null}
       {trois.length ? (
-        <View style={{ marginTop: 6, paddingTop: 8, borderTopWidth: 1, borderColor: ligne, gap: 5 }}>
+        <View style={{ gap: 10 }}>
           {trois.map((e, k) => (
-            <View key={`${e.nom}${k}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: t.surPlein, opacity: 0.7 }} />
-              <Ink size={13.5} weight="extraBold" color={t.surPlein} numberOfLines={1} style={{ flex: 1 }}>
-                {sansTiret(traduire(nomFr(e.nom)))}
-              </Ink>
-              <Ink size={12} weight="bold" color={doux}>{traduirePluriel(e.series, e.series > 1, '{0} série', '{0} séries', e.series)}</Ink>
+            <View key={`${e.nom}${k}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+              <VignetteExo nom={e.nom} muscle={e.muscle} taille={56} arrondi={16} />
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Ink size={15} weight="extraBold" color={texte} numberOfLines={1}>{sansTiret(traduire(nomFr(e.nom)))}</Ink>
+                <Ink size={12} weight="bold" color={doux2} numberOfLines={1}>{traduirePluriel(e.series, e.series > 1, '{0} série', '{0} séries', e.series)}</Ink>
+              </View>
             </View>
           ))}
+          {reste > 0 ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+              <View style={{ width: 56, height: 56, borderRadius: 16, backgroundColor: sombre ? 'rgba(255,255,255,0.08)' : '#F6F8FC', alignItems: 'center', justifyContent: 'center' }}>
+                <Ink size={15} weight="black" color={t.texte}>{`+${reste}`}</Ink>
+              </View>
+              <Ink size={14} weight="bold" color={doux2}>{traduirePluriel(reste, reste > 1, 'autre exercice', 'autres exercices')}</Ink>
+            </View>
+          ) : null}
         </View>
       ) : null}
-      <View style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-        <Press onPress={commencer} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Commencer la séance')}>
-          <View style={{ minHeight: 44, borderRadius: 22, paddingHorizontal: 18, backgroundColor: sombre ? P.ink : P.white, justifyContent: 'center' }}>
-            <Ink size={14} weight="extraBold" color={sombre ? P.paper : P.ink}>
-              {traduire('Commencer la séance')}
-            </Ink>
-          </View>
-        </Press>
-        <Pressable onPress={voir} accessibilityRole="button" hitSlop={6} style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 4 }}>
-          <Ink size={13.5} weight="extraBold" color={t.surPlein}>
-            {traduire('Voir le programme')}
-          </Ink>
-        </Pressable>
-      </View>
-    </Cadre>
-    </Press>
+      <Press onPress={commencer} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Commencer ma séance')} style={{ minHeight: 56, borderRadius: 18, backgroundColor: '#2B3A8F', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+        <Icon name="play" size={18} color="#FFFFFF" fill="#FFFFFF" />
+        <Ink size={16} weight="black" color="#FFFFFF">{traduire('Commencer ma séance')}</Ink>
+      </Press>
+      <Pressable onPress={voir} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'center', minHeight: 36, justifyContent: 'center', paddingHorizontal: 8 }}>
+        <Ink size={14} weight="extraBold" color={t.texte}>{traduire('Voir le programme')}</Ink>
+      </Pressable>
+    </View>
   );
 }
 

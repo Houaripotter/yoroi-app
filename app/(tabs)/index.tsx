@@ -562,16 +562,6 @@ export default function Accueil() {
             />
           </TourAnchor>
 
-          {/* 4 décembre 2026 : tout en haut pour un nouveau, la reprise depuis son ancienne app */}
-          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : null}
-
-          {/* 4 décembre 2026 : ta séance du jour d'abord, avec « Commencer la séance » */}
-          {tuileProchaineHaut.length ? (
-            <Enter i={0}>
-              <GrilleAccueil tuiles={tuileProchaineHaut} />
-            </Enter>
-          ) : null}
-
           {/* Ton poids */}
           <Enter i={0}>
             <TourAnchor id="accueil.poids" rayon={28}>
@@ -581,6 +571,13 @@ export default function Accueil() {
             </TourAnchor>
           </Enter>
 
+          {/* 4 décembre 2026 : nouvel accueil : ta séance du jour, sous ton poids, avec « Commencer la séance » */}
+          {tuileProchaineHaut.length ? (
+            <Enter i={0}>
+              <GrilleAccueil tuiles={tuileProchaineHaut} />
+            </Enter>
+          ) : null}
+
           {/* 27 octobre 2026 : Ta semaine, les 7 jours en double anneau (exercice et pas) */}
           {semaineVisible ? (
             <Enter i={1}>
@@ -589,6 +586,9 @@ export default function Accueil() {
               </TourAnchor>
             </Enter>
           ) : null}
+
+          {/* 4 décembre 2026 : pour un nouveau, la reprise depuis son ancienne app, sous ta semaine */}
+          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : null}
 
           <BackupNotice />
 

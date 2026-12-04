@@ -29,6 +29,7 @@ import { PROTECTION_CHANGED_EVENT, copierMaintenant, etatProtection, joursDepuis
 import { texteCopieAuto } from '@/lib/v2/sauvegarde/textesCopie';
 import { lancerCopieAuto } from '@/components/yoroi/v2/sauvegarde/lancerCopieAuto';
 import { CarteMessage } from '@/components/yoroi/v2/messages/CarteMessage';
+import { CarteInvitation, TRAITS } from './CarteInvitation';
 import { IllusSauvegarde } from '@/components/yoroi/v2/messages/Illustrations';
 import { traduire } from '@/lib/i18n/tr';
 
@@ -163,6 +164,24 @@ export function BackupNotice({ fine }: { fine?: boolean } = {}) {
     await noterPlusTard();
   };
 
+  // 4 décembre 2026 (nouvel accueil) : sur iPhone, la carte d'invitation centrée qui explique le 100 % hors ligne
+  if (!fine) {
+    return (
+      <CarteInvitation
+        icone={TRAITS.nuage}
+        titre={traduire('Tes données vivent ici')}
+        texte={traduire('YOROI marche à 100 % hors ligne, sans compte ni serveur. Si tu changes de téléphone, seule ta copie te rend tout.')}
+        cases={[
+          { icone: TRAITS.cadenas, libelle: Platform.OS === 'ios' ? traduire('Dans ton iCloud') : traduire('Dans ton Drive') },
+          { icone: TRAITS.halteres, libelle: traduire('Séances et pesées') },
+          { icone: TRAITS.boucle, libelle: traduire('Se refait seule') },
+        ]}
+        info={{ texte: titre, alerte: true }}
+        bouton={{ libelle: t.bouton, onPress: auto ? activer : copier, occupe: busy }}
+        plusTard={plusTard}
+      />
+    );
+  }
   return (
     <CarteMessage
       illustration={<IllusSauvegarde size={fine ? 40 : 64} disque />}

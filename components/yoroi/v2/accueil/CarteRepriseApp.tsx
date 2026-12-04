@@ -17,6 +17,7 @@ import { IllusCopieFaite } from '@/components/yoroi/v2/messages/Illustrations';
 import { demoActive } from '@/lib/v2/demo/garde';
 import { DATA_CHANGED_EVENT } from '@/lib/v2/useWeightData';
 import { tap } from './kit';
+import { CarteInvitation, TRAITS } from './CarteInvitation';
 import { traduire } from '@/lib/i18n/tr';
 
 const CLE_MASQUEE = 'yoroi_carte_reprise_app_masquee';
@@ -57,20 +58,36 @@ type Controle = ReturnType<typeof useCarteRepriseApp>;
 
 export function CarteRepriseApp({ controle, fine }: { controle: Controle; fine?: boolean }) {
   const router = useRouter();
+  const ouvrir = () => {
+    tap();
+    router.push('/reprise-hevy' as never);
+  };
+  // grand écran : la bande fine d'avant ; iPhone : la carte d'invitation centrée (4 décembre 2026)
+  if (fine) {
+    return (
+      <CarteMessage
+        illustration={<IllusCopieFaite size={40} disque />}
+        fine
+        titre={traduire('Tu viens de Hevy ou Strong ?')}
+        texte={traduire('Ramène tes séances, tes exercices et ta routine en 2 minutes. Rien à refaire.')}
+        principal={{ label: traduire('Ramener mes séances'), onPress: ouvrir }}
+        liens={[{ label: traduire('Plus tard'), onPress: () => void controle.masquer() }]}
+      />
+    );
+  }
   return (
-    <CarteMessage
-      illustration={<IllusCopieFaite size={fine ? 40 : 64} disque />}
-      fine={fine}
-      titre={traduire('Tu viens de Hevy ou Strong ?')}
-      texte={traduire('Ramène tes séances, tes exercices et ta routine en 2 minutes. Rien à refaire.')}
-      principal={{
-        label: traduire('Tout ramener'),
-        onPress: () => {
-          tap();
-          router.push('/reprise-hevy' as never);
-        },
-      }}
-      liens={[{ label: traduire('Plus tard'), onPress: () => void controle.masquer() }]}
+    <CarteInvitation
+      icone={TRAITS.echange}
+      titre={traduire('Tu viens d’une autre app ?')}
+      texte={traduire('On reprend tout pour toi. Tu continues là où tu t’étais arrêté.')}
+      cases={[
+        { icone: TRAITS.halteres, libelle: traduire('Tes séances') },
+        { icone: TRAITS.coupe, libelle: traduire('Tes records') },
+        { icone: TRAITS.calendrier, libelle: traduire('Ta routine') },
+      ]}
+      info={{ texte: traduire('Hevy, Strong, FitNotes ou un autre fichier. 2 minutes, ton fichier reste sur ton téléphone.') }}
+      bouton={{ libelle: traduire('Ramener mes séances'), onPress: ouvrir }}
+      plusTard={() => void controle.masquer()}
     />
   );
 }
