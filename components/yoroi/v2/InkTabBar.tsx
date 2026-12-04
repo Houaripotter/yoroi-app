@@ -34,7 +34,7 @@ import { Ink } from './Ink';
 import { TourAnchor } from '@/components/yoroi/v2/tour/TourAnchor';
 import { useVisiteEnCours } from '@/components/yoroi/v2/tour/VisiteGuidee';
 import { traduire } from '@/lib/i18n/tr';
-import { STICKERS, useIllustrations, type NomSticker } from '@/components/yoroi/v2/stickers';
+import { useIllustrations, type NomSticker } from '@/components/yoroi/v2/stickers';
 import { useCoffrePret } from '@/components/yoroi/v2/dojo/useCoffrePret';
 import { changementDOnglet, deplierBarre, useBarreRepliee } from '@/lib/v2/nav/barreDefilement';
 import { TAILLE_BULLE, bulleSousLeDoigt, positionsBulles, routeRaccourci, type IdRaccourci } from '@/lib/v2/nav/raccourcisPlus';
@@ -289,10 +289,9 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
 
   const icone = (name: string, focused: boolean, taille: number) => {
     const icon = ICONS[name];
-    return illus.stickers ? (
-      // le sticker en pleine couleur, jamais d'opacite baissee
-      <Image source={STICKERS[icon.sticker]} style={{ width: taille, height: taille }} resizeMode="contain" accessibilityIgnoresInvertColors />
-    ) : (
+    // 4 décembre 2026, Houari : « enlève les stickers sur les boutons de la barre, fais un truc simple ».
+    // Toujours l'icône au trait, comme en Encre japonaise ; les stickers restent dans les bulles du +.
+    return (
       <Svg width={taille * 0.66} height={taille * 0.66} viewBox="0 0 24 24" fill="none">
         {icon.d.map((d) => (
           <Path key={d} d={d} stroke={focused ? c.onPrimary : c.textSecondary} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin={icon.join ? 'round' : undefined} />
