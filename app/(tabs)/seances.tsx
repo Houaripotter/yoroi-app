@@ -86,6 +86,8 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { OMBRE_CARTE } from '@/components/yoroi/v2/seance/pastel';
 import { aideKilos, libelleKilos } from '@/lib/v2/seances/kilosSouleves';
+import { ActionsRapides, PremiereSeance, TrouverIdee, useModeSeances } from '@/components/yoroi/v2/seances/HautSeances';
+import { CarteRepriseApp, useCarteRepriseApp } from '@/components/yoroi/v2/accueil/CarteRepriseApp';
 
 type Grouping = 'semaine' | 'mois';
 type Filter = { kind: 'tous' } | { kind: 'montre' } | { kind: 'sport'; sport: string };
@@ -238,6 +240,10 @@ export default function Seances() {
 
   const filterLabel = filter.kind === 'montre' ? traduire('de ta montre') : filter.kind === 'sport' ? sansTiret(getSportName(filter.sport)) : '';
   const isNew = loaded && trainings.length === 0;
+  // 5 décembre 2026 (maquettes validées) : le haut de l'onglet n'est pas le même pour un nouveau et un habitué
+  const mode = useModeSeances(trainings, loaded);
+  const nouveau = !grand && mode === 'nouveau';
+  const repriseApp = useCarteRepriseApp();
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
@@ -289,6 +295,7 @@ export default function Seances() {
         </View>
 
         {/* 1er décembre 2026 (Houari : « un endroit où voir tous les exercices ») : la bibliothèque avec les vidéos */}
+        {grand ? (
         <Pressable onPress={() => router.push('/exercices' as never)} accessibilityRole="button" accessibilityLabel={traduire('Tous les exercices')} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingHorizontal: 16, borderRadius: 22, backgroundColor: pressed ? c.fillSubtle : c.surface, borderWidth: 1, borderColor: c.divider })}>
           <View style={{ flex: 1, gap: 2 }}>
             <Ink size={16} weight="black">{traduire('Tous les exercices')}</Ink>
@@ -296,6 +303,7 @@ export default function Seances() {
           </View>
           <Icon name="chevron" size={18} color={c.textMuted} />
         </Pressable>
+        ) : null}
 
         {/* Importer mes seances : visible en haut tant que rien ne vient de Sante */}
         {importSante && loaded && trainings.length > 0 && importedCount === 0 ? <CarteImportSeances onPress={() => setImportOpen(true)} /> : null}
@@ -345,6 +353,13 @@ export default function Seances() {
               <WeekTiles week={week} onOpenCharge={() => router.push('/charge' as any)} enLigne />
             </View>
           </>
+        ) : nouveau ? (
+          <>
+            {/* 5 décembre 2026 : un nouveau choisit où il s'entraîne, peut reprendre son ancienne app, et trouve une idée */}
+            <PremiereSeance />
+            {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : null}
+            <TrouverIdee />
+          </>
         ) : (
           <>
         {/* 28 octobre 2026 (maquette A) : la seance du jour d'abord (programme du Coach, creneau prevu, ou le Coach) */}
@@ -354,6 +369,13 @@ export default function Seances() {
           <CarteDuJour trainings={trainings} weeklyGoal={weeklyGoal} femme={femme} next={next} onCoach={() => router.push('/coach' as any)} />
         </TourAnchor>
         </Colonne>
+        </Rangee>
+
+        {/* 5 décembre 2026 : deux gros carrés, séance libre et refaire la dernière, puis trouver une idée */}
+        <ActionsRapides last={trainings[0]} />
+        <TrouverIdee />
+
+        <Rangee actif={grand}>
 
         {/* Ta semaine : l'anneau de ton objectif et les jours de L a D */}
         <Colonne actif={grand} largeur={cote}>
@@ -391,6 +413,8 @@ export default function Seances() {
         )}
 
         {/* En detail : les sections repliables, chacune avec son resume */}
+        {grand || trainings.length > 0 ? (
+        <>
         <Petites
           texte={traduire('En détail')}
           teinte="bleu"
@@ -533,6 +557,8 @@ export default function Seances() {
           </SectionRepliable>
           </Case>
         </BentoEnfants>
+        </>
+        ) : null}
 
         {/* Historique */}
         <TourAnchor
@@ -610,11 +636,11 @@ export default function Seances() {
         {isNew ? (
           <>
             <EmptyState
-              title={traduire("Ta première séance t’attend")}
-              text={traduire("Muscu, combat ou course : note ta séance, ou relie ta montre, et ton historique se remplit ici semaine après semaine.")}
+              title={nouveau ? traduire('Ton historique commence ici') : traduire("Ta première séance t’attend")}
+              text={nouveau ? traduire('Chaque séance s’ajoute ici, avec tes charges et tes records.') : traduire("Muscu, combat ou course : note ta séance, ou relie ta montre, et ton historique se remplit ici semaine après semaine.")}
             />
             {/* 4 décembre 2026 : la reprise depuis l'ancienne app en un toucher, l'autre import en dessous */}
-            <BigButton label={traduire("Je viens de Hevy ou Strong : tout ramener")} icon="download" tone="ink" onPress={() => router.push('/reprise-hevy' as any)} />
+            {nouveau && repriseApp.visible ? null : <BigButton label={traduire("Je viens de Hevy ou Strong : tout ramener")} icon="download" tone="ink" onPress={() => router.push('/reprise-hevy' as any)} />}
             <BigButton label={traduire("Importer d’ailleurs")} tone="soft" onPress={() => setChoixImportOpen(true)} />
             <PlusHint text={traduire("Touche + pour ta première séance")} align="center" />
             <ExampleFrame caption={traduire("Voilà à quoi ressemblera ton historique.")}>
