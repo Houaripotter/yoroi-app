@@ -55,7 +55,7 @@ export default function ProgrammesScreen() {
   const [femme, setFemme] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   // 26 octobre 2026 : ouvert depuis le Coach (app/coach.tsx) avec ?quiz=1, le questionnaire s'ouvre tout de suite
-  const { quiz } = useLocalSearchParams<{ quiz?: string }>();
+  const { quiz, lieu } = useLocalSearchParams<{ quiz?: string; lieu?: string }>();
   useEffect(() => {
     if (quiz === '1') setQuizOpen(true);
   }, [quiz]);
@@ -126,6 +126,16 @@ export default function ProgrammesScreen() {
       {/* 30 octobre 2026 : contenu limité à 720 points et centré sur iPad et Mac */}
       <ScrollView refreshControl={refreshControl} contentContainerStyle={{ paddingTop: insets.top + 8, paddingHorizontal: 16, paddingBottom: insets.bottom + 40, gap: 14, width: '100%', maxWidth: 720, alignSelf: 'center' }} showsVerticalScrollIndicator={false}>
         <EnTete titre={traduire('Programmes')} sousTitre={traduire('des séances prêtes à suivre, basées sur des études')} repli="/(tabs)/seances" fond={c.background} style={{ marginHorizontal: -16, marginTop: -8 }} />
+
+        {/* 4 décembre 2026 : ouvert depuis l'Accueil (« Où tu t'entraînes ? ») avec ?lieu=, les programmes de ce lieu d'abord */}
+        {lieu === 'maison' || lieu === 'halteres' || lieu === 'salle' ? (
+          <>
+            <SectionTitle title={lieu === 'maison' ? traduire('À la maison, sans matériel') : lieu === 'halteres' ? traduire('Avec des haltères') : traduire('À la salle')} sub={traduire('choisis celui qui te plaît, tu pourras changer quand tu veux')} />
+            {PROGRAMMES.filter((p) => (lieu === 'maison' ? p.materiel === 'maison' : lieu === 'halteres' ? p.materiel !== 'salle' : p.materiel === 'salle')).map((p) => (
+              <CarteProgramme key={p.id} p={p} femme={femme} enCours={actif?.id === p.id} favori={favoris.includes(p.id)} onFavori={() => etoile(p.id)} remplaces={remplaces(p)} onPress={() => ouvrirProgramme(p.id)} />
+            ))}
+          </>
+        ) : null}
 
         {programmesFavoris.length ? (
           <>

@@ -71,7 +71,7 @@ import type { ProgrammeAccueil } from './useProgrammeAccueil';
 import { BadgeLettre } from '@/components/yoroi/v2/programmes/ProchainesSeances';
 import { quandRelatif } from '@/lib/v2/accueil/prochaineProgramme';
 import { routeDuJour } from '@/lib/v2/programmes/lancer';
-import { semaineDuProgramme } from '@/lib/v2/programmes/suivi';
+import { chargerMateriel, enregistrerMateriel, materielDuLieu, semaineDuProgramme } from '@/lib/v2/programmes/suivi';
 import { estExoCardio } from '@/lib/v2/programmes/briques';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
@@ -278,16 +278,10 @@ export function TuileProchaine({ next, trainings, plan: planFixe }: { next: Next
     );
   }
 
-  if (!next || !next.sportId) {
-    return (
-      <Cadre domaine="seances" onPress={ouvrir} a11y={traduire("Ta prochaine séance : rien de prévu. Ouvre ton planning pour ajouter tes créneaux")} style={{ minHeight: HAUTEUR_DEMI }}>
-        <Entete domaine="seances" icone="calendar" titre={traduire("Ta prochaine séance")} />
-        <Ink size={22} weight="black" tight numberOfLines={1}>
-          {traduire("Rien de prévu")}</Ink>
-        <Ajouter domaine="seances" aide={traduire("Ajoute tes créneaux de la semaine, ta prochaine séance s’affichera ici.")} libelle={traduire("Planifier")} />
-      </Cadre>
-    );
-  }
+  // 4 décembre 2026 (Houari, retours d'utilisateurs : « y a pas les exercices à la maison ») : sans programme ni
+  // séance prévue, plus de « Rien de prévu » : « Où tu t'entraînes ? » et trois choix qui ouvrent les programmes
+  // de ce lieu ; le lieu devient ton matériel s'il n'est pas encore choisi. En dessous : séance libre ou planning.
+  if (!next || !next.sportId) return <ChoixLieu onPlanning={ouvrir} />;
 
   const slot = plan.find((p) => p.id === next.slotId) ?? null;
   const ensuite = avenir.filter((s) => s.slot.id !== next.slotId).slice(0, 2);
@@ -344,6 +338,47 @@ const sansLettre = (nom: string, lettre: 'A' | 'B' | null) => (lettre ? nom.repl
  * 3 novembre 2026 (Houari) : toute la carte ouvre ton programme, comme « Voir le programme ». Le toucher de la carte
  * n'est pas un element pour VoiceOver (accessible={false}) : ses deux boutons restent chacun lisibles et touchables.
  */
+/** « Où tu t'entraînes ? » : la première séance d'un nouveau, en un toucher (4 décembre 2026) */
+function ChoixLieu({ onPlanning }: { onPlanning: () => void }) {
+  const router = useRouter();
+  const t = teinte('seances');
+  const choisir = async (lieu: 'salle' | 'maison' | 'halteres') => {
+    try {
+      if ((await chargerMateriel()) === null) await enregistrerMateriel(materielDuLieu(lieu));
+    } catch {
+      /* le matériel se règle aussi dans Programmes, rien de bloquant */
+    }
+    router.push({ pathname: '/programmes' as any, params: { lieu } });
+  };
+  const choix: { lieu: 'salle' | 'maison' | 'halteres'; libelle: string }[] = [
+    { lieu: 'salle', libelle: traduire('À la salle') },
+    { lieu: 'maison', libelle: traduire('À la maison, sans matériel') },
+    { lieu: 'halteres', libelle: traduire('Avec des haltères') },
+  ];
+  return (
+    <Cadre domaine="seances" a11y={traduire('Ta première séance : où tu t’entraînes ?')}>
+      <Entete domaine="seances" icone="play" titre={traduire('Ta première séance')} />
+      <Ink size={22} weight="black" tight>{traduire('Où tu t’entraînes ?')}</Ink>
+      <View style={{ gap: 8, marginTop: 6 }}>
+        {choix.map((x) => (
+          <Press key={x.lieu} onPress={() => void choisir(x.lieu)} accessibilityRole="button" style={{ minHeight: 50, borderRadius: 14, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: P.white, borderWidth: 1, borderColor: P.line2 }}>
+            <Ink size={16} weight="extraBold">{x.libelle}</Ink>
+            <Icon name="chevron" size={16} color={t.texte} />
+          </Press>
+        ))}
+      </View>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}>
+        <Press onPress={() => router.push({ pathname: '/seance/muscu' as any, params: { sport: 'musculation' } })} accessibilityRole="button" style={{ minHeight: 40, justifyContent: 'center' }}>
+          <Ink size={14} weight="extraBold" color={t.texte}>{traduire('Séance libre')}</Ink>
+        </Press>
+        <Press onPress={onPlanning} accessibilityRole="button" style={{ minHeight: 40, justifyContent: 'center' }}>
+          <Ink size={14} weight="bold" color={P.ink2}>{traduire('Planifier ma semaine')}</Ink>
+        </Press>
+      </View>
+    </Cadre>
+  );
+}
+
 function ProchaineDuProgramme({ v, d }: { v: NonNullable<ProgrammeAccueil['prochaine']>; d: NonNullable<ProgrammeAccueil['d']> }) {
   const router = useRouter();
   const illus = useIllustrations();

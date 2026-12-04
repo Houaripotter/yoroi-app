@@ -39,7 +39,7 @@ function libelleMateriel(id: MaterielFiltre): string {
     case 'halteres': return traduire('Haltères');
     case 'machine': return traduire('Machine');
     case 'poulie': return traduire('Poulie');
-    case 'corps': return traduire('Poids du corps');
+    case 'corps': return traduire('Sans matériel');
     case 'kettlebell': return traduire('Kettlebell');
     case 'elastique': return traduire('Élastique');
     case 'sangles': return traduire('Sangles TRX');
@@ -257,7 +257,8 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
 
         <View style={{ height: 50, marginTop: -6 }}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 6, paddingHorizontal: 22, alignItems: 'center' }}>
-            {FILTRES_MATERIEL.map((f) => {
+            {/* 4 décembre 2026 (retours : « y a pas les exercices à la maison ») : « Sans matériel » en premier */}
+            {[...FILTRES_MATERIEL].sort((a, b) => Number(b.id === 'corps') - Number(a.id === 'corps')).map((f) => {
               const on = materiel === f.id;
               return (
                 <Pressable key={f.id} onPress={() => setMateriel(on ? null : f.id)} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={traduire('Matériel : {0}', libelleMateriel(f.id))} style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: 12, justifyContent: 'center', borderWidth: 1.5, borderColor: on ? c.primary : c.border, backgroundColor: on ? c.fillSubtle : 'transparent' }}>
