@@ -907,7 +907,7 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
           ) : (
             <Press onPress={() => router.push('/pesee' as any)} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Me peser')} style={{ width: 64, height: 64, marginTop: -4, marginRight: -4, borderRadius: 20, backgroundColor: '#2B3A8F', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
               <Icon name="plus" size={22} color="#FFFFFF" width={2.6} />
-              <Ink size={11} weight="black" color="#FFFFFF" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{traduire('Me peser')}</Ink>
+              <Ink size={11} weight="black" color="#FFFFFF" numberOfLines={1}>{traduire('Me peser')}</Ink>
             </Press>
           )}
         </View>
