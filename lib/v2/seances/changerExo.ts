@@ -149,6 +149,18 @@ export function musclePour(nom: string, o: { muscle?: string | null; perso?: rea
   return null;
 }
 
+/** Libellés voisins de lib/v2/programmes/musclesExos.ts, comptés comme un seul muscle pour les remplaçants */
+const FAMILLES_MUSCLES: Record<string, string> = {
+  'Haut des pectoraux': 'Pectoraux',
+  'Milieu du dos': 'Dorsaux',
+  Obliques: 'Abdos',
+  Gainage: 'Abdos',
+};
+const familleMuscle = (m: string) => FAMILLES_MUSCLES[m] ?? m;
+const BAS_DU_CORPS = ['Quadriceps', 'Fessiers', 'Moyen fessier', 'Ischios', 'Adducteurs', 'Mollets', 'Fléchisseurs de hanche'];
+const TRONC = ['Abdos', 'Obliques', 'Gainage', 'Lombaires'];
+const zoneMuscle = (m: string) => (BAS_DU_CORPS.includes(m) ? 'bas' : TRONC.includes(m) ? 'tronc' : 'haut');
+
 /* ---------------------------------- les equivalents ---------------------------------- */
 
 export function equivalents(
@@ -182,14 +194,25 @@ export function equivalents(
   // sans fiche de muscles (soulevé de terre sumo, rack pull...) : la chaîne arrière, reconnue au nom
   const CHAINE_ARRIERE = /deadlift|soulev|good ?morning|rack pull|block pull|lombaire|hyperext|pull through/i;
   const ciblesBase = musclesDeExo(base)?.principaux ?? (CHAINE_ARRIERE.test(base) ? ['Fessiers', 'Ischios', 'Lombaires'] : []);
+  // 4 décembre 2026, Houari : « il faut qu'on soit carré ». Un remplaçant travaille les mêmes muscles principaux
+  // (deux libellés voisins comptent pareil : pectoraux et haut des pectoraux, dorsaux et milieu du dos...).
+  // Les listes de matériel ne passent plus devant cette règle. S'il y en a moins de 3, on élargit à la même zone
+  // du corps (haut, bas, tronc), jamais au delà ; et sans fiche de muscles, le groupe de la bibliothèque.
+  const cibles = new Set(ciblesBase.map(familleMuscle));
+  const zonesBase = new Set(ciblesBase.map(zoneMuscle));
   const parMuscles = (f: { nom: string; muscle: string }) => {
-    if (remplacants.includes(f.nom)) return true;
     const pf = musclesDeExo(f.nom)?.principaux;
-    return !!pf && pf.some((x) => ciblesBase.includes(x));
+    if (!pf) return remplacants.includes(f.nom);
+    return pf.some((x) => cibles.has(familleMuscle(x)));
+  };
+  const parZone = (f: { nom: string; muscle: string }) => {
+    if (parMuscles(f)) return true;
+    const pf = musclesDeExo(f.nom)?.principaux;
+    return !!pf && memeGroupe(f.muscle, muscle) && pf.every((x) => zonesBase.has(zoneMuscle(x)));
   };
   const parGroupe = (f: { nom: string; muscle: string }) => memeGroupe(f.muscle, muscle);
   const biblio = bibliothequeMuscu();
-  const filtre = ciblesBase.length && biblio.filter(parMuscles).length >= 3 ? parMuscles : parGroupe;
+  const filtre = !ciblesBase.length ? parGroupe : biblio.filter(parMuscles).length >= 3 ? parMuscles : parZone;
   for (const f of biblio) {
     if (!filtre(f)) continue;
     const meme = !!principal && musclesDeExo(f.nom)?.principaux[0] === principal;
