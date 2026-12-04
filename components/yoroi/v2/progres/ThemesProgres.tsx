@@ -163,14 +163,54 @@ export function CarteB({ children, style }: { children: React.ReactNode; style?:
 }
 
 /** Les cinq themes en grosses pastilles : le choisi dans sa teinte, cercle de son encre ; les autres en blanc */
-export function TuilesThemes({ choisi, onChoisir, style }: { choisi: ThemeProgres; onChoisir: (t: ThemeProgres) => void; style?: StyleProp<ViewStyle> }) {
+/** 5 décembre 2026 (Houari : « les sections tout en haut ») : une pastille « L'essentiel » avant les cinq thèmes */
+export type Essentiel = { actif: boolean; onChoisir: () => void };
+
+function PastilleEssentiel({ e, petite }: { e: Essentiel; petite?: boolean }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const illus = useIllustrations();
+  const k = teinte('bleu');
+  const on = e.actif;
+  return (
+    <Pressable
+      onPress={e.onChoisir}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: on }}
+      accessibilityLabel={traduire('L’essentiel')}
+      hitSlop={petite ? { top: 5, bottom: 5 } : undefined}
+      style={({ pressed }) => ({
+        flex: 1.15,
+        minWidth: 0,
+        height: petite ? 34 : 78,
+        borderRadius: petite ? 17 : 22,
+        borderWidth: petite ? 0 : 2,
+        borderColor: on ? k.encre : c.surface,
+        backgroundColor: on ? k.fond : c.surface,
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 5,
+        paddingHorizontal: 3,
+        opacity: pressed ? 0.85 : 1,
+      })}
+    >
+      {petite ? null : <Image source={illus.img('etoile')} style={{ width: 32, height: 32 }} resizeMode="contain" accessibilityIgnoresInvertColors />}
+      <Ink size={petite ? 12 : 12.5} weight="extraBold" color={on ? k.encre : petite ? c.textSecondary : c.ink} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.72}>
+        {traduire('L’essentiel')}
+      </Ink>
+    </Pressable>
+  );
+}
+
+export function TuilesThemes({ choisi, onChoisir, style, essentiel }: { choisi: ThemeProgres; onChoisir: (t: ThemeProgres) => void; style?: StyleProp<ViewStyle>; essentiel?: Essentiel }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const illus = useIllustrations();
   return (
-    <View style={[{ flexDirection: 'row', gap: 6 }, style]} accessibilityRole="tablist">
+    <View style={[{ flexDirection: 'row', gap: essentiel ? 5 : 6 }, style]} accessibilityRole="tablist">
+      {essentiel ? <PastilleEssentiel e={essentiel} /> : null}
       {THEMES.map((t) => {
-        const on = t === choisi;
+        const on = t === choisi && !essentiel?.actif;
         const k = teinte(THEME_INFO[t].teinte);
         return (
           <Pressable
@@ -211,7 +251,7 @@ export function TuilesThemes({ choisi, onChoisir, style }: { choisi: ThemeProgre
 }
 
 /** La barre collee en haut quand tu descends : le titre, puis les cinq themes en petites pastilles */
-export function BarreThemesCollee({ choisi, onChoisir, haut }: { choisi: ThemeProgres; onChoisir: (t: ThemeProgres) => void; haut: number }) {
+export function BarreThemesCollee({ choisi, onChoisir, haut, essentiel }: { choisi: ThemeProgres; onChoisir: (t: ThemeProgres) => void; haut: number; essentiel?: Essentiel }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   return (
@@ -220,8 +260,9 @@ export function BarreThemesCollee({ choisi, onChoisir, haut }: { choisi: ThemePr
         {traduire('Progrès')}
       </Ink>
       <View style={{ flexDirection: 'row', gap: 6 }} accessibilityRole="tablist">
+        {essentiel ? <PastilleEssentiel e={essentiel} petite /> : null}
         {THEMES.map((t) => {
-          const on = t === choisi;
+          const on = t === choisi && !essentiel?.actif;
           const k = teinte(THEME_INFO[t].teinte);
           return (
             <Pressable

@@ -92,6 +92,7 @@ import { traduire } from '@/lib/i18n/tr';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
 import { Bento, Colonne, LargeurPage, Rangee, type CaseBento } from '@/components/yoroi/v2/PageLarge';
+import { avantApres } from '@/lib/v2/accueil/enPlus';
 import { CarresCorps, ProgresNouveau, TitreBloc, estNouveauProgres } from '@/components/yoroi/v2/progres/VueEnsemble';
 import { MusclesSemaine } from '@/components/yoroi/v2/seances/MusclesSemaine';
 import { musclesSemaine } from '@/lib/v2/seances/weekSummary';
@@ -202,6 +203,14 @@ export default function Progres() {
   const bilanMuscles = useMemo(() => musclesSemaine(trainings, today), [trainings, today]);
   const frequenceMuscles = useMemo(() => frequenceSemaine(trainings, today), [trainings, today]);
   const aDesMuscles = bilanMuscles.loads.some((m) => m.level > 0);
+  // la paire avant et après de la même pose (comme le comparateur) : la pose qui a le plus de photos
+  const paireAvantApres = useMemo(() => {
+    const liste = (photos.photos ?? []).filter((p) => !!p.file_uri);
+    const parPose = new Map<string, typeof liste>();
+    for (const p of liste) parPose.set(p.pose ?? 'face', [...(parPose.get(p.pose ?? 'face') ?? []), p]);
+    const meilleure = [...parPose.values()].sort((x, y) => y.length - x.length)[0] ?? [];
+    return avantApres(meilleure.map((p) => ({ uri: p.file_uri, date: p.date })));
+  }, [photos.photos]);
 
   useEffect(() => {
     getProfile()
@@ -265,15 +274,23 @@ export default function Progres() {
     };
   }, [faits, trainings, today, photos.photos, unite, forme]);
 
+  // 5 décembre 2026 : sur iPhone, « L'essentiel » d'abord, chaque thème à un toucher dans la rangée du haut
+  const [essentielActif, setEssentielActif] = useState(true);
+  const choisirEssentiel = useCallback(() => {
+    if (!essentielActif) selectionAsync().catch(() => {});
+    setEssentielActif(true);
+  }, [essentielActif]);
+  const essentiel = useMemo(() => ({ actif: essentielActif, onChoisir: choisirEssentiel }), [essentielActif, choisirEssentiel]);
   const choisir = useCallback(
     (s: ThemeProgres) => {
-      if (s !== section) selectionAsync().catch(() => {});
+      if (s !== section || essentielActif) selectionAsync().catch(() => {});
+      setEssentielActif(false);
       setSection(s);
       AsyncStorage.setItem(CLE_THEME, s).catch(() => {});
       // plus bas que les pastilles : on revient juste sous elles, en haut du theme choisi
       if (scrollY.current > tuilesBas.current) (scrollRef.current as any)?.scrollTo?.({ y: Math.max(0, tuilesY.current - 8), animated: false });
     },
-    [section, scrollRef],
+    [section, scrollRef, essentielActif],
   );
 
   const info = THEME_INFO[section];
@@ -477,21 +494,36 @@ export default function Progres() {
           ) : null}
         </View>
 
-        {/* Ta semaine en une phrase et ta petite victoire du jour (maquette A) : seulement avec de vrais chiffres */}
-        {semaine ? (
-          <TourAnchor id="progres.ensemble" rayon={28} style={{ marginTop: 12 }}>
-            <CarteSemaine phrase={semaine} victoire={victoire} />
+        {/* 5 décembre 2026 (Houari : « les sections tout en haut ») : la rangée L'essentiel et les cinq thèmes, sous le titre */}
+        {!nouveauProgres ? (
+          <TourAnchor
+            id="progres.onglets"
+            rayon={22}
+            style={{ marginTop: 12 }}
+            onLayout={(e) => {
+              tuilesY.current = e.nativeEvent.layout.y;
+              tuilesBas.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height;
+            }}
+          >
+            <TuilesThemes choisi={section} onChoisir={choisir} essentiel={essentiel} />
           </TourAnchor>
         ) : null}
 
-        {/* 5 décembre 2026 : nouveau, les cartes de ce qui manque ; habitué, l'essentiel avant le détail par thème */}
-        {!grand && nouveauProgres ? (
+        {/* nouveau : les cartes de ce qui manque */}
+        {nouveauProgres ? (
           <View style={{ marginTop: 14 }}>
             <ProgresNouveau pesees={weights.series.length} seances={trainings.length} photos={photos.photos.length} />
           </View>
         ) : null}
-        {!grand && !nouveauProgres ? (
+
+        {/* L'essentiel : ta semaine, ton poids, tes records, tes muscles, mensurations et photos */}
+        {!nouveauProgres && essentielActif ? (
           <View style={{ marginTop: 14, gap: 12 }}>
+            {semaine ? (
+              <TourAnchor id="progres.ensemble" rayon={28}>
+                <CarteSemaine phrase={semaine} victoire={victoire} />
+              </TourAnchor>
+            ) : null}
             {weights.series.length > 0 ? (
               <View style={{ marginHorizontal: -16 }}>
                 <WeightSection obj={obj} today={today} morceau="heros" />
@@ -511,39 +543,20 @@ export default function Progres() {
                 </View>
               </View>
             ) : null}
-            <CarresCorps />
-            <TitreBloc texte={traduire('Tout le détail')} />
+            <CarresCorps paire={paireAvantApres} />
           </View>
         ) : null}
 
-        {grand || !nouveauProgres ? (
-        <>
-        {/* Les cinq themes */}
-        <TourAnchor
-          id="progres.onglets"
-          rayon={22}
-          style={{ marginTop: 14 }}
-          onLayout={(e) => {
-            tuilesY.current = e.nativeEvent.layout.y;
-            tuilesBas.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height;
-          }}
-        >
-          <TuilesThemes choisi={section} onChoisir={choisir} />
-        </TourAnchor>
-
-        {/* La phrase du theme : ses vrais chiffres, sinon ce qu'il montre */}
-        {blocPhrase}
-        </>
-        ) : null}
+        {/* Un thème choisi : sa phrase puis tout son détail, comme avant */}
+        {!nouveauProgres && !essentielActif ? blocPhrase : null}
 
         </Colonne>
         <Colonne actif={grand} largeur={colDroite} espace={0}>
-        {grand || !nouveauProgres ? (
+        {!nouveauProgres && !essentielActif ? (
         <View style={{ marginHorizontal: -16 }}>
           {section === 'Corps' ? (
             <>
-              {/* sur iPhone, la courbe est déjà en haut (l'essentiel) : ici seulement son détail */}
-              <WeightSection obj={obj} today={today} morceau={grand ? undefined : 'detail'} />
+              <WeightSection obj={obj} today={today} />
               <View style={{ height: 22 }} />
               <CorpsSection part="corps" pastel />
             </>
@@ -552,14 +565,11 @@ export default function Progres() {
               <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
                 <HeroForce trainings={trainings} />
               </View>
-              {/* Tes records : le seul endroit de l'app avec leur detail (Seances n'en montre qu'un apercu) ;
-                  5 décembre 2026 : sur iPhone ils sont déjà en haut */}
-              {grand ? (
+              {/* Tes records : le seul endroit de l'app avec leur detail (Seances n'en montre qu'un apercu) */}
               <TourAnchor id="progres.records" rayon={22} style={{ marginHorizontal: 16, marginTop: 20, gap: 8 }}>
                 <Capitales texte={traduire('Tes records')} couleur={teinte('bleu').encre} action={traduire('Tout voir')} onAction={() => router.push('/records' as any)} />
                 <RecordsCard trainings={trainings} femme={femme} />
               </TourAnchor>
-              ) : null}
               <ForceSection part="force" />
             </>
           ) : section === 'Cardio' ? (
@@ -595,7 +605,7 @@ export default function Progres() {
       {/* les themes restent sous ton pouce quand tu descends dans le detail */}
       {collee ? (
         <Animated.View entering={FadeIn.duration(140)} exiting={FadeOut.duration(120)} style={{ position: 'absolute', left: 0, right: 0, top: 0 }}>
-          <BarreThemesCollee choisi={section} onChoisir={choisir} haut={insets.top} />
+          <BarreThemesCollee choisi={section} onChoisir={choisir} haut={insets.top} essentiel={essentiel} />
         </Animated.View>
       ) : null}
     </View>

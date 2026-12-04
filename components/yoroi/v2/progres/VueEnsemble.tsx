@@ -67,13 +67,48 @@ function Carre({ sticker, titre, sous, onPress }: { sticker: NomSticker; titre: 
   );
 }
 
-/** Habitué : Mensurations et Tes photos, deux carrés côte à côte */
-export function CarresCorps() {
+type PhotoVignette = { uri: string; date: string; is_blurred?: boolean };
+
+/** Les deux vignettes avant et après, à la place du sticker, dès que tu as deux photos */
+function VignettesAvantApres({ paire }: { paire: { avant: PhotoVignette; apres: PhotoVignette } }) {
+  const { c } = useCouleurs();
+  const v = (ph: PhotoVignette, libelle: string) => (
+    <View style={{ flex: 1, height: 64, borderRadius: 12, overflow: 'hidden', backgroundColor: c.fillSubtle }}>
+      <Image source={{ uri: ph.uri }} style={{ width: '100%', height: '100%' }} resizeMode="cover" blurRadius={ph.is_blurred ? 18 : 0} accessibilityIgnoresInvertColors />
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 2, backgroundColor: 'rgba(0,0,0,0.35)', alignItems: 'center' }}>
+        <Ink size={10} weight="black" color="#FFFFFF">{libelle}</Ink>
+      </View>
+    </View>
+  );
+  return (
+    <View style={{ flexDirection: 'row', gap: 6 }}>
+      {v(paire.avant, traduire('Avant'))}
+      {v(paire.apres, traduire('Après'))}
+    </View>
+  );
+}
+
+/** Habitué : Mensurations et Tes photos, deux carrés côte à côte. Avec deux photos, le carré montre ta vraie paire
+ *  avant et après et ouvre le comparateur ; sinon le sticker et l'écran des photos. */
+export function CarresCorps({ paire }: { paire?: { avant: PhotoVignette; apres: PhotoVignette } | null }) {
   const router = useRouter();
+  const illus = useIllustrations();
+  const { fond, doux, c } = useCouleurs();
   return (
     <View style={{ flexDirection: 'row', gap: 12 }}>
       <Carre sticker="metre_ruban" titre={traduire('Mensurations')} sous={traduire('Tour de bras, taille')} onPress={() => router.push('/measurements-detail' as never)} />
-      <Carre sticker="appareil_photo" titre={traduire('Tes photos')} sous={traduire('Avant et après')} onPress={() => router.push('/photos' as never)} />
+      <Pressable
+        onPress={() => { tapLight(); router.push((paire ? '/transformation' : '/photos') as never); }}
+        accessibilityRole="button"
+        accessibilityLabel={paire ? traduire('Tes photos, avant et après. Ouvrir le comparateur') : traduire('Tes photos, avant et après')}
+        style={({ pressed }) => ({ flex: 1, minHeight: 132, borderRadius: 24, backgroundColor: pressed ? c.fillSubtle : fond, justifyContent: 'space-between', gap: 12, padding: paire ? 14 : 18, transform: [{ scale: pressed ? 0.98 : 1 }], ...OMBRE_CARTE })}
+      >
+        {paire ? <VignettesAvantApres paire={paire} /> : <Image source={illus.img('appareil_photo')} style={{ width: 56, height: 56 }} resizeMode="contain" accessibilityIgnoresInvertColors />}
+        <View style={{ gap: 2 }}>
+          <Ink size={18} weight="black" tight numberOfLines={2}>{traduire('Tes photos')}</Ink>
+          <Ink size={13} color={doux} numberOfLines={2} style={{ lineHeight: 17 }}>{traduire('Avant et après')}</Ink>
+        </View>
+      </Pressable>
     </View>
   );
 }
