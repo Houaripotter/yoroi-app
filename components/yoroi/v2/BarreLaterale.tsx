@@ -48,9 +48,30 @@ function PointCoffre({ haut, droite }: { haut: number; droite: number }) {
   return <View pointerEvents="none" style={{ position: 'absolute', top: haut, right: droite, width: 11, height: 11, borderRadius: 6, borderWidth: 2, backgroundColor: c.gold, borderColor: c.surface }} />;
 }
 
+/** 4 décembre 2026 (Houari : « enlève les stickers des boutons, fais un truc simple ») : icônes au trait, comme sur iPhone */
+const TRAITS: Partial<Record<NomSticker, string[]>> = {
+  torii: ['M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],
+  musculation: ['M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11'],
+  bilan: ['M3 17l5-5 4 3 8-8', 'M15 7h5v5'],
+  kabuto: ['M3 6h18M5 9.5h14M7 6v15M17 6v15'],
+  engrenage: ['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'],
+  liste: ['M4 6h16M4 12h16M4 18h16'],
+};
+
+function TraitIcone({ nom, taille }: { nom: NomSticker; taille: number }) {
+  const { theme } = useYoroiTheme();
+  const d = TRAITS[nom];
+  if (!d) return <Image source={STICKERS[nom]} style={{ width: taille, height: taille }} resizeMode="contain" accessibilityIgnoresInvertColors />;
+  return (
+    <Svg width={taille * 0.8} height={taille * 0.8} viewBox="0 0 24 24" fill="none">
+      {d.map((x) => <Path key={x} d={x} stroke={theme.colors.ink} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />)}
+    </Svg>
+  );
+}
+
 function StickerOnglet({ nom, ouvert }: { nom: NomSticker; ouvert?: boolean }) {
   const t = ouvert ? 30 : 26;
-  return <Image source={STICKERS[nom]} style={{ width: t, height: t, margin: (21 - t) / 2 }} resizeMode="contain" accessibilityIgnoresInvertColors />;
+  return <View style={{ width: t, height: t, margin: (21 - t) / 2, alignItems: 'center', justifyContent: 'center' }}><TraitIcone nom={nom} taille={t} /></View>;
 }
 
 /** La barre large (1024 points et plus, ou depliee par dessus la page) */
@@ -193,7 +214,7 @@ function Case({ nom, libelle, ouvert, onPress, enfant, point }: { nom?: NomStick
         accessibilityState={ouvert === undefined ? undefined : { selected: ouvert }}
         style={({ pressed }) => [styles.case, ouvert ? { backgroundColor: c.primary } : pressed || bulle ? { backgroundColor: c.accentTint } : null]}
       >
-        {enfant ?? (nom ? <Image source={STICKERS[nom]} style={{ width: ouvert ? 34 : 30, height: ouvert ? 34 : 30 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null)}
+        {enfant ?? (nom ? <TraitIcone nom={nom} taille={ouvert ? 34 : 30} /> : null)}
         {point ? <PointCoffre haut={6} droite={6} /> : null}
       </Pressable>
       {bulle ? <Bulle texte={libelle} /> : null}
