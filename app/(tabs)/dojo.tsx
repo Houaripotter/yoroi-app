@@ -48,6 +48,7 @@ import { RANKS, getArmureState, getPendingCelebration, getWelcome, markCelebrati
 import { track } from '@/utils/telemetry';
 import { GLASS_L, loadHydration, saveHydrationAmount } from '@/lib/v2/accueil/hydration';
 import { Aujourdhui } from '@/components/yoroi/v2/dojo/Aujourdhui';
+import { DojoNouveau } from '@/components/yoroi/v2/dojo/DojoNouveau';
 import { BoutonPause, FeuillePause } from '@/components/yoroi/v2/dojo/PauseSemaine';
 import { VisiteDojo, etatVisiteDojo, type CibleDojo, type Rect } from '@/components/yoroi/v2/dojo/VisiteDojo';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
@@ -139,6 +140,9 @@ export default function Dojo() {
   // objectif de seances pas encore choisi par l'utilisateur : on le dit, sans l'imposer
   const goalOpen = st && st.goalChosen !== undefined ? !st.goalChosen : espace.objectifChoisi !== true;
   const weekGoal = st?.weeklyGoal ?? espace.objectifSemaine;
+  // 5 décembre 2026 (maquette « Dojo, nouveau ») : tant qu'aucune séance n'est enregistrée, l'essentiel seulement
+  const nouveauDojo = !!st && Object.keys(st.sportCounts ?? {}).length === 0;
+  const coffreFerme = st?.coffre?.etat === 'verrouille';
 
   useEffect(() => {
     if (!snap) return;
@@ -440,7 +444,7 @@ export default function Dojo() {
         </Case>
 
         {/* Vague 47 : aujourd'hui, ta serie de jours et ton coffre du jour (la raison de revenir chaque jour) */}
-        {st?.serie && st.coffre ? (
+        {st?.serie && st.coffre && !(nouveauDojo && coffreFerme) ? (
           <Case>
           <Section i={1} ancre="aujourdhui">
             <TourAnchor id="dojo.aujourdhui" rayon={24}>
@@ -453,24 +457,11 @@ export default function Dojo() {
         ) : null}
 
 
-        {/* 2 novembre 2026 : tant qu'aucune seance n'est enregistree, une seule carte pour la premiere (elle disparait ensuite) */}
-        {st && Object.keys(st.sportCounts ?? {}).length === 0 ? (
+        {/* 5 décembre 2026 : un nouveau voit comment gagner des XP et son premier coffre (remplace « Ta première séance ») */}
+        {nouveauDojo ? (
           <Case>
           <Section i={1}>
-            <Pressable
-              onPress={() => {
-                tap();
-                go('/ajouter');
-              }}
-              accessibilityRole="button"
-              accessibilityLabel={traduire('Ta première séance. Elle te rapporte 20 XP et fait avancer ta prochaine récompense. Enregistrer une séance')}
-              style={({ pressed }) => ({ ...carteBlanche(c.surface, c.border), backgroundColor: pressed ? c.fillSoft : c.surface, padding: 16, gap: 6 })}
-            >
-              <Ink size={12.5} weight="extraBold" color={c.accent}>{traduire('Ta première séance')}</Ink>
-              <Ink size={18} weight="black" tight>{traduire('+20 XP et ta prochaine récompense avance')}</Ink>
-              <Ink size={13} color={c.textSecondary}>{traduire('Musculation, course, combat ou une séance déjà faite : tout compte.')}</Ink>
-              <Ink size={15} weight="extraBold" color={c.accent} style={{ marginTop: 4 }}>{traduire('Enregistrer une séance')}</Ink>
-            </Pressable>
+            <DojoNouveau objectifSemaine={Math.max(1, weekGoal || 3)} avecCoffre={coffreFerme} onSeance={() => { tap(); go('/ajouter'); }} />
           </Section>
           </Case>
         ) : null}
@@ -516,6 +507,7 @@ export default function Dojo() {
         </Case>
 
         {/* Vague 47 : tes semaines reussies, avec des jokers et une pause faciles a comprendre */}
+        {nouveauDojo ? null : (
         <Case>
         <Section i={4} ancre="semaines">
           <View style={{ ...carteBlanche(c.surface, c.border), padding: 16, gap: 14 }}>
@@ -558,8 +550,10 @@ export default function Dojo() {
           </View>
         </Section>
         </Case>
+        )}
 
         {/* Sceaux */}
+        {nouveauDojo ? null : (
         <Case>
         <Section i={5} ancre="sceaux">
           <SectionHead title={traduire("Tes sceaux")} action={traduire("Collection")} onAction={() => go('/dojo/sceaux')} />
@@ -600,8 +594,10 @@ export default function Dojo() {
           </Pressable>
         </Section>
         </Case>
+        )}
 
         {/* Niveaux de pratique par sport */}
+        {nouveauDojo ? null : (
         <Case span={2}>
         <Section i={4}>
           <SectionHead title={traduire("Tes niveaux par sport")} action={traduire("Tout voir")} onAction={() => go('/dojo/ceintures')} />
@@ -632,6 +628,7 @@ export default function Dojo() {
           )}
         </Section>
         </Case>
+        )}
 
         {/* Portes du Dojo */}
         <Case>
