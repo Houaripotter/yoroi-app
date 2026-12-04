@@ -53,7 +53,9 @@ import { DEFAULT_GOALS } from '@/lib/v2/sante/data';
 import { activiteAvecSeances } from '@/lib/v2/accueil/enPlus';
 import { useAccueil } from '@/lib/v2/accueil/useAccueil';
 import { localISO } from '@/lib/v2/accueil/hydration';
-import { Enter, P } from '@/components/yoroi/v2/accueil/kit';
+import { Enter, P, Press } from '@/components/yoroi/v2/accueil/kit';
+import { Ink } from '@/components/yoroi/v2/Ink';
+import { useVisiteEnCours } from '@/components/yoroi/v2/tour/VisiteGuidee';
 import { paperA } from '@/components/yoroi/livePalette';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { SceneHero } from '@/components/yoroi/v2/accueil/Scene';
@@ -143,7 +145,7 @@ export default function Accueil() {
   const saison = useSaison();
   const { width: largeurEcran } = useWindowDimensions();
   // vague 35 : l'accueil se redessine quand tu passes en clair, sombre ou auto
-  useYoroiTheme();
+  const { theme } = useYoroiTheme();
   const { series, raw: pesees } = useWeightData();
   // 1er novembre 2026 : les blocs en plus du grand ecran, caches dans Tes blocs (jamais sur iPhone)
   const { caches: cachesGrand } = useBlocsGrandEcran();
@@ -296,6 +298,13 @@ export default function Accueil() {
   const [eauOuverte, setEauOuverte] = useState(false);
   // 27 octobre 2026 : la page du carrousel de la carte poids (le decor de saison ne va que sur la page 1)
   const [pagePoids, setPagePoids] = useState(0);
+  // 4 décembre 2026 (Lyesse puis Houari : « tu ouvres, tu sais quoi faire », « fais un truc simple ») : sur iPhone,
+  // en haut seulement ta séance du jour, ton poids et ta semaine ; tout le reste derrière « Voir plus »
+  const [voirPlus, setVoirPlus] = useState(false);
+  const visite = useVisiteEnCours();
+  const toutVoir = voirPlus || visite;
+  const tuilesSansProchaine = (b: BlocAccueil) => tuilesDuBloc(b).filter((t) => t.cle !== 'prochaine');
+  const tuileProchaineHaut = blocs.flatMap(tuilesDuBloc).filter((t) => t.cle === 'prochaine');
   const rendreProposition = () => {
     if (proposition === 'B') {
       const ordre: ('jour' | 'entrainement' | 'corps' | 'mois')[] = [];
@@ -306,7 +315,7 @@ export default function Accueil() {
       return (
         <View style={{ gap: 12 }}>
           {ordre.map((k) => {
-            const tuiles = blocs.filter((b) => sectionDuBloc(b) === k).flatMap(tuilesDuBloc);
+            const tuiles = blocs.filter((b) => sectionDuBloc(b) === k).flatMap(tuilesSansProchaine);
             if (!tuiles.length) return null;
             return (
               <View key={k} style={{ gap: 10 }}>
@@ -319,7 +328,7 @@ export default function Accueil() {
       );
     }
     if (proposition === 'C') {
-      const toutes = blocs.flatMap(tuilesDuBloc);
+      const toutes = blocs.flatMap(tuilesSansProchaine);
       const dansTableau = ['recup', 'sommeil', 'eau', 'sante-jour'];
       const entrainement = ['semaine', 'derniere', 'record', 'serie'];
       const corps = ['mensurations'];
@@ -354,7 +363,7 @@ export default function Accueil() {
         </View>
       );
     }
-    return <GrilleAccueil tuiles={blocs.flatMap(tuilesDuBloc)} />;
+    return <GrilleAccueil tuiles={blocs.flatMap(tuilesSansProchaine)} />;
   };
 
   const bottomSpace = insets.bottom + INK_TAB_BAR_SPACE;
@@ -550,20 +559,19 @@ export default function Accueil() {
           {/* 4 décembre 2026 : tout en haut pour un nouveau, la reprise depuis son ancienne app */}
           {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : null}
 
+          {/* 4 décembre 2026 : ta séance du jour d'abord, avec « Commencer la séance » */}
+          {tuileProchaineHaut.length ? (
+            <Enter i={0}>
+              <GrilleAccueil tuiles={tuileProchaineHaut} />
+            </Enter>
+          ) : null}
+
           {/* Ton poids */}
           <Enter i={0}>
             <TourAnchor id="accueil.poids" rayon={28}>
               <CartePoids series={series} targetWeight={data.targetWeight} startWeight={data.startWeight} rankIndex={rankIndex} onPage={setPagePoids} pesee={peseeCarte} avecDecor={!!saison} />
               {/* 18 octobre 2026 v4 : decor de saison pose par dessus la carte (position absolue, aucun calcul touche) : citrouilles ou sapins entre le chiffre et l'anneau, toiles et araignees ou guirlande */}
               {saison && series.length && pagePoids === 0 ? <DecorCarte saison={saison} largeur={largeurCarte} scrollY={scrollY} seuil={hautSceneCarte(insets.top) + hauteurScene + 480} /> : null}
-            </TourAnchor>
-          </Enter>
-
-          {/* vague 37 : tes outils, en un toucher. 27 octobre 2026 : sous Ton poids, comme la maquette */}
-          <Enter i={0}>
-            {/* la rangee defile jusqu'au bord de l'ecran : le cadre va jusqu'au bord, sans les marges de la rangee */}
-            <TourAnchor id="accueil.outils" rayon={22} retrait={{ haut: 2, bas: 12, droite: -16 }}>
-              <RaccourcisDuJour record={record} />
             </TourAnchor>
           </Enter>
 
@@ -581,6 +589,17 @@ export default function Accueil() {
           {/* 26 octobre 2026 : apres la visite guidee, une seule fois, le coach propose ton programme (Oui ou Plus tard) */}
           <PropositionCoach />
 
+
+          {toutVoir ? (
+            <>
+          {/* vague 37 : tes outils, en un toucher. 27 octobre 2026 : sous Ton poids, comme la maquette */}
+          <Enter i={0}>
+            {/* la rangee defile jusqu'au bord de l'ecran : le cadre va jusqu'au bord, sans les marges de la rangee */}
+            <TourAnchor id="accueil.outils" rayon={22} retrait={{ haut: 2, bas: 12, droite: -16 }}>
+              <RaccourcisDuJour record={record} />
+            </TourAnchor>
+          </Enter>
+
           {/* 14 octobre 2026 : relier Apple Sante ou Health Connect, au plus 3 relances (lib/v2/sante/demande.ts) */}
           {/* 18 octobre 2026 : sans donnees, la carte « Importe tes données » passe devant (une seule carte Sante a la fois) */}
           {importSante.visible ? <CarteImportSante controle={importSante} onImporte={sante.reload} /> : <CarteSante sante={sante} />}
@@ -592,6 +611,15 @@ export default function Accueil() {
           <Enter i={2}>
             <PersonnaliserAccueil />
           </Enter>
+              <Press onPress={() => setVoirPlus(false)} accessibilityRole="button" style={{ alignSelf: 'center', minHeight: 44, paddingHorizontal: 18, justifyContent: 'center' }}>
+                <Ink size={14} weight="extraBold" color={theme.colors.accentText}>{traduire('Voir moins')}</Ink>
+              </Press>
+            </>
+          ) : (
+            <Press onPress={() => setVoirPlus(true)} accessibilityRole="button" style={{ alignSelf: 'stretch', minHeight: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.surface, borderWidth: 1, borderColor: theme.colors.divider }}>
+              <Ink size={15} weight="extraBold" color={theme.colors.accentText}>{traduire('Voir plus')}</Ink>
+            </Press>
+          )}
         </View>
       </Animated.ScrollView>
 
