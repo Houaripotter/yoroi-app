@@ -175,8 +175,23 @@ export function equivalents(
   for (const m of perso) {
     if (memeGroupe(groupeConnu(m.muscle) ?? m.muscle, muscle)) ajouter({ nom: m.nom, muscle, famille: 'machine', perso: true, rang: -1 }, 0);
   }
-  for (const f of bibliothequeMuscu()) {
-    if (!memeGroupe(f.muscle, muscle)) continue;
+  // 4 décembre 2026, Houari : un tirage vertical proposé pour remplacer un soulevé de terre roumain de son jour
+  // jambes. Le groupe de la bibliothèque (DOS) range ensemble soulevés de terre et tirages ; quand on connaît les
+  // muscles qui travaillent vraiment (ischios, fessiers...), on ne garde que les exercices qui les travaillent
+  // aussi, pris dans tous les groupes (leg curl, hip thrust), et plus ceux du seul groupe.
+  // sans fiche de muscles (soulevé de terre sumo, rack pull...) : la chaîne arrière, reconnue au nom
+  const CHAINE_ARRIERE = /deadlift|soulev|good ?morning|rack pull|block pull|lombaire|hyperext|pull through/i;
+  const ciblesBase = musclesDeExo(base)?.principaux ?? (CHAINE_ARRIERE.test(base) ? ['Fessiers', 'Ischios', 'Lombaires'] : []);
+  const parMuscles = (f: { nom: string; muscle: string }) => {
+    if (remplacants.includes(f.nom)) return true;
+    const pf = musclesDeExo(f.nom)?.principaux;
+    return !!pf && pf.some((x) => ciblesBase.includes(x));
+  };
+  const parGroupe = (f: { nom: string; muscle: string }) => memeGroupe(f.muscle, muscle);
+  const biblio = bibliothequeMuscu();
+  const filtre = ciblesBase.length && biblio.filter(parMuscles).length >= 3 ? parMuscles : parGroupe;
+  for (const f of biblio) {
+    if (!filtre(f)) continue;
     const meme = !!principal && musclesDeExo(f.nom)?.principaux[0] === principal;
     const r = remplacants.indexOf(f.nom);
     const poids = r >= 0 ? 1 + r / 100 : meme ? 2 : 3;
