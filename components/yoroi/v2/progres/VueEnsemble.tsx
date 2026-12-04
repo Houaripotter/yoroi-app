@@ -72,46 +72,39 @@ type PhotoVignette = { uri: string; date: string; is_blurred?: boolean };
 
 /** 5 décembre 2026 (Houari) : une paire d'exemple, photos créées par IA et toujours marquées comme telles, tant que tu
  *  n'as pas tes deux photos. Jamais présentée comme un vrai résultat. */
-const EXEMPLE_AVANT: ImageSourcePropType = require('@/assets/avatars/app/exemples/avant_exemple.webp');
-const EXEMPLE_APRES: ImageSourcePropType = require('@/assets/avatars/app/exemples/apres_exemple.webp');
+const EXEMPLES: Record<'face' | 'dos', [ImageSourcePropType, ImageSourcePropType]> = {
+  face: [require('@/assets/avatars/app/exemples/avant_face.webp'), require('@/assets/avatars/app/exemples/apres_face.webp')],
+  dos: [require('@/assets/avatars/app/exemples/avant_exemple.webp'), require('@/assets/avatars/app/exemples/apres_exemple.webp')],
+};
 
-/** La paire d'exemple, avec le bandeau « Exemple, image créée par IA » */
-export function ExempleAvantApres({ hauteur = 64 }: { hauteur?: number }) {
-  const { c } = useCouleurs();
+/** La paire d'exemple, de face ou de dos (un toucher sur « De dos » ou « De face » change), avec la mention
+ *  « Exemple, image créée par IA » toujours visible */
+export function ExempleAvantApres({ hauteur = 64, bascule = false }: { hauteur?: number; bascule?: boolean }) {
+  const { c, bleu } = useCouleurs();
+  const [vue, setVue] = React.useState<'face' | 'dos'>('face');
+  const [avant, apres] = EXEMPLES[vue];
   const v = (src: ImageSourcePropType, libelle: string) => (
     <View style={{ flex: 1, height: hauteur, borderRadius: 12, overflow: 'hidden', backgroundColor: c.fillSubtle }}>
       <Image source={src} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityIgnoresInvertColors />
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 2, backgroundColor: 'rgba(0,0,0,0.4)', alignItems: 'center' }}>
-        <Ink size={10} weight="black" color="#FFFFFF">{libelle}</Ink>
+        <Ink size={hauteur > 100 ? 12 : 10} weight="black" color="#FFFFFF">{libelle}</Ink>
       </View>
     </View>
   );
   return (
-    <View style={{ gap: 4 }} accessible accessibilityLabel={traduire('Exemple d’avant et après, images créées par IA')}>
-      <View style={{ flexDirection: 'row', gap: 6 }}>
-        {v(EXEMPLE_AVANT, traduire('Avant'))}
-        {v(EXEMPLE_APRES, traduire('3 mois après'))}
+    <View style={{ gap: 6 }}>
+      <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={traduire('Exemple d’avant et après, images créées par IA')}>
+        {v(avant, traduire('Avant'))}
+        {v(apres, traduire('6 mois après'))}
       </View>
-      <Ink size={10.5} weight="bold" color={c.textMuted} style={{ textAlign: 'center' }}>{traduire('Exemple, image créée par IA')}</Ink>
-    </View>
-  );
-}
-
-/** Les deux vignettes avant et après, à la place du sticker, dès que tu as deux photos */
-function VignettesAvantApres({ paire }: { paire: { avant: PhotoVignette; apres: PhotoVignette } }) {
-  const { c } = useCouleurs();
-  const v = (ph: PhotoVignette, libelle: string) => (
-    <View style={{ flex: 1, height: 64, borderRadius: 12, overflow: 'hidden', backgroundColor: c.fillSubtle }}>
-      <Image source={{ uri: ph.uri }} style={{ width: '100%', height: '100%' }} resizeMode="cover" blurRadius={ph.is_blurred ? 18 : 0} accessibilityIgnoresInvertColors />
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 2, backgroundColor: 'rgba(0,0,0,0.35)', alignItems: 'center' }}>
-        <Ink size={10} weight="black" color="#FFFFFF">{libelle}</Ink>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+        <Ink size={10.5} weight="bold" color={c.textMuted}>{traduire('Exemple, image créée par IA')}</Ink>
+        {bascule ? (
+          <Pressable onPress={() => { tapLight(); setVue((x) => (x === 'face' ? 'dos' : 'face')); }} accessibilityRole="button" hitSlop={8} style={{ minHeight: 32, justifyContent: 'center' }}>
+            <Ink size={12} weight="extraBold" color={bleu}>{vue === 'face' ? traduire('Voir de dos') : traduire('Voir de face')}</Ink>
+          </Pressable>
+        ) : null}
       </View>
-    </View>
-  );
-  return (
-    <View style={{ flexDirection: 'row', gap: 6 }}>
-      {v(paire.avant, traduire('Avant'))}
-      {v(paire.apres, traduire('Après'))}
     </View>
   );
 }
@@ -197,7 +190,7 @@ export function ProgresNouveau({ pesees, seances, photos }: { pesees: number; se
           titre={traduire('Ta photo de départ')}
           texte={traduire('Une photo aujourd’hui, une autre dans un mois. C’est là que tu vois le vrai changement.')}
           bouton={traduire('Prendre ma photo')}
-          visuel={<ExempleAvantApres hauteur={190} />}
+          visuel={<ExempleAvantApres hauteur={200} bascule />}
           onPress={() => router.push('/photos' as never)}
         />
       ) : null}
