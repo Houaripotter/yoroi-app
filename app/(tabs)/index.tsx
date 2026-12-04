@@ -540,6 +540,23 @@ export default function Accueil() {
         </View>
 
         <View style={{ paddingHorizontal: 16, gap: 12, marginTop: ENTETE_PASTEL.ecart }}>
+          {/* 4 décembre 2026 au soir (Houari) : la scène reste en haut de l'accueil */}
+          {/* la scene dans une carte arrondie ; les vols de saison restent dans la carte */}
+          {/* 28 octobre 2026 : chaque ancre de la visite dit la forme de son element (rayon de la carte) */}
+          <TourAnchor id="accueil.scene" rayon={SCENE_CARTE.rayon}>
+            <SceneHero
+              carte
+              largeur={largeurCarte}
+              top={insets.top}
+              scene={espace.scene}
+              name={data.name}
+              personnage={espace.personnage}
+              rankIndex={rankIndex}
+              photo={espace.identite === 'photo' ? data.photo : null}
+              decor={saison ? <DecorScene saison={saison} largeur={largeurCarte} hauteur={hauteurScene} haut={HAUT_VOL_CARTE} scrollY={scrollY} dansCarte /> : null}
+            />
+          </TourAnchor>
+
           {/* 4 décembre 2026 : tout en haut pour un nouveau, la reprise depuis son ancienne app */}
           {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : null}
 
@@ -576,23 +593,6 @@ export default function Accueil() {
 
           {toutVoir ? (
             <>
-          {/* 4 décembre 2026 : la scène de ton personnage passe dans « Voir plus » (en grand dans le Dojo) */}
-          {/* la scene dans une carte arrondie ; les vols de saison restent dans la carte */}
-          {/* 28 octobre 2026 : chaque ancre de la visite dit la forme de son element (rayon de la carte) */}
-          <TourAnchor id="accueil.scene" rayon={SCENE_CARTE.rayon}>
-            <SceneHero
-              carte
-              largeur={largeurCarte}
-              top={insets.top}
-              scene={espace.scene}
-              name={data.name}
-              personnage={espace.personnage}
-              rankIndex={rankIndex}
-              photo={espace.identite === 'photo' ? data.photo : null}
-              decor={saison ? <DecorScene saison={saison} largeur={largeurCarte} hauteur={hauteurScene} haut={HAUT_VOL_CARTE} scrollY={scrollY} dansCarte /> : null}
-            />
-          </TourAnchor>
-
           {/* vague 37 : tes outils, en un toucher. 27 octobre 2026 : sous Ton poids, comme la maquette */}
           <Enter i={0}>
             {/* la rangee defile jusqu'au bord de l'ecran : le cadre va jusqu'au bord, sans les marges de la rangee */}
