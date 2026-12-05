@@ -50,6 +50,8 @@ import type { ChoixRappels } from '@/lib/v2/notifications/discipline';
 import { appliquerChoixRappels } from '@/lib/v2/notifications/rappels';
 import { LANG, traduire, traduirePluriel, LOCALE } from '@/lib/i18n/tr';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { sansMarquage } from '@/lib/v2/texte/segmentsColores';
+import { fmtNum } from '@/lib/v2/seance/format';
 
 const NB = ' ';
 /** Hors français : une heure pile au format de la langue (« 6 PM », « 18 Uhr ») */
@@ -449,6 +451,22 @@ export default function TesNotifications() {
       >
         <TimeField label={traduire("Heure du rappel")} value={settings.training.time} onChange={(v) => patch('training', { time: v })} />
         <DaysPicker value={trainDays} onChange={(d) => patch('training', { days: d })} />
+      </NotifCard>
+
+      {/* 5 décembre 2026 : le rappel du coach (lib/v2/notifications/rappelCoach.ts) : au plus un par jour, à ton heure
+          habituelle, un jour prévu par ton programme, seulement si la séance n'est pas faite. Ce jour là, il remplace
+          le rappel d'entraînement classique (jamais deux rappels de séance le même jour) */}
+      <NotifCard
+        index={idx++}
+        icon="trophy"
+        title={traduire('Rappel de séance du coach')}
+        pitch={traduire('Ta séance du jour et ton objectif, une fois par jour au plus')}
+        summary={traduire('À ton heure habituelle, les jours de ton programme')}
+        on={!!settings.rappelCoach?.enabled}
+        onToggle={(v) => patch('rappelCoach', { enabled: v })}
+        preview={{ title: traduire('Aujourd’hui : {0}', traduire('Haut du corps')), body: sansMarquage(traduire('Objectif : **{0}** sur **{1}**.', traduire('{0} kg', fmtNum(22.5, 1)), traduire('Développé couché'))), when: traduire('À ton heure habituelle') }}
+      >
+        <Ink size={12} color={c.textMuted}>{traduire('Il part seulement si ton programme prévoit une séance ce jour là et qu’elle n’est pas encore notée. YOROI apprend ton heure habituelle après 3 séances notées avec leur heure.')}</Ink>
       </NotifCard>
 
       {/* 30 octobre 2026 : chaque muscle 2 fois par semaine (lib/v2/frequence/deuxFois.ts). Allumé par défaut seulement

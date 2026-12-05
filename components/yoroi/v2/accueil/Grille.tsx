@@ -78,7 +78,10 @@ import { estExoCardio } from '@/lib/v2/programmes/briques';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { conseilProchaineSeance, phraseCoachAccueil } from '@/lib/v2/coach/coachPartout';
+import { briefDuJour, seancesRestantes } from '@/lib/v2/coach/assistant';
+import { joursPrevus } from '@/lib/v2/programmes/prochainesSeances';
 import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
+import { sansMarquage } from '@/lib/v2/texte/segmentsColores';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 
@@ -379,6 +382,21 @@ function ProchaineDuProgramme({ v, d, trainings }: { v: NonNullable<ProgrammeAcc
   const texte = sombre ? P.paper : P.ink;
   const doux2 = sombre ? 'rgba(255,255,255,0.65)' : P.ink2;
   const joursAvant = Math.max(1, Math.round((Date.parse(`${v.jp.date}T12:00:00`) - Date.parse(`${localISO()}T12:00:00`)) / 86400000));
+  // 5 décembre 2026 (assistant du coach) : le jour de la séance, un brief de 3 lignes au plus remplace le nom, la
+  // durée et la ligne « Coach » : la séance et sa durée, l'objectif du coach, où tu en es dans ta semaine
+  // (lib/v2/coach/assistant.ts). Les autres jours, la ligne « Coach » reste comme avant.
+  const restantes = useMemo(() => {
+    try {
+      return seancesRestantes(joursPrevus(d.actif, d.p, 1, new Date(), d.trainings, 0));
+    } catch {
+      return 0;
+    }
+  }, [d]);
+  const brief = useMemo(
+    () => (rel === 'aujourdhui' ? briefDuJour({ nom, minutes: v.minutes, conseil: coach, nomExo: (n) => sansTiret(traduire(nomFr(n))), unite, restantes }) : null),
+    [rel, nom, v.minutes, coach, unite, restantes],
+  );
+  const detailBrief = exos.length ? traduirePluriel(exos.length, exos.length > 1, '{0} exercice', '{0} exercices', exos.length) : v.resume ?? '';
   return (
     <View accessible={false} style={{ flex: 1, borderRadius: 28, backgroundColor: fond, padding: 20, gap: 14, shadowColor: '#1B2A44', shadowOpacity: 0.06, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 2 }}>
       {/* 5 décembre 2026 soir (Houari : « il faut voir le J-2, plus gros », « plein les yeux mais intuitif ») :
@@ -401,6 +419,18 @@ function ProchaineDuProgramme({ v, d, trainings }: { v: NonNullable<ProgrammeAcc
           </Ink>
         </View>
       </View>
+      {brief ? (
+        <View style={{ gap: 6 }} accessibilityRole="header" accessible accessibilityLabel={brief.map(sansMarquage).join(' ')}>
+          <TexteColore texte={brief[0]} taille={20} couleur={texte} couleurForte={t.texte} graisse="extraBold" lignes={2} />
+          {brief.slice(1).map((l, k) => (
+            <View key={k} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              {k === 0 && coach ? <StickerSinon nom="coach" taille={24} /> : null}
+              <TexteColore texte={l} taille={14} couleur={doux2} couleurForte={t.texte} lignes={2} style={{ flex: 1 }} />
+            </View>
+          ))}
+          {detailBrief ? <Ink size={12.5} weight="bold" color={doux2} numberOfLines={1}>{sansTiret(detailBrief)}</Ink> : null}
+        </View>
+      ) : (
       <View style={{ gap: 4 }}>
         <Ink size={24} weight="black" tight color={texte} numberOfLines={2} accessibilityRole="header">{nom}</Ink>
         {detail ? <Ink size={13} weight="bold" color={doux2} numberOfLines={1}>{sansTiret(detail)}</Ink> : null}
@@ -411,6 +441,7 @@ function ProchaineDuProgramme({ v, d, trainings }: { v: NonNullable<ProgrammeAcc
           </View>
         ) : null}
       </View>
+      )}
       {exos.length ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}>
           {exos.map((e, k) => (

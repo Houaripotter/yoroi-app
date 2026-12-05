@@ -61,6 +61,7 @@ import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { SceneHero } from '@/components/yoroi/v2/accueil/Scene';
 import { EnTeteAccueil } from '@/components/yoroi/v2/accueil/EnTeteAccueil';
 import { CarteSemaine } from '@/components/yoroi/v2/accueil/CarteSemaine';
+import { MotivationAccueil } from '@/components/yoroi/v2/accueil/MotivationAccueil';
 import { ENTETE_PASTEL, HAUT_VOL_CARTE, hauteurSceneCarte, hautSceneCarte, SCENE_CARTE } from '@/lib/v2/saisons/geometrie';
 import { CartePoids } from '@/components/yoroi/v2/accueil/CartePoids';
 import { RaccourcisDuJour } from '@/components/yoroi/v2/accueil/Raccourcis';
@@ -250,6 +251,9 @@ export default function Accueil() {
   // 17 octobre nuit : tes 8 dernieres semaines pour la rangee de la tuile Regularite
   const recentes = useMemo(() => (progresVisible ? semainesRecentes(data.trainings, goal, jour, 8) : []), [progresVisible, data.trainings, goal, jour]);
   const peseePrevue = usePeseePrevue(series.length ? series[series.length - 1].date : null);
+  // 5 décembre 2026 (assistant du coach) : ton dernier poids et ton objectif, pour la phrase du moment (palier proche)
+  const dernierPoids = series.length ? series[series.length - 1].value : null;
+  const poidsMotivation = useMemo(() => (dernierPoids && data.targetWeight ? { actuel: dernierPoids, objectif: data.targetWeight } : null), [dernierPoids, data.targetWeight]);
   // le bloc « Ta prochaine pesée » decoche dans Personnaliser : la pastille de la carte Ton poids disparait aussi
   const peseeCarte = blocs.includes('pesee') ? peseePrevue : undefined;
   // la pastille de pesee de la carte Ton poids remonte quand aucun decor de saison n'est pose au dessus d'elle :
@@ -597,6 +601,9 @@ export default function Accueil() {
               <GrilleAccueil tuiles={tuileProchaineHaut} />
             </Enter>
           ) : null}
+
+          {/* 5 décembre 2026 (assistant du coach) : une phrase du moment, tirée de tes vrais chiffres, rien sinon */}
+          <MotivationAccueil trainings={data.trainings} goal={goal} poids={poidsMotivation} />
 
           {/* 27 octobre 2026 : Ta semaine, les 7 jours en double anneau (exercice et pas) */}
           {semaineVisible ? (

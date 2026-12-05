@@ -106,6 +106,13 @@ export interface NotificationSettings {
   deuxFois?: {
     enabled: boolean;
   };
+  /**
+   * 5 décembre 2026 : « Rappel de séance du coach » (lib/v2/notifications/rappelCoach.ts). Au plus un par jour, à ton
+   * heure habituelle, un jour prévu par ton programme, si la séance n'est pas faite. Absent : éteint.
+   */
+  rappelCoach?: {
+    enabled: boolean;
+  };
 }
 
 // ============================================
@@ -263,7 +270,7 @@ const DAY_NAMES = [traduire('dimanche'), traduire('lundi'), traduire('mardi'), t
 /** Types (data.type) des notifications programmees par ce service */
 const OWN_TYPES = new Set([
   'training', 'programme_du_jour', 'hydration', 'weighing', 'streak', 'sleep',
-  'social_card_weekly', 'social_card_monthly', 'briefing', 'smart_check', 'deux_fois',
+  'social_card_weekly', 'social_card_monthly', 'briefing', 'smart_check', 'deux_fois', 'rappel_coach',
 ]);
 
 /** Type des rappels programmes par scheduleNotifications (ancien ecran ReminderSettings) */
@@ -479,6 +486,8 @@ class NotificationService {
     if (this.settings.smartReminders?.enabled) {
       await this.scheduleSmartRemindersCheck();
     }
+    // 5 décembre 2026 : le rappel du coach, après les rappels de séance (il retire le rappel classique de son jour)
+    await this.planifierRappelCoach();
 
     logger.info('Notifications programmées');
   }
@@ -543,6 +552,16 @@ class NotificationService {
     }
   }
 
+  /** Rappel de séance du coach (lib/v2/notifications/rappelCoachApp.ts) : un seul, ou aucun. Ne jette jamais. */
+  private async planifierRappelCoach(): Promise<void> {
+    try {
+      const { planifierRappelCoach } = await import('@/lib/v2/notifications/rappelCoachApp');
+      await planifierRappelCoach(this.settings);
+    } catch (e) {
+      logger.warn('[NotificationService] rappel du coach non reprogramme', e);
+    }
+  }
+
   /** Reprogramme seulement les rappels de seance (jamais les autres), sans rien demander. Ne jette jamais. */
   async replanifierSeances(): Promise<void> {
     if (Platform.OS === 'web') return;
@@ -564,6 +583,8 @@ class NotificationService {
     } catch (e) {
       logger.warn('[NotificationService] rappel 2 fois par muscle non reprogramme', e);
     }
+    // 5 décembre 2026 : le rappel du coach suit tes séances, toujours après les rappels de séance
+    await this.planifierRappelCoach();
   }
 
   /**
