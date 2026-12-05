@@ -147,6 +147,81 @@ export const NOMS_HEVY: Record<string, string> = {
   'ab wheel': 'Roulette Abdos (Abs Wheel)',
   'farmers walk': 'Farmer Walk',
   'dead hang': 'Dead Hang',
+  // 5 decembre 2026 : le carnet Hevy en francais d'un collegue de Houari (45 noms, __tests__/unit/catalogueHevyCollegue.test.ts).
+  // Les noms anglais a cote sont ceux de Hevy et Strong pour le meme exercice ; ceux de FitNotes quand le sens est sans doute.
+  // pectoraux
+  'pompes': 'Pompes (Poids du corps)',
+  'pompes en pic': 'Pike Push-ups',
+  'pike pushup': 'Pike Push-ups',
+  'pike push up': 'Pike Push-ups',
+  'developpe couche machine smith': 'Développé Couché (Smith)',
+  'bench press smith machine': 'Développé Couché (Smith)',
+  'smith machine bench press': 'Développé Couché (Smith)',
+  'developpe couche decline machine': 'Développé Décliné (Machine)',
+  'decline bench press machine': 'Développé Décliné (Machine)',
+  'decline chest press machine': 'Développé Décliné (Machine)',
+  // dos
+  'tractions': 'Tractions (Pronation)',
+  'tractions scapulaires': 'Tractions Scapulaires',
+  'scapular pull ups': 'Tractions Scapulaires',
+  'scapular pull up': 'Tractions Scapulaires',
+  'tirage poitrine poulie': 'Tirage Poitrine (Lat Pulldown)',
+  // une machine a charger a bras separes : jamais le tirage a la poulie (le collegue fait les deux dans la meme seance)
+  'tirage haut machine convergente': 'Tirage Vertical (Machine Convergente)',
+  'tirage vertical machine convergente': 'Tirage Vertical (Machine Convergente)',
+  'rowing poulie assis prise large': 'Tirage Horizontal (Seated Row)',
+  'seated cable row bar wide grip': 'Tirage Horizontal (Seated Row)',
+  'seated cable row bar grip': 'Tirage Horizontal (Seated Row)',
+  'rowing assis machine': 'Low Row Machine',
+  'extension dos hyperextension': 'Hyperextensions',
+  // epaules
+  'oiseau machine': 'Oiseau Machine (Reverse Pec Deck)',
+  'developpe epaules haltere': 'Développé Haltères Assis',
+  'presse epaules haltere': 'Développé Haltères Assis',
+  'shrug machine smith': 'Shrugs (Smith)',
+  'shrug smith machine': 'Shrugs (Smith)',
+  'smith machine shrug': 'Shrugs (Smith)',
+  // bras
+  'curl biceps barre ez': 'Curl Barre EZ',
+  'curl pupitre barre': 'Curl Larry Scott (Pupitre)',
+  'curl pupitre machine': 'Curl Larry Scott (Pupitre)',
+  'preacher curl machine': 'Curl Larry Scott (Pupitre)',
+  'preacher curl dumbbell': 'Curl Larry Scott (Pupitre)',
+  // « Triceps Extension (Barbell) » de Hevy : la barre au-dessus de la tete (la poussee a la poulie s'appelle Triceps Pushdown)
+  'extension triceps barre': 'French Press',
+  'triceps extension barbell': 'French Press',
+  // jambes
+  'squat poids du corps': 'Air Squat',
+  'squat bodyweight': 'Air Squat',
+  'bodyweight squat': 'Air Squat',
+  'squat avant': 'Front Squat',
+  'front squat barbell': 'Front Squat',
+  'squat machine smith': 'Smith Machine Squat',
+  'smith machine squat': 'Smith Machine Squat',
+  'extension jambes': 'Leg Extension',
+  'extension jambes machine': 'Leg Extension',
+  'presse a cuisses horizontale': 'Presse à Cuisses',
+  'hack squat': 'Hack Squat',
+  'fentes marchees haltere': 'Fentes Marchées',
+  'fentes marchees halteres': 'Fentes Marchées',
+  'fente marchee halteres': 'Fentes Marchées',
+  'fente marchee haltere': 'Fentes Marchées',
+  'walking lunge': 'Fentes Marchées',
+  'souleve de terre roumain machine smith': 'Soulevé de Terre Roumain (Smith)',
+  'romanian deadlift smith machine': 'Soulevé de Terre Roumain (Smith)',
+  'smith machine romanian deadlift': 'Soulevé de Terre Roumain (Smith)',
+  // la barre sur le bassin, dos sur le banc ou au sol : la charge compte, c'est le hip thrust a la barre
+  'releve de bassin barre': 'Hip Thrust Barre',
+  'box jump': 'Box Jumps',
+  'box jump lateral': 'Box Jump Latéral',
+  'lateral box jump': 'Box Jump Latéral',
+  'presse mollets machine': 'Mollets à la Presse',
+  // « Calf Extension (Machine) » : la meme machine que la presse a mollets chez le collegue (32 kg, jamais les deux le meme jour)
+  'extension mollets machine': 'Mollets à la Presse',
+  'calf extension machine': 'Mollets à la Presse',
+  // abdos
+  'crunch decline': 'Decline Crunch',
+  'decline crunch': 'Decline Crunch',
 };
 
 /** Le nom de la bibliotheque pour ce nom de Hevy, sinon null (le vocabulaire des salles prend le relais) */

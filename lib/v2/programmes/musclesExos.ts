@@ -477,6 +477,13 @@ export const MUSCLES_EXOS: Record<string, MusclesExo> = {
   // Cou
   'Cou Isométrique (4 directions)': m([COU], [TRAP]),
   'Cou Élastique (4 directions)': m([COU], [TRAP]),
+  // 5 décembre 2026 (reprise Hevy d'un collègue de Houari)
+  'Soulevé de Terre Roumain (Smith)': m([ISCH, FESS], [LOMB, GRIP]),
+  'Développé Décliné (Machine)': m([PEC], [TRI, EP_AV]),
+  'Tractions Scapulaires': m([TRAP, DORS], [MIL_DOS, GRIP]),
+  'Tirage Vertical (Machine Convergente)': m([DORS], [BIC, MIL_DOS]),
+  'Box Jump Latéral': m([QUAD, FESS], [MOLL, MOY_FESS]),
+  'Air Squat': m([QUAD, FESS], [ADD, GAINAGE]),
 };
 
 export function musclesDeExo(nom: string): MusclesExo | undefined {

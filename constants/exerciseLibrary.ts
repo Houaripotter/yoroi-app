@@ -703,6 +703,8 @@ export const EXERCISE_LIBRARY: ExerciseDefinition[] = [
   // ═══════════════════════════════════════════════════════════════
   { name: 'Kettlebell Swings', category: 'crossfit', muscle: 'CHAÎNE POST.', unit: 'reps' },
   { name: 'Box Jumps', category: 'crossfit', muscle: 'EXPLOSIVITÉ', unit: 'reps' },
+  // 5 décembre 2026 (reprise Hevy) : saut latéral sur la box
+  { name: 'Box Jump Latéral', category: 'crossfit', muscle: 'EXPLOSIVITÉ', unit: 'reps' },
   // 29 novembre 2026 (coach) : les lancers de médecine-ball, la puissance du haut du corps et de la rotation
   { name: 'Medicine Ball Chest Pass', category: 'crossfit', muscle: 'EXPLOSIVITÉ', unit: 'reps' },
   { name: 'Medicine Ball Rotational Throw', category: 'crossfit', muscle: 'EXPLOSIVITÉ', unit: 'reps' },
@@ -889,6 +891,11 @@ export const EXERCISE_LIBRARY: ExerciseDefinition[] = [
   { name: 'Shrugs (Smith)', category: 'musculation', muscle: 'ÉPAULES', unit: 'reps' },
   { name: 'Développé Serré (Smith)', category: 'musculation', muscle: 'TRICEPS', unit: 'reps' },
   { name: 'Tirage Menton (Smith)', category: 'musculation', muscle: 'ÉPAULES', unit: 'reps' },
+  // 5 décembre 2026 (reprise Hevy d'un collègue de Houari) : quatre exercices de son carnet qui manquaient
+  { name: 'Soulevé de Terre Roumain (Smith)', category: 'musculation', muscle: 'ISCHIOS', unit: 'reps' },
+  { name: 'Développé Décliné (Machine)', category: 'musculation', muscle: 'PECTORAUX', unit: 'reps' },
+  { name: 'Tractions Scapulaires', category: 'musculation', muscle: 'DOS', unit: 'reps' },
+  { name: 'Tirage Vertical (Machine Convergente)', category: 'musculation', muscle: 'DOS', unit: 'reps' },
   // 30 novembre 2026 (coach) : échauffement, puissance, combat et mobilité, choisis par le coach (lot 2 Gym Visual)
   { name: 'Arm Circles', category: 'stretching', muscle: 'MOBILITÉ', unit: 'time' },
   { name: 'Band Pull Apart', category: 'musculation', muscle: 'ÉPAULES', unit: 'reps' },

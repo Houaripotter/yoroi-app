@@ -237,6 +237,12 @@ const FICHES: Record<string, Fiche> = {
   'Wrist Roller': { besoin: [['accessoires']], remplacants: ['Extension Poignets'] },
   // CHAÎNE POSTÉRIEURE
   'Kettlebell Swings': { besoin: [['kettlebell']], remplacants: ['Romanian Deadlift (Haltères)', 'Hip Thrust (Poids Corps)'] },
+  // 5 décembre 2026 (reprise Hevy d'un collègue de Houari) : haut du corps remplacé par le haut, bas par le bas
+  'Soulevé de Terre Roumain (Smith)': { besoin: [['machines']], remplacants: ['Deadlift Roumain', 'Romanian Deadlift (Haltères)', 'Glute Bridge'] },
+  'Développé Décliné (Machine)': { besoin: [['machines']], remplacants: ['Développé Décliné (Haltères)', 'Développé Décliné (Barre)', 'Dips (Focus Pectoraux)', 'Pompes (Poids du corps)'] },
+  'Tractions Scapulaires': { besoin: [['traction']], remplacants: ['Straight Arm Pulldown', 'Band Pull Apart'] },
+  'Tirage Vertical (Machine Convergente)': { besoin: [['machines']], remplacants: ['Tirage Poitrine (Lat Pulldown)', 'Tractions (Pronation)', 'Inverted Row'] },
+  'Box Jump Latéral': { besoin: RIEN, remplacants: [] },
 };
 
 export const nomsAvecFiche = (): string[] => Object.keys(FICHES);
