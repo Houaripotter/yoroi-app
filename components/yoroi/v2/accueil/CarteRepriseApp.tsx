@@ -78,12 +78,13 @@ export function CarteRepriseApp({ controle, fine }: { controle: Controle; fine?:
   return (
     <CarteInvitation
       icone={TRAITS.echange}
+      sticker="carnet"
       titre={traduire('Tu viens d’une autre app ?')}
       texte={traduire('On reprend tout pour toi. Tu continues là où tu t’étais arrêté.')}
       cases={[
-        { icone: TRAITS.halteres, libelle: traduire('Tes séances') },
-        { icone: TRAITS.coupe, libelle: traduire('Tes records') },
-        { icone: TRAITS.calendrier, libelle: traduire('Ta routine') },
+        { icone: TRAITS.halteres, sticker: 'musculation', libelle: traduire('Tes séances') },
+        { icone: TRAITS.coupe, sticker: 'trophee', libelle: traduire('Tes records') },
+        { icone: TRAITS.calendrier, sticker: 'calendrier', libelle: traduire('Ta routine') },
       ]}
       info={{ texte: traduire('Hevy, Strong, FitNotes ou un autre fichier. 2 minutes, ton fichier reste sur ton téléphone.') }}
       bouton={{ libelle: traduire('Ramener mes séances'), onPress: ouvrir }}

@@ -5,11 +5,10 @@
  * Montée sur l'accueil (app/(tabs)/index.tsx), sous la carte Poids.
  */
 import React, { useCallback, useEffect, useState } from 'react';
-import { View } from 'react-native';
 import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { tap } from '@/components/yoroi/v2/accueil/kit';
-import { BoutonIllustre, CarteIllustree } from '@/components/yoroi/v2/programmes/Habillage';
+import { CarteInvitation, TRAITS } from '@/components/yoroi/v2/accueil/CarteInvitation';
 import { useVisiteEnCours } from '@/components/yoroi/v2/tour/VisiteGuidee';
 import { isVisiteDone } from '@/components/yoroi/v2/tour/keys';
 import { lireDepart } from '@/lib/v2/programmes/depart';
@@ -65,23 +64,18 @@ export function PropositionCoach() {
     void repondreProposition('plus_tard');
   };
 
+  // 5 décembre 2026 (Houari : « c'est moche ») : la même carte blanche que les autres invitations de l'accueil
   return (
     <Animated.View entering={FadeInDown.duration(380)} exiting={FadeOut.duration(180)}>
-      <CarteIllustree
-        surtitre={traduire('Quand tu veux')}
+      <CarteInvitation
+        icone={TRAITS.calendrier}
+        sticker="coach"
         titre={traduire('Ton coach peut te préparer un programme')}
         texte={traduire('Il reprend tes objectifs, tes jours et tes sports. Sinon, il t’attend dans tes outils, en haut de l’accueil.')}
-        style={{ minHeight: 0 }}
-      >
-        <View style={{ flexDirection: 'row', gap: 10, marginTop: 4 }}>
-          <View style={{ flex: 1 }}>
-            <BoutonIllustre label={traduire('Oui')} icone="list" onPress={oui} accessibilityLabel={traduire('Oui, préparer mon programme avec le coach')} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <BoutonIllustre label={traduire('Plus tard')} discret onPress={plusTard} />
-          </View>
-        </View>
-      </CarteIllustree>
+        cases={[]}
+        bouton={{ libelle: traduire('Préparer mon programme'), onPress: oui }}
+        plusTard={plusTard}
+      />
     </Animated.View>
   );
 }

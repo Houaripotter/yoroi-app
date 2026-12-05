@@ -169,12 +169,13 @@ export function BackupNotice({ fine }: { fine?: boolean } = {}) {
     return (
       <CarteInvitation
         icone={TRAITS.nuage}
+        sticker="nuage_ok"
         titre={traduire('Tes données vivent ici')}
         texte={traduire('YOROI marche à 100 % hors ligne, sans compte ni serveur. Si tu changes de téléphone, seule ta copie te rend tout.')}
         cases={[
-          { icone: TRAITS.cadenas, libelle: Platform.OS === 'ios' ? traduire('Dans ton iCloud') : traduire('Dans ton Drive') },
-          { icone: TRAITS.halteres, libelle: traduire('Séances et pesées') },
-          { icone: TRAITS.boucle, libelle: traduire('Se refait seule') },
+          { icone: TRAITS.cadenas, sticker: 'cadenas', libelle: Platform.OS === 'ios' ? traduire('Dans ton iCloud') : traduire('Dans ton Drive') },
+          { icone: TRAITS.halteres, sticker: 'donnees', libelle: traduire('Séances et pesées') },
+          { icone: TRAITS.boucle, sticker: 'refresh', libelle: traduire('Se refait seule') },
         ]}
         info={{ texte: titre, alerte: true }}
         bouton={{ libelle: t.bouton, onPress: auto ? activer : copier, occupe: busy }}

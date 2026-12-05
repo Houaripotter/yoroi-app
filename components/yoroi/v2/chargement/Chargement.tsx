@@ -140,7 +140,9 @@ export function EcranChargement({ message }: { message?: string }) {
         {/* le prolongement flou de la scene, etire sur tout l'ecran (le flou cache l'etirement) */}
         <Image source={nuit ? FOND_NUIT : FOND_JOUR} style={StyleSheet.absoluteFill} resizeMode="stretch" fadeDuration={0} accessibilityIgnoresInvertColors />
         {/* la scene entiere, en largeur pleine, bords fondus dans le fond */}
-        <Image source={nuit ? SCENE_NUIT : SCENE_JOUR} style={{ position: 'absolute', left: 0, top: sceneTop, width: W, height: sceneH }} resizeMode="stretch" fadeDuration={0} accessibilityIgnoresInvertColors />
+        {/* 5 décembre 2026 (Houari : « un truc bleu tout en bas ») : la scène descend jusqu'au bas de l'écran ; elle
+            garde ses proportions (cover, les côtés sont un peu rognés) et son bord fondu du bas passe sous l'écran */}
+        <Image source={nuit ? SCENE_NUIT : SCENE_JOUR} style={{ position: 'absolute', left: 0, top: sceneTop, width: W, height: Math.max(sceneH, H - sceneTop + 24) }} resizeMode="cover" fadeDuration={0} accessibilityIgnoresInvertColors />
       </Animated.View>
       {/* une ombre ronde et douce sous le nom YOROI : lisible sur le ciel, sans bande sur l'ecran */}
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, fondStyle]}>

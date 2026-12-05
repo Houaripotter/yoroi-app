@@ -20,6 +20,7 @@
  * (getWeeklyPlan, comme « À venir »), useMeasuresData (tour de taille), conseilDuJour. Aucun chiffre invente.
  * La grille se recompose sans trou quand un bloc est cache ou vide (lib/v2/accueil/grille.ts).
  */
+import { PremiereSeance } from '@/components/yoroi/v2/seances/HautSeances';
 import React, { useCallback, useMemo, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { DeviceEventEmitter, Image, Modal, Pressable, View } from 'react-native';
@@ -340,44 +341,9 @@ const sansLettre = (nom: string, lettre: 'A' | 'B' | null) => (lettre ? nom.repl
  * n'est pas un element pour VoiceOver (accessible={false}) : ses deux boutons restent chacun lisibles et touchables.
  */
 /** « Où tu t'entraînes ? » : la première séance d'un nouveau, en un toucher (4 décembre 2026) */
-function ChoixLieu({ onPlanning }: { onPlanning: () => void }) {
-  const router = useRouter();
-  const t = teinte('seances');
-  const choisir = async (lieu: 'salle' | 'maison' | 'halteres') => {
-    try {
-      if ((await chargerMateriel()) === null) await enregistrerMateriel(materielDuLieu(lieu));
-    } catch {
-      /* le matériel se règle aussi dans Programmes, rien de bloquant */
-    }
-    router.push({ pathname: '/programmes' as any, params: { lieu } });
-  };
-  const choix: { lieu: 'salle' | 'maison' | 'halteres'; libelle: string }[] = [
-    { lieu: 'salle', libelle: traduire('À la salle') },
-    { lieu: 'maison', libelle: traduire('À la maison, sans matériel') },
-    { lieu: 'halteres', libelle: traduire('Avec des haltères') },
-  ];
-  return (
-    <Cadre domaine="seances" a11y={traduire('Ta première séance : où tu t’entraînes ?')}>
-      <Entete domaine="seances" icone="play" titre={traduire('Ta première séance')} />
-      <Ink size={22} weight="black" tight>{traduire('Où tu t’entraînes ?')}</Ink>
-      <View style={{ gap: 8, marginTop: 6 }}>
-        {choix.map((x) => (
-          <Press key={x.lieu} onPress={() => void choisir(x.lieu)} accessibilityRole="button" style={{ minHeight: 50, borderRadius: 14, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: P.white, borderWidth: 1, borderColor: P.line2 }}>
-            <Ink size={16} weight="extraBold">{x.libelle}</Ink>
-            <Icon name="chevron" size={16} color={t.texte} />
-          </Press>
-        ))}
-      </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}>
-        <Press onPress={() => router.push({ pathname: '/seance/muscu' as any, params: { sport: 'musculation' } })} accessibilityRole="button" style={{ minHeight: 40, justifyContent: 'center' }}>
-          <Ink size={14} weight="extraBold" color={t.texte}>{traduire('Séance libre')}</Ink>
-        </Press>
-        <Press onPress={onPlanning} accessibilityRole="button" style={{ minHeight: 40, justifyContent: 'center' }}>
-          <Ink size={14} weight="bold" color={P.ink2}>{traduire('Planifier ma semaine')}</Ink>
-        </Press>
-      </View>
-    </Cadre>
-  );
+function ChoixLieu({ onPlanning: _onPlanning }: { onPlanning: () => void }) {
+  // 5 décembre 2026 (Houari : « c'est moche ») : la même carte que l'onglet Séances, trois lignes avec leur sticker
+  return <PremiereSeance />;
 }
 
 function ProchaineDuProgramme({ v, d }: { v: NonNullable<ProgrammeAccueil['prochaine']>; d: NonNullable<ProgrammeAccueil['d']> }) {

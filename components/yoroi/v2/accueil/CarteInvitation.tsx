@@ -12,7 +12,7 @@ import { paletteSombre } from '@/components/yoroi/livePalette';
 import { traduire } from '@/lib/i18n/tr';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
-import { P, Press } from './kit';
+import { P, tap } from './kit';
 
 export const BLEU_ACTION = '#2B3A8F';
 
@@ -71,6 +71,7 @@ export function CarteInvitation({ icone, sticker, titre, texte, cases, info, bou
         <Ink size={22} weight="black" tight color={encre} style={{ textAlign: 'center' }} accessibilityRole="header">{titre}</Ink>
         <Ink size={14} color={doux} style={{ textAlign: 'center', lineHeight: 21 }}>{texte}</Ink>
       </View>
+      {cases.length ? (
       <View style={{ flexDirection: 'row', gap: 8, alignSelf: 'stretch' }}>
         {cases.map((c) => (
           <View key={c.libelle} style={{ flex: 1, alignItems: 'center', gap: 8, paddingVertical: 14, paddingHorizontal: 6, borderRadius: 16, backgroundColor: gris }}>
@@ -85,19 +86,21 @@ export function CarteInvitation({ icone, sticker, titre, texte, cases, info, bou
           </View>
         ))}
       </View>
+      ) : null}
       {info ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
           {info.alerte ? <Trait d={TRAITS.alerte} taille={15} couleur="#C2410C" /> : null}
           <Ink size={13} weight={info.alerte ? 'extraBold' : 'bold'} color={info.alerte ? '#C2410C' : doux} style={{ textAlign: 'center', flexShrink: 1 }}>{info.texte}</Ink>
         </View>
       ) : null}
-      <Press onPress={bouton.onPress} haptic="medium" accessibilityRole="button" accessibilityLabel={bouton.libelle} style={{ alignSelf: 'stretch', minHeight: 54, borderRadius: 18, backgroundColor: BLEU_ACTION, alignItems: 'center', justifyContent: 'center' }}>
-        {bouton.occupe ? <ActivityIndicator color="#FFFFFF" /> : <Ink size={16} weight="black" color="#FFFFFF">{bouton.libelle}</Ink>}
-      </Press>
+      {/* 5 décembre 2026 (Houari : bouton trop étroit) : le bouton prend toute la largeur de la carte */}
+      <Pressable onPress={() => { tap('medium'); bouton.onPress(); }} accessibilityRole="button" accessibilityLabel={bouton.libelle} style={({ pressed }) => ({ alignSelf: 'stretch', minHeight: 54, borderRadius: 18, backgroundColor: BLEU_ACTION, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, opacity: pressed ? 0.9 : 1 })}>
+        {bouton.occupe ? <ActivityIndicator color="#FFFFFF" /> : <Ink size={16} weight="black" color="#FFFFFF" numberOfLines={1}>{bouton.libelle}</Ink>}
+      </Pressable>
       {bouton2 ? (
-        <Press onPress={bouton2.onPress} accessibilityRole="button" accessibilityLabel={bouton2.libelle} style={{ alignSelf: 'stretch', minHeight: 50, borderRadius: 18, borderWidth: 1.5, borderColor: sombre ? 'rgba(255,255,255,0.25)' : '#D5DBEA', alignItems: 'center', justifyContent: 'center', marginTop: -6 }}>
-          <Ink size={15} weight="black" color={sombre ? P.paper : BLEU_ACTION}>{bouton2.libelle}</Ink>
-        </Press>
+        <Pressable onPress={() => { tap(); bouton2.onPress(); }} accessibilityRole="button" accessibilityLabel={bouton2.libelle} style={({ pressed }) => ({ alignSelf: 'stretch', minHeight: 50, borderRadius: 18, borderWidth: 1.5, borderColor: sombre ? 'rgba(255,255,255,0.25)' : '#D5DBEA', alignItems: 'center', justifyContent: 'center', marginTop: -6, paddingHorizontal: 16, opacity: pressed ? 0.8 : 1 })}>
+          <Ink size={15} weight="black" color={sombre ? P.paper : BLEU_ACTION} numberOfLines={1}>{bouton2.libelle}</Ink>
+        </Pressable>
       ) : null}
       {plusTard ? (
         <Pressable onPress={plusTard} accessibilityRole="button" hitSlop={6} style={{ minHeight: 36, justifyContent: 'center', paddingHorizontal: 10 }}>
