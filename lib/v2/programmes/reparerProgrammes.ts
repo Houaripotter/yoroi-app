@@ -328,8 +328,13 @@ export function reparerSeance(
     const z = zoneExo(nom, { muscle: e.muscle as string | undefined, perso: ctx.perso });
     const r = ref && ref.length === exos.length ? ref[i] : null;
     const zr = r ? zoneExo(r.nom, { muscle: r.muscle, perso: ctx.perso }) : null;
-    const cible: ZoneStricte | null = zr === 'haut' || zr === 'bas' ? zr : zoneTitre;
+    // 5 décembre 2026 (contrôle indépendant) : sans exercice d'origine connu, on ne devine plus la zone par le titre de
+    // la séance : un curl voulu dans « Jambes » ou un farmer walk dans « Lower » étaient remplacés à tort
+    const cible: ZoneStricte | null = zr === 'haut' || zr === 'bas' ? zr : null;
+    void zoneTitre;
     if (!horsZone(z, cible)) continue;
+    // un exercice en secondes (gainage, porté) n'est jamais remplacé par un exercice en répétitions
+    if (e.secondes === true && !(r && (r as { secondes?: boolean }).secondes)) continue;
     const deja = suite.filter(estExo).map((x) => x.nom as string);
     let neuf: { nom: string; muscle: string } | null = null;
     // 1. l'exercice d'origine, s'il est dans la bonne zone, faisable, et pas déjà dans la séance (version B : jamais

@@ -13,7 +13,7 @@ import React, { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
 import { Image, Pressable, View } from 'react-native';
-import Animated, { FadeIn, ReduceMotion, ZoomIn, withDelay, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { FadeIn, ReduceMotion, ZoomIn, useReducedMotion, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -78,6 +78,8 @@ const coupDeTampon = () => {
 };
 
 function TamponSemaine({ taille }: { taille: number }) {
+  // « Réduire les animations » : le tampon est simplement posé
+  const reduit = useReducedMotion();
   useEffect(() => {
     let actif = true;
     const lundi = lundiCourant();
@@ -91,7 +93,7 @@ function TamponSemaine({ taille }: { taille: number }) {
   return (
     <Animated.View
       pointerEvents="none"
-      entering={coupDeTampon}
+      entering={reduit ? undefined : coupDeTampon}
       style={{ position: 'absolute', top: -8, right: -4, width: taille, height: taille, transform: [{ rotate: '-14deg' }] }}
     >
       <Image source={TAMPON_SEMAINE} style={{ width: taille, height: taille }} resizeMode="contain" accessibilityIgnoresInvertColors />

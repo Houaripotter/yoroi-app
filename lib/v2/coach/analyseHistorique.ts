@@ -157,7 +157,7 @@ export const SOURCES_ANALYSE: SourceAnalyse[] = [
     id: 'bazvalle2022',
     ref: 'Baz-Valle E, Balsalobre-Fernández C, Alix-Fages C, Santos-Concejero J. Journal of Human Kinetics 2022;81:199-210',
     lien: 'https://doi.org/10.2478/hukin-2022-0017',
-    ceQuElleDit: 'Chez de jeunes hommes entraînés : 12 à 20 séries par muscle et par semaine. Au delà de 20, pas de gain net démontré, sauf pour les triceps (7 études seulement).',
+    ceQuElleDit: 'Chez de jeunes hommes entraînés : 12 à 20 séries par muscle et par semaine. Au delà de 20, pas de gain net démontré, sauf pour les triceps (une seule étude, sur 7 dans la revue).',
   },
   {
     id: 'schoenfeld2016frequence',
@@ -233,7 +233,7 @@ export const GABARITS = {
   stagneForce: '{0} : {1} séances sans progrès à {2} × {3}. Pour la force, passe sur des séries plus lourdes de 5 à 8 répétitions ({4} environ), en gardant 1 à 2 répétitions en réserve.',
   baisse: '{0} : tes deux dernières séances sont sous ton niveau ({1} × {2} contre {3} × {4} le {5}). Fatigue, sommeil ou alimentation : regarde la semaine avant de forcer.',
   volumeBas: '{0} : {1} par semaine. La recherche conseille au moins 10 séries par semaine pour faire grossir un muscle : ajoute {2}, réparties sur 2 séances.',
-  volumeHaut: '{0} : {1} par semaine. Au delà de 20, les études ne montrent pas de gain de muscle en plus (sauf triceps) : tu peux en enlever sans rien perdre.',
+  volumeHaut: '{0} : {1} par semaine. Au delà de 20, chaque série en plus rapporte de moins en moins : si tu manques de temps ou récupères mal, c’est ici que tu peux en enlever en premier.',
   frequence: '{0} : travaillé {1} fois par semaine en moyenne. Deux fois par semaine fait mieux qu’une à volume égal : répartis tes séries sur 2 jours.',
   seanceSautee: '{0} : faite {1} fois en {2} semaines, contre {3} pour {4}. C’est la séance qui saute le plus : si la semaine est chargée, garde-la en priorité.',
   nouveau: 'Nouveau : tu as commencé {0} il y a {1}. Note bien tes charges : la progression se juge sur 3 à 4 séances.',
