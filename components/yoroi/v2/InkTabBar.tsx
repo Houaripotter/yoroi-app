@@ -107,7 +107,8 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { width: W, height: Hfenetre } = useWindowDimensions();
-  const bottom = Math.max(insets.bottom - 8, 0) + 14;
+  // 5 décembre 2026 (Houari) : la barre descend un peu vers le bas de l'écran
+  const bottom = Math.max(insets.bottom - 14, 0) + 12;
   const illus = useIllustrations();
   // 2 novembre 2026 : un point d'or sur l'onglet Dojo quand le coffre du jour attend (aucun chiffre)
   const coffrePret = useCoffrePret();

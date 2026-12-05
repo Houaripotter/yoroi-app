@@ -265,9 +265,9 @@ export const DECOR_PASTEL = { w: 34, h: 34, min: 22, ecart: 3 };
 // (ligne de 44) ; le sticker de 60, remonte de 6 et pousse de 6 vers le bord droit. Entre ton poids et le sticker,
 // la pastille « Prochaine pesée » (PESEE_CARTE_POIDS), et le sapin ou la citrouille pose juste au dessus d'elle.
 // 5 décembre 2026 (maquette de l'accueil) : ton poids en 50 (ligne de 54) et le bouton « Me peser » de 84 au bord droit
-export const CARTE_PALIERS = { marge: 18, haut: 16, titre: 14, ecartTitre: 4, ligneChiffre: 54, titreLargeur: 96, sticker: 84, decaleSticker: 0 } as const;
+export const CARTE_PALIERS = { marge: 18, haut: 16, titre: 14, ecartTitre: 4, ligneChiffre: 46, titreLargeur: 96, sticker: 68, decaleSticker: 0 } as const;
 /** « 100,0 kg » en 40 (chiffres tabulaires) et son « kg » en 17 : 140 au plus */
-export const CHIFFRE_PALIERS_MAX = 175;
+export const CHIFFRE_PALIERS_MAX = 150;
 /**
  * La pastille de ta prochaine pesee : son bord droit a 80 du bord de la carte (8 avant le sticker), au moins 8 apres ton
  * poids, et pas plus etroite que 70 (sinon rien). 3 novembre 2026 soir (Houari sur iPhone, elle touchait la ligne

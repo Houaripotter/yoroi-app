@@ -203,7 +203,8 @@ export default function Accueil() {
   const largeurCarte = grand ? page.caseDe(2) : largeurEcran - 32;
   const hauteurScene = grand ? hauteurSceneGrand(largeurCarte) : hauteurSceneCarte(largeurCarte);
   // 4 décembre 2026 (nouvel accueil) : sur iPhone, une scène plus grande, avec ta progression en bas
-  const hauteurSceneAccueil = Math.round(Math.min(360, Math.max(280, largeurCarte * 0.9)));
+  // 5 décembre 2026 (Houari : « la scène est trop grosse ») : plus basse, de 250 à 300
+  const hauteurSceneAccueil = Math.round(Math.min(300, Math.max(250, largeurCarte * 0.76)));
   const rankIndex = Math.max(0, Math.min(4, armure?.rank.index ?? 0));
   // 0 tant que l'utilisateur n'a pas choisi son objectif : on montre alors le nombre de seances seul
   const goal = objectifVise(espace);

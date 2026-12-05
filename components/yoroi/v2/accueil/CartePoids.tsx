@@ -873,7 +873,10 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
       </View>
     ) : null;
   // 5 décembre 2026 (maquette) : « Prochaine : mardi 7 h » et ton rythme en quelques mots, le détail au toucher
-  const texteProchaine = pesee ? `${pesee.quand.charAt(0).toLocaleLowerCase()}${pesee.quand.slice(1)}${pesee.heure ? ` ${pesee.heure.replace(/\s?h\s?00$/, ' h')}` : ''}` : '';
+  // le jour en court (« mer. ») pour tenir sur une ligne ; « aujourd'hui » et « demain » restent entiers
+  const jourPesee = pesee ? pesee.quand.charAt(0).toLocaleLowerCase() + pesee.quand.slice(1) : '';
+  const jourCourtPesee = /^(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/.test(jourPesee) ? `${jourPesee.slice(0, 3)}.` : jourPesee;
+  const texteProchaine = pesee ? `${jourCourtPesee}${pesee.heure ? ` ${pesee.heure.replace(/\s?h\s?00$/, ' h')}` : ''}` : '';
   const rythmeCourt = phrase
     ? phrase.ton === 'vert'
       ? traduire('Tu es dans les temps')
@@ -904,10 +907,10 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
                 if (w > 0 && Math.abs(w - largeurPoids) > 1) setLargeurPoids(w);
               }}
             >
-              <Ink size={50} weight="black" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: 54, letterSpacing: -1.2 }}>
+              <Ink size={42} weight="black" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: 46, letterSpacing: -1 }}>
                 {formatKg(last.value)}
               </Ink>
-              <Ink size={20} weight="extraBold" color={fg2}>
+              <Ink size={17} weight="extraBold" color={fg2}>
                 {'kg'}
               </Ink>
             </View>
@@ -924,11 +927,11 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
           </View>
           {/* 4 décembre 2026 (nouvel accueil, Houari) : « Me peser » à la place du sticker balance, même place */}
           {demo ? (
-            <Image source={illus.img('balance')} style={{ width: 84, height: 84 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Image source={illus.img('balance')} style={{ width: 68, height: 68 }} resizeMode="contain" accessibilityIgnoresInvertColors />
           ) : (
-            <Press onPress={() => router.push('/pesee' as any)} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Me peser')} style={{ width: 84, height: 84, marginTop: 2, borderRadius: 24, backgroundColor: '#2B3A8F', alignItems: 'center', justifyContent: 'center', gap: 6, shadowColor: '#2B3A8F', shadowOpacity: 0.28, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 }}>
-              <Icon name="plus" size={26} color="#FFFFFF" width={2.6} />
-              <Ink size={12} weight="black" color="#FFFFFF" numberOfLines={1}>{traduire('Me peser')}</Ink>
+            <Press onPress={() => router.push('/pesee' as any)} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Me peser')} style={{ width: 68, height: 68, marginTop: 2, borderRadius: 20, backgroundColor: '#2B3A8F', alignItems: 'center', justifyContent: 'center', gap: 6, shadowColor: '#2B3A8F', shadowOpacity: 0.28, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 }}>
+              <Icon name="plus" size={22} color="#FFFFFF" width={2.6} />
+              <Ink size={11} weight="black" color="#FFFFFF" numberOfLines={1}>{traduire('Me peser')}</Ink>
             </Press>
           )}
         </View>
@@ -952,10 +955,10 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
                   onPress={() => { selectionAsync().catch(() => {}); if (x.cle === 'objectif') setFeuille({ quoi: null }); else openDetail(); }}
                   accessibilityRole="button"
                   accessibilityLabel={`${x.libelle} ${x.valeur}`}
-                  style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 64, borderRadius: 16, backgroundColor: sombre ? 'rgba(255,255,255,0.06)' : '#F6F8FC', alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 4, opacity: pressed ? 0.8 : 1 })}
+                  style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 54, borderRadius: 14, backgroundColor: sombre ? 'rgba(255,255,255,0.06)' : '#F6F8FC', alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 4, opacity: pressed ? 0.8 : 1 })}
                 >
                   <Ink size={11} weight="bold" color={fg2} numberOfLines={1}>{x.libelle}</Ink>
-                  <Ink size={17} weight="black" color={x.couleur} numberOfLines={1} style={{ fontVariant: ['tabular-nums'] }}>{x.valeur}</Ink>
+                  <Ink size={15.5} weight="black" color={x.couleur} numberOfLines={1} style={{ fontVariant: ['tabular-nums'] }}>{x.valeur}</Ink>
                 </Pressable>
               ))}
             </View>
@@ -971,7 +974,7 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
               >
                 <Icon name="calendar" size={16} color={P.muted} width={2.2} />
                 <Ink size={12} weight="extraBold" color={fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
-                  {pesee ? traduire('Prochaine : {0}', texteProchaine) : traduire('Mes jours de pesée')}
+                  {pesee ? traduire('Pesée : {0}', texteProchaine) : traduire('Mes jours de pesée')}
                 </Ink>
               </Pressable>
             ) : null}
