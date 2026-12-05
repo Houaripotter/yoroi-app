@@ -41,7 +41,7 @@ export const GUIDES: Guide[] = [
         titre: 'La bonne vitesse',
         points: [
           'Environ 0,5 à 1 % de ton poids par semaine : à 80 kg, entre 400 et 800 g.',
-          'Chez des athlètes, perdre 0,7 % par semaine a fait gagner du muscle ; perdre 1,4 % par semaine, non.',
+          'Chez des athlètes, perdre 0,7 % par semaine a fait gagner du muscle ; perdre plus vite (environ 1 % par semaine), non.',
           'Plus tu es déjà sec, plus la perte doit être lente.',
           'Ta courbe de poids lissée dans YOROI montre la vraie tendance, sans les variations d’eau d’un jour à l’autre.',
         ],

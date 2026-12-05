@@ -282,7 +282,7 @@ export const SOURCES: Source[] = [
     titre: 'Effect of Two Different Weight-Loss Rates on Body Composition and Strength and Power-Related Performance in Elite Athletes',
     revue: 'International Journal of Sport Nutrition and Exercise Metabolism 21(2):97-104',
     lien: 'https://doi.org/10.1123/ijsnem.21.2.97',
-    apport: 'Perte lente (0,7 % par semaine) : le muscle a augmenté. Perte rapide (1,4 % par semaine) : le muscle n’a pas bougé.',
+    apport: 'Perte lente (0,7 % par semaine) : le muscle a augmenté de 2,1 %. Perte plus rapide (1,4 % visé, 1,0 % mesuré par semaine) : le muscle n’a pas bougé.',
   },
   {
     id: 'jager2017',
