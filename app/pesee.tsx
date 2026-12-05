@@ -417,7 +417,7 @@ export default function Pesee() {
             restait cachée dans le bouton +. Elle revient ici, juste sous la date. */}
         {!editId ? (
           <Pressable
-            onPress={() => { selectionAsync().catch(() => {}); router.push('/balance-photo' as any); }}
+            onPress={() => { selectionAsync().catch(() => {}); /* iOS : une page normale poussée depuis cette fenêtre s'ouvrait DERRIÈRE elle ; elle la remplace (même règle que le bouton +, app/ajouter.tsx) */ if (Platform.OS === 'ios') router.replace('/balance-photo' as any); else router.push('/balance-photo' as any); }}
             accessibilityRole="button"
             accessibilityLabel={`${traduire('Par photo')}, ${traduire('ton IA lit ta balance')}`}
             style={({ pressed }) => ({ marginHorizontal: 22, marginTop: 16, minHeight: 56, borderRadius: 18, backgroundColor: c.indigoTint, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, opacity: pressed ? 0.85 : 1 })}
