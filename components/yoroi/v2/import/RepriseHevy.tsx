@@ -13,11 +13,16 @@
  *  4. l'enregistrement : historique sans doublon, exercices a toi en machines, routine (jamais a la place de ton
  *     programme en cours sans te demander) ;
  *  5. Bienvenue : ce qui est revenu, ce qui manque, et « Ajoute d'autres machines d'un coup ».
+ *  6. 5 décembre 2026 : le bilan après import (app/bilan-import.tsx, lib/v2/coach/bilanImport.ts) est calculé et gardé
+ *     juste après l'enregistrement, et s'ouvre tout de suite (hors onboarding : une carte « Ton bilan est prêt » sur
+ *     Bienvenue). « Revoir mon dernier bilan » reste au guide. À la vérification, « J'ai repéré N exercices que tu viens
+ *     de commencer » (lib/v2/import/changementsRoutine.ts) : cochés d'office, décochables.
  * Rien n'est envoye nulle part : le fichier est lu sur le telephone (lib/v2/import/carnet.ts, repriseHevy.ts, purs).
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, Easing, Image, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
@@ -29,6 +34,9 @@ import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { AjoutListe } from './AjoutListe';
+import { CarteInvitation } from '@/components/yoroi/v2/accueil/CarteInvitation';
+import { appliquerPropositions, changementsRecents, choixCle, propositions } from '@/lib/v2/import/changementsRoutine';
+import { lireDernierBilan, preparerEtGarderBilan } from '@/lib/v2/coach/bilanImportApp';
 import { devinerColonnes, lireCarnet, lireCsv, lireCsvColonnes } from '@/lib/v2/import/carnet';
 import type { Colonnes, ResultatLecture, SeanceLue } from '@/lib/v2/import/carnet';
 import { reconnaitreExo } from '@/lib/v2/import/vocabulaire';
@@ -162,6 +170,18 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
   const [placementTouche, setPlacementTouche] = useState<Placement | null>(null);
   // 18 novembre 2026 : un nom deduit des muscles (« Pecs et triceps ») se renomme ici
   const [renoms, setRenoms] = useState<Record<string, string>>({});
+  // 5 décembre 2026 : les changements récents de routine que l'utilisateur a décochés (cles choixCle)
+  const [refusChangements, setRefusChangements] = useState<Set<string>>(new Set());
+  // 5 décembre 2026 : le bilan après import est prêt (Bienvenue), un ancien bilan existe (lien du guide)
+  const [bilanPret, setBilanPret] = useState(false);
+  const [ancienBilan, setAncienBilan] = useState(false);
+  useEffect(() => {
+    if (apercu || demo) return;
+    let actif = true;
+    lireDernierBilan().then((b) => { if (actif) setAncienBilan(!!b && !b.vide); }, () => {});
+    return () => { actif = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const nomApp = nomDuFormat(lecture?.format, depuisOnboarding, appChoisie);
   const nomRoutine = nom ?? (nomApp ? traduire('Ma routine {0}', nomApp) : traduire('Ma routine'));
@@ -203,7 +223,15 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
   const finales = useMemo(() => (brut ? appliquerChoix(brut, liste, refus) : []), [brut, liste, refus]);
   const muscleLu = (n: string) => muscleBibliotheque(n) ?? liste.find((x) => nomFinal(x, refus) === n)?.muscle ?? null;
   const routineBrute: Routine = useMemo(() => reconstruireRoutine(finales, { muscleDe: muscleLu }), [finales]); // eslint-disable-line react-hooks/exhaustive-deps
-  const routine: Routine = useMemo(() => ({ ...routineBrute, seances: routineBrute.seances.map((s) => (renoms[s.cle]?.trim() ? { ...s, titre: renoms[s.cle].trim().slice(0, 40) } : s)) }), [routineBrute, renoms]);
+  // 5 décembre 2026 : les exercices que tu viens de commencer (ou de laisser), proposés pour ta routine
+  const changements = useMemo(() => changementsRecents(finales), [finales]);
+  const props = useMemo(() => propositions(routineBrute, changements), [routineBrute, changements]);
+  const choixChangements = useMemo(() => ({
+    ajouter: new Set(props.flatMap((p) => p.ajouter.map((n) => choixCle(p.cle, n))).filter((k) => !refusChangements.has(k))),
+    retirer: new Set(props.flatMap((p) => p.retirer.map((n) => choixCle(p.cle, n))).filter((k) => !refusChangements.has(k))),
+  }), [props, refusChangements]);
+  const routineChoisie: Routine = useMemo(() => (props.length ? appliquerPropositions(routineBrute, finales, props, choixChangements) : routineBrute), [routineBrute, finales, props, choixChangements]);
+  const routine: Routine = useMemo(() => ({ ...routineChoisie, seances: routineChoisie.seances.map((s) => (renoms[s.cle]?.trim() ? { ...s, titre: renoms[s.cle].trim().slice(0, 40) } : s)) }), [routineChoisie, renoms]);
   // les exercices que YOROI relie (ou propose de relier) a un des siens
   // 18 novembre 2026 : les correspondances incertaines d'abord (« Est-ce bien ça ? »), puis les sures
   const reliees = liste.filter((c2) => !!c2.propose && c2.propose !== c2.saisi).sort((x, y) => Number(x.confiance >= SEUIL_SUR) - Number(y.confiance >= SEUIL_SUR) || y.fois - x.fois);
@@ -303,9 +331,17 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
           ...ajout.sansPlace.map((n) => ({ quoi: n, raison: 'gardé dans ton historique, pas ajouté à tes machines : tu en as déjà 500' })),
           ...(b.echecs ? [{ quoi: traduirePluriel(b.echecs, b.echecs > 1, '{0} séance', '{0} séances', b.echecs), raison: 'pas enregistrée : erreur du téléphone, réimporte le fichier pour réessayer' }] : []),
         ];
+        // 5 décembre 2026 : le bilan de ton entraînement, calculé et gardé tout de suite
+        const bil = await preparerEtGarderBilan(finales);
         setFin({ bilan: bilanReprise(finales), dejaLa: b.dejaLa, routine: quoi, nbRoutine: nb, manques: [...manques, ...plus], jours, prochaine });
         setEtape('bienvenue');
         notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+        if (bil && !bil.vide) {
+          setBilanPret(true);
+          setAncienBilan(true);
+          // hors onboarding, il s'ouvre aussitôt (retour : Bienvenue) ; dans l'onboarding, la carte de Bienvenue l'ouvre
+          if (!depuisOnboarding) router.push('/bilan-import' as never);
+        }
       } catch (e) {
         logger.error('[Reprise] reprise interrompue', e);
         appAlert(traduire('Enregistrement impossible'), traduire('Réessaie dans un instant.'));
@@ -375,6 +411,13 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
     <Ink size={12} color={c.textMuted} style={{ lineHeight: 17 }}>{traduire('Les fichiers d’export ne contiennent ni les routines elles-mêmes, ni les temps de repos, ni les exercices jamais faits en séance : ajoute ces exercices avec la liste à la fin.')}</Ink>
   );
 
+  /** 5 décembre 2026 : rouvrir le dernier bilan après import, discret */
+  const lienBilan = (
+    <Pressable onPress={() => router.push('/bilan-import' as never)} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center', minHeight: 40, justifyContent: 'center', paddingHorizontal: 10 }}>
+      <Ink size={14} weight="extraBold" color={c.accent}>{traduire('Revoir mon dernier bilan')}</Ink>
+    </Pressable>
+  );
+
   /* ---------------------------------- les ecrans ---------------------------------- */
 
   const choix = (
@@ -394,6 +437,7 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
         ))}
       </Glass>
       <Ink size={12} color={c.textMuted} style={{ lineHeight: 17 }}>{traduire('Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.')}</Ink>
+      {ancienBilan ? lienBilan : null}
     </>
   );
 
@@ -424,6 +468,7 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
       ) : null}
       <Ink size={12} color={c.textMuted} style={{ lineHeight: 17 }}>{traduire('Les noms des menus peuvent changer un peu selon la version de ton app. Le fichier ne quitte pas ton téléphone : YOROI le lit ici, sans connexion.')}</Ink>
       {erreur ? <Ink size={14} weight="bold" color={c.danger}>{erreur}</Ink> : null}
+      {ancienBilan ? lienBilan : null}
     </>
   );
 
@@ -502,6 +547,57 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
     );
   };
 
+  /** 5 décembre 2026 : « J'ai repéré N exercices que tu viens de commencer, je les ajoute à ta routine ? » */
+  const lignesAjout = props.flatMap((p) => p.ajouter.map((n) => ({ cle: choixCle(p.cle, n), nom: n, titre: p.titre })));
+  const lignesRetrait = props.flatMap((p) => p.retirer.map((n) => ({ cle: choixCle(p.cle, n), nom: n, titre: p.titre })));
+  const basculerChangement = (k: string) => setRefusChangements((v) => {
+    const n = new Set(v);
+    if (n.has(k)) n.delete(k);
+    else n.add(k);
+    return n;
+  });
+  const ligneChangement = (l: { cle: string; nom: string; titre: string }) => {
+    const on = !refusChangements.has(l.cle);
+    return (
+      <Pressable key={l.cle} onPress={() => basculerChangement(l.cle)} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={`${nomExo(l.nom)}, ${l.titre}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}>
+        <View style={{ width: 26, height: 26, borderRadius: 8, borderWidth: 2, borderColor: on ? c.accent : c.border, backgroundColor: on ? c.accent : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+          {on ? <Ink size={15} weight="black" color={BLANC}>✓</Ink> : null}
+        </View>
+        <View style={{ flex: 1, gap: 1 }}>
+          <Ink size={14} weight="extraBold" numberOfLines={2}>{nomExo(l.nom)}</Ink>
+          <Ink size={12} color={c.textMuted} numberOfLines={1}>{sansTiret(l.titre)}</Ink>
+        </View>
+      </Pressable>
+    );
+  };
+  const carteChangements = lignesAjout.length || lignesRetrait.length ? (
+    <View style={{ gap: 8, paddingTop: 12, borderTopWidth: 1, borderColor: c.divider }}>
+      {lignesAjout.length ? (
+        <>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            {sticker('etincelles', 32)}
+            <Ink size={14} weight="bold" style={{ flex: 1, lineHeight: 20 }}>
+              {traduirePluriel(lignesAjout.length, lignesAjout.length > 1, 'J’ai repéré {0} exercice que tu viens de commencer : {1}. Je l’ajoute à ta routine ?', 'J’ai repéré {0} exercices que tu viens de commencer : {1}. Je les ajoute à ta routine ?', lignesAjout.length, lignesAjout.map((l) => nomExo(l.nom)).join(', '))}
+            </Ink>
+          </View>
+          {lignesAjout.map(ligneChangement)}
+        </>
+      ) : null}
+      {lignesRetrait.length ? (
+        <>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: lignesAjout.length ? 6 : 0 }}>
+            {sticker('sablier', 32)}
+            <Ink size={14} weight="bold" style={{ flex: 1, lineHeight: 20 }}>
+              {traduirePluriel(lignesRetrait.length, lignesRetrait.length > 1, 'Tu ne fais plus {0} depuis 3 semaines. Je le retire de ta routine ?', 'Tu ne fais plus {0} depuis 3 semaines. Je les retire de ta routine ?', lignesRetrait.map((l) => nomExo(l.nom)).join(', '))}
+            </Ink>
+          </View>
+          {lignesRetrait.map(ligneChangement)}
+        </>
+      ) : null}
+      <Ink size={12} color={c.textMuted}>{traduire('Coché : je m’en occupe. Décoche ce que tu ne veux pas.')}</Ink>
+    </View>
+  ) : null;
+
   const b0 = bilanReprise(finales);
   const verif = brut ? (
     <>
@@ -579,6 +675,7 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
                 </View>
               )];
             })}
+            {garderRoutine ? carteChangements : null}
             {garderRoutine ? (
               <View style={{ gap: 4, paddingTop: 6 }}>
                 <Ink size={12} weight="bold" color={c.textSecondary}>{traduire('Nom de ta routine')}</Ink>
@@ -649,6 +746,16 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
         {sticker('trophee', 104)}
         <Ink size={28} weight="black" tight style={{ textAlign: 'center' }} accessibilityRole="header">{traduire('Bienvenue, tout est là')}</Ink>
       </View>
+      {bilanPret && !apercu ? (
+        <CarteInvitation
+          icone=""
+          sticker="bilan"
+          titre={traduire('Ton bilan est prêt')}
+          texte={traduire('Ce qui marche, ce qu’il faut corriger, et tes prochaines charges.')}
+          cases={[]}
+          bouton={{ libelle: traduire('Voir mon bilan'), onPress: () => router.push('/bilan-import' as never) }}
+        />
+      ) : null}
       <Glass style={{ gap: 14, padding: 18 }}>
         {[
           { s: 'musculation' as NomSticker, t: total(fin.bilan) },

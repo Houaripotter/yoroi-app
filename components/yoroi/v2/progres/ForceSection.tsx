@@ -32,6 +32,7 @@ import { versUnitePoids, type UnitePoids } from '@/lib/v2/unitePoids';
 import { dayLong, dayShort, daysDiff, monthLong, num, shiftDays, todayIso } from '@/lib/v2/progres/format';
 import { traduire, traduirePluriel, LANG } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { BilanCoach, useBilanCoach } from './BilanCoach';
 
 function kilos(v: number): string {
   return `${num(v, v >= 100 ? 0 : 1)}`;
@@ -61,6 +62,9 @@ export function ForceSection({ part }: { part?: 'force' | 'cardio' } = {}) {
   const lifts = useMemo(() => computeLifts(trainings), [trainings]);
   // 24 octobre 2026 : les exercices qui stagnent, et ce que disent les etudes pour relancer
   const stagnent = useMemo(() => stagnations(lifts, todayIso()), [lifts]);
+  // 5 décembre 2026 : le bilan complet du coach (lib/v2/coach/coachPartout.ts) ; il remplace « Ce qui stagne » quand il a quelque chose à dire
+  const bilanCoach = useBilanCoach(trainings);
+  const coachVisible = !!bilanCoach?.pret;
   // un essai a tester 4 semaines pour chaque exercice qui stagne (lib/v2/progres/strength.ts)
   const essaiDe = (key: string): Essai => {
     const l = lifts.find((x) => x.key === key);
@@ -226,7 +230,9 @@ export function ForceSection({ part }: { part?: 'force' | 'cardio' } = {}) {
         </GlassCard>
       ) : null}
 
-      {stagnent.length ? (
+      {coachVisible ? <BilanCoach bilan={bilanCoach} style={{ marginHorizontal: GUTTER, marginTop: 18 }} /> : null}
+
+      {stagnent.length && !coachVisible ? (
         <GlassCard label={traduire('Ce qui stagne')} onPress={() => { tapLight(); router.push({ pathname: '/programmes/conseil/[id]', params: { id: 'stagner' } } as any); }} style={{ marginHorizontal: GUTTER, marginTop: 18, gap: 6, paddingVertical: 14 }}>
           <Ink size={15} weight="extraBold">{traduire('Ce qui stagne')}</Ink>
           {stagnent.map((x) => (

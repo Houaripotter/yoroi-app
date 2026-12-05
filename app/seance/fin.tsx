@@ -57,6 +57,7 @@ import { TuilesStats } from '@/components/yoroi/v2/seance/fin/TuilesStats';
 import type { TuileVue } from '@/components/yoroi/v2/seance/fin/TuilesStats';
 import { Progression } from '@/components/yoroi/v2/seance/fin/Progression';
 import { RecordsSeance } from '@/components/yoroi/v2/seance/fin/Records';
+import { CoachFin } from '@/components/yoroi/v2/seance/fin/CoachFin';
 import { DetailsSeance } from '@/components/yoroi/v2/seance/fin/Details';
 import { EtMaintenant } from '@/components/yoroi/v2/seance/fin/EtMaintenant';
 import { CopieCloud } from '@/components/yoroi/v2/seance/fin/CopieCloud';
@@ -350,6 +351,8 @@ export default function SeanceFin() {
               ) : null;
             })()}
             <RecordsSeance lignes={records} anime={anime} />
+            {/* 5 décembre 2026 : le mot du coach, ce qui a progressé et la prochaine fois (lib/v2/coach/coachPartout.ts) */}
+            {id ? <CoachFin trainingId={id} anime={anime} /> : null}
 
             {/* 3. Un seul bloc de progression */}
             {state || bilan?.objectifSemaine ? (

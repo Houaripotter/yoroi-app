@@ -24,7 +24,9 @@ export type SourcePartage =
   /** cartes a partager (nuit du 14 octobre) : la pesee en progres */
   | 'carte_pesee'
   /** 18 octobre 2026 : la carte des paliers de serie (7, 30 et 100 jours d'affilee, Dojo) */
-  | 'serie';
+  | 'serie'
+  /** 5 decembre 2026 : le bilan apres import (app/bilan-import.tsx) */
+  | 'bilan_import';
 
 /**
  * A appeler quand la personne touche Partager (envoye absent),

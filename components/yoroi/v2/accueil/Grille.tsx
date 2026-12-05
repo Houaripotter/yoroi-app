@@ -77,6 +77,10 @@ import { chargerMateriel, enregistrerMateriel, materielDuLieu, semaineDuProgramm
 import { estExoCardio } from '@/lib/v2/programmes/briques';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { conseilProchaineSeance, phraseCoachAccueil } from '@/lib/v2/coach/coachPartout';
+import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
+import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
+import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 
 type IconName = React.ComponentProps<typeof Icon>['name'];
 
@@ -270,7 +274,7 @@ export function TuileProchaine({ next, trainings, plan: planFixe }: { next: Next
   // 1er novembre 2026 (bug vu sur Mac : « Rien de prévu » avec un programme en cours) : la tuile lisait seulement
   // ton planning (getNextSession). Ton programme passe d'abord ; ton planning ensuite ; « Rien de prévu » sinon.
   const programme = useProgrammeAccueil();
-  if (!planFixe && programme.prochaine && programme.d) return <ProchaineDuProgramme v={programme.prochaine} d={programme.d} />;
+  if (!planFixe && programme.prochaine && programme.d) return <ProchaineDuProgramme v={programme.prochaine} d={programme.d} trainings={trainings} />;
   // le temps de lire ton programme : le cadre seul, jamais un « Rien de prévu » qui clignote
   if (!planFixe && !programme.pret && (!next || !next.sportId)) {
     return (
@@ -346,8 +350,15 @@ function ChoixLieu({ onPlanning: _onPlanning }: { onPlanning: () => void }) {
   return <PremiereSeance />;
 }
 
-function ProchaineDuProgramme({ v, d }: { v: NonNullable<ProgrammeAccueil['prochaine']>; d: NonNullable<ProgrammeAccueil['d']> }) {
+function ProchaineDuProgramme({ v, d, trainings }: { v: NonNullable<ProgrammeAccueil['prochaine']>; d: NonNullable<ProgrammeAccueil['d']>; trainings: Training[] }) {
   const router = useRouter();
+  const unite = useUnitePoids();
+  // 5 décembre 2026 : le conseil principal du coach pour cette séance, la même règle que pendant la séance
+  // (lib/v2/coach/coachPartout.ts) ; rien tant que l'historique est trop court
+  const coach = useMemo(
+    () => conseilProchaineSeance(v.exos.filter((e) => !(e as { fin?: true }).fin && !estExoCardio(e)), trainings as unknown as Parameters<typeof conseilProchaineSeance>[1], { unite }),
+    [v.exos, trainings, unite],
+  );
   const illus = useIllustrations();
   const t = teinte('seances');
   const sombre = paletteSombre();
@@ -393,6 +404,12 @@ function ProchaineDuProgramme({ v, d }: { v: NonNullable<ProgrammeAccueil['proch
       <View style={{ gap: 4 }}>
         <Ink size={24} weight="black" tight color={texte} numberOfLines={2} accessibilityRole="header">{nom}</Ink>
         {detail ? <Ink size={13} weight="bold" color={doux2} numberOfLines={1}>{sansTiret(detail)}</Ink> : null}
+        {coach ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 }}>
+            <StickerSinon nom="coach" taille={26} />
+            <TexteColore texte={phraseCoachAccueil(coach, sansTiret(traduire(nomFr(coach.nom))), unite)} taille={13.5} couleur={doux2} couleurForte={t.texte} lignes={2} style={{ flex: 1 }} />
+          </View>
+        ) : null}
       </View>
       {exos.length ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}>

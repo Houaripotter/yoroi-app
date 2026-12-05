@@ -24,6 +24,7 @@ import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import type { ExoCherchable } from '@/lib/v2/seance/rechercheExo';
 import type { ResultatLecture } from '@/lib/v2/import/carnet';
 import { enregistrerCarnet } from '@/lib/v2/import/enregistrerCarnet';
+import { preparerEtGarderBilan } from '@/lib/v2/coach/bilanImportApp';
 import type { BilanImport } from '@/lib/v2/import/enregistrerCarnet';
 import { logger } from '@/lib/security/logger';
 import { traduire, traduirePluriel, DECIMAL, LOCALE } from '@/lib/i18n/tr';
@@ -76,6 +77,7 @@ export default function ImporterCarnet() {
   const [etat, setEtat] = useState<'saisie' | 'enregistrement' | 'fini'>('saisie');
   const [progres, setProgres] = useState({ fait: 0, total: 0 });
   const [bilan, setBilan] = useState<BilanImport | null>(null);
+  const [bilanPret, setBilanPret] = useState(false);
   const [combien, setCombien] = useState(10);
 
   const lu: ResultatLecture | null = useMemo(() => (texte.trim() ? nommerExos(lireCarnet(texte), (n) => reconnaitreExo(n, biblio())) : null), [texte]);
@@ -111,9 +113,15 @@ export default function ImporterCarnet() {
     setEtat('enregistrement');
     setProgres({ fait: 0, total: lu.seances.length });
     const b = await enregistrerCarnet(lu.seances, (fait, total) => setProgres({ fait, total }));
+    // 5 décembre 2026 : le bilan après import (app/bilan-import.tsx), calculé, gardé et ouvert tout de suite
+    const bil = await preparerEtGarderBilan(lu.seances);
     setBilan(b);
     setEtat('fini');
     if (b.ajoutees > 0) notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+    if (bil && !bil.vide) {
+      setBilanPret(true);
+      router.push('/bilan-import' as never);
+    }
   };
 
   return (
@@ -127,6 +135,7 @@ export default function ImporterCarnet() {
             {bilan.dejaLa > 0 ? <Ink size={14} color={c.textSecondary}>{traduirePluriel(bilan.dejaLa, bilan.dejaLa > 1, '{0} était déjà dans YOROI, gardée une seule fois.', '{0} étaient déjà dans YOROI, gardées une seule fois.', bilan.dejaLa)}</Ink> : null}
             {bilan.echecs > 0 ? <Ink size={14} color={c.danger}>{traduirePluriel(bilan.echecs, bilan.echecs > 1, '{0} séance n’a pas pu être ajoutée.', '{0} séances n’ont pas pu être ajoutées.', bilan.echecs)}</Ink> : null}
             <Ink size={14} color={c.textSecondary}>{traduire('Tes charges passées servent maintenant à te proposer les prochaines.')}</Ink>
+            {bilanPret ? <BigButton label={traduire('Voir mon bilan')} onPress={() => router.push('/bilan-import' as never)} /> : null}
             <BigButton label={traduire('Voir mes séances')} onPress={() => router.replace('/(tabs)/seances' as never)} />
           </Glass>
         ) : (

@@ -139,6 +139,9 @@ import { EXERCISE_LIBRARY } from '@/constants/exerciseLibrary';
 import { StickerOuIcone } from '@/components/yoroi/v2/profil/Rubriques';
 import { useIllustrations, type NomSticker } from '@/components/yoroi/v2/stickers';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
+import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
+import { conseilExo, objectifCoach, phraseConseilExo } from '@/lib/v2/coach/coachPartout';
+import { objectifsDuProfil } from '@/lib/v2/programmes/profilCoach';
 
 const INTENSITIES = [
   { value: 3, label: 'Facile' },
@@ -1542,6 +1545,26 @@ export default function SeanceMuscu() {
   // hors programme : la meme double progression que les programmes (calcul garde en memoire, pas a chaque seconde)
   const libreNom = current && !current.cible && !draft?.editId ? current.name : null;
   const libre = useMemo(() => (libreNom ? proposerLibre(seancesDeLExo(toutesSeances, libreNom, 2), libreNom) : null), [libreNom, toutesSeances]);
+  // 5 décembre 2026 : le coach scientifique, une ligne sous l'exercice (lib/v2/coach/coachPartout.ts) : la dernière
+  // fois, puis la charge à tenter ou la répétition à aller chercher ; rien si l'historique est trop court
+  const coachNom = current && !current.cardio && !current.plaques && !draft?.editId && !draft?.form ? current.name : null;
+  const coachCible = current?.cible;
+  const coachMuscle = current?.muscle;
+  const coachProgramme = draft?.programme?.id ?? null;
+  const coachExo = useMemo(() => {
+    if (!coachNom) return null;
+    const dernieres = seancesDeLExo(toutesSeances, coachNom, 4);
+    const progObjectif = (coachProgramme ? programmeParId(coachProgramme)?.objectif : null) ?? ctxRepos?.programme ?? null;
+    const objectif = objectifCoach({ objectifs: objectifsDuProfil(ctxRepos?.onboarding ?? []), programme: progObjectif });
+    const base = { nom: coachNom, dernieres, unite, pasPile: unite === 'lb' ? null : pasDe(pasPile, coachNom), objectif };
+    if (coachCible) {
+      if (coachCible.secondes) return null;
+      const raison = coachCible.raison === 'allegee' ? 'legere' : coachCible.raison ?? 'premiere';
+      return conseilExo({ ...base, programme: { raison, nouvelleCharge: coachCible.nouvelleCharge, repsMax: coachCible.repsMax } });
+    }
+    const fourchette = ctxRepos ? repsConseillees(coachNom, coachMuscle, objectifRepos({ programme: ctxRepos.programme, onboarding: ctxRepos.onboarding })) : null;
+    return conseilExo({ ...base, fourchette });
+  }, [coachNom, coachCible, coachMuscle, coachProgramme, toutesSeances, ctxRepos, unite, pasPile]);
   // 28 octobre 2026 : coach vocal, une voix dans les écouteurs (lib/v2/coachVocal)
   useCoachVocal(draft, toutesSeances);
   // 2 novembre 2026 : record, max de la derniere fois et cran en haut de l'exercice (lib/v2/seances/reperesExo.ts)
@@ -1737,7 +1760,7 @@ export default function SeanceMuscu() {
                     ) : null}
                   </>
                 )}
-                {libre && !enPlaques ? (
+                {libre && !enPlaques && !coachExo ? (
                   <Ink size={13} weight="bold" color={libre.raison === 'monte' ? c.accent : c.textSecondary}>
                     {libre.raison === 'monte'
                       ? lb
@@ -1771,6 +1794,14 @@ export default function SeanceMuscu() {
                 derniere={rep.derniere ? { max: setLabel(rep.derniere.max, unite), date: rep.derniere.date } : null}
                 series={!enPlaques && rep.derniere && hCurrent && hCurrent.lastDate === rep.derniere.date.slice(0, 10) ? (hCurrent.travail ?? hCurrent.lastSets).map((x) => setLabel(x, unite)) : []}
               />
+            ) : null}
+
+            {/* 5 décembre 2026 : le coach, une ligne pour cet exercice (double progression, Plotkin 2022) */}
+            {coachExo && !draft.form && !enPlaques ? (
+              <View style={[carteBlanche(c.surface, c.divider), { marginHorizontal: 4, paddingVertical: 12, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
+                <StickerSinon nom="coach" taille={36} />
+                <TexteColore texte={phraseConseilExo(coachExo, unite)} taille={14.5} couleur={c.ink} style={{ flex: 1, lineHeight: 20 }} />
+              </View>
             ) : null}
 
             {/* 30 octobre 2026 (D) : le cran de la machine ou de la poulie, et la hauteur de la poulie quand elle est standard */}
@@ -1858,9 +1889,9 @@ export default function SeanceMuscu() {
                     ? traduire('Objectif : {0} répétitions', current.cible.repsMin)
                     : traduire('Objectif : {0} à {1} répétitions', current.cible.repsMin, current.cible.repsMax)}
                 </Ink>
-                {current.cible.raison === 'monte' && current.cible.nouvelleCharge && !enPlaques ? (
+                {current.cible.raison === 'monte' && current.cible.nouvelleCharge && !enPlaques && !coachExo ? (
                   <Ink size={13} color={c.textSecondary}>{lb ? traduire('Haut de la fourchette deux fois de suite : on monte à {0} livres.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite))) : traduire('Haut de la fourchette deux fois de suite : on monte à {0} kilos.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite)))}</Ink>
-                ) : current.cible.raison === 'garde' ? (
+                ) : current.cible.raison === 'garde' && !coachExo ? (
                   <Ink size={13} color={c.textSecondary}>{traduire('Même charge que la dernière fois, vise une répétition de plus.')}</Ink>
                 ) : current.cible.raison === 'allegee' ? (
                   <Ink size={13} color={c.textSecondary}>{traduire('Séance allégée : moitié moins de séries, même charge. Tu récupères sans perdre tes acquis.')}</Ink>
@@ -1872,7 +1903,7 @@ export default function SeanceMuscu() {
                   <Ink size={13} color={c.textSecondary}>{current.cible.variante ? traduire('Haut de la fourchette deux fois de suite : la prochaine fois, passe à {0}.', sansTiret(traduire(nomFr(current.cible.variante)))) : traduire('Haut de la fourchette deux fois de suite : passe à une version plus dure.')}</Ink>
                 ) : current.cible.raison === 'plus_facile' && current.cible.variante ? (
                   <Ink size={13} color={c.textSecondary}>{traduire('Deux séances sous la fourchette : passe à {0} le temps de prendre de la force, puis reviens.', sansTiret(traduire(nomFr(current.cible.variante))))}</Ink>
-                ) : current.cible.raison === 'baisse' && current.cible.nouvelleCharge && !enPlaques ? (
+                ) : current.cible.raison === 'baisse' && current.cible.nouvelleCharge && !enPlaques && !coachExo ? (
                   <Ink size={13} color={c.textSecondary}>{lb ? traduire('Deux séances sous la fourchette : on allège à {0} livres pour repartir propre.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite))) : traduire('Deux séances sous la fourchette : on allège à {0} kilos pour repartir propre.', fmtNum(saisieDepuisKg(current.cible.nouvelleCharge, unite)))}</Ink>
                 ) : current.cible.raison === 'premiere' ? (
                   <Ink size={13} color={c.textSecondary}>{traduire('Choisis une charge qui te laisse 2 ou 3 répétitions en réserve.')}</Ink>
