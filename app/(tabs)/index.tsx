@@ -102,7 +102,7 @@ import { BackupNotice } from '@/components/yoroi/v2/accueil/BackupNotice';
 import { PropositionCoach } from '@/components/yoroi/v2/onboarding/PropositionCoach';
 import { CarteSante } from '@/components/yoroi/v2/accueil/CarteSante';
 import { CarteImportSante, useCarteImportSante } from '@/components/yoroi/v2/accueil/CarteImportSante';
-import { BANDEAU_PROGRESSION, ProgressionBas, ProgressionHaut } from '@/components/yoroi/v2/accueil/ProgressionScene';
+import { BANDEAU_PROGRESSION, ProgressionBas, ProgressionHaut , BandeProgression } from '@/components/yoroi/v2/accueil/ProgressionScene';
 import { CarteRepriseApp, useCarteRepriseApp } from '@/components/yoroi/v2/accueil/CarteRepriseApp';
 import { BlocMange } from '@/components/yoroi/v2/accueil/Mange';
 import { CarteCorpsAccueil, useCarteCorps } from '@/components/yoroi/v2/accueil/CartesCorps';
@@ -204,7 +204,7 @@ export default function Accueil() {
   const hauteurScene = grand ? hauteurSceneGrand(largeurCarte) : hauteurSceneCarte(largeurCarte);
   // 4 décembre 2026 (nouvel accueil) : sur iPhone, une scène plus grande, avec ta progression en bas
   // 5 décembre 2026 (Houari : « la scène est trop grosse ») : plus basse, de 250 à 300
-  const hauteurSceneAccueil = Math.round(Math.min(300, Math.max(250, largeurCarte * 0.76)));
+  const hauteurSceneAccueil = Math.round(Math.min(270, Math.max(220, largeurCarte * 0.68)));
   const rankIndex = Math.max(0, Math.min(4, armure?.rank.index ?? 0));
   // 0 tant que l'utilisateur n'a pas choisi son objectif : on montre alors le nombre de seances seul
   const goal = objectifVise(espace);
@@ -558,7 +558,6 @@ export default function Accueil() {
               carte
               largeur={largeurCarte}
               hauteur={hauteurSceneAccueil}
-              calques={{ bas: { hauteur: BANDEAU_PROGRESSION, contenu: <ProgressionBas armure={armure} /> }, haut: <ProgressionHaut armure={armure} /> }}
               top={insets.top}
               scene={espace.scene}
               name={data.name}
@@ -568,6 +567,9 @@ export default function Accueil() {
               decor={saison ? <DecorScene saison={saison} largeur={largeurCarte} hauteur={hauteurSceneAccueil} haut={HAUT_VOL_CARTE} scrollY={scrollY} dansCarte /> : null}
             />
           </TourAnchor>
+
+          {/* 5 décembre 2026 (idée E) : ta progression sous la scène, le coffre en jaune quand il est prêt */}
+          <BandeProgression armure={armure} />
 
           {/* Ton poids */}
           <Enter i={0}>

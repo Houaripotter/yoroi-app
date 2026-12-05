@@ -5,7 +5,7 @@
  * qui dit comment on gagne des points. Rien d'inventé : tout vient de l'état de l'armure (lib/v2/armure.ts).
  */
 import React from 'react';
-import { View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -13,6 +13,8 @@ import { useCoffrePret } from '@/components/yoroi/v2/dojo/useCoffrePret';
 import type { ArmureState } from '@/lib/v2/armure';
 import { LANG, LANGUES_INFO, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { P, Press } from './kit';
+import { useIllustrations } from '@/components/yoroi/v2/stickers';
+import { paletteSombre } from '@/components/yoroi/livePalette';
 
 /** hauteur du bandeau du bas, dans la carte de la scène */
 export const BANDEAU_PROGRESSION = 112;
@@ -96,6 +98,55 @@ export function ProgressionHaut({ armure }: { armure: ArmureState | null }) {
           <Ink size={12} weight="black" color={P.ink}>{traduirePluriel(serie, serie > 1, '{0} semaine', '{0} semaines', serie)}</Ink>
         </View>
       ) : null}
+    </View>
+  );
+}
+
+/**
+ * 5 décembre 2026, idée E choisie par Houari : la scène reste propre, ta progression vit dans une bande blanche
+ * dessous. À gauche ton rang et sa barre, à droite le bouton du coffre selon son état :
+ * fermé (geste du jour à faire) en bleu « Mon geste », prêt à ouvrir en JAUNE « Ouvrir », ouvert en gris discret.
+ */
+export function BandeProgression({ armure }: { armure: ArmureState | null }) {
+  const router = useRouter();
+  const illus = useIllustrations();
+  const sombre = paletteSombre();
+  if (!armure) return null;
+  const reste = armure.xpToNext ?? null;
+  const prochain = armure.nextStep?.name ?? null;
+  const part = Math.max(0, Math.min(1, armure.rankProgress ?? 0));
+  const etat = armure.coffre?.etat ?? (armure.gesteToday?.done ? 'pret' : 'verrouille');
+  const fond = sombre ? P.ink : P.white;
+  const encre = sombre ? P.paper : P.ink;
+  const doux = sombre ? 'rgba(255,255,255,0.65)' : P.ink2;
+  const bouton =
+    etat === 'pret'
+      ? { libelle: traduire('Ouvrir'), fond: '#F2C14E', texte: '#1B1F3B', sticker: 'coffre_ferme' as const, route: '/(tabs)/dojo', a11y: traduire('Ton coffre est prêt : l’ouvrir') }
+      : etat === 'ouvert'
+        ? { libelle: traduire('Ouvert'), fond: sombre ? 'rgba(255,255,255,0.08)' : '#F1F3F9', texte: doux, sticker: 'coffre_ouvert' as const, route: '/(tabs)/dojo', a11y: traduire('Coffre du jour ouvert. Voir le Dojo') }
+        : { libelle: traduire('Mon geste'), fond: '#2B3A8F', texte: '#FFFFFF', sticker: 'coffre_ferme' as const, route: '/ajouter', a11y: traduire('Fais ton geste du jour : une séance, une pesée ou un verre d’eau ouvre ton coffre') };
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 24, backgroundColor: fond, paddingVertical: 12, paddingLeft: 16, paddingRight: 10, shadowColor: '#1B2A44', shadowOpacity: 0.06, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 2 }}>
+      <Pressable onPress={() => router.push('/(tabs)/dojo' as never)} accessibilityRole="button" accessibilityLabel={traduire('Ton rang : {0}. Voir le Dojo', armure.rankTitle ?? armure.rank?.name ?? '')} style={{ flex: 1, minWidth: 0, gap: 7 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+          <Ink size={15} weight="black" color={encre} numberOfLines={1} style={{ flexShrink: 1 }}>{armure.rankTitle ?? armure.rank?.name ?? ''}</Ink>
+          <Ink size={12} weight="bold" color={doux} numberOfLines={1}>
+            {reste != null && reste > 0 && prochain ? traduire('{0} pts → {1}', milliers(reste), prochain) : traduire('Palier atteint')}
+          </Ink>
+        </View>
+        <View style={{ height: 6, borderRadius: 3, backgroundColor: sombre ? 'rgba(255,255,255,0.15)' : '#E3E8F6', overflow: 'hidden' }}>
+          <View style={{ width: `${Math.round(part * 100)}%`, height: '100%', borderRadius: 3, backgroundColor: sombre ? '#AFC0F2' : '#2B3A8F' }} />
+        </View>
+      </Pressable>
+      <Pressable
+        onPress={() => router.push(bouton.route as never)}
+        accessibilityRole="button"
+        accessibilityLabel={bouton.a11y}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6, paddingLeft: 6, paddingRight: 12, borderRadius: 18, backgroundColor: bouton.fond, opacity: pressed ? 0.85 : 1, shadowColor: etat === 'pret' ? '#F2C14E' : '#000', shadowOpacity: etat === 'pret' ? 0.45 : 0, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } })}
+      >
+        <Image source={illus.img(bouton.sticker)} style={{ width: 30, height: 30 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+        <Ink size={13} weight="black" color={bouton.texte} numberOfLines={1}>{bouton.libelle}</Ink>
+      </Pressable>
     </View>
   );
 }
