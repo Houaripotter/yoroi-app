@@ -86,6 +86,7 @@ import { prochainJourPrevu } from '@/lib/v2/programmes/coach';
 import { dureeEstimee } from '@/lib/v2/programmes/express';
 // 1er novembre 2026, soir : la vraie version du jour, « Push B », quand tes séances alternent
 import { avecVersion } from '@/lib/v2/programmes/alternance';
+import { LeTempsQueJai } from '@/components/yoroi/v2/coach/LeTempsQueJai';
 import type { ImageSourcePropType } from 'react-native';
 
 const NOMS_JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
@@ -397,10 +398,12 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
         onProchaines={() => router.push('/programmes/prochaines' as any)}
       />
     );
-    const commencerJour = (version?: 'allegee' | 'courte') => {
+    const commencerJour = (version?: 'allegee' | 'courte', temps?: number) => {
       const r = routeDuJour(p, jour, semaine);
       // 29 novembre 2026 : la version conseillée par la forme du jour (lib/v2/programmes/formeDuJour.ts)
-      const extra: Record<string, string> = version === 'allegee' ? { allegee: '1' } : version === 'courte' ? { express: '20' } : {};
+      // 5 décembre 2026 (Houari : une seule façon de raccourcir) : la séance courte passe par « Le temps que j'ai »
+      // (lib/v2/coach/tempsDispo.ts), plus par l'ancienne express en supersets
+      const extra: Record<string, string> = temps ? { temps: String(temps) } : version === 'allegee' ? { allegee: '1' } : version === 'courte' ? { temps: '20' } : {};
       router.push({ pathname: r.pathname as any, params: { ...r.params, ...extra } });
     };
     // b. la séance du jour est faite : bravo
@@ -486,6 +489,9 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
           ) : null;
         })()}
         <Commencer label={traduire('Commencer la séance')} onPress={commencer} />
+        {muscu && message.seanceDuJour ? (
+          <LeTempsQueJai exos={jour.exos} onLancer={(m) => commencerJour(undefined, m ?? undefined)} style={{ marginTop: 12, marginRight: marge }} />
+        ) : null}
         <Pied lien={traduire('Voir le programme')} onLien={voirProgramme} note={sansTiret(note) || traduire('Ton coach a tout prévu')} />
       </Cadre>,
     );
