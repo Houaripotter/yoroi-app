@@ -985,9 +985,14 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
                 accessibilityLabel={texteStatut ?? rythmeCourt}
                 style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 48, borderRadius: 16, borderWidth: 1, borderColor: P.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 8, opacity: pressed ? 0.8 : 1 })}
               >
-                <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
-                  <Path d="M4 16a8 8 0 0 1 16 0" stroke={couleurRythme ?? P.muted} strokeWidth={2.3} strokeLinecap="round" />
-                  <Path d="M12 16l4.2-4.6" stroke={couleurRythme ?? P.muted} strokeWidth={2.3} strokeLinecap="round" />
+                {/* 5 décembre 2026 (Houari : « l'icône est pas bien ») : un rond coché quand tu es dans les temps, une horloge sinon */}
+                <Svg width={17} height={17} viewBox="0 0 24 24" fill="none">
+                  <Circle cx={12} cy={12} r={9} stroke={couleurRythme ?? P.muted} strokeWidth={2.2} />
+                  {phrase?.ton === 'vert' ? (
+                    <Path d="M8 12.5l2.7 2.7L16 9.8" stroke={couleurRythme ?? P.muted} strokeWidth={2.3} strokeLinecap="round" strokeLinejoin="round" />
+                  ) : (
+                    <Path d="M12 7.5V12l3 2" stroke={couleurRythme ?? P.muted} strokeWidth={2.3} strokeLinecap="round" strokeLinejoin="round" />
+                  )}
                 </Svg>
                 <Ink size={12} weight="extraBold" color={fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
                   {rythmeCourt}
