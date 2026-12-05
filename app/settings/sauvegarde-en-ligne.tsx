@@ -2,25 +2,25 @@
  * Sauvegarde en ligne chiffrée (5 décembre 2026). Facultative, éteinte par défaut.
  * Elle s'ajoute à la sauvegarde locale, qui reste affichée et inchangée.
  *
- *  1. Éteinte : ce que c'est, ce qui part, le code de récupération, « Activer ».
+ *  6 décembre 2026 (Houari) : plus de code à taper. Un compte Apple ou Google, et c'est tout.
+ *  1. Éteinte : ce que c'est, ce qui part, « Continuer avec Apple / Google » (allume et connecte d'un coup).
  *  2. Connexion Apple (iPhone) ou Google (Android), le même compte que les classements.
- *  3. Nouveau téléphone avec une sauvegarde en ligne : le code pour la restaurer, ou repartir de zéro.
- *  4. Sinon : la clé et le code sont créés sur le téléphone, le code s'affiche une fois, à garder.
- *  5. Prête : la dernière sauvegarde, « Sauvegarder maintenant », « Restaurer », revoir le code, « Désactiver et effacer en ligne ».
+ *  3. Nouveau téléphone avec une sauvegarde en ligne : « Restaurer », le code est relu dans le compte.
+ *  4. Sinon : la clé est créée en silence, son code part dans le compte, première sauvegarde tout de suite.
+ *  5. Prête : la dernière sauvegarde, « Sauvegarder maintenant », « Restaurer », « Désactiver et effacer en ligne ».
  * Logique : lib/v2/sauvegarde/enLigne.ts. Chiffrement : lib/v2/sauvegarde/chiffrementEnLigne.ts.
  */
 import React, { useCallback, useEffect, useState } from 'react';
-import { DeviceEventEmitter, ScrollView, Share, View } from 'react-native';
+import { DeviceEventEmitter, ScrollView, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import * as Clipboard from 'expo-clipboard';
 import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { LargeurPage } from '@/components/yoroi/v2/PageLarge';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
-import { BoutonTexte, Carte, Champ, Message, TeteCarte } from '@/components/yoroi/v2/classements/kit';
+import { BoutonTexte, Carte, Message, TeteCarte } from '@/components/yoroi/v2/classements/kit';
 import { CarreSticker, Petites, useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { ToggleRow } from '@/components/yoroi/v2/espace/ui';
 import type { TeinteA } from '@/components/yoroi/v2/seances/kitA';
@@ -31,7 +31,6 @@ import { logger } from '@/lib/security/logger';
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
 import { connexionDisponible, seConnecter } from '@/lib/v2/social/connexion';
 import type { Fournisseur } from '@/lib/v2/social/connexion';
-import { codeAffichable } from '@/lib/v2/sauvegarde/cleEnLigne';
 import {
   allumer,
   creerCle,
@@ -122,49 +121,6 @@ function Liste({ titre, lignes, teinte, sticker }: { titre: string; lignes: stri
   );
 }
 
-/** Le code, en gros, avec Copier et Partager */
-function CarteCode({ code, onFini, premiereFois }: { code: string; onFini?: () => void; premiereFois?: boolean }) {
-  const { theme } = useYoroiTheme();
-  const [copie, setCopie] = useState(false);
-  const copier = async () => {
-    try {
-      await Clipboard.setStringAsync(code);
-      setCopie(true);
-      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
-    } catch (e) {
-      logger.warn('[sauvegarde en ligne] copie du code', e);
-    }
-  };
-  const partager = async () => {
-    try {
-      await Share.share({ message: traduire('Mon code de récupération YOROI : {0}', code) });
-    } catch (e) {
-      logger.warn('[sauvegarde en ligne] partage du code', e);
-    }
-  };
-  return (
-    <Carte>
-      <TeteCarte
-        sticker="cle"
-        teinte="creme"
-        titre={traduire('Ton code de récupération')}
-        texte={traduire('Il ouvre ta sauvegarde sur un nouveau téléphone. Garde le dans un endroit sûr : ton gestionnaire de mots de passe, ou sur papier.')}
-      />
-      <Ink size={21} weight="black" selectable style={{ textAlign: 'center', letterSpacing: 1.5, lineHeight: 32 }} accessibilityLabel={traduire('Ton code de récupération')}>
-        {code}
-      </Ink>
-      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8 }}>
-        <BoutonTexte label={copie ? traduire('Copié') : traduire('Copier')} onPress={() => void copier()} />
-        <BoutonTexte label={traduire('Partager')} onPress={() => void partager()} />
-      </View>
-      <Ink size={13.5} weight="bold" color={theme.colors.textSecondary} style={{ textAlign: 'center', lineHeight: 20 }}>
-        {traduire('Si tu perds ce code et ton téléphone, ta sauvegarde en ligne ne peut plus être lue. Ni par toi, ni par YOROI.')}
-      </Ink>
-      {onFini ? <BoutonPrincipal label={premiereFois ? traduire('J’ai gardé mon code') : traduire('Fermer')} onPress={onFini} /> : null}
-    </Carte>
-  );
-}
-
 export default function SauvegardeEnLigneScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -175,9 +131,6 @@ export default function SauvegardeEnLigneScreen() {
   const [etape, setEtape] = useState<Etape | 'chargement'>('chargement');
   const [etat, setEtat] = useState<EtatLocal>({ derniere: null, taille: null, dernierEchec: null });
   const [fournisseur, setFournisseur] = useState<Fournisseur | null>(null);
-  const [nouveauCode, setNouveauCode] = useState<string | null>(null);
-  const [codeVu, setCodeVu] = useState<string | null>(null);
-  const [saisie, setSaisie] = useState('');
   const [occupe, setOccupe] = useState<null | 'activer' | 'connexion' | 'sauver' | 'restaurer' | 'effacer'>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -190,9 +143,16 @@ export default function SauvegardeEnLigneScreen() {
       const [e, l, p] = await Promise.all([etapeActuelle(), lireEtatLocal(), photosIncluses()]);
       setEtat(l);
       setAvecPhotos(p);
+      if (e === 'sans_cle') {
+        // connecté, aucune sauvegarde à ce compte : la clé se crée en silence, son code part dans le compte
+        await creerCle();
+        setEtape('prete');
+        void sauver();
+        return;
+      }
       setEtape(e);
       if (e === 'prete') placeUtilisee().then(setPlace).catch(() => {});
-      if (e === 'connexion') setFournisseur(await connexionDisponible());
+      if (e === 'connexion' || e === 'eteinte') setFournisseur(await connexionDisponible());
     } catch (err) {
       logger.warn('[sauvegarde en ligne] état', err);
       setEtape('eteinte');
@@ -209,11 +169,14 @@ export default function SauvegardeEnLigneScreen() {
     return () => sub.remove();
   }, [charger]);
 
+  // « Continuer avec Apple / Google » : allume et connecte d'un seul geste
   const activer = async () => {
     setOccupe('activer');
     setErreur(null);
     try {
       await allumer();
+      const r = await seConnecter('sauvegarde');
+      if (!r.ok && r.raison !== 'annule') setErreur(traduire('La connexion n’a pas abouti. Réessaie.'));
       await charger();
     } finally {
       setOccupe(null);
@@ -233,24 +196,6 @@ export default function SauvegardeEnLigneScreen() {
     } finally {
       setOccupe(null);
     }
-  };
-
-  const creer = async () => {
-    setOccupe('activer');
-    try {
-      setNouveauCode(await creerCle());
-    } catch (e) {
-      logger.warn('[sauvegarde en ligne] création de la clé', e);
-      setErreur(traduire('La clé n’a pas pu être créée. Réessaie.'));
-    } finally {
-      setOccupe(null);
-    }
-  };
-
-  const premiereSauvegarde = async () => {
-    setNouveauCode(null);
-    await charger();
-    await sauver();
   };
 
   const sauver = async () => {
@@ -307,25 +252,10 @@ export default function SauvegardeEnLigneScreen() {
     void inclurePhotos(oui);
   };
 
-  const restaurerAvecCode = async () => {
-    setOccupe('restaurer');
-    setErreur(null);
-    try {
-      const r = await restaurer({ code: saisie, progression: suivre });
-      finRestauration(r);
-      if (r.ok || r.erreur === 'annule') {
-        setSaisie('');
-        await charger();
-      } else setErreur(phraseErreur(r.erreur));
-    } finally {
-      setOccupe(null);
-    }
-  };
-
   const repartir = () => {
     appAlert(
       traduire('Repartir de zéro ?'),
-      traduire('Les sauvegardes en ligne de ce compte sont effacées. Sans leur code, personne ne peut plus les lire de toute façon. Une nouvelle clé et un nouveau code sont créés sur ce téléphone.'),
+      traduire('Les sauvegardes en ligne de ce compte sont effacées. Ce téléphone repart avec une sauvegarde neuve.'),
       [
         { text: traduire('Annuler'), style: 'cancel' },
         {
@@ -336,7 +266,9 @@ export default function SauvegardeEnLigneScreen() {
               setOccupe('activer');
               setErreur(null);
               try {
-                setNouveauCode(await repartirDeZero());
+                await repartirDeZero();
+                await charger();
+                await sauver();
               } catch {
                 setErreur(phraseErreur('reseau'));
               } finally {
@@ -367,7 +299,6 @@ export default function SauvegardeEnLigneScreen() {
                 if (!r.ok) setErreur(phraseErreur(r.erreur));
                 else {
                   setInfo(null);
-                  setCodeVu(null);
                   await charger();
                 }
               } finally {
@@ -380,10 +311,6 @@ export default function SauvegardeEnLigneScreen() {
     );
   };
 
-  const revoirCode = async () => {
-    setCodeVu(await codeAffichable());
-  };
-
   let contenu: React.ReactNode = null;
   if (etape === 'chargement') {
     contenu = (
@@ -391,8 +318,6 @@ export default function SauvegardeEnLigneScreen() {
         {traduire('Chargement')}
       </Ink>
     );
-  } else if (nouveauCode) {
-    contenu = <CarteCode code={nouveauCode} premiereFois onFini={() => void premiereSauvegarde()} />;
   } else if (etape === 'non_configure') {
     contenu = (
       <Carte>
@@ -415,29 +340,23 @@ export default function SauvegardeEnLigneScreen() {
           teinte="menthe"
           sticker="sauvegarde"
           lignes={[
-            traduire('Ta sauvegarde est chiffrée sur ton téléphone, avant de partir.'),
-            traduire('Le serveur ne reçoit qu’un fichier illisible. Personne ne peut le lire, pas même YOROI.'),
-            traduire('Une fois par jour en Wi Fi, ou quand tu appuies sur Sauvegarder.'),
-            traduire('Les 3 dernières sont gardées, en Europe.'),
+            traduire('Tu crées ton compte avec Apple ou Google, en un toucher. Pas de mot de passe.'),
+            traduire('Ensuite tout se fait seul : une sauvegarde par jour, en Wi Fi.'),
+            traduire('Nouveau téléphone ? Tu te reconnectes, et tout revient.'),
             traduire('Tout ce que tu enregistres dans l’app part : séances, réglages, photos et vidéos.'),
-            traduire('Chaque photo est chiffrée elle aussi, et n’est envoyée qu’une fois.'),
-          ]}
-        />
-        <Liste
-          titre={traduire('Ton code de récupération')}
-          teinte="peche"
-          sticker="cle"
-          lignes={[
-            traduire('À l’activation, YOROI te donne un code de 32 caractères.'),
-            traduire('Sur un nouveau téléphone, ce code ouvre ta sauvegarde.'),
-            traduire('Si tu perds ce code et ton téléphone, ta sauvegarde en ligne ne peut plus être lue. Ni par toi, ni par YOROI.'),
+            traduire('Elle est chiffrée, et seul ton compte peut l’ouvrir. Les 3 dernières sont gardées, en Europe.'),
           ]}
         />
         <Carte>
-          <Ink size={14} weight="medium" color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 20 }}>
-            {traduire('Connexion avec Apple ou Google, le même compte que les classements. Tu peux tout effacer du serveur en un geste.')}
+          <Message texte={erreur} erreur />
+          {fournisseur ? (
+            <BoutonPrincipal label={fournisseur === 'apple' ? traduire('Continuer avec Apple') : traduire('Continuer avec Google')} onPress={() => void activer()} loading={occupe === 'activer'} disabled={!!occupe} />
+          ) : (
+            <Message texte={traduire('La connexion Apple ou Google arrive avec la prochaine version de l’app.')} />
+          )}
+          <Ink size={13} weight="medium" color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 19 }}>
+            {traduire('On ne demande ni ton nom ni ton adresse mail. Tu peux tout effacer du serveur en un geste.')}
           </Ink>
-          <BoutonPrincipal label={traduire('Activer')} onPress={() => void activer()} loading={occupe === 'activer'} disabled={!!occupe} />
         </Carte>
       </View>
     );
@@ -461,29 +380,19 @@ export default function SauvegardeEnLigneScreen() {
           sticker="coffre_ferme"
           teinte="lilas"
           titre={traduire('Une sauvegarde t’attend')}
-          texte={traduire('Ce compte a déjà une sauvegarde en ligne. Entre ton code de récupération pour la remettre sur ce téléphone.')}
-        />
-        <Champ
-          value={saisie}
-          onChangeText={setSaisie}
-          autoCapitalize="characters"
-          placeholder={traduire('Ton code de 32 caractères')}
-          accessibilityLabel={traduire('Ton code de récupération')}
-          style={{ fontSize: 16 }}
+          texte={traduire('Ton compte a déjà une sauvegarde. Remets la sur ce téléphone en un toucher.')}
         />
         <Message texte={progression} />
         <Message texte={erreur} erreur />
-        <BoutonPrincipal label={traduire('Restaurer')} onPress={() => void restaurerAvecCode()} loading={occupe === 'restaurer'} disabled={!!occupe || saisie.replace(/\s/g, '').length < 32} />
-        <BoutonTexte label={traduire('J’ai perdu mon code : repartir de zéro')} onPress={repartir} danger disabled={!!occupe} />
+        <BoutonPrincipal label={traduire('Restaurer')} onPress={restaurerAvecCle} loading={occupe === 'restaurer'} disabled={!!occupe} />
+        <BoutonTexte label={traduire('Repartir de zéro')} onPress={repartir} danger disabled={!!occupe} />
       </Carte>
     );
   } else if (etape === 'sans_cle') {
     contenu = (
-      <Carte>
-        <TeteCarte sticker="cle" teinte="creme" titre={traduire('Dernière étape')} texte={traduire('YOROI crée ta clé et ton code de récupération sur ce téléphone. Ils ne sont jamais envoyés.')} />
-        <Message texte={erreur} erreur />
-        <BoutonPrincipal label={traduire('Créer mon code')} onPress={() => void creer()} loading={occupe === 'activer'} disabled={!!occupe} />
-      </Carte>
+      <Ink size={14} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', paddingVertical: 40 }}>
+        {traduire('Chargement')}
+      </Ink>
     );
   } else if (etape === 'prete') {
     const echecRecent = !!etat.dernierEchec && (!etat.derniere || etat.dernierEchec > etat.derniere);
@@ -521,14 +430,6 @@ export default function SauvegardeEnLigneScreen() {
           {etat.tropGros ? <Message texte={traduire('{0} fichiers de plus de 10 Mo restent seulement sur ton téléphone.', etat.tropGros)} /> : null}
           {etat.fichiersIncomplets ? <Message texte={traduire('Une partie des photos partira à la prochaine sauvegarde.')} /> : null}
         </Carte>
-        {codeVu ? (
-          <CarteCode code={codeVu} onFini={() => setCodeVu(null)} />
-        ) : (
-          <Carte>
-            <TeteCarte sticker="cle" teinte="creme" titre={traduire('Ton code de récupération')} texte={traduire('Pour ouvrir ta sauvegarde sur un nouveau téléphone.')} />
-            <BoutonTexte label={traduire('Revoir mon code')} onPress={() => void revoirCode()} />
-          </Carte>
-        )}
         <Carte>
           <Ink size={14} weight="medium" color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 20 }}>
             {traduire('Ta sauvegarde locale continue comme avant, à côté de celle ci.')}
@@ -547,7 +448,7 @@ export default function SauvegardeEnLigneScreen() {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <EnTete titre={traduire('Sauvegarde en ligne')} sousTitre={traduire('Chiffrée, facultative')} onRetour={() => router.back()} repli="/settings/sauvegardes" zoneSure="insets" style={{ marginHorizontal: -16 }} />
+          <EnTete titre={traduire('Sauvegarde en ligne')} sousTitre={traduire('Avec ton compte Apple ou Google')} onRetour={() => router.back()} repli="/settings/sauvegardes" zoneSure="insets" style={{ marginHorizontal: -16 }} />
           {contenu}
         </ScrollView>
       </LargeurPage>

@@ -56,6 +56,8 @@ const CLE_EMPREINTES = 'yoroi.sauvegardeEnLigne.empreintes';
 /** les objets utilisés par les 3 dernières sauvegardes envoyées par ce téléphone, la plus récente d'abord */
 const CLE_HISTORIQUE = 'yoroi.sauvegardeEnLigne.historique';
 const NOM_VALIDE = /^\d{8}T\d{9}Z\.yrsv$/;
+/** 6 décembre 2026 : « 1 » quand le code de récupération de ce téléphone est bien déposé sur le serveur (table backup_keys) */
+const CLE_CODE_DEPOSE = 'yoroi.sauvegardeEnLigne.codeDepose';
 
 export interface EtatLocal {
   derniere: string | null;
@@ -190,8 +192,38 @@ export async function allumer(): Promise<void> {
 export async function creerCle(): Promise<string> {
   const s = nouveauxSecrets(moteur());
   await ecrireSecrets(s);
+  await AsyncStorage.removeItem(CLE_CODE_DEPOSE).catch(() => {});
+  // 6 décembre 2026 : le code part tout de suite dans le compte ; s'il échoue, la prochaine sauvegarde réessaie
+  await deposerCodeSiBesoin(s.code).catch(() => {});
   changer();
   return formaterCode(s.code);
+}
+
+// ---------------------------------------------------------------------------------------------
+// 6 décembre 2026 (décision de Houari) : plus de code à taper. Le code de récupération est gardé dans le compte
+// (table backup_keys, lisible seulement par ce compte, supabase/migrations/20261206010000_sauvegarde_sans_code.sql).
+// Sur un nouveau téléphone, se connecter avec Apple ou Google suffit : l'app relit le code et ouvre la sauvegarde.
+// ---------------------------------------------------------------------------------------------
+async function deposerCodeSiBesoin(code: Uint8Array): Promise<void> {
+  if ((await AsyncStorage.getItem(CLE_CODE_DEPOSE).catch(() => null)) === '1') return;
+  const { c, uid } = await client();
+  const { error } = await c.from('backup_keys').upsert({ user_id: uid, recovery_code: versBase64(code), updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  if (error) throw erreurReseau(error);
+  await AsyncStorage.setItem(CLE_CODE_DEPOSE, '1').catch(() => {});
+}
+
+/** Le code gardé dans le compte, ou null s'il n'y en a pas */
+async function codeDuCompte(): Promise<Uint8Array | null> {
+  const { c } = await client();
+  const { data, error } = await c.from('backup_keys').select('recovery_code').maybeSingle();
+  if (error) throw erreurReseau(error);
+  const brut = (data as { recovery_code?: string } | null)?.recovery_code;
+  if (!brut) return null;
+  try {
+    return depuisBase64(brut);
+  } catch {
+    return null;
+  }
 }
 
 /** « Inclure mes photos » : allumé par défaut */
@@ -514,6 +546,8 @@ async function sauvegarder(raison: 'auto' | 'bouton', budgetFichiers?: number): 
     const { c, uid } = await client();
     const secrets = await lireSecrets();
     if (!secrets) throw new ErreurEnLigne('pas_de_cle');
+    // sans le code dans le compte, la sauvegarde ne pourrait pas revenir sur un nouveau téléphone : on ne l'envoie pas
+    await deposerCodeSiBesoin(secrets.code);
 
     // même contenu que la sauvegarde locale, sans les photos (elles ne quittent pas le téléphone)
     const { construireDonneesSauvegarde } = charger<typeof import('@/lib/exportService')>('exportService');
@@ -657,14 +691,27 @@ export async function restaurer(
       const r = await ouvrirAvecCode(moteur(), code, fichier);
       // la bonne clé : gardée sur ce téléphone, les prochaines sauvegardes s'ouvriront avec le même code
       await ecrireSecrets({ cle: r.cle, code });
+      await AsyncStorage.removeItem(CLE_CODE_DEPOSE).catch(() => {});
+      await deposerCodeSiBesoin(code).catch(() => {});
       changer();
       clair = r.clair;
       cle = r.cle;
     } else {
       const s = await lireSecrets();
-      if (!s) throw new ErreurEnLigne('pas_de_cle');
-      clair = await ouvrirAvecCle(moteur(), s.cle, fichier);
-      cle = s.cle;
+      if (s) {
+        clair = await ouvrirAvecCle(moteur(), s.cle, fichier);
+        cle = s.cle;
+      } else {
+        // nouveau téléphone : le code gardé dans le compte ouvre la sauvegarde, puis la clé reste ici
+        const code = await codeDuCompte();
+        if (!code) throw new ErreurEnLigne('pas_de_cle');
+        const r = await ouvrirAvecCode(moteur(), code, fichier);
+        await ecrireSecrets({ cle: r.cle, code });
+        await AsyncStorage.setItem(CLE_CODE_DEPOSE, '1').catch(() => {});
+        changer();
+        clair = r.clair;
+        cle = r.cle;
+      }
     }
 
     // la liste des fichiers sort des données ; les adresses sont recollées sur le dossier de ce téléphone.
@@ -713,11 +760,14 @@ async function effacerEnLigne(): Promise<void> {
   await AsyncStorage.multiRemove([CLE_HISTORIQUE, CLE_EMPREINTES]).catch(() => {});
   const { error: e2 } = await c.rpc('delete_my_backups');
   if (e2) throw erreurReseau(e2);
+  const { error: e3 } = await c.from('backup_keys').delete().eq('user_id', uid);
+  if (e3) throw erreurReseau(e3);
+  await AsyncStorage.removeItem(CLE_CODE_DEPOSE).catch(() => {});
 }
 
 async function oublierLocalement(): Promise<void> {
   await effacerSecrets();
-  await AsyncStorage.removeItem(CLE_ETAT).catch(() => {});
+  await AsyncStorage.multiRemove([CLE_ETAT, CLE_CODE_DEPOSE]).catch(() => {});
   await ecrireInterrupteurSauvegarde(false);
   // les classements éteints aussi : plus besoin de la session
   if (!(await lireInterrupteur())) {
