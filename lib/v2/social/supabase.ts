@@ -1,0 +1,191 @@
+/**
+ * Classements entre amis, étape 1 (5 décembre 2026) : le client Supabase, FACULTATIF.
+ *
+ * Règles (voir .cursor/rules/security.md, section « Backend facultatif : classements ») :
+ *  - rien ne se charge tant que l'interrupteur « Classements et partage » est éteint (éteint par défaut) ;
+ *  - rien ne se charge si EXPO_PUBLIC_SUPABASE_URL ou EXPO_PUBLIC_SUPABASE_ANON_KEY manque : l'app reste 100 % locale ;
+ *  - seule la clé PUBLIQUE (anon ou publishable) est dans l'app. La clé service_role n'y va JAMAIS ;
+ *  - toute la sécurité des données est dans la RLS du serveur (supabase/migrations/20261205120100_...) ;
+ *  - la session est gardée sur le téléphone, dans expo-secure-store (Trousseau iOS, Keystore Android).
+ *
+ * @supabase/supabase-js est chargé par require() seulement quand on en a besoin : tant que l'interrupteur est
+ * éteint, son code n'est même pas exécuté.
+ */
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
+import { DeviceEventEmitter } from 'react-native';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { logger } from '@/lib/security/logger';
+
+/** L'interrupteur « Classements et partage », éteint par défaut */
+export const CLE_INTERRUPTEUR = 'yoroi.classements.actif';
+/** Émis quand l'interrupteur, la connexion, le profil ou les amis changent */
+export const CLASSEMENTS_CHANGED_EVENT = 'YOROI_CLASSEMENTS_CHANGED';
+
+// Accès LITTÉRAL obligatoire : Expo remplace process.env.EXPO_PUBLIC_... au moment de la construction.
+const URL_PROJET = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const CLE_PUBLIQUE = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+
+/** Vrai si les deux variables sont là et ont une forme plausible (https, clé non vide) */
+export function serveurConfigure(): boolean {
+  if (!URL_PROJET || !CLE_PUBLIQUE) return false;
+  if (!/^https:\/\/[A-Za-z0-9.-]+(:\d+)?\/?$/.test(URL_PROJET)) return false;
+  // garde fou : une clé service_role ne doit jamais être dans l'app
+  if (cleServiceRole(CLE_PUBLIQUE)) {
+    logger.error('[classements] clé service_role détectée dans EXPO_PUBLIC_SUPABASE_ANON_KEY : client désactivé');
+    return false;
+  }
+  return CLE_PUBLIQUE.length >= 20;
+}
+
+/** Détecte une clé secrète : nouvelle forme « sb_secret_ », ou ancien JWT dont le rôle est service_role */
+export function cleServiceRole(cle: string): boolean {
+  if (cle.startsWith('sb_secret_')) return true;
+  const morceaux = cle.split('.');
+  if (morceaux.length !== 3) return false;
+  try {
+    const b64 = morceaux[1].replace(/-/g, '+').replace(/_/g, '/');
+    const brut = typeof atob === 'function' ? atob(b64 + '==='.slice((b64.length + 3) % 4)) : '';
+    return /"role"\s*:\s*"service_role"/.test(brut);
+  } catch {
+    return false;
+  }
+}
+
+let actifEnMemoire: boolean | null = null;
+
+export async function lireInterrupteur(): Promise<boolean> {
+  if (actifEnMemoire !== null) return actifEnMemoire;
+  try {
+    actifEnMemoire = (await AsyncStorage.getItem(CLE_INTERRUPTEUR)) === '1';
+  } catch {
+    actifEnMemoire = false;
+  }
+  return actifEnMemoire;
+}
+
+export async function ecrireInterrupteur(actif: boolean): Promise<void> {
+  actifEnMemoire = actif;
+  try {
+    await AsyncStorage.setItem(CLE_INTERRUPTEUR, actif ? '1' : '0');
+  } catch (e) {
+    logger.error('[classements] interrupteur non enregistré', e);
+  }
+  DeviceEventEmitter.emit(CLASSEMENTS_CHANGED_EVENT);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Session sur le téléphone : expo-secure-store, découpée en morceaux (une valeur du Keystore Android
+// est limitée à environ 2 Ko, une session Supabase peut dépasser).
+// ---------------------------------------------------------------------------------------------
+const TAILLE_MORCEAU = 1800;
+const OPTIONS_STORE: SecureStore.SecureStoreOptions = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY };
+
+function cleSure(cle: string): string {
+  return cle.replace(/[^A-Za-z0-9._-]/g, '_');
+}
+
+export const stockageSession = {
+  async getItem(cle: string): Promise<string | null> {
+    try {
+      const k = cleSure(cle);
+      const n = Number(await SecureStore.getItemAsync(`${k}.n`, OPTIONS_STORE));
+      if (!Number.isInteger(n) || n <= 0) return null;
+      let tout = '';
+      for (let i = 0; i < n; i++) {
+        const part = await SecureStore.getItemAsync(`${k}.${i}`, OPTIONS_STORE);
+        if (part === null) return null;
+        tout += part;
+      }
+      return tout;
+    } catch (e) {
+      logger.warn('[classements] lecture de session impossible', e);
+      return null;
+    }
+  },
+  async setItem(cle: string, valeur: string): Promise<void> {
+    const k = cleSure(cle);
+    const ancien = Number(await SecureStore.getItemAsync(`${k}.n`, OPTIONS_STORE).catch(() => null)) || 0;
+    const n = Math.max(1, Math.ceil(valeur.length / TAILLE_MORCEAU));
+    for (let i = 0; i < n; i++) {
+      await SecureStore.setItemAsync(`${k}.${i}`, valeur.slice(i * TAILLE_MORCEAU, (i + 1) * TAILLE_MORCEAU), OPTIONS_STORE);
+    }
+    await SecureStore.setItemAsync(`${k}.n`, String(n), OPTIONS_STORE);
+    for (let i = n; i < ancien; i++) {
+      await SecureStore.deleteItemAsync(`${k}.${i}`, OPTIONS_STORE).catch(() => {});
+    }
+  },
+  async removeItem(cle: string): Promise<void> {
+    const k = cleSure(cle);
+    const n = Number(await SecureStore.getItemAsync(`${k}.n`, OPTIONS_STORE).catch(() => null)) || 0;
+    for (let i = 0; i < n; i++) {
+      await SecureStore.deleteItemAsync(`${k}.${i}`, OPTIONS_STORE).catch(() => {});
+    }
+    await SecureStore.deleteItemAsync(`${k}.n`, OPTIONS_STORE).catch(() => {});
+  },
+};
+
+let client: SupabaseClient | null = null;
+
+/** Crée le client une seule fois. N'est appelé que si l'interrupteur est allumé et le serveur configuré. */
+function creerClient(): SupabaseClient | null {
+  if (client) return client;
+  if (!serveurConfigure() || !URL_PROJET || !CLE_PUBLIQUE) return null;
+  try {
+    // chargement à la demande : rien n'est exécuté tant que les classements sont éteints
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { createClient } = require('@supabase/supabase-js') as typeof import('@supabase/supabase-js');
+    client = createClient(URL_PROJET, CLE_PUBLIQUE, {
+      auth: {
+        storage: stockageSession,
+        storageKey: 'yoroi.classements.session',
+        autoRefreshToken: true,
+        persistSession: true,
+        detectSessionInUrl: false,
+      },
+      global: { headers: { 'X-Client-Info': 'yoroi-app' } },
+    });
+    return client;
+  } catch (e) {
+    logger.error('[classements] client Supabase indisponible', e);
+    return null;
+  }
+}
+
+/**
+ * Le client, ou null si les classements sont éteints, non configurés, ou le paquet absent.
+ * Tout appel réseau des classements passe par ici.
+ */
+export async function obtenirClient(): Promise<SupabaseClient | null> {
+  if (!serveurConfigure()) return null;
+  if (!(await lireInterrupteur())) return null;
+  return creerClient();
+}
+
+/** L'identifiant du compte connecté, ou null */
+export async function idConnecte(): Promise<string | null> {
+  const c = await obtenirClient();
+  if (!c) return null;
+  try {
+    const { data } = await c.auth.getSession();
+    return data.session?.user?.id ?? null;
+  } catch (e) {
+    logger.warn('[classements] session illisible', e);
+    return null;
+  }
+}
+
+/** Déconnexion locale (le compte reste sur le serveur), puis oubli du client */
+export async function deconnecterLocal(): Promise<void> {
+  const c = client;
+  if (c) {
+    try {
+      await c.auth.signOut({ scope: 'local' });
+    } catch (e) {
+      logger.warn('[classements] déconnexion', e);
+    }
+  }
+  await stockageSession.removeItem('yoroi.classements.session').catch(() => {});
+  client = null;
+  DeviceEventEmitter.emit(CLASSEMENTS_CHANGED_EVENT);
+}

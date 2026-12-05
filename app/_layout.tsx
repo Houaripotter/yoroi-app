@@ -254,6 +254,17 @@ function RootLayoutContent() {
       .catch(() => {});
   }, []);
 
+  // 5 decembre 2026 : classements entre amis (facultatifs). Le resume de la semaine part au plus une fois par jour,
+  // quelques secondes apres le lancement. Interrupteur eteint ou serveur non configure : rien ne se charge, aucun reseau.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      import('@/lib/v2/social/envoi')
+        .then(({ envoyerUneFoisParJour }) => envoyerUneFoisParJour())
+        .catch(() => {});
+    }, 8000);
+    return () => clearTimeout(t);
+  }, []);
+
   // Streak at risk : vérifie au lancement + à chaque foreground
   // Envoie une notif si user a streak ≥ 3j, pas de séance aujourd'hui, et il est entre 19h-22h
   useEffect(() => {

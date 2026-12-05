@@ -677,6 +677,8 @@ export default function Dojo() {
               { label: traduire('Mes cartes à partager'), sub: traduire('Séances, records, objectifs, mois et année'), href: '/mes-cartes' },
               { label: traduire('Carte de combattant'), href: '/fighter-card' },
               { label: traduire('Partager tes séances et bilans'), href: '/share-hub' },
+              // 5 decembre 2026 : classements entre amis (etape 1 Supabase), facultatifs, eteints par defaut
+              { label: traduire('Classements entre amis'), sub: traduire('Facultatif, éteint par défaut'), href: '/classements' },
             ]}
           />
         </Section>
