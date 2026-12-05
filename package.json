@@ -14,7 +14,8 @@
     "test:coverage": "jest --coverage",
     "test:stress": "jest --testPathPattern=stress --verbose",
     "postinstall": "npx patch-package",
-    "check-translations": "node scripts/check-translations.js"
+    "check-translations": "node scripts/check-translations.js",
+    "manque": "python3 scripts/i18n/manque.py"
   },
   "dependencies": {
     "@expo/env": "^2.1.1",

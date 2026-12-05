@@ -154,6 +154,16 @@ function load(): Record<string, string> {
   return dictionnaire(LANG);
 }
 
+/**
+ * Cherche une clé dans la langue courante. Si elle manque, repli sur l'anglais.
+ * Le français ne reste affiché qu'en dernier recours (clé absente partout).
+ */
+function cherche(cle: string): string | undefined {
+  const t = load()[cle];
+  if (t !== undefined || LANG === 'en') return t;
+  return dictionnaire('en')[cle];
+}
+
 const BORDS = /^(\s*)([\s\S]*?)(\s*)$/;
 
 /** Traduit une phrase française. Les {0}, {1} sont remplacés par les valeurs, après traduction. */
@@ -167,7 +177,7 @@ export function traduire(fr: string | null | undefined, ...valeurs: unknown[]): 
   if (LANG !== 'fr') {
     const m = BORDS.exec(fr);
     if (m) {
-      const t = load()[m[2].replace(/\s+/g, ' ')];
+      const t = cherche(m[2].replace(/\s+/g, ' '));
       if (t !== undefined) out = m[1] + t + m[3];
     }
   }
@@ -183,7 +193,7 @@ export function traduire(fr: string | null | undefined, ...valeurs: unknown[]): 
  * Cherche la clé « fr§sens » dans le dictionnaire, sinon fait comme traduire(fr). Le français ne change pas.
  */
 export function traduireSens(sens: string, fr: string, ...valeurs: unknown[]): string {
-  const t = LANG !== 'fr' ? load()[`${fr}§${sens}`] : undefined;
+  const t = LANG !== 'fr' ? cherche(`${fr}§${sens}`) : undefined;
   if (t === undefined) return traduire(fr, ...valeurs);
   if (valeurs.length === 0) return t;
   return t.replace(/\{(\d+)\}/g, (tout, i) => {
