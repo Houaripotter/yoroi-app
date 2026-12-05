@@ -59,6 +59,11 @@ export const SECURE_DATA_KEYS = [
 /** Tables jamais copiees telles quelles : catalogue reconstruit, synchro propre a l'appareil, sauvegardes de demo */
 const TABLE_SKIP = new Set(['events_catalog', 'app_metadata', 'sync_state', 'sync_tombstones', 'sqlite_sequence', 'android_metadata']);
 
+/** 5 décembre 2026 : pour le test de couverture (__tests__/unit/sauvegardeCouverture.test.ts) */
+export function isTableSkipped(name: string): boolean {
+  return TABLE_SKIP.has(name) || name.startsWith('sqlite_') || name.startsWith('demo_bak_');
+}
+
 export async function collectAllStorage(): Promise<Record<string, string>> {
   const out: Record<string, string> = {};
   const keys = ((await AsyncStorage.getAllKeys()) ?? []).filter((k) => !isStorageKeySkipped(k));

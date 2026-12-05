@@ -22,6 +22,7 @@ import { LargeurPage } from '@/components/yoroi/v2/PageLarge';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { BoutonTexte, Carte, Champ, Message, TeteCarte } from '@/components/yoroi/v2/classements/kit';
 import { CarreSticker, Petites, useTeinte } from '@/components/yoroi/v2/seances/kitA';
+import { ToggleRow } from '@/components/yoroi/v2/espace/ui';
 import type { TeinteA } from '@/components/yoroi/v2/seances/kitA';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
@@ -36,13 +37,16 @@ import {
   creerCle,
   desactiverEtEffacer,
   etapeActuelle,
+  inclurePhotos,
   lireEtatLocal,
+  photosIncluses,
+  placeUtilisee,
   repartirDeZero,
   restaurer,
   sauvegarderMaintenant,
   SAUVEGARDE_EN_LIGNE_CHANGED_EVENT,
 } from '@/lib/v2/sauvegarde/enLigne';
-import type { CodeErreurEnLigne, Etape, EtatLocal } from '@/lib/v2/sauvegarde/enLigne';
+import type { CodeErreurEnLigne, Etape, EtatLocal, PlaceUtilisee } from '@/lib/v2/sauvegarde/enLigne';
 
 /** Les mots d'erreur, en phrase */
 function phraseErreur(code: CodeErreurEnLigne): string {
@@ -177,12 +181,17 @@ export default function SauvegardeEnLigneScreen() {
   const [occupe, setOccupe] = useState<null | 'activer' | 'connexion' | 'sauver' | 'restaurer' | 'effacer'>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  const [avecPhotos, setAvecPhotos] = useState(true);
+  const [place, setPlace] = useState<PlaceUtilisee | null>(null);
+  const [progression, setProgression] = useState<string | null>(null);
 
   const charger = useCallback(async () => {
     try {
-      const [e, l] = await Promise.all([etapeActuelle(), lireEtatLocal()]);
+      const [e, l, p] = await Promise.all([etapeActuelle(), lireEtatLocal(), photosIncluses()]);
       setEtat(l);
+      setAvecPhotos(p);
       setEtape(e);
+      if (e === 'prete') placeUtilisee().then(setPlace).catch(() => {});
       if (e === 'connexion') setFournisseur(await connexionDisponible());
     } catch (err) {
       logger.warn('[sauvegarde en ligne] état', err);
@@ -195,6 +204,7 @@ export default function SauvegardeEnLigneScreen() {
     void charger();
     const sub = DeviceEventEmitter.addListener(SAUVEGARDE_EN_LIGNE_CHANGED_EVENT, () => {
       lireEtatLocal().then(setEtat).catch(() => {});
+      placeUtilisee().then(setPlace).catch(() => {});
     });
     return () => sub.remove();
   }, [charger]);
@@ -271,8 +281,9 @@ export default function SauvegardeEnLigneScreen() {
               setOccupe('restaurer');
               setErreur(null);
               try {
-                const r = await restaurer();
+                const r = await restaurer({ progression: suivre });
                 if (!r.ok && r.erreur !== 'annule') setErreur(phraseErreur(r.erreur));
+                finRestauration(r);
               } finally {
                 setOccupe(null);
               }
@@ -283,11 +294,25 @@ export default function SauvegardeEnLigneScreen() {
     );
   };
 
+  const suivre = (fait: number, total: number) => {
+    setProgression(fait < total ? traduire('Photos et fichiers : {0} sur {1}', fait, total) : null);
+  };
+
+  const finRestauration = (r: { ok: boolean; fichiersManquants?: number }) => {
+    if (r.ok && r.fichiersManquants) setErreur(traduire('{0} photos ou fichiers ne sont pas revenus. Réessaie Restaurer plus tard.', r.fichiersManquants));
+  };
+
+  const changerPhotos = (oui: boolean) => {
+    setAvecPhotos(oui);
+    void inclurePhotos(oui);
+  };
+
   const restaurerAvecCode = async () => {
     setOccupe('restaurer');
     setErreur(null);
     try {
-      const r = await restaurer({ code: saisie });
+      const r = await restaurer({ code: saisie, progression: suivre });
+      finRestauration(r);
       if (r.ok || r.erreur === 'annule') {
         setSaisie('');
         await charger();
@@ -394,7 +419,8 @@ export default function SauvegardeEnLigneScreen() {
             traduire('Le serveur ne reçoit qu’un fichier illisible. Personne ne peut le lire, pas même YOROI.'),
             traduire('Une fois par jour en Wi Fi, ou quand tu appuies sur Sauvegarder.'),
             traduire('Les 3 dernières sont gardées, en Europe.'),
-            traduire('Sans les photos : elles restent sur ton téléphone.'),
+            traduire('Tout ce que tu enregistres dans l’app part : séances, réglages, photos et vidéos.'),
+            traduire('Chaque photo est chiffrée elle aussi, et n’est envoyée qu’une fois.'),
           ]}
         />
         <Liste
@@ -445,6 +471,7 @@ export default function SauvegardeEnLigneScreen() {
           accessibilityLabel={traduire('Ton code de récupération')}
           style={{ fontSize: 16 }}
         />
+        <Message texte={progression} />
         <Message texte={erreur} erreur />
         <BoutonPrincipal label={traduire('Restaurer')} onPress={() => void restaurerAvecCode()} loading={occupe === 'restaurer'} disabled={!!occupe || saisie.replace(/\s/g, '').length < 32} />
         <BoutonTexte label={traduire('J’ai perdu mon code : repartir de zéro')} onPress={repartir} danger disabled={!!occupe} />
@@ -471,9 +498,28 @@ export default function SauvegardeEnLigneScreen() {
           />
           {echecRecent ? <Message texte={traduire('Le dernier envoi n’a pas abouti. YOROI réessaiera.')} /> : null}
           <Message texte={info} />
+          <Message texte={progression} />
           <Message texte={erreur} erreur />
           <BoutonPrincipal label={traduire('Sauvegarder maintenant')} onPress={() => void sauver()} loading={occupe === 'sauver'} disabled={!!occupe} />
           <BoutonTexte label={traduire('Restaurer')} onPress={restaurerAvecCle} disabled={!!occupe} />
+        </Carte>
+        <Carte style={{ gap: 10 }}>
+          <ToggleRow
+            first
+            sticker="appareil_photo"
+            label={traduire('Inclure mes photos')}
+            sub={traduire('Photos, vidéos et autres fichiers de l’app, chiffrés eux aussi')}
+            value={avecPhotos}
+            onChange={changerPhotos}
+            disabled={!!occupe}
+          />
+          {place ? (
+            <Ink size={13.5} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 20 }}>
+              {traduire('Place utilisée en ligne : {0}, dont photos et fichiers : {1}', taille(place.octetsSauvegardes + place.octetsFichiers) || traduire('{0} Ko', 0), taille(place.octetsFichiers) || traduire('{0} Ko', 0))}
+            </Ink>
+          ) : null}
+          {etat.tropGros ? <Message texte={traduire('{0} fichiers de plus de 10 Mo restent seulement sur ton téléphone.', etat.tropGros)} /> : null}
+          {etat.fichiersIncomplets ? <Message texte={traduire('Une partie des photos partira à la prochaine sauvegarde.')} /> : null}
         </Carte>
         {codeVu ? (
           <CarteCode code={codeVu} onFini={() => setCodeVu(null)} />

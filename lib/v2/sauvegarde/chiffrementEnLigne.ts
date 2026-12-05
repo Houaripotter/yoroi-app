@@ -182,7 +182,26 @@ export function octetsVersUtf8(b: Uint8Array): string {
 
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
+/** Octets vers base64 : par btoa (natif dans Hermes) quand il existe, sinon à la main */
 export function versBase64(b: Uint8Array): string {
+  const btoaGlobal = (globalThis as { btoa?: (s: string) => string }).btoa;
+  if (btoaGlobal) {
+    try {
+      const morceaux: string[] = [];
+      // par blocs de 3 × 10 922 octets : chaque bloc donne un base64 complet, sans « = » au milieu
+      const BLOC = 32766;
+      for (let i = 0; i < b.length; i += BLOC) {
+        morceaux.push(btoaGlobal(String.fromCharCode.apply(null, Array.from(b.subarray(i, i + BLOC)))));
+      }
+      return morceaux.join('');
+    } catch {
+      // on retombe sur la version écrite à la main
+    }
+  }
+  return versBase64Manuel(b);
+}
+
+export function versBase64Manuel(b: Uint8Array): string {
   const morceaux: string[] = [];
   let ligne = '';
   let i = 0;
@@ -213,7 +232,23 @@ const B64_TABLE = (() => {
 })();
 
 /** Base64 vers octets (plusieurs Mo : table de correspondance, pas de chaîne intermédiaire) */
+/** Base64 vers octets : par atob (natif dans Hermes) quand il existe, sinon à la main */
 export function depuisBase64(s: string): Uint8Array {
+  const atobGlobal = (globalThis as { atob?: (s: string) => string }).atob;
+  if (atobGlobal) {
+    try {
+      const bin = atobGlobal(s.replace(/[^A-Za-z0-9+/=]/g, ''));
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    } catch {
+      // on retombe sur la version écrite à la main
+    }
+  }
+  return depuisBase64Manuel(s);
+}
+
+export function depuisBase64Manuel(s: string): Uint8Array {
   const out = new Uint8Array(Math.floor((s.length * 3) / 4) + 3);
   let j = 0;
   let acc = 0;

@@ -247,7 +247,9 @@ create trigger sauvegardes_orphelines
   for each row execute function private.noter_sauvegardes_orphelines();
 
 -- Lues et videes par la fonction Edge "purger-sauvegardes", avec la cle service_role (jamais dans l'app).
-create or replace function public.sauvegardes_a_purger(p_limite integer default 200)
+-- (drop d'abord : le fichier 20261205140000 change la forme de la reponse ; recolle les deux fichiers dans l'ordre)
+drop function if exists public.sauvegardes_a_purger(integer);
+create function public.sauvegardes_a_purger(p_limite integer default 200)
 returns table (id bigint, object_path text)
 language sql
 security definer

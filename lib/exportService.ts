@@ -41,6 +41,7 @@ import {
 } from '@/lib/v2/sauvegarde/fusion';
 import type { IdMaps } from '@/lib/v2/sauvegarde/fusion';
 import { rebaseLocalUri } from '@/lib/v2/sauvegarde/chemins';
+import { copieSansSante } from '@/lib/v2/sauvegarde/sansSante';
 import { isFreshPhone } from '@/lib/v2/sauvegarde/telephoneNeuf';
 import { isSafetyFile, restoreSafetyFile, safetyReportText } from '@/lib/v2/sauvegarde/copiesSecurite';
 import { ARMURE_STORAGE_KEYS, requestArmureCatchup, restoreArmureFromStorage } from '@/lib/v2/armure';
@@ -164,7 +165,12 @@ const base64ToImage = async (base64: string, fileName: string): Promise<string |
  * (lib/v2/sauvegarde/enLigne.ts). Renvoie null si une sauvegarde silencieuse serait vide alors que la précédente
  * contenait des pesées ou des séances.
  */
-export const construireDonneesSauvegarde = async (opts: { includePhotos: boolean; silent: boolean }): Promise<{ exportData: any; counts: { weights: number; trainings: number; photos: number } } | null> => {
+export const construireDonneesSauvegarde = async (opts: {
+  includePhotos: boolean;
+  silent: boolean;
+  /** 5 décembre 2026 : sans rien d'Apple Santé, pour la copie iCloud seulement (règle Apple 5.1.3, lib/v2/sauvegarde/sansSante.ts) */
+  sansDonneesSante?: boolean;
+}): Promise<{ exportData: any; counts: { weights: number; trainings: number; photos: number } } | null> => {
   const { includePhotos, silent } = opts;
   // Récupérer toutes les données depuis la base SQLite et AsyncStorage
   const [
@@ -384,12 +390,14 @@ export const construireDonneesSauvegarde = async (opts: { includePhotos: boolean
 
   // 5. Historique photo (frames), array d'URIs stocké dans @yoroi_photo_history
   let photoHistoryWithBase64: Array<{ uri: string; base64: string | null }> = [];
-  if (includePhotos && photoHistoryRaw) {
+  // 5 décembre 2026 : la liste part aussi sans les images (adresses seules), pour la sauvegarde en ligne qui envoie
+  // les fichiers à part (lib/v2/sauvegarde/fichiersEnLigne.ts)
+  if (photoHistoryRaw) {
     try {
       const uris: string[] = JSON.parse(photoHistoryRaw);
       photoHistoryWithBase64 = await Promise.all(
         (Array.isArray(uris) ? uris : []).map(async (u: string) => {
-          if (u && !u.startsWith('http') && !u.startsWith('data:')) {
+          if (includePhotos && u && !u.startsWith('http') && !u.startsWith('data:')) {
             const b64 = await imageToBase64(u);
             return { uri: u, base64: b64 };
           }
@@ -525,19 +533,47 @@ export const construireDonneesSauvegarde = async (opts: { includePhotos: boolean
     dateInstallation: await AsyncStorage.getItem(CLE_DATE_INSTALLATION).catch(() => null),
   };
 
-  // ─── Checksum d'intégrité (SHA-256) ──────────────────────────────────
-  // Permet de détecter un backup corrompu avant restauration (ex : tronqué
-  // pendant un transfert cloud). Calculé sur le JSON SANS le champ integrity.
-  const dataJson = JSON.stringify(exportData);
+  if (opts.sansDonneesSante) {
+    const filtre = copieSansSante(exportData);
+    await ajouterIntegrite(filtre);
+    return { exportData: filtre, counts };
+  }
+  await ajouterIntegrite(exportData);
+  return { exportData, counts };
+};
+
+/**
+ * Checksum d'intégrité (SHA-256) : permet de détecter un backup corrompu avant restauration
+ * (ex : tronqué pendant un transfert cloud). Calculé sur le JSON SANS le champ integrity.
+ */
+const ajouterIntegrite = async (donnees: any): Promise<void> => {
+  delete donnees.integrity;
+  const dataJson = JSON.stringify(donnees);
   const checksum = await digestStringAsync(CryptoDigestAlgorithm.SHA256, dataJson).catch(() => '');
-  (exportData as any).integrity = {
+  donnees.integrity = {
     algorithm: 'SHA-256',
     checksum,
     byteLength: dataJson.length,
     generatedAt: new Date().toISOString(),
   };
+};
 
-  return { exportData, counts };
+/**
+ * 5 décembre 2026, règle Apple 5.1.3 : la copie qui part dans iCloud, sans rien d'Apple Santé.
+ * Même filtre que construireDonneesSauvegarde({ sansDonneesSante: true }), appliqué aux données déjà lues
+ * (on ne relit pas toute la base une deuxième fois). Même mot de passe de chiffrement que le fichier local.
+ */
+const ecrireCopieSansSante = async (exportData: any): Promise<string> => {
+  const copie: any = copieSansSante(exportData);
+  await ajouterIntegrite(copie);
+  let payload: object = copie;
+  if (await isBackupEncryptionEnabled()) {
+    const password = await getStoredEncryptionPassword();
+    if (password) payload = encryptBackup(copie, password);
+  }
+  const uri = `${FileSystem.cacheDirectory}yoroi_copie_icloud_${Date.now()}.json`;
+  await FileSystem.writeAsStringAsync(uri, JSON.stringify(payload, null, 2), { encoding: FileSystem.EncodingType.UTF8 });
+  return uri;
 };
 
 /**
@@ -665,8 +701,23 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
     // 7 novembre 2026 : local (copie de securite avant « Retrouver une sauvegarde ») : rien ne part dans le cloud
     const versLeCloud = copieCloudPermise({ silent, includePhotos, counts }) && options?.local !== true;
     if (!versLeCloud) logger.info('[Backup] Pas de copie cloud pour ce fichier (photos ou sauvegarde vide)');
+    // 5 décembre 2026, règle Apple 5.1.3 : sur iPhone, la copie dans le cloud (coffre iCloud ou dossier relié,
+    // souvent iCloud Drive) part SANS rien d'Apple Santé. Le fichier local, lui, garde tout.
+    let fichierCloud = fileUri;
+    let fichierCloudTemporaire: string | null = null;
+    let cloudAutorise = versLeCloud;
+    if (versLeCloud && Platform.OS === 'ios') {
+      try {
+        fichierCloudTemporaire = await ecrireCopieSansSante(exportData);
+        fichierCloud = fichierCloudTemporaire;
+      } catch (e) {
+        // sans copie filtrée, rien ne part dans iCloud
+        logger.warn('[Backup] Copie sans Apple Santé impossible, pas de copie cloud:', e);
+        cloudAutorise = false;
+      }
+    }
     let appareil = 'appareil';
-    if (versLeCloud && silent) {
+    if (cloudAutorise && silent) {
       try {
         appareil = await (await import('@/lib/v2/sauvegarde/appareil')).idAppareil();
       } catch { /* nom par defaut */ }
@@ -674,20 +725,20 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
 
     // Sync automatique vers le dossier cloud connecté (bloquant mais avec timeout, pour
     // savoir si le push cloud a réellement réussi, important pour les banners UI).
-    if (versLeCloud) try {
+    if (cloudAutorise) try {
       const { getSavedCloudFolder, copyToCloudFolder } = await import('@/lib/cloudFolderService');
       const cloudFolder = await getSavedCloudFolder();
       if (cloudFolder) {
         // 18 octobre 2026 : la copie automatique du jour tourne sur des noms fixes, ecrases a tour de role.
         // 7 novembre 2026 : 7 noms au lieu de 3, avec l'identifiant du telephone (yoroi_backup_auto_<appareil>_<1 a 7>),
         // comme le coffre iCloud. Les copies faites a la main gardent leur nom date.
-        let source = fileUri;
+        let source = fichierCloud;
         let temporaire: string | null = null;
         if (silent && FileSystem.cacheDirectory) {
           const { nomCopieICloud } = await import('@/lib/v2/sauvegarde/coffreICloud');
           temporaire = `${FileSystem.cacheDirectory}${nomCopieICloud(Date.now(), appareil)}`;
           await FileSystem.deleteAsync(temporaire, { idempotent: true }).catch(() => {});
-          await FileSystem.copyAsync({ from: fileUri, to: temporaire });
+          await FileSystem.copyAsync({ from: fichierCloud, to: temporaire });
           source = temporaire;
         }
         const cleanPath = source.startsWith('file://') ? decodeURIComponent(source.slice(7)) : source;
@@ -715,14 +766,16 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
     // (dossier « YOROI » du iCloud Drive, sans rien choisir ; lib/v2/sauvegarde/coffreICloud.ts).
     // 7 novembre 2026 : 7 fichiers a tour de role au nom du telephone, plus « derniere », toujours sans les photos.
     // Rien si l'utilisateur n'est pas connecte a iCloud.
-    if (versLeCloud && silent && Platform.OS === 'ios' && FileSystem.cacheDirectory) {
+    if (cloudAutorise && silent && Platform.OS === 'ios' && FileSystem.cacheDirectory) {
       try {
-        const icloud = await import('@/lib/v2/sauvegarde/coffreICloud');
+        // require (et non import()) : même module, chargé à la demande, et testable (__tests__/unit/sauvegardeSansSante.test.ts)
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const icloud = require('@/lib/v2/sauvegarde/coffreICloud') as typeof import('@/lib/v2/sauvegarde/coffreICloud');
         if (await icloud.icloudDisponible()) {
           for (const nom of [icloud.nomCopieICloud(Date.now(), appareil), icloud.nomDerniereICloud(appareil)]) {
             const copie = `${FileSystem.cacheDirectory}${nom}`;
             await FileSystem.deleteAsync(copie, { idempotent: true }).catch(() => {});
-            await FileSystem.copyAsync({ from: fileUri, to: copie });
+            await FileSystem.copyAsync({ from: fichierCloud, to: copie });
             const ok = await Promise.race<boolean>([
               icloud.copierDansICloud(copie),
               new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 60000)),
@@ -739,6 +792,8 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
         logger.warn('[Backup] Copie iCloud impossible:', icloudError);
       }
     }
+
+    if (fichierCloudTemporaire) await FileSystem.deleteAsync(fichierCloudTemporaire, { idempotent: true }).catch(() => {});
 
     // Partager le fichier JSON (sauf en mode silent pour backups auto)
     if (!silent) {
@@ -1804,6 +1859,10 @@ export const importDataFromBackupObject = async (importedData: any, opts?: { alr
               const ext = (entry.uri || 'photo.jpg').split('.').pop() || 'jpg';
               const newUri = await base64ToImage(entry.base64, `frame_${Date.now()}_${restoredUris.length}.${ext}`);
               if (newUri) { restoredUris.push(newUri); report.images++; }
+            }
+            // 5 décembre 2026 : sauvegarde en ligne, l'image revient à part dans le dossier de l'app (adresse déjà recollée)
+            else if (typeof entry?.uri === 'string' && FileSystem.documentDirectory && entry.uri.startsWith(FileSystem.documentDirectory)) {
+              restoredUris.push(entry.uri);
             }
           }
           if (restoredUris.length > 0) await mergeKey('@yoroi_photo_history', JSON.stringify(restoredUris), report, false);

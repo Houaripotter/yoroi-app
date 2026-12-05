@@ -7,7 +7,8 @@
  * puis « Retrouver une sauvegarde » (app/settings/retrouver.tsx), le chemin principal pour remettre une copie.
  */
 import React, { useCallback, useEffect, useState } from 'react';
-import { DeviceEventEmitter } from 'react-native';
+import { DeviceEventEmitter, Platform } from 'react-native';
+import { Ink } from '@/components/yoroi/v2/Ink';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -75,6 +76,12 @@ export default function DonneesEtSauvegardes() {
     <EspaceScreen title={traduire("Données et sauvegardes")} subtitle={traduire("Pas de compte : tout reste sur ton téléphone")} gap={14}>
       {/* 7 novembre 2026 : l'etat de la sauvegarde automatique (iCloud, ou dossier relie sur Android), en une ligne */}
       <LigneSauvegarde />
+      {/* 5 décembre 2026, règle Apple 5.1.3 : la copie iCloud part sans les données d'Apple Santé (lib/v2/sauvegarde/sansSante.ts) */}
+      {Platform.OS === 'ios' ? (
+        <Ink size={13} weight="medium" color={c.textSecondary} style={{ paddingHorizontal: 6, lineHeight: 19 }}>
+          {traduire('Tes données Apple Santé ne vont pas dans la copie iCloud : sur un nouveau téléphone, elles reviennent d’Apple Santé.')}
+        </Ink>
+      ) : null}
       {/* 7 novembre 2026 : remettre une copie sans fouiller les dossiers (la liste de tes sauvegardes, dans l'app) */}
       <Card>
         <ValueRow first tint={TUILE.indigo} sticker="coffre_ouvert" icon="archive" label={traduire("Retrouver une sauvegarde")} sub={traduire("Tes copies, sans chercher de fichier")} onPress={() => go('/settings/retrouver')} />

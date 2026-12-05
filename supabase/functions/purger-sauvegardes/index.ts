@@ -19,11 +19,17 @@ Deno.serve(async (req) => {
   const { data, error } = await admin.rpc('sauvegardes_a_purger', { p_limite: 500 });
   if (error) return new Response(error.message, { status: 500 });
 
-  const lignes = (data ?? []) as { id: number; object_path: string }[];
+  const lignes = (data ?? []) as { id: number; bucket_id?: string; object_path: string }[];
   if (lignes.length === 0) return Response.json({ effaces: 0 });
 
-  const { error: e2 } = await admin.storage.from('sauvegardes').remove(lignes.map((l) => l.object_path));
-  if (e2) return new Response(e2.message, { status: 500 });
+  // 5 decembre 2026 : deux espaces, la sauvegarde et ses fichiers (photos)
+  for (const espace of ['sauvegardes', 'sauvegardes_photos']) {
+    const chemins = lignes.filter((l) => (l.bucket_id ?? 'sauvegardes') === espace).map((l) => l.object_path);
+    for (let i = 0; i < chemins.length; i += 100) {
+      const { error: e2 } = await admin.storage.from(espace).remove(chemins.slice(i, i + 100));
+      if (e2) return new Response(e2.message, { status: 500 });
+    }
+  }
 
   await admin.rpc('sauvegardes_purgees', { p_ids: lignes.map((l) => l.id) });
   return Response.json({ effaces: lignes.length });
