@@ -8,6 +8,7 @@ import { ScrollView, View } from 'react-native';
 import { Chip, SegmentedControl, useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Pastille, Petites, useTeinte } from '@/components/yoroi/v2/seances/kitA';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { DECIMAL, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, lireClassement, messageErreur } from '@/lib/v2/social/compte';
@@ -56,6 +57,131 @@ function valeur(e: EntreeClassement, m: Metrique): string {
     case 'poids':
       return e.poidsPct === null ? '' : textePourcent(e.poidsPct);
   }
+}
+
+/** La valeur chiffrée d'une ligne, pour calculer l'écart avec celui de devant (pas pour le poids) */
+function nombre(e: EntreeClassement, m: Metrique): number | null {
+  switch (m) {
+    case 'seances':
+      return e.seances;
+    case 'minutes':
+      return e.minutes;
+    case 'regularite':
+      return e.jours;
+    case 'rounds':
+      return e.rounds;
+    case 'victoires':
+      return e.victoires;
+    case 'poids':
+      return null;
+  }
+}
+
+/** « encore 2 séances », « encore 35 min » : ce qu'il te manque pour passer devant */
+function texteEcart(n: number, m: Metrique): string {
+  switch (m) {
+    case 'seances':
+      return traduirePluriel(n, n > 1, 'Encore {0} séance', 'Encore {0} séances', n);
+    case 'minutes':
+      return traduire('Encore {0} min', n);
+    case 'regularite':
+      return traduirePluriel(n, n > 1, 'Encore {0} jour', 'Encore {0} jours', n);
+    case 'rounds':
+      return traduirePluriel(n, n > 1, 'Encore {0} round', 'Encore {0} rounds', n);
+    default:
+      return traduirePluriel(n, n > 1, 'Encore {0} victoire', 'Encore {0} victoires', n);
+  }
+}
+
+/** Les jours qui restent avant la fin de la semaine (lundi) ou du mois */
+export function joursRestants(periode: Periode, maintenant = new Date()): number {
+  const fin = new Date(maintenant);
+  fin.setHours(0, 0, 0, 0);
+  if (periode === 'semaine') {
+    const j = fin.getDay(); // 0 dimanche
+    fin.setDate(fin.getDate() + (j === 0 ? 1 : 8 - j));
+  } else {
+    fin.setMonth(fin.getMonth() + 1, 1);
+  }
+  return Math.max(1, Math.round((fin.getTime() - new Date(maintenant).setHours(0, 0, 0, 0)) / 86400000));
+}
+
+const HAUTEURS = [86, 62, 46];
+const ANNEAUX = ['#E3C47B', '#C9CEDB', '#D9A27A'];
+
+/** Une marche du podium : l'avatar, le pseudo, la valeur, puis la marche avec son numéro */
+function Marche({ e, m, place }: { e: EntreeClassement; m: Metrique; place: number }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const taille = place === 0 ? 64 : 54;
+  return (
+    <View
+      accessible
+      accessibilityLabel={[traduire('rang {0}', e.rang), e.pseudo, e.moi ? traduire('toi') : '', valeur(e, m)].filter(Boolean).join(', ')}
+      style={{ flex: 1, alignItems: 'center', gap: 5, maxWidth: 112 }}
+    >
+      {place === 0 ? <MaterialCommunityIcons name="crown" size={24} color={ANNEAUX[0]} /> : null}
+      <View style={{ borderRadius: taille, borderWidth: 3, borderColor: ANNEAUX[place], padding: 2 }}>
+        <Avatar cle={e.avatar} taille={taille} />
+      </View>
+      <Ink size={13.5} weight="extraBold" numberOfLines={1} style={{ textAlign: 'center' }}>
+        {e.moi ? traduire('Toi') : e.pseudo}
+      </Ink>
+      <Ink size={12} weight="bold" color={c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ textAlign: 'center' }}>
+        {valeur(e, m)}
+      </Ink>
+      <View style={{ alignSelf: 'stretch', height: HAUTEURS[place], borderTopLeftRadius: 14, borderTopRightRadius: 14, backgroundColor: ANNEAUX[place], alignItems: 'center', justifyContent: 'center' }}>
+        <Ink size={place === 0 ? 28 : 22} weight="black" color="#1D2033">
+          {String(e.rang)}
+        </Ink>
+      </View>
+    </View>
+  );
+}
+
+/** Le podium crème (maquette 2A) : 2e à gauche, 1er au milieu, 3e à droite */
+function Podium({ top, m }: { top: EntreeClassement[]; m: Metrique }) {
+  const creme = useTeinte('creme');
+  const ordre = top.length >= 3 ? [1, 0, 2] : top.length === 2 ? [1, 0] : [0];
+  return (
+    <View style={{ backgroundColor: creme.fond, borderRadius: 22, paddingTop: 16, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 10 }}>
+      {ordre.map((i) => (top[i] ? <Marche key={top[i].id} e={top[i]} m={m} place={i} /> : null))}
+    </View>
+  );
+}
+
+/** Ta place et l'écart avec celui juste devant toi */
+function TaPlace({ entrees, m }: { entrees: EntreeClassement[]; m: Metrique }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const creme = useTeinte('creme');
+  const i = entrees.findIndex((e) => e.moi);
+  if (i < 0) return null;
+  const moi = entrees[i];
+  const devant = i > 0 ? entrees[i - 1] : null;
+  const vMoi = nombre(moi, m);
+  const vDevant = devant ? nombre(devant, m) : null;
+  let phrase: string;
+  let progres = 1;
+  if (!devant) phrase = traduire('Tu es devant tout le monde. Tiens bon jusqu’à la fin.');
+  else if (vMoi === null || vDevant === null) phrase = traduire('Juste derrière {0}.', devant.pseudo);
+  else {
+    const ecart = Math.max(0, vDevant - vMoi);
+    phrase = ecart === 0 ? traduire('À égalité avec {0}. Une séance de plus et tu passes devant.', devant.pseudo) : traduire('{0} pour passer devant {1}.', texteEcart(ecart + 1, m), devant.pseudo);
+    progres = vDevant > 0 ? Math.min(1, vMoi / vDevant) : 1;
+  }
+  const place = moi.rang === 1 ? traduire('1er') : traduire('{0}e', moi.rang);
+  return (
+    <View accessible accessibilityLabel={traduire('Ta place : {0}. {1}', place, phrase)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, padding: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.divider }}>
+      <Ink size={22} weight="black" color={creme.texte}>{place}</Ink>
+      <View style={{ flex: 1, gap: 6 }}>
+        <Ink size={13.5} weight="bold">{phrase}</Ink>
+        <View style={{ height: 6, borderRadius: 3, backgroundColor: creme.fond, overflow: 'hidden' }}>
+          <View style={{ width: `${Math.round(progres * 100)}%`, height: '100%', borderRadius: 3, backgroundColor: c.gold }} />
+        </View>
+      </View>
+    </View>
+  );
 }
 
 function Ligne({ e, m }: { e: EntreeClassement; m: Metrique }) {
@@ -120,7 +246,10 @@ export function Tableau({ moi, amis, lundi, rafraichir }: { moi: MonProfil; amis
   return (
     <Carte style={{ gap: 14 }}>
       <View style={{ alignItems: 'center' }}>
-        <Petites texte={periode === 'semaine' ? traduire('Classement de la semaine') : traduire('Classement du mois')} teinte="lilas" />
+        <Petites texte={periode === 'semaine' ? traduire('Classement de la semaine') : traduire('Classement du mois')} teinte="creme" />
+        <Ink size={12.5} weight="bold" color={theme.colors.textSecondary} style={{ marginTop: 4 }}>
+          {traduirePluriel(joursRestants(periode), joursRestants(periode) > 1, 'Fin dans {0} jour', 'Fin dans {0} jours', joursRestants(periode))}
+        </Ink>
       </View>
       <SegmentedControl<Periode>
         options={[
@@ -141,7 +270,10 @@ export function Tableau({ moi, amis, lundi, rafraichir }: { moi: MonProfil; amis
 
       {entrees && entrees.length > 0 ? (
         <View style={{ gap: 8 }}>
-          {entrees.map((e) => (
+          {/* 5 décembre 2026 : le podium crème et ta place (maquette 2A), puis la suite de la liste */}
+          {entrees.length >= 2 ? <Podium top={entrees.slice(0, 3)} m={metrique} /> : null}
+          <TaPlace entrees={entrees} m={metrique} />
+          {(entrees.length >= 2 ? entrees.slice(3) : entrees).map((e) => (
             <Ligne key={e.id} e={e} m={metrique} />
           ))}
         </View>

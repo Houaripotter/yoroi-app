@@ -61,6 +61,7 @@ import { CoachFin } from '@/components/yoroi/v2/seance/fin/CoachFin';
 import { DetailsSeance } from '@/components/yoroi/v2/seance/fin/Details';
 import { EtMaintenant } from '@/components/yoroi/v2/seance/fin/EtMaintenant';
 import { CopieCloud } from '@/components/yoroi/v2/seance/fin/CopieCloud';
+import { PublierFil } from '@/components/yoroi/v2/seance/fin/PublierFil';
 import { NoteCompacte } from '@/components/yoroi/v2/seance/fin/NoteCompacte';
 import { EnregistrerSeance } from '@/components/yoroi/v2/seance/fin/EnregistrerSeance';
 import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
@@ -351,6 +352,8 @@ export default function SeanceFin() {
               ) : null;
             })()}
             <RecordsSeance lignes={records} anime={anime} />
+            {/* 5 décembre 2026 : publier la séance dans le fil, au moment où on est fier (maquette 5) */}
+            {result && id ? <PublierFil onPress={() => router.push('/publier?seance=1' as any)} /> : null}
             {/* 5 décembre 2026 : le mot du coach, ce qui a progressé et la prochaine fois (lib/v2/coach/coachPartout.ts) */}
             {id ? <CoachFin trainingId={id} anime={anime} /> : null}
 
