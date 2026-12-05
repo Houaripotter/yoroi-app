@@ -515,8 +515,9 @@ export function RondProfil({ photo: initialPhoto, personnage: initialPerso, rank
   // 27 octobre 2026 (refonte Pastel) : taille donnee (48 dans l'en-tete de l'accueil), fond bleu pastel, ombre douce
   const S = taille ? taille - 8 : 50;
   const ombre = taille ? { shadowColor: '#1D2033', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 3 } : shadow;
+  // 6 décembre 2026 (Houari) : la photo ouvre « Mon profil », les réglages ont leur engrenage à côté
   return (
-    <Press disabled={apercu} onPress={() => router.push('/settings' as any)} accessibilityRole={apercu ? undefined : 'button'} accessibilityLabel={apercu ? traduire('Ton rond de profil') : traduire('Ton profil et tes réglages')} hitSlop={6}>
+    <Press disabled={apercu} onPress={() => router.push('/profile' as any)} accessibilityRole={apercu ? undefined : 'button'} accessibilityLabel={apercu ? traduire('Ton rond de profil') : traduire('Mon profil')} hitSlop={6}>
       <View style={[{ width: S + 8, height: S + 8, borderRadius: (S + 8) / 2 }, ombre]}>
         <RondCadre size={S + 8} {...styleRond} fond="scene" fill={taille ? P.tuileIndigo : P.paper}>
           {shown ? (
