@@ -8,7 +8,7 @@
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
-import { FlatList, Image, Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { FlatList, Image, Modal, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -49,6 +49,8 @@ function libelleMateriel(id: MaterielFiltre): string {
 
 type Item = { key: string; name: string; autre?: string; muscle: string; history?: ExerciseHistory; count?: number; rang?: number };
 type Ligne = { kind: 'titre'; key: string; muscle: string; n: number } | { kind: 'exo'; key: string; item: Item };
+/** 5 décembre 2026 : deux exercices par rangée, en grandes cartes */
+type Rangee = { kind: 'titre'; key: string; muscle: string; n: number } | { kind: 'paire'; key: string; items: Item[] };
 
 /** temps de pause apres la derniere lettre avant de garder une recherche sans resultat */
 const PAUSE_RECHERCHE_MS = 1200;
@@ -160,6 +162,29 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
     return out;
   }, [list, query, group, groups]);
 
+  // 5 décembre 2026 (Houari : « en mettre plein les yeux ») : les exercices deux par deux, en grandes cartes
+  const rangees = useMemo<Rangee[]>(() => {
+    const out: Rangee[] = [];
+    let attente: Item[] = [];
+    const vider = () => {
+      if (attente.length) out.push({ kind: 'paire', key: attente.map((i) => i.key).join('|'), items: attente });
+      attente = [];
+    };
+    for (const l of lignes) {
+      if (l.kind === 'titre') {
+        vider();
+        out.push(l);
+      } else {
+        attente.push(l.item);
+        if (attente.length === 2) vider();
+      }
+    }
+    vider();
+    return out;
+  }, [lignes]);
+  const { width: largeurEcran } = useWindowDimensions();
+  const largeurCarte = Math.min(260, Math.floor((Math.min(largeurEcran, 700) - 44 - 10) / 2));
+
   // recherche sans resultat : seulement le terme final, apres une pause
   const nbResultats = list.length;
   useEffect(() => {
@@ -209,6 +234,55 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
         <Ink size={13} weight={on ? 'extraBold' : 'bold'} color={on ? c.onPrimary : c.textSecondary}>{label}</Ink>
       </Pressable>
     );
+  };
+
+  // une carte d'exercice de la grille
+  const carteExo = (item: Item) => {
+            const last = item.history ? bestSet(item.history.lastSets) : null;
+            const inSession = alreadySet.has(item.key);
+            return (
+              <Pressable
+                key={item.key}
+                onPress={() => pick(item.name, item.muscle)}
+                // 30 novembre 2026 : appui long, « Je n'aime pas cet exercice » (il passe en bas et n'est plus proposé), ou le remettre
+                onLongPress={() => {
+                  const nom = sansPrise(item.name).base;
+                  const ecarte = estEcarte(item);
+                  appAlert(sansTiret(traduire(item.name)), ecarte ? traduire('Il te sera de nouveau proposé.') : traduire('Il ne te sera plus proposé, ni dans tes programmes ni comme remplaçant.'), [
+                    { text: traduire('Annuler'), style: 'cancel' },
+                    ecarte
+                      ? { text: traduire('Le remettre'), onPress: () => { void remettreExercice(nom).then((l) => setEcartes(new Set(l.map((e) => normName(e.nom))))); } }
+                      : { text: traduire('Je ne l’aime pas'), style: 'destructive', onPress: () => { void ecarterExercice(nom, 'naime').then((l) => setEcartes(new Set(l.map((e) => normName(e.nom))))); } },
+                  ]);
+                }}
+                accessibilityHint={traduire('Appui long : je n’aime pas cet exercice')}
+                accessibilityRole="button"
+                accessibilityLabel={traduire("Ajouter {0}", sansTiret(traduire(item.name)))}
+                style={({ pressed }) => ({ flex: 1, minWidth: 0, borderRadius: 22, overflow: 'hidden', backgroundColor: pressed ? c.fillSubtle : c.surface, transform: [{ scale: pressed ? 0.98 : 1 }], ...OMBRE_CARTE })}
+              >
+                {/* 5 décembre 2026 : la grande image de l'exercice en haut de la carte, le nom dessous */}
+                <View style={{ backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', paddingTop: 10 }}>
+                  <VignetteExo nom={sansPrise(item.name).base} muscle={item.muscle} taille={largeurCarte - 20} arrondi={16} />
+                </View>
+                <View style={{ gap: 2, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 12, minHeight: 66 }}>
+                  <Ink size={14.5} weight="extraBold" numberOfLines={2} style={{ lineHeight: 18 }}>{sansTiret(traduire(item.name))}</Ink>
+                  <Ink size={12} color={c.textMuted} numberOfLines={1}>
+                    {estEcarte(item) ? <Ink size={12} weight="extraBold" color={c.textSecondary}>{`${traduire('Écarté')}, `}</Ink> : null}
+                    {niceGroup(item.muscle)}
+                    {last && item.history ? `, ${setLabel(last, unite)} ${relativeDay(item.history.lastDate)}` : ''}
+                  </Ink>
+                </View>
+                {inSession ? (
+                  <View style={{ position: 'absolute', top: 8, right: 8, width: 32, height: 32, borderRadius: 12, backgroundColor: ton('menthe').fond, alignItems: 'center', justifyContent: 'center' }}>
+                    <Icon name="check" size={16} color={ton('menthe').encre} strokeWidth={3} />
+                  </View>
+                ) : (
+                  <View style={{ position: 'absolute', top: 8, right: 8, width: 32, height: 32, borderRadius: 12, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
+                    <Icon name="plus" size={16} color={c.onPrimary} strokeWidth={3} />
+                  </View>
+                )}
+              </Pressable>
+            );
   };
 
   return (
@@ -277,7 +351,7 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
         )}
 
         <FlatList
-          data={lignes}
+          data={rangees}
           keyExtractor={(l) => l.key}
           keyboardDismissMode="on-drag"
           keyboardShouldPersistTaps="handled"
@@ -327,48 +401,11 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
                 </View>
               );
             }
-            const item = ligne.item;
-            const last = item.history ? bestSet(item.history.lastSets) : null;
-            const inSession = alreadySet.has(item.key);
             return (
-              <Pressable
-                onPress={() => pick(item.name, item.muscle)}
-                // 30 novembre 2026 : appui long, « Je n'aime pas cet exercice » (il passe en bas et n'est plus proposé), ou le remettre
-                onLongPress={() => {
-                  const nom = sansPrise(item.name).base;
-                  const ecarte = estEcarte(item);
-                  appAlert(sansTiret(traduire(item.name)), ecarte ? traduire('Il te sera de nouveau proposé.') : traduire('Il ne te sera plus proposé, ni dans tes programmes ni comme remplaçant.'), [
-                    { text: traduire('Annuler'), style: 'cancel' },
-                    ecarte
-                      ? { text: traduire('Le remettre'), onPress: () => { void remettreExercice(nom).then((l) => setEcartes(new Set(l.map((e) => normName(e.nom))))); } }
-                      : { text: traduire('Je ne l’aime pas'), style: 'destructive', onPress: () => { void ecarterExercice(nom, 'naime').then((l) => setEcartes(new Set(l.map((e) => normName(e.nom))))); } },
-                  ]);
-                }}
-                accessibilityHint={traduire('Appui long : je n’aime pas cet exercice')}
-                accessibilityRole="button"
-                accessibilityLabel={traduire("Ajouter {0}", sansTiret(traduire(item.name)))}
-                style={({ pressed }) => ({ minHeight: 64, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: pressed ? c.fillSubtle : c.surface, ...OMBRE_CARTE })}
-              >
-                {/* 1er décembre 2026 : la vidéo de l'exercice, pour le reconnaître sans l'ouvrir */}
-                <VignetteExo nom={sansPrise(item.name).base} muscle={item.muscle} taille={52} />
-                <View style={{ flex: 1, gap: 2 }}>
-                  <Ink size={16} weight="extraBold" numberOfLines={1}>{sansTiret(traduire(item.name))}</Ink>
-                  <Ink size={12} color={c.textMuted} numberOfLines={1}>
-                    {estEcarte(item) ? <Ink size={12} weight="extraBold" color={c.textSecondary}>{`${traduire('Écarté')}, `}</Ink> : null}
-                    {niceGroup(item.muscle)}
-                    {last && item.history ? `, ${setLabel(last, unite)} ${relativeDay(item.history.lastDate)}` : ''}
-                  </Ink>
-                </View>
-                {inSession ? (
-                  <View style={{ width: 32, height: 32, borderRadius: 12, backgroundColor: ton('menthe').fond, alignItems: 'center', justifyContent: 'center' }}>
-                    <Icon name="check" size={16} color={ton('menthe').encre} strokeWidth={3} />
-                  </View>
-                ) : (
-                  <View style={{ width: 32, height: 32, borderRadius: 12, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
-                    <Icon name="plus" size={16} color={c.onPrimary} strokeWidth={3} />
-                  </View>
-                )}
-              </Pressable>
+              <View style={{ flexDirection: 'row', gap: 10 }}>
+                {ligne.items.map((item) => carteExo(item))}
+                {ligne.items.length === 1 ? <View style={{ flex: 1 }} /> : null}
+              </View>
             );
           }}
         />
