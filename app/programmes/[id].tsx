@@ -27,7 +27,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
-import { BigButton, Chip, Glass, SectionTitle, Stat, tap } from '@/components/yoroi/v2/seances/ui';
+import { BigButton, Glass, SectionTitle, Stat, tap } from '@/components/yoroi/v2/seances/ui';
 import { Icon } from '@/components/yoroi/v2/seances/Icon';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { getActiveInjuries, getMeasurements, getProfile, getTrainings, getWeights } from '@/lib/database';
@@ -66,7 +66,8 @@ import { FicheExercice } from '@/components/yoroi/v2/programmes/FicheExercice';
 import { noterDetailsPage } from '@/lib/v2/nav/RouvrirDernierePage';
 import { prendreDetailRestaure } from '@/lib/v2/nav/dernierePage';
 import { ficheDe } from '@/lib/v2/programmes/fiches';
-import { DUREES_EXPRESS, dureeEstimee, seanceExpress } from '@/lib/v2/programmes/express';
+// 5 décembre 2026 (assistant) : « Le temps que j'ai » remplace la séance express (lib/v2/coach/tempsDispo.ts)
+import { FeuilleTemps, LeTempsQueJai } from '@/components/yoroi/v2/coach/LeTempsQueJai';
 import { PROGRAMME_CHANGED_EVENT, arreterProgramme, basculerFavori, chargerFavoris, chargerMachines, chargerMateriel, chargerProgrammeActif, demarrerProgramme, enregistrerFin, faitsCetteSemaine, prochainJour, remplacerExercice, joursConseilles, joursDuProgramme, planEffectif, semaineDeLaFin, semaineDuProgramme, semainesDuProgramme, enregistrerDuree, estTemporaire, garderTemporaire } from '@/lib/v2/programmes/suivi';
 import { DUREES, jourDuProgramme, joursDeLaLigne, planDepuisSemaine, seancesDeLaLigne, semaineUtile } from '@/lib/v2/programmes/semaineLibre';
 import type { SemaineLibre } from '@/lib/v2/programmes/semaineLibre';
@@ -112,7 +113,7 @@ import { changerExerciceLe, enregistrerSemaine, peutGarder, semaineEffective } f
 import type { ProgrammePerso } from '@/lib/v2/programmes/monProgramme';
 import { musclesDesExercices } from '@/lib/v2/seances/musclesExercices';
 import { estExoCardio } from '@/lib/v2/programmes/briques';
-import type { JourProgramme } from '@/lib/v2/programmes/types';
+import type { ExoProgramme, JourProgramme } from '@/lib/v2/programmes/types';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 
 export default function ProgrammeDetail() {
@@ -231,6 +232,8 @@ export default function ProgrammeDetail() {
   const [decalage, setDecalage] = useState(0);
   const [choisi, setChoisi] = useState<number | null>(null);
   const [feuille, setFeuille] = useState<null | 'jours' | 'duree' | 'rappel' | 'garder'>(null);
+  // 5 décembre 2026 (assistant) : la séance du jour raccourcie au temps choisi, avant de commencer
+  const [tempsJour, setTempsJour] = useState<{ jourId: string; exos: ExoProgramme[]; minutes: number } | null>(null);
   const [aChangerJour, setAChangerJour] = useState<{ v: VueJour; e: ExoVu } | null>(null);
   const [occupeAB, setOccupeAB] = useState(false);
   const [ajoutes, setAjoutes] = useState<string[]>([]);
@@ -340,26 +343,24 @@ export default function ProgrammeDetail() {
         { label: traduire('Séance'), valeur: String(p.dureeMin), unite: traduire('min') },
       ];
 
-  const lancerJour = (jourId: string, express?: number) => {
+  // 5 décembre 2026 (assistant) : `temps`, la séance du jour raccourcie au temps choisi (app/seance/muscu.tsx)
+  const lancerJour = (jourId: string, temps?: number) => {
     const j = jourDuProgramme(p, jourId);
     if (!j) return;
     tap();
     const r = routeDuJour(p, j, semaine);
-    router.push({ pathname: r.pathname as any, params: express ? { ...r.params, express: String(express) } : r.params });
+    router.push({ pathname: r.pathname as any, params: temps ? { ...r.params, temps: String(temps) } : r.params });
   };
 
   // pas le temps : la seance raccourcie, avec ce qui est garde et ce qui est reporte, avant de commencer
   const proposerExpress = (j: JourProgramme, minutes: number) => {
-    // le meme calcul que la seance lancee (app/seance/muscu.tsx) : ton materiel et tes douleurs d'abord, puis l'express
+    // le meme calcul que la seance lancee (app/seance/muscu.tsx) : ton materiel et tes douleurs d'abord, puis le temps
     const protege = jourPourToi(j, materiel, regionsVues, machines, enCours ? actif?.remplacements : null, ctxFin);
-    const x = seanceExpress(protege.exos, minutes, true);
-    const garde = x.exos.map((e) => traduire('{0} : {1} séries', sansTiret(traduire(nomFr(e.nom))), e.series)).join('\n');
-    const reporte = x.reportes.length ? `\n\n${traduire('À faire une autre fois : {0}.', x.reportes.map((n) => sansTiret(traduire(nomFr(n)))).join(', '))}` : '';
-    appAlert(traduire('Séance express, {0} min', minutes), `${garde}${reporte}\n\n${traduire('Moins de séries reste utile : c’est mieux que de sauter la séance.')}`, [
-      { text: traduire('Annuler'), style: 'cancel' },
-      { text: traduire('Commencer'), onPress: () => lancerJour(j.id, minutes) },
-    ]);
+    setTempsJour({ jourId: j.id, exos: protege.exos, minutes });
   };
+  const feuilleTemps = (
+    <FeuilleTemps exos={tempsJour?.exos ?? []} minutes={tempsJour?.minutes ?? null} onClose={() => setTempsJour(null)} onCommencer={(m) => { const id = tempsJour?.jourId; setTempsJour(null); if (id) lancerJour(id, m); }} />
+  );
 
   const demarrer = async (fin?: FinSeance) => {
     const a = await demarrerProgramme(p.id, planAvant ? joursDuPlan(planAvant) : jours, fin, undefined, planAvant, { semaine: semaineAvant, duree: dureeAvant });
@@ -681,6 +682,7 @@ export default function ProgrammeDetail() {
           />
         ) : null}
         <MaSalle visible={salleOpen} onClose={() => setSalleOpen(false)} />
+        {feuilleTemps}
         <FeuilleFinDeSeance
           visible={finOuverte !== null}
           programme={p}
@@ -924,15 +926,9 @@ export default function ProgrammeDetail() {
             {enCours ? (
               <BigButton label={iVu === iProchain ? traduire('Commencer cette séance') : traduire('Faire cette séance maintenant')} icon="play" tone={iVu === iProchain ? 'accent' : 'soft'} onPress={() => faireCeJour(iVu)} />
             ) : null}
-            {enCours && jVu.exos.length && dureeEstimee(jVu.exos) > DUREES_EXPRESS[0] ? (
-              <View style={{ gap: 6 }}>
-                <Ink size={12} weight="extraBold" color={pal.texte2}>{traduire('Pas le temps ? Séance express :')}</Ink>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-                  {DUREES_EXPRESS.filter((m) => m < dureeEstimee(jVu.exos)).map((m) => (
-                    <Chip key={m} label={traduire('{0} min', m)} on={false} onPress={() => proposerExpress(p.jours[iVu], m)} />
-                  ))}
-                </View>
-              </View>
+            {/* 5 décembre 2026 (assistant) : « Le temps que j'ai », complet, 45, 30 ou 20 minutes (tempsDispo.ts) */}
+            {enCours && jVu.exos.length ? (
+              <LeTempsQueJai exos={jVu.exos} onLancer={(m) => lancerJour(p.jours[iVu].id, m ?? undefined)} />
             ) : null}
           </View>
         )}

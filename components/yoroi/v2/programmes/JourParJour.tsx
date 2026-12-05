@@ -36,7 +36,8 @@ import { useFeuilleCentree } from '@/lib/v2/nav/useGrandEcran';
 import type { Training } from '@/lib/database';
 import { DATE_FNS_LOCALE } from '@/lib/i18n/dateLocale';
 import { libelleRepos } from '@/lib/v2/programmes/catalogue';
-import { DUREES_EXPRESS, dureeEstimee } from '@/lib/v2/programmes/express';
+// 5 décembre 2026 (assistant) : « Le temps que j'ai », 45, 30 ou 20 minutes (lib/v2/coach/tempsDispo.ts)
+import { tempsPossibles } from '@/lib/v2/coach/tempsDispo';
 import { estExoCardio } from '@/lib/v2/programmes/briques';
 import { musclesDesExercices } from '@/lib/v2/seances/musclesExercices';
 import type { MachinePerso } from '@/lib/v2/seances/machinesPerso';
@@ -325,8 +326,7 @@ export function JourChoisi({ v, unite, largeur, colonnes = 1, perso, training, p
   const t = fait ? teintes.menthe : v.lettre === 'B' ? teintes.peche : teintes.bleu;
   const exosMuscu = v.exos.filter((e) => !estExoCardio(e) && !(e as { fin?: true }).fin);
   const exosFin = v.exos.filter((e) => !estExoCardio(e) && !!(e as { fin?: true }).fin);
-  const duree = dureeEstimee(v.exos.filter((e) => !estExoCardio(e)));
-  const express = !fait && actions.onExpress && v.muscu ? DUREES_EXPRESS.filter((m) => m < duree) : [];
+  const express = !fait && actions.onExpress && v.muscu ? tempsPossibles(v.exos.filter((e) => !estExoCardio(e))) : [];
   // la carte : 18 points de marge et 3 points de bord de chaque côté
   const largeurColonne = colonnes === 2 ? Math.floor((largeur - 42 - 12) / 2) : largeur - 42;
   // 3 novembre 2026 (Houari : « les exercices n'ont pas de nom, seulement une image ») : une colonne qui passe à la
@@ -421,9 +421,9 @@ export function JourChoisi({ v, unite, largeur, colonnes = 1, perso, training, p
           {express.length ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <Image source={illus.img('seance_rapide')} style={{ width: 28, height: 28 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-              <Ink size={13.5} weight="extraBold" style={{ marginRight: 2 }}>{traduire('Séance express')}</Ink>
+              <Ink size={13.5} weight="extraBold" style={{ marginRight: 2 }}>{traduire('Le temps que j’ai')}</Ink>
               {express.map((m) => (
-                <Pressable key={m} onPress={() => { tap(); actions.onExpress!(m); }} accessibilityRole="button" accessibilityLabel={traduire('Séance express, {0} min', m)} style={({ pressed }) => ({ minHeight: 40, paddingHorizontal: 14, borderRadius: 20, justifyContent: 'center', backgroundColor: pressed ? teintes.peche.texte : teintes.peche.fond })}>
+                <Pressable key={m} onPress={() => { tap(); actions.onExpress!(m); }} accessibilityRole="button" accessibilityLabel={traduire('Le temps que j’ai : {0} min', m)} style={({ pressed }) => ({ minHeight: 40, paddingHorizontal: 14, borderRadius: 20, justifyContent: 'center', backgroundColor: pressed ? teintes.peche.texte : teintes.peche.fond })}>
                   <Ink size={13.5} weight="black" color={teintes.peche.texte}>{traduire('{0} min', m)}</Ink>
                 </Pressable>
               ))}

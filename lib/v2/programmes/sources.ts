@@ -1149,6 +1149,19 @@ export const SOURCES: Source[] = [
     lien: 'https://doi.org/10.1519/JSC.0b013e3181c643a0',
     apport: 'S’échauffer améliore la performance dans la plupart des études.',
   },
+  {
+    // 5 décembre 2026 (assistant, forme du jour) : la méta-analyse sur le manque de sommeil, chiffres relus sur
+    // l'article (PMC9584849, tableaux 2 et 3) : 77 études, 959 personnes ; performance globale -7,56 % ; force -2,85 %
+    // (privation totale -3,00 %, significatif ; restriction à 6 h ou moins -2,77 %, non significatif) ; bas du corps
+    // -3,42 %, haut du corps -1,63 % (non significatif) ; environ -0,4 % par heure d'éveil avant l'effort.
+    id: 'craven2022',
+    auteurs: 'Craven J, McCartney D, Desbrow B, Sabapathy S, Bellinger P, Roberts L, Irwin C',
+    annee: 2022,
+    titre: 'Effects of Acute Sleep Loss on Physical Performance: A Systematic and Meta-Analytical Review',
+    revue: 'Sports Medicine 52(11):2669-2690',
+    lien: 'https://doi.org/10.1007/s40279-022-01706-y',
+    apport: '77 études, 959 personnes : le manque de sommeil fait baisser la performance d’environ 7,6 %. Sur la force, environ 2,9 % de moins : net après une nuit blanche (3 %), moins net après une nuit courte de 6 h ou moins.',
+  },
 ];
 
 export function sourceParId(id: string): Source | undefined {

@@ -42,7 +42,10 @@ import type { NextSlot } from './NextUp';
 import type { Training } from '@/lib/database';
 import { getActiveInjuries } from '@/lib/database';
 import { COMBAT_SPORTS, getSportName } from '@/lib/sports';
-import { avisDuJour } from '@/lib/v2/programmes/formeDuJour';
+import { avisDuJour, exosEnBaisse } from '@/lib/v2/programmes/formeDuJour';
+// 5 décembre 2026 (assistant) : « Pourquoi ? » sur le conseil de la forme du jour
+import { pourquoiAvisDuJour, type RaisonCoach } from '@/lib/v2/coach/pourquoiCoach';
+import { FeuillePourquoiCoach, LienPourquoi } from '@/components/yoroi/v2/coach/FeuillePourquoiCoach';
 import { echauffementDuJour } from '@/lib/v2/programmes/echauffementGeneral';
 import type { ItemsForme } from '@/lib/v2/programmes/formeDuJour';
 import { lireFormes } from '@/lib/v2/mesures/formeMatin';
@@ -300,6 +303,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
   const [pret, setPret] = useState(false);
   const [ctx, setCtx] = useState<Contexte>({ materiel: null, machines: null, regions: [] });
   const [formeJour, setFormeJour] = useState<FormeJour>({ formeMatin: null, nuitMinutes: null, recup: null });
+  const [pourquoiForme, setPourquoiForme] = useState<RaisonCoach | null>(null);
 
   useEffect(() => {
     let vivant = true;
@@ -363,6 +367,8 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
         seances: trainings,
         clubPrevuAujourdhui: !!next && next.dayOffset === 0 && COMBAT_IDS.has(String(next.slot.sport)),
         combat: COMBAT_IDS,
+        // 5 décembre 2026 (assistant) : tes exercices du jour en baisse depuis 2 séances
+        exosEnBaisse: exosEnBaisse(jour.exos, trainings),
       })
       : null;
     return { p, jour, jours, semaine, message, hero, muscu, monte, prevus, faits, index: suite.index, avis };
@@ -454,6 +460,8 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
           <View style={{ marginTop: 12, marginRight: marge, borderRadius: 22, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.78)', padding: 14, gap: 6 }}>
             <Ink size={14} weight="black" color={c.ink}>{traduire(avis.titre)}</Ink>
             {avis.phrases.map((x) => <Ink key={x} size={13} weight="bold" color={c.textSecondary}>{traduire(x)}</Ink>)}
+            <LienPourquoi onPress={() => setPourquoiForme(pourquoiAvisDuJour(avis))} />
+            <FeuillePourquoiCoach raison={pourquoiForme} sticker={avis.raisons.includes('nuit') ? 'sommeil' : 'energie'} onClose={() => setPourquoiForme(null)} />
             <Pressable
               onPress={() => { tap(); commencerJour(avis.niveau === 'courte' ? 'courte' : 'allegee'); }}
               accessibilityRole="button"

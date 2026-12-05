@@ -67,6 +67,10 @@ import { seriesEchauffement } from '@/lib/v2/programmes/echauffement';
 import { chargerMachines, chargerMateriel, chargerProgrammeActif, estAffutage, estSemaineLegere, marquerJourFait, plusJours } from '@/lib/v2/programmes/suivi';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import { seanceExpress } from '@/lib/v2/programmes/express';
+// 5 décembre 2026 (assistant) : « Le temps que j'ai » et « Pourquoi ? » du coach
+import { monteeCourte, seanceSelonTemps } from '@/lib/v2/coach/tempsDispo';
+import { pourquoiConseilExo, type RaisonCoach } from '@/lib/v2/coach/pourquoiCoach';
+import { FeuillePourquoiCoach, LienPourquoi } from '@/components/yoroi/v2/coach/FeuillePourquoiCoach';
 import { lireZones, seanceZones, titreZones } from '@/lib/v2/programmes/zones';
 import { marquerFaite, maSeanceParId, seriesPrevues } from '@/lib/v2/seance/mesSeances';
 import { terminerActiviteSeance, useActiviteSeance } from '@/lib/v2/widgets/activiteSeance';
@@ -356,11 +360,14 @@ export default function SeanceMuscu() {
             // seance express (15, 20 ou 30 min) : la seance du jour raccourcie (lib/v2/programmes/express.ts)
             const express = Number(param1(raw.express)) || 0;
             // 30 novembre 2026 (coach) : en express, les exercices vont par deux en superset (express.ts, iversen2021)
-            const jour = express > 0 ? { ...protege, exos: seanceExpress(protege.exos, express, true).exos } : protege;
+            // 5 décembre 2026 (assistant) : « Le temps que j'ai » (45, 30 ou 20 min), pour aujourd'hui seulement :
+            // gros mouvements gardés, séries d'isolation réduites avant d'être reportées (lib/v2/coach/tempsDispo.ts)
+            const temps = Number(param1(raw.temps)) || 0;
+            const jour = temps > 0 ? { ...protege, exos: seanceSelonTemps(protege.exos, temps).exos } : express > 0 ? { ...protege, exos: seanceExpress(protege.exos, express, true).exos } : protege;
             // semaine legere du programme en cours : moitie moins de series, meme charge
             const semaineLegere = !!prog && !!actif && actif.id === prog.id && estSemaineLegere(actif);
             // 29 novembre 2026 : la version allégée conseillée par la forme du jour (lib/v2/programmes/formeDuJour.ts)
-            const allegee = !semaineLegere && express === 0 && param1(raw.allegee) === '1';
+            const allegee = !semaineLegere && express === 0 && temps === 0 && param1(raw.allegee) === '1';
             const legere = semaineLegere || allegee;
             // les seances des semaines legeres passees ne comptent pas dans la progression
             const legeres = prog && actif && actif.id === prog.id ? actif.legeres ?? [] : [];
@@ -381,7 +388,9 @@ export default function SeanceMuscu() {
                 return { id: uid(), weight: sv.weight, reps: sv.reps, done: false, ...(last ? { prevWeight: last.weight, prevReps: last.reps } : {}) };
               });
               // 29 novembre 2026 : les séries de montée en charge avant le premier exercice (lib/v2/programmes/echauffement.ts)
-              const montee = prog && iExo === 0 && !e.poidsDuCorps && !e.secondes ? seriesEchauffement(e.nom, prop.series[0]?.weight ?? 0, e.repsMax) : [];
+              const monteeTout = prog && iExo === 0 && !e.poidsDuCorps && !e.secondes ? seriesEchauffement(e.nom, prop.series[0]?.weight ?? 0, e.repsMax) : [];
+              // avec peu de temps, l'échauffement reste court : 2 séries de montée au plus
+              const montee = temps > 0 ? monteeCourte(monteeTout) : monteeTout;
               const sets: LiveSet[] = [...montee.map((m) => ({ id: uid(), weight: m.weight, reps: m.reps, done: false, type: 'warmup' as const })), ...travail];
               // 30 octobre 2026 : la case du programme (pour retenir un remplacement) et les series visees
               const k = prog ? protege.exos.findIndex((x) => x.nom === e.nom) : -1;
@@ -398,7 +407,7 @@ export default function SeanceMuscu() {
             });
             // 1er novembre 2026, soir : la vraie version de la seance, « Push B », quand tes seances alternent (alternance.ts)
             const titreJour = avecVersion(traduire(jour.titre), jourDuProg);
-            if (!label) label = !prog ? jour.titre : express > 0 ? traduire('{0}, express {1} min', titreJour, express) : allegee ? traduire('{0}, séance allégée', titreJour) : legere && actif && estAffutage(actif) ? traduire('{0}, affûtage', titreJour) : legere ? traduire('{0}, semaine légère', titreJour) : `${traduire(prog.titre)}, ${titreJour}`;
+            if (!label) label = !prog ? jour.titre : temps > 0 ? traduire('{0}, {1} min', titreJour, temps) : express > 0 ? traduire('{0}, express {1} min', titreJour, express) : allegee ? traduire('{0}, séance allégée', titreJour) : legere && actif && estAffutage(actif) ? traduire('{0}, affûtage', titreJour) : legere ? traduire('{0}, semaine légère', titreJour) : `${traduire(prog.titre)}, ${titreJour}`;
             if (prog) programme = { id: prog.id, jourId: jour.id };
             // 30 octobre 2026 (J) : le cardio de fin de seance, un vrai exercice en dernier, apres les abdos
             if (jour.finCardio) exercises = [...exercises, exoCardio(jour.finCardio.minutes, nomCardioFin((await chargerEcartes().catch(() => [])).map((x) => x.nom)))];
@@ -1551,7 +1560,7 @@ export default function SeanceMuscu() {
   const coachCible = current?.cible;
   const coachMuscle = current?.muscle;
   const coachProgramme = draft?.programme?.id ?? null;
-  const coachExo = useMemo(() => {
+  const coachInfo = useMemo(() => {
     if (!coachNom) return null;
     const dernieres = seancesDeLExo(toutesSeances, coachNom, 4);
     const progObjectif = (coachProgramme ? programmeParId(coachProgramme)?.objectif : null) ?? ctxRepos?.programme ?? null;
@@ -1560,11 +1569,16 @@ export default function SeanceMuscu() {
     if (coachCible) {
       if (coachCible.secondes) return null;
       const raison = coachCible.raison === 'allegee' ? 'legere' : coachCible.raison ?? 'premiere';
-      return conseilExo({ ...base, programme: { raison, nouvelleCharge: coachCible.nouvelleCharge, repsMax: coachCible.repsMax } });
+      const conseil = conseilExo({ ...base, programme: { raison, nouvelleCharge: coachCible.nouvelleCharge, repsMax: coachCible.repsMax } });
+      return conseil ? { conseil, dernieres, haut: coachCible.repsMax } : null;
     }
     const fourchette = ctxRepos ? repsConseillees(coachNom, coachMuscle, objectifRepos({ programme: ctxRepos.programme, onboarding: ctxRepos.onboarding })) : null;
-    return conseilExo({ ...base, fourchette });
+    const conseil = conseilExo({ ...base, fourchette });
+    return conseil ? { conseil, dernieres, haut: fourchette?.max ?? null } : null;
   }, [coachNom, coachCible, coachMuscle, coachProgramme, toutesSeances, ctxRepos, unite, pasPile]);
+  const coachExo = coachInfo?.conseil ?? null;
+  // 5 décembre 2026 (assistant) : « Pourquoi ? » sous la ligne du coach, la raison sur tes vrais chiffres (pourquoiCoach.ts)
+  const [pourquoiCoach, setPourquoiCoach] = useState<RaisonCoach | null>(null);
   // 28 octobre 2026 : coach vocal, une voix dans les écouteurs (lib/v2/coachVocal)
   useCoachVocal(draft, toutesSeances);
   // 2 novembre 2026 : record, max de la derniere fois et cran en haut de l'exercice (lib/v2/seances/reperesExo.ts)
@@ -1800,9 +1814,13 @@ export default function SeanceMuscu() {
             {coachExo && !draft.form && !enPlaques ? (
               <View style={[carteBlanche(c.surface, c.divider), { marginHorizontal: 4, paddingVertical: 12, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
                 <StickerSinon nom="coach" taille={36} />
-                <TexteColore texte={phraseConseilExo(coachExo, unite)} taille={14.5} couleur={c.ink} style={{ flex: 1, lineHeight: 20 }} />
+                <View style={{ flex: 1, gap: 6 }}>
+                  <TexteColore texte={phraseConseilExo(coachExo, unite)} taille={14.5} couleur={c.ink} style={{ lineHeight: 20 }} />
+                  {coachInfo ? <LienPourquoi onPress={() => setPourquoiCoach(pourquoiConseilExo(coachExo, { dernieres: coachInfo.dernieres, haut: coachInfo.haut, unite }))} /> : null}
+                </View>
               </View>
             ) : null}
+            <FeuillePourquoiCoach raison={pourquoiCoach} onClose={() => setPourquoiCoach(null)} />
 
             {/* 30 octobre 2026 (D) : le cran de la machine ou de la poulie, et la hauteur de la poulie quand elle est standard */}
             {(() => {

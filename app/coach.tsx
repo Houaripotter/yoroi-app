@@ -46,6 +46,9 @@ import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+// 5 décembre 2026 (assistant) : « Questions au coach » (app/questions-coach.tsx)
+import { CarreSticker } from '@/components/yoroi/v2/seances/kitA';
+import { QUESTIONS_COACH } from '@/lib/v2/coach/questionsCoach';
 
 /** Les séances toutes faites, chacune dans sa teinte */
 const TEINTE_RACCOURCI: Record<string, 'bleu' | 'lilas' | 'creme' | 'menthe' | 'peche'> = { haut: 'bleu', bas: 'peche', fessiers_abdos: 'lilas', entier: 'menthe', grip: 'creme' };
@@ -222,6 +225,21 @@ export default function CoachScreen() {
         {/* 30 octobre 2026 : chaque muscle 2 fois par semaine, le coach le rappelle à partir du jeudi (CarteDeuxFois.tsx) */}
         <CarteDeuxFois style={{ marginTop: 10 }} />
         {p && !estTemporaire(actif) ? <View style={{ marginTop: 10 }}><TesJoursEnCours programme={p} /></View> : null}
+
+        {/* 5 décembre 2026 (assistant) : les questions les plus utiles, réponses courtes et sourcées */}
+        <Pressable
+          onPress={() => { tap(); router.push('/questions-coach' as any); }}
+          accessibilityRole="button"
+          accessibilityLabel={`${traduire('Questions au coach')}, ${traduire('{0} réponses courtes, avec leurs études', QUESTIONS_COACH.length)}`}
+          style={({ pressed }) => [{ marginTop: 22, flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 24, backgroundColor: pa.carte, transform: [{ scale: pressed ? 0.98 : 1 }] }, ombrePastel(pa.ombre)]}
+        >
+          <CarreSticker nom="cerveau" teinte="lilas" taille={52} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Ink size={16} weight="black" color={pa.texte}>{traduire('Questions au coach')}</Ink>
+            <Ink size={13} weight="bold" color={pa.texte2}>{traduire('{0} réponses courtes, avec leurs études', QUESTIONS_COACH.length)}</Ink>
+          </View>
+          <Icon name="chevron" size={16} color={pa.texte3} />
+        </Pressable>
 
         {/* 3. EXPLORER PAR MUSCLE : la carte musculaire, face et dos ; toucher un muscle le montre et donne sa séance */}
         <Animated.View entering={FadeInDown.duration(380).delay(180)}>

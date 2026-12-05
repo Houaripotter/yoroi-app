@@ -12,6 +12,8 @@ import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { CarreSticker, useCarteA, useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
+import { FeuillePourquoiCoach, LienPourquoi } from '@/components/yoroi/v2/coach/FeuillePourquoiCoach';
+import { pourquoiConseilBilan, type RaisonCoach } from '@/lib/v2/coach/pourquoiCoach';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 import type { Training } from '@/lib/database';
 import { traduire } from '@/lib/i18n/tr';
@@ -96,20 +98,21 @@ function Sources({ ids, regle }: { ids: readonly string[]; regle?: string | null
   );
 }
 
+/**
+ * 5 décembre 2026 (assistant) : chaque conseil a son lien « Pourquoi ? », qui ouvre une feuille avec la raison sur tes
+ * vrais chiffres et la source au toucher, ou « règle de coach » (lib/v2/coach/pourquoiCoach.ts).
+ */
 function LigneConseil({ conseil }: { conseil: ConseilBilan }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
-  const [ouvert, setOuvert] = useState(false);
-  const regle = conseil.regleDeCoach
-    ? conseil.sources.length
-      ? traduire('Le seuil de 3 séances sans progrès est une règle de coach, pas une étude. La consigne, elle, suit l’étude ci dessus.')
-      : traduire('Deux séances en dessous : c’est une règle de coach, pas une étude.')
-    : null;
+  const unite = useUnitePoids();
+  const [raison, setRaison] = useState<RaisonCoach | null>(null);
   return (
-    <Pressable onPress={() => { tap(); setOuvert((x) => !x); }} accessibilityRole="button" accessibilityHint={traduire('Touche pour voir la source')} style={({ pressed }) => ({ paddingVertical: 10, paddingHorizontal: 12, borderRadius: 16, backgroundColor: pressed ? c.border : c.fillSoft, gap: 4 })}>
+    <View style={{ paddingVertical: 12, paddingHorizontal: 12, borderRadius: 16, backgroundColor: c.fillSoft, gap: 8 }}>
       <TexteColore texte={conseil.texte} taille={14} couleur={c.ink} style={{ lineHeight: 20 }} />
-      {ouvert ? <Sources ids={conseil.sources} regle={regle} /> : <Ink size={11.5} weight="extraBold" color={c.textMuted}>{traduire('Touche pour voir la source')}</Ink>}
-    </Pressable>
+      <LienPourquoi onPress={() => setRaison(pourquoiConseilBilan(conseil, unite))} />
+      <FeuillePourquoiCoach raison={raison} onClose={() => setRaison(null)} />
+    </View>
   );
 }
 
@@ -136,7 +139,7 @@ export function BilanCoach({ bilan, style }: { bilan: BilanForce | null; style?:
       <View style={{ alignItems: 'center', gap: 8 }}>
         <CarreSticker nom="coach" teinte="bleu" taille={56} />
         <Ink size={19} weight="black" style={{ textAlign: 'center' }} accessibilityRole="header">{traduire('Le bilan de ton coach')}</Ink>
-        <Ink size={13} weight="bold" color={c.textSecondary} style={{ textAlign: 'center' }}>{traduire('Touche un conseil pour voir d’où il vient.')}</Ink>
+        <Ink size={13} weight="bold" color={c.textSecondary} style={{ textAlign: 'center' }}>{traduire('Touche « Pourquoi ? » pour voir d’où vient un conseil.')}</Ink>
       </View>
 
       {bilan.stagnations.length ? (

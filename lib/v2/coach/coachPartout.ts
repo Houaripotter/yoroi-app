@@ -380,7 +380,24 @@ export type LigneMuscle = {
   verdict: VerdictVolume;
 };
 
-export type ConseilBilan = { texte: string; sources: string[]; regleDeCoach?: boolean };
+/**
+ * 5 décembre 2026 (assistant, « Pourquoi ? ») : `chiffres`, les vrais chiffres derrière le conseil, pour expliquer la
+ * raison en 2 ou 3 phrases (lib/v2/coach/pourquoiCoach.ts, pourquoiConseilBilan).
+ */
+export type ChiffresBilan = {
+  type: 'stagne' | 'baisse';
+  nom: string;
+  /** séances sans progrès (stagne) */
+  seances: number;
+  kg: number;
+  reps: number;
+  seriesALaCharge: number;
+  poidsDuCorps: boolean;
+  objectif: Objectif;
+  /** la charge suivante proposée (stagne, avec au moins 2 séries à la charge) */
+  suivante?: number;
+};
+export type ConseilBilan = { texte: string; sources: string[]; regleDeCoach?: boolean; chiffres?: ChiffresBilan };
 
 export type BilanForce = {
   stagnations: ConseilBilan[];
@@ -416,6 +433,12 @@ export function verdictVolume(moyenne: number): VerdictVolume {
 
 /** La consigne pour débloquer un exercice qui stagne, selon l'objectif (même règle que conseilStagnation) */
 export function phraseStagnation(e: ExoAnalyse, objectif: Objectif, unite: UnitePoids, nomAffiche: string, pasPile?: number | null): ConseilBilan {
+  const c = phraseStagnationSeule(e, objectif, unite, nomAffiche, pasPile);
+  const suivante = !e.poidsDuCorps && objectif !== 'perte' && e.dernier.seriesALaCharge >= 2 ? chargeSuivanteMateriel(e.dernier.kg, e.nom, unite, pasPile) : undefined;
+  return { ...c, chiffres: { type: 'stagne', nom: nomAffiche, seances: e.seancesSansProgres, kg: e.dernier.kg, reps: e.dernier.reps, seriesALaCharge: e.dernier.seriesALaCharge, poidsDuCorps: e.poidsDuCorps, objectif, ...(suivante ? { suivante } : {}) } };
+}
+
+function phraseStagnationSeule(e: ExoAnalyse, objectif: Objectif, unite: UnitePoids, nomAffiche: string, pasPile?: number | null): ConseilBilan {
   const n = e.seancesSansProgres;
   const { kg: w, reps, seriesALaCharge } = e.dernier;
   if (e.poidsDuCorps) {
@@ -446,6 +469,7 @@ export function bilanForce(
       texte: traduire('**{0}** est un peu en dessous depuis **2** séances. Pas de hausse pour l’instant : regarde ton sommeil et ta semaine, ça revient.', nomA(e.nom)),
       sources: [],
       regleDeCoach: true,
+      chiffres: { type: 'baisse' as const, nom: nomA(e.nom), seances: 2, kg: e.dernier.kg, reps: e.dernier.reps, seriesALaCharge: e.dernier.seriesALaCharge, poidsDuCorps: e.poidsDuCorps, objectif: o.objectif },
     })),
     ...stagnent.slice(0, o.maxStagnations ?? 4).map((e) => phraseStagnation(e, o.objectif, o.unite, nomA(e.nom), o.pasPile?.(e.nom))),
   ];
