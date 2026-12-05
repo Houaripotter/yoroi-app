@@ -21,7 +21,7 @@ export type Fournisseur = 'apple' | 'google';
 
 type ModuleApple = {
   isAvailableAsync: () => Promise<boolean>;
-  signInAsync: (o: { requestedScopes?: number[]; nonce?: string }) => Promise<{ identityToken: string | null }>;
+  signInAsync: (o: { requestedScopes?: number[]; nonce?: string }) => Promise<{ identityToken: string | null; authorizationCode?: string | null }>;
 };
 
 type ModuleGoogle = {
@@ -134,6 +134,21 @@ export async function seConnecter(usage: 'classements' | 'sauvegarde' = 'classem
   }
 
   return { ok: false, raison: 'indisponible' };
+}
+
+/**
+ * 5 décembre 2026 : un code Apple tout frais, demandé juste avant la suppression du compte.
+ * Le serveur s'en sert pour révoquer la connexion « Se connecter avec Apple ». null sur Android ou si on annule.
+ */
+export async function codeAppleFrais(): Promise<string | null> {
+  const apple = moduleApple();
+  if (!apple) return null;
+  try {
+    const cred = await apple.signInAsync({ requestedScopes: [] });
+    return cred.authorizationCode ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /** Oublie aussi le compte Google choisi sur le téléphone (rien à faire pour Apple) */

@@ -4,6 +4,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { Share, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
@@ -11,7 +12,9 @@ import { Petites, useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { jourMois, traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, creerCodeAmi, lireMonCode, messageErreur, utiliserCodeAmi } from '@/lib/v2/social/compte';
+import { lienAmi } from '@/lib/v2/social/qrAmi';
 import { BoutonTexte, Carte, Champ, Message } from './kit';
+import { QrCode } from './QrCode';
 
 /** « ABCD EFGH » : plus facile à lire et à dicter */
 function enDeuxBlocs(code: string): string {
@@ -22,6 +25,8 @@ export function CodeAmi() {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const creme = useTeinte('creme');
+  const router = useRouter();
+  const [voirQr, setVoirQr] = useState(false);
   const [monCode, setMonCode] = useState<{ code: string; expire: string } | null>(null);
   const [charge, setCharge] = useState(false);
   const [saisie, setSaisie] = useState('');
@@ -54,7 +59,7 @@ export function CodeAmi() {
   const partager = async () => {
     if (!monCode) return;
     try {
-      await Share.share({ message: traduire('Ajoute moi dans les classements YOROI avec mon code ami : {0}', enDeuxBlocs(monCode.code)) });
+      await Share.share({ message: traduire('Ajoute moi dans les classements YOROI avec mon code ami : {0}', enDeuxBlocs(monCode.code)) + '\n' + lienAmi(monCode.code) });
     } catch (e) {
       logger.warn('[classements] partage du code', e);
     }
@@ -98,7 +103,16 @@ export function CodeAmi() {
           <Ink size={12.5} weight="medium" color={c.textMuted} style={{ textAlign: 'center' }}>
             {traduire('Valable jusqu’au {0}', jourMois(new Date(monCode.expire)))}
           </Ink>
+          {voirQr ? (
+            <View style={{ alignItems: 'center', gap: 6, paddingVertical: 6 }}>
+              <QrCode texte={lienAmi(monCode.code)} taille={210} accessibilityLabel={traduire('QR code de ton code ami')} />
+              <Ink size={12.5} weight="medium" color={c.textMuted} style={{ textAlign: 'center' }}>
+                {traduire('Ton ami le scanne avec son appareil photo ou depuis YOROI.')}
+              </Ink>
+            </View>
+          ) : null}
           <BoutonPrincipal label={traduire('Partager mon code')} onPress={partager} style={{ alignSelf: 'stretch' }} />
+          <BoutonTexte label={voirQr ? traduire('Cacher le QR code') : traduire('Montrer mon QR code')} onPress={() => setVoirQr((v) => !v)} />
           <BoutonTexte label={traduire('Nouveau code')} onPress={nouveau} disabled={occupe} />
         </View>
       ) : (
@@ -126,6 +140,7 @@ export function CodeAmi() {
       />
       <Message texte={info?.texte ?? null} erreur={info?.erreur} />
       <BoutonPrincipal label={traduire('Ajouter cet ami')} onPress={ajouter} loading={occupe} disabled={occupe || saisie.replace(/[^A-Za-z0-9]/g, '').length !== 8} />
+      <BoutonTexte label={traduire('Scanner le QR code d’un ami')} onPress={() => router.push('/scanner-ami')} />
     </Carte>
   );
 }

@@ -8,7 +8,7 @@ import { DeviceEventEmitter } from 'react-native';
 import { logger } from '@/lib/security/logger';
 import { traduire } from '@/lib/i18n/tr';
 import { CLASSEMENTS_CHANGED_EVENT, deconnecterLocal, ecrireInterrupteur, idConnecte, lireInterrupteurSauvegarde, obtenirClient } from './supabase';
-import { oublierFournisseur } from './connexion';
+import { codeAppleFrais, oublierFournisseur } from './connexion';
 import { classer, lundisDeLaPeriode } from './classement';
 import { CLE_DERNIER_ENVOI, CLE_FILE, CLE_KILOS, CLE_POIDS, noterPartagePoids } from './envoi';
 import type { EntreeClassement, LigneServeur, Metrique, Periode, ProfilAmi } from './classement';
@@ -20,6 +20,13 @@ export interface MonProfil {
   /** consentement exprès au partage du poids en % */
   share_weight_pct: boolean;
   share_weight: boolean;
+  /** étape 2 : apparaître dans les classements publics (éteint par défaut) */
+  public_ranking?: boolean;
+  /** étape 2 : la catégorie de poids choisie, verrouillée 30 jours */
+  weight_class?: string | null;
+  weight_class_locked_until?: string | null;
+  /** étape 3 : compte privé (par défaut) ou public pour le fil */
+  private_account?: boolean;
 }
 
 export interface Ami {
@@ -70,6 +77,18 @@ export function messageErreur(code: string | null | undefined): string {
       return traduire('Active d’abord le partage de ta variation de poids.');
     case 'reseau':
       return traduire('Pas de réseau. Réessaie plus tard.');
+    case 'categorie_verrouillee':
+      return traduire('Ta catégorie est verrouillée 30 jours après chaque choix.');
+    case 'utilisateur_inconnu':
+      return traduire('Cette personne n’est plus disponible.');
+    case 'action_impossible':
+      return traduire('Action impossible.');
+    case 'donnees_invalides':
+      return traduire('Quelque chose ne va pas dans ce que tu as écrit. Vérifie et réessaie.');
+    case 'photo_absente':
+      return traduire('La photo n’est pas arrivée. Réessaie.');
+    case 'deja_publie':
+      return traduire('C’est déjà publié.');
     default:
       return traduire('Une erreur est survenue. Réessaie plus tard.');
   }
@@ -108,7 +127,7 @@ export async function lireMonProfil(): Promise<MonProfil | null> {
   const c = await client();
   const id = await idConnecte();
   if (!id) return null;
-  const { data, error } = await c.from('profiles').select('id, pseudo, avatar_key, share_weight_pct, share_weight').eq('id', id).maybeSingle();
+  const { data, error } = await c.from('profiles').select('id, pseudo, avatar_key, share_weight_pct, share_weight, public_ranking, weight_class, weight_class_locked_until, private_account').eq('id', id).maybeSingle();
   if (error) throw new ErreurClassement(codeErreur(error));
   const p = (data as MonProfil | null) ?? null;
   if (p) await noterPartagePoids({ poids: !!p.share_weight_pct, kilos: !!p.share_weight });
@@ -222,8 +241,72 @@ export async function supprimerMonCompte(): Promise<void> {
   } catch (e) {
     logger.warn('[classements] effacement de la sauvegarde en ligne avant suppression', e);
   }
-  await rpc<null>('delete_my_account');
+  // La fonction serveur supprimer-compte efface aussi les photos du fil et révoque la connexion Apple
+  // (règle App Store 5.1.1 v). Sur iPhone, Apple redemande une confirmation pour fournir un code frais.
+  let fait = false;
+  try {
+    const c = await client();
+    const code = await codeAppleFrais();
+    const { data, error } = await c.functions.invoke('supprimer-compte', { body: code ? { apple_code: code } : {} });
+    fait = !error && !!(data as { ok?: boolean } | null)?.ok;
+    if (error) logger.warn('[classements] fonction supprimer-compte', error.message);
+  } catch (e) {
+    logger.warn('[classements] fonction supprimer-compte', e);
+  }
+  // filet : si la fonction n'a pas répondu, la suppression par la base (sans les photos du fil, purgées la nuit)
+  if (!fait) await rpc<null>('delete_my_account');
   await terminerLocalement();
+}
+
+// ---------------------------------------------------------------------------------------------
+// 5 décembre 2026 : Signaler (étapes 1 à 3)
+// ---------------------------------------------------------------------------------------------
+
+export type RaisonSignalement = 'triche' | 'insulte' | 'contenu_choquant' | 'spam' | 'usurpation' | 'mineur' | 'autre';
+export type CibleSignalement = { type: 'profile' | 'ranking' | 'post' | 'comment'; id: string };
+
+/** Envoie un signalement. Il n'est lisible que par l'équipe YOROI, jamais par la personne signalée. */
+export async function signaler(cible: CibleSignalement, raison: RaisonSignalement, details?: string): Promise<void> {
+  await rpc<null>('report_content', {
+    p_target_type: cible.type,
+    p_target_id: cible.id,
+    p_reason: raison,
+    p_details: (details ?? '').trim().slice(0, 500) || null,
+  });
+}
+
+// ---------------------------------------------------------------------------------------------
+// 5 décembre 2026 : étape 2, les classements publics par sport et catégorie de poids
+// ---------------------------------------------------------------------------------------------
+
+export async function apparaitreEnPublic(actif: boolean): Promise<void> {
+  await rpc<null>('set_public_ranking', { p_on: actif });
+  changer();
+}
+
+export async function choisirCategorie(categorie: string): Promise<{ weight_class: string; locked_until: string | null }> {
+  const r = await rpc<{ weight_class: string; locked_until: string | null }>('set_weight_class', { p_class: categorie });
+  changer();
+  return r;
+}
+
+export interface LignePublique {
+  user_id: string;
+  pseudo: string;
+  avatar_key: string;
+  rank: number;
+  score: number;
+  days: number;
+  sessions: number;
+  sessions_from_device: number;
+  is_me: boolean;
+  updated_at: string;
+}
+
+/** Le classement public du mois : les 100 premiers, plus sa propre ligne */
+export async function lireClassementPublic(sport: string, categorie: string): Promise<LignePublique[]> {
+  const r = await rpc<LignePublique[]>('public_ranking_page', { p_sport: sport, p_weight_class: categorie, p_limit: 100 });
+  return r ?? [];
 }
 
 /** Éteindre sans supprimer le compte : déconnexion et oubli local. Le compte reste, il peut être supprimé plus tard. */

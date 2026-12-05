@@ -15,7 +15,8 @@ import * as Clipboard from 'expo-clipboard';
 import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
-import { Button, Card, RoundButton } from '@/components/yoroi/v2/espace/ui';
+import { Button, Card } from '@/components/yoroi/v2/espace/ui';
+import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import { usePremium } from '@/context/PremiumContext';
 import { logger } from '@/lib/security/logger';
@@ -68,14 +69,8 @@ export default function MesInfos() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
-      {/* le titre au centre, la croix a droite */}
-      <View style={{ paddingTop: insets.top + 8, paddingHorizontal: 22, paddingBottom: 6, flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{ width: 44 }} />
-        <View style={{ flex: 1, alignItems: 'center' }}>
-          <Ink size={20} weight="black" tight>{traduire('Mes infos')}</Ink>
-        </View>
-        <RoundButton icon="close" label={traduire('Fermer')} onPress={fermer} />
-      </View>
+      {/* le retour rond commun de l'app, comme sur toutes les pages */}
+      <EnTete titre={traduire('Mes infos')} onRetour={fermer} repli="/settings" zoneSure="insets" />
 
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 14, paddingBottom: insets.bottom + 40, gap: 22, alignItems: 'center' }}

@@ -1,6 +1,6 @@
 {
   "miseAJour": {
-    "fr": "21 novembre 2026",
+    "fr": "5 décembre 2026",
     "en": "October 26, 2026",
     "de": "26. Oktober 2026",
     "nl": "26 oktober 2026",
@@ -36,7 +36,7 @@
       "lignes": [
         "YOROI est une application de suivi du poids, du corps et des séances de sport. Elle est éditée par KABUTO, SASU au capital de 1 000 euros, SIREN 109 094 649, RCS Marseille, 55 rue Grignan, 13006 Marseille, France.",
         "Contact pour toute question sur tes données : yoroiapp@hotmail.com",
-        "Le principe : tes données de santé restent sur ton téléphone. YOROI n'a aucun serveur qui les reçoit."
+        "Le principe : par défaut, tout reste sur ton téléphone. Trois fonctions facultatives passent par un serveur YOROI, seulement si tu les allumes : la sauvegarde en ligne chiffrée, les classements et le fil social."
       ]
     },
     {
@@ -58,7 +58,7 @@
       "titre": "Ce qui peut quitter ton téléphone",
       "icone": "upload",
       "lignes": [
-        "Rien ne part vers un serveur de YOROI, il n'y en a pas. Voici tout ce qui peut sortir, et quand :",
+        "Par défaut, rien ne part vers un serveur de YOROI. Voici tout ce qui peut sortir, et quand :",
         "• Apple Santé (iPhone) ou Health Connect (Android) : seulement si tu l'autorises. YOROI y lit tes données (poids, pas, fréquence cardiaque, sommeil, séances) et y écrit tes pesées, séances, hydratation et sommeil. Ces données sont ensuite gérées par Apple ou Google.",
         "• Ta montre (Apple Watch, Wear OS) : si tu l'utilises, YOROI lui envoie ce qu'elle affiche.",
         "• Les widgets : ce que tu choisis d'afficher sur ton écran d'accueil reste visible sur ton téléphone.",
@@ -66,7 +66,23 @@
         "• La qualité de l'air : pour une séance en extérieur importée d'Apple Santé, YOROI envoie à Open-Meteo (open-meteo.com) la position de départ arrondie à environ 1 km et la date. Aucun identifiant n'est envoyé.",
         "• L'abonnement : géré par RevenueCat (revenuecat.com), qui reçoit un identifiant anonyme, la version de l'app, la plateforme et le statut d'achat. Le paiement est fait par l'App Store ou Google Play, YOROI ne voit aucune donnée bancaire.",
         "• Tes sauvegardes, tes exports et tes partages : seulement quand tu le décides (voir plus bas).",
+        "• Les fonctions en ligne facultatives (sauvegarde en ligne, classements, fil social) : seulement si tu les allumes (voir la section suivante).",
         "Aucune donnée de santé n'est jamais vendue, ni utilisée pour de la publicité."
+      ]
+    },
+    {
+      "titre": "Fonctions en ligne facultatives",
+      "icone": "upload",
+      "lignes": [
+        "Elles sont éteintes par défaut. Pour les utiliser, tu te connectes avec Apple ou Google. YOROI ne demande ni ton nom ni ton adresse mail : il garde l'identifiant de ton compte, et l'adresse mail relais si Apple la fournit.",
+        "Hébergement : Supabase, dans un centre de données à Paris, dans l'Union européenne.",
+        "• Sauvegarde en ligne : tes données (séances, pesées, photos et réglages compris) sont chiffrées sur ton téléphone avant l'envoi (AES 256). Seul ton code de récupération permet de les lire : YOROI ne peut pas les lire. Le serveur garde aussi la date, la taille et la version de chaque sauvegarde. Les 3 dernières sauvegardes sont gardées.",
+        "• Classements entre amis : ton pseudo, ton avatar (un dessin de l'app) et, chaque semaine et par sport, ton nombre de séances, tes minutes, tes jours d'entraînement, tes rounds, victoires, défaites et nuls. Ta variation de poids en pourcentage seulement si tu l'acceptes sur un interrupteur à part, et tes kilos seulement si tu le choisis en plus. Visible par tes amis seulement.",
+        "• Classements publics : seulement si tu les allumes. Ton pseudo, ton avatar, ta catégorie de poids (une tranche de 10 kg, jamais ton poids), tes jours d'entraînement et tes séances du mois. Visibles par les membres connectés.",
+        "• Fil social : ce que tu publies (texte, résumé de séance, photo), tes j'aime, tes commentaires et tes abonnements. Ton compte est privé par défaut : seuls tes amis et les abonnés que tu acceptes voient tes publications. La position GPS d'une photo est retirée sur ton téléphone avant l'envoi. Un résumé de séance ne contient aucune donnée de santé (ni fréquence cardiaque, ni calories, ni poids).",
+        "• Signalements : quand tu signales un contenu ou une personne, la raison et ton message sont gardés pour que l'équipe YOROI les traite. La personne signalée n'est pas prévenue.",
+        "Conservation : tant que ton compte existe. Un classement public mensuel s'efface après 13 mois, un signalement après 12 mois. Supprimer ton compte efface tout, photos comprises.",
+        "Aucune de ces données n'est vendue ni utilisée pour de la publicité."
       ]
     },
     {
@@ -102,7 +118,7 @@
         "• Apple Santé ou Health Connect : lire et écrire tes données de santé",
         "• Notifications : tes rappels. Aucun chiffre de santé n'apparaît sur l'écran verrouillé",
         "• Localisation : seulement quand tu touches « Ma position » sur une séance",
-        "• Caméra et photos : photos de profil et de progression, enregistrement de tes cartes",
+        "• Caméra et photos : photos de profil et de progression, enregistrement de tes cartes, photos que tu publies dans le fil, lecture du QR code d'un ami",
         "• Micro : notes vocales sur un partenaire",
         "• Calendrier : ajouter une compétition à ton calendrier, après ta validation",
         "• Face ID : verrouiller l'app si tu l'actives",
@@ -114,6 +130,7 @@
       "icone": "trash",
       "lignes": [
         "• Réglages, Mes données, Tout effacer : efface tout ce que YOROI garde sur ce téléphone, pesées, mensurations, séances, photos, sauvegardes, réglages et rappels compris. L'app repart comme neuve.",
+        "• Compte en ligne : Classements, Supprimer mon compte efface tout sur le serveur (profil, amis, classements, publications, commentaires, photos, sauvegardes en ligne) et coupe la connexion avec Apple. Tu peux aussi le demander à yoroiapp@hotmail.com.",
         "• Restent en dehors de YOROI, et tu peux les supprimer toi-même : ce qui a été écrit dans Apple Santé ou Health Connect, les sauvegardes copiées dans ton dossier cloud, et les images enregistrées dans ta galerie.",
         "• Tu peux aussi supprimer une seule catégorie de données dans Réglages, Mes données, Confidentialité, et exporter toutes tes données avant.",
         "• Désinstaller l'app efface la plupart de ses données, mais iOS peut garder quelques réglages dans son trousseau sécurisé, et rien n'est effacé dans Apple Santé, Health Connect ou ton dossier cloud. Pour tout effacer, utilise Tout effacer avant de désinstaller.",
@@ -124,7 +141,7 @@
       "titre": "Tes droits",
       "icone": "shield",
       "lignes": [
-        "Tu as un droit d'accès, de rectification, d'effacement, d'opposition et de portabilité sur tes données. Comme elles sont sur ton téléphone, tu les exerces directement dans l'app. Pour le reste, écris à yoroiapp@hotmail.com.",
+        "Tu as un droit d'accès, de rectification, d'effacement, d'opposition et de portabilité sur tes données. Celles de ton téléphone, tu les exerces directement dans l'app. Celles des fonctions en ligne aussi : tu modifies ton profil, tu supprimes une publication ou tout ton compte depuis l'app. Pour le reste, écris à yoroiapp@hotmail.com.",
         "Tu peux aussi saisir la CNIL (cnil.fr)."
       ]
     },
@@ -132,14 +149,14 @@
       "titre": "Âge minimum",
       "icone": "shield",
       "lignes": [
-        "YOROI est destiné aux personnes de 15 ans et plus."
+        "YOROI est destiné aux personnes de 15 ans et plus. Les classements et le fil social demandent de déclarer avoir 15 ans ou plus."
       ]
     },
     {
       "titre": "Transferts hors de l'Union européenne",
       "icone": "archive",
       "lignes": [
-        "Apple, Google, RevenueCat et Sentry peuvent traiter des données aux États-Unis, selon leurs propres politiques et les garanties prévues par le RGPD. Aucune donnée de santé ne leur est envoyée par YOROI. PostHog, lui, garde les données dans l'Union européenne."
+        "Apple, Google, RevenueCat et Sentry peuvent traiter des données aux États-Unis, selon leurs propres politiques et les garanties prévues par le RGPD. Aucune donnée de santé ne leur est envoyée par YOROI. PostHog, lui, garde les données dans l'Union européenne. Les fonctions en ligne facultatives sont hébergées à Paris par Supabase, dont la société est basée aux États-Unis : ses engagements RGPD sont décrits dans son accord de traitement des données."
       ]
     },
     {

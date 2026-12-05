@@ -45,8 +45,10 @@ describe('1. les photos ne quittent jamais le telephone', () => {
     const exp = lire('lib/exportService.ts');
     expect(exp).toMatch(/optionsExport\(options\)/);
     expect(exp).toMatch(/copieCloudPermise\(\{ silent, includePhotos, counts \}\)/);
-    expect(exp).toMatch(/if \(versLeCloud\) try \{/);
-    expect(exp).toMatch(/if \(versLeCloud && silent && Platform\.OS === 'ios'/);
+    // 5 décembre 2026 : versLeCloud passe par cloudAutorise (faux aussi si la copie sans Apple Santé échoue)
+    expect(exp).toMatch(/let cloudAutorise = versLeCloud;/);
+    expect(exp).toMatch(/if \(cloudAutorise\) try \{/);
+    expect(exp).toMatch(/if \(cloudAutorise && silent && Platform\.OS === 'ios'/);
     expect(lire('lib/autoBackupService.ts')).toMatch(/exportDataToJSON\(\{ silent: true, includePhotos: false \}\)/);
     // nulle part une sauvegarde silencieuse avec les photos
     for (const f of ['lib/autoBackupService.ts', 'lib/safetyBackupService.ts', 'lib/v2/sauvegarde/copieAuto.ts', 'lib/v2/sauvegarde/declencheurs.ts']) {

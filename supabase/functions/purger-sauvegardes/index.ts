@@ -9,11 +9,27 @@
 // A lancer une fois par jour (Supabase Cron), voir supabase/LISEZMOI.md.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
+// La cle serveur : l'ancienne cle service_role, ou la premiere des nouvelles cles secretes (sb_secret_...)
+function clesServeur(): string[] {
+  const cles: string[] = [];
+  const ancienne = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (ancienne) cles.push(ancienne);
+  try {
+    const nouvelles = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}') as Record<string, string>;
+    for (const v of Object.values(nouvelles)) if (typeof v === 'string' && v) cles.push(v);
+  } catch {
+    // pas de nouvelles cles
+  }
+  return cles;
+}
+
 Deno.serve(async (req) => {
   // seul l'appel planifie, avec la cle service_role, est accepte
-  const jeton = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
-  const cleService = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-  if (!cleService || jeton !== cleService) return new Response('interdit', { status: 401 });
+  // la tache planifiee de Supabase (Integrations, Cron) envoie la cle secrete dans l'en-tete apikey
+  const candidats = [(req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, ''), req.headers.get('apikey') ?? ''];
+  const cles = clesServeur();
+  if (!candidats.some((c) => c && cles.includes(c))) return new Response('interdit', { status: 401 });
+  const cleService = cles[0];
 
   const admin = createClient(Deno.env.get('SUPABASE_URL') ?? '', cleService, { auth: { persistSession: false } });
   const { data, error } = await admin.rpc('sauvegardes_a_purger', { p_limite: 500 });
@@ -22,8 +38,8 @@ Deno.serve(async (req) => {
   const lignes = (data ?? []) as { id: number; bucket_id?: string; object_path: string }[];
   if (lignes.length === 0) return Response.json({ effaces: 0 });
 
-  // 5 decembre 2026 : deux espaces, la sauvegarde et ses fichiers (photos)
-  for (const espace of ['sauvegardes', 'sauvegardes_photos']) {
+  // 5 decembre 2026 : trois espaces, la sauvegarde, ses fichiers (photos) et les photos du fil social
+  for (const espace of ['sauvegardes', 'sauvegardes_photos', 'post_photos']) {
     const chemins = lignes.filter((l) => (l.bucket_id ?? 'sauvegardes') === espace).map((l) => l.object_path);
     for (let i = 0; i < chemins.length; i += 100) {
       const { error: e2 } = await admin.storage.from(espace).remove(chemins.slice(i, i + 100));

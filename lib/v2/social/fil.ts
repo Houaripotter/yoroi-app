@@ -1,0 +1,283 @@
+/**
+ * Fil social (étape 3, 5 décembre 2026) : les appels au serveur.
+ *
+ * Règles :
+ *  - compte PRIVÉ par défaut : on te suit seulement si tu acceptes (les amis du code ami voient aussi) ;
+ *  - toute écriture passe par une fonction du serveur qui vérifie (create_post, add_comment...) ;
+ *  - la photo est recompressée sur le téléphone (1080 px de large, JPEG) avant l'envoi :
+ *    la recompression retire les données EXIF, dont la position GPS ;
+ *  - les photos sont dans un espace privé, lues par des liens signés d'une heure.
+ */
+import * as Crypto from 'expo-crypto';
+import * as FileSystem from 'expo-file-system/legacy';
+import { DeviceEventEmitter } from 'react-native';
+import { logger } from '@/lib/security/logger';
+import { depuisBase64 } from '@/lib/v2/sauvegarde/chiffrementEnLigne';
+import { codeErreur } from './compte';
+import { idConnecte, obtenirClient } from './supabase';
+
+/** Émis quand une publication, un j'aime, un commentaire ou un abonnement change */
+export const FIL_CHANGED_EVENT = 'YOROI_FIL_CHANGED';
+
+const ESPACE_PHOTOS = 'post_photos';
+export const LONGUEUR_TEXTE = 500;
+export const LONGUEUR_COMMENTAIRE = 300;
+
+/** Le résumé d'une séance joint à une publication. Jamais de donnée de santé (pas de FC, pas de poids). */
+export interface ResumePublication {
+  sport?: string;
+  titre?: string;
+  minutes?: number;
+  exercices?: number;
+  series?: number;
+  tonnage_kg?: number;
+  distance_km?: number;
+  rounds?: number;
+  date?: string;
+}
+
+export interface Publication {
+  id: string;
+  author: string;
+  pseudo: string;
+  avatar_key: string;
+  kind: 'seance' | 'texte';
+  body: string | null;
+  summary: ResumePublication | null;
+  photo_path: string | null;
+  created_at: string;
+  likes: number;
+  comments: number;
+  liked_by_me: boolean;
+  is_mine: boolean;
+}
+
+export interface Commentaire {
+  id: string;
+  author: string;
+  pseudo: string;
+  avatar_key: string;
+  body: string;
+  created_at: string;
+  is_mine: boolean;
+  can_delete: boolean;
+}
+
+export interface Suivi {
+  user_id: string;
+  pseudo: string;
+  avatar_key: string;
+  /** 'abonne' : la personne me suit ; 'abonnement' : je la suis */
+  direction: 'abonne' | 'abonnement';
+  status: 'pending' | 'accepted';
+  created_at: string;
+}
+
+export interface ProfilTrouve {
+  user_id: string;
+  pseudo: string;
+  avatar_key: string;
+  private_account: boolean;
+  follow_status: 'pending' | 'accepted' | null;
+}
+
+class ErreurFil extends Error {}
+
+function changer(): void {
+  DeviceEventEmitter.emit(FIL_CHANGED_EVENT);
+}
+
+async function client() {
+  const c = await obtenirClient();
+  if (!c) throw new ErreurFil('indisponible');
+  return c;
+}
+
+async function rpc<T>(nom: string, params?: Record<string, unknown>): Promise<T> {
+  const c = await client();
+  const { data, error } = await c.rpc(nom, params ?? {});
+  if (error) throw new ErreurFil(codeErreur(error));
+  return data as T;
+}
+
+/** Le fil : mes publications, celles de mes amis et des gens que je suis. auteur : la page d'une seule personne. */
+export async function lireFil(avant?: string | null, auteur?: string | null): Promise<Publication[]> {
+  const r = await rpc<Publication[]>('feed', { p_before: avant ?? null, p_limit: 20, p_author: auteur ?? null });
+  return r ?? [];
+}
+
+/** Une publication seule (pour l'écran des commentaires) : on la cherche dans la page de son auteur */
+export async function lirePublication(id: string): Promise<Publication | null> {
+  const c = await client();
+  const { data, error } = await c.from('posts').select('author, created_at').eq('id', id).maybeSingle();
+  if (error) throw new ErreurFil(codeErreur(error));
+  const p = data as { author: string; created_at: string } | null;
+  if (!p) return null;
+  const apres = new Date(Date.parse(p.created_at) + 1).toISOString();
+  const page = await lireFil(apres, p.author);
+  return page.find((x) => x.id === id) ?? null;
+}
+
+/** Le lien signé (1 heure) d'une photo du fil */
+export async function lienPhoto(chemin: string): Promise<string | null> {
+  try {
+    const c = await client();
+    const { data, error } = await c.storage.from(ESPACE_PHOTOS).createSignedUrl(chemin, 3600);
+    if (error) return null;
+    return data?.signedUrl ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Prépare une photo pour l'envoi : 1080 px de large au plus, JPEG 0,7. La recompression retire les données EXIF.
+ * Chargé à la demande pour ne rien coûter à qui n'utilise pas le fil.
+ */
+export async function preparerPhoto(uri: string, largeur?: number): Promise<string> {
+  const M = await import('expo-image-manipulator');
+  const actions = largeur && largeur > 1080 ? [{ resize: { width: 1080 } }] : [];
+  const r = await M.manipulateAsync(uri, actions, { compress: 0.7, format: M.SaveFormat.JPEG });
+  return r.uri;
+}
+
+/** Publier : texte, résumé de séance et photo (déjà préparée par preparerPhoto). */
+export async function publier(p: { texte?: string; resume?: ResumePublication | null; photoUri?: string | null }): Promise<string> {
+  const c = await client();
+  const uid = await idConnecte();
+  if (!uid) throw new ErreurFil('non_connecte');
+  const id = Crypto.randomUUID();
+  let chemin: string | null = null;
+
+  if (p.photoUri) {
+    chemin = `${uid}/${id}.jpg`;
+    const octets = depuisBase64(await FileSystem.readAsStringAsync(p.photoUri, { encoding: FileSystem.EncodingType.Base64 }));
+    if (octets.byteLength > 2 * 1024 * 1024) throw new ErreurFil('photo_trop_lourde');
+    const envoi = await c.storage.from(ESPACE_PHOTOS).upload(chemin, octets, { contentType: 'image/jpeg', upsert: false });
+    if (envoi.error) {
+      logger.warn('[fil] envoi de la photo', envoi.error.message);
+      throw new ErreurFil('photo_absente');
+    }
+  }
+
+  try {
+    await rpc<string>('create_post', {
+      p_id: id,
+      p_kind: p.resume ? 'seance' : 'texte',
+      p_body: (p.texte ?? '').trim().slice(0, LONGUEUR_TEXTE) || null,
+      p_summary: p.resume ?? null,
+      p_photo_path: chemin,
+    });
+  } catch (e) {
+    // la publication est refusée : la photo envoyée ne doit pas rester sur le serveur
+    if (chemin) await c.storage.from(ESPACE_PHOTOS).remove([chemin]).catch(() => {});
+    throw e;
+  }
+  changer();
+  return id;
+}
+
+export async function supprimerPublication(p: Pick<Publication, 'id' | 'photo_path'>): Promise<void> {
+  const c = await client();
+  if (p.photo_path) await c.storage.from(ESPACE_PHOTOS).remove([p.photo_path]).catch(() => {});
+  await rpc<null>('delete_post', { p_id: p.id });
+  changer();
+}
+
+/** Aimer ou ne plus aimer. Renvoie vrai si c'est aimé après l'appui. */
+export async function basculerJaime(id: string): Promise<boolean> {
+  const r = await rpc<boolean>('toggle_like', { p_post: id });
+  changer();
+  return !!r;
+}
+
+export async function masquerPublication(id: string): Promise<void> {
+  await rpc<null>('hide_post', { p_post: id });
+  changer();
+}
+
+export async function lireCommentaires(id: string): Promise<Commentaire[]> {
+  return (await rpc<Commentaire[]>('post_comments_list', { p_post: id })) ?? [];
+}
+
+export async function commenter(id: string, texte: string): Promise<void> {
+  await rpc<string>('add_comment', { p_post: id, p_body: texte.trim().slice(0, LONGUEUR_COMMENTAIRE) });
+  changer();
+}
+
+export async function supprimerCommentaire(id: string): Promise<void> {
+  await rpc<null>('delete_comment', { p_id: id });
+  changer();
+}
+
+// ----------------------------------------------------------------------------------------------
+// Suivre
+// ----------------------------------------------------------------------------------------------
+
+/** Trouver quelqu'un par son pseudo EXACT (pas d'annuaire, pas de recherche partielle) */
+export async function trouverPseudo(pseudo: string): Promise<ProfilTrouve | null> {
+  const r = await rpc<ProfilTrouve[]>('find_profile', { p_pseudo: pseudo.trim() });
+  return r?.[0] ?? null;
+}
+
+export async function suivre(id: string): Promise<'pending' | 'accepted'> {
+  const r = await rpc<'pending' | 'accepted'>('follow_user', { p_other: id });
+  changer();
+  return r;
+}
+
+export async function nePlusSuivre(id: string): Promise<void> {
+  await rpc<null>('unfollow_user', { p_other: id });
+  changer();
+}
+
+/** Accepter ou refuser une demande ; refuser un abonné déjà accepté le retire */
+export async function repondreDemande(id: string, accepter: boolean): Promise<void> {
+  await rpc<null>('respond_follow', { p_follower: id, p_accept: accepter });
+  changer();
+}
+
+export async function lireSuivis(): Promise<Suivi[]> {
+  return (await rpc<Suivi[]>('my_follows')) ?? [];
+}
+
+export async function compteDefinirPrive(prive: boolean): Promise<void> {
+  await rpc<null>('set_private_account', { p_on: prive });
+  changer();
+}
+
+/** Le résumé publiable d'une séance de l'app. Aucune donnée de santé : ni FC, ni calories, ni poids du corps. */
+export function resumeDeSeance(s: {
+  sport?: string | null;
+  date?: string | null;
+  duration_minutes?: number | null;
+  distance?: number | null;
+  rounds?: number | null;
+  exercises?: { sets?: { weight?: number | null; reps?: number | null }[] | null }[] | null;
+  technical_theme?: string | null;
+}): ResumePublication {
+  const exos = s.exercises ?? [];
+  let series = 0;
+  let tonnage = 0;
+  for (const e of exos) {
+    for (const set of e.sets ?? []) {
+      series += 1;
+      const w = Number(set.weight ?? 0);
+      const r = Number(set.reps ?? 0);
+      if (w > 0 && r > 0) tonnage += w * r;
+    }
+  }
+  const r: ResumePublication = {};
+  if (s.sport) r.sport = String(s.sport).split(',')[0].trim().slice(0, 40);
+  if (s.technical_theme) r.titre = String(s.technical_theme).slice(0, 80);
+  if (s.duration_minutes && s.duration_minutes > 0) r.minutes = Math.round(s.duration_minutes);
+  if (exos.length) r.exercices = exos.length;
+  if (series) r.series = series;
+  if (tonnage) r.tonnage_kg = Math.round(tonnage);
+  if (s.distance && s.distance > 0) r.distance_km = Math.round(s.distance * 100) / 100;
+  if (s.rounds && s.rounds > 0) r.rounds = s.rounds;
+  if (s.date) r.date = String(s.date).slice(0, 10);
+  return r;
+}
+
+export { ErreurFil };

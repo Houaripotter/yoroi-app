@@ -2,7 +2,7 @@
  * Classements entre amis : la liste des amis, avec Retirer et Bloquer, puis les personnes bloquées (Débloquer).
  * Bloquer retire l'amitié dans les deux sens : l'autre ne voit plus rien de toi, et son code ne marche plus pour toi.
  */
-import React from 'react';
+import React, { useState } from 'react';
 import { Alert, View } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -11,6 +11,8 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { bloquer, codeErreur, debloquer, messageErreur, retirerAmi } from '@/lib/v2/social/compte';
 import type { Ami } from '@/lib/v2/social/compte';
 import { Avatar, BoutonTexte, Carte } from './kit';
+import { FeuilleSignaler } from './FeuilleSignaler';
+import type { SignalementOuvert } from './FeuilleSignaler';
 
 function erreur(e: unknown) {
   Alert.alert(traduire('Action impossible'), messageErreur(codeErreur(e)));
@@ -33,6 +35,8 @@ function LigneAmi({ a, children }: { a: Ami; children: React.ReactNode }) {
 
 export function Amis({ amis, bloques }: { amis: Ami[]; bloques: Ami[] }) {
   const { theme } = useYoroiTheme();
+  // 5 décembre 2026 : Signaler un ami (pseudo, triche...)
+  const [signalement, setSignalement] = useState<SignalementOuvert>(null);
 
   const retirer = (a: Ami) =>
     Alert.alert(traduire('Retirer {0} ?', a.pseudo), traduire('Vous ne serez plus dans le même classement. Un nouveau code vous réunira.'), [
@@ -62,6 +66,11 @@ export function Amis({ amis, bloques }: { amis: Ami[]; bloques: Ami[] }) {
         amis.map((a) => (
           <LigneAmi key={a.id} a={a}>
             <BoutonTexte label={traduire('Retirer')} onPress={() => retirer(a)} accessibilityLabel={traduire('Retirer {0}', a.pseudo)} />
+            <BoutonTexte
+              label={traduire('Signaler')}
+              onPress={() => setSignalement({ cible: { type: 'profile', id: a.id }, auteurId: a.id, pseudo: a.pseudo })}
+              accessibilityLabel={traduire('Signaler {0}', a.pseudo)}
+            />
             <BoutonTexte label={traduire('Bloquer')} danger onPress={() => bloquerAmi(a)} accessibilityLabel={traduire('Bloquer {0}', a.pseudo)} />
           </LigneAmi>
         ))
@@ -79,6 +88,7 @@ export function Amis({ amis, bloques }: { amis: Ami[]; bloques: Ami[] }) {
           ))}
         </View>
       ) : null}
+      <FeuilleSignaler ouvert={signalement} onClose={() => setSignalement(null)} />
     </Carte>
   );
 }

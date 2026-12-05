@@ -1,0 +1,67 @@
+/**
+ * Fil social (étape 3, 5 décembre 2026) : ce que partagent les écrans du fil.
+ *  - usePretSocial : vrai quand les classements sont allumés, la personne connectée et son pseudo choisi ;
+ *  - PasPret : la carte qui renvoie vers Classements sinon ;
+ *  - ilYA : « il y a 5 min », « hier », « 3 déc. ».
+ */
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'expo-router';
+import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { Carte, TeteCarte } from '@/components/yoroi/v2/classements/kit';
+import { jourMois, traduire } from '@/lib/i18n/tr';
+import { lireMonProfil } from '@/lib/v2/social/compte';
+import type { MonProfil } from '@/lib/v2/social/compte';
+import { idConnecte, lireInterrupteur, serveurConfigure } from '@/lib/v2/social/supabase';
+
+export type EtatSocial = { etape: 'chargement' } | { etape: 'pas_pret' } | { etape: 'pret'; moi: MonProfil };
+
+export function usePretSocial(): EtatSocial {
+  const [etat, setEtat] = useState<EtatSocial>({ etape: 'chargement' });
+  useEffect(() => {
+    let vivant = true;
+    (async () => {
+      try {
+        if (!serveurConfigure() || !(await lireInterrupteur()) || !(await idConnecte())) {
+          if (vivant) setEtat({ etape: 'pas_pret' });
+          return;
+        }
+        const moi = await lireMonProfil();
+        if (vivant) setEtat(moi ? { etape: 'pret', moi } : { etape: 'pas_pret' });
+      } catch {
+        if (vivant) setEtat({ etape: 'pas_pret' });
+      }
+    })();
+    return () => {
+      vivant = false;
+    };
+  }, []);
+  return etat;
+}
+
+export function PasPret() {
+  const router = useRouter();
+  return (
+    <Carte>
+      <TeteCarte
+        sticker="groupe"
+        teinte="bleu"
+        titre={traduire('Active d’abord les classements')}
+        texte={traduire('Le fil utilise le même compte : connexion Apple ou Google, et ton pseudo. Rien n’est partagé sans ton accord.')}
+      />
+      <BoutonPrincipal label={traduire('Ouvrir les classements')} onPress={() => router.replace('/classements')} />
+    </Carte>
+  );
+}
+
+/** « à l'instant », « il y a 5 min », « il y a 3 h », « hier », sinon la date */
+export function ilYA(iso: string, maintenant: Date = new Date()): string {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return '';
+  const s = Math.max(0, Math.round((maintenant.getTime() - t) / 1000));
+  if (s < 60) return traduire('à l’instant');
+  if (s < 3600) return traduire('il y a {0} min', Math.floor(s / 60));
+  if (s < 86400) return traduire('il y a {0} h', Math.floor(s / 3600));
+  if (s < 2 * 86400) return traduire('hier');
+  const d = new Date(t);
+  return jourMois(d, d.getFullYear() !== maintenant.getFullYear());
+}
