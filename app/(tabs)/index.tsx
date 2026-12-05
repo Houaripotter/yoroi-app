@@ -62,6 +62,7 @@ import { SceneHero } from '@/components/yoroi/v2/accueil/Scene';
 import { EnTeteAccueil } from '@/components/yoroi/v2/accueil/EnTeteAccueil';
 import { CarteSemaine } from '@/components/yoroi/v2/accueil/CarteSemaine';
 import { PodiumAmis } from '@/components/yoroi/v2/accueil/PodiumAmis';
+import { CarteCompte } from '@/components/yoroi/v2/accueil/CarteCompte';
 import { MotivationAccueil } from '@/components/yoroi/v2/accueil/MotivationAccueil';
 import { ENTETE_PASTEL, HAUT_VOL_CARTE, hauteurSceneCarte, hautSceneCarte, SCENE_CARTE } from '@/lib/v2/saisons/geometrie';
 import { CartePoids } from '@/components/yoroi/v2/accueil/CartePoids';
@@ -582,6 +583,9 @@ export default function Accueil() {
 
           {/* 5 décembre 2026 (maquette 8B) : le mini podium de tes amis, seulement si les classements sont activés */}
           <PodiumAmis />
+
+          {/* 6 décembre 2026 : « Crée ton compte », tant que la sauvegarde avec un compte n'est pas allumée */}
+          <CarteCompte />
 
           {/* Ton poids */}
           <Enter i={0}>
