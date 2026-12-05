@@ -15,14 +15,28 @@ import { safeOpenURL } from '@/lib/security/validators';
 import APP_CONFIG from '@/lib/appConfig';
 import { partagerTexte } from '@/lib/v2/partage/texte';
 import { traduire } from '@/lib/i18n/tr';
+import { usePremium } from '@/context/PremiumContext';
+import { logger } from '@/lib/security/logger';
+import { blocMailMesInfos, lignesMesInfos } from '@/lib/v2/support/mesInfos';
+import { lireMesInfos } from '@/lib/v2/support/lireMesInfos';
 
 export default function Aide() {
   const router = useRouter();
   const { showPopup, PopupComponent } = useCustomPopup();
 
-  const mail = (subject: string) => {
+  // 5 décembre 2026 : le bloc « Mes infos » (lib/v2/support) est ajouté en bas du mail, sous « Infos pour l’équipe : »
+  const premium = usePremium();
+  const mail = async (subject: string) => {
     const s = encodeURIComponent(subject);
-    const b = encodeURIComponent(`\n\n\nYOROI ${APP_VERSION}, ${Platform.OS === 'ios' ? 'iPhone' : traduire('Android')}`);
+    let bloc = '';
+    try {
+      const { appUserId, isPremium, hasActiveSubscription, simulateFreeUser, isStoreReady } = premium;
+      bloc = blocMailMesInfos(lignesMesInfos(await lireMesInfos({ appUserId, isPremium, hasActiveSubscription, simulateFreeUser, isStoreReady })));
+    } catch (e) {
+      logger.warn('[Aide] infos du mail', e);
+    }
+    // sans infos lues, la ligne d'avant (version et téléphone) reste
+    const b = encodeURIComponent(bloc || `\n\n\nYOROI ${APP_VERSION}, ${Platform.OS === 'ios' ? 'iPhone' : traduire('Android')}`);
     safeOpenURL(`mailto:${APP_CONFIG.supportEmail}?subject=${s}&body=${b}`).then((ok) => {
       if (!ok) showPopup(traduire('Pas d’app mail'), traduire("Écris directement à l’équipe : {0}", APP_CONFIG.supportEmail));
     });
@@ -41,7 +55,7 @@ export default function Aide() {
         <ValueRow sticker="carnet" icon="doc" label={traduire("Savoir")} sub={traduire("Règles des sports et sources scientifiques")} onPress={() => router.push('/savoir' as any)} />
         {/* 18 octobre 2026 (Houari : « les sources des calculs doivent être visibles ») : un acces direct */}
         <ValueRow sticker="recherche" icon="doc" label={traduire("Sources scientifiques")} sub={traduire("Les études derrière les calculs de YOROI")} onPress={() => router.push('/scientific-sources' as any)} />
-        <ValueRow sticker="boite_idees" icon="mail" label={traduire("Boîte à idées")} sub={traduire("Une idée, un bug ? Écris à l’équipe")} onPress={() => mail(traduire('Idée pour YOROI'))} />
+        <ValueRow sticker="boite_idees" icon="mail" label={traduire("Boîte à idées")} sub={traduire("Une idée, un bug ? Écris à l’équipe")} onPress={() => void mail(traduire('Idée pour YOROI'))} />
         {/* 18 octobre 2026 : la page Aide et contact du site (questions frequentes, abonnement, donnees) */}
         <ValueRow sticker="aide" icon="globe" label={traduire("Aide en ligne")} sub={traduire("Achats, abonnement, données : les réponses")} onPress={() => void safeOpenURL(APP_CONFIG.site.support)} />
         <ValueRow sticker="partager" icon="share" label={traduire("Partager YOROI")} sub={traduire("Avec un partenaire d’entraînement")} onPress={shareApp} />

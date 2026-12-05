@@ -290,6 +290,8 @@ export default function Reglages() {
         <Card>
           <ValueRow first tint={TUILE.or} icon="crown" sticker="abonnement" label={traduire("Abonnement")} value={subValue} valueColor={isPremium && !simulateFreeUser ? c.goldDeep : undefined} onPress={isPremium && hasActiveSubscription ? manageSub : () => ouvrirPaywall('reglages')} />
           <ValueRow tint={TUILE.bleu} icon="info" sticker="aide" label={traduire("Aide et questions")} onPress={() => go('/settings/aide')} />
+          {/* 5 décembre 2026 : Mes infos (identifiant, abonnement, version...), à copier pour l'équipe */}
+          <ValueRow tint={TUILE.ardoise} icon="info" sticker="info" label={traduire('Mes infos')} sub={traduire('Ton identifiant et ta version, à copier')} onPress={() => go('/settings/mes-infos')} />
           <ValueRow tint={TUILE.or} icon="spark" sticker="etincelles" label={traduire(TEXTES_QUOI_DE_NEUF.reglage)} sub={traduire(TEXTES_QUOI_DE_NEUF.reglageSous, VERSION_NOUVEAUTES)} onPress={() => setQuoiDeNeuf(true)} />
           <ValueRow tint={TUILE.indigo} icon="spark" sticker="presentation" label={traduire("Revoir la présentation")} sub={traduire("Personnage, Santé, scène et visite guidée")} onPress={() => go('/nouveautes?revoir=1')} />
           <ValueRow tint={TUILE.or} icon="star" sticker="noter" label={traduire("Noter l’app")} onPress={rate} />
