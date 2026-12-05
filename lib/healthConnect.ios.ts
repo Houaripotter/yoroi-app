@@ -17,7 +17,9 @@ import logger from '@/lib/security/logger';
 function logLecture(message: string, error: unknown): void {
   const txt = String((error as { message?: string } | null)?.message ?? error ?? '');
   if (/not determined|not authorized|Code=5|authorization/i.test(txt)) logger.info(`${message} (accès Santé non accordé)`);
-  else logger.error(message, error);
+  // 5 décembre 2026 : une donnée Santé qu'on ne peut pas lire (type absent, pas de mesure) n'est pas une panne de l'app,
+  // elle ne doit plus afficher le bandeau rouge d'erreur
+  else logger.warn(message, txt);
 }
 import { demoActive } from '@/lib/v2/demo/garde';
 import { vientDeLaMontre } from '@/lib/v2/montre/idsRecus';

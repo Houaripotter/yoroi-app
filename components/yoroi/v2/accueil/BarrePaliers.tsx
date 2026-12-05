@@ -136,25 +136,26 @@ export function BarrePaliers({ ligne, depart, objectif, actuel, reste, atteint, 
                 width: B.coche,
                 height: B.coche,
                 borderRadius: B.coche / 2,
-                backgroundColor: C.rondCoche[t],
+                backgroundColor: '#1FA463', // 5 décembre 2026 (Houari) : un palier franchi, une coche bien verte
+
                 alignItems: 'center',
                 justifyContent: 'center',
-                shadowColor: '#23358F',
-                shadowOpacity: sombre ? 0 : 0.16,
+                shadowColor: '#1FA463',
+                shadowOpacity: sombre ? 0 : 0.3,
                 shadowRadius: 5,
                 shadowOffset: { width: 0, height: 2 },
                 elevation: 2,
-                borderWidth: sombre ? 1 : 0,
-                borderColor: P.line,
+                borderWidth: 2,
+                borderColor: sombre ? '#262C45' : '#FFFFFF',
               }}
             >
               <Svg width={14} height={14} viewBox="0 0 24 24">
-                <Path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke={c.couleur} strokeWidth={3.6} strokeLinecap="round" strokeLinejoin="round" />
+                <Path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="#FFFFFF" strokeWidth={3.6} strokeLinecap="round" strokeLinejoin="round" />
               </Svg>
             </View>
             {g.poidsVisibles && p ? (
               <View style={{ position: 'absolute', top: B.poidsY, left: B.coche / 2 - 30, width: 60, alignItems: 'center' }}>
-                <Ink size={11} weight="black" color={c.couleur} numberOfLines={1} style={{ fontVariant: ['tabular-nums'] }}>
+                <Ink size={11} weight="black" color={sombre ? '#6EE7A8' : '#15803D'} numberOfLines={1} style={{ fontVariant: ['tabular-nums'] }}>
                   {formatKg(p.kg)}
                 </Ink>
               </View>

@@ -353,10 +353,8 @@ function ProchaineDuProgramme({ v, d }: { v: NonNullable<ProgrammeAccueil['proch
   const sombre = paletteSombre();
   const doux = paletteDouce(sombre);
   const rel = quandRelatif(v.jp.date, localISO());
-  const quand = rel === 'aujourdhui' ? traduire('Aujourd’hui') : rel === 'demain' ? traduire('Demain') : v.quand;
   const nom = sansTiret(sansLettre(v.nom, v.lettre));
   const exos = v.exos.filter((e) => !(e as { fin?: true }).fin && !estExoCardio(e));
-  const trois = exos.slice(0, 3);
   const detail = [v.minutes > 0 ? traduire('environ {0}', formatDuration(v.minutes)) : '', exos.length ? traduirePluriel(exos.length, exos.length > 1, '{0} exercice', '{0} exercices', exos.length) : v.resume ?? ''].filter(Boolean).join(', ');
   const voir = () => router.push({ pathname: '/programmes/[id]' as any, params: { id: d.p.id } });
   const commencer = () => {
@@ -369,46 +367,48 @@ function ProchaineDuProgramme({ v, d }: { v: NonNullable<ProgrammeAccueil['proch
   const fond = sombre ? P.ink : P.white;
   const texte = sombre ? P.paper : P.ink;
   const doux2 = sombre ? 'rgba(255,255,255,0.65)' : P.ink2;
-  const reste = Math.max(0, exos.length - trois.length);
+  const joursAvant = Math.max(1, Math.round((Date.parse(`${v.jp.date}T12:00:00`) - Date.parse(`${localISO()}T12:00:00`)) / 86400000));
   return (
     <View accessible={false} style={{ flex: 1, borderRadius: 28, backgroundColor: fond, padding: 20, gap: 14, shadowColor: '#1B2A44', shadowOpacity: 0.06, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 2 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        {/* 5 décembre 2026 (Houari : samedi, la carte disait « Ta séance du jour » pour celle de lundi) : le titre suit le
-            vrai jour ; plus tard que demain, « Ta prochaine séance » et « dans 2 jours » à droite */}
-        <Ink size={11} weight="black" color={t.texte} style={{ letterSpacing: 1.6 }}>
-          {(rel === 'aujourdhui' ? traduire('Ta séance du jour') : rel === 'demain' ? traduire('Ta séance de demain') : traduire('Ta prochaine séance')).toLocaleUpperCase()}
-        </Ink>
-        <Ink size={13} weight="bold" color={doux2} numberOfLines={1}>
-          {rel === 'aujourdhui' || rel === 'demain' ? quand : (() => {
-            const n = Math.round((Date.parse(`${v.jp.date}T12:00:00`) - Date.parse(`${localISO()}T12:00:00`)) / 86400000);
-            return n > 1 ? `${quand} · ${traduirePluriel(n, n > 1, 'dans {0} jour', 'dans {0} jours', n)}` : quand;
-          })()}
-        </Ink>
+      {/* 5 décembre 2026 soir (Houari : « il faut voir le J-2, plus gros », « plein les yeux mais intuitif ») :
+          le jour en grand dans une pastille de couleur, la date écrite en clair à côté, puis les exercices en grandes
+          vignettes qui défilent */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View style={{ minWidth: 64, height: 64, paddingHorizontal: 10, borderRadius: 20, backgroundColor: rel === 'aujourdhui' ? '#1FA463' : '#2B3A8F', alignItems: 'center', justifyContent: 'center' }}>
+          {rel === 'aujourdhui' ? (
+            <Icon name="play" size={24} color="#FFFFFF" fill="#FFFFFF" />
+          ) : (
+            <Ink size={24} weight="black" tight color="#FFFFFF" style={{ fontVariant: ['tabular-nums'] }}>{traduire('J-{0}', joursAvant)}</Ink>
+          )}
+        </View>
+        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+          <Ink size={11} weight="black" color={t.texte} numberOfLines={1} style={{ letterSpacing: 1.4 }}>
+            {(rel === 'aujourdhui' ? traduire('Ta séance du jour') : rel === 'demain' ? traduire('Ta séance de demain') : traduire('Ta prochaine séance')).toLocaleUpperCase()}
+          </Ink>
+          <Ink size={17} weight="black" color={rel === 'aujourdhui' ? (sombre ? '#6EE7A8' : '#15803D') : texte} numberOfLines={1}>
+            {rel === 'aujourdhui' ? traduire('Aujourd’hui') : rel === 'demain' ? `${traduire('Demain')}, ${v.quand}` : v.quand.charAt(0).toLocaleUpperCase() + v.quand.slice(1)}
+          </Ink>
+        </View>
       </View>
       <View style={{ gap: 4 }}>
         <Ink size={24} weight="black" tight color={texte} numberOfLines={2} accessibilityRole="header">{nom}</Ink>
         {detail ? <Ink size={13} weight="bold" color={doux2} numberOfLines={1}>{sansTiret(detail)}</Ink> : null}
       </View>
-      {trois.length ? (
-        <View style={{ gap: 10 }}>
-          {trois.map((e, k) => (
-            <View key={`${e.nom}${k}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-              <VignetteExo nom={e.nom} muscle={e.muscle} taille={56} arrondi={16} />
-              <View style={{ flex: 1, minWidth: 0 }}>
-                <Ink size={15} weight="extraBold" color={texte} numberOfLines={1}>{sansTiret(traduire(nomFr(e.nom)))}</Ink>
-                <Ink size={12} weight="bold" color={doux2} numberOfLines={1}>{traduirePluriel(e.series, e.series > 1, '{0} série', '{0} séries', e.series)}</Ink>
+      {exos.length ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}>
+          {exos.map((e, k) => (
+            <Pressable key={`${e.nom}${k}`} onPress={voir} accessibilityRole="button" accessibilityLabel={`${sansTiret(traduire(nomFr(e.nom)))}, ${traduirePluriel(e.series, e.series > 1, '{0} série', '{0} séries', e.series)}`} style={({ pressed }) => ({ width: 132, borderRadius: 20, backgroundColor: sombre ? 'rgba(255,255,255,0.06)' : '#F6F8FC', padding: 8, gap: 6, opacity: pressed ? 0.85 : 1 })}>
+              <View style={{ alignItems: 'center' }}>
+                <VignetteExo nom={e.nom} muscle={e.muscle} taille={116} arrondi={16} />
+                <View style={{ position: 'absolute', top: 6, left: 6, minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 5, backgroundColor: '#2B3A8F', alignItems: 'center', justifyContent: 'center' }}>
+                  <Ink size={11} weight="black" color="#FFFFFF">{String(k + 1)}</Ink>
+                </View>
               </View>
-            </View>
+              <Ink size={13} weight="extraBold" color={texte} numberOfLines={2} style={{ lineHeight: 16, minHeight: 32 }}>{sansTiret(traduire(nomFr(e.nom)))}</Ink>
+              <Ink size={11.5} weight="bold" color={t.texte} numberOfLines={1}>{traduirePluriel(e.series, e.series > 1, '{0} série', '{0} séries', e.series)}</Ink>
+            </Pressable>
           ))}
-          {reste > 0 ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-              <View style={{ width: 56, height: 56, borderRadius: 16, backgroundColor: sombre ? 'rgba(255,255,255,0.08)' : '#F6F8FC', alignItems: 'center', justifyContent: 'center' }}>
-                <Ink size={15} weight="black" color={t.texte}>{`+${reste}`}</Ink>
-              </View>
-              <Ink size={14} weight="bold" color={doux2}>{traduirePluriel(reste, reste > 1, 'autre exercice', 'autres exercices')}</Ink>
-            </View>
-          ) : null}
-        </View>
+        </ScrollView>
       ) : null}
       <Press onPress={commencer} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Commencer ma séance')} style={{ minHeight: 56, borderRadius: 18, backgroundColor: '#2B3A8F', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
         <Icon name="play" size={18} color="#FFFFFF" fill="#FFFFFF" />
