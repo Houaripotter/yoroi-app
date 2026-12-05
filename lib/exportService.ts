@@ -159,6 +159,388 @@ const base64ToImage = async (base64: string, fileName: string): Promise<string |
 // ============================================
 
 /**
+ * Le contenu de la sauvegarde (le même objet que le fichier JSON local), avec son bloc integrity.
+ * 5 décembre 2026 : sorti de exportDataToJSON pour être réutilisé tel quel par la sauvegarde en ligne chiffrée
+ * (lib/v2/sauvegarde/enLigne.ts). Renvoie null si une sauvegarde silencieuse serait vide alors que la précédente
+ * contenait des pesées ou des séances.
+ */
+export const construireDonneesSauvegarde = async (opts: { includePhotos: boolean; silent: boolean }): Promise<{ exportData: any; counts: { weights: number; trainings: number; photos: number } } | null> => {
+  const { includePhotos, silent } = opts;
+  // Récupérer toutes les données depuis la base SQLite et AsyncStorage
+  const [
+    profile,
+    weights,
+    trainings,
+    bodyCompositions,
+    clubs,
+    measurements,
+    userSettings,
+    unlockedBadges,
+    photos,
+    homeLayout,
+    selectedLogo,
+    hydrationEntries,
+    hydrationSettings,
+    sleepEntries,
+    sleepGoal,
+    moodEntries,
+    injuries,
+    competitions,
+    weeklyPlan,
+    trainingGoals,
+    // Paramètres de personnalisation (AsyncStorage)
+    themeColor,
+    themeMode,
+    language,
+    tabOrder,
+    avatarSelection,
+    userGear,
+    fighterModeSport,
+    fighterModeCategory,
+    fighterModeBelt,
+  ] = await Promise.all([
+    getProfile(),
+    getWeights(),
+    getTrainings(),
+    getAllBodyCompositions(),
+    getClubs(),
+    getAllMeasurements(),
+    getUserSettings(),
+    getUnlockedBadges(),
+    getPhotosFromStorage(),
+    getHomeLayout(),
+    getSelectedLogo(),
+    getAllHydrationEntries(),
+    getHydrationSettings(),
+    getSleepEntries(),
+    getSleepGoal(),
+    getMoods(),
+    getInjuries().catch(() => []),
+    getCompetitions().catch(() => []),
+    getWeeklyPlan().catch(() => []),
+    getAllGoals().catch(() => []),
+    AsyncStorage.getItem('yoroi_theme_color_v5').catch(() => null),
+    AsyncStorage.getItem('yoroi_theme_mode_v5').catch(() => null),
+    AsyncStorage.getItem('@yoroi_language').catch(() => null),
+    AsyncStorage.getItem('@yoroi_tab_order').catch(() => null),
+    AsyncStorage.getItem('@yoroi_avatar_config').catch(() => null),
+    AsyncStorage.getItem('@yoroi_user_gear').catch(() => null),
+    AsyncStorage.getItem('@yoroi_user_mode').catch(() => null),
+    AsyncStorage.getItem('@yoroi_weight_category').catch(() => null),
+    AsyncStorage.getItem('@yoroi_belt').catch(() => null),
+  ]);
+
+  // ─── v5.3 : Combat Lab : sparring, game plan, drills ────────────────────
+  // ─── v5.4 : Photo history (frames) ───────────────────────────────────
+  const [
+    sparringPartners,
+    playbookGamePlan,
+    playbookWorked,
+    playbookDidntWork,
+    playbookCountered,
+    playbookImprovement,
+    gameplanChecked,
+    drillTracker,
+    sparringWeeklyGoal,
+    bjjFavSubmissions,
+    sparringTool_favorites,
+    photoHistoryRaw,
+  ] = await Promise.all([
+    AsyncStorage.getItem('@yoroi_sparring_partners').catch(() => null),
+    AsyncStorage.getItem('@yoroi_playbook_custom_gamePlan').catch(() => null),
+    AsyncStorage.getItem('@yoroi_playbook_custom_whatWorked').catch(() => null),
+    AsyncStorage.getItem('@yoroi_playbook_custom_whatDidntWork').catch(() => null),
+    AsyncStorage.getItem('@yoroi_playbook_custom_counteredBy').catch(() => null),
+    AsyncStorage.getItem('@yoroi_playbook_custom_improvement').catch(() => null),
+    AsyncStorage.getItem('@yoroi_gameplan_checked').catch(() => null),
+    AsyncStorage.getItem('@yoroi_drill_tracker').catch(() => null),
+    AsyncStorage.getItem('@sparring_weekly_goal').catch(() => null),
+    AsyncStorage.getItem('bjj_fav_submissions_v2').catch(() => null),
+    AsyncStorage.getItem('@yoroi_tool_favorites').catch(() => null),
+    AsyncStorage.getItem('@yoroi_photo_history').catch(() => null),
+  ]);
+
+  // ─── v5.5 : Training Journal (SQLite) + Carnet + Records + Loads ────────
+  let progressionItems: any[] = [];
+  let practiceLogs: any[] = [];
+  try {
+    const db = await openDatabase();
+    progressionItems = await db.getAllAsync<any>('SELECT * FROM progression_items').catch(() => []);
+    practiceLogs = await db.getAllAsync<any>('SELECT * FROM practice_logs').catch(() => []);
+  } catch { /* tables peut-être pas encore créées, OK */ }
+
+  const [
+    benchmarksRaw,
+    skillsRaw,
+    trashBenchmarksRaw,
+    trashSkillsRaw,
+    personalRecordsRaw,
+    trainingLoadsRaw,
+    healthBonusHistoryRaw,
+    sourceFreshnessRaw,
+  ] = await Promise.all([
+    // Le carnet est range sous 'yoroi_benchmarks_v2' (sans @) : l'ancienne lecture avec @ ne trouvait rien,
+    // le carnet n'etait donc jamais dans les sauvegardes
+    AsyncStorage.getItem('yoroi_benchmarks_v2').then((v) => v ?? AsyncStorage.getItem('@yoroi_benchmarks_v2')).catch(() => null),
+    AsyncStorage.getItem('yoroi_skills_v2').then((v) => v ?? AsyncStorage.getItem('@yoroi_skills_v2')).catch(() => null),
+    AsyncStorage.getItem('yoroi_trash_benchmarks_v2').then((v) => v ?? AsyncStorage.getItem('@yoroi_trash_benchmarks_v2')).catch(() => null),
+    AsyncStorage.getItem('yoroi_trash_skills_v2').then((v) => v ?? AsyncStorage.getItem('@yoroi_trash_skills_v2')).catch(() => null),
+    AsyncStorage.getItem('@yoroi_personal_records').catch(() => null),
+    AsyncStorage.getItem('@yoroi_training_loads').catch(() => null),
+    AsyncStorage.getItem('@yoroi_health_bonus_history').catch(() => null),
+    AsyncStorage.getItem('@yoroi_source_freshness').catch(() => null),
+  ]);
+
+  // ─── v6.0 : TOUT le reste (Dojo, scènes, personnage, style, minuteurs, objectifs, combats, eau...) ─
+  let allTables: Record<string, Record<string, unknown>[]> = {};
+  let allStorage: Record<string, string> = {};
+  let allSecure: Record<string, string> = {};
+  try {
+    const db = await openDatabase();
+    if (db) allTables = await collectAllTables(db, ['profile', 'weights', 'trainings', 'clubs', 'measurements', 'competitions', 'weekly_plan', 'injuries', 'progression_items', 'practice_logs', 'training_goals']);
+  } catch (e) { logger.warn('[Backup] Tables complémentaires non lues:', e); }
+  try { allStorage = await collectAllStorage(); } catch (e) { logger.warn('[Backup] Clés de l’app non lues:', e); }
+  try { allSecure = await collectSecure(); } catch (e) { logger.warn('[Backup] Coffre non lu:', e); }
+
+  // Une sauvegarde automatique VIDE ne remplace jamais une bonne : si la précédente avait des pesées
+  // ou des séances et que celle-ci n'en a aucune (lecture ratée, base pas prête), on n'écrit rien.
+  const counts = { weights: (weights || []).length, trainings: (trainings || []).length, photos: (photos || []).length };
+  if (silent) {
+    try {
+      const prev = JSON.parse((await AsyncStorage.getItem('@yoroi_backup_last_counts')) ?? 'null');
+      const prevTotal = Number(prev?.weights ?? 0) + Number(prev?.trainings ?? 0);
+      if (prevTotal > 0 && counts.weights + counts.trainings === 0) {
+        logger.warn('[Backup] Sauvegarde automatique vide refusée (la précédente contenait des données)');
+        return null;
+      }
+    } catch { /* pas de compte précédent */ }
+  }
+
+  // === CONVERTIR LES IMAGES EN BASE64 (sauf si includePhotos=false) ===
+
+  // 1. Photo de profil
+  let profilePhotoBase64: string | null = null;
+  if (includePhotos && profile?.profile_photo) {
+    profilePhotoBase64 = await imageToBase64(profile.profile_photo);
+    logger.info('Photo de profil convertie en base64');
+  }
+
+  // 2. Logos des clubs
+  const clubsWithLogos = await Promise.all(
+    (clubs || []).map(async (club: any) => {
+      let logoBase64: string | null = null;
+      if (includePhotos && club.logo_uri && !club.logo_uri.startsWith('builtin:')) {
+        logoBase64 = await imageToBase64(club.logo_uri);
+      }
+      return {
+        ...club,
+        logo_base64: logoBase64, // Image en base64 pour le backup
+      };
+    })
+  );
+  if (includePhotos) logger.info(`${clubsWithLogos.filter((c: any) => c.logo_base64).length} logos de clubs convertis`);
+
+  // 3. Photos de transformation (si URI locales)
+  //    Le champ officiel est `file_uri` (cf. lib/storage.ts Photo interface).
+  //    On garde `photo.uri` en fallback pour compatibilité avec d'anciens backups.
+  const photosWithBase64 = await Promise.all(
+    (photos || []).map(async (photo: any) => {
+      let imageBase64: string | null = null;
+      const sourceUri: string | undefined = photo.file_uri || photo.uri;
+      if (includePhotos && sourceUri && !sourceUri.startsWith('http') && !sourceUri.startsWith('data:')) {
+        imageBase64 = await imageToBase64(sourceUri);
+      }
+      return {
+        ...photo,
+        image_base64: imageBase64,
+      };
+    })
+  );
+  if (includePhotos) logger.info(`${photosWithBase64.filter((p: any) => p.image_base64).length} photos converties`);
+
+  // 4. Photos des partenaires sparring (URI file:// locaux → base64)
+  let sparringPartnersWithPhotos = sparringPartners;
+  if (sparringPartners) {
+    try {
+      const parsedPartners: any[] = JSON.parse(sparringPartners);
+      const converted = await Promise.all(
+        parsedPartners.map(async (partner: any) => {
+          if (includePhotos && partner.photoUri && !partner.photoUri.startsWith('http') && !partner.photoUri.startsWith('data:')) {
+            const b64 = await imageToBase64(partner.photoUri);
+            if (b64) {
+              return { ...partner, photoBase64: b64, photoUri: partner.photoUri };
+            }
+          }
+          return partner;
+        })
+      );
+      sparringPartnersWithPhotos = JSON.stringify(converted);
+      const count = converted.filter((p: any) => p.photoBase64).length;
+      logger.info(`${count} photos de partenaires sparring converties en base64`);
+    } catch {
+      logger.warn('Impossible de convertir les photos des partenaires sparring');
+    }
+  }
+
+  // 5. Historique photo (frames), array d'URIs stocké dans @yoroi_photo_history
+  let photoHistoryWithBase64: Array<{ uri: string; base64: string | null }> = [];
+  if (includePhotos && photoHistoryRaw) {
+    try {
+      const uris: string[] = JSON.parse(photoHistoryRaw);
+      photoHistoryWithBase64 = await Promise.all(
+        (Array.isArray(uris) ? uris : []).map(async (u: string) => {
+          if (u && !u.startsWith('http') && !u.startsWith('data:')) {
+            const b64 = await imageToBase64(u);
+            return { uri: u, base64: b64 };
+          }
+          return { uri: u, base64: null };
+        })
+      );
+      const count = photoHistoryWithBase64.filter((p) => p.base64).length;
+      logger.info(`${count} photos d'historique frames converties en base64`);
+    } catch {
+      logger.warn('Impossible de convertir photoHistory');
+    }
+  }
+
+  // 6. Avatar custom (userSettings.avatarUri)
+  let avatarBase64: string | null = null;
+  const avatarUri = (userSettings as any)?.avatarUri as string | undefined;
+  if (includePhotos && avatarUri && !avatarUri.startsWith('http') && !avatarUri.startsWith('data:')) {
+    avatarBase64 = await imageToBase64(avatarUri);
+    if (avatarBase64) logger.info('Avatar custom converti en base64');
+  }
+
+  // 7. Routine image (userSettings.routine_image_uri)
+  let routineImageBase64: string | null = null;
+  const routineImageUri = (userSettings as any)?.routine_image_uri as string | undefined;
+  if (includePhotos && routineImageUri && !routineImageUri.startsWith('http') && !routineImageUri.startsWith('data:')) {
+    routineImageBase64 = await imageToBase64(routineImageUri);
+    if (routineImageBase64) logger.info('Image de routine convertie en base64');
+  }
+
+  // 8. Logos custom des clubs (userSettings.custom_club_logos)
+  const customClubLogosBase64: { [key: string]: string } = {};
+  const customClubLogos = (userSettings as any)?.custom_club_logos as { [k: string]: string } | undefined;
+  if (includePhotos && customClubLogos && typeof customClubLogos === 'object') {
+    for (const [name, uri] of Object.entries(customClubLogos)) {
+      if (uri && !uri.startsWith('http') && !uri.startsWith('data:') && !uri.startsWith('builtin:')) {
+        const b64 = await imageToBase64(uri);
+        if (b64) customClubLogosBase64[name] = b64;
+      }
+    }
+    const count = Object.keys(customClubLogosBase64).length;
+    if (count > 0) logger.info(`${count} logos de clubs custom convertis en base64`);
+  }
+
+  const exportData = {
+    version: EXPORT_VERSION,
+    exportDate: new Date().toISOString(),
+    appName: 'Yoroi',
+    // Profil avec photo
+    profile: {
+      ...profile,
+      profile_photo_base64: profilePhotoBase64,
+    },
+    weights,
+    trainings,
+    bodyCompositions,
+    clubs: clubsWithLogos,
+    // Mensurations : liste historique + table SQLite (saisies via l'onglet +, body-history),
+    // qui n'étaient jusqu'ici jamais sauvegardées
+    measurements: [...(measurements || []), ...(await getSqlMeasurements().catch(() => []))],
+    userSettings,
+    unlockedBadges,
+    photos: photosWithBase64,
+    homeLayout,
+    selectedLogo,
+    hydrationEntries,
+    hydrationSettings,
+    sleepEntries,
+    sleepGoal,
+    moodEntries,
+    // v5.2 : données manquantes
+    injuries,
+    competitions,
+    weeklyPlan,
+    trainingGoals,
+    appearance: {
+      themeColor,
+      themeMode,
+      language,
+      tabOrder,
+      avatarSelection,
+      userGear,
+      fighterModeSport,
+      fighterModeCategory,
+      fighterModeBelt,
+    },
+    // v5.3 : Combat Lab (sparring, game plan, drills, favoris)
+    combatLab: {
+      sparringPartners: sparringPartnersWithPhotos,  // Fiche tactique complète (photos en base64, forces, faiblesses, notes, objectifs)
+      playbookCustom: {        // Templates perso de la bibliothèque de game plans
+        gamePlan: playbookGamePlan,
+        whatWorked: playbookWorked,
+        whatDidntWork: playbookDidntWork,
+        counteredBy: playbookCountered,
+        improvement: playbookImprovement,
+      },
+      gameplanChecked,         // Checklist cochée dans Mon Game Plan
+      drillTracker,            // Compteurs drill par technique
+      sparringWeeklyGoal,      // Objectif hebdo rounds
+      bjjFavSubmissions,       // Favoris soumissions BJJ BodyMap
+      toolFavorites: sparringTool_favorites, // Outils favoris (more tab)
+    },
+    // v5.4 : Toutes les photos/médias complémentaires
+    mediaAssets: {
+      photoHistory: photoHistoryWithBase64,     // Historique des photos avec frames (5 dernières)
+      avatarBase64,                              // Avatar custom (image perso)
+      routineImageBase64,                        // Image de routine hebdomadaire
+      customClubLogosBase64,                     // Logos custom des clubs (map nom → base64)
+    },
+    // v5.5 : Training Journal (objectifs + logs de pratique) et Carnet (benchmarks + skills)
+    trainingJournal: {
+      items: progressionItems,                   // Objectifs d'entraînement détaillés
+      logs: practiceLogs,                        // Logs de pratiques / sessions
+    },
+    carnet: {
+      benchmarks: benchmarksRaw,                 // Référentiels perso de performance
+      skills: skillsRaw,                         // Techniques/skills perso
+      trashBenchmarks: trashBenchmarksRaw,       // Corbeille benchmarks
+      trashSkills: trashSkillsRaw,               // Corbeille skills
+    },
+    records: {
+      personalRecords: personalRecordsRaw,       // Records personnels
+    },
+    loads: {
+      trainingLoads: trainingLoadsRaw,           // Charge d'entraînement
+      healthBonusHistory: healthBonusHistoryRaw, // Historique bonus santé (gamification)
+      sourceFreshness: sourceFreshnessRaw,       // Fraîcheur des sources
+    },
+    // v6.0 : tout le reste, pour qu'une restauration ne perde rien
+    allTables,
+    allStorage,
+    allSecure,
+    // 2 novembre 2026 (cartes v10) : la date d'installation de ce telephone (lib/v2/installation.ts)
+    dateInstallation: await AsyncStorage.getItem(CLE_DATE_INSTALLATION).catch(() => null),
+  };
+
+  // ─── Checksum d'intégrité (SHA-256) ──────────────────────────────────
+  // Permet de détecter un backup corrompu avant restauration (ex : tronqué
+  // pendant un transfert cloud). Calculé sur le JSON SANS le champ integrity.
+  const dataJson = JSON.stringify(exportData);
+  const checksum = await digestStringAsync(CryptoDigestAlgorithm.SHA256, dataJson).catch(() => '');
+  (exportData as any).integrity = {
+    algorithm: 'SHA-256',
+    checksum,
+    byteLength: dataJson.length,
+    generatedAt: new Date().toISOString(),
+  };
+
+  return { exportData, counts };
+};
+
+/**
  * Exporte toutes les données utilisateur en JSON (avec images en base64)
  */
 /**
@@ -197,364 +579,9 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
 
     logger.info(`Début export JSON ${silent ? '(silent)' : ''} ${includePhotos ? 'avec' : 'SANS'} images...`);
 
-    // Récupérer toutes les données depuis la base SQLite et AsyncStorage
-    const [
-      profile,
-      weights,
-      trainings,
-      bodyCompositions,
-      clubs,
-      measurements,
-      userSettings,
-      unlockedBadges,
-      photos,
-      homeLayout,
-      selectedLogo,
-      hydrationEntries,
-      hydrationSettings,
-      sleepEntries,
-      sleepGoal,
-      moodEntries,
-      injuries,
-      competitions,
-      weeklyPlan,
-      trainingGoals,
-      // Paramètres de personnalisation (AsyncStorage)
-      themeColor,
-      themeMode,
-      language,
-      tabOrder,
-      avatarSelection,
-      userGear,
-      fighterModeSport,
-      fighterModeCategory,
-      fighterModeBelt,
-    ] = await Promise.all([
-      getProfile(),
-      getWeights(),
-      getTrainings(),
-      getAllBodyCompositions(),
-      getClubs(),
-      getAllMeasurements(),
-      getUserSettings(),
-      getUnlockedBadges(),
-      getPhotosFromStorage(),
-      getHomeLayout(),
-      getSelectedLogo(),
-      getAllHydrationEntries(),
-      getHydrationSettings(),
-      getSleepEntries(),
-      getSleepGoal(),
-      getMoods(),
-      getInjuries().catch(() => []),
-      getCompetitions().catch(() => []),
-      getWeeklyPlan().catch(() => []),
-      getAllGoals().catch(() => []),
-      AsyncStorage.getItem('yoroi_theme_color_v5').catch(() => null),
-      AsyncStorage.getItem('yoroi_theme_mode_v5').catch(() => null),
-      AsyncStorage.getItem('@yoroi_language').catch(() => null),
-      AsyncStorage.getItem('@yoroi_tab_order').catch(() => null),
-      AsyncStorage.getItem('@yoroi_avatar_config').catch(() => null),
-      AsyncStorage.getItem('@yoroi_user_gear').catch(() => null),
-      AsyncStorage.getItem('@yoroi_user_mode').catch(() => null),
-      AsyncStorage.getItem('@yoroi_weight_category').catch(() => null),
-      AsyncStorage.getItem('@yoroi_belt').catch(() => null),
-    ]);
-
-    // ─── v5.3 : Combat Lab : sparring, game plan, drills ────────────────────
-    // ─── v5.4 : Photo history (frames) ───────────────────────────────────
-    const [
-      sparringPartners,
-      playbookGamePlan,
-      playbookWorked,
-      playbookDidntWork,
-      playbookCountered,
-      playbookImprovement,
-      gameplanChecked,
-      drillTracker,
-      sparringWeeklyGoal,
-      bjjFavSubmissions,
-      sparringTool_favorites,
-      photoHistoryRaw,
-    ] = await Promise.all([
-      AsyncStorage.getItem('@yoroi_sparring_partners').catch(() => null),
-      AsyncStorage.getItem('@yoroi_playbook_custom_gamePlan').catch(() => null),
-      AsyncStorage.getItem('@yoroi_playbook_custom_whatWorked').catch(() => null),
-      AsyncStorage.getItem('@yoroi_playbook_custom_whatDidntWork').catch(() => null),
-      AsyncStorage.getItem('@yoroi_playbook_custom_counteredBy').catch(() => null),
-      AsyncStorage.getItem('@yoroi_playbook_custom_improvement').catch(() => null),
-      AsyncStorage.getItem('@yoroi_gameplan_checked').catch(() => null),
-      AsyncStorage.getItem('@yoroi_drill_tracker').catch(() => null),
-      AsyncStorage.getItem('@sparring_weekly_goal').catch(() => null),
-      AsyncStorage.getItem('bjj_fav_submissions_v2').catch(() => null),
-      AsyncStorage.getItem('@yoroi_tool_favorites').catch(() => null),
-      AsyncStorage.getItem('@yoroi_photo_history').catch(() => null),
-    ]);
-
-    // ─── v5.5 : Training Journal (SQLite) + Carnet + Records + Loads ────────
-    let progressionItems: any[] = [];
-    let practiceLogs: any[] = [];
-    try {
-      const db = await openDatabase();
-      progressionItems = await db.getAllAsync<any>('SELECT * FROM progression_items').catch(() => []);
-      practiceLogs = await db.getAllAsync<any>('SELECT * FROM practice_logs').catch(() => []);
-    } catch { /* tables peut-être pas encore créées, OK */ }
-
-    const [
-      benchmarksRaw,
-      skillsRaw,
-      trashBenchmarksRaw,
-      trashSkillsRaw,
-      personalRecordsRaw,
-      trainingLoadsRaw,
-      healthBonusHistoryRaw,
-      sourceFreshnessRaw,
-    ] = await Promise.all([
-      // Le carnet est range sous 'yoroi_benchmarks_v2' (sans @) : l'ancienne lecture avec @ ne trouvait rien,
-      // le carnet n'etait donc jamais dans les sauvegardes
-      AsyncStorage.getItem('yoroi_benchmarks_v2').then((v) => v ?? AsyncStorage.getItem('@yoroi_benchmarks_v2')).catch(() => null),
-      AsyncStorage.getItem('yoroi_skills_v2').then((v) => v ?? AsyncStorage.getItem('@yoroi_skills_v2')).catch(() => null),
-      AsyncStorage.getItem('yoroi_trash_benchmarks_v2').then((v) => v ?? AsyncStorage.getItem('@yoroi_trash_benchmarks_v2')).catch(() => null),
-      AsyncStorage.getItem('yoroi_trash_skills_v2').then((v) => v ?? AsyncStorage.getItem('@yoroi_trash_skills_v2')).catch(() => null),
-      AsyncStorage.getItem('@yoroi_personal_records').catch(() => null),
-      AsyncStorage.getItem('@yoroi_training_loads').catch(() => null),
-      AsyncStorage.getItem('@yoroi_health_bonus_history').catch(() => null),
-      AsyncStorage.getItem('@yoroi_source_freshness').catch(() => null),
-    ]);
-
-    // ─── v6.0 : TOUT le reste (Dojo, scènes, personnage, style, minuteurs, objectifs, combats, eau...) ─
-    let allTables: Record<string, Record<string, unknown>[]> = {};
-    let allStorage: Record<string, string> = {};
-    let allSecure: Record<string, string> = {};
-    try {
-      const db = await openDatabase();
-      if (db) allTables = await collectAllTables(db, ['profile', 'weights', 'trainings', 'clubs', 'measurements', 'competitions', 'weekly_plan', 'injuries', 'progression_items', 'practice_logs', 'training_goals']);
-    } catch (e) { logger.warn('[Backup] Tables complémentaires non lues:', e); }
-    try { allStorage = await collectAllStorage(); } catch (e) { logger.warn('[Backup] Clés de l’app non lues:', e); }
-    try { allSecure = await collectSecure(); } catch (e) { logger.warn('[Backup] Coffre non lu:', e); }
-
-    // Une sauvegarde automatique VIDE ne remplace jamais une bonne : si la précédente avait des pesées
-    // ou des séances et que celle-ci n'en a aucune (lecture ratée, base pas prête), on n'écrit rien.
-    const counts = { weights: (weights || []).length, trainings: (trainings || []).length, photos: (photos || []).length };
-    if (silent) {
-      try {
-        const prev = JSON.parse((await AsyncStorage.getItem('@yoroi_backup_last_counts')) ?? 'null');
-        const prevTotal = Number(prev?.weights ?? 0) + Number(prev?.trainings ?? 0);
-        if (prevTotal > 0 && counts.weights + counts.trainings === 0) {
-          logger.warn('[Backup] Sauvegarde automatique vide refusée (la précédente contenait des données)');
-          return false;
-        }
-      } catch { /* pas de compte précédent */ }
-    }
-
-    // === CONVERTIR LES IMAGES EN BASE64 (sauf si includePhotos=false) ===
-
-    // 1. Photo de profil
-    let profilePhotoBase64: string | null = null;
-    if (includePhotos && profile?.profile_photo) {
-      profilePhotoBase64 = await imageToBase64(profile.profile_photo);
-      logger.info('Photo de profil convertie en base64');
-    }
-
-    // 2. Logos des clubs
-    const clubsWithLogos = await Promise.all(
-      (clubs || []).map(async (club: any) => {
-        let logoBase64: string | null = null;
-        if (includePhotos && club.logo_uri && !club.logo_uri.startsWith('builtin:')) {
-          logoBase64 = await imageToBase64(club.logo_uri);
-        }
-        return {
-          ...club,
-          logo_base64: logoBase64, // Image en base64 pour le backup
-        };
-      })
-    );
-    if (includePhotos) logger.info(`${clubsWithLogos.filter((c: any) => c.logo_base64).length} logos de clubs convertis`);
-
-    // 3. Photos de transformation (si URI locales)
-    //    Le champ officiel est `file_uri` (cf. lib/storage.ts Photo interface).
-    //    On garde `photo.uri` en fallback pour compatibilité avec d'anciens backups.
-    const photosWithBase64 = await Promise.all(
-      (photos || []).map(async (photo: any) => {
-        let imageBase64: string | null = null;
-        const sourceUri: string | undefined = photo.file_uri || photo.uri;
-        if (includePhotos && sourceUri && !sourceUri.startsWith('http') && !sourceUri.startsWith('data:')) {
-          imageBase64 = await imageToBase64(sourceUri);
-        }
-        return {
-          ...photo,
-          image_base64: imageBase64,
-        };
-      })
-    );
-    if (includePhotos) logger.info(`${photosWithBase64.filter((p: any) => p.image_base64).length} photos converties`);
-
-    // 4. Photos des partenaires sparring (URI file:// locaux → base64)
-    let sparringPartnersWithPhotos = sparringPartners;
-    if (sparringPartners) {
-      try {
-        const parsedPartners: any[] = JSON.parse(sparringPartners);
-        const converted = await Promise.all(
-          parsedPartners.map(async (partner: any) => {
-            if (includePhotos && partner.photoUri && !partner.photoUri.startsWith('http') && !partner.photoUri.startsWith('data:')) {
-              const b64 = await imageToBase64(partner.photoUri);
-              if (b64) {
-                return { ...partner, photoBase64: b64, photoUri: partner.photoUri };
-              }
-            }
-            return partner;
-          })
-        );
-        sparringPartnersWithPhotos = JSON.stringify(converted);
-        const count = converted.filter((p: any) => p.photoBase64).length;
-        logger.info(`${count} photos de partenaires sparring converties en base64`);
-      } catch {
-        logger.warn('Impossible de convertir les photos des partenaires sparring');
-      }
-    }
-
-    // 5. Historique photo (frames), array d'URIs stocké dans @yoroi_photo_history
-    let photoHistoryWithBase64: Array<{ uri: string; base64: string | null }> = [];
-    if (includePhotos && photoHistoryRaw) {
-      try {
-        const uris: string[] = JSON.parse(photoHistoryRaw);
-        photoHistoryWithBase64 = await Promise.all(
-          (Array.isArray(uris) ? uris : []).map(async (u: string) => {
-            if (u && !u.startsWith('http') && !u.startsWith('data:')) {
-              const b64 = await imageToBase64(u);
-              return { uri: u, base64: b64 };
-            }
-            return { uri: u, base64: null };
-          })
-        );
-        const count = photoHistoryWithBase64.filter((p) => p.base64).length;
-        logger.info(`${count} photos d'historique frames converties en base64`);
-      } catch {
-        logger.warn('Impossible de convertir photoHistory');
-      }
-    }
-
-    // 6. Avatar custom (userSettings.avatarUri)
-    let avatarBase64: string | null = null;
-    const avatarUri = (userSettings as any)?.avatarUri as string | undefined;
-    if (includePhotos && avatarUri && !avatarUri.startsWith('http') && !avatarUri.startsWith('data:')) {
-      avatarBase64 = await imageToBase64(avatarUri);
-      if (avatarBase64) logger.info('Avatar custom converti en base64');
-    }
-
-    // 7. Routine image (userSettings.routine_image_uri)
-    let routineImageBase64: string | null = null;
-    const routineImageUri = (userSettings as any)?.routine_image_uri as string | undefined;
-    if (includePhotos && routineImageUri && !routineImageUri.startsWith('http') && !routineImageUri.startsWith('data:')) {
-      routineImageBase64 = await imageToBase64(routineImageUri);
-      if (routineImageBase64) logger.info('Image de routine convertie en base64');
-    }
-
-    // 8. Logos custom des clubs (userSettings.custom_club_logos)
-    const customClubLogosBase64: { [key: string]: string } = {};
-    const customClubLogos = (userSettings as any)?.custom_club_logos as { [k: string]: string } | undefined;
-    if (includePhotos && customClubLogos && typeof customClubLogos === 'object') {
-      for (const [name, uri] of Object.entries(customClubLogos)) {
-        if (uri && !uri.startsWith('http') && !uri.startsWith('data:') && !uri.startsWith('builtin:')) {
-          const b64 = await imageToBase64(uri);
-          if (b64) customClubLogosBase64[name] = b64;
-        }
-      }
-      const count = Object.keys(customClubLogosBase64).length;
-      if (count > 0) logger.info(`${count} logos de clubs custom convertis en base64`);
-    }
-
-    const exportData = {
-      version: EXPORT_VERSION,
-      exportDate: new Date().toISOString(),
-      appName: 'Yoroi',
-      // Profil avec photo
-      profile: {
-        ...profile,
-        profile_photo_base64: profilePhotoBase64,
-      },
-      weights,
-      trainings,
-      bodyCompositions,
-      clubs: clubsWithLogos,
-      // Mensurations : liste historique + table SQLite (saisies via l'onglet +, body-history),
-      // qui n'étaient jusqu'ici jamais sauvegardées
-      measurements: [...(measurements || []), ...(await getSqlMeasurements().catch(() => []))],
-      userSettings,
-      unlockedBadges,
-      photos: photosWithBase64,
-      homeLayout,
-      selectedLogo,
-      hydrationEntries,
-      hydrationSettings,
-      sleepEntries,
-      sleepGoal,
-      moodEntries,
-      // v5.2 : données manquantes
-      injuries,
-      competitions,
-      weeklyPlan,
-      trainingGoals,
-      appearance: {
-        themeColor,
-        themeMode,
-        language,
-        tabOrder,
-        avatarSelection,
-        userGear,
-        fighterModeSport,
-        fighterModeCategory,
-        fighterModeBelt,
-      },
-      // v5.3 : Combat Lab (sparring, game plan, drills, favoris)
-      combatLab: {
-        sparringPartners: sparringPartnersWithPhotos,  // Fiche tactique complète (photos en base64, forces, faiblesses, notes, objectifs)
-        playbookCustom: {        // Templates perso de la bibliothèque de game plans
-          gamePlan: playbookGamePlan,
-          whatWorked: playbookWorked,
-          whatDidntWork: playbookDidntWork,
-          counteredBy: playbookCountered,
-          improvement: playbookImprovement,
-        },
-        gameplanChecked,         // Checklist cochée dans Mon Game Plan
-        drillTracker,            // Compteurs drill par technique
-        sparringWeeklyGoal,      // Objectif hebdo rounds
-        bjjFavSubmissions,       // Favoris soumissions BJJ BodyMap
-        toolFavorites: sparringTool_favorites, // Outils favoris (more tab)
-      },
-      // v5.4 : Toutes les photos/médias complémentaires
-      mediaAssets: {
-        photoHistory: photoHistoryWithBase64,     // Historique des photos avec frames (5 dernières)
-        avatarBase64,                              // Avatar custom (image perso)
-        routineImageBase64,                        // Image de routine hebdomadaire
-        customClubLogosBase64,                     // Logos custom des clubs (map nom → base64)
-      },
-      // v5.5 : Training Journal (objectifs + logs de pratique) et Carnet (benchmarks + skills)
-      trainingJournal: {
-        items: progressionItems,                   // Objectifs d'entraînement détaillés
-        logs: practiceLogs,                        // Logs de pratiques / sessions
-      },
-      carnet: {
-        benchmarks: benchmarksRaw,                 // Référentiels perso de performance
-        skills: skillsRaw,                         // Techniques/skills perso
-        trashBenchmarks: trashBenchmarksRaw,       // Corbeille benchmarks
-        trashSkills: trashSkillsRaw,               // Corbeille skills
-      },
-      records: {
-        personalRecords: personalRecordsRaw,       // Records personnels
-      },
-      loads: {
-        trainingLoads: trainingLoadsRaw,           // Charge d'entraînement
-        healthBonusHistory: healthBonusHistoryRaw, // Historique bonus santé (gamification)
-        sourceFreshness: sourceFreshnessRaw,       // Fraîcheur des sources
-      },
-      // v6.0 : tout le reste, pour qu'une restauration ne perde rien
-      allTables,
-      allStorage,
-      allSecure,
-      // 2 novembre 2026 (cartes v10) : la date d'installation de ce telephone (lib/v2/installation.ts)
-      dateInstallation: await AsyncStorage.getItem(CLE_DATE_INSTALLATION).catch(() => null),
-    };
+    const construit = await construireDonneesSauvegarde({ includePhotos, silent });
+    if (!construit) return false;
+    const { exportData, counts } = construit;
 
     // Créer le fichier JSON avec date ET heure pour éviter les écrasements
     const now = new Date();
@@ -565,18 +592,6 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
     const minutes = String(now.getMinutes()).padStart(2, '0');
     const fileName = `yoroi_backup_${dateStr}_${hours}h${minutes}.json`; // yoroi_backup_2026-04-18_14h30.json
     const fileUri = `${FileSystem.documentDirectory}${fileName}`;
-
-    // ─── Checksum d'intégrité (SHA-256) ──────────────────────────────────
-    // Permet de détecter un backup corrompu avant restauration (ex : tronqué
-    // pendant un transfert cloud). Calculé sur le JSON SANS le champ integrity.
-    const dataJson = JSON.stringify(exportData);
-    const checksum = await digestStringAsync(CryptoDigestAlgorithm.SHA256, dataJson).catch(() => '');
-    (exportData as any).integrity = {
-      algorithm: 'SHA-256',
-      checksum,
-      byteLength: dataJson.length,
-      generatedAt: new Date().toISOString(),
-    };
 
     // ─── Chiffrement optionnel (AES-256) ─────────────────────────────────
     // Si l'user a activé le chiffrement + défini un mot de passe, on chiffre

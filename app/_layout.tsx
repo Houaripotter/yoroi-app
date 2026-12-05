@@ -265,6 +265,17 @@ function RootLayoutContent() {
     return () => clearTimeout(t);
   }, []);
 
+  // 5 decembre 2026 : sauvegarde en ligne chiffree (facultative). Au plus une fois par jour, 20 secondes apres le lancement.
+  // Interrupteur eteint ou serveur non configure : rien ne se charge, aucun reseau.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      import('@/lib/v2/sauvegarde/enLigne')
+        .then(({ sauvegardeAutoSiBesoin }) => sauvegardeAutoSiBesoin())
+        .catch(() => {});
+    }, 20000);
+    return () => clearTimeout(t);
+  }, []);
+
   // Streak at risk : vérifie au lancement + à chaque foreground
   // Envoie une notif si user a streak ≥ 3j, pas de séance aujourd'hui, et il est entre 19h-22h
   useEffect(() => {

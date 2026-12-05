@@ -15,7 +15,7 @@
 import { Platform } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import { logger } from '@/lib/security/logger';
-import { obtenirClient } from './supabase';
+import { obtenirClient, obtenirClientSauvegarde } from './supabase';
 
 export type Fournisseur = 'apple' | 'google';
 
@@ -86,8 +86,9 @@ function annulation(e: unknown): boolean {
 }
 
 /** Connexion avec le fournisseur du téléphone, puis ouverture de la session Supabase */
-export async function seConnecter(): Promise<ResultatConnexion> {
-  const c = await obtenirClient();
+// 5 décembre 2026 : « sauvegarde » ouvre la même session pour la sauvegarde en ligne chiffrée, sans allumer les classements
+export async function seConnecter(usage: 'classements' | 'sauvegarde' = 'classements'): Promise<ResultatConnexion> {
+  const c = usage === 'sauvegarde' ? await obtenirClientSauvegarde() : await obtenirClient();
   if (!c) return { ok: false, raison: 'indisponible' };
 
   const apple = moduleApple();

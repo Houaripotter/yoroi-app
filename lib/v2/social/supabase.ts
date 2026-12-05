@@ -152,6 +152,52 @@ function creerClient(): SupabaseClient | null {
   }
 }
 
+// ---------------------------------------------------------------------------------------------
+// 5 décembre 2026 : la sauvegarde en ligne chiffrée (lib/v2/sauvegarde/enLigne.ts) a son propre interrupteur,
+// éteint par défaut. Même compte, même session que les classements ; mais allumer l'une n'allume pas l'autre.
+// ---------------------------------------------------------------------------------------------
+export const CLE_INTERRUPTEUR_SAUVEGARDE = 'yoroi.sauvegardeEnLigne.actif';
+let sauvegardeEnMemoire: boolean | null = null;
+
+export async function lireInterrupteurSauvegarde(): Promise<boolean> {
+  if (sauvegardeEnMemoire !== null) return sauvegardeEnMemoire;
+  try {
+    sauvegardeEnMemoire = (await AsyncStorage.getItem(CLE_INTERRUPTEUR_SAUVEGARDE)) === '1';
+  } catch {
+    sauvegardeEnMemoire = false;
+  }
+  return sauvegardeEnMemoire;
+}
+
+export async function ecrireInterrupteurSauvegarde(actif: boolean): Promise<void> {
+  sauvegardeEnMemoire = actif;
+  try {
+    await AsyncStorage.setItem(CLE_INTERRUPTEUR_SAUVEGARDE, actif ? '1' : '0');
+  } catch (e) {
+    logger.error('[sauvegarde en ligne] interrupteur non enregistré', e);
+  }
+}
+
+/** Le client pour la sauvegarde en ligne, ou null si elle est éteinte ou le serveur non configuré */
+export async function obtenirClientSauvegarde(): Promise<SupabaseClient | null> {
+  if (!serveurConfigure()) return null;
+  if (!(await lireInterrupteurSauvegarde())) return null;
+  return creerClient();
+}
+
+/** L'identifiant du compte connecté, vu par la sauvegarde en ligne, ou null */
+export async function idConnecteSauvegarde(): Promise<string | null> {
+  const c = await obtenirClientSauvegarde();
+  if (!c) return null;
+  try {
+    const { data } = await c.auth.getSession();
+    return data.session?.user?.id ?? null;
+  } catch (e) {
+    logger.warn('[sauvegarde en ligne] session illisible', e);
+    return null;
+  }
+}
+
 /**
  * Le client, ou null si les classements sont éteints, non configurés, ou le paquet absent.
  * Tout appel réseau des classements passe par ici.

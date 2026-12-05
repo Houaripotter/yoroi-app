@@ -7,7 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DeviceEventEmitter } from 'react-native';
 import { logger } from '@/lib/security/logger';
 import { traduire } from '@/lib/i18n/tr';
-import { CLASSEMENTS_CHANGED_EVENT, deconnecterLocal, ecrireInterrupteur, idConnecte, obtenirClient } from './supabase';
+import { CLASSEMENTS_CHANGED_EVENT, deconnecterLocal, ecrireInterrupteur, idConnecte, lireInterrupteurSauvegarde, obtenirClient } from './supabase';
 import { oublierFournisseur } from './connexion';
 import { classer, lundisDeLaPeriode } from './classement';
 import { CLE_DERNIER_ENVOI, CLE_FILE, CLE_KILOS, CLE_POIDS, noterPartagePoids } from './envoi';
@@ -214,14 +214,25 @@ export const CLES_LOCALES = [CLE_FILE, CLE_DERNIER_ENVOI, CLE_KILOS, CLE_POIDS] 
  * puis la session locale et la file d'envoi, et l'interrupteur repasse à éteint.
  */
 export async function supprimerMonCompte(): Promise<void> {
+  // 5 décembre 2026 : les fichiers de la sauvegarde en ligne ne suivent pas la cascade de auth.users.
+  // On les efface d'abord par l'API Storage (le compte est encore connecté), puis on éteint la sauvegarde en ligne.
+  try {
+    const { avantSuppressionCompte } = await import('@/lib/v2/sauvegarde/enLigne');
+    await avantSuppressionCompte();
+  } catch (e) {
+    logger.warn('[classements] effacement de la sauvegarde en ligne avant suppression', e);
+  }
   await rpc<null>('delete_my_account');
   await terminerLocalement();
 }
 
 /** Éteindre sans supprimer le compte : déconnexion et oubli local. Le compte reste, il peut être supprimé plus tard. */
 export async function terminerLocalement(): Promise<void> {
-  await oublierFournisseur();
-  await deconnecterLocal();
+  // 5 décembre 2026 : si la sauvegarde en ligne reste allumée, on garde la session (même compte)
+  if (!(await lireInterrupteurSauvegarde())) {
+    await oublierFournisseur();
+    await deconnecterLocal();
+  }
   await AsyncStorage.multiRemove([...CLES_LOCALES]).catch((e) => logger.warn('[classements] nettoyage local', e));
   await ecrireInterrupteur(false);
 }

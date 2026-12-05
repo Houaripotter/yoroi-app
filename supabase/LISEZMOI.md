@@ -97,3 +97,88 @@ Si une ligne commence par « ECHEC », envoie moi une capture.
 Chaque ligne est protégée : on ne voit que ses propres données et celles de ses amis non bloqués.
 
 L'app n'écrit jamais directement dans les tables. Elle passe par des fonctions qui vérifient tout : `save_profile`, `submit_week`, `create_friend_code`, `use_friend_code`, `remove_friend`, `block_user`, `unblock_user`, `my_blocked_users`, `set_share_weight`, `delete_my_account`.
+
+---
+
+# Sauvegarde en ligne chiffrée (5 décembre 2026)
+
+Facultative, éteinte par défaut. Elle s'ajoute aux sauvegardes locales, elle ne les remplace pas.
+
+L'app chiffre la sauvegarde sur le téléphone avant l'envoi. Le serveur ne reçoit qu'un fichier illisible.
+
+---
+
+## Appliquer le fichier
+
+À faire **après** les trois fichiers de l'étape 1.
+
+1. **SQL Editor**, puis **New query**.
+
+2. Colle `supabase/migrations/20261205130000_sauvegarde_en_ligne.sql`.
+
+3. **Run**. Attends **Success. No rows returned**.
+
+Tu peux le recoller une deuxième fois sans risque.
+
+---
+
+## Tester avec deux comptes fictifs
+
+1. **SQL Editor**, puis **New query**.
+
+2. Colle `supabase/tests/sauvegarde_deux_comptes.sql`.
+
+3. **Run**.
+
+4. Tu dois voir 12 lignes « OK », puis **TOUT EST BON**.
+
+Rien n'est gardé : le test annule tout à la fin.
+
+Si une ligne commence par « ECHEC », envoie moi une capture.
+
+---
+
+## Vérifier l'espace de stockage
+
+1. Menu de gauche, **Storage**.
+
+2. Tu dois voir l'espace **sauvegardes**, marqué **Private**.
+
+3. Ne le passe jamais en Public.
+
+4. Dans ses réglages : taille maximale 50 MB, type `application/octet-stream`.
+
+Attention : sur le plan gratuit, la limite d'envoi globale du projet est aussi de 50 MB par fichier. Ne la baisse pas.
+
+---
+
+## Ce qui est sur le serveur
+
+| Où | Ce qu'il y a |
+|---|---|
+| Espace `sauvegardes`, dossier de chaque compte | 3 fichiers chiffrés au plus (6 pendant un envoi). Illisibles sans le code de récupération. |
+| Table `backups` | Pour chaque fichier : la date, la taille, la version de l'app, la version du format. Rien sur le contenu. |
+
+Chacun ne voit, n'envoie et n'efface que dans son dossier. Un fichier envoyé ne peut pas être remplacé.
+
+---
+
+## Suppression du compte
+
+Les fichiers du stockage ne suivent pas la cascade de `auth.users`.
+
+1. L'app les efface elle même, juste avant `delete_my_account`. C'est le cas normal.
+
+2. Filet de sécurité : si un compte disparaît avec des fichiers (supprimé depuis le tableau de bord, réseau coupé...), ses fichiers sont notés dans une file.
+
+3. La fonction Edge `purger-sauvegardes` vide cette file. Elle n'est pas obligatoire pour la bêta.
+
+Pour la mettre en place plus tard :
+
+1. Installe la Supabase CLI sur ton Mac, puis `supabase functions deploy purger-sauvegardes`.
+
+2. Menu **Integrations**, puis **Cron**. Crée une tâche une fois par jour qui appelle cette fonction, avec la clé `service_role` dans l'en tête Authorization.
+
+La clé `service_role` reste dans Supabase. Jamais dans l'app, jamais dans `.env`.
+
+Ne supprime jamais un fichier de sauvegarde avec du SQL (`delete from storage.objects`) : la ligne part, mais le fichier reste sur le disque. Passe toujours par l'écran Storage ou l'API.

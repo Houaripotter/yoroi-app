@@ -6,7 +6,8 @@
  * 7 novembre 2026 : en haut, la ligne d'etat de la sauvegarde automatique (components/yoroi/v2/reglages/LigneSauvegarde.tsx),
  * puis « Retrouver une sauvegarde » (app/settings/retrouver.tsx), le chemin principal pour remettre une copie.
  */
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { DeviceEventEmitter } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -19,6 +20,8 @@ import { useCustomPopup } from '@/components/CustomPopup';
 import { exportDataToJSON } from '@/lib/exportService';
 import { logger } from '@/lib/security/logger';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { lireEtatLocal, SAUVEGARDE_EN_LIGNE_CHANGED_EVENT } from '@/lib/v2/sauvegarde/enLigne';
+import { lireInterrupteurSauvegarde } from '@/lib/v2/social/supabase';
 
 export default function DonneesEtSauvegardes() {
   const router = useRouter();
@@ -28,6 +31,19 @@ export default function DonneesEtSauvegardes() {
   const { status, reload } = useEspaceStatus();
   const [busy, setBusy] = useState(false);
   useFocusEffect(useCallback(() => { reload(); }, [reload]));
+
+  // 5 décembre 2026 : la sauvegarde en ligne chiffrée, facultative (app/settings/sauvegarde-en-ligne.tsx)
+  const [enLigne, setEnLigne] = useState<{ actif: boolean; derniere: string | null } | null>(null);
+  useEffect(() => {
+    const lire = () => {
+      Promise.all([lireInterrupteurSauvegarde(), lireEtatLocal()])
+        .then(([actif, e]) => setEnLigne({ actif, derniere: e.derniere }))
+        .catch(() => setEnLigne({ actif: false, derniere: null }));
+    };
+    lire();
+    const sub = DeviceEventEmitter.addListener(SAUVEGARDE_EN_LIGNE_CHANGED_EVENT, lire);
+    return () => sub.remove();
+  }, []);
 
   const backupNow = async () => {
     if (busy) return;
@@ -49,6 +65,11 @@ export default function DonneesEtSauvegardes() {
   const backupLate = status.lastBackup !== undefined && (age === null || age >= 14);
   const backupSub = status.lastBackup === undefined ? traduire('Une copie de tes données') : status.lastBackup ? traduire("Dans ton cloud : {0}", backupWhen(status.lastBackup)) : traduire('Aucune copie dans ton cloud');
   const nbPhotos = status.counts?.photos;
+  const enLigneSub = !enLigne?.actif
+    ? traduire('Facultative, en plus de ta sauvegarde locale')
+    : enLigne.derniere
+      ? traduire('Dernière : {0}', backupWhen(new Date(enLigne.derniere)))
+      : traduire('Activée, pas encore de sauvegarde');
 
   return (
     <EspaceScreen title={traduire("Données et sauvegardes")} subtitle={traduire("Pas de compte : tout reste sur ton téléphone")} gap={14}>
@@ -64,6 +85,10 @@ export default function DonneesEtSauvegardes() {
         <ValueRow tint={TUILE.ardoise} sticker="coffre_ferme" icon="archive" label={traduire("Copies de sécurité automatiques")} sub={traduire("Faites avant chaque mise à jour")} onPress={() => go('/settings/copies-securite')} />
         <ValueRow tint={TUILE.indigo} sticker="donnees" icon="shield" label={traduire("Mes données")} value={traduire("Exporter, effacer")} onPress={() => go('/settings/donnees')} />
         <ValueRow tint={TUILE.or} sticker="appareil_photo" icon="camera" label={traduire("Coffre photos")} value={nbPhotos ? traduirePluriel(nbPhotos, nbPhotos > 1, "{0} photo", "{0} photos", nbPhotos) : undefined} onPress={() => go('/photos')} />
+      </Card>
+      {/* 5 décembre 2026 : en plus de la sauvegarde locale, jamais à sa place */}
+      <Card>
+        <ValueRow first tint={TUILE.indigo} sticker="cadenas" icon="shield" label={traduire("Sauvegarde en ligne chiffrée")} sub={enLigneSub} onPress={() => go('/settings/sauvegarde-en-ligne')} />
       </Card>
       <PopupComponent />
     </EspaceScreen>

@@ -32,6 +32,8 @@ const STORAGE_SKIP: RegExp[] = [
   /peer|pairing|appair|paired|_sync_|sync_state|tombstone|last_?sync/i,
   /notif(ication)?_?ids?$|scheduled_notif/i,
   /healthkit_asked|healthconnect_connected/i,
+  // 5 décembre 2026 : l'état de la sauvegarde en ligne est propre à ce téléphone (la clé est dans le coffre, jamais sauvegardée)
+  /^yoroi\.sauvegardeEnLigne\./,
   /^(expo|RCT|@RNC|persist:|EXDevMenu|EXDevLauncher)/,
   // le style des widgets (yoroi_widgets_style_v1) est un choix de l'utilisateur : il est sauvegarde
   /widget(?!s_style)/i,
