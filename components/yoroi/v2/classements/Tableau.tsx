@@ -107,7 +107,7 @@ export function joursRestants(periode: Periode, maintenant = new Date()): number
 }
 
 const HAUTEURS = [86, 62, 46];
-const ANNEAUX = ['#E3C47B', '#C9CEDB', '#D9A27A'];
+export const ANNEAUX = ['#E3C47B', '#C9CEDB', '#D9A27A'];
 
 /** Une marche du podium : l'avatar, le pseudo, la valeur, puis la marche avec son numéro */
 function Marche({ e, m, place }: { e: EntreeClassement; m: Metrique; place: number }) {
@@ -150,11 +150,8 @@ function Podium({ top, m }: { top: EntreeClassement[]; m: Metrique }) {
   );
 }
 
-/** Ta place et l'écart avec celui juste devant toi */
-function TaPlace({ entrees, m }: { entrees: EntreeClassement[]; m: Metrique }) {
-  const { theme } = useYoroiTheme();
-  const c = theme.colors;
-  const creme = useTeinte('creme');
+/** Ta place, la phrase sur l'écart avec celui juste devant, et ta progression vers lui (aussi pour l'Accueil) */
+export function taPlace(entrees: EntreeClassement[], m: Metrique): { place: string; phrase: string; progres: number; rang: number } | null {
   const i = entrees.findIndex((e) => e.moi);
   if (i < 0) return null;
   const moi = entrees[i];
@@ -171,6 +168,17 @@ function TaPlace({ entrees, m }: { entrees: EntreeClassement[]; m: Metrique }) {
     progres = vDevant > 0 ? Math.min(1, vMoi / vDevant) : 1;
   }
   const place = moi.rang === 1 ? traduire('1er') : traduire('{0}e', moi.rang);
+  return { place, phrase, progres, rang: moi.rang };
+}
+
+/** Ta place et l'écart avec celui juste devant toi */
+function TaPlace({ entrees, m }: { entrees: EntreeClassement[]; m: Metrique }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const creme = useTeinte('creme');
+  const t = taPlace(entrees, m);
+  if (!t) return null;
+  const { place, phrase, progres } = t;
   return (
     <View accessible accessibilityLabel={traduire('Ta place : {0}. {1}', place, phrase)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, padding: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.divider }}>
       <Ink size={22} weight="black" color={creme.texte}>{place}</Ink>
