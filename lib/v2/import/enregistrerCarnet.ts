@@ -126,7 +126,8 @@ async function enregistrerMaintenant(seances: SeanceLue[], surProgres?: (fait: n
         start_time: s.heure,
         duration_minutes: dureeEstimee(s),
         exercises,
-        notes: s.titre,
+        // 5 decembre 2026 : la description de la seance (Hevy) suit son titre, a la ligne, comme la saisie rapide
+        notes: [s.titre, s.description].filter(Boolean).join('\n') || undefined,
         source: 'import',
       } as Training);
       cles.add(s.cle);

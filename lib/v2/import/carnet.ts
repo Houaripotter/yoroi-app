@@ -42,6 +42,8 @@ export type SeanceLue = {
   heure?: string;
   duree?: number;
   titre?: string;
+  /** 5 decembre 2026 : la description de la seance (colonne description de Hevy), gardee avec la seance */
+  description?: string;
   exos: ExoLu[];
   /** cle stable : la meme seance importee deux fois n'est enregistree qu'une fois */
   cle: string;
@@ -266,19 +268,98 @@ export function lireCsv(texte: string, sep = ','): string[][] {
 
 const MOIS_EN: Record<string, number> = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 
-/** Dates de Hevy : « 10 Jun 2024, 08:15 » ou ISO « 2024-06-10T08:15:00Z » ; heure locale gardee telle quelle */
-export function lireDateHevy(s: string): { date: string; heure: string; ms: number } | null {
-  const t = s.trim();
-  // Hevy ecrit le mois dans la langue du telephone : « 10 Jun 2024 », « 27 oct. 2026 », « 3 févr. 2026 », « 5 août 2026 »
-  let m = /^(\d{1,2})\s+([A-Za-zÀ-ÿ]+)\.?\s+(\d{4}),?\s+(\d{1,2}):(\d{2})/.exec(t);
-  const moisLu = m ? sansAccents(m[2].toLowerCase()) : '';
-  const moisNum = m ? (MOIS[moisLu] ?? MOIS_EN[moisLu.slice(0, 3)]) : undefined;
-  if (m && moisNum) {
-    const a = +m[3], mo = moisNum, j = +m[1], h = +m[4], mi = +m[5];
-    return { date: `${a}-${deux(mo)}-${deux(j)}`, heure: `${deux(h)}:${deux(mi)}`, ms: Date.UTC(a, mo - 1, j, h, mi) };
+/** la cle d'un mois : minuscules, sans accents, sans point final (« déc. » : « dec », « Mär » : « mar ») */
+const cleMois = (s: string): string => sansAccents(s.toLowerCase()).replace(/\.$/, '').trim();
+
+/**
+ * 5 decembre 2026 : les mois de l'export Hevy dans les langues du telephone. Hevy ecrit start_time au format
+ * « J MMM AAAA, HH:mm » dans la langue du telephone : vu dans de vrais exports en francais (« 3 déc. 2026, 07:56 »)
+ * et en anglais (« 10 Jun 2024, 08:15 »). Les autres langues sont deduites des abreviations standard (CLDR, celles
+ * de Intl et de moment) : allemand, espagnol, portugais, italien, neerlandais, polonais, turc, russe. Sans export
+ * reel de ces langues, c'est une deduction, pas une certitude. Gardee a part de MOIS : « set », « out » ou « mag »
+ * ne doivent pas devenir des dates dans les notes du telephone (lireDate).
+ */
+const MOIS_HEVY: Record<string, number> = (() => {
+  const l: [number, string[]][] = [
+    [1, ['jan', 'janv', 'january', 'januar', 'ene', 'enero', 'janeiro', 'gen', 'gennaio', 'januari', 'sty', 'stycznia', 'oca', 'ocak', 'янв', 'января']],
+    [2, ['feb', 'febr', 'february', 'februar', 'febrero', 'fev', 'fevereiro', 'febbraio', 'februari', 'lut', 'lutego', 'şub', 'şubat', 'февр', 'фев', 'февраля']],
+    [3, ['mar', 'march', 'märz', 'marzo', 'março', 'mrt', 'maart', 'marca', 'mart', 'март', 'марта']],
+    [4, ['apr', 'april', 'abr', 'abril', 'aprile', 'kwi', 'kwietnia', 'nis', 'nisan', 'апр', 'апреля']],
+    [5, ['may', 'mai', 'mayo', 'maio', 'mag', 'maggio', 'mei', 'maj', 'maja', 'mayıs', 'май', 'мая']],
+    [6, ['jun', 'june', 'juni', 'junio', 'junho', 'giu', 'giugno', 'cze', 'czerwca', 'haz', 'haziran', 'июн', 'июня']],
+    [7, ['jul', 'july', 'juli', 'julio', 'julho', 'lug', 'luglio', 'lip', 'lipca', 'tem', 'temmuz', 'июл', 'июля']],
+    [8, ['aug', 'august', 'augustus', 'ago', 'agosto', 'sie', 'sierpnia', 'ağu', 'ağustos', 'авг', 'августа']],
+    [9, ['sep', 'sept', 'september', 'septiembre', 'set', 'setembro', 'settembre', 'wrz', 'września', 'eyl', 'eylül', 'сент', 'сен', 'сентября']],
+    [10, ['oct', 'october', 'okt', 'oktober', 'octubre', 'out', 'outubro', 'ott', 'ottobre', 'paź', 'października', 'eki', 'ekim', 'окт', 'октября']],
+    [11, ['nov', 'november', 'noviembre', 'novembro', 'novembre', 'lis', 'listopada', 'kas', 'kasım', 'нояб', 'ноя', 'ноября']],
+    [12, ['dec', 'december', 'dez', 'dezember', 'dic', 'diciembre', 'dezembro', 'dicembre', 'gru', 'grudnia', 'ara', 'aralık', 'дек', 'декабря']],
+  ];
+  const m: Record<string, number> = {};
+  for (const [n, mots] of l) for (const w of mots) m[cleMois(w)] = n;
+  return m;
+})();
+
+/** le numero du mois d'un mot de l'export Hevy, sinon undefined */
+export function moisHevy(mot: string): number | undefined {
+  const k = cleMois(mot);
+  return MOIS[k] ?? MOIS_HEVY[k] ?? MOIS_EN[k.slice(0, 3)];
+}
+
+/** la date et l'heure lues, verifiees (31 fevrier, 25 h : null) ; l'heure est celle du telephone, gardee telle quelle */
+function dateHeure(a: number, mo: number, j: number, h: number, mi: number, ampm?: string): { date: string; heure: string; ms: number } | null {
+  let hh = h;
+  if (ampm) {
+    if (h < 1 || h > 12) return null;
+    const pm = ampm.toLowerCase() === 'p';
+    hh = h % 12 + (pm ? 12 : 0);
   }
-  m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(t);
-  if (m) return { date: `${m[1]}-${m[2]}-${m[3]}`, heure: `${m[4]}:${m[5]}`, ms: Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) };
+  if (!(mo >= 1 && mo <= 12 && j >= 1 && j <= 31 && hh >= 0 && hh <= 23 && mi >= 0 && mi <= 59 && a >= 1900 && a <= 2200)) return null;
+  const ms = Date.UTC(a, mo - 1, j, hh, mi);
+  if (new Date(ms).getUTCDate() !== j) return null;
+  return { date: `${a}-${deux(mo)}-${deux(j)}`, heure: `${deux(hh)}:${deux(mi)}`, ms };
+}
+
+/** « 7:56 AM », « 7:56 p. m. », « 19:56 » : la fin d'une date de Hevy (secondes permises) */
+const HEURE = String.raw`(\d{1,2}):(\d{2})(?::\d{2})?(?:\s*([AaPp])\.?\s?[Mm]\.?)?`;
+/** « 3 déc. 2026, 07:56 », « 3. Dez. 2026, 07:56 », « 3 de dez. de 2026, 07:56 », « 3 дек. 2026 г., 07:56 » */
+const RE_JOUR_MOIS = new RegExp(String.raw`^(\d{1,2})\.?\s+(?:de\s+)?([^\s\d,.]+)\.?\s+(?:de\s+)?(\d{4})(?:\s*г\.)?\s*,?\s+` + HEURE);
+/** « Dec 3, 2026, 7:56 AM » (anglais des Etats Unis) */
+const RE_MOIS_JOUR = new RegExp(String.raw`^([^\s\d,.]+)\.?\s+(\d{1,2}),?\s+(\d{4})\s*,?\s+` + HEURE);
+/** « 03.12.2026, 07:56 » : le jour d'abord, avec des points (allemand) */
+const RE_POINTS = new RegExp(String.raw`^(\d{1,2})\.(\d{1,2})\.(\d{4})\s*,?\s+` + HEURE);
+/** « 2026-12-03 07:56 », « 2026/12/03 07:56 », « 2026-12-03T07:56:00 » : l'annee d'abord */
+const RE_ANNEE = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T\s,]+)(\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})?$/i;
+
+/**
+ * Dates de Hevy : « 3 déc. 2026, 07:56 » (francais), « 10 Jun 2024, 08:15 » (anglais), et les autres langues du
+ * telephone (MOIS_HEVY), « Dec 3, 2026, 7:56 AM », « 03.12.2026, 07:56 », ou ISO « 2024-06-10T08:15:00 ».
+ * L'heure est celle du telephone au moment de la seance, gardee telle quelle (aucun fuseau a convertir) ; seule une
+ * date ISO avec un fuseau explicite (Z, +02:00) est ramenee a l'heure de ce telephone.
+ * Pas lu, faute de pouvoir trancher sans deviner : « 03/12/2026 » (3 decembre ou 12 mars ?). null.
+ */
+export function lireDateHevy(s: string): { date: string; heure: string; ms: number } | null {
+  const t = s.replace(/[   ]/g, ' ').replace(/\s+/g, ' ').trim();
+  let m = RE_JOUR_MOIS.exec(t);
+  if (m) {
+    const mo = moisHevy(m[2]);
+    if (mo) return dateHeure(+m[3], mo, +m[1], +m[4], +m[5], m[6]);
+  }
+  m = RE_MOIS_JOUR.exec(t);
+  if (m) {
+    const mo = moisHevy(m[1]);
+    if (mo) return dateHeure(+m[3], mo, +m[2], +m[4], +m[5], m[6]);
+  }
+  m = RE_POINTS.exec(t);
+  if (m) return dateHeure(+m[3], +m[2], +m[1], +m[4], +m[5], m[6]);
+  m = RE_ANNEE.exec(t);
+  if (m) {
+    if (m[6]) {
+      const d = new Date(`${m[1]}-${deux(+m[2])}-${deux(+m[3])}T${deux(+m[4])}:${m[5]}:00${m[6].toUpperCase() === 'Z' ? 'Z' : m[6].length === 5 ? `${m[6].slice(0, 3)}:${m[6].slice(3)}` : m[6]}`);
+      if (Number.isNaN(d.getTime())) return null;
+      return dateHeure(d.getFullYear(), d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes());
+    }
+    return dateHeure(+m[1], +m[2], +m[3], +m[4], +m[5]);
+  }
   return null;
 }
 
@@ -303,18 +384,25 @@ function noterVides(vides: Map<string, number>): { quoi: string; raison: string 
 
 /** L'export CSV des seances de Hevy : une ligne par serie */
 export function lireHevy(texte: string): ResultatLecture | null {
-  const rows = lireCsv(texte);
+  // 5 decembre 2026 : un export rouvert dans un tableur francais peut revenir avec des points virgules
+  const premiere = texte.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/, 1)[0];
+  const sep = premiere.split(';').length > premiere.split(',').length ? ';' : ',';
+  const rows = lireCsv(texte, sep);
   if (rows.length < 2) return null;
-  const tete = rows[0].map((h) => h.trim().toLowerCase());
+  const tete = rows[0].map((h) => h.replace(/^\uFEFF/, '').trim().toLowerCase());
   const col = (n: string) => tete.indexOf(n);
   const iTitre = col('title'), iDebut = col('start_time'), iFin = col('end_time'), iExo = col('exercise_title');
   const iKg = col('weight_kg'), iLb = col('weight_lbs'), iReps = col('reps'), iType = col('set_type'), iNote = col('exercise_notes'), iSup = col('superset_id');
   // 18 novembre 2026 : gainage, cardio et distance (colonnes duration_seconds et distance_km de l'export)
   const iSec = col('duration_seconds'), iKm = col('distance_km');
+  // 5 decembre 2026 : la description de la seance, et le numero de serie (0 : un nouvel exercice commence)
+  const iDesc = col('description'), iIdx = col('set_index');
   if (iDebut < 0 || iExo < 0 || iReps < 0) return null;
   const parSeance = new Map<string, SeanceLue>();
   const incomprises: string[] = [];
   const vides = new Map<string, number>();
+  // lignes lues pour l'exercice en cours (series vides comprises), pour reperer un meme exercice refait plus loin
+  let lignesExo = 0;
   for (const r of rows.slice(1)) {
     const debut = lireDateHevy(r[iDebut] ?? '');
     const nom = (r[iExo] ?? '').trim();
@@ -328,11 +416,15 @@ export function lireHevy(texte: string): ResultatLecture | null {
     if (!s) {
       const fin = iFin >= 0 ? lireDateHevy(r[iFin] ?? '') : null;
       const duree = fin ? Math.round((fin.ms - debut.ms) / 60000) : undefined;
-      s = { date: debut.date, heure: debut.heure, titre: titre || undefined, exos: [], cle, ...(duree && duree > 0 && duree < 600 ? { duree } : {}) };
+      const description = iDesc >= 0 ? (r[iDesc] ?? '').trim() : '';
+      s = { date: debut.date, heure: debut.heure, titre: titre || undefined, ...(description ? { description } : {}), exos: [], cle, ...(duree && duree > 0 && duree < 600 ? { duree } : {}) };
       parSeance.set(cle, s);
     }
     let exo = s.exos[s.exos.length - 1];
-    if (!exo || exo.nom !== nom) {
+    // le meme exercice deux fois de suite (deux blocs dans Hevy) : set_index repart de 0
+    const idx = iIdx >= 0 ? (r[iIdx] ?? '').trim() : '';
+    if (!exo || exo.nom !== nom || (idx === '0' && lignesExo > 0)) {
+      lignesExo = 0;
       exo = { nom, series: [] };
       const note = iNote >= 0 ? (r[iNote] ?? '').trim() : '';
       if (note) exo.notes = note;
@@ -340,12 +432,19 @@ export function lireHevy(texte: string): ResultatLecture | null {
       if (sup) exo.superset = sup;
       s.exos.push(exo);
     }
-    const reps = Number(r[iReps] || 0);
-    const kg = iKg >= 0 && r[iKg] !== '' ? nombre(r[iKg]) : iLb >= 0 && r[iLb] !== '' ? nombre(r[iLb]) * 0.45359237 : 0;
+    lignesExo++;
+    const reps = nombre((r[iReps] ?? '').trim() || '0');
+    // 5 decembre 2026 : champ absent (ligne courte), vide ou avec des espaces : rien, jamais une erreur
+    const val = (i: number): number => {
+      const x = i >= 0 ? (r[i] ?? '').trim() : '';
+      return x ? nombre(x) : NaN;
+    };
+    const kgLu = val(iKg), lbLu = val(iLb);
+    const kg = Number.isFinite(kgLu) ? kgLu : Number.isFinite(lbLu) ? lbLu * 0.45359237 : 0;
     const typ = iType >= 0 ? (r[iType] ?? '').trim().toLowerCase() : '';
     const type: SerieLue['type'] = typ === 'warmup' || typ === '2' ? 'warmup' : typ === 'dropset' || typ === '3' ? 'dropset' : undefined;
-    const sec = iSec >= 0 && r[iSec] !== '' ? nombre(r[iSec] ?? '') : 0;
-    const km = iKm >= 0 && r[iKm] !== '' ? nombre(r[iKm] ?? '') : 0;
+    const sec = val(iSec) || 0;
+    const km = val(iKm) || 0;
     const serie = serieLue(kg, reps, sec, km, type);
     if (serie) exo.series.push(serie);
     else vides.set(nom, (vides.get(nom) ?? 0) + 1);

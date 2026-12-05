@@ -178,6 +178,8 @@ export type ExoRoutine = {
   /** 18 novembre 2026 : cardio (velo, rameur, corde...) : sa duree en minutes ; supposee quand l'export n'a que la distance */
   minutes?: number;
   minutesSupposees?: boolean;
+  /** 5 decembre 2026 : series en distance avec une charge (fentes marchees 10 m a 10 kg) : repetitions proposees, a regler */
+  repsSupposees?: boolean;
 };
 export type SeanceType = {
   /** la cle du regroupement : le titre plie, ou « g… » pour un groupe de seances sans vrai titre */
@@ -247,12 +249,18 @@ const travail = (series: readonly SerieLue[]) => {
 const seriesDeTravail = (s: SeanceLue) => s.exos.reduce((n, e) => n + e.series.filter((x) => x.type !== 'warmup').length, 0);
 
 /** Un exercice d'une seance faite, vu comme un exercice de routine (charges et repetitions de cette fois-la) */
-function exoDeLu(e: ExoLu): ExoRoutine {
+export function exoDeLu(e: ExoLu): ExoRoutine {
   const t = travail(e.series);
   const reps = t.map((x) => x.reps).filter((r) => r > 0);
   const charge = Math.max(0, ...t.map((x) => x.weight || 0));
+  const estCardio = muscleDevine(e.nom) === 'CARDIO' || e.muscle === 'CARDIO';
+  // 5 decembre 2026 (vrai export Hevy d'un collegue) : « Fentes Marchées (Haltère) » 10 kg sur 0,01 km, sans
+  // repetitions. Une distance avec une charge, hors cardio, n'est pas 20 minutes de cardio : c'est un exercice de
+  // force ; la routine propose 8 a 12 repetitions, a regler (nonRepris le dit)
+  const distanceChargee = !estCardio && charge > 0 && !reps.length && t.some((x) => !!x.distanceKm) && !t.some((x) => !!x.secondes);
+  if (distanceChargee) return { nom: e.nom, series: t.length, repsMin: 8, repsMax: 12, charge, poidsDuCorps: false, repsSupposees: true };
   const enTemps = t.every((x) => !!x.secondes || (!!x.distanceKm && !x.reps));
-  const cardio = enTemps && (t.some((x) => !!x.distanceKm) || muscleDevine(e.nom) === 'CARDIO' || e.muscle === 'CARDIO');
+  const cardio = enTemps && (t.some((x) => !!x.distanceKm) || estCardio);
   if (cardio) {
     const sec = t.reduce((n, x) => n + (x.secondes ?? 0), 0);
     return { nom: e.nom, series: 1, repsMin: 1, repsMax: 1, charge: 0, poidsDuCorps: true, minutes: sec > 0 ? Math.max(1, Math.round(sec / 60)) : 20, ...(sec > 0 ? {} : { minutesSupposees: true }) };
@@ -362,10 +370,28 @@ function seanceType(g: Groupe): { exos: ExoRoutine[]; versionPrecedente: boolean
       presence.set(k, p);
     });
   });
-  const posRef = new Map(ref.exos.map((e, i) => [plierHevy(e.nom), i]));
-  const gardes = [...presence.entries()]
-    .filter(([, p]) => p.positions.length >= Math.ceil(n / 2))
-    .sort((a, b) => mediane(a[1].positions) - mediane(b[1].positions) || (posRef.get(a[0]) ?? 99) - (posRef.get(b[0]) ?? 99));
+  // 5 decembre 2026 (vrai export Hevy d'un collegue) : l'ordre de ta derniere fois. La position mediane donnait un
+  // ordre jamais fait (« Box Jump, Squat Avant, Box Jump Latéral »). Un exercice garde mais absent de la derniere
+  // fois se place apres celui qui le precedait la derniere fois qu'il a ete fait (tout au debut sinon)
+  const retenus = [...presence.entries()].filter(([, p]) => p.positions.length >= Math.ceil(n / 2));
+  const retenu = new Set(retenus.map(([k]) => k));
+  const faitsDans = (s: SeanceLue) => s.exos.filter((e) => e.series.length > 0).map((e) => plierHevy(e.nom));
+  const ordreK = faitsDans(ref).filter((k, i, l) => retenu.has(k) && l.indexOf(k) === i);
+  const restants = retenus.filter(([k]) => !ordreK.includes(k)).sort((a, b) => mediane(a[1].positions) - mediane(b[1].positions));
+  for (const [k] of restants) {
+    const s = [...der].reverse().find((x) => faitsDans(x).includes(k));
+    const faits = s ? faitsDans(s) : [];
+    let pos = 0;
+    for (let j = faits.indexOf(k) - 1; j >= 0; j--) {
+      const p = ordreK.indexOf(faits[j]);
+      if (p >= 0) {
+        pos = p + 1;
+        break;
+      }
+    }
+    ordreK.splice(pos, 0, k);
+  }
+  const gardes = ordreK.map((k) => [k, presence.get(k)!] as const);
   const exoRef = (k: string): ExoLu => ref.exos.find((x) => plierHevy(x.nom) === k && x.series.length > 0) ?? [...der].reverse().map((s) => s.exos.find((x) => plierHevy(x.nom) === k && x.series.length > 0)).find((x): x is ExoLu => !!x)!;
   const exos = gardes.map(([k, p], i) => {
     const lu = exoRef(k);
@@ -813,6 +839,7 @@ export function nonRepris(r: Routine, garder: (cle: string) => boolean = () => t
     for (const e of s.exos.slice(0, 15)) {
       if (e.series > 10) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'plus de 10 séries : la routine en garde 10' });
       if (e.secondes && e.repsMax > 100) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'tenue de plus de 100 secondes : la routine vise 100 secondes, l’historique garde ta vraie durée' });
+      if (e.repsSupposees) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'distance sans répétitions : 8 à 12 répétitions proposées, à régler' });
       if (e.minutesSupposees) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'distance sans durée : 20 minutes proposées, à régler' });
       else if (e.minutes && (e.minutes < 5 || e.minutes > 120)) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'le cardio de la routine va de 5 à 120 minutes' });
     }
