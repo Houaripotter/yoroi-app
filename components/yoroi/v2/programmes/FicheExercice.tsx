@@ -13,7 +13,7 @@
  * `children` : ce que l'écran ajoute (consigne, matériel, technique complète).
  */
 import React, { useEffect, useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Animated, Image, Modal, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -25,6 +25,7 @@ import { tap } from '@/components/yoroi/v2/seances/ui';
 import { CarteMuscles } from '@/components/yoroi/v2/programmes/CarteMuscles';
 import { ExplicationExo } from '@/components/yoroi/v2/programmes/ExplicationExo';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { CroixFermer, useGlisserPourFermer } from '@/components/yoroi/v2/ui/FermerFeuille';
 import { useFeuilleCentree } from '@/lib/v2/nav/useGrandEcran';
 import { visuelExo } from '@/lib/v2/programmes/visuelExo';
 import { musclesDeExo } from '@/lib/v2/programmes/musclesExos';
@@ -110,6 +111,8 @@ export function FicheExercice({ exo, charge, onClose, onChanger, children }: {
   const illus = useIllustrations();
   const [cran, setCran] = useState<number | null>(null);
   const nom = exo?.nom ?? '';
+  // 6 décembre 2026 : une croix en haut, et glisser vers le bas pour fermer
+  const glisser = useGlisserPourFermer(onClose);
 
   useEffect(() => {
     if (!nom) return;
@@ -150,9 +153,14 @@ export function FicheExercice({ exo, charge, onClose, onChanger, children }: {
     <Modal visible transparent animationType={centree ? 'fade' : 'slide'} onRequestClose={onClose}>
       <View style={[{ flex: 1, backgroundColor: 'rgba(16,18,30,0.45)', justifyContent: 'flex-end' }, centree?.fond]}>
         <Pressable style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} onPress={onClose} accessibilityRole="button" accessibilityLabel={traduire('Fermer')} />
-        <View style={[{ backgroundColor: c.background, borderTopLeftRadius: 30, borderTopRightRadius: 30, maxHeight: '92%', paddingBottom: insets.bottom + 12 }, centree?.carte]}>
-          <ScrollView contentContainerStyle={{ padding: 18, gap: 14 }} showsVerticalScrollIndicator={false}>
-            <View style={{ alignSelf: 'center', width: 44, height: 5, borderRadius: 3, backgroundColor: c.divider }} />
+        <Animated.View style={[{ backgroundColor: c.background, borderTopLeftRadius: 30, borderTopRightRadius: 30, maxHeight: '92%', paddingBottom: insets.bottom + 12 }, centree?.carte, glisser.style]}>
+          <View {...glisser.poignee} style={{ height: 52, justifyContent: 'center', alignItems: 'center' }}>
+            <View style={{ width: 44, height: 5, borderRadius: 3, backgroundColor: c.divider }} />
+            <View style={{ position: 'absolute', right: 14, top: 8 }}>
+              <CroixFermer onPress={onClose} />
+            </View>
+          </View>
+          <ScrollView contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 18, gap: 14 }} showsVerticalScrollIndicator={false} onScrollEndDrag={glisser.finDeDefilement} scrollEventThrottle={16}>
 
             <GrandVisuel e={exo} largeur={largeur} />
             {/* 1er décembre 2026 : pas encore de vidéo pour cet exercice, on le dit ; la façon de le faire est écrite dessous */}
@@ -236,7 +244,7 @@ export function FicheExercice({ exo, charge, onClose, onChanger, children }: {
               <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Fermer')}</Ink>
             </Pressable>
           </ScrollView>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );

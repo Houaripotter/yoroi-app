@@ -2278,11 +2278,10 @@ export default function SeanceMuscu() {
                   const all = et ? et.etat === 'valide' : doneCount === e.sets.length && e.sets.length > 0;
                   const manque = !!et && et.etat === 'incomplet';
                   return (
-                    <Pressable key={e.id} onPress={() => update((d) => allerAExercice(d, e.id))} accessibilityRole="button" style={({ pressed }) => [carteBlanche(c.surface, c.divider), { minHeight: 70, flexDirection: 'row', alignItems: 'center', padding: 12, gap: 12, opacity: all ? 0.6 : pressed ? 0.85 : 1 }]}>
-                      {/* 1er décembre 2026 : la vidéo de l'exercice, son rang en pastille */}
-                      <Pressable onPress={() => ouvrirApercu(e)} accessibilityRole="button" accessibilityLabel={traduire('Voir l’exercice')} hitSlop={4}>
-                        <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={58} numero={i + 1} />
-                      </Pressable>
+                    // 6 décembre 2026 (Houari) : un toucher montre l'exercice (aperçu), il ne fait plus passer à cet exercice.
+                    // « Faire cet exercice maintenant » est dans l'aperçu.
+                    <Pressable key={e.id} onPress={() => ouvrirApercu(e)} accessibilityRole="button" accessibilityLabel={traduire('Voir {0}', sansTiret(traduire(e.name)))} style={({ pressed }) => [carteBlanche(c.surface, c.divider), { minHeight: 104, flexDirection: 'row', alignItems: 'center', padding: 12, gap: 14, opacity: all ? 0.6 : pressed ? 0.85 : 1 }]}>
+                      <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={84} numero={i + 1} />
                       <View style={{ flex: 1, gap: 3 }}>
                         <Ink size={15.5} weight="black" tight color={all ? c.textMuted : c.ink} numberOfLines={2}>{sansTiret(traduire(e.name))}</Ink>
                         <PastilleGroupe exercises={draft.exercises} id={e.id} />
@@ -2372,6 +2371,8 @@ export default function SeanceMuscu() {
             validate(current, activeIndex);
           }}
           onSuivant={() => nextEx && update((d) => allerAExercice(d, nextEx.id))}
+          onApercu={() => nextEx && ouvrirApercu(nextEx)}
+          vignette={nextEx ? <VignetteExo nom={sansPrise(nextEx.name).base} muscle={nextEx.muscle} cardio={!!nextEx.cardio} taille={40} /> : null}
           onTerminer={() => setFinishOpen(true)}
           onAjouter={() => setPickerOpen(true)}
         />
@@ -2705,7 +2706,7 @@ type Etape =
   | { quoi: 'ajouter' };
 
 /** La barre fixe du bas : une seule grande action a la fois, et l'exercice suivant toujours a portee */
-function BarreAction({ bottom, etape, aSuivre, onValider, onSuivant, onTerminer, onAjouter }: { bottom: number; etape: Etape; aSuivre: string | null; onValider: () => void; onSuivant: () => void; onTerminer: () => void; onAjouter: () => void }) {
+function BarreAction({ bottom, etape, aSuivre, onValider, onSuivant, onApercu, vignette, onTerminer, onAjouter }: { bottom: number; etape: Etape; aSuivre: string | null; onValider: () => void; onSuivant: () => void; onApercu: () => void; vignette: React.ReactNode; onTerminer: () => void; onAjouter: () => void }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const principal =
@@ -2719,12 +2720,20 @@ function BarreAction({ bottom, etape, aSuivre, onValider, onSuivant, onTerminer,
   return (
     <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 10, paddingBottom: bottom + 10, backgroundColor: c.background, gap: 8 }}>
       {aSuivre ? (
-        <Pressable onPress={onSuivant} accessibilityRole="button" accessibilityLabel={traduire('Passer à {0}', aSuivre)} hitSlop={6} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 4 }}>
-          <Ink size={12} weight="bold" color={c.textMuted}>{traduire('À suivre')}</Ink>
-          <Ink size={13} weight="extraBold" color={c.ink} numberOfLines={1} style={{ flex: 1 }}>{aSuivre}</Ink>
-          <Ink size={12} weight="extraBold" color={c.accentText}>{traduire('Passer')}</Ink>
-          <Icon name="chevron" size={14} color={c.accentText} />
-        </Pressable>
+        // 6 décembre 2026 (Houari) : toucher le nom montre l'exercice suivant (aperçu) ; seul « Passer » fait passer
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Pressable onPress={onApercu} accessibilityRole="button" accessibilityLabel={traduire('Voir {0}', aSuivre)} hitSlop={6} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 }}>
+            {vignette}
+            <View style={{ flex: 1 }}>
+              <Ink size={11.5} weight="bold" color={c.textMuted}>{traduire('À suivre')}</Ink>
+              <Ink size={14} weight="extraBold" color={c.ink} numberOfLines={1}>{aSuivre}</Ink>
+            </View>
+          </Pressable>
+          <Pressable onPress={onSuivant} accessibilityRole="button" accessibilityLabel={traduire('Passer à {0}', aSuivre)} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 40, paddingHorizontal: 10, borderRadius: 999, backgroundColor: c.surface }}>
+            <Ink size={12.5} weight="extraBold" color={c.accentText}>{traduire('Passer')}</Ink>
+            <Icon name="chevron" size={14} color={c.accentText} />
+          </Pressable>
+        </View>
       ) : null}
       {principal.fond === c.primary ? (
         // 28 octobre 2026 : l'action principale (valider, terminer, ajouter) prend le bouton principal partage
