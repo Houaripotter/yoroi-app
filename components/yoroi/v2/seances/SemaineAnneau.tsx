@@ -112,7 +112,8 @@ export function SemaineAnneau({ week, plates, trainings, weeklyGoal, onChooseGoa
   const cur = week.current;
   const avecObjectif = weeklyGoal > 0;
   const tenu = avecObjectif && cur.sessions >= weeklyGoal;
-  const titre = avecObjectif
+  // 5 décembre 2026 : objectif dépassé, plus de « 6 séances sur 1 » (la ligne dessous dit déjà « Objectif tenu »)
+  const titre = avecObjectif && !tenu
     ? traduire('{0} sur {1}', traduirePluriel(cur.sessions, cur.sessions > 1, '{0} séance', '{0} séances', cur.sessions), weeklyGoal)
     : traduirePluriel(cur.sessions, cur.sessions > 1, '{0} séance', '{0} séances', cur.sessions);
   const sportsDuJour = (iso: string) => trainings.filter((t) => t.date.slice(0, 10) === iso).map((t) => t.sport);
