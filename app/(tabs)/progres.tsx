@@ -56,6 +56,8 @@ import {
 } from '@/components/yoroi/v2/progres/ThemesProgres';
 import type { ThemeProgres } from '@/components/yoroi/v2/progres/ThemesProgres';
 import { CheminPierres, paliersFranchis } from '@/components/yoroi/v2/charts/CheminPierres';
+import { BarrePaliers } from '@/components/yoroi/v2/accueil/BarrePaliers';
+import { etatsLignePaliers } from '@/lib/v2/accueil/lignePaliers';
 import { LegendMark, tapLight } from '@/components/yoroi/v2/progres/ui';
 import { carteBlanche } from '@/components/yoroi/v2/seance/pastel';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
@@ -765,8 +767,19 @@ function WeightSection({ obj, today, morceau }: { obj: Objectif; today: string; 
               </View>
               <Pastille texte={traduire('{0} paliers sur 4', paliers)} t="menthe" style={{ flexShrink: 0 }} />
             </View>
-            <View style={{ marginTop: 8, marginHorizontal: -4 }}>
-              <CheminPierres depart={obj.depart} objectif={goal} part={ch.part} atteint={obj.atteint} fg2={c.textSecondary} />
+            {/* 5 décembre 2026 (Houari : « homogène de partout ») : la même barre en tranches que la carte Ton poids de l'accueil */}
+            <View style={{ marginTop: 4 }}>
+              <BarrePaliers
+                ligne={etatsLignePaliers(obj.depart, goal, last.value, ch.part, obj.atteint)}
+                depart={obj.depart}
+                objectif={goal}
+                actuel={last.value}
+                reste={ch.reste}
+                atteint={obj.atteint}
+                sombre={!!theme.isDark}
+                legendeAtteint={null}
+                largeurInitiale={300}
+              />
             </View>
           </View>
         ) : null}
