@@ -49,6 +49,8 @@ type Props = {
   legendeAtteint?: React.ReactNode;
   /** largeur de depart, avant la mesure */
   largeurInitiale: number;
+  /** 5 décembre 2026 (maquette de l'accueil) : la ligne « Départ · Objectif · encore » passe dans trois cases sous la barre */
+  sansLigne?: boolean;
 };
 
 /** Une tranche, remplie a l'ouverture (v de 0 a 1) jusqu'a sa part : les tranches se remplissent l'une apres l'autre */
@@ -58,7 +60,7 @@ function Tranche({ id, x, largeur, rempli, avant, total, v, y, h }: { id: string
   return <RectAnime x={x} y={y} height={h} rx={h / 2} ry={h / 2} fill={`url(#${id})`} animatedProps={props} />;
 }
 
-export function BarrePaliers({ ligne, depart, objectif, actuel, reste, atteint, sombre, legendeAtteint, largeurInitiale }: Props) {
+export function BarrePaliers({ ligne, depart, objectif, actuel, reste, atteint, sombre, legendeAtteint, largeurInitiale, sansLigne }: Props) {
   const C = COULEURS_BARRE;
   const t = sombre ? 'sombre' : 'clair';
   const B = BARRE;
@@ -89,7 +91,7 @@ export function BarrePaliers({ ligne, depart, objectif, actuel, reste, atteint, 
         const w = e.nativeEvent.layout.width;
         if (w > 0 && Math.abs(w - largeur) > 0.5) setLargeur(w);
       }}
-      style={[{ height: g.hauteur, marginTop: 12 }, ltrSiRTL]}
+      style={[{ height: sansLigne && !atteint ? g.ligneY - 4 : g.hauteur, marginTop: 12 }, ltrSiRTL]}
     >
       <Svg width={g.largeur} height={g.hauteur} style={{ position: 'absolute', left: 0, top: 0 }}>
         <Defs>
@@ -183,6 +185,7 @@ export function BarrePaliers({ ligne, depart, objectif, actuel, reste, atteint, 
       ) : null}
 
       {/* la ligne du dessous : ton depart a gauche, ton objectif et ce qu'il te reste a droite */}
+      {sansLigne && !atteint ? null : (
       <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: g.ligneY, height: B.ligneH, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         {atteint ? (
           <View style={{ flexShrink: 1 }}>{legendeAtteint}</View>
@@ -208,6 +211,7 @@ export function BarrePaliers({ ligne, depart, objectif, actuel, reste, atteint, 
           </>
         )}
       </View>
+      )}
     </View>
   );
 }

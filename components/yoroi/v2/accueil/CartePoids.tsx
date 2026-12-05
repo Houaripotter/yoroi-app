@@ -893,49 +893,90 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
                 if (w > 0 && Math.abs(w - largeurPoids) > 1) setLargeurPoids(w);
               }}
             >
-              <Ink size={40} weight="black" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: 44, letterSpacing: -1 }}>
+              <Ink size={50} weight="black" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: 54, letterSpacing: -1.2 }}>
                 {formatKg(last.value)}
               </Ink>
-              <Ink size={17} weight="extraBold" color={fg2}>
+              <Ink size={20} weight="extraBold" color={fg2}>
                 {'kg'}
               </Ink>
             </View>
           </View>
           {/* 4 décembre 2026 (nouvel accueil, Houari) : « Me peser » à la place du sticker balance, même place */}
           {demo ? (
-            <Image source={illus.img('balance')} style={{ width: 60, height: 60, marginTop: -6, marginRight: -6 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Image source={illus.img('balance')} style={{ width: 84, height: 84 }} resizeMode="contain" accessibilityIgnoresInvertColors />
           ) : (
-            <Press onPress={() => router.push('/pesee' as any)} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Me peser')} style={{ width: 64, height: 64, marginTop: -4, marginRight: -4, borderRadius: 20, backgroundColor: '#2B3A8F', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
-              <Icon name="plus" size={22} color="#FFFFFF" width={2.6} />
-              <Ink size={11} weight="black" color="#FFFFFF" numberOfLines={1}>{traduire('Me peser')}</Ink>
+            <Press onPress={() => router.push('/pesee' as any)} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Me peser')} style={{ width: 84, height: 84, marginTop: 2, borderRadius: 24, backgroundColor: '#2B3A8F', alignItems: 'center', justifyContent: 'center', gap: 6, shadowColor: '#2B3A8F', shadowOpacity: 0.28, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 }}>
+              <Icon name="plus" size={26} color="#FFFFFF" width={2.6} />
+              <Ink size={12} weight="black" color="#FFFFFF" numberOfLines={1}>{traduire('Me peser')}</Ink>
             </Press>
           )}
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2, minHeight: 18 }}>
           {ligneDebut}
           {!follow ? (
-            <>
-              <Ink size={13} weight="bold" color={P.line}>
-                {'|'}
-              </Ink>
-              <Ink size={13} weight="bold" color={P.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
-                {isToday ? traduire('aujourd’hui') : relativeDay(last.date)}
-              </Ink>
-            </>
+            <Ink size={13} weight="bold" color={P.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+              {traduire('· pesée {0}', isToday ? traduire('aujourd’hui') : relativeDay(last.date))}
+            </Ink>
           ) : null}
           {!follow ? pastilleAlerte : null}
         </View>
       </Press>
-      {pastillePesee}
       {chemin && ligne ? (
         <>
           {/* le lecteur d'ecran dit l'etat de chaque palier (franchi, en cours, a venir) */}
           <Press onPress={openDetail} haptic="none" accessibilityRole="button" accessibilityLabel={goal !== null ? traduire("{0}. Voir le détail", [texteMontagne(ligne, chemin.reste, kgCible ?? formatKg(goal), atteint), arrivee ? `${plan.choisie ? traduire('ta date du cap') : traduire('arrivée prévue')} ${arrivee}` : null].filter(Boolean).join(', ')) : traduire("Voir le détail de ton poids")}>
-            <BarrePaliers ligne={ligne} depart={start} objectif={goal!} actuel={last.value} reste={chemin.reste} atteint={atteint} sombre={sombre} legendeAtteint={legendePaliers} largeurInitiale={W - 36} />
+            <BarrePaliers ligne={ligne} depart={start} objectif={goal!} actuel={last.value} reste={chemin.reste} atteint={atteint} sombre={sombre} legendeAtteint={legendePaliers} largeurInitiale={W - 36} sansLigne />
           </Press>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: ligneRythme ? 'space-between' : 'flex-end', gap: 8, marginTop: 10, minHeight: HAUT_OBJECTIF }}>
-            {ligneRythme}
-            {pastilleObjectif}
+          {/* 5 décembre 2026 (maquette validée) : Départ, Objectif, Il reste en trois cases ; l'objectif s'ouvre au toucher */}
+          {!atteint && goal !== null ? (
+            <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
+              {[
+                { cle: 'depart', libelle: traduire('Départ'), valeur: `${formatKg(start)} kg`, couleur: fg },
+                { cle: 'objectif', libelle: traduire('Objectif'), valeur: `${formatKg(goal)} kg`, couleur: sombre ? '#AFC0F2' : '#2B3A8F' },
+                { cle: 'reste', libelle: traduire('Il reste'), valeur: `${formatKg(chemin.reste)} kg`, couleur: sombre ? '#FDBA74' : '#C2410C' },
+              ].map((x) => (
+                <Press
+                  key={x.cle}
+                  onPress={() => (x.cle === 'objectif' ? setFeuille({ quoi: null }) : openDetail())}
+                  haptic="light"
+                  accessibilityRole="button"
+                  accessibilityLabel={`${x.libelle} ${x.valeur}`}
+                  style={{ flex: 1, minHeight: 64, borderRadius: 16, backgroundColor: sombre ? 'rgba(255,255,255,0.06)' : '#F6F8FC', alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 4 }}
+                >
+                  <Ink size={11} weight="bold" color={fg2} numberOfLines={1}>{x.libelle}</Ink>
+                  <Ink size={17} weight="black" color={x.couleur} numberOfLines={1} style={{ fontVariant: ['tabular-nums'] }}>{x.valeur}</Ink>
+                </Press>
+              ))}
+            </View>
+          ) : null}
+          {/* ta prochaine pesée et ton rythme, deux cases égales */}
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 8, marginBottom: 4 }}>
+            {pesee !== undefined && !exemple ? (
+              <Press
+                onPress={() => router.push((peseeDuJour ? '/pesee' : '/notifications') as any)}
+                haptic="light"
+                accessibilityRole="button"
+                accessibilityLabel={quandPesee ? traduire('Ta prochaine pesée : {0}', quandPesee) : traduire('Ta prochaine pesée : choisis tes jours de pesée')}
+                style={{ flex: 1, minHeight: 48, borderRadius: 16, borderWidth: 1, borderColor: peseeDuJour ? accent : P.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 8 }}
+              >
+                <Icon name="calendar" size={15} color={P.muted} width={2.2} />
+                <Ink size={12} weight="extraBold" color={fg2} numberOfLines={2} style={{ flexShrink: 1 }}>
+                  {pesee ? traduire('Prochaine : {0}', quandPesee ?? '') : traduire('Choisir mes jours de pesée')}
+                </Ink>
+              </Press>
+            ) : null}
+            {ligneRythme ? (
+              <Press
+                onPress={openDetail}
+                haptic="light"
+                accessibilityRole="button"
+                style={{ flex: 1, minHeight: 48, borderRadius: 16, borderWidth: 1, borderColor: P.line, justifyContent: 'center', paddingHorizontal: 10 }}
+              >
+                {ligneRythme}
+              </Press>
+            ) : (
+              pastilleObjectif
+            )}
           </View>
         </>
       ) : goal === null ? (
