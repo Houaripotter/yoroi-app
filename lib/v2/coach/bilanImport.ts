@@ -27,6 +27,9 @@ import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { analyserExercices, epley, joursEntre, plier, regularite, seriesTravail, volumeParMuscle, SOURCES_ANALYSE, VOLUME_MAX, VOLUME_MIN } from '@/lib/v2/coach/analyseHistorique';
 import type { ExoAnalyse, MusclesDe, SeanceLue, VolumeMuscle } from '@/lib/v2/coach/analyseHistorique';
 import { pasDeCharge } from '@/lib/v2/programmes/progression';
+import { chargeSuivanteMateriel, texteCharge } from '@/lib/v2/coach/coachPartout';
+import type { UnitePoids } from '@/lib/v2/unitePoids';
+import { tonnageParts } from '@/lib/v2/trainingWeek';
 import { nomCourtSource, sourceParId } from '@/lib/v2/programmes/sources';
 import { DECIMAL, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { sansMarquage as sansMarques } from '@/lib/v2/texte/segmentsColores';
@@ -96,7 +99,6 @@ export function fmt(v: number, decimales = 1): string {
   const r = Math.round(v * 10 ** decimales) / 10 ** decimales;
   return String(r).replace('.', DECIMAL);
 }
-const kg = (v: number) => `${fmt(v)} kg`;
 const series = (v: number) => traduirePluriel(v, v >= 2, '{0} série', '{0} séries', fmt(v));
 
 const JOUR_MS = 86400000;
@@ -269,12 +271,21 @@ export type OptionsBilan = {
   musclesDe?: MusclesDe;
   /** le nom affiché d'un exercice (dans l'app : nom traduit de la bibliothèque) ; les tirets sont toujours retirés */
   nomExo?: (nom: string) => string;
+  /** 5 décembre 2026 : l'unité choisie dans les réglages (les charges du bilan s'écrivent en kg ou en lb) */
+  unite?: UnitePoids;
+  /** le pas de pile réglé pour un exercice, comme dans la séance : la charge conseillée est la même partout */
+  pasPile?: (nom: string) => number | null;
 };
 
 /** rang : plus petit, plus important */
 type Candidat = CorrectionBilan & { rang: number };
 
 export function calculerBilanImport(toutes: readonly SeanceLue[], profil: ProfilBilan | null | undefined, o: OptionsBilan): BilanApresImport {
+  // 5 décembre 2026 : charges écrites dans l'unité de l'utilisateur, et charge suivante calculée comme le coach de la
+  // séance (même matériel, même pas de pile) pour que le bilan et la séance disent le même chiffre
+  const unite: UnitePoids = o.unite ?? 'kg';
+  const kg = (v: number) => texteCharge(v, unite);
+  const suivante = (nom: string, w: number) => chargeSuivanteMateriel(w, nom, unite, unite === 'lb' ? null : o.pasPile?.(nom) ?? null);
   const objectif = objectifDuProfil(profil);
   const seances = toutes.filter(seanceDeMuscu);
   const nx = (n: string) => sansTiret((o.nomExo ?? ((x: string) => x))(n)) ?? n;
@@ -303,7 +314,7 @@ export function calculerBilanImport(toutes: readonly SeanceLue[], profil: Profil
     { sticker: 'carnet', valeur: String(seances.length), libelle: traduirePluriel(seances.length, seances.length > 1, 'séance', 'séances') },
     { sticker: 'calendrier', valeur: String(semaines), libelle: traduirePluriel(semaines, semaines > 1, 'semaine', 'semaines') },
     { sticker: 'objectif_semaine', valeur: fmt(parSemaine), libelle: traduire('par semaine') },
-    { sticker: 'barre', valeur: kilos >= 1000 ? `${fmt(kilos / 1000)} t` : kg(kilos), libelle: traduire('Kilos soulevés') },
+    { sticker: 'barre', valeur: (() => { const t = tonnageParts(kilos, unite); return `${t.value} ${t.unit}`; })(), libelle: traduire('Kilos soulevés') },
   ];
   const intro: string[] = [
     traduire('**{0} séances** sur **{1} semaines** : il y a de quoi dire.', seances.length, semaines),
@@ -455,8 +466,8 @@ export function calculerBilanImport(toutes: readonly SeanceLue[], profil: Profil
       } else {
         // double progression sur 8 à 12 répétitions, la même règle que « Tes prochaines séances »
         aFaire = r >= 12 && e.dernier.seriesALaCharge >= 2
-          ? traduire('Tu tiens **{0} répétitions** : passe à **{1}**, repars à **8**, puis remonte vers 12.', r, kg(w + pas))
-          : traduire('Garde **{0}** jusqu’à faire **12 répétitions** sur toutes tes séries, puis passe à **{1}**.', kg(w), kg(w + pas));
+          ? traduire('Tu tiens **{0} répétitions** : passe à **{1}**, repars à **8**, puis remonte vers 12.', r, kg(suivante(e.nom, w)))
+          : traduire('Garde **{0}** jusqu’à faire **12 répétitions** sur toutes tes séries, puis passe à **{1}**.', kg(w), kg(suivante(e.nom, w)));
         sources = ['plotkin2022', 'acsm2009'];
       }
       cand.push({
@@ -537,10 +548,10 @@ export function calculerBilanImport(toutes: readonly SeanceLue[], profil: Profil
     if (e.poidsDuCorps) return { nom, texte: traduire('**{0} répétitions**', r + 1), raison: traduire('Une de plus que la dernière fois.') };
     if (objectif === 'force' && estPolyArticulaire(e.nom)) {
       if (r > 6) return { nom, texte: traduire('**{0}** × **{1}**', kg(chargePour(5, w, r, pas)), 5), raison: traduire('Plus lourd, moins de répétitions : c’est ça, la force.') };
-      if (e.dernier.seriesALaCharge >= 2 && r >= 6) return { nom, texte: traduire('**{0}** × **{1}**', kg(w + pas), 3), raison: traduire('Tu as tenu 6 répétitions : on monte.') };
+      if (e.dernier.seriesALaCharge >= 2 && r >= 6) return { nom, texte: traduire('**{0}** × **{1}**', kg(suivante(e.nom, w)), 3), raison: traduire('Tu as tenu 6 répétitions : on monte.') };
       return { nom, texte: traduire('**{0}** × **{1}**', kg(w), r + 1), raison: traduire('Même charge, une répétition de plus.') };
     }
-    if (r >= 12 && e.dernier.seriesALaCharge >= 2) return { nom, texte: traduire('**{0}** × **{1}**', kg(w + pas), 8), raison: traduire('Tu as fait {0} répétitions : on monte d’un cran et on repart à 8.', r) };
+    if (r >= 12 && e.dernier.seriesALaCharge >= 2) return { nom, texte: traduire('**{0}** × **{1}**', kg(suivante(e.nom, w)), 8), raison: traduire('Tu as fait {0} répétitions : on monte d’un cran et on repart à 8.', r) };
     if (r < 8) return { nom, texte: traduire('**{0}** × **{1}**', kg(w), 8), raison: traduire('Même charge : vise 8 répétitions avant de monter.') };
     if (r >= 12) return { nom, texte: traduire('**{0}** × **{1}**', kg(w), 12), raison: traduire('Même charge : 12 répétitions sur toutes tes séries, puis on monte.') };
     return { nom, texte: traduire('**{0}** × **{1}**', kg(w), r + 1), raison: traduire('Même charge, une répétition de plus.') };

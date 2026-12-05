@@ -3,6 +3,8 @@
  * pesée), calcule le bilan (lib/v2/coach/bilanImport.ts, pur) et garde le DERNIER bilan pour le rouvrir plus tard
  * (écran app/bilan-import.tsx, lien « Revoir mon bilan » de la reprise).
  */
+import { uniteDepuisReglage, type UnitePoids } from '@/lib/v2/unitePoids';
+import { chargerPasPile, pasDe } from '@/lib/v2/seances/pasPile';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLatestWeight } from '@/lib/database';
 import type { Training } from '@/lib/database';
@@ -50,6 +52,16 @@ export async function lireProfilBilan(): Promise<ProfilBilan> {
   return p;
 }
 
+/** L'unité de poids des réglages (@yoroi_settings, weight_unit), kg par défaut */
+async function lireUnite(): Promise<UnitePoids> {
+  try {
+    const raw = await AsyncStorage.getItem('@yoroi_settings');
+    return uniteDepuisReglage(raw ? JSON.parse(raw)?.weight_unit : null);
+  } catch {
+    return 'kg';
+  }
+}
+
 /** Calcule le bilan des séances importées et le garde comme dernier bilan */
 export async function preparerEtGarderBilan(seances: readonly SeanceCarnet[]): Promise<BilanApresImport | null> {
   try {
@@ -58,6 +70,8 @@ export async function preparerEtGarderBilan(seances: readonly SeanceCarnet[]): P
       aujourdhui: aujourdhuiIso(),
       musclesDe: adapterMusclesExercice((e) => musclesExercice(e)),
       nomExo: (n) => traduire(nomFr(n)),
+      unite: await lireUnite(),
+      pasPile: pasDe.bind(null, await chargerPasPile()),
     });
     await AsyncStorage.setItem(CLE_BILAN_IMPORT, JSON.stringify(b));
     return b;
