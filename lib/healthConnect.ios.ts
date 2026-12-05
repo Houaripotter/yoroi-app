@@ -9,6 +9,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { secureStorage } from '@/lib/security/secureStorage';
 // Demo data removed - DEMO_MODE is disabled for production
 import logger from '@/lib/security/logger';
+
+/**
+ * 5 décembre 2026 : une lecture Santé refusée ou jamais demandée (code 5 « Authorization status is not determined »,
+ * ou accès refusé) n'est pas une panne : on la note discrètement, sans l'écran rouge d'erreur en développement.
+ */
+function logLecture(message: string, error: unknown): void {
+  const txt = String((error as { message?: string } | null)?.message ?? error ?? '');
+  if (/not determined|not authorized|Code=5|authorization/i.test(txt)) logger.info(`${message} (accès Santé non accordé)`);
+  else logger.error(message, error);
+}
 import { demoActive } from '@/lib/v2/demo/garde';
 import { vientDeLaMontre } from '@/lib/v2/montre/idsRecus';
 import { getNativeWorkouts, runNativeDiagnostic, NativeDiagnosticResult, requestAllHealthPermissionsNative, requestHealthPermissionsForNative, getRequestStatusForNative, getTodayActivityRingsNative, getWorkoutEffortScoreNative, getNativeSleepSamples, getNativeSteps, getAppleWorkoutExtrasNative, getApplePreferredHeartRateZonesNative } from './yoroiHealthKit';
@@ -2433,7 +2443,7 @@ class HealthConnectService {
         unit: 'mg/dL',
       }));
     } catch (error) {
-      logger.error('Erreur lecture historique glycémie:', error);
+      logLecture('Erreur lecture historique glycémie:', error);
     }
     return [];
   }
@@ -3917,7 +3927,7 @@ class HealthConnectService {
         return result;
       }
     } catch (error) {
-      logger.error('Erreur lecture historique HRV:', error);
+      logLecture('Erreur lecture historique HRV:', error);
     }
     return [];
   }
@@ -3964,7 +3974,7 @@ class HealthConnectService {
         return result;
       }
     } catch (error) {
-      logger.error('Erreur lecture historique Resting HR:', error);
+      logLecture('Erreur lecture historique Resting HR:', error);
     }
     return [];
   }
@@ -4011,7 +4021,7 @@ class HealthConnectService {
         return result;
       }
     } catch (error) {
-      logger.error('Erreur lecture historique Heart Rate:', error);
+      logLecture('Erreur lecture historique Heart Rate:', error);
     }
     return [];
   }
@@ -4053,7 +4063,7 @@ class HealthConnectService {
         })).sort((a, b) => a.date.localeCompare(b.date));
       }
     } catch (error) {
-      logger.error('Erreur lecture historique SpO2:', error);
+      logLecture('Erreur lecture historique SpO2:', error);
     }
     return [];
   }
@@ -4080,7 +4090,7 @@ class HealthConnectService {
         })).sort((a, b) => a.date.localeCompare(b.date));
       }
     } catch (error) {
-      logger.error('Erreur lecture historique fréquence respiratoire:', error);
+      logLecture('Erreur lecture historique fréquence respiratoire:', error);
     }
     return [];
   }
@@ -4121,7 +4131,7 @@ class HealthConnectService {
         })).sort((a, b) => a.date.localeCompare(b.date));
       }
     } catch (error) {
-      logger.error('Erreur lecture historique température:', error);
+      logLecture('Erreur lecture historique température:', error);
     }
     return [];
   }
@@ -4164,7 +4174,7 @@ class HealthConnectService {
         return result;
       }
     } catch (error) {
-      logger.error('Erreur lecture historique poids:', error);
+      logLecture('Erreur lecture historique poids:', error);
     }
     return [];
   }
@@ -4218,7 +4228,7 @@ class HealthConnectService {
         return result;
       }
     } catch (error) {
-      logger.error('Erreur lecture historique sommeil:', error);
+      logLecture('Erreur lecture historique sommeil:', error);
     }
     return [];
   }
@@ -4339,7 +4349,7 @@ class HealthConnectService {
 
       return result;
     } catch (error) {
-      logger.error('Erreur lecture données comparaison sommeil:', error);
+      logLecture('Erreur lecture données comparaison sommeil:', error);
       return {};
     }
   }
@@ -4400,7 +4410,7 @@ class HealthConnectService {
         total: Math.round(caloriesByDate[date].active + caloriesByDate[date].basal),
       })).sort((a, b) => a.date.localeCompare(b.date));
     } catch (error) {
-      logger.error('Erreur lecture historique calories:', error);
+      logLecture('Erreur lecture historique calories:', error);
     }
     return [];
   }
@@ -4431,7 +4441,7 @@ class HealthConnectService {
         }));
       }
     } catch (error) {
-      logger.error('Erreur lecture historique VO2 Max:', error);
+      logLecture('Erreur lecture historique VO2 Max:', error);
     }
     return [];
   }
@@ -4509,7 +4519,7 @@ class HealthConnectService {
           .sort((a, b) => a.date.localeCompare(b.date));
       }
     } catch (error) {
-      logger.error('Erreur lecture historique pas:', error);
+      logLecture('Erreur lecture historique pas:', error);
     }
     return [];
   }
@@ -4560,7 +4570,7 @@ class HealthConnectService {
           .map(d => ({ date: d, value: Math.round(byDate[d] * 100) / 100 }))
           .sort((a, b) => a.date.localeCompare(b.date));
       }
-    } catch (error) { logger.error('Erreur lecture historique distance:', error); }
+    } catch (error) { logLecture('Erreur lecture historique distance:', error); }
     return [];
   }
 
@@ -4610,7 +4620,7 @@ class HealthConnectService {
           .map(d => ({ date: d, value: Math.round(byDate[d]) }))
           .sort((a, b) => a.date.localeCompare(b.date));
       }
-    } catch (error) { logger.error('Erreur lecture historique exercise minutes:', error); }
+    } catch (error) { logLecture('Erreur lecture historique exercise minutes:', error); }
     return [];
   }
 
@@ -4635,7 +4645,7 @@ class HealthConnectService {
           .map(d => ({ date: d, value: byDate[d] }))
           .sort((a, b) => a.date.localeCompare(b.date));
       }
-    } catch (error) { logger.error('Erreur lecture historique stand hours:', error); }
+    } catch (error) { logLecture('Erreur lecture historique stand hours:', error); }
     return [];
   }
 

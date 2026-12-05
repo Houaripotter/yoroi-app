@@ -50,7 +50,8 @@ export function CarteSemaine({ trainings, goal, series, objectifs, jour, grand =
   const router = useRouter();
   const n = trainingsThisWeek(trainings, jour).length;
   const jours = useMemo(() => semaineAnneaux(series, trainings, jour), [series, trainings, jour]);
-  const droite = goal > 0 ? traduirePluriel(n, n > 1, '{0} séance sur {1}', '{0} séances sur {1}', n, goal) : traduirePluriel(n, n > 1, '{0} séance', '{0} séances', n);
+  // 5 décembre 2026 : au-delà de ton objectif, plus de « 6 séances sur 1 » : « 6 séances, objectif tenu »
+  const droite = goal > 0 ? (n >= goal ? traduirePluriel(n, n > 1, '{0} séance, objectif tenu', '{0} séances, objectif tenu', n) : traduirePluriel(n, n > 1, '{0} séance sur {1}', '{0} séances sur {1}', n, goal)) : traduirePluriel(n, n > 1, '{0} séance', '{0} séances', n);
   return (
     <Press
       onPress={() => router.push((goal <= 0 ? '/settings?objectif=1' : '/seances') as any)}

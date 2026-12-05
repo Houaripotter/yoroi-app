@@ -373,8 +373,17 @@ function ProchaineDuProgramme({ v, d }: { v: NonNullable<ProgrammeAccueil['proch
   return (
     <View accessible={false} style={{ flex: 1, borderRadius: 28, backgroundColor: fond, padding: 20, gap: 14, shadowColor: '#1B2A44', shadowOpacity: 0.06, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 2 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <Ink size={11} weight="black" color={t.texte} style={{ letterSpacing: 1.6 }}>{traduire('TA SÉANCE DU JOUR').toLocaleUpperCase()}</Ink>
-        <Ink size={13} weight="bold" color={doux2} numberOfLines={1}>{quand}</Ink>
+        {/* 5 décembre 2026 (Houari : samedi, la carte disait « Ta séance du jour » pour celle de lundi) : le titre suit le
+            vrai jour ; plus tard que demain, « Ta prochaine séance » et « dans 2 jours » à droite */}
+        <Ink size={11} weight="black" color={t.texte} style={{ letterSpacing: 1.6 }}>
+          {(rel === 'aujourdhui' ? traduire('Ta séance du jour') : rel === 'demain' ? traduire('Ta séance de demain') : traduire('Ta prochaine séance')).toLocaleUpperCase()}
+        </Ink>
+        <Ink size={13} weight="bold" color={doux2} numberOfLines={1}>
+          {rel === 'aujourdhui' || rel === 'demain' ? quand : (() => {
+            const n = Math.round((Date.parse(`${v.jp.date}T12:00:00`) - Date.parse(`${localISO()}T12:00:00`)) / 86400000);
+            return n > 1 ? `${quand} · ${traduirePluriel(n, n > 1, 'dans {0} jour', 'dans {0} jours', n)}` : quand;
+          })()}
+        </Ink>
       </View>
       <View style={{ gap: 4 }}>
         <Ink size={24} weight="black" tight color={texte} numberOfLines={2} accessibilityRole="header">{nom}</Ink>
