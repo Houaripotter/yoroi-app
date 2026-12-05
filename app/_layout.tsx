@@ -628,6 +628,12 @@ export default function RootLayout() {
             .then(() => logger.info('Migration avatars effectuee'))
             .catch(err => logger.error('Erreur migration avatars:', err)),
 
+          // 5 décembre 2026 : une seule fois après la mise à jour, les exercices hors zone des programmes déjà
+          // enregistrés (du dos dans une séance Lower...) sont remplacés, en silence (lib/v2/programmes/reparerProgrammes.ts)
+          import('@/lib/v2/programmes/reparerProgrammesDemarrage')
+            .then((m) => m.reparerProgrammesUneFois())
+            .catch(err => logger.error('Erreur réparation des programmes:', err)),
+
           // Aucune demande d'autorisation au demarrage : on ne programme que si elle est deja accordee
           Notifications.getPermissionsAsync()
             .then(({ status }) => {

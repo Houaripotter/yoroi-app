@@ -79,6 +79,7 @@ import { Petites } from '@/components/yoroi/v2/seances/kitA';
 import { useVisiteEnCours } from '@/components/yoroi/v2/tour/VisiteGuidee';
 import { dernierRecord, musclePrincipal } from '@/lib/v2/seances/carteDuJour';
 import { CarteImportSeances, ImportSeancesSheet } from '@/components/yoroi/v2/seances/ImportSeances';
+import { AvisReparationProgramme } from '@/components/yoroi/v2/seances/AvisReparationProgramme';
 import { importSeancesDisponible, nomSourceSante } from '@/lib/v2/seances/importSeances';
 import { devNow } from '@/lib/v2/creator/devClock';
 import { P } from '@/components/yoroi/livePalette';
@@ -307,6 +308,8 @@ export default function Seances() {
 
         {/* Importer mes seances : visible en haut tant que rien ne vient de Sante */}
         {importSante && loaded && trainings.length > 0 && importedCount === 0 ? <CarteImportSeances onPress={() => setImportOpen(true)} /> : null}
+        {/* 5 décembre 2026 : « On a corrigé ton programme », une seule fois après la mise à jour (reparerProgrammesDemarrage.ts) */}
+        <AvisReparationProgramme />
 
         {grand ? (
           <>
