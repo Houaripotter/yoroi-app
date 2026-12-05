@@ -683,6 +683,7 @@ export default function SeanceMuscu() {
   // 6 décembre 2026 (Houari) : le petit pas des kilos s'écrit directement sous les boutons (0,2, 1...), sans fenêtre
   const [petitsPas, setPetitsPas] = useState<PetitsPas>({});
   const [saisiePas, setSaisiePas] = useState<string | null>(null);
+  const [reglagesSeanceOuverts, setReglagesSeanceOuverts] = useState(false);
   const [reglageOuvert, setReglageOuvert] = useState<string[]>([]);
   useEffect(() => {
     chargerReglages().then(setCransAvant, () => {});
@@ -2337,41 +2338,12 @@ export default function SeanceMuscu() {
           </>
         )}
 
-        {/* Reglages de la seance */}
-        <View style={[carteBlanche(c.surface, c.divider), { marginTop: 10, padding: 16, gap: 12 }]}>
-          {/* 1er novembre 2026 (AT) : pesee avant et apres seance, perte d'eau (components/yoroi/v2/corps/PeseeSeance.tsx) */}
-          {!draft.form ? <PeseeSeanceRapide debut={hhmm(new Date(draft.startedAt))} /> : null}
-          {/* 30 octobre 2026 (B) : coupe, aucun repos ne se lance apres une serie, donc ni son ni notification */}
-          {!draft.form ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              {illus.stickers ? <Image source={illus.img('sablier')} style={{ width: 30, height: 30, marginVertical: -4 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : <Icon name="clock" size={20} color={c.textSecondary} />}
-              <Ink size={15} weight="bold" style={{ flex: 1 }}>{traduire('Minuteur de repos')}</Ink>
-              <Interrupteur value={minuteurOn !== false} onValueChange={changerMinuteur} accessibilityLabel={traduire('Minuteur de repos')} />
-            </View>
-          ) : null}
-          {/* 31 octobre 2026 : sonnerie de fin de repos, alarme du systeme quand le telephone le permet (lib/v2/seances/alarmeRepos.ts) */}
-          {!draft.form && minuteurOn !== false ? <SonnerieFinRepos /> : null}
-          {!draft.form && minuteurOn !== false ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            {illus.stickers ? <Image source={illus.img('chrono')} style={{ width: 30, height: 30, marginVertical: -4 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : <Icon name="clock" size={20} color={c.textSecondary} />}
-            <Ink size={15} weight="bold" style={{ flex: 1 }}>{traduire("Repos entre les séries")}</Ink>
-            <Pressable onPress={() => changeRest(-15)} accessibilityLabel={traduire("Moins 15 secondes de repos")} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.fillSoft, alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name="minus" size={16} strokeWidth={2.8} />
-            </Pressable>
-            <Ink size={17} weight="black" style={{ minWidth: 48, textAlign: 'center', fontVariant: ['tabular-nums'] }}>{fmtClock(reposAffiche)}</Ink>
-            <Pressable onPress={() => changeRest(15)} accessibilityLabel={traduire("Plus 15 secondes de repos")} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.fillSoft, alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name="plus" size={16} strokeWidth={2.8} />
-            </Pressable>
-          </View> : null}
-          <TextInput
-            value={draft.notes}
-            onChangeText={(t) => update((d) => ({ ...d, notes: t }))}
-            placeholder={traduire("Une note sur ta séance")}
-            placeholderTextColor={c.textMuted}
-            multiline
-            accessibilityLabel={traduire("Note sur la séance")}
-            style={[fontStyle('medium'), { minHeight: 44, fontSize: 15, color: c.ink, paddingVertical: 8 }]}
-          />
-        </View>
+        {/* 6 décembre 2026 (Houari : « reste focus sur l'exercice ») : les réglages de la séance (pesées, minuteur,
+            sonnerie, repos, note) sont rangés derrière ce bouton, dans une feuille */}
+        <Pressable onPress={() => setReglagesSeanceOuverts(true)} accessibilityRole="button" style={({ pressed }) => ({ marginTop: 10, minHeight: 52, borderRadius: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: pressed ? c.fillSubtle : c.fillSoft })}>
+          <Icon name="clock" size={16} color={c.textSecondary} />
+          <Ink size={14} weight="extraBold" color={c.textSecondary}>{minuteurOn !== false && !draft.form ? traduire('Réglages de la séance · repos {0}', fmtClock(reposAffiche)) : traduire('Réglages de la séance')}</Ink>
+        </Pressable>
       </ScrollView>
 
       {/* 24 octobre 2026 : la barre d'action fixe, toujours visible (Houari : « pour passer a l'exercice suivant c'est chaud a voir ») */}
@@ -2477,6 +2449,43 @@ export default function SeanceMuscu() {
       {!draft.form ? <FeuilleDebut visible={debutOuvert} debut={draft.startedAt} maintenant={Date.now()} suggestions={suggDebut.liste} lecture={suggDebut.lecture} onValider={changerDebut} onClose={() => setDebutOuvert(false)} /> : null}
       {/* 31 octobre 2026 : « Ton cardio », type, duree, ou passer (components/yoroi/v2/seance/cardio/FeuilleChoixCardio.tsx) */}
       <FeuilleChoixCardio visible={!!exoChoixCardio} depart={departCardio} onValider={validerChoixCardio} onPasser={passerCardio} onFermer={() => setChoixCardioFor(null)} />
+
+      <Sheet visible={reglagesSeanceOuverts} onClose={() => setReglagesSeanceOuverts(false)} title={traduire('Réglages de la séance')}>
+        <View style={{ gap: 12 }}>
+          {/* 1er novembre 2026 (AT) : pesee avant et apres seance, perte d'eau (components/yoroi/v2/corps/PeseeSeance.tsx) */}
+          {!draft.form ? <PeseeSeanceRapide debut={hhmm(new Date(draft.startedAt))} /> : null}
+          {/* 30 octobre 2026 (B) : coupe, aucun repos ne se lance apres une serie, donc ni son ni notification */}
+          {!draft.form ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              {illus.stickers ? <Image source={illus.img('sablier')} style={{ width: 30, height: 30, marginVertical: -4 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : <Icon name="clock" size={20} color={c.textSecondary} />}
+              <Ink size={15} weight="bold" style={{ flex: 1 }}>{traduire('Minuteur de repos')}</Ink>
+              <Interrupteur value={minuteurOn !== false} onValueChange={changerMinuteur} accessibilityLabel={traduire('Minuteur de repos')} />
+            </View>
+          ) : null}
+          {/* 31 octobre 2026 : sonnerie de fin de repos, alarme du systeme quand le telephone le permet (lib/v2/seances/alarmeRepos.ts) */}
+          {!draft.form && minuteurOn !== false ? <SonnerieFinRepos /> : null}
+          {!draft.form && minuteurOn !== false ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            {illus.stickers ? <Image source={illus.img('chrono')} style={{ width: 30, height: 30, marginVertical: -4 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : <Icon name="clock" size={20} color={c.textSecondary} />}
+            <Ink size={15} weight="bold" style={{ flex: 1 }}>{traduire("Repos entre les séries")}</Ink>
+            <Pressable onPress={() => changeRest(-15)} accessibilityLabel={traduire("Moins 15 secondes de repos")} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.fillSoft, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="minus" size={16} strokeWidth={2.8} />
+            </Pressable>
+            <Ink size={17} weight="black" style={{ minWidth: 48, textAlign: 'center', fontVariant: ['tabular-nums'] }}>{fmtClock(reposAffiche)}</Ink>
+            <Pressable onPress={() => changeRest(15)} accessibilityLabel={traduire("Plus 15 secondes de repos")} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.fillSoft, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="plus" size={16} strokeWidth={2.8} />
+            </Pressable>
+          </View> : null}
+          <TextInput
+            value={draft.notes}
+            onChangeText={(t) => update((d) => ({ ...d, notes: t }))}
+            placeholder={traduire("Une note sur ta séance")}
+            placeholderTextColor={c.textMuted}
+            multiline
+            accessibilityLabel={traduire("Note sur la séance")}
+            style={[fontStyle('medium'), { minHeight: 44, fontSize: 15, color: c.ink, paddingVertical: 8 }]}
+          />
+        </View>
+      </Sheet>
 
       {/* 30 novembre 2026 : le pas de la pile de la machine, garde pour cet exercice (lib/v2/seances/pasPile.ts) */}
       <Sheet visible={pasPileOuvert && !!current} onClose={() => setPasPileOuvert(false)} title={traduire('Les chiffres de ta machine')}>
