@@ -10,7 +10,7 @@
 import { track, trancheUsage } from '@/utils/telemetry';
 import { bmiOf } from '@/lib/v2/progres/biomarkers';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DeviceEventEmitter, KeyboardAvoidingView, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { DeviceEventEmitter, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -18,6 +18,7 @@ import Svg, { Path, Rect } from 'react-native-svg';
 import { notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
+import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import { BackButton, IconButton, StampButton } from '@/components/yoroi/v2/progres/ui';
 import { DateChips } from '@/components/yoroi/v2/DateChips';
 import { CompositionSection, HeartDot } from '@/components/yoroi/v2/pesee/CompositionSection';
@@ -51,6 +52,7 @@ export default function Pesee() {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const router = useRouter();
+  const illus = useIllustrations();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const params = useLocalSearchParams<{ id?: string; date?: string; value?: string }>();
@@ -410,6 +412,23 @@ export default function Pesee() {
         </View>
 
         <DateChips value={date} onChange={pickDate} style={{ alignItems: 'center', marginTop: 18, paddingHorizontal: 16 }} />
+
+        {/* 5 décembre 2026 (Houari) : « Me peser » ouvre directement cet écran ; la pesée par photo lue par ton IA
+            restait cachée dans le bouton +. Elle revient ici, juste sous la date. */}
+        {!editId ? (
+          <Pressable
+            onPress={() => { selectionAsync().catch(() => {}); router.push('/balance-photo' as any); }}
+            accessibilityRole="button"
+            accessibilityLabel={`${traduire('Par photo')}, ${traduire('ton IA lit ta balance')}`}
+            style={({ pressed }) => ({ marginHorizontal: 22, marginTop: 16, minHeight: 56, borderRadius: 18, backgroundColor: c.indigoTint, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, opacity: pressed ? 0.85 : 1 })}
+          >
+            <Image source={illus.img('appareil_photo')} style={{ width: 36, height: 36 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Ink size={15} weight="extraBold" numberOfLines={1}>{traduire('Par photo')}</Ink>
+              <Ink size={12.5} weight="bold" color={c.textSecondary} numberOfLines={1}>{traduire('ton IA lit ta balance')}</Ink>
+            </View>
+          </Pressable>
+        ) : null}
 
         {pending ? (
           <View style={{ marginHorizontal: 22, marginTop: 18, padding: 14, borderRadius: 22, backgroundColor: c.indigoTint, gap: 12 }}>
