@@ -49,6 +49,7 @@ import { track } from '@/utils/telemetry';
 import { GLASS_L, loadHydration, saveHydrationAmount } from '@/lib/v2/accueil/hydration';
 import { Aujourdhui } from '@/components/yoroi/v2/dojo/Aujourdhui';
 import { DojoNouveau } from '@/components/yoroi/v2/dojo/DojoNouveau';
+import { CarteCommunaute } from '@/components/yoroi/v2/classements/CarteCommunaute';
 import { BoutonPause, FeuillePause } from '@/components/yoroi/v2/dojo/PauseSemaine';
 import { VisiteDojo, etatVisiteDojo, type CibleDojo, type Rect } from '@/components/yoroi/v2/dojo/VisiteDojo';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
@@ -443,6 +444,13 @@ export default function Dojo() {
         </Section>
         </Case>
 
+        {/* 5 decembre 2026 : classements et fil, bien visibles juste sous la scene */}
+        <Case>
+        <Section i={1}>
+          <CarteCommunaute onClassements={() => { tap(); go('/classements'); }} onFil={() => { tap(); go('/fil'); }} />
+        </Section>
+        </Case>
+
         {/* Vague 47 : aujourd'hui, ta serie de jours et ton coffre du jour (la raison de revenir chaque jour) */}
         {st?.serie && st.coffre && !(nouveauDojo && coffreFerme) ? (
           <Case>
@@ -678,7 +686,7 @@ export default function Dojo() {
               { label: traduire('Carte de combattant'), href: '/fighter-card' },
               { label: traduire('Partager tes séances et bilans'), href: '/share-hub' },
               // 5 decembre 2026 : classements entre amis (etape 1 Supabase), facultatifs, eteints par defaut
-              { label: traduire('Classements entre amis'), sub: traduire('Facultatif, éteint par défaut'), href: '/classements' },
+              { label: traduire('Classements et fil'), sub: traduire('Amis, classements publics, publications'), href: '/classements' },
             ]}
           />
         </Section>
