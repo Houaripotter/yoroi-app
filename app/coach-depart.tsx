@@ -71,6 +71,7 @@ import { DEBUTANT, OBJECTIFS_CHOIX } from '@/lib/v2/programmes/choix';
 import type { ObjectifChoix } from '@/lib/v2/programmes/choix';
 import { AUTRES_SPORTS, CLUB_SEMAINE, TEMPS_SEANCE, conseilDepart, ecrireDepart, lireDepart, objectifsAvecSport, propositionsDepart } from '@/lib/v2/programmes/depart';
 import { etapesConnues, lireProfilCoach } from '@/lib/v2/programmes/profilCoach';
+import { saveEspace } from '@/lib/v2/espace';
 import type { ProfilCoach } from '@/lib/v2/programmes/profilCoach';
 import { joursTexte } from '@/components/yoroi/v2/espace/JoursPicker';
 import type { AutreSport, ClubSemaine, Proposition, TempsSeance } from '@/lib/v2/programmes/depart';
@@ -227,6 +228,9 @@ export default function CoachDepart() {
       if (p.objectifs.includes('debuter')) setExperience((e) => e ?? 'jamais');
       if (p.jours.length) setJours((l) => (l.length ? l : p.jours));
       if (p.sport) setSport(p.sport);
+      // 5 décembre 2026 (« Complète ton profil » de l'accueil) : ton expérience et ton temps déjà donnés préremplissent
+      if (p.experience) { const ex = p.experience; setExperience((e) => e ?? ex); setNiveau((n) => n ?? niveauDuGuide(ex).niveau); }
+      if (p.temps) { setTemps(p.temps); setRepondu((l) => (l.includes('temps') ? l : [...l, 'temps'])); }
     });
     void Promise.all([a, m, pc]).finally(() => setCharge(true));
   }, []);
@@ -455,6 +459,8 @@ export default function CoachDepart() {
       const a = await demarrerProgramme(prog.id, joursEff, { choix: 'rien', minutes, ...details, ...(sansMarche ? { sansMarche: true } : {}) }, modules.filter((m) => possibles.some((x) => x.id === m)), planRes, { ...(chemin === 'quiz' ? { douleurs: regionsGuide } : {}), semaine: semaineRes, duree: dureeRes, ...(prog.id === 'camp-combat-8sem' && preparer && compet ? { camp: { date: compet.date, nom: compet.nom, ...(typeof compet.id === 'number' ? { competitionId: compet.id } : {}), ...(compet.poids_max && compet.poids_max < 900 ? { poidsMax: compet.poids_max } : {}) } } : {}) });
       if (!a) return;
       await ecrireDepart('fait');
+      // 5 décembre 2026 : ton expérience et ton temps sont gardés (espace), « Complète ton profil » ne les redemande pas
+      await saveEspace({ ...(experience ? { experience } : {}), ...(repondu.includes('temps') ? { tempsSeance: temps } : {}) }).catch(() => undefined);
       sortir('coach');
     };
     if (actif && actif.id !== prog.id) {

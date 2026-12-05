@@ -104,6 +104,7 @@ import { CarteSante } from '@/components/yoroi/v2/accueil/CarteSante';
 import { CarteImportSante, useCarteImportSante } from '@/components/yoroi/v2/accueil/CarteImportSante';
 import { BANDEAU_PROGRESSION, ProgressionBas, ProgressionHaut , BandeProgression } from '@/components/yoroi/v2/accueil/ProgressionScene';
 import { CarteRepriseApp, useCarteRepriseApp } from '@/components/yoroi/v2/accueil/CarteRepriseApp';
+import { CompleterProfil, useCompleterProfil } from '@/components/yoroi/v2/profil/CompleterProfil';
 import { BlocMange } from '@/components/yoroi/v2/accueil/Mange';
 import { CarteCorpsAccueil, useCarteCorps } from '@/components/yoroi/v2/accueil/CartesCorps';
 import { useMange } from '@/lib/v2/nutrition/useMange';
@@ -163,6 +164,8 @@ export default function Accueil() {
   const importSante = useCarteImportSante(sante);
   // 4 décembre 2026 : « Tu viens de Hevy ou Strong ? » en haut pour les nouveaux (CarteRepriseApp.tsx)
   const repriseApp = useCarteRepriseApp();
+  // 5 décembre 2026 : « Complète ton profil en 30 secondes », ce qui manque au coach (une carte à la fois)
+  const completerProfil = useCompleterProfil();
   // vague 44 : la scene suit legerement le defilement, sur le fil d'animation (aucun re-rendu)
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const scrollY = useScrollOffset(scrollRef);
@@ -607,7 +610,7 @@ export default function Accueil() {
           {/* 5 décembre 2026 : une compétition dans 6 semaines ou moins monte ici, avec ta coupe de poids */}
           {competitionProche ? <TuileCompetition c={data.competition} /> : null}
 
-          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : <CarteCorpsAccueil controle={carteCorps} />}
+          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : completerProfil.visible ? <CompleterProfil controle={completerProfil} /> : <CarteCorpsAccueil controle={carteCorps} />}
 
           <BackupNotice />
 

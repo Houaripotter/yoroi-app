@@ -120,6 +120,14 @@ export type Espace = {
    *  Choisir un personnage ne touche alors jamais ta scene. Faux : la scene par defaut d'un personnage, jamais choisie.
    *  Absent : voir sceneJamaisChoisie. */
   sceneChoisie?: boolean;
+  /** 5 decembre 2026, « Complète ton profil » (lib/v2/profil/manques.ts) : ce que le coach doit savoir.
+   *  Ton experience d'entrainement, avec les memes reponses que le Guide du coach (lib/v2/programmes/guide.ts). Absent : jamais demande. */
+  experience?: 'jamais' | 'longtemps' | 'videos' | 'regulier';
+  /** 5 decembre 2026 : ton temps par seance en minutes (75 : plus d'une heure), comme le depart du coach. Absent : jamais demande. */
+  tempsSeance?: 30 | 45 | 60 | 75;
+  /** 5 decembre 2026 : objectifs du coach qui n'ont pas de place dans `objectifs` (ids de lib/v2/programmes/choix.ts,
+   *  aujourd'hui 'force'). Le coach les ajoute a tes objectifs (lib/v2/programmes/profilCoach.ts). */
+  objectifsCoach?: string[];
 };
 
 /**

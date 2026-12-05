@@ -11,7 +11,8 @@
  */
 import { getSportCategory } from '@/lib/sports';
 import type { ObjectifChoix } from './choix';
-import type { AutreSport } from './depart';
+import type { AutreSport, TempsSeance } from './depart';
+import type { Experience } from './guide';
 
 /** Objectifs de l'onboarding (lib/v2/onboarding/objectifs.ts) */
 export type ObjectifOnboarding = 'lose' | 'gain' | 'combat' | 'maintain';
@@ -22,6 +23,10 @@ export type ProfilCoach = {
   jours: number[];
   /** null : aucun sport connu, la question reste */
   sport: AutreSport | null;
+  /** 5 décembre 2026 (« Complète ton profil ») : ton expérience, comme au Guide. Absente : jamais répondue */
+  experience?: Experience;
+  /** 5 décembre 2026 : ton temps par séance. Absent : jamais répondu */
+  temps?: TempsSeance;
 };
 
 export const PROFIL_VIDE: ProfilCoach = { objectifs: [], jours: [], sport: null };
@@ -74,9 +79,22 @@ export function joursDuProfil(jours: readonly unknown[] | null | undefined): num
   return [...out].sort((a, b) => a - b);
 }
 
-export function profilCoachDe(e: { objectifs?: readonly string[] | null; sportsFavoris?: readonly string[] | null; joursSemaine?: readonly unknown[] | null } | null | undefined): ProfilCoach {
+const EXPERIENCES_CONNUES: readonly string[] = ['jamais', 'longtemps', 'videos', 'regulier'];
+const TEMPS_CONNUS: readonly number[] = [30, 45, 60, 75];
+/** 5 décembre 2026 : les objectifs du coach rangés à part (« Gagner en force » de Complète ton profil) */
+const OBJECTIFS_COACH_A_PART: readonly ObjectifChoix[] = ['force'];
+
+export function profilCoachDe(e: { objectifs?: readonly string[] | null; sportsFavoris?: readonly string[] | null; joursSemaine?: readonly unknown[] | null; objectifsCoach?: readonly string[] | null; experience?: string | null; tempsSeance?: number | null } | null | undefined): ProfilCoach {
   if (!e) return PROFIL_VIDE;
-  return { objectifs: objectifsDuProfil(e.objectifs), jours: joursDuProfil(e.joursSemaine), sport: sportDuProfil(e.sportsFavoris) };
+  const objectifs = objectifsDuProfil(e.objectifs);
+  for (const o of e.objectifsCoach ?? []) {
+    const c = o as ObjectifChoix;
+    if (OBJECTIFS_COACH_A_PART.includes(c) && !objectifs.includes(c)) objectifs.push(c);
+  }
+  const p: ProfilCoach = { objectifs, jours: joursDuProfil(e.joursSemaine), sport: sportDuProfil(e.sportsFavoris) };
+  if (typeof e.experience === 'string' && EXPERIENCES_CONNUES.includes(e.experience)) p.experience = e.experience as Experience;
+  if (typeof e.tempsSeance === 'number' && TEMPS_CONNUS.includes(e.tempsSeance)) p.temps = e.tempsSeance as TempsSeance;
+  return p;
 }
 
 /** Les étapes du coach déjà répondues par l'onboarding, à sauter juste après lui */
