@@ -9,9 +9,11 @@
  * 3 novembre 2026 (Houari) : la carte « Bravo » et la carte repos s'ouvrent d'un appui n'importe où, vers la même
  * page que leur lien du bas (la séance faite, le programme). Le bouton et les liens gardent leur propre action.
  */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
 import { Image, Pressable, View } from 'react-native';
-import Animated, { FadeIn, ReduceMotion, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn, ReduceMotion, ZoomIn, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -39,6 +41,60 @@ function StickerFete({ nom, taille, angle = 0, delai = 0 }: { nom: NomSticker; t
   return (
     <Animated.View entering={ZoomIn.springify().damping(10).stiffness(160).delay(delai).reduceMotion(ReduceMotion.System)} style={{ transform: [{ rotate: `${angle}deg` }] }}>
       <Image source={illus.img(nom)} style={{ width: taille, height: taille }} resizeMode="contain" accessibilityIgnoresInvertColors />
+    </Animated.View>
+  );
+}
+
+// ============================================================
+// Le tampon « Semaine validée » (5 décembre 2026, Houari : « un gros sticker de validé pour marquer le coup »)
+// Un sceau à l'encre rouge qui tombe sur la carte quand toutes les séances de la semaine sont faites.
+// Il s'anime une fois au montage (pas au retour sur l'onglet), avec une vibration la première fois de la semaine.
+// ============================================================
+
+const TAMPON_SEMAINE = require('@/assets/avatars/app/fete/semaine_validee.webp');
+const CLE_TAMPON_VU = 'yoroi_tampon_semaine_vu';
+
+/** Le lundi de la semaine en cours, « 2026-11-30 » : une vibration par semaine bouclée, pas à chaque ouverture */
+function lundiCourant(): string {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Le tampon arrive grand et léger, puis s'écrase sur la carte comme un vrai coup de sceau */
+const coupDeTampon = () => {
+  'worklet';
+  return {
+    initialValues: { opacity: 0, transform: [{ scale: 2.6 }, { rotate: '-2deg' }] },
+    animations: {
+      opacity: withDelay(250, withTiming(1, { duration: 120 })),
+      transform: [
+        { scale: withDelay(250, withSpring(1, { damping: 11, stiffness: 260, mass: 0.8 })) },
+        { rotate: withDelay(250, withTiming('-14deg', { duration: 220 })) },
+      ],
+    },
+  };
+};
+
+function TamponSemaine({ taille }: { taille: number }) {
+  useEffect(() => {
+    let actif = true;
+    const lundi = lundiCourant();
+    AsyncStorage.getItem(CLE_TAMPON_VU).then((vu) => {
+      if (!actif || vu === lundi) return;
+      setTimeout(() => { notificationAsync(NotificationFeedbackType.Success).catch(() => {}); }, 330);
+      AsyncStorage.setItem(CLE_TAMPON_VU, lundi).catch(() => {});
+    }).catch(() => {});
+    return () => { actif = false; };
+  }, []);
+  return (
+    <Animated.View
+      pointerEvents="none"
+      entering={coupDeTampon}
+      style={{ position: 'absolute', top: -8, right: -4, width: taille, height: taille, transform: [{ rotate: '-14deg' }] }}
+    >
+      <Image source={TAMPON_SEMAINE} style={{ width: taille, height: taille }} resizeMode="contain" accessibilityIgnoresInvertColors />
     </Animated.View>
   );
 }
@@ -75,7 +131,7 @@ export function CarteProgramme({ titre, contenu, semaine, faits, prevus, onOpen,
     <Pressable
       onPress={() => { tap(); onOpen(); }}
       accessibilityRole="button"
-      accessibilityLabel={`${traduire('Ton programme')}, ${titre}, ${contenu}, ${progression}`}
+      accessibilityLabel={`${traduire('Ton programme')}, ${titre}, ${contenu}, ${progression}${fini ? `, ${traduire('Semaine bouclée')}` : ''}`}
       accessibilityHint={traduire('Ouvre ton programme')}
       style={({ pressed }) => [carte, { padding: 14, opacity: pressed ? 0.9 : 1 }]}
     >
@@ -83,7 +139,7 @@ export function CarteProgramme({ titre, contenu, semaine, faits, prevus, onOpen,
         <View style={{ width: 52, height: 52, borderRadius: 18, backgroundColor: bleu.fond, alignItems: 'center', justifyContent: 'center' }}>
           <Image source={illus.img('carnet')} style={{ width: 38, height: 38 }} resizeMode="contain" accessibilityIgnoresInvertColors />
         </View>
-        <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
+        <View style={{ flex: 1, minWidth: 0, gap: 1, paddingRight: fini ? 74 : 0 }}>
           <Ink size={11} weight="extraBold" color={bleu.texte} style={{ letterSpacing: 1.4 }}>{traduire('Ton programme').toLocaleUpperCase()}</Ink>
           <Ink size={19} weight="black" tight numberOfLines={2}>{sansTiret(titre)}</Ink>
           <Ink size={12.5} weight="bold" color={c.textSecondary} numberOfLines={2}>{sansTiret([contenu, semaine].filter(Boolean).join(', '))}</Ink>
@@ -97,6 +153,7 @@ export function CarteProgramme({ titre, contenu, semaine, faits, prevus, onOpen,
         </View>
         <Ink size={12.5} weight="extraBold" color={fini ? menthe.texte : c.textSecondary}>{progression}</Ink>
       </View>
+      {fini ? <TamponSemaine taille={92} /> : null}
       {onProchaines ? (
         <Pressable
           onPress={() => { tap(); onProchaines(); }}
