@@ -34,9 +34,10 @@ const ONGLETS: Record<string, { label: string; sticker: NomSticker }> = {
   index: { label: 'Accueil', sticker: 'torii' },
   seances: { label: 'Séances', sticker: 'musculation' },
   progres: { label: 'Progrès', sticker: 'bilan' },
+  amis: { label: 'Amis', sticker: 'groupe' },
   dojo: { label: 'Dojo', sticker: 'kabuto' },
 };
-const ORDRE = ['index', 'seances', 'progres', 'dojo'];
+const ORDRE = ['index', 'seances', 'progres', 'amis', 'dojo'];
 
 type Props = BottomTabBarProps & { onPressAdd: () => void };
 

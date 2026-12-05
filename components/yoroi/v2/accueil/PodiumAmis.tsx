@@ -98,7 +98,7 @@ export function PodiumAmis() {
     <Pressable
       onPress={() => {
         tapLeger();
-        router.push('/classements' as never);
+        router.push('/(tabs)/amis' as never);
       }}
       accessibilityRole="button"
       accessibilityLabel={[traduire('Tes amis cette semaine'), ...top.map((e) => `${e.rang}, ${e.moi ? traduire('toi') : e.pseudo}`), t ? `${titre} ${t.phrase}` : ''].join('. ')}

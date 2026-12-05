@@ -70,6 +70,7 @@ const EXCEPTIONS: Record<string, string> = {
   '(tabs)/progres.tsx': 'onglet principal',
   '(tabs)/dojo.tsx': 'onglet principal',
   '(tabs)/seances.tsx': 'onglet principal',
+  '(tabs)/amis.tsx': 'onglet principal',
   'index.tsx': 'aiguillage au lancement',
   'onboarding.tsx': 'premier lancement, retour par etape',
   'onboarding-tour.tsx': 'lance la visite guidee',

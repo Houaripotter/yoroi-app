@@ -150,16 +150,17 @@ describe('1. Navigation - Structure des routes', () => {
     });
   });
 
-  describe('1.3 Tab layout - 4 onglets et le bouton +', () => {
+  describe('1.3 Tab layout - 5 onglets et le bouton +', () => {
     const tabLayout = readFile(path.join(APP_DIR, '(tabs)', '_layout.tsx'));
     const tabBar = readFile(path.join(COMPONENTS_DIR, 'yoroi', 'v2', 'InkTabBar.tsx'));
 
-    test('définit 4 onglets (index, seances, progres, dojo)', () => {
+    test('définit 5 onglets (index, seances, progres, amis, dojo)', () => {
       expect(tabLayout).toContain('name="index"');
       expect(tabLayout).toContain('name="seances"');
       expect(tabLayout).toContain('name="progres"');
+      expect(tabLayout).toContain('name="amis"');
       expect(tabLayout).toContain('name="dojo"');
-      expect((tabLayout.match(/<Tabs\.Screen\b/g) || []).length).toBe(4);
+      expect((tabLayout.match(/<Tabs\.Screen\b/g) || []).length).toBe(5);
     });
 
     test('les titres des onglets sont en français', () => {
@@ -167,6 +168,7 @@ describe('1. Navigation - Structure des routes', () => {
       expect(tabBar).toMatch(/label: (traduire\()?'Accueil'/);
       expect(tabBar).toMatch(/label: (traduire\()?'Séances'/);
       expect(tabBar).toMatch(/label: (traduire\()?'Progrès'/);
+      expect(tabBar).toMatch(/label: (traduire\()?'Amis'/);
       expect(tabBar).toMatch(/label: (traduire\()?'Dojo'/);
     });
 

@@ -447,7 +447,7 @@ export default function Dojo() {
         {/* 5 decembre 2026 : classements et fil, bien visibles juste sous la scene */}
         <Case>
         <Section i={1}>
-          <CarteCommunaute onClassements={() => { tap(); go('/classements'); }} onFil={() => { tap(); go('/fil'); }} />
+          <CarteCommunaute onClassements={() => { tap(); go('/(tabs)/amis'); }} onFil={() => { tap(); go('/fil'); }} />
         </Section>
         </Case>
 

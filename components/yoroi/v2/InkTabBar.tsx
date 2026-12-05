@@ -44,13 +44,15 @@ const ICONS: Record<string, { label: string; d: string[]; join?: boolean; sticke
   index: { label: traduire('Accueil'), d: ['M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], join: true, sticker: 'torii' },
   seances: { label: traduire('Séances'), d: ['M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11'], sticker: 'musculation' },
   progres: { label: traduire('Progrès'), d: ['M3 17l5-5 4 3 8-8', 'M15 7h5v5'], join: true, sticker: 'bilan' },
+  // 6 décembre 2026 : l'onglet Amis (classements et fil), deux silhouettes au trait
+  amis: { label: traduire('Amis'), d: ['M12.2 8a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0', 'M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5', 'M19.1 9a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0', 'M16 14c2.5 0 4.2 1.5 4.6 4.5'], join: true, sticker: 'groupe' },
   dojo: { label: traduire('Dojo'), d: ['M3 6h18M5 9.5h14M7 6v15M17 6v15'], sticker: 'kabuto' },
 };
 /** Un nom d'onglet long (plus de 9 lettres) s'ecrit un peu plus petit */
 export function libelleLong(l: string): boolean {
   return l.length > 9;
 }
-const ONGLETS = ['index', 'seances', 'progres', 'dojo'];
+const ONGLETS = ['index', 'seances', 'progres', 'amis', 'dojo'];
 
 /** Les bulles du + : sticker et nom (mots deja traduits) */
 const BULLES: Record<IdRaccourci, { sticker: NomSticker; nom: () => string; a11y: () => string }> = {
@@ -69,7 +71,7 @@ const DROITE_PILULE = 86;
 const MINI_HAUT = 52;
 const MINI_ICONE = 42;
 const MINI_ECART = 4;
-const MINI_LARGEUR = 4 * MINI_ICONE + 3 * MINI_ECART + 2 * 6 + 2;
+const MINI_LARGEUR = ONGLETS.length * MINI_ICONE + (ONGLETS.length - 1) * MINI_ECART + 2 * 6 + 2;
 const MINI_ESPACE = 10;
 const MINI_GROUPE = MINI_LARGEUR + MINI_ESPACE + MINI_HAUT;
 /** Appui long sur le + */

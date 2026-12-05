@@ -25,6 +25,7 @@ export default function TabsLayout() {
         <Tabs.Screen name="index" />
         <Tabs.Screen name="seances" />
         <Tabs.Screen name="progres" />
+        <Tabs.Screen name="amis" />
         <Tabs.Screen name="dojo" />
       </Tabs>
       {/* 24 octobre 2026 : ta seance en cours, visible depuis tous les onglets */}
