@@ -39,28 +39,41 @@ export function CarteReperes({ record, derniere, series = [], grand }: Props) {
   const c = theme.colors;
   if (!record && !derniere) return null;
   const quand = derniere ? quandDerniereFois(derniere.date) : '';
-  const tuile = (icone: 'trophy' | 'clock', titre: string, valeur: string, accent: boolean) => (
-    <View
-      accessible
-      accessibilityLabel={`${titre}, ${valeur}`}
-      style={{ flex: 1, minHeight: 64, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, gap: 4, backgroundColor: accent ? c.accent : c.accentTint }}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-        <IconSeances name={icone} size={14} color={accent ? c.onAccent : c.accentText} />
-        <Ink size={11} weight="black" color={accent ? c.onAccent : c.accentText} style={{ letterSpacing: 0.5 }} numberOfLines={1}>
-          {titre.toLocaleUpperCase()}
+  // 6 décembre 2026 (Houari : « texte coupé avec des petits points, et un peu de couleur sur le chiffre ») :
+  // titre court sur une ligne, le chiffre en gros et en couleur (or pour le record, bleu pour la dernière fois),
+  // la date en petit dessous.
+  const or = theme.isDark ? { fond: '#3A2F12', texte: '#F2C94C' } : { fond: '#FFF4D6', texte: '#A86B00' };
+  const tuile = (icone: 'trophy' | 'clock', titre: string, valeur: string, sous: string | null, teinte: 'or' | 'bleu', neuf = false) => {
+    const fond = neuf ? c.accent : teinte === 'or' ? or.fond : c.accentTint;
+    const encre = neuf ? c.onAccent : teinte === 'or' ? or.texte : c.accentText;
+    return (
+      <View
+        accessible
+        accessibilityLabel={`${titre}, ${valeur}${sous ? `, ${sous}` : ''}`}
+        style={{ flex: 1, minHeight: 64, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 10, gap: 2, backgroundColor: fond }}
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+          <IconSeances name={icone} size={14} color={encre} />
+          <Ink size={11} weight="black" color={encre} style={{ letterSpacing: 0.5, flexShrink: 1 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+            {titre.toLocaleUpperCase()}
+          </Ink>
+        </View>
+        <Ink size={grand ? 26 : 24} weight="black" tight color={encre} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+          {valeur}
         </Ink>
+        {sous ? (
+          <Ink size={12} weight="bold" color={neuf ? c.onAccent : c.textSecondary} numberOfLines={1}>
+            {sous}
+          </Ink>
+        ) : null}
       </View>
-      <Ink size={grand ? 20 : 18} weight="black" tight color={accent ? c.onAccent : c.ink} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-        {valeur}
-      </Ink>
-    </View>
-  );
+    );
+  };
   return (
     <View style={[carteBlanche(c.surface, c.divider), { marginHorizontal: 4, padding: 12, gap: 10 }]}>
       <View style={{ flexDirection: 'row', gap: 8 }}>
-        {record ? tuile('trophy', record.neuf ? traduire('Nouveau record') : traduire('Ton record'), record.valeur, record.neuf) : null}
-        {derniere ? tuile('clock', quand ? traduire('Dernière fois, {0}', quand.charAt(0).toLocaleLowerCase() + quand.slice(1)) : traduire('Dernière fois'), derniere.max, false) : null}
+        {record ? tuile('trophy', record.neuf ? traduire('Nouveau record') : traduire('Ton record'), record.valeur, null, 'or', record.neuf) : null}
+        {derniere ? tuile('clock', traduire('Dernière fois'), derniere.max, quand || null, 'bleu') : null}
       </View>
       {series.length > 1 ? (
         <View style={{ gap: 6 }}>

@@ -119,6 +119,7 @@ import { chargerMinuteurRepos, enregistrerMinuteurRepos, reposApresSerie } from 
 import { objectifExo, seriesVisees, texteReps, texteSerie } from '@/lib/v2/seances/objectifExo';
 import { chargerReglages, enregistrerCran, typeReglage, CRAN_MAX } from '@/lib/v2/seances/reglagesMachine';
 import { chargerPasPile, enregistrerPasPile, pasDe, surLaPile, PAS_PILE, type PasPile } from '@/lib/v2/seances/pasPile';
+import { chargerPetitsPas, enregistrerPetitPas, lirePetitPas, petitPasDe, PETIT_PAS_DEFAUT, type PetitsPas } from '@/lib/v2/seances/petitPas';
 import { cranAvant, indexReperes, libelleCharge, recordBattu, recordPlaquesBattuEnSeance, reperesDe, serieDerniereFois } from '@/lib/v2/seances/reperesExo';
 import { avecChoix, chargerUnites, enregistrerUnite, modeOuverture, type UnitesCharge } from '@/lib/v2/seances/plaques';
 import { exerciceEnPlaques, kgDePlaques, libelleKgParPlaque, libellePlaques, libelleSeriePlaques, motPlaques, plaquesDe, recordPlaquesBattu, serieEnMode, KG_PAR_PLAQUE_MAX, PLAQUES_MAX, type ModePlaques } from '@/lib/v2/seances/plaquesSerie';
@@ -677,7 +678,11 @@ export default function SeanceMuscu() {
   const [pasPileOuvert, setPasPileOuvert] = useState(false);
   useEffect(() => {
     chargerPasPile().then(setPasPile, () => {});
+    chargerPetitsPas().then(setPetitsPas, () => {});
   }, []);
+  // 6 décembre 2026 (Houari) : le petit pas des kilos s'écrit directement sous les boutons (0,2, 1...), sans fenêtre
+  const [petitsPas, setPetitsPas] = useState<PetitsPas>({});
+  const [saisiePas, setSaisiePas] = useState<string | null>(null);
   const [reglageOuvert, setReglageOuvert] = useState<string[]>([]);
   useEffect(() => {
     chargerReglages().then(setCransAvant, () => {});
@@ -1565,7 +1570,7 @@ export default function SeanceMuscu() {
     const dernieres = seancesDeLExo(toutesSeances, coachNom, 4);
     const progObjectif = (coachProgramme ? programmeParId(coachProgramme)?.objectif : null) ?? ctxRepos?.programme ?? null;
     const objectif = objectifCoach({ objectifs: objectifsDuProfil(ctxRepos?.onboarding ?? []), programme: progObjectif });
-    const base = { nom: coachNom, dernieres, unite, pasPile: unite === 'lb' ? null : pasDe(pasPile, coachNom), objectif };
+    const base = { nom: coachNom, dernieres, unite, pasPile: unite === 'lb' ? null : petitPasDe(petitsPas, coachNom), objectif };
     if (coachCible) {
       if (coachCible.secondes) return null;
       const raison = coachCible.raison === 'allegee' ? 'legere' : coachCible.raison ?? 'premiere';
@@ -1575,7 +1580,7 @@ export default function SeanceMuscu() {
     const fourchette = ctxRepos ? repsConseillees(coachNom, coachMuscle, objectifRepos({ programme: ctxRepos.programme, onboarding: ctxRepos.onboarding })) : null;
     const conseil = conseilExo({ ...base, fourchette });
     return conseil ? { conseil, dernieres, haut: fourchette?.max ?? null } : null;
-  }, [coachNom, coachCible, coachMuscle, coachProgramme, toutesSeances, ctxRepos, unite, pasPile]);
+  }, [coachNom, coachCible, coachMuscle, coachProgramme, toutesSeances, ctxRepos, unite, petitsPas]);
   const coachExo = coachInfo?.conseil ?? null;
   // 5 décembre 2026 (assistant) : « Pourquoi ? » sous la ligne du coach, la raison sur tes vrais chiffres (pourquoiCoach.ts)
   const [pourquoiCoach, setPourquoiCoach] = useState<RaisonCoach | null>(null);
@@ -2060,16 +2065,35 @@ export default function SeanceMuscu() {
                           <Stepper layout="stack" value={s.plaques ?? 0} step={1} saut={5} max={PLAQUES_MAX} unit={traduire('plaques')} size={38} button={50} hint={motPlaques(s.plaques ?? 0)} onChange={(v) => setValue(current.id, s.id, { plaques: v, weight: kgDePlaques(v, current.plaques?.kgParPlaque) })} />
                         ) : (
                           (() => {
-                            const pas = lb ? null : pasDe(pasPile, current.name);
+                            // 6 décembre 2026 : l'ancien choix de pile n'est plus proposé ; le petit pas écrit le remplace
+                            const pas: number | null = null;
+                            const fin = lb ? 1 : petitPasDe(petitsPas, current.name) ?? PETIT_PAS_DEFAUT;
                             // 1er décembre 2026 : au poids du corps, on ne montre pas « 0 kg » seul
                             const pdc = current.cible?.raison === 'poids_du_corps' || (seFaitAvec(current.name, 'corps') && !seFaitAvec(current.name, 'machine'));
                             return (
                               <>
-                                <Stepper layout="stack" hint={pdc ? (s.weight > 0 ? traduire('de lest en plus de ton poids') : traduire('Poids du corps, ajoute du lest si tu veux')) : undefined} value={saisieDepuisKg(s.weight, unite)} step={pas ?? (lb ? 2 : 1)} fine={pas ? undefined : lb ? 1 : 0.5} saut={pas ? pas * 4 : lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: pas ? surLaPile(kgDepuisSaisie(v, unite), pas) : kgDepuisSaisie(v, unite) })} />
+                                <Stepper layout="stack" hint={pdc ? (s.weight > 0 ? traduire('de lest en plus de ton poids') : traduire('Poids du corps, ajoute du lest si tu veux')) : undefined} value={saisieDepuisKg(s.weight, unite)} step={pas ?? (lb ? 2 : Math.max(1, fin))} fine={pas ? undefined : fin} saut={pas ? pas * 4 : lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: pas ? surLaPile(kgDepuisSaisie(v, unite), pas) : kgDepuisSaisie(v, unite) })} />
                                 {!lb ? (
-                                  <Pressable onPress={() => setPasPileOuvert(true)} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'center', minHeight: 32, justifyContent: 'center', marginTop: 4 }}>
-                                    <Ink size={12} weight="extraBold" color={c.accentText}>{pas === 2.25 || pas === 4.5 ? traduire('Pile en livres, touche pour changer') : pas ? traduire('Pile de {0} en {0} kg', fmtNum(pas)) : traduire('Ta machine a d’autres chiffres ?')}</Ink>
-                                  </Pressable>
+                                  <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 6 }}>
+                                    <Ink size={12} weight="bold" color={c.textMuted}>{traduire('Petit pas')}</Ink>
+                                    <TextInput
+                                      value={saisiePas ?? fmtNum(fin)}
+                                      onFocus={() => setSaisiePas(fmtNum(fin))}
+                                      onChangeText={setSaisiePas}
+                                      onEndEditing={() => {
+                                        const v = saisiePas === null ? null : lirePetitPas(saisiePas);
+                                        setSaisiePas(null);
+                                        if (v !== null) void enregistrerPetitPas(current.name, v).then(setPetitsPas);
+                                      }}
+                                      keyboardType="decimal-pad"
+                                      returnKeyType="done"
+                                      selectTextOnFocus
+                                      maxLength={5}
+                                      accessibilityLabel={traduire('Petit pas des kilos, par exemple 0,5 ou 1')}
+                                      style={{ minWidth: 52, height: 34, borderRadius: 10, paddingHorizontal: 8, textAlign: 'center', fontSize: 15, fontWeight: '800', color: c.accentText, backgroundColor: c.accentTint }}
+                                    />
+                                    <Ink size={12} weight="bold" color={c.textMuted}>{traduire('kg')}</Ink>
+                                  </View>
                                 ) : null}
                               </>
                             );
