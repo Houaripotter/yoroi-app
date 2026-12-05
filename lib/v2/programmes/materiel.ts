@@ -237,12 +237,9 @@ const FICHES: Record<string, Fiche> = {
   'Wrist Roller': { besoin: [['accessoires']], remplacants: ['Extension Poignets'] },
   // CHAÎNE POSTÉRIEURE
   'Kettlebell Swings': { besoin: [['kettlebell']], remplacants: ['Romanian Deadlift (Haltères)', 'Hip Thrust (Poids Corps)'] },
-  // 5 décembre 2026 (reprise Hevy d'un collègue de Houari) : haut du corps remplacé par le haut, bas par le bas
-  'Soulevé de Terre Roumain (Smith)': { besoin: [['machines']], remplacants: ['Deadlift Roumain', 'Romanian Deadlift (Haltères)', 'Glute Bridge'] },
-  'Développé Décliné (Machine)': { besoin: [['machines']], remplacants: ['Développé Décliné (Haltères)', 'Développé Décliné (Barre)', 'Dips (Focus Pectoraux)', 'Pompes (Poids du corps)'] },
-  'Tractions Scapulaires': { besoin: [['traction']], remplacants: ['Straight Arm Pulldown', 'Band Pull Apart'] },
-  'Tirage Vertical (Machine Convergente)': { besoin: [['machines']], remplacants: ['Tirage Poitrine (Lat Pulldown)', 'Tractions (Pronation)', 'Inverted Row'] },
-  'Box Jump Latéral': { besoin: RIEN, remplacants: [] },
+  // 5 décembre 2026 : les exercices ajoutés depuis Hevy n'ont pas encore de fiche ici. Une fiche demande sa fiche
+  // technique (fiches.ts, __tests__/unit/fiches.test.ts) ; en attendant, Changer d'exercice les remplace par muscles
+  // (lib/v2/seances/changerExo.ts, equivalents), jamais le haut du corps pour le bas.
 };
 
 export const nomsAvecFiche = (): string[] => Object.keys(FICHES);
