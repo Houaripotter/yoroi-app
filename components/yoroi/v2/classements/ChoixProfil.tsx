@@ -1,11 +1,14 @@
 /**
  * Classements entre amis : le choix du pseudo et de l'avatar (un sticker de l'app, ou depuis le 6 décembre 2026 ta
  * photo, que seuls tes amis voient : lib/v2/social/photoProfil.ts).
+ * 6 décembre 2026, soir (compte commun INRO + YOROI) : ton pseudo d'INRO est proposé d'office, et « Ma photo INRO »
+ * reprend ta photo d'INRO. Le pseudo reste le même dans les deux apps (déclencheurs du serveur commun).
  */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { launchImageLibraryAsync, requestMediaLibraryPermissionsAsync, UIImagePickerPreferredAssetRepresentationMode } from 'expo-image-picker';
-import { envoyerPhotoProfil, estClePhoto, preparerPhotoProfil, retirerPhotoProfil } from '@/lib/v2/social/photoProfil';
+import { clePhotoInro, envoyerPhotoProfil, estClePhoto, estClePhotoInro, lireProfilInro, preparerPhotoProfil, retirerPhotoProfil } from '@/lib/v2/social/photoProfil';
+import { idConnecte } from '@/lib/v2/social/supabase';
 import { logger } from '@/lib/security/logger';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -22,6 +25,37 @@ export function ChoixProfil({ actuel, onFini, onAnnuler, onPhoto }: { actuel: Mo
   const [avatar, setAvatar] = useState<AvatarCle | string>(estClePhoto(actuel?.avatar_key) ? (actuel!.avatar_key as string) : avatarConnu(actuel?.avatar_key));
   const [photoEnvoi, setPhotoEnvoi] = useState(false);
   const avecPhoto = estClePhoto(avatar);
+  // compte commun : ton profil INRO, s'il existe (pseudo proposé d'office, photo à reprendre en un appui)
+  const [inro, setInro] = useState<{ pseudo: string; photo: string | null; cle: string | null } | null>(null);
+  useEffect(() => {
+    let vivant = true;
+    void Promise.all([lireProfilInro(), idConnecte()]).then(([p, uid]) => {
+      if (!vivant || !p) return;
+      const cle = p.photo && uid ? clePhotoInro(uid) : null;
+      setInro({ ...p, cle });
+      if (!actuel) {
+        if (PSEUDO_VALIDE.test(p.pseudo.trim())) setPseudo((x) => x || p.pseudo.trim());
+        if (cle) setAvatar((x) => (estClePhoto(x) ? x : cle));
+      }
+    });
+    return () => {
+      vivant = false;
+    };
+  }, [actuel]);
+  const prendrePhotoInro = async () => {
+    if (!inro?.cle) return;
+    tapLeger();
+    setErreur(null);
+    setAvatar(inro.cle);
+    if (actuel && PSEUDO_VALIDE.test((pseudo || actuel.pseudo).trim())) {
+      try {
+        const p = await enregistrerProfil((pseudo || actuel.pseudo).trim(), inro.cle, true);
+        onPhoto?.(p);
+      } catch (e) {
+        setErreur(messageErreur(codeErreur(e)));
+      }
+    }
+  };
 
   // la photo est envoyée tout de suite ; elle ne compte dans ton profil qu'à « Enregistrer »
   const choisirPhoto = async () => {
@@ -54,8 +88,11 @@ export function ChoixProfil({ actuel, onFini, onAnnuler, onPhoto }: { actuel: Mo
   };
   const retirerPhoto = () => {
     tapLeger();
+    const etaitInro = estClePhotoInro(avatar);
     setAvatar('kabuto');
     setErreur(null);
+    // ta photo d'INRO reste dans INRO : seule ta photo YOROI est effacée du serveur
+    if (etaitInro) return;
     retirerPhotoProfil().catch((e) => {
       logger.warn('[profil] retrait de la photo', e);
       setErreur(traduire('Ta photo n’a pas pu être retirée du serveur. Réessaie quand tu as du réseau.'));
@@ -94,6 +131,11 @@ export function ChoixProfil({ actuel, onFini, onAnnuler, onPhoto }: { actuel: Mo
           <Pressable onPress={choisirPhoto} disabled={photoEnvoi} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 40, paddingHorizontal: 16, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.accentTint })}>
             <Ink size={13.5} weight="black" color={c.accent}>{photoEnvoi ? traduire('Envoi…') : avecPhoto ? traduire('Changer ma photo') : traduire('Mettre une photo')}</Ink>
           </Pressable>
+          {inro?.cle && !estClePhotoInro(avatar) ? (
+            <Pressable onPress={prendrePhotoInro} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 40, paddingHorizontal: 16, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.accentTint })}>
+              <Ink size={13.5} weight="black" color={c.accent}>{traduire('Ma photo INRO')}</Ink>
+            </Pressable>
+          ) : null}
           {avecPhoto ? (
             <Pressable onPress={retirerPhoto} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 40, paddingHorizontal: 16, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.divider })}>
               <Ink size={13.5} weight="extraBold" color={c.textSecondary}>{traduire('Retirer')}</Ink>

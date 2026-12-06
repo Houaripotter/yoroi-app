@@ -10,7 +10,33 @@ import { depuisBase64 } from '@/lib/v2/sauvegarde/chiffrementEnLigne';
 import { idConnecte, obtenirClient } from './supabase';
 
 const ESPACE = 'avatar_photos';
-const MOTIF = /^p_([0-9a-f]{32})(?:_(\d{1,5}))?$/;
+const MOTIF = /^[pi]_([0-9a-f]{32})(?:_(\d{1,5}))?$/;
+/** 6 décembre 2026 (compte commun) : « i_<ton id> » veut dire « ma photo d'INRO » (public.photo_inro) */
+const MOTIF_INRO = /^i_([0-9a-f]{32})$/;
+
+/** La clé « ma photo d'INRO » */
+export function clePhotoInro(uid: string): string {
+  return `i_${uid.replace(/-/g, '').toLowerCase()}`;
+}
+
+/** La clé désigne-t-elle la photo d'INRO ? */
+export function estClePhotoInro(cle: string | null | undefined): boolean {
+  return !!cle && MOTIF_INRO.test(cle);
+}
+
+/** Ton pseudo et ta photo d'INRO (compte commun), pour préremplir ton profil YOROI ; null sans profil INRO */
+export async function lireProfilInro(): Promise<{ pseudo: string; photo: string | null } | null> {
+  try {
+    const c = await obtenirClient();
+    if (!c) return null;
+    const { data, error } = await c.rpc('mon_profil_inro');
+    if (error || !data) return null;
+    const d = data as { pseudo?: string | null; photo?: string | null };
+    return d.pseudo ? { pseudo: d.pseudo, photo: d.photo ?? null } : null;
+  } catch {
+    return null;
+  }
+}
 
 export function estClePhoto(cle: string | null | undefined): boolean {
   return !!cle && MOTIF.test(cle);
@@ -40,8 +66,15 @@ export async function urlPhotoProfil(cle: string): Promise<string | null> {
   try {
     const c = await obtenirClient();
     if (!c) return null;
-    const { data, error } = await c.storage.from(ESPACE).createSignedUrl(`${id}/avatar.jpg`, 3600);
-    const url = error ? null : data?.signedUrl ?? null;
+    let url: string | null;
+    if (estClePhotoInro(cle)) {
+      // ta photo d'INRO, donnée seulement à qui a le droit de te voir
+      const { data, error } = await c.rpc('photo_inro', { p_id: id });
+      url = error || typeof data !== 'string' ? null : data;
+    } else {
+      const { data, error } = await c.storage.from(ESPACE).createSignedUrl(`${id}/avatar.jpg`, 3600);
+      url = error ? null : data?.signedUrl ?? null;
+    }
     // un refus est retenu 10 minutes, une adresse 50 minutes
     cache.set(cle, { url, fin: Date.now() + (url ? 50 : 10) * 60000 });
     return url;
