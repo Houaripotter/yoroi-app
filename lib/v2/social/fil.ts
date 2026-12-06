@@ -16,6 +16,8 @@ import { logger } from '@/lib/security/logger';
 import { depuisBase64 } from '@/lib/v2/sauvegarde/chiffrementEnLigne';
 import { codeErreur } from './compte';
 import { idConnecte, obtenirClient } from './supabase';
+import { getSportName } from '@/lib/sports';
+import { traduire } from '@/lib/i18n/tr';
 
 /** Émis quand une publication, un j'aime, un commentaire ou un abonnement change */
 export const FIL_CHANGED_EVENT = 'YOROI_FIL_CHANGED';
@@ -203,6 +205,57 @@ export async function publier(p: { texte?: string; resume?: ResumePublication | 
   }
   changer();
   return id;
+}
+
+/**
+ * 6 décembre 2026, soir (compte commun INRO + YOROI, Houari : « deux fils séparés, mais je choisis ce qui passe »).
+ * Partage aussi la publication dans le fil d'INRO (table publications d'INRO, type « sport »), visible par tes
+ * amis INRO. La photo est recopiée dans l'espace « fil » d'INRO, dans ton dossier. N'est proposé qu'avec un profil
+ * INRO (lireProfilInro). Une erreur ici ne défait jamais la publication YOROI : elle est seulement notée.
+ */
+export async function partagerDansInro(p: { texte?: string; resume?: ResumePublication | null; photoUri?: string | null }): Promise<boolean> {
+  try {
+    const c = await client();
+    const uid = await idConnecte();
+    if (!uid) return false;
+    const texte = (p.texte ?? '').trim();
+    const r = p.resume ?? null;
+    const sport = r?.sport ? getSportName(r.sport) : '';
+    const titre = (sport ? traduire('Séance de {0}', sport) : texte.split('\n')[0] || traduire('Séance du jour')).slice(0, 80);
+    const morceaux: string[] = [];
+    if (r?.minutes) morceaux.push(traduire('{0} min', r.minutes));
+    if (r?.exercices) morceaux.push(traduire('{0} exercices', r.exercices));
+    if (r?.tonnage_kg) morceaux.push(traduire('{0} kg soulevés', r.tonnage_kg.toLocaleString()));
+    if (r?.distance_km) morceaux.push(traduire('{0} km', r.distance_km));
+    let photo: string | null = null;
+    if (p.photoUri) {
+      const octets = depuisBase64(await FileSystem.readAsStringAsync(p.photoUri, { encoding: FileSystem.EncodingType.Base64 }));
+      const chemin = `${uid}/${Date.now()}.jpg`;
+      const envoi = await c.storage.from('fil').upload(chemin, octets, { contentType: 'image/jpeg', upsert: false });
+      if (!envoi.error) photo = chemin;
+      else logger.warn('[fil] photo vers INRO', envoi.error.message);
+    }
+    const { error } = await c.from('publications').insert({
+      auteur: uid,
+      type: 'sport',
+      sous_type: 'yoroi',
+      titre,
+      detail: morceaux.join(', ').slice(0, 140),
+      legende: sport ? texte.slice(0, 200) : texte.split('\n').slice(1).join(' ').slice(0, 200),
+      photo,
+      story: false,
+      expire_le: null,
+    });
+    if (error) {
+      if (photo) await c.storage.from('fil').remove([photo]).catch(() => {});
+      logger.warn('[fil] partage vers INRO', error.message);
+      return false;
+    }
+    return true;
+  } catch (e) {
+    logger.warn('[fil] partage vers INRO', e);
+    return false;
+  }
 }
 
 export async function supprimerPublication(p: Pick<Publication, 'id' | 'photo_path'>): Promise<void> {

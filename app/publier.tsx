@@ -24,10 +24,14 @@ import { getSportName } from '@/lib/sports';
 import { traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
-import { LONGUEUR_TEXTE, preparerPhoto, publier, resumeDeSeance } from '@/lib/v2/social/fil';
+import { LONGUEUR_TEXTE, partagerDansInro, preparerPhoto, publier, resumeDeSeance } from '@/lib/v2/social/fil';
+import { lireProfilInro } from '@/lib/v2/social/photoProfil';
 import type { ResumePublication } from '@/lib/v2/social/fil';
 
 const CLE_BROUILLON = 'yoroi.fil.brouillon';
+
+/** Le choix « Partager aussi dans INRO » revient la fois suivante */
+const CLE_AUSSI_INRO = 'yoroi.fil.aussiInro';
 
 export default function PublierScreen() {
   const router = useRouter();
@@ -43,6 +47,21 @@ export default function PublierScreen() {
   const [joindre, setJoindre] = useState(params.seance === '1');
   const [occupe, setOccupe] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
+  // 6 décembre 2026 (compte commun) : partager aussi dans le fil d'INRO, seulement si tu as un profil INRO
+  const [aInro, setAInro] = useState(false);
+  const [aussiInro, setAussiInro] = useState(false);
+  useEffect(() => {
+    let vivant = true;
+    void lireProfilInro().then((p) => vivant && setAInro(!!p));
+    AsyncStorage.getItem(CLE_AUSSI_INRO).then((v) => vivant && setAussiInro(v === '1')).catch(() => {});
+    return () => {
+      vivant = false;
+    };
+  }, []);
+  const changerAussiInro = (v: boolean) => {
+    setAussiInro(v);
+    AsyncStorage.setItem(CLE_AUSSI_INRO, v ? '1' : '0').catch(() => {});
+  };
 
   // 6 décembre 2026 (audit « casse ton app ») : le texte est gardé en brouillon. Sans réseau, ou si tu quittes,
   // tu le retrouves en revenant ; il s'efface une fois publié.
@@ -88,6 +107,7 @@ export default function PublierScreen() {
     setErreur(null);
     try {
       await publier({ texte, resume: joindre ? resume : null, photoUri: photo });
+      if (aInro && aussiInro) await partagerDansInro({ texte, resume: joindre ? resume : null, photoUri: photo });
       await AsyncStorage.removeItem(CLE_BROUILLON).catch(() => undefined);
       router.back();
       return true;
@@ -192,6 +212,18 @@ export default function PublierScreen() {
                 {traduire('La position GPS de la photo est retirée avant l’envoi.')}
               </Ink>
             </Carte>
+
+            {aInro ? (
+              <Carte style={{ gap: 10 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                  <View style={{ flex: 1 }}>
+                    <Ink size={15.5} weight="black">{traduire('Partager aussi dans INRO')}</Ink>
+                    <Ink size={12.5} weight="medium" color={c.textSecondary}>{traduire('Tes amis INRO la verront dans leur fil.')}</Ink>
+                  </View>
+                  <Switch value={aussiInro} onValueChange={changerAussiInro} accessibilityLabel={traduire('Partager aussi dans INRO')} />
+                </View>
+              </Carte>
+            ) : null}
 
             <Ink size={13} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 19 }}>
               {social.moi.private_account === false
