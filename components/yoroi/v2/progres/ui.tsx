@@ -279,25 +279,22 @@ export function LegendMark({ kind, color, label }: { kind: 'line' | 'dot' | 'squ
 
 /** Bouton d'enregistrement fixe en bas : couleur d'action indigo, petit tampon coche, retour haptique */
 export function StampButton({ label, onPress, disabled, dim }: { label: string; onPress: () => void; disabled?: boolean; dim?: boolean }) {
-  const { theme } = useYoroiTheme();
-  const c = theme.colors;
+  // 6 decembre 2026 : le bouton tampon prend le bouton principal partage (meme forme, meme retour que partout)
   return (
-    <Pressable
+    <BoutonPrincipal
+      label={label}
       onPress={onPress}
-      disabled={disabled}
-      accessibilityRole="button"
-      accessibilityState={{ disabled: !!disabled }}
-      style={({ pressed }) => ({ height: 60, borderRadius: 20, backgroundColor: pressed ? c.primaryPressed : c.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, opacity: dim ? 0.45 : 1 })}
-    >
-      <View style={{ width: 30, height: 30, borderRadius: 7, borderWidth: 2.5, borderColor: c.onPrimary, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-6deg' }] }}>
-        <Svg width={16} height={16} viewBox="0 0 24 24">
-          <Path d="M5 12.5l4.5 4.5L19 7.5" stroke={c.onPrimary} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      disabled={disabled || dim}
+      hauteur={60}
+      rayon={20}
+      tailleTexte={17}
+      lignes={1}
+      icone={(col) => (
+        <Svg width={18} height={18} viewBox="0 0 24 24">
+          <Path d="M5 12.5l4.5 4.5L19 7.5" stroke={col} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
         </Svg>
-      </View>
-      <Ink size={17} weight="extraBold" color={c.onPrimary}>
-        {label}
-      </Ink>
-    </Pressable>
+      )}
+    />
   );
 }
 

@@ -2,6 +2,7 @@
  * Composition du corps v2 : recopie ce qu'affiche ta balance a impedance.
  * Tout est pre-rempli avec ta derniere mesure, l'apercu se dessine en direct.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DeviceEventEmitter, KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -312,6 +313,7 @@ function BodyComposition() {
       track('composition_ajoutee');
       DeviceEventEmitter.emit(DATA_CHANGED_EVENT);
       notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      montrerToast(traduire('Composition enregistrée'));
       // 16 octobre : la page de bilan (graisse, muscle, eau...), ou retour direct si le bilan est coupe
       void apresMesure(router as never, { type: 'corps', date, origine: 'composition' });
     } catch (err) {
