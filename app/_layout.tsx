@@ -273,7 +273,17 @@ function RootLayoutContent() {
         .then(({ sauvegardeAutoSiBesoin }) => sauvegardeAutoSiBesoin())
         .catch(() => {});
     }, 20000);
-    return () => clearTimeout(t);
+    // 6 décembre 2026 : et après chaque changement, quand tu quittes l'app ou y reviens (au plus une fois par heure)
+    let arreter: (() => void) | null = null;
+    import('@/lib/v2/sauvegarde/autoEnLigne')
+      .then(({ demarrerSauvegardeAuto }) => {
+        arreter = demarrerSauvegardeAuto();
+      })
+      .catch(() => {});
+    return () => {
+      clearTimeout(t);
+      arreter?.();
+    };
   }, []);
 
   // Streak at risk : vérifie au lancement + à chaque foreground

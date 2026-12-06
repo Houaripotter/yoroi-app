@@ -645,6 +645,50 @@ export async function sauvegardeAutoSiBesoin(maintenant: number = Date.now()): P
   }
 }
 
+/**
+ * 6 décembre 2026 (Houari : « simple : ceux qui ont mis leur compte ont leur sauvegarde, automatiquement ») :
+ * en plus de la sauvegarde du jour au lancement, une sauvegarde part après un changement (séance, pesée, profil…),
+ * au plus une fois par heure, quand tu quittes l'app ou que tu y reviens. Comme les applis qui synchronisent toutes
+ * seules : rien à faire, rien ne s'affiche. lib/v2/sauvegarde/autoEnLigne.ts écoute les changements.
+ */
+export const CLE_DERNIER_CHANGEMENT = 'yoroi.sauvegardeEnLigne.dernierChangement';
+const ECART_APRES_CHANGEMENT_MS = 60 * 60 * 1000;
+
+/** Pur, testé : une sauvegarde après changement est-elle due ? */
+export function apresChangementDue(maintenant: number, derniere: string | null, dernierEchec: string | null, dernierChangement: string | null): boolean {
+  const ch = dernierChangement ? Date.parse(dernierChangement) : 0;
+  if (!ch) return false;
+  const ok = derniere ? Date.parse(derniere) : 0;
+  // rien de neuf depuis la dernière sauvegarde réussie
+  if (ok && ch <= ok) return false;
+  if (ok && maintenant - ok < ECART_APRES_CHANGEMENT_MS) return false;
+  const ko = dernierEchec ? Date.parse(dernierEchec) : 0;
+  if (ko && maintenant - ko < ECART_APRES_CHANGEMENT_MS) return false;
+  return true;
+}
+
+export async function noterChangement(maintenant: number = Date.now()): Promise<void> {
+  await AsyncStorage.setItem(CLE_DERNIER_CHANGEMENT, new Date(maintenant).toISOString()).catch(() => undefined);
+}
+
+export async function sauvegardeApresChangement(maintenant: number = Date.now()): Promise<'envoyee' | 'rien' | 'echec'> {
+  try {
+    if (!serveurConfigure() || !(await lireInterrupteurSauvegarde())) return 'rien';
+    if (!(await lireSecrets())) return 'rien';
+    const e = await lireEtatLocal();
+    const ch = await AsyncStorage.getItem(CLE_DERNIER_CHANGEMENT).catch(() => null);
+    if (!apresChangementDue(maintenant, e.derniere, e.dernierEchec, ch)) return 'rien';
+    const wifi = await enWifi();
+    if (wifi === false && !AUTO_SI_RESEAU_INCONNU) return 'rien';
+    // hors Wi Fi : seulement les données (petites), au plus 20 Mo de fichiers nouveaux
+    const r = await sauvegarderMaintenant('auto', wifi === true ? undefined : BUDGET_AUTO_SANS_WIFI);
+    return r.ok ? 'envoyee' : 'echec';
+  } catch (err) {
+    logger.warn('[sauvegarde en ligne] après changement', err);
+    return 'echec';
+  }
+}
+
 // ---------------------------------------------------------------------------------------------
 // Restauration
 // ---------------------------------------------------------------------------------------------

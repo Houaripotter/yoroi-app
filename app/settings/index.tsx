@@ -164,8 +164,25 @@ export default function Reglages() {
     if (backingUp) return;
     setBackingUp(true);
     try {
-      await exportDataToJSON();
-      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      // 6 décembre 2026 (Houari : « la sauvegarde doit être simple ») : plus de fenêtre de partage ici.
+      // Avec ton compte : la sauvegarde part dans ton compte. Sans compte : une copie sur le téléphone (et dans ton
+      // dossier cloud s'il est choisi), puis on te propose le compte. Exporter un fichier reste dans Données et sauvegardes.
+      const { lireInterrupteurSauvegarde } = await import('@/lib/v2/social/supabase');
+      if (await lireInterrupteurSauvegarde()) {
+        const { sauvegarderMaintenant } = await import('@/lib/v2/sauvegarde/enLigne');
+        const r = await sauvegarderMaintenant('bouton');
+        if (!r.ok) throw new Error(r.erreur);
+        notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+        showPopup(traduire('C’est sauvegardé'), traduire('Tout est dans ton compte. La prochaine se fera toute seule.'));
+      } else {
+        const ok = await exportDataToJSON({ silent: true });
+        if (!ok) throw new Error('export');
+        notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+        showPopup(traduire('Sauvegardé sur ton téléphone'), traduire('Pour ne jamais rien perdre, même en changeant de téléphone, connecte ton compte : la sauvegarde se fera toute seule.'), [
+          { text: traduire('Plus tard'), style: 'cancel' },
+          { text: traduire('Connecter mon compte'), style: 'primary', onPress: () => router.push('/settings/sauvegarde-en-ligne' as any) },
+        ]);
+      }
       reloadStatus();
     } catch (e) {
       logger.error('[Reglages] sauvegarde', e);
