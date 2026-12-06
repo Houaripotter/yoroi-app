@@ -63,6 +63,7 @@ import { computeWeekPlates } from '@/components/yoroi/v2/seances/WeekPlates';
 import { LastSessionBody } from '@/components/yoroi/v2/seances/LastSession';
 import type { LastSessionVM } from '@/components/yoroi/v2/seances/LastSession';
 import { WeekTiles } from '@/components/yoroi/v2/seances/WeekHero';
+import { CoachDuJour } from '@/components/yoroi/v2/seances/CoachDuJour';
 import { NextUp, findNextSlot } from '@/components/yoroi/v2/seances/NextUp';
 import { MesSeancesListe, resumeMesSeances, useMesSeances } from '@/components/yoroi/v2/seances/MesSeancesCarte';
 import { HistoryCard } from '@/components/yoroi/v2/seances/HistoryCard';
@@ -302,7 +303,7 @@ export default function Seances() {
         {!grand && !nouveau && !visite ? (
           <Segments
             items={[
-              { key: 'jour', label: traduire('Aujourd’hui') },
+              { key: 'jour', label: traduire('Coach') },
               { key: 'historique', label: traduire('Historique') },
               { key: 'idees', label: traduire('Idées') },
             ]}
@@ -387,6 +388,9 @@ export default function Seances() {
           <>
         {montrer('jour') ? (
         <>
+        {/* 6 décembre 2026 (maquettes 21A et 21B) : le coach du jour d'abord : ce qu'il te dit, ton plan ou ta récupération */}
+        <CoachDuJour trainings={trainings} />
+        <Petites texte={traduire('Ta séance en détail')} teinte="bleu" style={{ marginTop: 8, marginBottom: -4 }} />
         {/* 28 octobre 2026 (maquette A) : la seance du jour d'abord (programme du Coach, creneau prevu, ou le Coach) */}
         <Rangee actif={grand}>
         <Colonne actif={grand} largeur={col2}>
