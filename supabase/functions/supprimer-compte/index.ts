@@ -9,6 +9,7 @@
 //     Sans eux, la suppression se fait quand meme et la reponse le dit (apple: "non_configure") ;
 //  3. efface tous ses fichiers : sauvegardes, photos des sauvegardes, photos du fil social ;
 //  4. supprime le compte. Tout le reste part par cascade (profil, amis, stats, publications...).
+//     Serveur commun (6 decembre 2026) : si la personne a un compte INRO, seul YOROI est efface.
 //
 // La cle service_role est fournie par Supabase (SUPABASE_SERVICE_ROLE_KEY). Elle n'est JAMAIS dans l'app.
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -110,8 +111,17 @@ Deno.serve(async (req) => {
   const uid = u?.user?.id;
   if (eu || !uid) return reponse({ erreur: 'non_connecte' }, 401);
 
+  // 6 decembre 2026 : serveur commun INRO et YOROI. Si la personne a aussi un compte INRO (une ligne dans
+  // public.profiles), on efface seulement YOROI : le compte, la connexion Apple et INRO restent intacts.
+  const { data: inro } = await admin.from('profiles').select('id').eq('id', uid).maybeSingle();
+  const garderCompte = !!inro;
+
   const corps = (await req.json().catch(() => ({}))) as { apple_code?: string };
-  const apple = typeof corps.apple_code === 'string' && corps.apple_code.length > 10 ? await revoquerApple(corps.apple_code) : 'sans_code';
+  const apple = garderCompte
+    ? 'garde_pour_inro'
+    : typeof corps.apple_code === 'string' && corps.apple_code.length > 10
+      ? await revoquerApple(corps.apple_code)
+      : 'sans_code';
 
   for (const espace of ['sauvegardes', 'sauvegardes_photos', 'post_photos']) {
     try {
@@ -119,6 +129,17 @@ Deno.serve(async (req) => {
     } catch {
       // le declencheur sur auth.users met ce qui reste dans la file de purge
     }
+  }
+
+  if (garderCompte) {
+    // efface toutes les donnees YOROI ; le reste (fil, amis, classements) part par cascade depuis yoroi_profils
+    const utilisateur = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? clesServeur()[0] ?? '', {
+      auth: { persistSession: false },
+      global: { headers: { Authorization: `Bearer ${jeton}` } },
+    });
+    const { error: er } = await utilisateur.rpc('delete_my_account');
+    if (er) return reponse({ erreur: 'suppression', apple }, 500);
+    return reponse({ ok: true, apple, compte_inro_garde: true });
   }
 
   const { error: ed } = await admin.auth.admin.deleteUser(uid);

@@ -28,6 +28,7 @@ const CLE_PUBLIQUE = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
 /** Vrai si les deux variables sont là et ont une forme plausible (https, clé non vide) */
 export function serveurConfigure(): boolean {
+  if (serveurCommun()) return true;
   if (!URL_PROJET || !CLE_PUBLIQUE) return false;
   if (!/^https:\/\/[A-Za-z0-9.-]+(:\d+)?\/?$/.test(URL_PROJET)) return false;
   // garde fou : une clé service_role ne doit jamais être dans l'app
@@ -36,6 +37,13 @@ export function serveurConfigure(): boolean {
     return false;
   }
   return CLE_PUBLIQUE.length >= 20;
+}
+
+/** Vrai si le serveur commun (celui de Yoroi Chat et d'INRO) est branché */
+function serveurCommun(): boolean {
+  const url = process.env.EXPO_PUBLIC_YOROI_CHAT_URL ?? '';
+  const cle = process.env.EXPO_PUBLIC_YOROI_CHAT_KEY ?? '';
+  return /^https:\/\/.+/.test(url) && cle.length > 20 && !cleServiceRole(cle);
 }
 
 /** Détecte une clé secrète : nouvelle forme « sb_secret_ », ou ancien JWT dont le rôle est service_role */
@@ -130,6 +138,18 @@ let client: SupabaseClient | null = null;
 /** Crée le client une seule fois. N'est appelé que si l'interrupteur est allumé et le serveur configuré. */
 function creerClient(): SupabaseClient | null {
   if (client) return client;
+  // 6 décembre 2026 : compte commun INRO et YOROI. Quand Yoroi Chat est branché, le fil, les classements et la
+  // sauvegarde passent par le même serveur et la même session que la messagerie : un seul compte, une seule connexion.
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const chat = require('@/lib/messenger/client') as typeof import('@/lib/messenger/client');
+    if (chat.messagerieConfiguree) {
+      client = chat.sb();
+      return client;
+    }
+  } catch (e) {
+    logger.warn('[classements] serveur commun indisponible, ancien serveur utilisé', e);
+  }
   if (!serveurConfigure() || !URL_PROJET || !CLE_PUBLIQUE) return null;
   try {
     // chargement à la demande : rien n'est exécuté tant que les classements sont éteints

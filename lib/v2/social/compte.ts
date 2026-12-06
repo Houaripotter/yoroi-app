@@ -135,7 +135,7 @@ export async function lireMonProfil(): Promise<MonProfil | null> {
   const c = await client();
   const id = await idConnecte();
   if (!id) return null;
-  const { data, error } = await c.from('profiles').select('id, pseudo, avatar_key, share_weight_pct, share_weight, public_ranking, weight_class, weight_class_locked_until, private_account').eq('id', id).maybeSingle();
+  const { data, error } = await c.from('yoroi_profils').select('id, pseudo, avatar_key, share_weight_pct, share_weight, public_ranking, weight_class, weight_class_locked_until, private_account').eq('id', id).maybeSingle();
   if (error) throw new ErreurClassement(codeErreur(error));
   const p = (data as MonProfil | null) ?? null;
   if (p) await noterPartagePoids({ poids: !!p.share_weight_pct, kilos: !!p.share_weight });
@@ -192,7 +192,7 @@ export async function lireAmis(): Promise<Ami[]> {
   if (error) throw new ErreurClassement(codeErreur(error));
   const ids = [...new Set(((liens ?? []) as { requester: string; addressee: string }[]).map((l) => (l.requester === moi ? l.addressee : l.requester)))];
   if (ids.length === 0) return [];
-  const { data: profils, error: e2 } = await c.from('profiles').select('id, pseudo, avatar_key').in('id', ids);
+  const { data: profils, error: e2 } = await c.from('yoroi_profils').select('id, pseudo, avatar_key').in('id', ids);
   if (e2) throw new ErreurClassement(codeErreur(e2));
   return ((profils ?? []) as Ami[]).sort((a, b) => a.pseudo.localeCompare(b.pseudo));
 }
