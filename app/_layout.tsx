@@ -468,6 +468,13 @@ function RootLayoutContent() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+        {/* 6 décembre 2026 (règle 2 de la vidéo « app premium ») : le fondu reste entre les pages ; un écran de détail
+            glisse depuis la droite, pour sentir qu'on entre dans quelque chose et qu'on en ressort. */}
+        <Stack.Screen name="workout-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
+        <Stack.Screen name="pesee-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
+        <Stack.Screen name="readiness-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
+        <Stack.Screen name="sleep-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
+        <Stack.Screen name="publication/[id]" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
         <Stack.Screen name="ajouter" options={{ presentation: 'transparentModal', animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="pesee" options={{ presentation: 'modal', animation: 'default' }} />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
@@ -502,12 +509,12 @@ function RootLayoutContent() {
         <Stack.Screen name="injury-detail" options={{ presentation: 'modal', animation: 'slide_from_bottom', gestureEnabled: false }} />
         <Stack.Screen name="competitions" options={{ presentation: 'card' }} />
         <Stack.Screen name="add-competition" options={{ presentation: 'modal', animation: 'slide_from_bottom', gestureEnabled: false }} />
-        <Stack.Screen name="competition-detail" options={{ presentation: 'card' }} />
-        <Stack.Screen name="event-detail" options={{ presentation: 'card' }} />
+        <Stack.Screen name="competition-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
+        <Stack.Screen name="event-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
         <Stack.Screen name="creator-mode" options={{ presentation: 'card' }} />
         <Stack.Screen name="marketing-kit" options={{ presentation: 'card' }} />
         <Stack.Screen name="add-combat" options={{ presentation: 'modal', animation: 'slide_from_bottom', gestureEnabled: false }} />
-        <Stack.Screen name="combat-detail" options={{ presentation: 'card' }} />
+        <Stack.Screen name="combat-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
         <Stack.Screen name="palmares" options={{ presentation: 'card' }} />
         <Stack.Screen name="radar-performance" options={{ presentation: 'card' }} />
 
@@ -520,14 +527,14 @@ function RootLayoutContent() {
         <Stack.Screen name="avatar-selection" options={{ presentation: 'card' }} />
 
         {/* Écrans détails & suivi */}
-        <Stack.Screen name="activity-detail" options={{ presentation: 'card' }} />
+        <Stack.Screen name="activity-detail" options={{ animation: 'slide_from_right', animationDuration: 260, presentation: 'card' }} />
         <Stack.Screen name="activity-history" options={{ presentation: 'card' }} />
-        <Stack.Screen name="composition-detail" options={{ presentation: 'card' }} />
-        <Stack.Screen name="poids-detail" options={{ presentation: 'card' }} />
-        <Stack.Screen name="force-detail" options={{ presentation: 'card' }} />
+        <Stack.Screen name="composition-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
+        <Stack.Screen name="poids-detail" options={{ animation: 'slide_from_right', animationDuration: 260, presentation: 'card' }} />
+        <Stack.Screen name="force-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
         <Stack.Screen name="measurements" options={{ presentation: 'card' }} />
-        <Stack.Screen name="measurements-detail" options={{ presentation: 'card' }} />
-        <Stack.Screen name="performance-detail" options={{ presentation: 'card' }} />
+        <Stack.Screen name="measurements-detail" options={{ animation: 'slide_from_right', animationDuration: 260, presentation: 'card' }} />
+        <Stack.Screen name="performance-detail" options={{ animation: 'slide_from_right', animationDuration: 260, presentation: 'card' }} />
 
         <Stack.Screen name="health-metrics" options={{ presentation: 'card' }} />
         <Stack.Screen name="health-connect" options={{ presentation: 'card' }} />
