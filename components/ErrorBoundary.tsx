@@ -11,7 +11,9 @@ import { Glyph } from '@/components/yoroi/v2/ornements/Glyph';
 import { FondEpoque } from '@/components/yoroi/v2/fonds/FondEpoque';
 import { Pressable, ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
-import { RefreshCw, House } from 'lucide-react-native';
+import { RefreshCw, House, Mail } from 'lucide-react-native';
+import { logger } from '@/lib/security/logger';
+import { ecrireAuSupport } from '@/lib/v2/support/ecrireSupport';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { traduire } from '@/lib/i18n/tr';
@@ -68,6 +70,16 @@ function ErrorScreen({ error, onRetry, onHome }: { error: Error | null; onRetry:
             <House size={20} color={c.ink} strokeWidth={2.2} />
             <Ink size={16} weight="extraBold">{traduire("Retour à l’accueil")}</Ink>
           </Pressable>
+          {/* 6 décembre 2026 : signaler le problème en un appui, avec la version et le message d'erreur */}
+          <Pressable
+            onPress={() => void ecrireAuSupport(traduire('YOROI a rencontré un problème'), error?.message ?? null)}
+            accessibilityRole="button"
+            accessibilityLabel={traduire('Signaler le problème')}
+            style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+          >
+            <Mail size={18} color={c.textSecondary} strokeWidth={2.2} />
+            <Ink size={14.5} weight="extraBold" color={c.textSecondary}>{traduire('Signaler le problème')}</Ink>
+          </Pressable>
         </View>
       </View>
     </View>
@@ -85,7 +97,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('ErrorBoundary caught an error:', error, errorInfo);
+    logger.error('[ErrorBoundary] erreur attrapée', error, errorInfo?.componentStack);
   }
 
   resetError = () => {

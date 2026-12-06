@@ -78,6 +78,7 @@ import { playLevelUpSound } from '@/lib/soundManager';
 import { ChargementPetit } from '@/components/yoroi/v2/chargement/Chargement';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { traduire, traduirePluriel, LANG } from '@/lib/i18n/tr';
+import { ecrireAuSupport } from '@/lib/v2/support/ecrireSupport';
 import { sticker } from '@/components/yoroi/v2/stickers';
 import { Laurier } from '@/components/yoroi/v2/premium/Preuve';
 
@@ -473,10 +474,16 @@ export function Paywall({ source, origine, compteur, preview, recap, onFinish, o
     if (res.needsRestore) {
       appAlert(traduire('Achat validé, Premium pas encore actif'), res.error, [
         { text: traduire('Plus tard'), style: 'cancel' },
+        { text: traduire('Écrire au support'), onPress: () => void ecrireAuSupport(traduire('Achat validé, Premium pas encore actif'), res.error) },
         { text: traduire('Restaurer mes achats'), onPress: () => void doRestore() },
       ]);
     } else if (res.error) {
-      appAlert(traduire('Achat impossible'), res.error);
+      // 6 décembre 2026 : au pire moment, un bouton pour écrire à l'équipe (lib/v2/support/ecrireSupport.ts)
+      const erreurAchat = res.error;
+      appAlert(traduire('Achat impossible'), erreurAchat, [
+        { text: traduire('Fermer'), style: 'cancel' },
+        { text: traduire('Écrire au support'), onPress: () => void ecrireAuSupport(traduire('Achat impossible'), erreurAchat) },
+      ]);
     }
   };
 
