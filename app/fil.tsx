@@ -17,6 +17,7 @@ import type { SignalementOuvert } from '@/components/yoroi/v2/classements/Feuill
 import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
 import { PasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { traduire } from '@/lib/i18n/tr';
+import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
@@ -32,6 +33,8 @@ export default function FilScreen() {
   const [fin, setFin] = useState(false);
   const [tire, setTire] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
+  // 6 décembre 2026 : une erreur de lecture n'est pas un fil vide (pas de réseau le plus souvent)
+  const [horsLigne, setHorsLigne] = useState(false);
   const [signalement, setSignalement] = useState<SignalementOuvert>(null);
   const enCours = useRef(false);
 
@@ -41,9 +44,12 @@ export default function FilScreen() {
       setPubs(r);
       setFin(r.length < 20);
       setErreur(null);
+      setHorsLigne(false);
     } catch (e) {
       logger.warn('[fil] lecture', e);
-      setErreur(messageErreur(codeErreur(e)));
+      const code = codeErreur(e);
+      setHorsLigne(code !== 'non_connecte');
+      setErreur(code === 'non_connecte' ? messageErreur(code) : null);
       setPubs((p) => p ?? []);
     }
   }, []);
@@ -114,7 +120,9 @@ export default function FilScreen() {
           />
         )}
         ListEmptyComponent={
-          pubs ? (
+          pubs && horsLigne ? (
+            <CarteHorsLigne onReessayer={charger} />
+          ) : pubs ? (
             <Carte>
               <TeteCarte
                 sticker="partager"

@@ -25,6 +25,8 @@ import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualis
 import { traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
+import { codeErreur } from '@/lib/v2/social/compte';
+import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import type { Publication } from '@/lib/v2/social/fil';
 
 function BoutonRond({ icone, label, onPress }: { icone: React.ComponentProps<typeof MaterialCommunityIcons>['name']; label: string; onPress: () => void }) {
@@ -119,6 +121,8 @@ export default function AmisScreen() {
   const c = theme.colors;
   const { etat, recharger } = useDefi();
   const [pubs, setPubs] = useState<Publication[] | null>(null);
+  // 6 décembre 2026 : sans réseau, on le dit, au lieu d'afficher un fil vide
+  const [horsLigne, setHorsLigne] = useState(false);
   const [signalement, setSignalement] = useState<SignalementOuvert>(null);
   const defilement = useDefilementBarre();
   const pret = etat.etape === 'pret' || etat.etape === 'sans_ami';
@@ -127,8 +131,10 @@ export default function AmisScreen() {
     try {
       const r = await lireFil(null);
       setPubs(r.slice(0, 3));
+      setHorsLigne(false);
     } catch (e) {
       logger.warn('[amis] fil', e);
+      setHorsLigne(codeErreur(e) !== 'non_connecte');
       setPubs((p) => p ?? []);
     }
   }, []);
@@ -192,6 +198,8 @@ export default function AmisScreen() {
                   onRetiree={(id, auteur) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur)))}
                 />
               ))
+            ) : pubs && horsLigne ? (
+              <CarteHorsLigne onReessayer={chargerFil} />
             ) : pubs ? (
               <Carte>
                 <TeteCarte sticker="partager" teinte="bleu" titre={traduire('Le fil est encore vide')} texte={traduire('Publie ta prochaine séance : tes amis la verront ici.')} />
