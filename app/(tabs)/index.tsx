@@ -54,6 +54,8 @@ import { activiteAvecSeances } from '@/lib/v2/accueil/enPlus';
 import { useAccueil } from '@/lib/v2/accueil/useAccueil';
 import { localISO } from '@/lib/v2/accueil/hydration';
 import { Enter, P, Press } from '@/components/yoroi/v2/accueil/kit';
+import { OrganiserAccueil } from '@/components/yoroi/v2/accueil/OrganiserAccueil';
+import { cartesDeVoirPlus, useHautAccueil, type CarteHaut } from '@/lib/v2/accueil/hautAccueil';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useVisiteEnCours } from '@/components/yoroi/v2/tour/VisiteGuidee';
 import { paperA } from '@/components/yoroi/livePalette';
@@ -323,6 +325,8 @@ export default function Accueil() {
   const [voirPlus, setVoirPlus] = useState(false);
   const visite = useVisiteEnCours();
   const toutVoir = voirPlus || visite;
+  const { haut: hautAccueil } = useHautAccueil();
+  const [organiser, setOrganiser] = useState(false);
   // 5 décembre 2026 : « Mangé aujourd'hui » monte sous ton poids sur iPhone, il ne se répète pas dans Voir plus
   const tuilesSansProchaine = (b: BlocAccueil) => tuilesDuBloc(b).filter((t) => t.cle !== 'prochaine' && t.cle !== 'mange');
   const tuileProchaineHaut = blocs.flatMap(tuilesDuBloc).filter((t) => t.cle === 'prochaine');
@@ -553,6 +557,97 @@ export default function Accueil() {
     );
   }
 
+  // 6 décembre 2026 (Houari : « personnaliser et organiser mon accueil comme je veux ») : les cartes du haut, dans ton ordre
+  // (lib/v2/accueil/hautAccueil.ts) ; les autres derrière « Voir plus »
+  const cartesAccueil: Record<CarteHaut, React.ReactNode> = {
+    journee: (
+          <TaJournee series={series} trainings={data.trainings} />
+    ),
+    podium: (
+      <>
+          {/* 5 décembre 2026 (maquette 8B) : le mini podium de tes amis, seulement si les classements sont activés */}
+          <PodiumAmis />
+      </>
+    ),
+    poids: (
+      <>
+          {/* Ton poids */}
+          <Enter i={0}>
+            <TourAnchor id="accueil.poids" rayon={28}>
+              <CartePoids series={series} targetWeight={data.targetWeight} startWeight={data.startWeight} rankIndex={rankIndex} onPage={setPagePoids} pesee={peseeCarte} avecDecor={!!saison} />
+              {/* 18 octobre 2026 v4 : decor de saison pose par dessus la carte (position absolue, aucun calcul touche) : citrouilles ou sapins entre le chiffre et l'anneau, toiles et araignees ou guirlande */}
+              {saison && series.length && pagePoids === 0 ? <DecorCarte saison={saison} largeur={largeurCarte} scrollY={scrollY} seuil={hautSceneCarte(insets.top) + hauteurSceneAccueil + 480} /> : null}
+            </TourAnchor>
+          </Enter>
+          {/* 5 décembre 2026 : ce que tu as mangé aujourd'hui (lu dans Santé), seulement s'il y a des repas */}
+          {blocs.includes('mange') && mange?.aujourdhui ? (
+            <Enter i={0}>
+              <BlocMange resume={mange} />
+            </Enter>
+          ) : null}
+      </>
+    ),
+    seance: (
+      <>
+          {/* 4 décembre 2026 : nouvel accueil : ta séance du jour, sous ton poids, avec « Commencer la séance » */}
+          {tuileProchaineHaut.length ? (
+            <Enter i={0}>
+              <GrilleAccueil tuiles={tuileProchaineHaut} />
+            </Enter>
+          ) : null}
+      </>
+    ),
+    motivation: (
+      <>
+          {/* 5 décembre 2026 (assistant du coach) : une phrase du moment, tirée de tes vrais chiffres, rien sinon */}
+          <MotivationAccueil trainings={data.trainings} goal={goal} poids={poidsMotivation} />
+      </>
+    ),
+    semaine: (
+      <>
+          {/* 27 octobre 2026 : Ta semaine, les 7 jours en double anneau (exercice et pas) */}
+          {/* 6 décembre 2026 (Houari : « le truc comme Forme d'Apple, avec les pas, les calories, et les semaines d'avant en
+              glissant, tu me l'as enlevé ») : le tableau du jour revient ici, à la place de la petite carte Ta semaine,
+              dès qu'il y a des données de Santé ; sinon la petite carte comme avant */}
+          {semaineVisible && santeJour.length && sante.series ? (
+            <Enter i={1}>
+              <TourAnchor id="accueil.semaine" rayon={22}>
+                <TableauDuJour
+                  mesures={santeJour}
+                  objectifs={objectifsSante}
+                  forme={blocs.includes('forme') ? data.forme : null}
+                  sleep={blocs.includes('forme') ? data.sleep.entries : []}
+                  sleepGoal={data.sleep.goal}
+                  water={data.hydration.amount}
+                  waterGoal={data.hydration.goal}
+                  onEau={() => setEauOuverte(true)}
+                  series={sante.series}
+                  trainings={data.trainings}
+                  eauHistorique={data.hydration.history}
+                />
+              </TourAnchor>
+            </Enter>
+          ) : semaineVisible ? (
+            <Enter i={1}>
+              <TourAnchor id="accueil.semaine" rayon={22}>
+                <CarteSemaine trainings={data.trainings} goal={goal} series={sante.series} objectifs={objectifsSante} jour={jour} />
+              </TourAnchor>
+            </Enter>
+          ) : null}
+      </>
+    ),
+    outils: (
+      <>
+          {/* vague 37 : tes outils, en un toucher. 27 octobre 2026 : sous Ton poids, comme la maquette */}
+          <Enter i={0}>
+            {/* la rangee defile jusqu'au bord de l'ecran : le cadre va jusqu'au bord, sans les marges de la rangee */}
+            <TourAnchor id="accueil.outils" rayon={22} retrait={{ haut: 2, bas: 12, droite: -16 }}>
+              <RaccourcisDuJour record={record} />
+            </TourAnchor>
+          </Enter>
+      </>
+    ),
+  };
   return (
     <View style={{ flex: 1, backgroundColor: P.paper }}>
       <Animated.ScrollView ref={scrollRef} refreshControl={refreshControl} scrollEventThrottle={16} contentContainerStyle={{ paddingTop: insets.top + ENTETE_PASTEL.haut, paddingBottom: bottomSpace + 4 }} showsVerticalScrollIndicator={false}>
@@ -585,10 +680,10 @@ export default function Accueil() {
           {/* 6 décembre 2026 (maquette 11D choisie par Houari, après l'avis d'un collègue : « trop d'infos sur l'accueil ») :
               en haut, seulement Ta journée à cocher ; ton poids, ta séance en détail, ta semaine et le reste passent dans
               « Voir plus » */}
-          <TaJournee series={series} trainings={data.trainings} />
+          {hautAccueil.map((id) => (
+            <React.Fragment key={id}>{cartesAccueil[id]}</React.Fragment>
+          ))}
 
-          {/* 5 décembre 2026 (maquette 8B) : le mini podium de tes amis, seulement si les classements sont activés */}
-          <PodiumAmis />
 
           {/* 6 décembre 2026 : « Crée ton compte », tant que la sauvegarde avec un compte n'est pas allumée */}
           <CarteCompte />
@@ -600,61 +695,13 @@ export default function Accueil() {
 
           {toutVoir ? (
             <>
-          {/* Ton poids */}
-          <Enter i={0}>
-            <TourAnchor id="accueil.poids" rayon={28}>
-              <CartePoids series={series} targetWeight={data.targetWeight} startWeight={data.startWeight} rankIndex={rankIndex} onPage={setPagePoids} pesee={peseeCarte} avecDecor={!!saison} />
-              {/* 18 octobre 2026 v4 : decor de saison pose par dessus la carte (position absolue, aucun calcul touche) : citrouilles ou sapins entre le chiffre et l'anneau, toiles et araignees ou guirlande */}
-              {saison && series.length && pagePoids === 0 ? <DecorCarte saison={saison} largeur={largeurCarte} scrollY={scrollY} seuil={hautSceneCarte(insets.top) + hauteurSceneAccueil + 480} /> : null}
-            </TourAnchor>
-          </Enter>
+          {cartesDeVoirPlus(hautAccueil).map((id) => (
+            <React.Fragment key={id}>{cartesAccueil[id]}</React.Fragment>
+          ))}
 
-          {/* 5 décembre 2026 : ce que tu as mangé aujourd'hui (lu dans Santé), seulement s'il y a des repas */}
-          {blocs.includes('mange') && mange?.aujourdhui ? (
-            <Enter i={0}>
-              <BlocMange resume={mange} />
-            </Enter>
-          ) : null}
 
-          {/* 4 décembre 2026 : nouvel accueil : ta séance du jour, sous ton poids, avec « Commencer la séance » */}
-          {tuileProchaineHaut.length ? (
-            <Enter i={0}>
-              <GrilleAccueil tuiles={tuileProchaineHaut} />
-            </Enter>
-          ) : null}
 
-          {/* 5 décembre 2026 (assistant du coach) : une phrase du moment, tirée de tes vrais chiffres, rien sinon */}
-          <MotivationAccueil trainings={data.trainings} goal={goal} poids={poidsMotivation} />
 
-          {/* 27 octobre 2026 : Ta semaine, les 7 jours en double anneau (exercice et pas) */}
-          {/* 6 décembre 2026 (Houari : « le truc comme Forme d'Apple, avec les pas, les calories, et les semaines d'avant en
-              glissant, tu me l'as enlevé ») : le tableau du jour revient ici, à la place de la petite carte Ta semaine,
-              dès qu'il y a des données de Santé ; sinon la petite carte comme avant */}
-          {semaineVisible && santeJour.length && sante.series ? (
-            <Enter i={1}>
-              <TourAnchor id="accueil.semaine" rayon={22}>
-                <TableauDuJour
-                  mesures={santeJour}
-                  objectifs={objectifsSante}
-                  forme={blocs.includes('forme') ? data.forme : null}
-                  sleep={blocs.includes('forme') ? data.sleep.entries : []}
-                  sleepGoal={data.sleep.goal}
-                  water={data.hydration.amount}
-                  waterGoal={data.hydration.goal}
-                  onEau={() => setEauOuverte(true)}
-                  series={sante.series}
-                  trainings={data.trainings}
-                  eauHistorique={data.hydration.history}
-                />
-              </TourAnchor>
-            </Enter>
-          ) : semaineVisible ? (
-            <Enter i={1}>
-              <TourAnchor id="accueil.semaine" rayon={22}>
-                <CarteSemaine trainings={data.trainings} goal={goal} series={sante.series} objectifs={objectifsSante} jour={jour} />
-              </TourAnchor>
-            </Enter>
-          ) : null}
 
           {/* 4 décembre 2026 : pour un nouveau, la reprise depuis son ancienne app, sous ta semaine */}
           {/* 5 décembre 2026 : une compétition dans 6 semaines ou moins monte ici, avec ta coupe de poids */}
@@ -664,13 +711,6 @@ export default function Accueil() {
 
           <BackupNotice />
 
-          {/* vague 37 : tes outils, en un toucher. 27 octobre 2026 : sous Ton poids, comme la maquette */}
-          <Enter i={0}>
-            {/* la rangee defile jusqu'au bord de l'ecran : le cadre va jusqu'au bord, sans les marges de la rangee */}
-            <TourAnchor id="accueil.outils" rayon={22} retrait={{ haut: 2, bas: 12, droite: -16 }}>
-              <RaccourcisDuJour record={record} />
-            </TourAnchor>
-          </Enter>
 
           {/* 14 octobre 2026 : relier Apple Sante ou Health Connect, au plus 3 relances (lib/v2/sante/demande.ts) */}
           {/* 18 octobre 2026 : sans donnees, la carte « Importe tes données » passe devant (une seule carte Sante a la fois) */}
@@ -678,20 +718,33 @@ export default function Accueil() {
 
           {/* les blocs reglables, dans ton ordre (16 octobre) ; 17 octobre nuit : trois mises en page au choix (A, B, C) */}
           <Enter i={1}>{rendreProposition()}</Enter>
-          <FeuilleEau visible={eauOuverte} onClose={() => setEauOuverte(false)} water={data.hydration.amount} waterGoal={data.hydration.goal} />
 
           <Enter i={2}>
             <PersonnaliserAccueil />
           </Enter>
-              <Press onPress={() => setVoirPlus(false)} accessibilityRole="button" style={{ alignSelf: 'center', minHeight: 44, paddingHorizontal: 18, justifyContent: 'center' }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8 }}>
+              <Press onPress={() => setVoirPlus(false)} accessibilityRole="button" style={{ minHeight: 44, paddingHorizontal: 18, justifyContent: 'center' }}>
                 <Ink size={14} weight="extraBold" color={theme.colors.accentText}>{traduire('Voir moins')}</Ink>
               </Press>
+                <Press onPress={() => setOrganiser(true)} accessibilityRole="button" style={{ minHeight: 44, paddingHorizontal: 18, justifyContent: 'center' }}>
+                  <Ink size={14} weight="extraBold" color={theme.colors.accentText}>{traduire('Organiser')}</Ink>
+                </Press>
+              </View>
             </>
           ) : (
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <View style={{ flex: 1 }}>
             <Press onPress={() => setVoirPlus(true)} accessibilityRole="button" style={{ alignSelf: 'stretch', minHeight: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.surface, borderWidth: 1, borderColor: theme.colors.divider }}>
               <Ink size={15} weight="extraBold" color={theme.colors.accentText}>{traduire('Voir plus')}</Ink>
             </Press>
+              </View>
+              <Press onPress={() => setOrganiser(true)} accessibilityRole="button" accessibilityLabel={traduire('Organiser ton accueil')} style={{ minHeight: 52, paddingHorizontal: 16, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.surface, borderWidth: 1, borderColor: theme.colors.divider }}>
+                <Ink size={15} weight="extraBold" color={theme.colors.accentText}>{traduire('Organiser')}</Ink>
+              </Press>
+            </View>
           )}
+          <FeuilleEau visible={eauOuverte} onClose={() => setEauOuverte(false)} water={data.hydration.amount} waterGoal={data.hydration.goal} />
+          <OrganiserAccueil visible={organiser} onClose={() => setOrganiser(false)} />
         </View>
       </Animated.ScrollView>
 
