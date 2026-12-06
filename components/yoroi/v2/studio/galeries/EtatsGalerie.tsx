@@ -34,8 +34,12 @@ import { NOM } from './fictif';
 import { Bloc, Bouton, G, GalerieScreen, Pastille, PastilleRow } from './kit';
 import { P, blancA } from '@/components/yoroi/livePalette';
 import { traduire } from '@/lib/i18n/tr';
+import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
+import { messageEchecAchat } from '@/lib/v2/premium/erreurAchat';
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
+import { Platform } from 'react-native';
 
-type EtatId = 'accueil' | 'progres' | 'carnet' | 'competitions' | 'dojo' | 'chargements' | 'erreur';
+type EtatId = 'accueil' | 'progres' | 'carnet' | 'competitions' | 'dojo' | 'chargements' | 'erreur' | 'pannes';
 
 const ETATS: { id: EtatId; label: string }[] = [
   { id: 'accueil', label: traduire('Accueil vide') },
@@ -45,6 +49,7 @@ const ETATS: { id: EtatId; label: string }[] = [
   { id: 'dojo', label: traduire('Dojo débutant') },
   { id: 'chargements', label: traduire('Chargements') },
   { id: 'erreur', label: traduire('Erreur') },
+  { id: 'pannes', label: traduire('Sans réseau et achat raté') },
 ];
 
 const NB = ' ';
@@ -359,6 +364,37 @@ function Erreur() {
   );
 }
 
+/** Studio : voir les cartes sans reseau et chaque message d'achat rate, sans couper le reseau ni payer */
+const ACHATS_RATES: { code: string; label: string }[] = [
+  { code: '20', label: 'Paiement en attente' },
+  { code: '3', label: 'Achats bloqués sur le téléphone' },
+  { code: '6', label: 'Déjà acheté' },
+  { code: '10', label: 'Pas de réseau' },
+  { code: '2', label: 'Boutique indisponible' },
+];
+
+function Pannes() {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const boutique = Platform.OS === 'ios' ? 'Apple' : 'Google';
+  return (
+    <View style={{ gap: 12 }}>
+      <Bloc>
+        <Ink size={16} weight="black">{traduire("Sans réseau")}</Ink>
+        <Ink size={13} color={c.textSecondary}>{traduire("La carte que voient les écrans Amis, Fil et Sauvegarde en ligne quand il n’y a pas de réseau. Réessayer charge un instant puis reste hors ligne.")}</Ink>
+      </Bloc>
+      <CarteHorsLigne onReessayer={() => new Promise<void>((r) => setTimeout(r, 1200))} />
+      <Bloc>
+        <Ink size={16} weight="black">{traduire("Achat raté")}</Ink>
+        <Ink size={13} color={c.textSecondary}>{traduire("Chaque message que voit la personne quand l’achat Premium échoue. Rien n’est acheté.")}</Ink>
+        {ACHATS_RATES.map((a) => (
+          <Bouton key={a.code} light label={traduire(a.label)} onPress={() => appAlert(traduire('Achat impossible'), messageEchecAchat(a.code, boutique))} />
+        ))}
+      </Bloc>
+    </View>
+  );
+}
+
 export function EtatsGalerie() {
   const [etat, setEtat] = useState<EtatId>('accueil');
   return (
@@ -376,6 +412,7 @@ export function EtatsGalerie() {
         {etat === 'dojo' ? <DojoDebutant /> : null}
         {etat === 'chargements' ? <Chargements /> : null}
         {etat === 'erreur' ? <Erreur /> : null}
+        {etat === 'pannes' ? <Pannes /> : null}
       </View>
     </GalerieScreen>
   );
