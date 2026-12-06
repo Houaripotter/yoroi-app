@@ -15,7 +15,7 @@ import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { BoutonTexte, Carte, Message, TeteCarte } from '@/components/yoroi/v2/classements/kit';
 import { traduire } from '@/lib/i18n/tr';
-import { codeErreur, messageErreur, utiliserCodeAmi } from '@/lib/v2/social/compte';
+import { codeErreur, messageErreur, texteDemande, utiliserCodeAmi } from '@/lib/v2/social/compte';
 import { codeDepuisTexte } from '@/lib/v2/social/qrAmi';
 
 export default function ScannerAmiScreen() {
@@ -38,7 +38,7 @@ export default function ScannerAmiScreen() {
       const r = await utiliserCodeAmi(code);
       if (r.ok) {
         notificationAsync(NotificationFeedbackType.Success).catch(() => {});
-        setResultat({ texte: traduire('{0} est maintenant dans tes amis.', r.ami.pseudo), erreur: false });
+        setResultat({ texte: texteDemande(r.ami.pseudo, r.statut), erreur: false });
       } else {
         setResultat({ texte: messageErreur(r.erreur), erreur: true });
       }

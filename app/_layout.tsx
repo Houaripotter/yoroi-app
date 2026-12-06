@@ -484,6 +484,8 @@ function RootLayoutContent() {
         <Stack.Screen name="readiness-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
         <Stack.Screen name="sleep-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
         <Stack.Screen name="publication/[id]" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
+        <Stack.Screen name="ajouter-ami" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
+        <Stack.Screen name="notifications-amis" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
         <Stack.Screen name="ajouter" options={{ presentation: 'transparentModal', animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="pesee" options={{ presentation: 'modal', animation: 'default' }} />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />

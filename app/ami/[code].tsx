@@ -12,7 +12,7 @@ import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { Carte, Message, TeteCarte } from '@/components/yoroi/v2/classements/kit';
 import { traduire } from '@/lib/i18n/tr';
-import { codeErreur, lireMonProfil, messageErreur, utiliserCodeAmi } from '@/lib/v2/social/compte';
+import { codeErreur, lireMonProfil, messageErreur, texteDemande, utiliserCodeAmi } from '@/lib/v2/social/compte';
 import { codeDepuisTexte } from '@/lib/v2/social/qrAmi';
 import { idConnecte, lireInterrupteur, serveurConfigure } from '@/lib/v2/social/supabase';
 
@@ -41,7 +41,7 @@ export default function AmiParLienScreen() {
       try {
         const r = await utiliserCodeAmi(code);
         if (!vivant) return;
-        setEtat(r.ok ? { etape: 'fini', texte: traduire('{0} est maintenant dans tes amis.', r.ami.pseudo), erreur: false } : { etape: 'fini', texte: messageErreur(r.erreur), erreur: true });
+        setEtat(r.ok ? { etape: 'fini', texte: texteDemande(r.ami.pseudo, r.statut), erreur: false } : { etape: 'fini', texte: messageErreur(r.erreur), erreur: true });
       } catch (e) {
         if (vivant) setEtat({ etape: 'fini', texte: messageErreur(codeErreur(e)), erreur: true });
       }
@@ -71,7 +71,7 @@ export default function AmiParLienScreen() {
           <>
             <TeteCarte sticker={etat.erreur ? 'nuage_alerte' : 'groupe'} teinte={etat.erreur ? 'peche' : 'menthe'} titre={etat.erreur ? traduire('Ça n’a pas marché') : traduire('C’est fait')} />
             <Message texte={etat.texte} erreur={etat.erreur} />
-            <BoutonPrincipal label={traduire('Voir le classement')} onPress={() => router.replace('/classements')} />
+            <BoutonPrincipal label={traduire('Voir mes amis')} onPress={() => router.replace('/(tabs)/amis' as never)} />
           </>
         )}
       </Carte>

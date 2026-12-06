@@ -85,6 +85,11 @@ function ouvrir(r: Notifications.NotificationResponse | null) {
     }
     return;
   }
+  // 7 décembre 2026 : demande d'ami, j'aime, commentaire, abonnement (partie Amis de YOROI)
+  if (d?.type === 'yoroi_social') {
+    void import('@/lib/v2/social/notifications').then((x) => x.ouvrirNotifAmis(d as never)).catch(() => undefined);
+    return;
+  }
   // 18 novembre 2026 : « Appel de X » ouvre l'écran d'appel s'il sonne encore, sinon la conversation
   if (d?.type === 'appel' && d.appel) {
     void import('./appels/appel').then((x) => x.ouvrirDepuisNotification(String(d.appel))).catch(() => undefined);

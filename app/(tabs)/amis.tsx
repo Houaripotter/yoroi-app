@@ -14,7 +14,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 // 6 décembre 2026 (règle 4 de la vidéo « app premium ») : une seule famille d'icônes, Lucide
-import { ChevronRight, CircleCheck, Crown, Globe, ListOrdered, Plus, ScanQrCode, UserPlus, type LucideIcon } from 'lucide-react-native';
+import { Bell, Check, ChevronRight, CircleCheck, Crown, Globe, ListOrdered, Plus, ScanQrCode, UserPlus, X, type LucideIcon } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { INK_TAB_BAR_SPACE } from '@/components/yoroi/v2/InkTabBar';
@@ -38,8 +38,13 @@ import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
 import { codeErreur } from '@/lib/v2/social/compte';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import type { Publication } from '@/lib/v2/social/fil';
+import { LigneProfil, ListeProfils, PetitBouton } from '@/components/yoroi/v2/amis/LigneProfil';
+import { lireDemandes, repondreAmi } from '@/lib/v2/social/amis';
+import type { DemandeAmi } from '@/lib/v2/social/amis';
+import { useNotifsAmis } from '@/lib/v2/social/useNotifsAmis';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 
-function BoutonRond({ icone, label, onPress }: { icone: LucideIcon; label: string; onPress: () => void }) {
+function BoutonRond({ icone, label, onPress, pastille = 0 }: { icone: LucideIcon; label: string; onPress: () => void; pastille?: number }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const Icone = icone;
@@ -51,6 +56,11 @@ function BoutonRond({ icone, label, onPress }: { icone: LucideIcon; label: strin
       style={({ pressed }) => ({ minHeight: 44, minWidth: 44, paddingHorizontal: 12, borderRadius: 22, backgroundColor: pressed ? c.fillSoft : c.surface, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, shadowColor: '#1B2A44', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 })}
     >
       <Icone size={20} color={c.ink} strokeWidth={2.2} />
+      {pastille > 0 ? (
+        <View style={{ position: 'absolute', top: -3, right: -3, minWidth: 20, height: 20, paddingHorizontal: 5, borderRadius: 10, backgroundColor: '#E5484D', borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
+          <Ink size={10.5} weight="black" color="#FFFFFF">{pastille > 99 ? '99+' : String(pastille)}</Ink>
+        </View>
+      ) : null}
     </Pressable>
   );
 }
@@ -118,7 +128,7 @@ function GrandSticker({ nom, taille }: { nom: NomSticker; taille: number }) {
 }
 
 /** Les quatre parties de l'onglet, en pilule : Fil, Classement, Messages, Amis */
-function Segments({ onglet, onChange, pointMessages }: { onglet: Onglet; onChange: (o: Onglet) => void; pointMessages: boolean }) {
+function Segments({ onglet, onChange, pointMessages, pointAmis }: { onglet: Onglet; onChange: (o: Onglet) => void; pointMessages: boolean; pointAmis: boolean }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const bleu = useTeinte('bleu');
@@ -143,7 +153,7 @@ function Segments({ onglet, onChange, pointMessages }: { onglet: Onglet; onChang
             <Ink size={13.5} weight={on ? 'black' : 'extraBold'} color={on ? bleu.texte : c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
               {it.label}
             </Ink>
-            {it.id === 'messages' && pointMessages ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#E5484D' }} /> : null}
+            {(it.id === 'messages' && pointMessages) || (it.id === 'amis' && pointAmis) ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#E5484D' }} /> : null}
           </Pressable>
         );
       })}
@@ -247,6 +257,26 @@ export default function AmisScreen() {
   const pret = etat.etape === 'pret' || etat.etape === 'sans_ami';
   const entrees = etat.etape === 'pret' ? etat.entrees : [];
   const amis = entrees.filter((e) => !e.moi);
+  // 7 décembre 2026 : demandes d'amis à valider et notifications (j'aime, commentaires, abonnés)
+  const { nonLues: notifsNonLues, demandesRecues: nbDemandes } = useNotifsAmis(pret);
+  const [demandesAmis, setDemandesAmis] = useState<DemandeAmi[]>([]);
+  const [reponse, setReponse] = useState<string | null>(null);
+  useEffect(() => {
+    if (!pret) return;
+    lireDemandes().then((d) => setDemandesAmis(d.filter((x) => x.sens === 'recue'))).catch(() => undefined);
+  }, [pret, nbDemandes]);
+  const repondre = async (d: DemandeAmi, accepter: boolean) => {
+    setReponse(d.id);
+    try {
+      await repondreAmi(d.id, accepter);
+      if (accepter) void notificationAsync(NotificationFeedbackType.Success);
+      setDemandesAmis((l) => l.filter((x) => x.id !== d.id));
+    } catch (e) {
+      logger.warn('[amis] réponse à une demande', e);
+    } finally {
+      setReponse(null);
+    }
+  };
 
   const chargerFil = useCallback(async () => {
     try {
@@ -269,7 +299,8 @@ export default function AmisScreen() {
 
   const { refreshControl } = useTirerPourActualiser({ relire: async () => { await recharger(); if (pret) await chargerFil(); } });
 
-  const ajouterAmi = () => router.push('/classements');
+  // 7 décembre 2026 : un seul écran simple pour ajouter (recherche, suggestions, lien, QR) ; sans pseudo, on le choisit d'abord
+  const ajouterAmi = () => router.push(pret ? ('/ajouter-ami' as never) : '/classements');
   const publier = () => router.push('/publier');
 
   // pas encore de compte : la page de découverte (sauf Messages, qui a sa propre connexion)
@@ -278,14 +309,36 @@ export default function AmisScreen() {
 
   const sansAmi = (
     <Carte>
-      <TeteCarte sticker="groupe" teinte="creme" titre={traduire('Ajoute ton premier ami')} texte={traduire('Donne-lui ton code ou ton QR code. Dès qu’il est là, la course de la semaine commence.')} />
+      <TeteCarte sticker="groupe" teinte="creme" titre={traduire('Ajoute ton premier ami')} texte={traduire('Cherche son pseudo ou envoie lui ton lien. Dès qu’il accepte, la course de la semaine commence.')} />
       <BoutonPrincipal label={traduire('Ajouter un ami')} onPress={ajouterAmi} />
     </Carte>
   );
 
+  // les demandes reçues, en haut du fil et de Mes amis : Accepter ou Refuser d'un toucher
+  const blocDemandes = demandesAmis.length ? (
+    <ListeProfils>
+      {demandesAmis.map((d, i) => (
+        <LigneProfil
+          key={d.id}
+          premier={i === 0}
+          avatar={d.avatar}
+          pseudo={d.pseudo}
+          sous={traduire('Veut t’ajouter en ami')}
+          droite={
+            <>
+              <PetitBouton label="" icone={X} genre="neutre" occupe={reponse === d.id} onPress={() => void repondre(d, false)} accessibilityLabel={traduire('Refuser la demande de {0}', d.pseudo)} />
+              <PetitBouton label={traduire('Accepter')} icone={Check} occupe={reponse === d.id} onPress={() => void repondre(d, true)} />
+            </>
+          }
+        />
+      ))}
+    </ListeProfils>
+  ) : null;
+
   // ---- FIL ----
   const partieFil = (
     <>
+      {blocDemandes}
       {entrees.length ? <RondsAmis entrees={entrees} onToi={publier} onAmi={() => setOnglet('classement')} /> : null}
       {pubs && pubs.length ? (
         pubs.map((p) => (
@@ -341,9 +394,10 @@ export default function AmisScreen() {
         couleurs={['#2F6FE0', '#1E5BC6', '#163F96']}
         sur={traduire('Ton équipe')}
         titre={amis.length ? traduirePluriel(amis.length, amis.length > 1, '{0} ami', '{0} amis', amis.length) : traduire('Pas encore d’ami')}
-        sous={traduire('Ajoute-les avec ton code ou ton QR code')}
+        sous={traduire('Cherche un pseudo, envoie ton lien ou ton QR code')}
         sticker="groupe"
       />
+      {blocDemandes}
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <View style={{ flex: 1 }}>
           <BoutonPrincipal label={traduire('Ajouter')} onPress={ajouterAmi} icone={(col) => <UserPlus size={20} color={col} strokeWidth={2.4} />} />
@@ -394,6 +448,7 @@ export default function AmisScreen() {
             <Ink size={30} weight="black" tight accessibilityRole="header">{traduire('Amis')}</Ink>
             <Ink size={14} weight="bold" color={c.textSecondary} numberOfLines={1}>{traduire('Tes amis, ta course, tes messages')}</Ink>
           </View>
+          {pret ? <BoutonRond icone={Bell} label={notifsNonLues ? traduirePluriel(notifsNonLues, notifsNonLues > 1, '{0} notification', '{0} notifications', notifsNonLues) : traduire('Notifications')} onPress={() => router.push('/notifications-amis' as never)} pastille={notifsNonLues} /> : null}
           {pret && onglet === 'fil' ? (
             <Pressable onPress={() => { tapLeger(); publier(); }} accessibilityRole="button" accessibilityLabel={traduire('Publier')} style={({ pressed }) => ({ width: 46, height: 46, borderRadius: 23, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.85 : 1 })}>
               <Plus size={26} color="#FFFFFF" strokeWidth={2.6} />
@@ -403,7 +458,7 @@ export default function AmisScreen() {
           ) : null}
         </View>
 
-        <Segments onglet={onglet} onChange={setOnglet} pointMessages={nonLus + demandes > 0} />
+        <Segments onglet={onglet} onChange={setOnglet} pointMessages={nonLus + demandes > 0} pointAmis={demandesAmis.length > 0} />
 
         {contenu}
       </ScrollView>

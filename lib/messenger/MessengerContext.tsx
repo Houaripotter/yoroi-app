@@ -12,7 +12,7 @@
  * - les sons et les petites fenêtres empilées.
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Platform, Vibration } from 'react-native';
+import { AppState, DeviceEventEmitter, Platform, Vibration } from 'react-native';
 import { alerteActive, chargerReglagesAlertes } from './reglagesAlertes';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { usePathname } from 'expo-router';
@@ -232,6 +232,15 @@ export function MessengerProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (messagerieConfiguree && moi?.id) void enregistrerAppareil(moi.id);
   }, [moi?.id]);
+
+  // 7 décembre 2026 : les notifications de la partie Amis (demandes, j'aime, commentaires), au démarrage
+  // et dès que le profil Amis change (pseudo créé, connexion)
+  useEffect(() => {
+    const lancer = () => void import('@/lib/v2/social/notifications').then((x) => x.enregistrerTelephoneAmis()).catch(() => undefined);
+    const minuteur = setTimeout(lancer, 4000);
+    const sub = DeviceEventEmitter.addListener('YOROI_CLASSEMENTS_CHANGED', lancer);
+    return () => { clearTimeout(minuteur); sub.remove(); };
+  }, []);
 
   // 18 novembre 2026 : les appels qui arrivent pendant que l'app est ouverte
   useEffect(() => {

@@ -11,7 +11,7 @@ import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { Petites, useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { jourMois, traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
-import { codeErreur, creerCodeAmi, lireMonCode, messageErreur, utiliserCodeAmi } from '@/lib/v2/social/compte';
+import { codeErreur, creerCodeAmi, lireMonCode, messageErreur, texteDemande, utiliserCodeAmi } from '@/lib/v2/social/compte';
 import { lienAmi } from '@/lib/v2/social/qrAmi';
 import { BoutonTexte, Carte, Champ, Message } from './kit';
 import { QrCode } from './QrCode';
@@ -59,7 +59,7 @@ export function CodeAmi() {
   const partager = async () => {
     if (!monCode) return;
     try {
-      await Share.share({ message: traduire('Ajoute moi dans les classements YOROI avec mon code ami : {0}', enDeuxBlocs(monCode.code)) + '\n' + lienAmi(monCode.code) });
+      await Share.share({ message: traduire('Ajoute moi en ami sur YOROI avec mon code : {0}', enDeuxBlocs(monCode.code)) + '\n' + lienAmi(monCode.code) });
     } catch (e) {
       logger.warn('[classements] partage du code', e);
     }
@@ -77,7 +77,7 @@ export function CodeAmi() {
       const r = await utiliserCodeAmi(code);
       if (r.ok) {
         setSaisie('');
-        setInfo({ texte: traduire('{0} est maintenant dans tes amis.', r.ami.pseudo), erreur: false });
+        setInfo({ texte: texteDemande(r.ami.pseudo, r.statut), erreur: false });
         return true;
       } else {
         setInfo({ texte: messageErreur(r.erreur), erreur: true });
@@ -119,7 +119,7 @@ export function CodeAmi() {
       ) : (
         <View style={{ gap: 8 }}>
           <Ink size={14} weight="medium" color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 20 }}>
-            {traduire('Donne ton code à un ami : il l’entre dans son app, et vous voilà dans le même classement.')}
+            {traduire('Donne ton code à un ami : il l’entre dans son app, tu acceptes sa demande, et vous voilà dans le même classement.')}
           </Ink>
           <BoutonPrincipal label={traduire('Créer mon code')} onPress={nouveau} loading={occupe} disabled={!charge || occupe} />
         </View>
@@ -140,7 +140,7 @@ export function CodeAmi() {
         style={{ letterSpacing: 3 }}
       />
       <Message texte={info?.texte ?? null} erreur={info?.erreur} />
-      <BoutonPrincipal label={traduire('Ajouter cet ami')} confirmer={traduire('Ami ajouté')} onPress={ajouter} loading={occupe} disabled={occupe || saisie.replace(/[^A-Za-z0-9]/g, '').length !== 8} />
+      <BoutonPrincipal label={traduire('Ajouter cet ami')} confirmer={traduire('Demande envoyée')} onPress={ajouter} loading={occupe} disabled={occupe || saisie.replace(/[^A-Za-z0-9]/g, '').length !== 8} />
       <BoutonTexte label={traduire('Scanner le QR code d’un ami')} onPress={() => router.push('/scanner-ami')} />
     </Carte>
   );

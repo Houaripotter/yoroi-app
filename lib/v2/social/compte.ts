@@ -73,6 +73,8 @@ export function messageErreur(code: string | null | undefined): string {
       return traduire('Trop d’essais. Réessaie dans une heure.');
     case 'trop_d_amis':
       return traduire('200 amis au maximum.');
+    case 'trop_de_demandes':
+      return traduire('Tu as déjà 50 demandes en attente. Attends qu’elles soient acceptées.');
     case 'consentement_poids':
       return traduire('Active d’abord le partage de ta variation de poids.');
     case 'reseau':
@@ -123,7 +125,7 @@ async function client() {
   return c;
 }
 
-async function rpc<T>(nom: string, params?: Record<string, unknown>): Promise<T> {
+export async function rpc<T>(nom: string, params?: Record<string, unknown>): Promise<T> {
   const c = await client();
   const { data, error } = await c.rpc(nom, params ?? {});
   if (error) throw new ErreurClassement(codeErreur(error));
@@ -176,11 +178,24 @@ export async function lireMonCode(): Promise<{ code: string; expire: string } | 
   return d ? { code: d.code, expire: d.expires_at } : null;
 }
 
-export async function utiliserCodeAmi(code: string): Promise<{ ok: true; ami: Ami } | { ok: false; erreur: string }> {
-  const r = await rpc<{ ok: boolean; erreur?: string; id?: string; pseudo?: string; avatar_key?: string }>('use_friend_code', { p_code: code });
+/**
+ * 7 décembre 2026 (Houari) : un code, un lien ou un QR envoie une DEMANDE. L'autre accepte ou refuse.
+ * statut : 'envoyee' (en attente), 'acceptee' (il t'avait déjà demandé, vous êtes amis), 'deja_amis'.
+ */
+export type StatutDemande = 'envoyee' | 'acceptee' | 'deja_amis';
+
+export async function utiliserCodeAmi(code: string): Promise<{ ok: true; ami: Ami; statut: StatutDemande } | { ok: false; erreur: string }> {
+  const r = await rpc<{ ok: boolean; erreur?: string; id?: string; pseudo?: string; avatar_key?: string; statut?: StatutDemande }>('use_friend_code', { p_code: code });
   if (!r?.ok) return { ok: false, erreur: r?.erreur ?? 'inconnu' };
   changer();
-  return { ok: true, ami: { id: r.id ?? '', pseudo: r.pseudo ?? '', avatar_key: r.avatar_key ?? 'kabuto' } };
+  return { ok: true, ami: { id: r.id ?? '', pseudo: r.pseudo ?? '', avatar_key: r.avatar_key ?? 'kabuto' }, statut: r.statut ?? 'envoyee' };
+}
+
+/** La phrase à montrer après une demande d'ami */
+export function texteDemande(pseudo: string, statut: StatutDemande): string {
+  if (statut === 'acceptee') return traduire('{0} est maintenant dans tes amis.', pseudo);
+  if (statut === 'deja_amis') return traduire('{0} est déjà dans tes amis.', pseudo);
+  return traduire('Demande envoyée à {0}. Vous serez amis dès qu’il accepte.', pseudo);
 }
 
 /** Mes amis acceptés (RLS : seulement mes amitiés, et seulement les profils de mes amis non bloqués) */
