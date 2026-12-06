@@ -66,8 +66,10 @@ export function LeTempsQueJai({ exos, onLancer, style }: { exos: readonly ExoPro
     <View style={[{ alignItems: 'center', gap: 10 }, style]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <CarreSticker nom="sablier" teinte="peche" taille={32} />
-        <Ink size={14} weight="black" color={c.ink}>{traduire('Le temps que j’ai')}</Ink>
+        <Ink size={14} weight="black" color={c.ink}>{traduire('Pas beaucoup de temps ?')}</Ink>
       </View>
+      {/* 6 décembre 2026 (Lyesse : « tu ne casses pas ta chaîne ») : la raison de choisir une séance courte */}
+      <Ink size={12.5} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', marginTop: -4 }}>{traduire('Une séance courte compte pour ta série : tu ne casses pas ta chaîne.')}</Ink>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
         {puce(traduire('Complet, {0} min', complet), () => onLancer(null), true)}
         {possibles.map((m) => puce(traduire('{0} min', m), () => setChoisi(m)))}

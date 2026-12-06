@@ -388,9 +388,6 @@ export default function Seances() {
           <>
         {montrer('jour') ? (
         <>
-        {/* 6 décembre 2026 (maquettes 21A et 21B) : le coach du jour d'abord : ce qu'il te dit, ton plan ou ta récupération */}
-        <CoachDuJour trainings={trainings} />
-        <Petites texte={traduire('Ta séance en détail')} teinte="bleu" style={{ marginTop: 8, marginBottom: -4 }} />
         {/* 28 octobre 2026 (maquette A) : la seance du jour d'abord (programme du Coach, creneau prevu, ou le Coach) */}
         <Rangee actif={grand}>
         <Colonne actif={grand} largeur={col2}>
@@ -399,6 +396,10 @@ export default function Seances() {
         </TourAnchor>
         </Colonne>
         </Rangee>
+
+        {/* 6 décembre 2026 (retour de Lyesse) : ta séance et son bouton Commencer d'abord, visibles sans défiler ;
+            le coach du jour (ce qu'il te dit, ton plan ou ta récupération) juste en dessous */}
+        <CoachDuJour trainings={trainings} />
 
         {/* 5 décembre 2026 : deux gros carrés, séance libre et refaire la dernière, puis trouver une idée */}
         <ActionsRapides last={trainings[0]} />

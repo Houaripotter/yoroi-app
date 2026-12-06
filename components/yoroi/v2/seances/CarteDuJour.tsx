@@ -441,7 +441,30 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
             <Pastille texte={resumeDuJour(jour, semaine)} fond={c.surface} couleur={c.ink} />
           )}
         </View>
+        {/* 6 décembre 2026 (retour de Lyesse : « Aujourd'hui Legs B, Commencer la séance, et juste en dessous l'analyse du
+            coach ») : le bouton tout de suite sous le titre, visible sans défiler même sur un petit iPhone ; puis « le temps
+            que j'ai » (une séance courte garde ta série) ; puis le conseil du coach, les exercices et l'échauffement. */}
+        <Commencer label={traduire('Commencer la séance')} onPress={commencer} />
+        {muscu && message.seanceDuJour ? (
+          <LeTempsQueJai exos={jour.exos} onLancer={(m) => commencerJour(undefined, m ?? undefined)} style={{ marginTop: 12, marginRight: marge }} />
+        ) : null}
         {!message.seanceDuJour && message.texte ? <Ink size={13} weight="bold" color={c.textSecondary} style={{ marginTop: 10, marginRight: marge }}>{message.texte}</Ink> : null}
+        {avis && avis.niveau !== 'normale' ? (
+          <View style={{ marginTop: 12, marginRight: marge, borderRadius: 22, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.78)', padding: 14, gap: 6 }}>
+            <Ink size={14} weight="black" color={c.ink}>{traduire(avis.titre)}</Ink>
+            {avis.phrases.map((x) => <Ink key={x} size={13} weight="bold" color={c.textSecondary}>{traduire(x)}</Ink>)}
+            <LienPourquoi onPress={() => setPourquoiForme(pourquoiAvisDuJour(avis))} />
+            <FeuillePourquoiCoach raison={pourquoiForme} sticker={avis.raisons.includes('nuit') ? 'sommeil' : 'energie'} onClose={() => setPourquoiForme(null)} />
+            <Pressable
+              onPress={() => { tap(); commencerJour(avis.niveau === 'courte' ? 'courte' : 'allegee'); }}
+              accessibilityRole="button"
+              hitSlop={6}
+              style={({ pressed }) => ({ marginTop: 4, alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
+            >
+              <Ink size={13.5} weight="extraBold" color={c.accentText}>{avis.niveau === 'courte' ? traduire('Faire la séance courte, 20 min') : traduire('Faire la version allégée')}</Ink>
+            </Pressable>
+          </View>
+        ) : null}
         {muscu ? (
           <TroisExos
             exos={jour.exos.slice(0, 3)}
@@ -459,22 +482,6 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
             <Ink size={13} weight="bold" color={c.textSecondary}>{pourquoiDuJour(jour, semaine)}</Ink>
           </View>
         )}
-        {avis && avis.niveau !== 'normale' ? (
-          <View style={{ marginTop: 12, marginRight: marge, borderRadius: 22, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.78)', padding: 14, gap: 6 }}>
-            <Ink size={14} weight="black" color={c.ink}>{traduire(avis.titre)}</Ink>
-            {avis.phrases.map((x) => <Ink key={x} size={13} weight="bold" color={c.textSecondary}>{traduire(x)}</Ink>)}
-            <LienPourquoi onPress={() => setPourquoiForme(pourquoiAvisDuJour(avis))} />
-            <FeuillePourquoiCoach raison={pourquoiForme} sticker={avis.raisons.includes('nuit') ? 'sommeil' : 'energie'} onClose={() => setPourquoiForme(null)} />
-            <Pressable
-              onPress={() => { tap(); commencerJour(avis.niveau === 'courte' ? 'courte' : 'allegee'); }}
-              accessibilityRole="button"
-              hitSlop={6}
-              style={({ pressed }) => ({ marginTop: 4, alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
-            >
-              <Ink size={13.5} weight="extraBold" color={c.accentText}>{avis.niveau === 'courte' ? traduire('Faire la séance courte, 20 min') : traduire('Faire la version allégée')}</Ink>
-            </Pressable>
-          </View>
-        ) : null}
         {(() => {
           // 30 novembre 2026 (coach) : 5 minutes d'échauffement avant la séance (echauffementGeneral.ts, fradkin2010)
           const ech = muscu ? echauffementDuJour(jour) : null;
@@ -488,10 +495,6 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
             </View>
           ) : null;
         })()}
-        <Commencer label={traduire('Commencer la séance')} onPress={commencer} />
-        {muscu && message.seanceDuJour ? (
-          <LeTempsQueJai exos={jour.exos} onLancer={(m) => commencerJour(undefined, m ?? undefined)} style={{ marginTop: 12, marginRight: marge }} />
-        ) : null}
         <Pied lien={traduire('Voir le programme')} onLien={voirProgramme} note={sansTiret(note) || traduire('Ton coach a tout prévu')} />
       </Cadre>,
     );
