@@ -2,6 +2,9 @@
  * La carte de l'exercice cardio de la seance en direct (30 octobre 2026, sortie de app/seance/muscu.tsx le
  * 31 octobre) : gros chrono, Demarrer, Pause, Terminer, duree a la main. 31 octobre 2026 : le type choisi (toucher
  * l'en-tete rouvre la feuille « Ton cardio »), la plage de zone 2, pente et vitesse (ou niveau), puis le bilan.
+ * 6 décembre 2026 (Houari : « marche inclinée, trop de choses dans la fenêtre ; noter les totaux de la machine à la
+ * fin ») : pendant le cardio, le chrono et ses boutons ; la pente et la vitesse se déplient d'un toucher. À la fin,
+ * « Les chiffres de la machine » : distance et calories affichées par la machine (rien si la montre les a déjà).
  */
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -23,7 +26,7 @@ import { BilanCardio } from './BilanCardio';
 import { BadgeMontre } from './RecupMontre';
 
 /** 30 octobre 2026 (J) : la carte de l'exercice cardio, gros chrono, Démarrer, Pause, Terminer, durée à la main */
-export function CarteCardio({ chrono, fait, dureeFaite, maintenant, onDemarrer, onPause, onTerminer, onManuel, onDistance, zone2, lectureFc, onChoisir, onValeur, onSegment, onRetirerSegment, onParler, onSuite, nom, bandeauMontre, boutonMontre }: {
+export function CarteCardio({ chrono, fait, dureeFaite, maintenant, onDemarrer, onPause, onTerminer, onManuel, onDistance, onKcal, zone2, lectureFc, onChoisir, onValeur, onSegment, onRetirerSegment, onParler, onSuite, nom, bandeauMontre, boutonMontre }: {
   /* 7 novembre 2026 : le cardio repris de la montre (RecupMontre.tsx) : banniere ou message en haut, bouton sous le chrono */
   bandeauMontre?: React.ReactNode;
   boutonMontre?: React.ReactNode;
@@ -46,11 +49,13 @@ export function CarteCardio({ chrono, fait, dureeFaite, maintenant, onDemarrer, 
   onTerminer: () => void;
   onManuel: (min: number) => void;
   onDistance: (km: number) => void;
+  /** les calories affichées par la machine, notées à la fin */
+  onKcal?: (kcal: number) => void;
 }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const [manuel, setManuel] = useState(!!chrono.manuelMin);
-  const [distance, setDistance] = useState(!!chrono.distanceKm);
+  const [reglages, setReglages] = useState(() => (chrono.segments ?? []).some((x) => (x.pente ?? 0) > 0 || (x.vitesse ?? 0) > 0 || (x.niveau ?? 0) > 0));
   const ecoule = fait ? dureeFaite : Math.floor(ecouleMs(chrono, Math.max(maintenant, Date.now())) / 1000);
   const marche = chronoEnCours(chrono);
   const atteint = ecoule >= chrono.objectifSec;
@@ -85,11 +90,35 @@ export function CarteCardio({ chrono, fait, dureeFaite, maintenant, onDemarrer, 
       {fait ? (
         <>
           {chrono.montre ? <BadgeMontre montre={chrono.montre} dureeSec={dureeFaite} distanceKm={chrono.distanceKm} fcMoy={chrono.fcMoy} /> : null}
+          {!chrono.montre ? (
+            <View style={{ borderRadius: 18, backgroundColor: c.surface, padding: 12, gap: 8 }}>
+              <Ink size={12} weight="black" color={c.accentText} style={{ letterSpacing: 1 }}>{traduire('LES CHIFFRES DE LA MACHINE')}</Ink>
+              {distanceTapis ? null : (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <Ink size={14} weight="bold" style={{ flex: 1 }}>{traduire('Distance')}</Ink>
+                  <Stepper value={chrono.distanceKm ?? 0} step={0.1} min={0} max={100} decimals unit={traduire('kilomètres')} size={20} button={38} format={(v) => traduire('{0} km', fmtNum(v))} onChange={onDistance} />
+                </View>
+              )}
+              {onKcal ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <Ink size={14} weight="bold" style={{ flex: 1 }}>{traduire('Calories')}</Ink>
+                  <Stepper value={chrono.kcalMachine ?? 0} step={5} min={0} max={3000} unit={traduire('calories')} size={20} button={38} format={(v) => traduire('{0} kcal', Math.round(v))} onChange={onKcal} />
+                </View>
+              ) : null}
+              <Ink size={11.5} color={c.textMuted}>{traduire('Ce que la machine affiche à la fin. Ta montre fait mieux : touche « Récupérer depuis ma montre » pendant le cardio.')}</Ink>
+            </View>
+          ) : null}
           <BilanCardio chrono={chrono} dureeSec={dureeFaite} lecture={lectureFc} onParler={onParler} onSuite={onSuite} />
         </>
       ) : (
         <>
-          <SaisieCardio type={type} segments={chrono.segments ?? [{ aSec: 0 }]} ecouleSec={ecoule} marche={marche} onValeur={onValeur} onSegment={onSegment} onRetirerSegment={onRetirerSegment} />
+          {reglages ? (
+            <SaisieCardio type={type} segments={chrono.segments ?? [{ aSec: 0 }]} ecouleSec={ecoule} marche={marche} onValeur={onValeur} onSegment={onSegment} onRetirerSegment={onRetirerSegment} />
+          ) : info.mesure === 'aucune' ? null : (
+            <Pressable onPress={() => setReglages(true)} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'center', minHeight: 36, justifyContent: 'center' }}>
+              <Ink size={13.5} weight="extraBold" color={c.accentText}>{info.mesure === 'niveau' ? traduire('Noter le niveau') : traduire('Noter la pente et la vitesse')}</Ink>
+            </Pressable>
+          )}
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {marche ? bouton(traduire('Pause'), onPause, false) : bouton(ecoule > 0 ? traduire('Reprendre') : traduire('Démarrer'), onDemarrer, true)}
             {bouton(traduire('Terminer'), onTerminer, marche || atteint, peutTerminer)}
@@ -108,16 +137,6 @@ export function CarteCardio({ chrono, fait, dureeFaite, maintenant, onDemarrer, 
               </Pressable>
             )
           ) : null}
-          {distanceTapis ? null : distance ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Ink size={14} weight="bold" style={{ flex: 1 }}>{traduire('Distance')}</Ink>
-              <Stepper value={chrono.distanceKm ?? 0} step={0.1} min={0} max={100} decimals unit={traduire('kilomètres')} size={20} button={38} format={(v) => traduire('{0} km', fmtNum(v))} onChange={onDistance} />
-            </View>
-          ) : (
-            <Pressable onPress={() => setDistance(true)} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'flex-start', minHeight: 36, justifyContent: 'center' }}>
-              <Ink size={13} weight="extraBold" color={c.textSecondary}>{traduire('Noter la distance')}</Ink>
-            </Pressable>
-          )}
         </>
       )}
     </View>

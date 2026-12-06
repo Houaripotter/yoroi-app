@@ -80,6 +80,9 @@ export type ChronoCardio = {
   suite?: 'garder' | 'suggestion';
   /** 7 novembre 2026 : repris d'un entrainement de la montre (Apple Sante), kcal mesurees comprises (lib/v2/seance/montreCardio.ts) */
   montre?: import('@/lib/v2/seance/montreCardio').MontreCardio;
+  /** 6 décembre 2026 (Houari : « noter les totaux de la machine à la fin ») : les calories affichées par la machine,
+   * gardées pour toi ; elles ne comptent pas dans tes calories mesurées (règles de lib/v2/seance/sourceKcal.ts) */
+  kcalMachine?: number;
 };
 
 export type TypeCardio = 'marche_inclinee' | 'tapis_course' | 'velo' | 'rameur' | 'elliptique' | 'escalier' | 'corde' | 'autre';

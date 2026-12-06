@@ -1961,6 +1961,7 @@ export default function SeanceMuscu() {
                 onTerminer={() => terminerCardio(current)}
                 onManuel={(min) => changerCardio(current.id, (x) => ({ ...x, manuelMin: min > 0 ? min : undefined }))}
                 onDistance={(km) => changerCardio(current.id, (x) => ({ ...x, distanceKm: km > 0 ? km : undefined }))}
+                onKcal={(k) => changerCardio(current.id, (x) => ({ ...x, kcalMachine: k > 0 ? k : undefined }))}
                 zone2={zone2}
                 lectureFc={lectureFc === current.id}
                 onChoisir={() => setChoixCardioFor(current.id)}
