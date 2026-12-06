@@ -18,6 +18,7 @@ import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
 import { SocialPasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { traduire } from '@/lib/i18n/tr';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
@@ -37,6 +38,8 @@ export default function FilScreen() {
   const [horsLigne, setHorsLigne] = useState(false);
   const [signalement, setSignalement] = useState<SignalementOuvert>(null);
   const enCours = useRef(false);
+  const nbPubs = useRef(0);
+  nbPubs.current = pubs?.length ?? 0;
 
   const charger = useCallback(async () => {
     try {
@@ -49,6 +52,8 @@ export default function FilScreen() {
       logger.warn('[fil] lecture', e);
       const code = codeErreur(e);
       setHorsLigne(code !== 'non_connecte');
+      // le fil déjà affiché reste, mais on dit qu'il n'est pas à jour
+      if (code !== 'non_connecte' && nbPubs.current > 0) montrerToast(traduire('Pas de réseau : le fil n’est pas à jour'), 'erreur');
       setErreur(code === 'non_connecte' ? messageErreur(code) : null);
       setPubs((p) => p ?? []);
     }
@@ -70,6 +75,7 @@ export default function FilScreen() {
       if (r.length < 20) setFin(true);
     } catch (e) {
       logger.warn('[fil] suite', e);
+      montrerToast(traduire('Pas de réseau : la suite du fil arrivera plus tard'), 'erreur');
     } finally {
       enCours.current = false;
     }

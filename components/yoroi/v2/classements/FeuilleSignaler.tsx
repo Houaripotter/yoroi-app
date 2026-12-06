@@ -4,8 +4,9 @@
  * Le signalement n'est lu que par l'équipe YOROI. La personne signalée n'est pas prévenue.
  * Proposé aussi : bloquer la personne dans la foulée.
  */
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useEffect, useState } from 'react';
-import { Alert, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Sheet } from '@/components/yoroi/v2/seances/ui';
@@ -63,7 +64,7 @@ export function FeuilleSignaler({ ouvert, onClose, onBloque }: { ouvert: Signale
 
   const bloquerAussi = () => {
     if (!ouvert) return;
-    Alert.alert(traduire('Bloquer {0} ?', ouvert.pseudo), traduire('Vous ne verrez plus rien l’un de l’autre. Il n’est pas prévenu.'), [
+    appAlert(traduire('Bloquer {0} ?', ouvert.pseudo), traduire('Vous ne verrez plus rien l’un de l’autre. Il n’est pas prévenu.'), [
       { text: traduire('Annuler'), style: 'cancel' },
       {
         text: traduire('Bloquer'),
@@ -74,7 +75,7 @@ export function FeuilleSignaler({ ouvert, onClose, onBloque }: { ouvert: Signale
               onBloque?.();
               onClose();
             })
-            .catch((e) => Alert.alert(traduire('Action impossible'), messageErreur(codeErreur(e)))),
+            .catch((e) => appAlert(traduire('Action impossible'), messageErreur(codeErreur(e)))),
       },
     ]);
   };

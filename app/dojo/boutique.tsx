@@ -74,6 +74,7 @@ import { CollectionBientot } from '@/components/yoroi/v2/dojo/CollectionBientot'
 import { CATEGORIES_VIE, PACKS_VIE_PRETS } from '@/lib/v2/dojo/packsVie';
 import type { CategorieVie } from '@/lib/v2/dojo/packsVie';
 import { traduire } from '@/lib/i18n/tr';
+import { ecrireAuSupport } from '@/lib/v2/support/ecrireSupport';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 
 type Tab = 'monde' | 'classique' | 'vie' | 'sport' | 'legende' | 'themes';
@@ -277,9 +278,10 @@ export default function Boutique() {
       const r = await restore();
       const packs = await getOwnedPacks();
       setOwned(packs);
-      if (!r.success) appAlert(traduire('Restauration impossible'), r.error ?? traduire('Réessaie dans un moment.'));
+      const aide = [{ text: traduire('Fermer'), style: 'cancel' as const }, { text: traduire('Écrire au support'), onPress: () => void ecrireAuSupport(traduire('Restauration de mes achats'), r.error ?? null) }];
+      if (!r.success) appAlert(traduire('Restauration impossible'), r.error ?? traduire('Réessaie dans un moment.'), aide);
       else if (r.restored || packs.length) appAlert(traduire('C’est fait'), traduire('Tes achats sont de retour sur ce téléphone.'));
-      else appAlert(traduire('Rien à restaurer'), traduire('Aucun achat trouvé pour ce compte de la boutique.'));
+      else appAlert(traduire('Rien à restaurer'), traduire('Aucun achat trouvé pour ce compte de la boutique. Si tu as payé, écris nous : on regarde avec toi.'), aide);
     } finally {
       setRestoring(false);
     }

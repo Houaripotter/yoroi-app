@@ -2,8 +2,9 @@
  * Classements entre amis : la liste des amis, avec Retirer et Bloquer, puis les personnes bloquées (Débloquer).
  * Bloquer retire l'amitié dans les deux sens : l'autre ne voit plus rien de toi, et son code ne marche plus pour toi.
  */
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useState } from 'react';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Petites } from '@/components/yoroi/v2/seances/kitA';
@@ -15,7 +16,7 @@ import { FeuilleSignaler } from './FeuilleSignaler';
 import type { SignalementOuvert } from './FeuilleSignaler';
 
 function erreur(e: unknown) {
-  Alert.alert(traduire('Action impossible'), messageErreur(codeErreur(e)));
+  appAlert(traduire('Action impossible'), messageErreur(codeErreur(e)));
 }
 
 function LigneAmi({ a, children }: { a: Ami; children: React.ReactNode }) {
@@ -39,13 +40,13 @@ export function Amis({ amis, bloques }: { amis: Ami[]; bloques: Ami[] }) {
   const [signalement, setSignalement] = useState<SignalementOuvert>(null);
 
   const retirer = (a: Ami) =>
-    Alert.alert(traduire('Retirer {0} ?', a.pseudo), traduire('Vous ne serez plus dans le même classement. Un nouveau code vous réunira.'), [
+    appAlert(traduire('Retirer {0} ?', a.pseudo), traduire('Vous ne serez plus dans le même classement. Un nouveau code vous réunira.'), [
       { text: traduire('Annuler'), style: 'cancel' },
       { text: traduire('Retirer'), style: 'destructive', onPress: () => void retirerAmi(a.id).catch(erreur) },
     ]);
 
   const bloquerAmi = (a: Ami) =>
-    Alert.alert(traduire('Bloquer {0} ?', a.pseudo), traduire('Il ne verra plus rien de toi, et ses codes ne marcheront plus pour toi. Il n’est pas prévenu.'), [
+    appAlert(traduire('Bloquer {0} ?', a.pseudo), traduire('Il ne verra plus rien de toi, et ses codes ne marcheront plus pour toi. Il n’est pas prévenu.'), [
       { text: traduire('Annuler'), style: 'cancel' },
       { text: traduire('Bloquer'), style: 'destructive', onPress: () => void bloquer(a.id).catch(erreur) },
     ]);

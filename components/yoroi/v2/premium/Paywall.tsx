@@ -446,7 +446,10 @@ export function Paywall({ source, origine, compteur, preview, recap, onFinish, o
     setBusy(false);
     paywallEvent('restauration', { source: src, resultat: res.success ? (res.restored ? 'retrouve' : 'aucun') : 'erreur' });
     if (res.success && res.restored) startCelebration({ trialEnd: null, restored: true });
-    else if (res.success) appAlert(traduire('Aucun achat trouvé'), traduire("Aucun abonnement actif n’est associé à ce compte {0}.", store));
+    else if (res.success) appAlert(traduire('Aucun achat trouvé'), traduire("Aucun abonnement actif n’est associé à ce compte {0}. Si tu as payé, écris nous : on regarde avec toi.", store), [
+      { text: traduire('Fermer'), style: 'cancel' },
+      { text: traduire('Écrire au support'), onPress: () => void ecrireAuSupport(traduire('Aucun achat trouvé'), null) },
+    ]);
     else if (res.error) {
       const erreurRest = res.error;
       appAlert(traduire('Restauration impossible'), erreurRest, [

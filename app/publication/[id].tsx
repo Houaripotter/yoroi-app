@@ -2,8 +2,9 @@
  * Fil social (étape 3, 5 décembre 2026) : une publication et ses commentaires.
  * Chaque commentaire : Signaler (appui long), ou Supprimer (le tien, ou un commentaire sous ta publication).
  */
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, DeviceEventEmitter, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
+import { DeviceEventEmitter, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -70,9 +71,9 @@ export default function PublicationScreen() {
   };
 
   const supprimer = (cm: Commentaire) =>
-    Alert.alert(traduire('Supprimer ce commentaire ?'), undefined, [
+    appAlert(traduire('Supprimer ce commentaire ?'), undefined, [
       { text: traduire('Annuler'), style: 'cancel' },
-      { text: traduire('Supprimer'), style: 'destructive', onPress: () => void supprimerCommentaire(cm.id).catch((e) => Alert.alert(traduire('Action impossible'), messageErreur(codeErreur(e)))) },
+      { text: traduire('Supprimer'), style: 'destructive', onPress: () => void supprimerCommentaire(cm.id).catch((e) => appAlert(traduire('Action impossible'), messageErreur(codeErreur(e)))) },
     ]);
 
   return (

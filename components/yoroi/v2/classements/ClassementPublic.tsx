@@ -7,8 +7,9 @@
  * La catégorie de poids est proposée à partir du poids du téléphone (jamais envoyé), puis verrouillée 30 jours.
  * Le classement est recalculé toutes les heures par le serveur.
  */
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { Chip, useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Pastille, Petites, useTeinte } from '@/components/yoroi/v2/seances/kitA';
@@ -134,12 +135,12 @@ export function ClassementPublic({ moi, onChange }: { moi: MonProfil; onChange: 
         setChoix(false);
         setRecharge((n) => n + 1);
       } catch (e) {
-        Alert.alert(traduire('Action impossible'), messageErreur(codeErreur(e)));
+        appAlert(traduire('Action impossible'), messageErreur(codeErreur(e)));
       } finally {
         setOccupe(false);
       }
     };
-    Alert.alert(traduire('Choisir {0} ?', nomCategorie(cat)), traduire('Ta catégorie sera verrouillée 30 jours. Ton poids reste sur ton téléphone.'), [
+    appAlert(traduire('Choisir {0} ?', nomCategorie(cat)), traduire('Ta catégorie sera verrouillée 30 jours. Ton poids reste sur ton téléphone.'), [
       { text: traduire('Annuler'), style: 'cancel' },
       { text: traduire('Choisir'), onPress: () => void confirmer() },
     ]);

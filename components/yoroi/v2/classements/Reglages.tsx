@@ -4,8 +4,9 @@
  *  - « Afficher mes kilos à mes amis » : éteint par défaut, seulement avec le premier ;
  *  - modifier son profil, éteindre les classements, « Supprimer mon compte » (tout effacé côté serveur, après confirmation).
  */
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useState } from 'react';
-import { Alert, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -68,7 +69,7 @@ export function Reglages({ moi, onModifierProfil, onFini }: { moi: MonProfil; on
       void changerPoids(false);
       return;
     }
-    Alert.alert(
+    appAlert(
       traduire('Partager ta variation de poids ?'),
       traduire('C’est une donnée de santé. Seule la variation de la semaine en % part, visible par tes amis. Ton poids lui même ne part jamais. Tu peux retirer ton accord quand tu veux : tout chiffre de poids est alors effacé du serveur.'),
       [
@@ -90,7 +91,7 @@ export function Reglages({ moi, onModifierProfil, onFini }: { moi: MonProfil; on
   };
 
   const supprimer = () =>
-    Alert.alert(
+    appAlert(
       traduire('Supprimer ton compte ?'),
       traduire('Ton pseudo, tes amis, tes codes et toutes tes semaines envoyées seront effacés du serveur. C’est définitif. Ton carnet sur le téléphone ne bouge pas.'),
       [
@@ -114,7 +115,7 @@ export function Reglages({ moi, onModifierProfil, onFini }: { moi: MonProfil; on
     );
 
   const eteindre = () =>
-    Alert.alert(traduire('Éteindre les classements ?'), traduire('Plus rien ne partira de ton téléphone. Tu veux aussi effacer ton compte du serveur ?'), [
+    appAlert(traduire('Éteindre les classements ?'), traduire('Plus rien ne partira de ton téléphone. Tu veux aussi effacer ton compte du serveur ?'), [
       { text: traduire('Annuler'), style: 'cancel' },
       {
         text: traduire('Garder mon compte'),

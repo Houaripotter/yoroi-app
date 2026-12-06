@@ -3,8 +3,9 @@
  * Avatar, pseudo, date, texte, résumé de séance en pastilles, photo, J'aime, commentaires,
  * et le menu « ... » : Masquer, Signaler, Bloquer l'auteur, ou Supprimer si c'est la tienne.
  */
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useEffect, useState } from 'react';
-import { ActionSheetIOS, Alert, Platform, Pressable, View } from 'react-native';
+import { ActionSheetIOS, Platform, Pressable, View } from 'react-native';
 import { Image } from 'expo-image';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -38,7 +39,7 @@ function pastillesResume(r: ResumePublication | null): string[] {
 }
 
 function erreur(e: unknown) {
-  Alert.alert(traduire('Action impossible'), messageErreur(codeErreur(e)));
+  appAlert(traduire('Action impossible'), messageErreur(codeErreur(e)));
 }
 
 export function CartePublication({
@@ -91,13 +92,13 @@ export function CartePublication({
   };
 
   const supprimer = () =>
-    Alert.alert(traduire('Supprimer cette publication ?'), traduire('Elle disparaît pour tout le monde, avec ses commentaires et sa photo.'), [
+    appAlert(traduire('Supprimer cette publication ?'), traduire('Elle disparaît pour tout le monde, avec ses commentaires et sa photo.'), [
       { text: traduire('Annuler'), style: 'cancel' },
       { text: traduire('Supprimer'), style: 'destructive', onPress: () => void supprimerPublication(p).then(() => onRetiree(p.id)).catch(erreur) },
     ]);
 
   const bloquerAuteur = () =>
-    Alert.alert(traduire('Bloquer {0} ?', p.pseudo), traduire('Vous ne verrez plus rien l’un de l’autre. Il n’est pas prévenu.'), [
+    appAlert(traduire('Bloquer {0} ?', p.pseudo), traduire('Vous ne verrez plus rien l’un de l’autre. Il n’est pas prévenu.'), [
       { text: traduire('Annuler'), style: 'cancel' },
       { text: traduire('Bloquer'), style: 'destructive', onPress: () => void bloquer(p.author).then(() => onRetiree(p.id, p.author)).catch(erreur) },
     ]);
@@ -117,7 +118,7 @@ export function CartePublication({
         if (i < actions.length) actions[i].faire();
       });
     } else {
-      Alert.alert(p.pseudo, undefined, [...actions.map((a) => ({ text: a.label, style: a.danger ? ('destructive' as const) : ('default' as const), onPress: a.faire })), { text: traduire('Annuler'), style: 'cancel' as const }]);
+      appAlert(p.pseudo, undefined, [...actions.map((a) => ({ text: a.label, style: a.danger ? ('destructive' as const) : ('default' as const), onPress: a.faire })), { text: traduire('Annuler'), style: 'cancel' as const }]);
     }
   };
 

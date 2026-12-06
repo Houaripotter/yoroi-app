@@ -4,8 +4,9 @@
  * La photo est recompressée sur le téléphone avant l'envoi, ce qui retire sa position GPS.
  * Le résumé de séance ne contient aucune donnée de santé (ni fréquence cardiaque, ni calories, ni poids du corps).
  */
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useEffect, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, Switch, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Switch, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Image } from 'expo-image';
 import { launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync, requestMediaLibraryPermissionsAsync } from 'expo-image-picker';
@@ -86,7 +87,7 @@ export default function PublierScreen() {
           titre={traduire('Publier')}
           onRetour={() => {
             if (vide) return router.back();
-            Alert.alert(traduire('Abandonner la publication ?'), undefined, [
+            appAlert(traduire('Abandonner la publication ?'), undefined, [
               { text: traduire('Continuer'), style: 'cancel' },
               { text: traduire('Abandonner'), style: 'destructive', onPress: () => router.back() },
             ]);
