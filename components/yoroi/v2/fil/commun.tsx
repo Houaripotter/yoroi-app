@@ -13,6 +13,8 @@ import { lireMonProfil } from '@/lib/v2/social/compte';
 import type { MonProfil } from '@/lib/v2/social/compte';
 import { idConnecte, lireInterrupteur, serveurConfigure } from '@/lib/v2/social/supabase';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
+import { accepterRegles, reglesAcceptees } from '@/lib/v2/social/fil';
 
 // 6 décembre 2026 (audit « casse ton app ») : sans réseau, « hors_ligne » au lieu de « Active d'abord les classements »
 export type EtatSocial = { etape: 'chargement' } | { etape: 'pas_pret' } | { etape: 'hors_ligne'; reessayer: () => void } | { etape: 'pret'; moi: MonProfil };
@@ -74,4 +76,22 @@ export function ilYA(iso: string, maintenant: Date = new Date()): string {
   if (s < 2 * 86400) return traduire('hier');
   const d = new Date(t);
   return jourMois(d, d.getFullYear() !== maintenant.getFullYear());
+}
+
+/**
+ * Règles de la communauté (App Store 1.2) : à accepter une seule fois, avant la première publication ou le
+ * premier commentaire. Renvoie vrai si c'est accepté (déjà, ou maintenant).
+ */
+export async function demanderRegles(): Promise<boolean> {
+  if (await reglesAcceptees()) return true;
+  return new Promise<boolean>((resoudre) => {
+    appAlert(
+      traduire('Les règles de la communauté'),
+      traduire('Pas de nudité ni de contenu sexuel. Pas de violence choquante. Pas de haine, de harcèlement ni de moquerie. Pas de spam.\n\nChaque photo et chaque texte sont vérifiés avant d’être publiés. Un contenu signalé par trois personnes est masqué, puis revu sous 24 heures. Un compte qui ne respecte pas ces règles est retiré.\n\nTolérance zéro.'),
+      [
+        { text: traduire('Annuler'), style: 'cancel', onPress: () => resoudre(false) },
+        { text: traduire('J’accepte'), onPress: () => { void accepterRegles().finally(() => resoudre(true)); } },
+      ],
+    );
+  });
 }

@@ -18,7 +18,7 @@ import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { Pastille, useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { BoutonTexte, Carte, Champ, Message } from '@/components/yoroi/v2/classements/kit';
-import { SocialPasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
+import { SocialPasPret, demanderRegles, usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { getTrainings } from '@/lib/database';
 import { getSportName } from '@/lib/sports';
 import { traduire } from '@/lib/i18n/tr';
@@ -83,6 +83,7 @@ export default function PublierScreen() {
   };
 
   const envoyer = async () => {
+    if (!(await demanderRegles())) return false;
     setOccupe(true);
     setErreur(null);
     try {

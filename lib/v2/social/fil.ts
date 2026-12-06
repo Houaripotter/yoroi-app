@@ -8,6 +8,7 @@
  *    la recompression retire les données EXIF, dont la position GPS ;
  *  - les photos sont dans un espace privé, lues par des liens signés d'une heure.
  */
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 import * as FileSystem from 'expo-file-system/legacy';
 import { DeviceEventEmitter } from 'react-native';
@@ -93,6 +94,31 @@ async function client() {
   return c;
 }
 
+/**
+ * Le filtre du serveur (fonction Edge « moderer ») : vérifie le texte et la photo avant de publier ou commenter.
+ * Un contenu choquant est refusé (la photo envoyée est effacée par le serveur). Le feu vert est lié à CE texte.
+ */
+async function verifierContenu(corps: { type: 'publication' | 'commentaire'; id?: string; texte: string; photo?: string | null }): Promise<void> {
+  const c = await client();
+  const { data, error } = await c.functions.invoke('moderer', { body: corps });
+  if (error) {
+    logger.warn('[fil] filtre indisponible', error.message);
+    throw new ErreurFil('moderation_requise');
+  }
+  const r = data as { ok?: boolean; raison?: string } | null;
+  if (!r?.ok) throw new ErreurFil(r?.raison === 'filtre_indisponible' ? 'filtre_indisponible' : 'contenu_refuse');
+}
+
+/** Les règles de la communauté : acceptées une fois sur ce téléphone, gardées aussi sur le serveur. */
+const CLE_REGLES = 'yoroi.fil.reglesAcceptees';
+export async function reglesAcceptees(): Promise<boolean> {
+  return (await AsyncStorage.getItem(CLE_REGLES).catch(() => null)) === '1';
+}
+export async function accepterRegles(): Promise<void> {
+  await AsyncStorage.setItem(CLE_REGLES, '1');
+  await rpc<null>('accept_community_rules').catch((e) => logger.warn('[fil] règles non notées sur le serveur', e));
+}
+
 async function rpc<T>(nom: string, params?: Record<string, unknown>): Promise<T> {
   const c = await client();
   const { data, error } = await c.rpc(nom, params ?? {});
@@ -160,11 +186,13 @@ export async function publier(p: { texte?: string; resume?: ResumePublication | 
     }
   }
 
+  const corpsTexte = (p.texte ?? '').trim().slice(0, LONGUEUR_TEXTE);
   try {
+    if (corpsTexte || chemin) await verifierContenu({ type: 'publication', id, texte: corpsTexte, photo: chemin });
     await rpc<string>('create_post', {
       p_id: id,
       p_kind: p.resume ? 'seance' : 'texte',
-      p_body: (p.texte ?? '').trim().slice(0, LONGUEUR_TEXTE) || null,
+      p_body: corpsTexte || null,
       p_summary: p.resume ?? null,
       p_photo_path: chemin,
     });
@@ -201,7 +229,9 @@ export async function lireCommentaires(id: string): Promise<Commentaire[]> {
 }
 
 export async function commenter(id: string, texte: string): Promise<void> {
-  await rpc<string>('add_comment', { p_post: id, p_body: texte.trim().slice(0, LONGUEUR_COMMENTAIRE) });
+  const corps = texte.trim().slice(0, LONGUEUR_COMMENTAIRE).trim();
+  await verifierContenu({ type: 'commentaire', texte: corps });
+  await rpc<string>('add_comment', { p_post: id, p_body: corps });
   changer();
 }
 

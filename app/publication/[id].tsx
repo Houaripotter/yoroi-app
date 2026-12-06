@@ -15,7 +15,7 @@ import { Avatar, Champ, Message } from '@/components/yoroi/v2/classements/kit';
 import { FeuilleSignaler } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import type { SignalementOuvert } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
-import { ilYA, SocialPasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
+import { ilYA, SocialPasPret, usePretSocial, demanderRegles } from '@/components/yoroi/v2/fil/commun';
 import { traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
@@ -58,6 +58,7 @@ export default function PublicationScreen() {
 
   const envoyer = async () => {
     if (!id || !texte.trim()) return;
+    if (!(await demanderRegles())) return false;
     setOccupe(true);
     setErreur(null);
     try {

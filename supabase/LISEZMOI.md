@@ -182,3 +182,19 @@ Pour la mettre en place plus tard :
 La clé `service_role` reste dans Supabase. Jamais dans l'app, jamais dans `.env`.
 
 Ne supprime jamais un fichier de sauvegarde avec du SQL (`delete from storage.objects`) : la ligne part, mais le fichier reste sur le disque. Passe toujours par l'écran Storage ou l'API.
+
+---
+
+## Modération du fil (6 décembre 2026)
+
+Déjà en place sur le serveur : la fonction Edge `moderer` et le SQL `20261206180000_moderation_fil.sql`.
+
+1. Avant chaque publication ou commentaire, l'app demande l'avis de `moderer`. Elle vérifie le texte et la photo avec la modération gratuite d'OpenAI. Un contenu choquant est refusé, la photo est effacée.
+
+2. Trois personnes différentes signalent le même contenu : il est masqué pour tout le monde (`hidden_by_admin = true`). Si c'est sain, remets la case à `false` dans le Table Editor.
+
+3. Avant sa première publication, chacun accepte les règles de la communauté (date dans `profiles.rules_accepted_at`).
+
+Pour que le filtre marche vraiment, il faut le secret `OPENAI_API_KEY` dans **Edge Functions**, puis **Secrets**. Sans lui, tout passe (le fil marche, mais sans filtre).
+
+Pour lire les signalements : Table Editor, table `reports`, colonne `status` (nouveau, vu, traite).

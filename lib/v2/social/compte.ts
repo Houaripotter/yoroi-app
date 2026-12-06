@@ -89,6 +89,14 @@ export function messageErreur(code: string | null | undefined): string {
       return traduire('La photo n’est pas arrivée. Réessaie.');
     case 'deja_publie':
       return traduire('C’est déjà publié.');
+    case 'contenu_refuse':
+      return traduire('Ce contenu ne respecte pas les règles de la communauté : nudité, violence ou haine. Il n’a pas été publié.');
+    case 'filtre_indisponible':
+      return traduire('La vérification de la photo ne répond pas. Réessaie dans un instant.');
+    case 'moderation_requise':
+      return traduire('La vérification n’a pas pu se faire. Réessaie.');
+    case 'photo_trop_lourde':
+      return traduire('Cette photo est trop lourde. Choisis en une autre.');
     default:
       return traduire('Une erreur est survenue. Réessaie plus tard.');
   }
