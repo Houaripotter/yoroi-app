@@ -37,6 +37,7 @@ import { traduire } from '@/lib/i18n/tr';
 import { useIllustrations, type NomSticker } from '@/components/yoroi/v2/stickers';
 import { useCoffrePret } from '@/components/yoroi/v2/dojo/useCoffrePret';
 import { changementDOnglet, deplierBarre, useBarreRepliee } from '@/lib/v2/nav/barreDefilement';
+import { FeuillePlus } from '@/components/yoroi/v2/plus/FeuillePlus';
 import { TAILLE_BULLE, bulleSousLeDoigt, positionsBulles, routeRaccourci, type IdRaccourci } from '@/lib/v2/nav/raccourcisPlus';
 import { getEspace } from '@/lib/v2/espace';
 
@@ -65,9 +66,10 @@ const BULLES: Record<IdRaccourci, { sticker: NomSticker; nom: () => string; a11y
 
 // Mesures de la maquette
 const HAUT = 70;
-const ROND = 62;
+// 6 décembre 2026 (Houari : « le + plus gros, en bleu, qu'on le voie bien ») : 66 au lieu de 62, bleu plein
+const ROND = 66;
 const BORD = 14;
-const DROITE_PILULE = 86;
+const DROITE_PILULE = 90;
 const MINI_HAUT = 52;
 const MINI_ICONE = 42;
 const MINI_ECART = 4;
@@ -239,7 +241,8 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
       });
     const glisse = Gesture.Pan()
       .runOnJS(true)
-      .enabled(!visite)
+      // 6 décembre 2026 : plus d'éventail à glisser, la feuille s'ouvre d'un toucher
+      .enabled(false)
       .activateAfterLongPress(APPUI_LONG)
       .onStart((e) => {
         glisseActif.current = true;
@@ -276,7 +279,8 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
       { scale: interpolate(repli.value, [0, 1], [1, MINI_HAUT / ROND]) * (1 - appui.value * 0.06) },
     ],
   }));
-  const styleNuit = useAnimatedStyle(() => ({ opacity: eventail.value }));
+  // 6 décembre 2026 : le + reste bleu plein, ouvert ou fermé
+  const styleNuit = useAnimatedStyle(() => ({ opacity: 1 }));
   const styleCroix = useAnimatedStyle(() => ({ transform: [{ rotate: `${eventail.value * 45}deg` }] }));
   const stylePlusClair = useAnimatedStyle(() => ({ opacity: 1 - eventail.value }));
   const styleVoile = useAnimatedStyle(() => ({ opacity: eventail.value }));
@@ -392,27 +396,22 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
       </Animated.View>
 
       {/* 2. les bulles de l'eventail */}
-      {voile
-        ? positions.map((r, i) => (
-            <Bulle
-              key={r.id}
-              id={r.id}
-              rang={i}
-              gauche={plusX + r.dx - TAILLE_BULLE / 2}
-              bas={plusBas - r.dy - TAILLE_BULLE / 2}
-              dx={r.dx}
-              dy={r.dy}
-              texte={c.accent}
-              ouvert={ouvert}
-              choisie={survol === r.id}
-              reduit={reduit}
-              sombre={isDark}
-              surface={c.surface}
-              img={illus.img(BULLES[r.id].sticker)}
-              onPress={() => lancer(r.id)}
-            />
-          ))
-        : null}
+      {/* 6 décembre 2026 (maquette 10A) : la feuille « Qu'est-ce que tu fais ? » remplace l'éventail de bulles */}
+      {ouvert ? (
+        <FeuillePlus
+          bas={bottom + HAUT + 12}
+          onLancer={lancer}
+          onAller={(r) => {
+            impactAsync(ImpactFeedbackStyle.Medium).catch(() => {});
+            fermer();
+            router.push((r.params ? { pathname: r.pathname, params: r.params } : r.pathname) as any);
+          }}
+          onTout={() => {
+            fermer();
+            onPressAdd();
+          }}
+        />
+      ) : null}
 
       {/* le + : rond de verre a droite ; appui court /ajouter, appui long l'eventail */}
       <Animated.View style={[styles.plusPlace, { bottom: bottom + (HAUT - ROND) / 2, right: BORD }, stylePlus]}>
@@ -422,7 +421,7 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
               accessible
               accessibilityRole="button"
               accessibilityLabel={traduire("Enregistrer une séance, une pesée ou une mesure")}
-              accessibilityHint={visite ? undefined : ouvert ? traduire('Fermer') : traduire('Ouvre tes raccourcis : Pesée, Muscu, Combat, Chrono et Tout')}
+              accessibilityHint={visite ? undefined : ouvert ? traduire('Fermer') : traduire('Ouvre « Qu’est-ce que tu fais ? » : ta séance du jour, la pesée, le combat, le cardio et plus')}
               accessibilityState={{ expanded: ouvert }}
               accessibilityActions={[{ name: 'activate' }, { name: 'raccourcis', label: traduire('Raccourcis') }]}
               onAccessibilityAction={(e) => {

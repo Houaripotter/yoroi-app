@@ -1,0 +1,103 @@
+/**
+ * Le menu du bouton + (6 décembre 2026, maquette 10A choisie par Houari) : une feuille « Qu'est-ce que tu fais ? »
+ * qui sort au dessus de la barre d'onglets, au lieu de l'éventail de bulles.
+ *  1. ta séance du jour (celle de ton programme), en bleu nuit, avec « Go » ; sans programme : la séance libre ;
+ *  2. six grosses tuiles : Pesée, Combat, Cardio, Chrono, Photo, Mesures ;
+ *  3. en bas : « Séance déjà faite » et « Tout » (la page Ajouter, comme avant).
+ * La séance express (20, 30, 45, 60 min) viendra se poser sous la séance du jour quand le coach saura la faire.
+ */
+import React from 'react';
+import { Image, Pressable, ScrollView, View } from 'react-native';
+import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
+import { useYoroiTheme } from '@/components/yoroi';
+import { Ink } from '@/components/yoroi/v2/Ink';
+import { useIllustrations } from '@/components/yoroi/v2/stickers';
+import type { NomSticker } from '@/components/yoroi/v2/stickers';
+import { useProgrammeAccueil } from '@/components/yoroi/v2/accueil/useProgrammeAccueil';
+import { routeDuJour } from '@/lib/v2/programmes/lancer';
+import { semaineDuProgramme } from '@/lib/v2/programmes/suivi';
+import { localISO } from '@/lib/v2/accueil/hydration';
+import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { traduire } from '@/lib/i18n/tr';
+import type { IdRaccourci } from '@/lib/v2/nav/raccourcisPlus';
+
+const NUIT = '#1D2033';
+const OR = '#F2C94C';
+
+type Route = { pathname: string; params?: Record<string, string> };
+type Tuile = { cle: string; sticker: NomSticker; nom: string; sous: string; fond: string; onPress: () => void };
+
+export function FeuillePlus({ bas, onLancer, onAller, onTout }: { bas: number; onLancer: (id: IdRaccourci) => void; onAller: (route: Route) => void; onTout: () => void }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const sombre = theme.isDark;
+  const illus = useIllustrations();
+  const programme = useProgrammeAccueil();
+  const v = programme.prochaine;
+  const d = programme.d;
+  const aujourdhui = !!v && v.jp.date === localISO();
+
+  const lancerSeance = () => {
+    if (v && d) {
+      const r = routeDuJour(d.p, v.jp.jour!, semaineDuProgramme(d.actif, new Date(`${v.jp.date}T12:00:00`)));
+      onAller({ pathname: r.pathname, params: r.params as Record<string, string> | undefined });
+    } else onLancer('muscu');
+  };
+
+  const pastel = (clair: string) => (sombre ? 'rgba(255,255,255,0.06)' : clair);
+  const tuiles: Tuile[] = [
+    { cle: 'pesee', sticker: 'balance', nom: traduire('Pesée'), sous: traduire('ton poids'), fond: pastel('#E9F6EF'), onPress: () => onLancer('pesee') },
+    { cle: 'combat', sticker: 'gants', nom: traduire('Combat'), sous: traduire('JJB, boxe, MMA'), fond: pastel('#FDEDEA'), onPress: () => onLancer('combat') },
+    { cle: 'cardio', sticker: 'course', nom: traduire('Cardio'), sous: traduire('course, marche'), fond: pastel('#EAF0FE'), onPress: () => onAller({ pathname: '/seance/cardio' }) },
+    { cle: 'chrono', sticker: 'chrono', nom: traduire('Chrono'), sous: traduire('rounds, repos'), fond: pastel('#F1ECFB'), onPress: () => onLancer('chrono') },
+    { cle: 'photo', sticker: 'appareil_photo', nom: traduire('Photo'), sous: traduire('ta forme'), fond: pastel('#FFF1E6'), onPress: () => onAller({ pathname: '/photos' }) },
+    { cle: 'mesures', sticker: 'metre_ruban', nom: traduire('Mesures'), sous: traduire('au ruban'), fond: pastel('#EEF6F9'), onPress: () => onAller({ pathname: '/measurements' }) },
+  ];
+
+  return (
+    <Animated.View
+      entering={FadeInDown.duration(200)}
+      exiting={FadeOutDown.duration(150)}
+      style={{ position: 'absolute', left: 10, right: 10, bottom: bas, maxHeight: 620, borderRadius: 30, backgroundColor: sombre ? c.surface : '#F6F7FC', shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 30, shadowOffset: { width: 0, height: 14 }, elevation: 18 }}
+    >
+      <ScrollView contentContainerStyle={{ padding: 14, gap: 12 }} showsVerticalScrollIndicator={false} bounces={false}>
+        <Ink size={22} weight="black" tight accessibilityRole="header" style={{ paddingHorizontal: 4 }}>{traduire('Qu’est-ce que tu fais ?')}</Ink>
+
+        <Pressable onPress={lancerSeance} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 22, backgroundColor: NUIT, padding: 14, opacity: pressed ? 0.9 : 1 })}>
+          <Image source={illus.img('musculation')} style={{ width: 50, height: 50 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+          <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+            <Ink size={11} weight="black" color={OR} style={{ letterSpacing: 1 }}>
+              {(v ? (aujourdhui ? traduire('Ta séance du jour') : traduire('Ta prochaine séance')) : traduire('Séance de muscu')).toLocaleUpperCase()}
+            </Ink>
+            <Ink size={16} weight="black" color="#FFFFFF" numberOfLines={1}>{v ? sansTiret(v.nom) : traduire('Séance libre')}</Ink>
+            {v && !aujourdhui ? <Ink size={12} weight="bold" color="rgba(255,255,255,0.75)" numberOfLines={1}>{v.quand}</Ink> : null}
+          </View>
+          <View style={{ borderRadius: 999, backgroundColor: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 9 }}>
+            <Ink size={14} weight="black" color={NUIT}>{traduire('Go')}</Ink>
+          </View>
+        </Pressable>
+
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {tuiles.map((t) => (
+            <Pressable key={t.cle} onPress={t.onPress} accessibilityRole="button" accessibilityLabel={`${t.nom}, ${t.sous}`} style={({ pressed }) => ({ width: '31%', flexGrow: 1, borderRadius: 20, backgroundColor: t.fond, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center', gap: 3, opacity: pressed ? 0.8 : 1 })}>
+              <Image source={illus.img(t.sticker)} style={{ width: 44, height: 44 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+              <Ink size={14} weight="black" numberOfLines={1}>{t.nom}</Ink>
+              <Ink size={11} weight="bold" color={c.textSecondary} numberOfLines={1}>{t.sous}</Ink>
+            </Pressable>
+          ))}
+        </View>
+
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <Pressable onPress={() => onAller({ pathname: '/seance/deja-faite' })} accessibilityRole="button" style={({ pressed }) => ({ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 16, backgroundColor: c.surface, paddingVertical: 10, paddingHorizontal: 10, opacity: pressed ? 0.8 : 1 })}>
+            <Image source={illus.img('carnet')} style={{ width: 28, height: 28 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Ink size={13} weight="extraBold" numberOfLines={1} style={{ flexShrink: 1 }}>{traduire('Séance déjà faite')}</Ink>
+          </Pressable>
+          <Pressable onPress={onTout} accessibilityRole="button" accessibilityLabel={traduire('Tout ce que tu peux enregistrer')} style={({ pressed }) => ({ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 16, backgroundColor: c.surface, paddingVertical: 10, paddingHorizontal: 10, opacity: pressed ? 0.8 : 1 })}>
+            <Image source={illus.img('etincelles')} style={{ width: 28, height: 28 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Ink size={13} weight="extraBold" numberOfLines={1}>{traduire('Tout')}</Ink>
+          </Pressable>
+        </View>
+      </ScrollView>
+    </Animated.View>
+  );
+}
