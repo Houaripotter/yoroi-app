@@ -19,7 +19,7 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { LargeurPage } from '@/components/yoroi/v2/PageLarge';
-import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { BoutonTexte, Carte, Message, TeteCarte } from '@/components/yoroi/v2/classements/kit';
 import { CarreSticker, Petites, useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { ToggleRow } from '@/components/yoroi/v2/espace/ui';
@@ -198,6 +198,7 @@ export default function SauvegardeEnLigneScreen() {
     }
   };
 
+  const [sauveOk, marquerSauveOk] = useReussi();
   const sauver = async () => {
     setOccupe('sauver');
     setErreur(null);
@@ -207,6 +208,7 @@ export default function SauvegardeEnLigneScreen() {
       if (r.ok) {
         notificationAsync(NotificationFeedbackType.Success).catch(() => {});
         setInfo(traduire('Sauvegarde envoyée, chiffrée : {0}.', taille(r.taille)));
+        marquerSauveOk();
       } else setErreur(phraseErreur(r.erreur));
     } finally {
       setOccupe(null);
@@ -409,7 +411,7 @@ export default function SauvegardeEnLigneScreen() {
           <Message texte={info} />
           <Message texte={progression} />
           <Message texte={erreur} erreur />
-          <BoutonPrincipal label={traduire('Sauvegarder maintenant')} onPress={() => void sauver()} loading={occupe === 'sauver'} disabled={!!occupe} />
+          <BoutonPrincipal label={traduire('Sauvegarder maintenant')} onPress={() => void sauver()} loading={occupe === 'sauver'} disabled={!!occupe} reussi={sauveOk ? traduire('Sauvegardé') : false} />
           <BoutonTexte label={traduire('Restaurer')} onPress={restaurerAvecCle} disabled={!!occupe} />
         </Carte>
         <Carte style={{ gap: 10 }}>

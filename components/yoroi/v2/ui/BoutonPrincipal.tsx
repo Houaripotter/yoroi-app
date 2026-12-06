@@ -6,9 +6,11 @@
  * Les boutons secondaires (blanc ou pastel clair) ne passent pas par ici.
  */
 import React from 'react';
-import { ActivityIndicator, PixelRatio, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Animated, PixelRatio, Pressable, StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import Svg, { Path } from 'react-native-svg';
+import { traduire } from '@/lib/i18n/tr';
 import * as Haptics from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -100,6 +102,11 @@ export type BoutonPrincipalProps = {
   onPress?: () => void;
   disabled?: boolean;
   loading?: boolean;
+  /**
+   * 6 décembre 2026 (règle 1 de la vidéo « app premium » : savoir que ça a marché) : le bouton devient une coche
+   * avec « C'est fait » (ou le texte donné) le temps de le voir. Voir useReussi() pour l'allumer 1,4 seconde.
+   */
+  reussi?: boolean | string;
   accessibilityLabel?: string;
   accessibilityHint?: string;
   /** icone dessinee dans la couleur du texte */
@@ -142,6 +149,7 @@ export function BoutonPrincipal({
   onPress,
   disabled,
   loading,
+  reussi,
   accessibilityLabel,
   accessibilityHint,
   icone,
@@ -238,6 +246,13 @@ export function BoutonPrincipal({
           ) : null}
           {loading ? (
             <ActivityIndicator color={texte} />
+          ) : reussi ? (
+            <CocheReussi>
+              <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+                <Path d="M5 12.5l4.5 4.5L19 7.5" stroke={texte} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+              </Svg>
+              <Ink size={taille} weight="extraBold" color={texte} numberOfLines={1}>{typeof reussi === 'string' ? reussi : traduire('C’est fait')}</Ink>
+            </CocheReussi>
           ) : children ? (
             children(texte)
           ) : (
@@ -303,5 +318,35 @@ export function HabillageBoutonPrincipal({
       ) : null}
       {children(texte)}
     </View>
+  );
+}
+
+/**
+ * La coche « C'est fait » le temps de la voir (6 décembre 2026). Exemple :
+ *   const [reussi, marquerReussi] = useReussi();
+ *   <BoutonPrincipal reussi={reussi} onPress={async () => { await sauver(); marquerReussi(); }} />
+ */
+export function useReussi(duree = 1400): [boolean, () => void] {
+  const [reussi, setReussi] = React.useState(false);
+  const minuteur = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  React.useEffect(() => () => { if (minuteur.current) clearTimeout(minuteur.current); }, []);
+  const marquer = React.useCallback(() => {
+    if (minuteur.current) clearTimeout(minuteur.current);
+    setReussi(true);
+    minuteur.current = setTimeout(() => setReussi(false), duree);
+  }, [duree]);
+  return [reussi, marquer];
+}
+
+/** La coche arrive avec un petit rebond (Animated de React Native : rien à initialiser, marche aussi dans les tests) */
+function CocheReussi({ children }: { children: React.ReactNode }) {
+  const v = React.useRef(new Animated.Value(0.6)).current;
+  React.useEffect(() => {
+    Animated.spring(v, { toValue: 1, friction: 5, tension: 160, useNativeDriver: true }).start();
+  }, [v]);
+  return (
+    <Animated.View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, transform: [{ scale: v }] }}>
+      {children}
+    </Animated.View>
   );
 }
