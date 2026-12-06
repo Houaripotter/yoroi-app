@@ -63,6 +63,7 @@ import { EnTeteAccueil } from '@/components/yoroi/v2/accueil/EnTeteAccueil';
 import { CarteSemaine } from '@/components/yoroi/v2/accueil/CarteSemaine';
 import { PodiumAmis } from '@/components/yoroi/v2/accueil/PodiumAmis';
 import { CarteCompte } from '@/components/yoroi/v2/accueil/CarteCompte';
+import { TaJournee } from '@/components/yoroi/v2/accueil/TaJournee';
 import { MotivationAccueil } from '@/components/yoroi/v2/accueil/MotivationAccueil';
 import { ENTETE_PASTEL, HAUT_VOL_CARTE, hauteurSceneCarte, hautSceneCarte, SCENE_CARTE } from '@/lib/v2/saisons/geometrie';
 import { CartePoids } from '@/components/yoroi/v2/accueil/CartePoids';
@@ -581,12 +582,24 @@ export default function Accueil() {
             <ProgressionDansScene armure={armure} />
           </TourAnchor>
 
+          {/* 6 décembre 2026 (maquette 11D choisie par Houari, après l'avis d'un collègue : « trop d'infos sur l'accueil ») :
+              en haut, seulement Ta journée à cocher ; ton poids, ta séance en détail, ta semaine et le reste passent dans
+              « Voir plus » */}
+          <TaJournee series={series} trainings={data.trainings} />
+
           {/* 5 décembre 2026 (maquette 8B) : le mini podium de tes amis, seulement si les classements sont activés */}
           <PodiumAmis />
 
           {/* 6 décembre 2026 : « Crée ton compte », tant que la sauvegarde avec un compte n'est pas allumée */}
           <CarteCompte />
 
+          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : completerProfil.visible ? <CompleterProfil controle={completerProfil} /> : null}
+
+          {/* 26 octobre 2026 : apres la visite guidee, une seule fois, le coach propose ton programme (Oui ou Plus tard) */}
+          <PropositionCoach />
+
+          {toutVoir ? (
+            <>
           {/* Ton poids */}
           <Enter i={0}>
             <TourAnchor id="accueil.poids" rayon={28}>
@@ -647,16 +660,10 @@ export default function Accueil() {
           {/* 5 décembre 2026 : une compétition dans 6 semaines ou moins monte ici, avec ta coupe de poids */}
           {competitionProche ? <TuileCompetition c={data.competition} /> : null}
 
-          {repriseApp.visible ? <CarteRepriseApp controle={repriseApp} /> : completerProfil.visible ? <CompleterProfil controle={completerProfil} /> : <CarteCorpsAccueil controle={carteCorps} />}
+          {!repriseApp.visible && !completerProfil.visible ? <CarteCorpsAccueil controle={carteCorps} /> : null}
 
           <BackupNotice />
 
-          {/* 26 octobre 2026 : apres la visite guidee, une seule fois, le coach propose ton programme (Oui ou Plus tard) */}
-          <PropositionCoach />
-
-
-          {toutVoir ? (
-            <>
           {/* vague 37 : tes outils, en un toucher. 27 octobre 2026 : sous Ton poids, comme la maquette */}
           <Enter i={0}>
             {/* la rangee defile jusqu'au bord de l'ecran : le cadre va jusqu'au bord, sans les marges de la rangee */}

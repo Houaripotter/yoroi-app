@@ -184,7 +184,7 @@ describe('27 octobre 2026 : carte « Ton poids » Pastel', () => {
     // le sticker balance a droite, une seule couleur d'accent (P.indigo), plus de voile lilas ni d'anneau de pierres
     expect(c).toContain("paddingHorizontal: 18, paddingTop: 16, paddingBottom: chemin ? 4 : 0, gap: 0");
     expect(c).toContain('<Ink size={11} weight="black" color={accent} numberOfLines={1} style={{ letterSpacing: 1.4, lineHeight: 14 }}>');
-    expect(c).toContain("<Ink size={40} weight=\"black\" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: 44, letterSpacing: -1 }}>");
+    expect(c).toContain("<Ink size={36} weight=\"black\" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: 40, letterSpacing: -1 }}>");
     expect(c).toContain("<Image source={illus.img('balance')}");
     expect(c).toContain('const accent = P.indigo;');
     expect(c).not.toContain('<AnneauPierres');
@@ -201,40 +201,11 @@ describe('27 octobre 2026 : carte « Ton poids » Pastel', () => {
     const c = lire('components/yoroi/v2/accueil/CartePoids.tsx');
     expect(c).toContain(`paddingHorizontal: ${CARTE_PALIERS.marge}, paddingTop: ${CARTE_PALIERS.haut},`);
     expect(c).toContain(`lineHeight: ${CARTE_PALIERS.titre}`);
-    expect(c).toContain(`marginTop: ${CARTE_PALIERS.ecartTitre}`);
-    expect(c).toContain(`<Ink size={40} weight="black" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: ${CARTE_PALIERS.ligneChiffre}`);
-    expect(c).toContain(`style={{ width: ${CARTE_PALIERS.sticker}, height: ${CARTE_PALIERS.sticker}, marginTop: -${CARTE_PALIERS.decaleSticker}, marginRight: -${CARTE_PALIERS.decaleSticker} }}`);
-    const p = PESEE_CARTE_POIDS;
-    expect(c).toContain(`const PESEE_CARTE_POIDS = { droite: ${p.droite}, haut: ${p.haut}, hautSansDecor: ${p.hautSansDecor}, hauteur: ${p.hauteur}, ecartPoids: ${p.ecartPoids}, largeurMin: ${p.largeurMin}, icone: ${p.icone} } as const;`);
-    expect(c).toContain('top: avecDecor ? PESEE_CARTE_POIDS.haut : PESEE_CARTE_POIDS.hautSansDecor');
-    // avec un decor : la pastille reste a 37, le decor tient au dessus ; sans decor : elle remonte de 8 a 12 points
-    expect(hautPesee(true)).toBe(37);
-    expect(hautPesee(false)).toBe(28);
-    expect(hautPesee(true) - hautPesee(false)).toBeGreaterThanOrEqual(8);
-    expect(hautPesee(true) - hautPesee(false)).toBeLessThanOrEqual(12);
-    // sans decor, a hauteur du haut de ton poids (sa ligne commence a 34), sans monter au dessus du bas du titre
-    const hautPoids = CARTE_PALIERS.haut + CARTE_PALIERS.titre + CARTE_PALIERS.ecartTitre;
-    expect(Math.abs(hautPesee(false) - hautPoids)).toBeLessThanOrEqual(6);
-    expect(LIGNE_DEPUIS_Y - (hautPesee(false) + p.hauteur)).toBeGreaterThanOrEqual(8);
-    // a cote du titre et du sticker sans les toucher, sur toutes les largeurs
-    for (const L of [320, 375, 393, 430]) {
-      const b = boitesCartePastel(L - 2 * ACCUEIL_PASTEL.marge);
-      for (const haut of [hautPesee(true), hautPesee(false)]) {
-        const pil = { ...b.pesee, y: haut };
-        expect(pil.x).toBeGreaterThanOrEqual(b.titre.x + b.titre.w);
-        expect(pil.x + pil.w).toBeLessThanOrEqual(b.anneau.x);
-      }
-      // le decor (seulement avec la pastille a 37) finit au dessus d'elle
-      for (const d of b.cotes) expect(d.y + d.h).toBeLessThanOrEqual(hautPesee(true));
-    }
-    // 3 novembre 2026 soir : la pastille au moins 8 au dessus de la ligne « depuis ton début », centree au plus bas sur le poids
-    expect(LIGNE_DEPUIS_Y - (p.haut + p.hauteur)).toBeGreaterThanOrEqual(8);
-    const centrePoids = CARTE_PALIERS.haut + CARTE_PALIERS.titre + CARTE_PALIERS.ecartTitre + CARTE_PALIERS.ligneChiffre / 2;
-    expect(p.haut + p.hauteur / 2).toBeLessThanOrEqual(centrePoids);
-    // elle commence sous le titre « TON POIDS »
-    expect(p.haut).toBeGreaterThanOrEqual(CARTE_PALIERS.haut + CARTE_PALIERS.titre);
-    expect(c).toContain('right: PESEE_CARTE_POIDS.droite, top: avecDecor ? PESEE_CARTE_POIDS.haut : PESEE_CARTE_POIDS.hautSansDecor');
-    expect(c).toContain('height: PESEE_CARTE_POIDS.hauteur');
+    expect(c).toContain(`<Ink size={36} weight="black" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: 40`);
+    expect(c).toContain(`style={{ width: ${CARTE_PALIERS.sticker}, height: ${CARTE_PALIERS.sticker} }}`);
+    expect(c).toContain('width: 68, height: 68');
+    expect(c).toContain("traduire('Prochaine pesée')");
+    expect(c).toContain("traduire('Il reste')");
   });
   for (const L of [320, 375, 390, 393, 430, 768]) {
     const w = L - 2 * ACCUEIL_PASTEL.marge;

@@ -977,7 +977,7 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
                 style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 48, borderRadius: 14, borderWidth: peseeDuJour ? 1 : 0, borderColor: accent, backgroundColor: sombre ? 'rgba(175,192,242,0.08)' : '#F1F4FD', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, opacity: pressed ? 0.8 : 1 })}
               >
                 <Ink size={10.5} weight="bold" color={fg2} numberOfLines={1}>{traduire('Prochaine pesée')}</Ink>
-                <Ink size={13.5} weight="black" color={sombre ? '#AFC0F2' : '#2B3A8F'} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+                <Ink size={13} weight="black" color={sombre ? '#AFC0F2' : '#2B3A8F'} numberOfLines={1}>
                   {pesee ? texteProchaine : traduire('Mes jours de pesée')}
                 </Ink>
               </Pressable>
