@@ -20,7 +20,7 @@ import Reanimated, { FadeIn, FadeInDown, LinearTransition, ZoomIn } from 'react-
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
+import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { fontStyle } from '@/components/yoroi/fonts';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -37,6 +37,7 @@ import { getActiveInjuries, getClubs, getProfile, getTrainingById, getTrainings,
 import type { Exercise } from '@/lib/database';
 import { MUSCLES, getSportName } from '@/lib/sports';
 import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
+import { regrouperParPoste } from '@/lib/v2/programmes/ordrePostes';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { logger } from '@/lib/security/logger';
 import { fmtClock, fmtMinutes, fmtNum, hhmm, isoDay, niceGroup, relativeDay } from '@/lib/v2/seance/format';
@@ -390,7 +391,8 @@ export default function SeanceMuscu() {
             const legeres = prog && actif && actif.id === prog.id ? actif.legeres ?? [] : [];
             const horsLegere = trainings.filter((t) => !legeres.some((d) => t.date.slice(0, 10) >= d && t.date.slice(0, 10) <= plusJours(d, 6)));
             // 31 octobre 2026 : les exercices ajoutes au bloc et les liens (superset) gardes pour ce jour du programme
-            const exosJour = appliquerEnchainements(jour.exos, blocDuJour(await blocsP, prog?.id, jour.id));
+            // 6 décembre 2026 (Houari) : les exercices d'un même poste (banc, poulie, rack) se suivent (ordrePostes.ts)
+            const exosJour = regrouperParPoste(appliquerEnchainements(jour.exos, blocDuJour(await blocsP, prog?.id, jour.id)));
             exercises = exosJour.map((e, iExo) => {
               // 30 octobre 2026 : la brique Cardio de ta semaine (lib/v2/programmes/briques.ts) : l'exercice cardio et son chrono
               if (e.minutes && estCardioFin(e.nom)) {
@@ -1949,6 +1951,35 @@ export default function SeanceMuscu() {
                     <View style={{ flex: 1 }}>
                       <TexteColore texte={phraseConseilExo(coachExo, unite)} taille={14} couleur={c.ink} lignes={3} />
                     </View>
+                  </View>
+                ) : null}
+
+                {/* 6 décembre 2026 (Houari : « je n'ai plus accès à mes prochains exercices ») : toute la séance en un coup
+                    d'œil, l'exercice en cours en couleur, les faits cochés ; un toucher y va directement */}
+                {draft.exercises.length > 1 ? (
+                  <View style={{ borderRadius: 20, backgroundColor: c.surface, paddingVertical: 6, paddingHorizontal: 6 }}>
+                    <Ink size={11.5} weight="black" color={c.textSecondary} style={{ letterSpacing: 0.8, paddingHorizontal: 10, paddingTop: 6, paddingBottom: 2 }}>{traduire('TA SÉANCE')}</Ink>
+                    {draft.exercises.map((e, k) => {
+                      const enCours = e.id === current.id;
+                      const fini = e.sets.length > 0 && e.sets.every((x) => x.done);
+                      const faites = e.sets.filter((x) => x.done && x.type !== 'warmup').length;
+                      const total = e.sets.filter((x) => x.type !== 'warmup').length;
+                      return (
+                        <Pressable
+                          key={e.id}
+                          onPress={() => { if (!enCours) { selectionAsync().catch(() => {}); update((d) => allerAExercice(d, e.id)); } }}
+                          accessibilityRole="button"
+                          accessibilityState={{ selected: enCours }}
+                          style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, borderRadius: 14, backgroundColor: enCours ? c.accentTint : pressed ? c.fillSoft : 'transparent' })}
+                        >
+                          <View style={{ width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: fini ? (theme.isDark ? '#8FE0B4' : '#1C6B45') : enCours ? c.accent : c.fillSoft }}>
+                            {fini ? <Icon name="check" size={13} color="#FFFFFF" strokeWidth={3} /> : <Ink size={12} weight="black" color={enCours ? '#FFFFFF' : c.textSecondary}>{String(k + 1)}</Ink>}
+                          </View>
+                          <Ink size={14} weight={enCours ? 'black' : 'bold'} color={fini ? c.textMuted : c.ink} numberOfLines={1} style={{ flex: 1, textDecorationLine: fini ? 'line-through' : 'none' }}>{sansTiret(traduire(nomFr(sansPrise(e.name).base)))}</Ink>
+                          {total > 0 && !e.cardio ? <Ink size={12} weight="extraBold" color={c.textMuted}>{traduire('{0} sur {1}', faites, total)}</Ink> : null}
+                        </Pressable>
+                      );
+                    })}
                   </View>
                 ) : null}
 

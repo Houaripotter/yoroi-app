@@ -32,6 +32,7 @@ import Svg, { Path } from 'react-native-svg';
 import { useRouter } from 'expo-router';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
+import { regrouperParPoste } from '@/lib/v2/programmes/ordrePostes';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { ExoDemo } from '@/components/yoroi/v2/seance/ExoDemo';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
@@ -467,7 +468,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
         ) : null}
         {muscu ? (
           <TroisExos
-            exos={jour.exos.slice(0, 3)}
+            exos={regrouperParPoste(jour.exos).slice(0, 3)}
             pied={monte ? (
           <View style={{ alignSelf: 'center', maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 14, backgroundColor: menthe.fond, paddingHorizontal: 10, paddingVertical: 6 }}>
             <Svg width={14} height={14} viewBox="0 0 24 24"><Path d="M6 15l6-6 6 6" stroke={menthe.texte} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" /></Svg>
