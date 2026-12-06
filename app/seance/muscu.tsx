@@ -610,7 +610,11 @@ export default function SeanceMuscu() {
   const lb = unite === 'lb';
   const activeIndex = current ? current.sets.findIndex((s) => !s.done) : -1;
   // 6 décembre 2026 : calculé après activeIndex (sinon l'écran plante au chargement)
-  const vueFocus = focusPref && !!draft && !draft.form && !!current && !current.cardio && activeIndex >= 0;
+  // 7 décembre 2026 (Houari : « selon l'exercice l'interface change, je suis perdu ») : un seul écran pour toutes les
+  // séries de musculation, toujours le même. Plus de bascule « Tout voir » / « Vue focus » : ce qui comptait dans
+  // l'autre vue (cran, repos, objectif, note, toutes tes séries, ajouter une série) est maintenant dans celui-ci.
+  const vueFocus = !!draft && !draft.form && !!current && !current.cardio && activeIndex >= 0;
+  void focusPref;
   // 31 octobre 2026 : l'exercice en cours est il dans le bloc abdos (bouton « Ajouter un exercice » en superset)
   const abdosEnCours = useMemo(() => (current ? musclePour(current.name, { muscle: current.muscle, perso: machinesEnMemoire() }) === 'ABDOS' : false), [current?.name, current?.muscle]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -1902,9 +1906,6 @@ export default function SeanceMuscu() {
 
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 }}>
                   <Ink size={22} weight="black" tight numberOfLines={2} style={{ flex: 1 }}>{sansTiret(traduire(nomFr(sansPrise(current.name).base)))}</Ink>
-                  <Pressable onPress={() => changerFocus(false)} accessibilityRole="button" accessibilityLabel={traduire('Tout voir : repères, guide, toutes les séries')} style={({ pressed }) => ({ height: 40, paddingHorizontal: 12, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface })}>
-                    <Ink size={13} weight="extraBold" color={c.textSecondary}>{traduire('Tout voir')}</Ink>
-                  </Pressable>
                   <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Conseils et technique')} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.accentTint })}>
                     <Ink size={17} weight="black" color={c.accentText}>i</Ink>
                   </Pressable>
@@ -2002,6 +2003,34 @@ export default function SeanceMuscu() {
                     </View>
                   );
                 })()}
+
+                {/* 7 décembre 2026 : toutes tes séries de l'exercice, faites et à venir, et « Ajouter une série » */}
+                {current.sets.length > 1 ? (
+                  <View style={[carteBlanche(c.surface, c.divider), { paddingVertical: 6, paddingHorizontal: 10 }]}>
+                    {current.sets.map((x, k) => {
+                      const enCours = k === activeIndex;
+                      const rang = x.type === 'warmup' ? traduire('Échauffement') : traduire('Série {0}', current.sets.slice(0, k + 1).filter((y) => y.type !== 'warmup').length);
+                      return (
+                        <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 38, paddingHorizontal: 6, borderRadius: 12, backgroundColor: enCours ? c.accentTint : 'transparent' }}>
+                          <View style={{ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: x.done ? (theme.isDark ? '#8FE0B4' : '#1C6B45') : enCours ? c.accent : c.fillSoft }}>
+                            {x.done ? <Icon name="check" size={12} color="#FFFFFF" strokeWidth={3} /> : <Ink size={11} weight="black" color={enCours ? '#FFFFFF' : c.textSecondary}>{String(k + 1)}</Ink>}
+                          </View>
+                          <Ink size={13.5} weight={enCours ? 'black' : 'bold'} color={x.done ? c.textMuted : c.ink} style={{ flex: 1 }}>{rang}</Ink>
+                          <Ink size={13.5} weight="extraBold" color={x.done ? c.textMuted : enCours ? c.accent : c.textSecondary}>{setLabel(x, unite)}</Ink>
+                        </View>
+                      );
+                    })}
+                    <Pressable onPress={() => addSet(current)} accessibilityRole="button" accessibilityLabel={traduire('Ajouter une série')} hitSlop={4} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 40, marginTop: 2, borderRadius: 12, backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
+                      <Icon name="plus" size={15} color={c.accentText} strokeWidth={2.6} />
+                      <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Ajouter une série')}</Ink>
+                    </Pressable>
+                  </View>
+                ) : (
+                  <Pressable onPress={() => addSet(current)} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 44, borderRadius: 16, backgroundColor: pressed ? c.fillSoft : c.accentTint })}>
+                    <Icon name="plus" size={15} color={c.accentText} strokeWidth={2.6} />
+                    <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Ajouter une série')}</Ink>
+                  </Pressable>
+                )}
 
                 {/* 6 décembre 2026 (Houari : « un coach toujours là ») : la phrase du moment, qui change à chaque série */}
                 <CoachDirect draft={draft} femme={femme} unite={unite} sports={sportsCoach} />
@@ -2115,11 +2144,6 @@ export default function SeanceMuscu() {
 
             {/* 4 décembre 2026 (Houari : « tout est important, même le cran ») : tes repères en pleine largeur, puis le cran,
                 avant la vidéo : ton record, ta meilleure série de la dernière fois et sa date, toutes tes séries de ce jour là */}
-            {!draft.form && !current.cardio && !current.plaques && activeIndex >= 0 ? (
-              <Pressable onPress={() => changerFocus(true)} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'flex-end', minHeight: 32, justifyContent: 'center', marginHorizontal: 6 }}>
-                <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Vue focus')}</Ink>
-              </Pressable>
-            ) : null}
             {!vueFocus && !draft.form && !current.cardio && rep ? (
               <CarteReperes
                 grand={grandEcran}
