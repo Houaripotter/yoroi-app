@@ -1,8 +1,12 @@
 /**
- * Classements entre amis : le choix du pseudo et de l'avatar (parmi les stickers de l'app, jamais une photo).
+ * Classements entre amis : le choix du pseudo et de l'avatar (un sticker de l'app, ou depuis le 6 décembre 2026 ta
+ * photo, que seuls tes amis voient : lib/v2/social/photoProfil.ts).
  */
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { launchImageLibraryAsync, requestMediaLibraryPermissionsAsync } from 'expo-image-picker';
+import { envoyerPhotoProfil, estClePhoto, preparerPhotoProfil, retirerPhotoProfil } from '@/lib/v2/social/photoProfil';
+import { logger } from '@/lib/security/logger';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
@@ -15,7 +19,38 @@ export function ChoixProfil({ actuel, onFini, onAnnuler }: { actuel: MonProfil |
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const [pseudo, setPseudo] = useState(actuel?.pseudo ?? '');
-  const [avatar, setAvatar] = useState<AvatarCle>(avatarConnu(actuel?.avatar_key));
+  const [avatar, setAvatar] = useState<AvatarCle | string>(estClePhoto(actuel?.avatar_key) ? (actuel!.avatar_key as string) : avatarConnu(actuel?.avatar_key));
+  const [photoEnvoi, setPhotoEnvoi] = useState(false);
+  const avecPhoto = estClePhoto(avatar);
+
+  // la photo est envoyée tout de suite ; elle ne compte dans ton profil qu'à « Enregistrer »
+  const choisirPhoto = async () => {
+    tapLeger();
+    setErreur(null);
+    try {
+      const perm = await requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) {
+        setErreur(traduire('YOROI n’a pas accès à tes photos. Tu peux l’autoriser dans les Réglages du téléphone.'));
+        return;
+      }
+      const r = await launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9, selectionLimit: 1, allowsEditing: true, aspect: [1, 1] });
+      if (r.canceled || !r.assets?.[0]) return;
+      const a = r.assets[0];
+      setPhotoEnvoi(true);
+      const prete = await preparerPhotoProfil(a.uri, a.width || 1000, a.height || 1000);
+      setAvatar(await envoyerPhotoProfil(prete));
+    } catch (e) {
+      logger.warn('[profil] photo', e);
+      setErreur(traduire('La photo n’a pas pu être envoyée. Réessaie.'));
+    } finally {
+      setPhotoEnvoi(false);
+    }
+  };
+  const retirerPhoto = () => {
+    tapLeger();
+    setAvatar('kabuto');
+    void retirerPhotoProfil();
+  };
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const valide = PSEUDO_VALIDE.test(pseudo.trim());
@@ -40,10 +75,20 @@ export function ChoixProfil({ actuel, onFini, onAnnuler }: { actuel: MonProfil |
 
   return (
     <Carte style={{ gap: 18 }}>
-      <TeteCarte sticker="profil" teinte="bleu" titre={traduire('Ton pseudo et ton avatar')} texte={traduire('C’est tout ce que tes amis verront de toi. Pas de nom, pas de photo.')} />
+      <TeteCarte sticker="profil" teinte="bleu" titre={traduire('Ton pseudo et ton avatar')} texte={traduire('C’est ce que tes amis verront de toi. Ta photo, seuls tes amis la voient ; les inconnus voient ton avatar.')} />
 
-      <View style={{ alignItems: 'center' }}>
+      <View style={{ alignItems: 'center', gap: 10 }}>
         <Avatar cle={avatar} taille={84} />
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          <Pressable onPress={choisirPhoto} disabled={photoEnvoi} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 40, paddingHorizontal: 16, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.accentTint })}>
+            <Ink size={13.5} weight="black" color={c.accent}>{photoEnvoi ? traduire('Envoi…') : avecPhoto ? traduire('Changer ma photo') : traduire('Mettre une photo')}</Ink>
+          </Pressable>
+          {avecPhoto ? (
+            <Pressable onPress={retirerPhoto} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 40, paddingHorizontal: 16, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.divider })}>
+              <Ink size={13.5} weight="extraBold" color={c.textSecondary}>{traduire('Retirer')}</Ink>
+            </Pressable>
+          ) : null}
+        </View>
       </View>
 
       <Champ
@@ -60,7 +105,7 @@ export function ChoixProfil({ actuel, onFini, onAnnuler }: { actuel: MonProfil |
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
         {AVATARS.map((a) => {
-          const choisi = a === avatar;
+          const choisi = !avecPhoto && a === avatar;
           return (
             <Pressable
               key={a}

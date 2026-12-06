@@ -217,6 +217,8 @@ export default function ClassementsScreen() {
           <Ink size={20} weight="black" style={{ textAlign: 'center' }}>
             {moi.pseudo}
           </Ink>
+          {/* 6 décembre 2026 : ta photo de profil, que seuls tes amis voient */}
+          <BoutonTexte label={traduire('Ma photo et mon pseudo')} onPress={() => setModifier(true)} />
         </Carte>
         <Message texte={erreur} erreur />
         <Tableau moi={moi} amis={amis} lundi={lundi} rafraichir={rafraichir} />

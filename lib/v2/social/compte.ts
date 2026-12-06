@@ -134,7 +134,7 @@ export async function lireMonProfil(): Promise<MonProfil | null> {
   return p;
 }
 
-export async function enregistrerProfil(pseudo: string, avatar: AvatarCle, quinzeAnsOuPlus: boolean): Promise<MonProfil> {
+export async function enregistrerProfil(pseudo: string, avatar: AvatarCle | string, quinzeAnsOuPlus: boolean): Promise<MonProfil> {
   const p = await rpc<MonProfil>('save_profile', { p_pseudo: pseudo.trim(), p_avatar_key: avatar, p_age_15_plus: quinzeAnsOuPlus });
   changer();
   return p;

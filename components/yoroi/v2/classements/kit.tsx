@@ -2,8 +2,8 @@
  * Classements entre amis (5 décembre 2026) : les petites briques de l'écran app/classements.tsx.
  * Cartes du kit (useCarteA, useTeinte), stickers selon le réglage Illustrations, Ink, aéré et centré.
  */
-import React from 'react';
-import { Pressable, TextInput, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Image, Pressable, TextInput, View } from 'react-native';
 import type { StyleProp, TextInputProps, ViewStyle } from 'react-native';
 import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -12,6 +12,7 @@ import { CarreSticker, useCarteA } from '@/components/yoroi/v2/seances/kitA';
 import type { TeinteA } from '@/components/yoroi/v2/seances/kitA';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { avatarConnu } from '@/lib/v2/social/compte';
+import { estClePhoto, urlPhotoProfil } from '@/lib/v2/social/photoProfil';
 
 export const tapLeger = () => {
   impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
@@ -28,7 +29,24 @@ export function teinteAvatar(cle: string): TeinteA {
 
 /** L'avatar : un sticker de l'app dans un carré pastel arrondi */
 export function Avatar({ cle, taille = 44 }: { cle: string; taille?: number }) {
-  const nom = avatarConnu(cle);
+  // 6 décembre 2026 : une photo de profil (clé « p_… ») s'affiche pour qui a le droit de la voir, sinon le sticker
+  const photo = estClePhoto(cle);
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!photo) {
+      setUrl(null);
+      return;
+    }
+    let vivant = true;
+    void urlPhotoProfil(cle).then((u) => vivant && setUrl(u));
+    return () => {
+      vivant = false;
+    };
+  }, [cle, photo]);
+  if (photo && url) {
+    return <Image source={{ uri: url }} style={{ width: taille, height: taille, borderRadius: taille / 2 }} accessibilityIgnoresInvertColors />;
+  }
+  const nom = avatarConnu(photo ? 'kabuto' : cle);
   return <CarreSticker nom={nom as NomSticker} teinte={teinteAvatar(nom)} taille={taille} rayon={Math.round(taille / 2)} />;
 }
 
