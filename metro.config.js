@@ -48,6 +48,10 @@ const blockListEntries = [
   /.*\s\d+\.(ts|tsx|js|jsx)$/,
   // Cles et jetons du Studio createur : jamais dans le bundle
   /[\/\\]_private[\/\\].*/,
+  // 6 decembre 2026 : dossiers de travail (pres d'1 Go) que Metro n'a pas a parcourir
+  /[\/\\]_transfert_claude[\/\\].*/,
+  /[\/\\]_to_delete[\/\\].*/,
+  /[\/\\]_archive[^\/\\]*[\/\\].*/,
 ];
 
 const existing = config.resolver.blockList;
