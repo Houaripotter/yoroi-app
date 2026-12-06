@@ -38,6 +38,16 @@ const ZONES: Record<string, ZoneId[]> = {
   Jambes: ['quadriceps', 'ischios', 'fessiers', 'mollets'],
   Abdos: ['abdos'],
 };
+/**
+ * 6 décembre 2026 (retour de Lyesse : « du vert quand tu travailles bien un muscle, une autre couleur quand tu es en
+ * retard ») : avec la règle des 2 jours, chaque muscle prend la couleur de son état sur le corps.
+ */
+const ETAT = {
+  clair: { ok: '#3FAF74', un: '#F2A93B', non: '#EE7A6C' },
+  sombre: { ok: '#8FE0B4', un: '#F2C94C', non: '#F08C7E' },
+};
+/** Repère pour le pourcentage : 10 séries par muscle et par semaine (Schoenfeld 2017, comme le coach) */
+const SERIES_REPERE = 10;
 const CHALEUR = { clair: ['#D3D9EA', '#FFCDB8', '#F7A383', '#E9694A'], sombre: ['#3A4156', '#8A5546', '#C9765E', '#F08C6E'] };
 
 function PastilleJours({ f }: { f: FrequenceMuscle }) {
@@ -69,7 +79,18 @@ export function MusclesSemaine({ loads, largeur, frequence, zones, liste: avecLi
   const c = theme.colors;
   const ch = CHALEUR[theme.isDark ? 'sombre' : 'clair'];
   const [pourquoi, setPourquoi] = useState(false);
-  const choisies = zones ?? loads.filter((m) => m.level > 0).flatMap((m) => ZONES[m.name] ?? []);
+  const et = ETAT[theme.isDark ? 'sombre' : 'clair'];
+  const avecEtat = !zones && !!frequence && frequence.some((f) => f.jours > 0);
+  const couleurDe = (name: string): string | null => {
+    const f = frequence?.find((x) => x.muscle === name);
+    if (!f) return null;
+    return f.atteint ? et.ok : f.jours === 1 ? et.un : et.non;
+  };
+  const choisies = avecEtat
+    ? loads.flatMap((m) => (couleurDe(m.name) ? ZONES[m.name] ?? [] : []))
+    : zones ?? loads.filter((m) => m.level > 0).flatMap((m) => ZONES[m.name] ?? []);
+  const couleurs: Partial<Record<ZoneId, string>> = {};
+  if (avecEtat) for (const m of loads) { const col = couleurDe(m.name); if (col) for (const z of ZONES[m.name] ?? []) couleurs[z] = col; }
   const corps = avecListe ? Math.max(58, Math.min(78, Math.floor(largeur * 0.22))) : Math.max(70, Math.min(110, Math.floor(largeur * 0.3)));
   // avec de la musculation cette semaine, les 6 muscles sont listés (le résumé « 4 sur 6 » se lit dans la liste)
   const avecFrequence = !!frequence && frequence.some((f) => f.jours > 0);
@@ -104,17 +125,17 @@ export function MusclesSemaine({ loads, largeur, frequence, zones, liste: avecLi
       ) : null}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: avecListe ? 'flex-start' : 'center', gap: 12 }}>
         <View style={{ flexDirection: 'row', gap: 4 }} accessible accessibilityLabel={traduire('Muscles travaillés cette semaine : {0}', liste.map((m) => traduire(m.name)).join(', '))}>
-          <CarteMuscles vue="face" largeur={corps} choisies={choisies} accent={ch[3]} libelle />
-          <CarteMuscles vue="dos" largeur={corps} choisies={choisies} accent={ch[3]} libelle />
+          <CarteMuscles vue="face" largeur={corps} choisies={choisies} accent={ch[3]} libelle couleurs={avecEtat ? couleurs : undefined} />
+          <CarteMuscles vue="dos" largeur={corps} choisies={choisies} accent={ch[3]} libelle couleurs={avecEtat ? couleurs : undefined} />
         </View>
         {avecListe ? <View style={{ flex: 1, minWidth: 0 }}>
           {liste.map((m) => (
             <View key={m.name} style={{ minHeight: 30, justifyContent: 'center', paddingVertical: 2 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: ch[m.level] }} />
+                <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: (avecEtat ? couleurDe(m.name) : null) ?? ch[m.level] }} />
                 <Ink size={13.5} weight="extraBold" style={{ flex: 1 }} numberOfLines={1}>{sansTiret(traduire(m.name))}</Ink>
                 <Ink size={11.5} weight="bold" color={c.textMuted} numberOfLines={1}>
-                  {m.sets > 0 ? traduirePluriel(m.sets, m.sets > 1, '{0} série', '{0} séries', m.sets) : m.engaged ? traduire('sollicité') : ''}
+                  {m.sets > 0 ? `${traduirePluriel(m.sets, m.sets > 1, '{0} série', '{0} séries', m.sets)} · ${Math.min(100, Math.round((m.sets / SERIES_REPERE) * 100))} %` : m.engaged ? traduire('sollicité') : ''}
                 </Ink>
                 {avecFrequence && freq(m.name) ? <PastilleJours f={freq(m.name)!} /> : null}
               </View>
@@ -122,7 +143,18 @@ export function MusclesSemaine({ loads, largeur, frequence, zones, liste: avecLi
           ))}
         </View> : null}
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+      {avecEtat ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+          {[[et.ok, traduire('à jour')], [et.un, traduire('encore 1 jour')], [et.non, traduire('en retard')]].map(([col, mot]) => (
+            <View key={mot} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+              <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: col }} />
+              <Ink size={11.5} weight="bold" color={c.textSecondary}>{mot}</Ink>
+            </View>
+          ))}
+          <Ink size={11.5} color={c.textMuted}>{traduire('% : séries de la semaine sur un repère de 10')}</Ink>
+        </View>
+      ) : null}
+      <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6, display: avecEtat ? 'none' : 'flex' }}>
         <Ink size={11.5} weight="bold" color={c.textSecondary}>{traduire('Léger')}</Ink>
         {[1, 2, 3].map((n) => <View key={n} style={{ width: 22, height: 8, borderRadius: 4, backgroundColor: ch[n] }} />)}
         <Ink size={11.5} weight="bold" color={c.textSecondary}>{traduire('10 séries et plus')}</Ink>

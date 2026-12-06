@@ -71,7 +71,7 @@ export const ACCENT_MUSCLES = '#6684F2';
 const FOND_SOMBRE = '#222838';
 const RATIO = HAUTEUR_CORPS / LARGEUR_CORPS;
 
-export function CarteMuscles({ vue, largeur, choisies = [], onToggle, accent = ACCENT_MUSCLES, muscles = true, point, libelle, teinteCalque }: {
+export function CarteMuscles({ vue, largeur, choisies = [], onToggle, accent = ACCENT_MUSCLES, muscles = true, point, libelle, teinteCalque, couleurs }: {
   vue: VueCorps;
   largeur: number;
   choisies?: readonly ZoneId[];
@@ -86,6 +86,8 @@ export function CarteMuscles({ vue, largeur, choisies = [], onToggle, accent = A
   libelle?: boolean;
   /** 1er décembre 2026 : la couleur des muscles choisis (bleu à côté des vidéos), rouge sinon */
   teinteCalque?: string;
+  /** 6 décembre 2026 (retour de Lyesse) : une couleur par zone (vert à jour, orange un peu en retard, rouge en retard) */
+  couleurs?: Partial<Record<ZoneId, string>>;
 }) {
   const pa = usePastel();
   const { isDark } = useYoroiTheme();
@@ -113,7 +115,7 @@ export function CarteMuscles({ vue, largeur, choisies = [], onToggle, accent = A
         if (!calque) return null;
         return (
           <Animated.View key={z} entering={FadeIn.duration(260)} exiting={FadeOut.duration(160)} pointerEvents="none" style={plein}>
-            <Image source={calque} style={{ width: largeur, height: hauteur, ...(teinteCalque ? { tintColor: teinteCalque } : null) }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <Image source={calque} style={{ width: largeur, height: hauteur, ...(couleurs?.[z] ? { tintColor: couleurs[z] } : teinteCalque ? { tintColor: teinteCalque } : null) }} resizeMode="contain" accessibilityIgnoresInvertColors />
           </Animated.View>
         );
       })}
@@ -128,10 +130,11 @@ export function CarteMuscles({ vue, largeur, choisies = [], onToggle, accent = A
         ? (Object.keys(MUSCLES[vue]) as ZoneId[]).map((z) => {
             const on = choisies.includes(z);
             const d = MUSCLES[vue][z]!;
+            const teinte = couleurs?.[z] ?? accent;
             return (
               <React.Fragment key={z}>
-                {on ? <Path d={d} fill="none" stroke={accent} strokeOpacity={0.22} strokeWidth={9} strokeLinejoin="round" /> : null}
-                <Path d={d} fill={on ? accent : REPOS} stroke="#FFFFFF" strokeOpacity={0.9} strokeWidth={1.4} strokeLinejoin="round" />
+                {on ? <Path d={d} fill="none" stroke={teinte} strokeOpacity={0.22} strokeWidth={9} strokeLinejoin="round" /> : null}
+                <Path d={d} fill={on ? teinte : REPOS} stroke="#FFFFFF" strokeOpacity={0.9} strokeWidth={1.4} strokeLinejoin="round" />
               </React.Fragment>
             );
           })
