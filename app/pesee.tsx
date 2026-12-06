@@ -442,6 +442,22 @@ export default function Pesee() {
           </Pressable>
         ) : null}
 
+        {/* 6 decembre 2026 (Houari) : la balance Xiaomi lue directement en Bluetooth, sans Apple Santé */}
+        {!editId ? (
+          <Pressable
+            onPress={() => { selectionAsync().catch(() => {}); if (Platform.OS === 'ios') router.replace('/balance-xiaomi' as any); else router.push('/balance-xiaomi' as any); }}
+            accessibilityRole="button"
+            accessibilityLabel={`${traduire('Ma balance Xiaomi')}, ${traduire('lue en Bluetooth')}`}
+            style={({ pressed }) => ({ marginHorizontal: 22, marginTop: 10, minHeight: 56, borderRadius: 18, backgroundColor: c.indigoTint, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, opacity: pressed ? 0.85 : 1 })}
+          >
+            <Image source={illus.img('balance')} style={{ width: 36, height: 36 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Ink size={15} weight="extraBold" numberOfLines={1}>{traduire('Ma balance Xiaomi')}</Ink>
+              <Ink size={12.5} weight="bold" color={c.textSecondary} numberOfLines={1}>{traduire('lue en Bluetooth, sans Apple Santé')}</Ink>
+            </View>
+          </Pressable>
+        ) : null}
+
         {pending ? (
           <View style={{ marginHorizontal: 22, marginTop: 18, padding: 14, borderRadius: 22, backgroundColor: c.indigoTint, gap: 12 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>

@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["YoroiBalanceModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.yoroibalance.YoroiBalanceModule"]
+  }
+}

@@ -70,7 +70,8 @@
         "UIBackgroundModes": [
           "audio",
           "voip"
-        ]
+        ],
+        "NSBluetoothAlwaysUsageDescription": "YOROI utilise le Bluetooth seulement pour lire le poids que ta balance Xiaomi affiche quand tu montes dessus. Rien n'est envoyé ailleurs."
       },
       "entitlements": {
         "com.apple.developer.healthkit": true,
