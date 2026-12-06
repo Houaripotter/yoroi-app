@@ -8,6 +8,8 @@ import { APP_VERSION } from '@/components/yoroi/v2/espace/reglages/version';
 import APP_CONFIG from '@/lib/appConfig';
 import { safeOpenURL } from '@/lib/security/validators';
 import { traduire } from '@/lib/i18n/tr';
+import * as Clipboard from 'expo-clipboard';
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 
 export const ADRESSE_SUPPORT: string = APP_CONFIG.supportEmail;
 
@@ -22,5 +24,13 @@ export function corpsMailSupport(o: { details?: string | null; version: string; 
 export async function ecrireAuSupport(sujet: string, details?: string | null): Promise<boolean> {
   const plateforme = Platform.OS === 'ios' ? 'iPhone' : traduire('Android');
   const corps = corpsMailSupport({ details, version: APP_VERSION, plateforme });
-  return safeOpenURL(`mailto:${ADRESSE_SUPPORT}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`);
+  const ok = await safeOpenURL(`mailto:${ADRESSE_SUPPORT}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`);
+  // pas d'app mail sur le téléphone : l'adresse s'affiche, avec un bouton pour la copier
+  if (!ok) {
+    appAlert(traduire('Écris à l’équipe'), traduire('Pas d’app mail sur ce téléphone. Notre adresse : {0}', ADRESSE_SUPPORT), [
+      { text: traduire('Fermer'), style: 'cancel' },
+      { text: traduire('Copier l’adresse'), onPress: () => void Clipboard.setStringAsync(ADRESSE_SUPPORT).catch(() => {}) },
+    ]);
+  }
+  return ok;
 }

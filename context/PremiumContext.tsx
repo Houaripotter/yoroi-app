@@ -421,7 +421,7 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         const err = e as { userCancelled?: boolean; message?: string };
         if (err.userCancelled) return { success: false, cancelled: true };
-        return { success: false, error: traduire('L’achat n’a pas pu aboutir. Vérifie ta connexion et réessaie.') };
+        return { success: false, error: traduire('L’achat n’a pas pu aboutir. Vérifie ta connexion, puis ton moyen de paiement dans les réglages de ton compte {0}.', Platform.OS === 'ios' ? 'Apple' : 'Google') };
       }
     },
     [isStoreReady, applyEntitlement]

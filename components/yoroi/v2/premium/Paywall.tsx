@@ -447,7 +447,13 @@ export function Paywall({ source, origine, compteur, preview, recap, onFinish, o
     paywallEvent('restauration', { source: src, resultat: res.success ? (res.restored ? 'retrouve' : 'aucun') : 'erreur' });
     if (res.success && res.restored) startCelebration({ trialEnd: null, restored: true });
     else if (res.success) appAlert(traduire('Aucun achat trouvé'), traduire("Aucun abonnement actif n’est associé à ce compte {0}.", store));
-    else if (res.error) appAlert(traduire('Restauration impossible'), res.error);
+    else if (res.error) {
+      const erreurRest = res.error;
+      appAlert(traduire('Restauration impossible'), erreurRest, [
+        { text: traduire('Fermer'), style: 'cancel' },
+        { text: traduire('Écrire au support'), onPress: () => void ecrireAuSupport(traduire('Restauration impossible'), erreurRest) },
+      ]);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preview, restore, src, store]);
 
