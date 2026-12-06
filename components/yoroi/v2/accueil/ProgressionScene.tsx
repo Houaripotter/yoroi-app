@@ -4,7 +4,8 @@
  * les points qu'il te reste avant le palier suivant, une fine barre, ton coffre et ton geste du jour, et une phrase
  * qui dit comment on gagne des points. Rien d'inventé : tout vient de l'état de l'armure (lib/v2/armure.ts).
  */
-import React from 'react';
+import React, { useEffect } from 'react';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -199,9 +200,43 @@ export function ProgressionDansScene({ armure }: { armure: ArmureState | null })
         accessibilityLabel={coffre.a11y}
         style={({ pressed }) => ({ position: 'absolute', right: 12, bottom: 12, flexDirection: 'row', alignItems: 'center', gap: 4, height: 54, minWidth: 54, paddingHorizontal: coffre.mot ? 10 : 0, justifyContent: 'center', borderRadius: 27, backgroundColor: coffre.fond, borderWidth: 2, borderColor: coffre.bord, opacity: pressed ? 0.85 : 1, shadowColor: coffre.ombre, shadowOpacity: etat === 'pret' ? 0.6 : 0.2, shadowRadius: etat === 'pret' ? 14 : 8, shadowOffset: { width: 0, height: 4 }, elevation: 6 })}
       >
-        <Image source={illus.img(coffre.sticker)} style={{ width: 36, height: 36 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+        <CoffreTremble actif={etat !== 'ouvert'}>
+          <Image source={illus.img(coffre.sticker)} style={{ width: 36, height: 36 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+        </CoffreTremble>
         {coffre.mot ? <Ink size={13} weight="black" color="#1B1F3B">{coffre.mot}</Ink> : null}
       </Pressable>
     </View>
   );
+}
+
+/**
+ * 6 décembre 2026 (Houari : « le coffre doit trembler toutes les 5 secondes pour donner envie de l'ouvrir ») :
+ * une petite secousse de 0,6 s toutes les 5 s tant que le coffre n'est pas ouvert. Rien si « Réduire les
+ * animations » est allumé dans le téléphone.
+ */
+function CoffreTremble({ actif, children }: { actif: boolean; children: React.ReactNode }) {
+  const angle = useSharedValue(0);
+  const reduit = useReducedMotion();
+  useEffect(() => {
+    if (!actif || reduit) return;
+    const secouer = () => {
+      angle.value = withSequence(
+        withTiming(-12, { duration: 70 }),
+        withTiming(12, { duration: 90 }),
+        withTiming(-10, { duration: 90 }),
+        withTiming(10, { duration: 90 }),
+        withTiming(-6, { duration: 80 }),
+        withTiming(0, { duration: 80 }),
+      );
+    };
+    const t = setInterval(secouer, 5000);
+    const premier = setTimeout(secouer, 1200);
+    return () => {
+      clearInterval(t);
+      clearTimeout(premier);
+      angle.value = 0;
+    };
+  }, [actif, reduit, angle]);
+  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${angle.value}deg` }] }));
+  return <Animated.View style={style}>{children}</Animated.View>;
 }
