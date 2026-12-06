@@ -50,15 +50,15 @@ export async function urlPhotoProfil(cle: string): Promise<string | null> {
   }
 }
 
-/** Prépare la photo choisie : carrée, 400 px, JPEG 0,75, sans les données EXIF */
-export async function preparerPhotoProfil(uri: string, largeur: number, hauteur: number): Promise<string> {
+/**
+ * Prépare la photo choisie : 512 px de large, JPEG 0,8, sans les données EXIF. Toute photo passe (HEIC, PNG,
+ * capture, panorama) : elle est toujours réécrite en JPEG. 6 décembre 2026 : plus de recadrage calculé à la main
+ * (il échouait quand la taille annoncée ne correspondait pas à l'image) ; le rond de l'avatar fait le reste.
+ */
+export async function preparerPhotoProfil(uri: string, largeur?: number): Promise<string> {
   const M = await import('expo-image-manipulator');
-  const cote = Math.min(largeur, hauteur);
-  const actions = [
-    { crop: { originX: Math.max(0, Math.round((largeur - cote) / 2)), originY: Math.max(0, Math.round((hauteur - cote) / 2)), width: cote, height: cote } },
-    { resize: { width: 400, height: 400 } },
-  ];
-  const r = await M.manipulateAsync(uri, actions, { compress: 0.75, format: M.SaveFormat.JPEG });
+  const actions = !largeur || largeur > 512 ? [{ resize: { width: 512 } }] : [];
+  const r = await M.manipulateAsync(uri, actions, { compress: 0.8, format: M.SaveFormat.JPEG });
   return r.uri;
 }
 
@@ -68,11 +68,11 @@ export async function envoyerPhotoProfil(uriPreparee: string): Promise<string> {
   const uid = await idConnecte();
   if (!c || !uid) throw new Error('non_connecte');
   const octets = depuisBase64(await FileSystem.readAsStringAsync(uriPreparee, { encoding: FileSystem.EncodingType.Base64 }));
-  if (octets.byteLength > 1024 * 1024) throw new Error('photo_trop_lourde');
+  if (octets.byteLength > 5 * 1024 * 1024) throw new Error('photo_trop_lourde');
   const envoi = await c.storage.from(ESPACE).upload(`${uid}/avatar.jpg`, octets, { contentType: 'image/jpeg', upsert: true });
   if (envoi.error) {
     logger.warn('[photo profil] envoi', envoi.error.message);
-    throw new Error('photo_absente');
+    throw new Error(`photo_absente: ${envoi.error.message}`);
   }
   const cle = clePhoto(uid, Date.now() % 100000);
   cache.delete(cle);

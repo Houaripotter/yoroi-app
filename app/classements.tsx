@@ -207,6 +207,7 @@ export default function ClassementsScreen() {
           }
         }}
         onAnnuler={moi ? () => setModifier(false) : () => void eteindre()}
+        onPhoto={(p) => setMoi((m) => (m ? { ...m, ...p } : p))}
       />
     );
   } else if (etape === 'pret' && moi) {

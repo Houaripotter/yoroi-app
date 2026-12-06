@@ -4,7 +4,7 @@
  */
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { launchImageLibraryAsync, requestMediaLibraryPermissionsAsync } from 'expo-image-picker';
+import { launchImageLibraryAsync, requestMediaLibraryPermissionsAsync, UIImagePickerPreferredAssetRepresentationMode } from 'expo-image-picker';
 import { envoyerPhotoProfil, estClePhoto, preparerPhotoProfil, retirerPhotoProfil } from '@/lib/v2/social/photoProfil';
 import { logger } from '@/lib/security/logger';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -15,7 +15,7 @@ import { AVATARS, PSEUDO_VALIDE, avatarConnu, codeErreur, enregistrerProfil, mes
 import type { AvatarCle, MonProfil } from '@/lib/v2/social/compte';
 import { Avatar, BoutonTexte, Carte, Champ, Message, TeteCarte, tapLeger } from './kit';
 
-export function ChoixProfil({ actuel, onFini, onAnnuler }: { actuel: MonProfil | null; onFini: (p: MonProfil) => void; onAnnuler?: () => void }) {
+export function ChoixProfil({ actuel, onFini, onAnnuler, onPhoto }: { actuel: MonProfil | null; onFini: (p: MonProfil) => void; onAnnuler?: () => void; onPhoto?: (p: MonProfil) => void }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const [pseudo, setPseudo] = useState(actuel?.pseudo ?? '');
@@ -33,15 +33,21 @@ export function ChoixProfil({ actuel, onFini, onAnnuler }: { actuel: MonProfil |
         setErreur(traduire('YOROI n’a pas accès à tes photos. Tu peux l’autoriser dans les Réglages du téléphone.'));
         return;
       }
-      const r = await launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9, selectionLimit: 1, allowsEditing: true, aspect: [1, 1] });
+      const r = await launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9, selectionLimit: 1, allowsEditing: true, aspect: [1, 1], preferredAssetRepresentationMode: UIImagePickerPreferredAssetRepresentationMode.Compatible });
       if (r.canceled || !r.assets?.[0]) return;
       const a = r.assets[0];
       setPhotoEnvoi(true);
-      const prete = await preparerPhotoProfil(a.uri, a.width || 1000, a.height || 1000);
-      setAvatar(await envoyerPhotoProfil(prete));
+      const prete = await preparerPhotoProfil(a.uri, a.width || undefined);
+      const cle = await envoyerPhotoProfil(prete);
+      setAvatar(cle);
+      // la photo compte tout de suite dans ton profil (plus besoin de toucher Enregistrer pour la voir)
+      if (actuel && PSEUDO_VALIDE.test((pseudo || actuel.pseudo).trim())) {
+        const p = await enregistrerProfil((pseudo || actuel.pseudo).trim(), cle, true);
+        onPhoto?.(p);
+      }
     } catch (e) {
       logger.warn('[profil] photo', e);
-      setErreur(traduire('La photo n’a pas pu être envoyée. Réessaie.'));
+      setErreur(traduire('La photo n’a pas pu être envoyée. Vérifie ta connexion et réessaie.'));
     } finally {
       setPhotoEnvoi(false);
     }
