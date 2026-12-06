@@ -8,6 +8,7 @@ import { View } from 'react-native';
 import { Carte, TeteCarte } from '@/components/yoroi/v2/classements/kit';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { traduire } from '@/lib/i18n/tr';
+import { JeuKabu } from '@/components/yoroi/v2/social/JeuKabu';
 
 export function CarteHorsLigne({ texte, onReessayer }: { texte?: string; onReessayer?: () => Promise<void> | void }) {
   const [enCours, setEnCours] = useState(false);
@@ -35,6 +36,9 @@ export function CarteHorsLigne({ texte, onReessayer }: { texte?: string; onReess
           />
         </View>
       ) : null}
+      <View style={{ marginTop: 12 }}>
+        <JeuKabu />
+      </View>
     </Carte>
   );
 }
