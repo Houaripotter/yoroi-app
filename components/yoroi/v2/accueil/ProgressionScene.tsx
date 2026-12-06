@@ -210,12 +210,27 @@ export function ProgressionDansScene({ armure }: { armure: ArmureState | null })
 }
 
 /**
- * 6 décembre 2026 (Houari : « le coffre doit trembler toutes les 5 secondes pour donner envie de l'ouvrir ») :
- * une petite secousse de 0,6 s toutes les 5 s tant que le coffre n'est pas ouvert. Rien si « Réduire les
- * animations » est allumé dans le téléphone.
+ * 6 décembre 2026 (Houari : « le coffre doit trembler », puis « toutes les 2 secondes, avec des parenthèses de chaque
+ * côté ») : une petite secousse de 0,6 s toutes les 2 s tant que le coffre n'est pas ouvert, et deux petits traits
+ * courbes de chaque côté qui apparaissent pendant la secousse, comme un objet qui vibre dans une bande dessinée.
+ * Rien si « Réduire les animations » est allumé dans le téléphone.
  */
+const ARC_TREMBLE = '#F2C94C';
+function Vibrations({ cote }: { cote: 'gauche' | 'droite' }) {
+  // deux arcs : « (( » à gauche, « )) » à droite
+  const g = cote === 'gauche';
+  const arc = (x: number, h: number) => (g ? `M${x} ${10 - h} Q${x - 4} 10 ${x} ${10 + h}` : `M${x} ${10 - h} Q${x + 4} 10 ${x} ${10 + h}`);
+  return (
+    <Svg width={14} height={20} viewBox="0 0 14 20">
+      <Path d={arc(g ? 9 : 5, 4)} stroke={ARC_TREMBLE} strokeWidth={2.2} strokeLinecap="round" fill="none" />
+      <Path d={arc(g ? 4.5 : 9.5, 7)} stroke={ARC_TREMBLE} strokeWidth={2.2} strokeLinecap="round" fill="none" />
+    </Svg>
+  );
+}
+
 function CoffreTremble({ actif, children }: { actif: boolean; children: React.ReactNode }) {
   const angle = useSharedValue(0);
+  const traits = useSharedValue(0);
   const reduit = useReducedMotion();
   useEffect(() => {
     if (!actif || reduit) return;
@@ -228,15 +243,29 @@ function CoffreTremble({ actif, children }: { actif: boolean; children: React.Re
         withTiming(-6, { duration: 80 }),
         withTiming(0, { duration: 80 }),
       );
+      traits.value = withSequence(withTiming(1, { duration: 90 }), withTiming(1, { duration: 380 }), withTiming(0, { duration: 160 }));
     };
-    const t = setInterval(secouer, 5000);
-    const premier = setTimeout(secouer, 1200);
+    const t = setInterval(secouer, 2000);
+    const premier = setTimeout(secouer, 900);
     return () => {
       clearInterval(t);
       clearTimeout(premier);
       angle.value = 0;
+      traits.value = 0;
     };
-  }, [actif, reduit, angle]);
+  }, [actif, reduit, angle, traits]);
   const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${angle.value}deg` }] }));
-  return <Animated.View style={style}>{children}</Animated.View>;
+  const gauche = useAnimatedStyle(() => ({ opacity: traits.value, transform: [{ translateX: (1 - traits.value) * 3 }, { scale: 0.8 + 0.2 * traits.value }] }));
+  const droite = useAnimatedStyle(() => ({ opacity: traits.value, transform: [{ translateX: -(1 - traits.value) * 3 }, { scale: 0.8 + 0.2 * traits.value }] }));
+  return (
+    <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: -15 }, gauche]}>
+        <Vibrations cote="gauche" />
+      </Animated.View>
+      <Animated.View style={style}>{children}</Animated.View>
+      <Animated.View pointerEvents="none" style={[{ position: 'absolute', right: -15 }, droite]}>
+        <Vibrations cote="droite" />
+      </Animated.View>
+    </View>
+  );
 }

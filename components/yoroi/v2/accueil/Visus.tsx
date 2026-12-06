@@ -404,14 +404,15 @@ export function ChiffreAnime({ valeur, format, cle, taille = 28, couleur, unite 
  * dedans (calories). L'anneau garde sa couleur vive ; le texte prend la meme teinte, assombrie en clair pour rester
  * lisible (AA : 5,0 a 5,3 sur blanc), vive en sombre (6,1 a 13 sur la carte sombre).
  */
+// 6 décembre 2026 (Houari) : les pistes vides des anneaux sont claires ; les fines lignes noires entre les anneaux restent
 export function couleurActivite(cle: string): { anneau: string; debut: string; fin: string; piste: string; texte: string; ombre: string | null } {
   // 17 octobre nuit (Houari : « les mêmes couleurs que les anneaux ») : anneaux, pastilles et valeurs dans les couleurs
   // exactes de l'activite, en clair comme en sombre. En clair, le vert et le cyan portent un tres fin liseré plus
   // sombre de la meme teinte (ombre), pour se lire sur le blanc sans changer la couleur percue.
   const s = paletteSombre();
-  if (cle === 'pas') return { anneau: '#FA114F', debut: '#FA114F', fin: '#FF3B8E', piste: '#3B0A16', texte: '#FA114F', ombre: null };
-  if (cle === 'exercice') return { anneau: '#92E82A', debut: '#92E82A', fin: '#B6FF3A', piste: '#1C2E07', texte: '#92E82A', ombre: s ? null : '#4F8A0E' };
-  return { anneau: '#1EEAEF', debut: '#1EEAEF', fin: '#6BF6FF', piste: '#08363A', texte: '#1EEAEF', ombre: s ? null : '#0A8C92' };
+  if (cle === 'pas') return { anneau: '#FA114F', debut: '#FA114F', fin: '#FF3B8E', piste: '#FFD9E3', texte: '#FA114F', ombre: null };
+  if (cle === 'exercice') return { anneau: '#92E82A', debut: '#92E82A', fin: '#B6FF3A', piste: '#E4F7CC', texte: '#92E82A', ombre: s ? null : '#4F8A0E' };
+  return { anneau: '#1EEAEF', debut: '#1EEAEF', fin: '#6BF6FF', piste: '#D2F6F7', texte: '#1EEAEF', ombre: s ? null : '#0A8C92' };
 }
 
 /** La fleche de chaque anneau : simple (pas), double (exercice), vers le haut (calories) */
@@ -464,8 +465,8 @@ export function JaugeRecup({ score, taille = 84, epaisseur = 10, cle }: { score:
             <Stop offset="1" stopColor={c2} />
           </SvgGradient>
         </Defs>
-        {/* la piste sombre, comme celle des anneaux */}
-        <Path d={d} stroke={sombre ? '#2A2F3D' : '#24262E'} strokeWidth={epaisseur} strokeLinecap="round" fill="none" />
+        {/* 6 décembre 2026 (Houari : « quand il n'y a rien, c'est noir, mets clair ») : la piste claire */}
+        <Path d={d} stroke={sombre ? '#DCE1EC' : '#E6E9F1'} strokeWidth={epaisseur} strokeLinecap="round" fill="none" />
         {part > 0 ? <CheminArc d={d} stroke={`url(#${id})`} strokeWidth={epaisseur} strokeLinecap="round" fill="none" strokeDasharray={`${longueur} ${longueur}`} animatedProps={trait} /> : null}
       </Svg>
       {/* la petite pastille au bout de l'arc, portee par un bras qui tourne (transform seulement) */}

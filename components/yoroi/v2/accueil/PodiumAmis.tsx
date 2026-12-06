@@ -9,6 +9,7 @@ import { AppState, DeviceEventEmitter, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
+import { morceauxPhrase } from '@/lib/v2/social/morceauxPhrase';
 import { useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { Avatar, tapLeger } from '@/components/yoroi/v2/classements/kit';
 import { ANNEAUX, joursRestants, taPlace } from '@/components/yoroi/v2/classements/Tableau';
@@ -115,10 +116,23 @@ export function PodiumAmis() {
           {traduirePluriel(jours, jours > 1, 'Fin dans {0} jour', 'Fin dans {0} jours', jours)}
         </Ink>
       </View>
+      {/* 6 décembre 2026 (Houari : « mets de la couleur sur les mots ou chiffres importants, sinon c'est illisible ») :
+          ta place en grand et en or, la phrase en encre, ses chiffres et les prénoms en bleu */}
       {t ? (
-        <Ink size={13.5} weight="extraBold" color={creme.texte} numberOfLines={2}>
-          {`${titre} ${t.phrase}`}
-        </Ink>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <View style={{ minWidth: 50, height: 50, paddingHorizontal: 8, borderRadius: 25, backgroundColor: t.rang === 1 ? '#F6E7B8' : c.fillSoft, alignItems: 'center', justifyContent: 'center' }}>
+            <Ink size={20} weight="black" color={t.rang === 1 ? '#A86B00' : c.accent}>{t.place}</Ink>
+          </View>
+          <Ink size={14} weight="bold" color={c.ink} numberOfLines={3} style={{ flex: 1 }}>
+            {morceauxPhrase(t.phrase, entrees.filter((e) => !e.moi).map((e) => e.pseudo)).map((m, i) =>
+              m.fort ? (
+                <Ink key={i} size={14} weight="black" color={c.accent}>{m.texte}</Ink>
+              ) : (
+                m.texte
+              ),
+            )}
+          </Ink>
+        </View>
       ) : null}
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 8, paddingTop: 6 }}>
         {ordre.map((i) => (top[i] ? <Marche key={top[i].id} e={top[i]} place={i} /> : null))}

@@ -4,9 +4,10 @@
  *  1. ta séance du jour (celle de ton programme), en bleu nuit, avec « Go » ; sans programme : la séance libre ;
  *  2. six grosses tuiles : Pesée, Combat, Cardio, Chrono, Photo, Mesures ;
  *  3. en bas : « Séance déjà faite » et « Tout » (la page Ajouter, comme avant).
- * La séance express (20, 30, 45, 60 min) viendra se poser sous la séance du jour quand le coach saura la faire.
+ * 6 décembre 2026 : « Peu de temps ? » sous la séance du jour : 20, 30, 45 ou 60 min. Avec un programme, ta prochaine
+ * séance raccourcie par le coach ; sans programme, une séance des zones pas encore travaillées cette semaine.
  */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -20,6 +21,11 @@ import { localISO } from '@/lib/v2/accueil/hydration';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { traduire } from '@/lib/i18n/tr';
 import type { IdRaccourci } from '@/lib/v2/nav/raccourcisPlus';
+import { getTrainings } from '@/lib/database';
+import { musclesSemaine } from '@/lib/v2/seances/weekSummary';
+import { DUREES_PLUS, zonesExpress } from '@/lib/v2/coach/expressSemaine';
+import { titreZones } from '@/lib/v2/programmes/zones';
+import { logger } from '@/lib/security/logger';
 
 const NUIT = '#1D2033';
 const OR = '#F2C94C';
@@ -36,6 +42,31 @@ export function FeuillePlus({ bas, onLancer, onAller, onTout }: { bas: number; o
   const v = programme.prochaine;
   const d = programme.d;
   const aujourdhui = !!v && v.jp.date === localISO();
+
+  // les zones déjà travaillées cette semaine, pour la séance express sans programme
+  const [travaillees, setTravaillees] = useState<string[]>([]);
+  useEffect(() => {
+    let vivant = true;
+    getTrainings(8)
+      .then((t) => vivant && setTravaillees(musclesSemaine(t, localISO()).zones))
+      .catch((e) => logger.warn('[plus] muscles de la semaine', e));
+    return () => {
+      vivant = false;
+    };
+  }, []);
+  const [choisi, setChoisi] = useState<number | null>(null);
+  const lancerExpress = (minutes: number) => {
+    setChoisi(minutes);
+    if (v && d) {
+      const r = routeDuJour(d.p, v.jp.jour!, semaineDuProgramme(d.actif, new Date(`${v.jp.date}T12:00:00`)));
+      // une séance de musculation se raccourcit ; un combat ou un cardio garde sa forme
+      const params = r.pathname === '/seance/muscu' ? { ...(r.params as Record<string, string>), temps: String(minutes) } : (r.params as Record<string, string>);
+      onAller({ pathname: r.pathname, params });
+      return;
+    }
+    const zones = zonesExpress(travaillees, minutes);
+    onAller({ pathname: '/seance/muscu', params: { sport: 'musculation', zones: zones.join(','), temps: String(minutes), label: traduire('Express {0} min : {1}', minutes, titreZones(zones, traduire)) } });
+  };
 
   const lancerSeance = () => {
     if (v && d) {
@@ -76,6 +107,33 @@ export function FeuillePlus({ bas, onLancer, onAller, onTout }: { bas: number; o
             <Ink size={14} weight="black" color={NUIT}>{traduire('Go')}</Ink>
           </View>
         </Pressable>
+
+        {/* Peu de temps ? (maquette du + : 20, 30, 45, 60 min) */}
+        <View style={{ borderRadius: 22, backgroundColor: sombre ? 'rgba(242,201,76,0.10)' : '#FFF6DC', padding: 14, gap: 12 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Image source={illus.img('liste')} style={{ width: 44, height: 44 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Ink size={17} weight="black">{traduire('Peu de temps ?')}</Ink>
+              <Ink size={12.5} weight="extraBold" color={sombre ? OR : '#8A6514'} numberOfLines={2}>
+                {v ? traduire('Le coach raccourcit ta prochaine séance') : traduire('Le coach te fait une séance express, selon ta semaine')}
+              </Ink>
+            </View>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {DUREES_PLUS.map((m) => (
+              <Pressable
+                key={m}
+                onPress={() => lancerExpress(m)}
+                accessibilityRole="button"
+                accessibilityLabel={traduire('Séance express de {0} minutes', m)}
+                style={({ pressed }) => ({ flex: 1, minHeight: 46, borderRadius: 16, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 3, backgroundColor: choisi === m || pressed ? NUIT : c.surface })}
+              >
+                <Ink size={17} weight="black" color={choisi === m ? '#FFFFFF' : c.ink}>{String(m)}</Ink>
+                <Ink size={12} weight="extraBold" color={choisi === m ? '#FFFFFF' : c.textSecondary}>{traduire('min')}</Ink>
+              </Pressable>
+            ))}
+          </View>
+        </View>
 
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {tuiles.map((t) => (

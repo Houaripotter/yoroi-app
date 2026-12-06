@@ -105,6 +105,36 @@ function Verre({ rayon, sombre, surface, voile = 0.9 }: { rayon: number; sombre:
   );
 }
 
+/**
+ * 6 décembre 2026 (Houari : « quand je sélectionne un onglet, il pourrait être un peu plus gros que les autres et
+ * faire une petite vague ») : l'onglet choisi grossit de 10 %, monte de 4 points avec un petit rebond, et une onde
+ * pâle part de lui une fois. Rien de tout ça si « Réduire les animations » est allumé : il est juste un peu plus gros.
+ */
+function OngletAnime({ focused, couleurVague, style, children }: { focused: boolean; couleurVague: string; style: React.ComponentProps<typeof View>['style']; children: React.ReactNode }) {
+  const reduit = useReducedMotion();
+  const v = useSharedValue(focused ? 1 : 0);
+  const onde = useSharedValue(0);
+  useEffect(() => {
+    if (reduit) {
+      v.value = focused ? 1 : 0;
+      return;
+    }
+    v.value = withSpring(focused ? 1 : 0, { damping: 8, stiffness: 220, mass: 0.6 });
+    if (focused) {
+      onde.value = 0;
+      onde.value = withTiming(1, { duration: 520, easing: Easing.out(Easing.quad) });
+    }
+  }, [focused, reduit, v, onde]);
+  const corps = useAnimatedStyle(() => ({ transform: [{ translateY: -4 * v.value }, { scale: 1 + 0.1 * v.value }] }));
+  const vague = useAnimatedStyle(() => ({ opacity: onde.value > 0 && onde.value < 1 ? 0.45 * (1 - onde.value) : 0, transform: [{ scale: 0.7 + 0.7 * onde.value }] }));
+  return (
+    <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, borderRadius: 26, backgroundColor: couleurVague }, vague]} />
+      <Animated.View style={[style, corps]}>{children}</Animated.View>
+    </View>
+  );
+}
+
 export function InkTabBar({ state, navigation, onPressAdd }: Props) {
   const { theme, isDark } = useYoroiTheme();
   const c = theme.colors;
@@ -325,15 +355,18 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
           accessibilityRole="tab"
           accessibilityLabel={point ? traduire('Dojo, ton coffre est prêt') : nom}
           accessibilityState={{ selected: focused }}
-          style={[styles.tab, focused ? { backgroundColor: pastel } : null]}
+          style={styles.tabZone}
           hitSlop={4}
         >
-          {icone(name, focused, 32)}
-          {/* le nom toujours en entier, dans toutes les langues : un nom long s'ecrit plus petit, et peut encore se reduire */}
-          <Ink size={libelleLong(nom) ? 9.5 : 11} weight="black" color={focused ? c.onPrimary : c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={styles.nom}>
-            {nom}
-          </Ink>
-          {point ? <View pointerEvents="none" style={[styles.point, { backgroundColor: c.gold, borderColor: c.surface }]} /> : null}
+          {/* 6 décembre 2026 (Houari : « un peu plus gros que les autres, et une petite vague ») */}
+          <OngletAnime focused={focused} couleurVague={c.primary} style={[styles.tab, focused ? { backgroundColor: pastel } : null]}>
+            {icone(name, focused, 32)}
+            {/* le nom toujours en entier, dans toutes les langues : un nom long s'ecrit plus petit, et peut encore se reduire */}
+            <Ink size={libelleLong(nom) ? 9.5 : 11} weight="black" color={focused ? c.onPrimary : c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={styles.nom}>
+              {nom}
+            </Ink>
+            {point ? <View pointerEvents="none" style={[styles.point, { backgroundColor: c.gold, borderColor: c.surface }]} /> : null}
+          </OngletAnime>
         </Pressable>
       </TourAnchor>
     );
@@ -523,7 +556,8 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
   ancre: { flex: 1, height: HAUT - 12, marginHorizontal: 1 },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 24, paddingHorizontal: 4, gap: 1 },
+  tab: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', borderRadius: 24, paddingHorizontal: 4, gap: 1 },
+  tabZone: { flex: 1, alignItems: 'stretch', justifyContent: 'center' },
   nom: { maxWidth: '100%', textAlign: 'center' },
   point: { position: 'absolute', top: 4, right: 8, width: 11, height: 11, borderRadius: 6, borderWidth: 2 },
   mini: { position: 'absolute', height: MINI_HAUT },
