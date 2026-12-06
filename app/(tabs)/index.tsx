@@ -355,7 +355,8 @@ export default function Accueil() {
       const reste = toutes.filter((t) => ![...dansTableau, ...entrainement, ...corps].includes(t.cle));
       const prochaine = reste.filter((t) => t.cle === 'prochaine');
       const autres = reste.filter((t) => t.cle !== 'prochaine');
-      const montrerTableau = blocs.includes('activite') || blocs.includes('forme');
+      // 6 décembre 2026 : le tableau du jour est déjà plus haut quand il y a des données de Santé (pas de doublon)
+      const montrerTableau = (blocs.includes('activite') || blocs.includes('forme')) && !(semaineVisible && santeJour.length && sante.series);
       return (
         <View style={{ gap: 12 }}>
           {montrerTableau ? (
@@ -614,7 +615,28 @@ export default function Accueil() {
           <MotivationAccueil trainings={data.trainings} goal={goal} poids={poidsMotivation} />
 
           {/* 27 octobre 2026 : Ta semaine, les 7 jours en double anneau (exercice et pas) */}
-          {semaineVisible ? (
+          {/* 6 décembre 2026 (Houari : « le truc comme Forme d'Apple, avec les pas, les calories, et les semaines d'avant en
+              glissant, tu me l'as enlevé ») : le tableau du jour revient ici, à la place de la petite carte Ta semaine,
+              dès qu'il y a des données de Santé ; sinon la petite carte comme avant */}
+          {semaineVisible && santeJour.length && sante.series ? (
+            <Enter i={1}>
+              <TourAnchor id="accueil.semaine" rayon={22}>
+                <TableauDuJour
+                  mesures={santeJour}
+                  objectifs={objectifsSante}
+                  forme={blocs.includes('forme') ? data.forme : null}
+                  sleep={blocs.includes('forme') ? data.sleep.entries : []}
+                  sleepGoal={data.sleep.goal}
+                  water={data.hydration.amount}
+                  waterGoal={data.hydration.goal}
+                  onEau={() => setEauOuverte(true)}
+                  series={sante.series}
+                  trainings={data.trainings}
+                  eauHistorique={data.hydration.history}
+                />
+              </TourAnchor>
+            </Enter>
+          ) : semaineVisible ? (
             <Enter i={1}>
               <TourAnchor id="accueil.semaine" rayon={22}>
                 <CarteSemaine trainings={data.trainings} goal={goal} series={sante.series} objectifs={objectifsSante} jour={jour} />
