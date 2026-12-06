@@ -4,7 +4,7 @@
  * coche doree pour « À jour », point d'alerte pour une erreur (qui reste un peu plus longtemps pour etre lue).
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, View } from 'react-native';
+import { Animated, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -27,7 +27,8 @@ export function ToastActualiser() {
     o.setValue(0);
     const anim = Animated.sequence([
       Animated.timing(o, { toValue: 1, duration: 180, useNativeDriver: true }),
-      Animated.delay(m.ton === 'erreur' ? 3600 : 1400),
+      // avec un bouton (Annuler), le message reste 5 secondes pour laisser le temps de toucher
+      Animated.delay(m.action ? 5000 : m.ton === 'erreur' ? 3600 : 1400),
       Animated.timing(o, { toValue: 0, duration: 220, useNativeDriver: true }),
     ]);
     anim.start(({ finished }) => {
@@ -39,7 +40,7 @@ export function ToastActualiser() {
   if (!m) return null;
   return (
     <Animated.View
-      pointerEvents="none"
+      pointerEvents={m.action ? 'box-none' : 'none'}
       accessibilityLiveRegion="polite"
       style={{ position: 'absolute', left: 20, right: 20, bottom: insets.bottom + 96, alignItems: 'center', opacity: o, transform: [{ translateY: o.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] }}
     >
@@ -57,6 +58,24 @@ export function ToastActualiser() {
         <Ink size={14} weight="extraBold" color="#FFFFFF" style={{ flexShrink: 1 }} numberOfLines={3}>
           {m.texte}
         </Ink>
+        {m.action ? (
+          <Pressable
+            onPress={() => {
+              const a = m.action;
+              effacerToast(m.id);
+              try {
+                a?.faire();
+              } catch {
+                // l'action d'un écran fermé ne fait pas planter
+              }
+            }}
+            accessibilityRole="button"
+            hitSlop={8}
+            style={({ pressed }) => ({ marginLeft: 6, minHeight: 34, paddingHorizontal: 12, borderRadius: 14, justifyContent: 'center', backgroundColor: pressed ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.1)' })}
+          >
+            <Ink size={14} weight="black" color={OR}>{m.action.libelle}</Ink>
+          </Pressable>
+        ) : null}
       </View>
     </Animated.View>
   );

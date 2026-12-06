@@ -33,6 +33,7 @@ import { etatExo, texteManquantes } from '@/lib/v2/seances/etatExo';
 import { getActiveInjuries, getClubs, getProfile, getTrainingById, getTrainings, getWeeklyPlanById } from '@/lib/database';
 import type { Exercise } from '@/lib/database';
 import { MUSCLES, getSportName } from '@/lib/sports';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { logger } from '@/lib/security/logger';
 import { fmtClock, fmtMinutes, fmtNum, hhmm, isoDay, niceGroup, relativeDay } from '@/lib/v2/seance/format';
 import { bestSet, buildExerciseHistory, epley, normName, setLabel } from '@/lib/v2/seance/history';
@@ -1408,24 +1409,26 @@ export default function SeanceMuscu() {
       return { ...d, exercises: nettoyerEnchaines(list) };
     });
 
+  // 6 décembre 2026 (règle 1 de la vidéo « app premium ») : plus de fenêtre « Supprimer ? ». L'exercice part tout
+  // de suite et « Annuler » reste 5 secondes en bas de l'écran pour le remettre exactement comme avant.
   const removeExercise = (id: string) => {
-    appAlert(traduire('Supprimer cet exercice ?'), traduire('Ses séries seront retirées de la séance.'), [
-      { text: traduire('Annuler'), style: 'cancel' },
-      {
-        text: traduire('Supprimer'),
-        style: 'destructive',
-        onPress: () => {
-          setMenuFor(null);
-          // revue du 30 octobre 2026 : un cardio retire pendant que son chrono tourne ne sonne plus (cardioFin.ts)
-          if (suiteFinCardio(draft?.exercises.find((e) => e.id === id)?.cardio, Date.now(), false).annuler) void annulerFinCardio();
-          update((d) => {
-            // 31 octobre 2026 : un exercice retire sort d'abord de son superset
-            const list = nettoyerEnchaines(delier(d.exercises, id).filter((e) => e.id !== id));
-            return { ...d, exercises: list, currentId: d.currentId === id ? list[0]?.id ?? null : d.currentId };
-          });
-        },
-      },
-    ]);
+    const avant = draft?.exercises ?? null;
+    const avantId = draft?.currentId ?? null;
+    const nomRetire = draft?.exercises.find((e) => e.id === id)?.name;
+    setMenuFor(null);
+    // revue du 30 octobre 2026 : un cardio retire pendant que son chrono tourne ne sonne plus (cardioFin.ts)
+    if (suiteFinCardio(draft?.exercises.find((e) => e.id === id)?.cardio, Date.now(), false).annuler) void annulerFinCardio();
+    update((d) => {
+      // 31 octobre 2026 : un exercice retire sort d'abord de son superset
+      const list = nettoyerEnchaines(delier(d.exercises, id).filter((e) => e.id !== id));
+      return { ...d, exercises: list, currentId: d.currentId === id ? list[0]?.id ?? null : d.currentId };
+    });
+    impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
+    montrerToast(
+      nomRetire ? traduire('{0} retiré', sansTiret(traduire(nomFr(sansPrise(nomRetire).base)))) : traduire('Exercice retiré'),
+      'ok',
+      avant ? { libelle: traduire('Annuler'), faire: () => update((d) => ({ ...d, exercises: avant, currentId: avantId })) } : undefined,
+    );
   };
 
   // repos affiche : celui de l'exercice en cours dans un programme, sinon ton reglage

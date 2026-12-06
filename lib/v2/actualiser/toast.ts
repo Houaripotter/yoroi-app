@@ -4,7 +4,9 @@
  * dans app/_layout.tsx, n'importe quel ecran ou service peut afficher un message.
  */
 export type ToneToast = 'ok' | 'erreur';
-export type MessageToast = { id: number; texte: string; ton: ToneToast };
+/** 6 décembre 2026 (règle 1 de la vidéo « app premium » : pouvoir annuler) : un bouton facultatif, « Annuler » le plus souvent */
+export type ActionToast = { libelle: string; faire: () => void };
+export type MessageToast = { id: number; texte: string; ton: ToneToast; action?: ActionToast };
 
 let seq = 0;
 let courant: MessageToast | null = null;
@@ -21,9 +23,9 @@ function diffuser() {
 }
 
 /** Affiche un message court en bas de l'ecran ; le suivant remplace le precedent */
-export function montrerToast(texte: string, ton: ToneToast = 'ok'): void {
+export function montrerToast(texte: string, ton: ToneToast = 'ok', action?: ActionToast): void {
   if (!texte) return;
-  courant = { id: ++seq, texte, ton };
+  courant = { id: ++seq, texte, ton, ...(action ? { action } : {}) };
   diffuser();
 }
 
