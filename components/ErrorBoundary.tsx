@@ -17,6 +17,7 @@ import { ecrireAuSupport } from '@/lib/v2/support/ecrireSupport';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { traduire } from '@/lib/i18n/tr';
+import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { IconeOuSticker } from '@/components/yoroi/v2/ui/StickerIcone';
 
 interface Props {
@@ -36,8 +37,13 @@ function ErrorScreen({ error, onRetry, onHome }: { error: Error | null; onRetry:
     <View style={{ flex: 1, backgroundColor: c.background, justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 48 }}>
       <FondEpoque fond="aube" voile="leger" flou={18} />
       <View style={{ width: '100%', maxWidth: 420, alignSelf: 'center', gap: 14, borderRadius: 28, padding: 22, backgroundColor: 'rgba(255,255,255,0.92)', borderWidth: 1, borderColor: '#FFFFFF', shadowColor: '#1D2029', shadowOpacity: 0.12, shadowRadius: 22, shadowOffset: { width: 0, height: 10 }, elevation: 4 }}>
-        <View style={{ width: 76, height: 76, borderRadius: 38, backgroundColor: c.accentTint, alignItems: 'center', justifyContent: 'center', alignSelf: 'center', marginBottom: 6 }}>
-          <Glyph kind="sakura" size={38} color={c.accent} />
+        {/* 6 décembre 2026 : Kabu s'excuse (règle 7 de la vidéo : soigner les pires moments) */}
+        <View style={{ alignSelf: 'center', marginBottom: 2 }}>
+          <StickerSinon nom="kabu_pardon" taille={110}>
+            <View style={{ width: 76, height: 76, borderRadius: 38, backgroundColor: c.accentTint, alignItems: 'center', justifyContent: 'center' }}>
+              <Glyph kind="sakura" size={38} color={c.accent} />
+            </View>
+          </StickerSinon>
         </View>
         <Ink size={28} weight="black" tight style={{ textAlign: 'center' }}>
           {traduire("Cet écran a eu un souci")}</Ink>

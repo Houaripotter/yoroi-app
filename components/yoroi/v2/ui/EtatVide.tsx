@@ -2,7 +2,7 @@
  * Un écran ou une liste vide qui a un visage (6 décembre 2026, règle 6 de la vidéo « app premium » : la
  * personnalité). Au lieu d'une ligne grise « Aucun… », un sticker qui respire doucement, un titre, une phrase qui
  * dit quoi faire et, si on le donne, le bouton pour le faire.
- * Le sticker par défaut est le kabuto de YOROI. Il respire (léger va et vient) sauf si « Réduire les animations »
+ * Le sticker par défaut est Kabu, la mascotte de YOROI, qui attend avec son thé (kabu_cherche pour une recherche vide). Il respire (léger va et vient) sauf si « Réduire les animations »
  * est activé sur le téléphone.
  */
 import React, { useEffect, useRef, useState } from 'react';
@@ -24,7 +24,7 @@ export type EtatVideProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-export function EtatVide({ titre, texte, sticker = 'kabuto', action, compact, style }: EtatVideProps) {
+export function EtatVide({ titre, texte, sticker = 'kabu_attend', action, compact, style }: EtatVideProps) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const souffle = useRef(new Animated.Value(0)).current;

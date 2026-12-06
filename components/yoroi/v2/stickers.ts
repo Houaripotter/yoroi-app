@@ -123,6 +123,15 @@ export const STICKERS = {
   jauge: require('@/assets/avatars/app/stickers/jauge.webp'),
   jjb: require('@/assets/avatars/app/stickers/jjb.webp'),
   kabuto: require('@/assets/avatars/app/stickers/kabuto.webp'),
+  // 6 décembre 2026 : Kabu, la mascotte de YOROI (petit samouraï en kimono et kabuto), 6 poses pour les écrans vides,
+  // les attentes, les excuses et les fêtes. Dessinée avec Nano Banana (Gemini) d'après le style des stickers ;
+  // la planche d'origine est dans _transfert_claude/kabu_planche.png.
+  kabu_bonjour: require('@/assets/avatars/app/stickers/kabu_bonjour.webp'),
+  kabu_cherche: require('@/assets/avatars/app/stickers/kabu_cherche.webp'),
+  kabu_dort: require('@/assets/avatars/app/stickers/kabu_dort.webp'),
+  kabu_attend: require('@/assets/avatars/app/stickers/kabu_attend.webp'),
+  kabu_pardon: require('@/assets/avatars/app/stickers/kabu_pardon.webp'),
+  kabu_fete: require('@/assets/avatars/app/stickers/kabu_fete.webp'),
   katanas: require('@/assets/avatars/app/stickers/katanas.webp'),
   kettlebell: require('@/assets/avatars/app/stickers/kettlebell.webp'),
   kimono: require('@/assets/avatars/app/stickers/kimono.webp'),

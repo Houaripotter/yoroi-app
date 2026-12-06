@@ -14,7 +14,7 @@ export function CarteHorsLigne({ texte, onReessayer }: { texte?: string; onReess
   return (
     <Carte>
       <TeteCarte
-        sticker="hors_ligne"
+        sticker="kabu_dort"
         teinte="bleu"
         titre={traduire('Pas de réseau pour l’instant')}
         texte={texte ?? traduire('Tes séances sont bien enregistrées sur ton téléphone. Le fil revient dès que le réseau revient.')}

@@ -227,7 +227,7 @@ export function PlanEvents({ competitions }: { competitions: Competition[] }) {
         ))}
       </ChipRow>
       {loading ? <ChargementBloc style={{ paddingVertical: 20 }} /> : null}
-      {!loading && filtered.length === 0 ? <EtatVide compact sticker="recherche" titre={traduire('Rien trouvé pour l’instant')} texte={traduire("Aucun événement ne correspond. Essaie une autre région ou un autre mot.")} /> : null}
+      {!loading && filtered.length === 0 ? <EtatVide compact sticker="kabu_cherche" titre={traduire('Rien trouvé pour l’instant')} texte={traduire("Aucun événement ne correspond. Essaie une autre région ou un autre mot.")} /> : null}
       {filtered.slice(0, shown).map((e) => (
         <EventCard key={e.id} e={e} />
       ))}
