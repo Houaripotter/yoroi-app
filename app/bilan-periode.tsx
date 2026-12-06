@@ -205,9 +205,8 @@ export default function BilanPeriodeEcran() {
           <BigButton
             label={type === 'semaine' ? traduire('Partager ma semaine') : traduire('Partager mon mois')}
             icon="share"
-            // 31 octobre 2026 : la semaine et le mois s'ouvrent dans le nouvel atelier des cartes (ancienne carte du mois
-            // archivee dans _archive_ancien_design_2026-10-09/cartes_mois_2026-10-31)
-            onPress={() => router.push((type === 'semaine' ? `/carte?moment=semaine&debut=${periode.debut}` : `/carte?moment=mois&ref=${periode.debut.slice(0, 7)}`) as any)}
+            // 6 decembre 2026 : les cartes du bilan, a faire defiler (app/carte-bilan.tsx) ; l'atelier reste a un appui
+            onPress={() => router.push(`/carte-bilan?type=${type}&debut=${periode.debut}` as any)}
           />
         </View>
       ) : null}
@@ -219,10 +218,10 @@ function ObjectifLigne({ o, type }: { o: { parSemaine: number; tenu: boolean | n
   const texte =
     type === 'semaine'
       ? o.tenu === true
-        ? traduire('Objectif de {0} séances tenu', o.parSemaine)
+        ? traduirePluriel(o.parSemaine, o.parSemaine > 1, 'Objectif de {0} séance tenu', 'Objectif de {0} séances tenu', o.parSemaine)
         : o.tenu === false
-          ? traduire('Objectif de {0} séances pas atteint cette fois', o.parSemaine)
-          : traduire('Objectif : {0} séances cette semaine', o.parSemaine)
+          ? traduirePluriel(o.parSemaine, o.parSemaine > 1, 'Objectif de {0} séance pas atteint cette fois', 'Objectif de {0} séances pas atteint cette fois', o.parSemaine)
+          : traduirePluriel(o.parSemaine, o.parSemaine > 1, 'Objectif : {0} séance cette semaine', 'Objectif : {0} séances cette semaine', o.parSemaine)
       : traduire('Objectif tenu {0} semaines sur {1}', o.semainesTenues, o.semaines);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>

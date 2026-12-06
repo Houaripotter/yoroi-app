@@ -38,7 +38,11 @@ export type BilanPeriode = {
   objectif: { parSemaine: number; tenu: boolean | null; semainesTenues: number; semaines: number } | null;
   /** semaines d'affilée à ton objectif, jusqu'à la fin de la période */
   serie: number;
-  records: { date: string; texte: string }[];
+  /**
+   * 6 décembre 2026 (Houari : la même machine revenait deux fois) : un seul record par exercice, le dernier battu
+   * (donc le meilleur). nom, valeur, unite et avant servent aux cartes à partager.
+   */
+  records: { date: string; texte: string; nom: string; valeur: string; unite?: string; avant?: string }[];
   poids: { debut: number; fin: number; ecart: number; pesees: number } | null;
   mensurations: { cle: ViewKey; debut: number; fin: number; ecart: number }[];
 };
@@ -141,9 +145,19 @@ export function bilanPeriode(o: {
     const i = tries.indexOf(t);
     for (const e of recordsDe(t, tries.slice(0, i))) {
       const v = `${e.hero.value}${e.hero.unit ? ` ${e.hero.unit}` : ''}`;
-      records.push({ date: jourDe(t), texte: e.type === 'record_charge' ? `${e.accroche}, ${v}` : `${e.surtitre}, ${v}` });
+      const nom = e.type === 'record_charge' ? e.accroche : e.surtitre;
+      const avant = e.avant?.value ? `${e.avant.value}${e.avant.unit ? ` ${e.avant.unit}` : ''}` : undefined;
+      records.push({ date: jourDe(t), texte: `${nom}, ${v}`, nom, valeur: e.hero.value, ...(e.hero.unit ? { unite: e.hero.unit } : {}), ...(avant ? { avant } : {}) });
     }
   }
+  // un seul record par exercice : le plus récent est le meilleur (chaque record bat le précédent)
+  const vus = new Set<string>();
+  const recordsUniques = [...records].reverse().filter((r) => {
+    const k = r.nom.toLowerCase();
+    if (vus.has(k)) return false;
+    vus.add(k);
+    return true;
+  });
 
   // poids réel : ta tendance au début et à la fin de la période (pas une pesée isolée, qui varie avec l'eau)
   let poids: BilanPeriode['poids'] = null;
@@ -196,7 +210,7 @@ export function bilanPeriode(o: {
     },
     objectif,
     serie,
-    records: records.slice(-8).reverse(),
+    records: recordsUniques.slice(0, 8),
     poids,
     mensurations,
   };
