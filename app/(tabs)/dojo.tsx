@@ -24,7 +24,6 @@ import { defilementPourMontrer, hautDeBarre } from '@/components/yoroi/v2/tour/p
 import { FeatureList } from '@/components/yoroi/v2/FeatureList';
 import { INK_TAB_BAR_SPACE } from '@/components/yoroi/v2/InkTabBar';
 import { useDefilementBarre } from '@/lib/v2/nav/barreDefilement';
-import { ArmureEnConstruction, EtapesPiece } from '@/components/yoroi/v2/dojo/ArmureEnConstruction';
 import { construction } from '@/lib/v2/dojo/pieces';
 import { Hanko } from '@/components/yoroi/v2/dojo/Hanko';
 import { SealMedal } from '@/components/yoroi/v2/dojo/SealMedal';
@@ -34,6 +33,10 @@ import { useVisiteEnCours } from '@/components/yoroi/v2/tour/VisiteGuidee';
 import { SCENES_VOYAGES, animationDeScene, type VoyageSceneId } from '@/lib/v2/espace/voyages';
 import { chargerScenesGagnees, donnerEssaiGrandCoffre, noterSceneAvantEssai, prochainPalier, verifierPaliersSerie } from '@/lib/v2/dojo/recompensesScenes';
 import { SceneGagnee } from '@/components/yoroi/v2/dojo/SceneGagnee';
+import { CheminRecompenses, type ItemChemin } from '@/components/yoroi/v2/dojo/CheminRecompenses';
+import { QuetesDuJour } from '@/components/yoroi/v2/dojo/QuetesDuJour';
+import { imageCoffre } from '@/components/yoroi/v2/dojo/OuvertureCoffre';
+import { etapesDuChemin, niveauLePlusProche } from '@/lib/v2/dojo/chemin';
 import { AbriDojo } from '@/components/yoroi/v2/dojo/AbriDojo';
 import { usePremium } from '@/context/PremiumContext';
 import { isThemeUnlocked } from '@/lib/v2/dojo/personnages';
@@ -340,10 +343,48 @@ export default function Dojo() {
   const sealsTotal = st?.sealsTotal ?? (seals.length || 41);
   const nextSeal = seals.filter((s) => !s.earned && s.target > 1).sort((a, b) => b.current / b.target - a.current / a.target)[0];
 
+  // 6 décembre 2026 (maquette 18B) : « Ton chemin », tes prochaines récompenses l'une sous l'autre. Le coffre du jour
+  // reste dans sa carte juste au dessus (avec son bouton), le chemin commence à la pièce de ta tenue.
+  const niveauProche = useMemo(() => niveauLePlusProche(belts), [belts]);
+  const sceneProche = palierSuivant ? SCENES_VOYAGES.find((x) => x.id === palierSuivant.scene) ?? null : null;
+  const resteRang = rank.nextMinXp !== null && rank.nextMinXp !== undefined ? Math.max(0, rank.nextMinXp - xp) : 0;
+  const itemsChemin: ItemChemin[] = useMemo(() => {
+    const etapes = etapesDuChemin({
+      coffre: st?.coffre ? { etat: 'ouvert', grandDans: st.coffre.grandDans } : null,
+      piece: { resteXp: cons.resteXp, progres: cons.progres },
+      sceau: nextSeal ? { current: nextSeal.current, target: nextSeal.target } : null,
+      scene: palierSuivant && sceneProche ? { reste: palierSuivant.reste } : null,
+      niveau: niveauProche,
+      // le rang suivant n'apparait que si la piece en cours n'est pas deja la derniere etape vers lui
+      rang: resteRang > cons.resteXp ? { resteXp: resteRang } : null,
+    });
+    const rondImage = (src: ImageSourcePropType | null | undefined) => (src ? <Image source={src} style={{ width: 40, height: 40 }} resizeMode="contain" /> : null);
+    return etapes.map((e): ItemChemin => {
+      switch (e.kind) {
+        case 'piece':
+          return { key: 'piece', etat: e.etat, progres: e.progres, titre: traduire(cons.piece.nom), sous: traduire('étape {0} sur 3 vers {1}', cons.enCours, cons.palier), reste: traduire('encore {0}{1}XP', formatXp(cons.resteXp), NB), visuel: rondImage(cons.piece.image), onPress: () => go('/dojo/rangs') };
+        case 'sceau':
+          return { key: 'sceau', etat: e.etat, progres: e.progres, titre: traduire('Sceau {0}', nomSceau(nextSeal!, u)), sous: traduire('{0} sur {1}', nextSeal!.current, nextSeal!.target), reste: traduire('encore {0}', nextSeal!.target - nextSeal!.current), visuel: <SealMedal id={nextSeal!.id} color={familyOf(nextSeal!.family).ink} size={40} earned={false} />, onPress: () => go('/dojo/sceaux') };
+        case 'grand_coffre':
+          return { key: 'grand', etat: e.etat, titre: traduire('Grand coffre'), sous: traduire('tous les 7 jours de série'), reste: st!.coffre!.grandDans === 1 ? traduire('demain') : traduire('dans {0} jours', st!.coffre!.grandDans), visuel: rondImage(imageCoffre(true, false)) };
+        case 'scene':
+          return { key: 'scene', etat: e.etat, titre: traduire('Scène {0}', sceneProche!.nom), sous: traduire('à gagner avec ta série'), reste: traduirePluriel(palierSuivant!.reste, palierSuivant!.reste > 1, 'encore {0} jour d’affilée', 'encore {0} jours d’affilée', palierSuivant!.reste), visuel: <Image source={sceneProche!.image} style={{ width: 48, height: 48 }} resizeMode="cover" />, onPress: () => go('/dojo/boutique') };
+        case 'niveau':
+          return { key: 'niveau', etat: e.etat, progres: e.progres, titre: traduire('{0} : {1}', sansTiret(traduire(niveauProche!.sportName)), niveauProche!.next?.name ?? ''), sous: traduirePluriel(niveauProche!.count, niveauProche!.count > 1, '{0} séance faite', '{0} séances faites', niveauProche!.count), reste: traduirePluriel(niveauProche!.remaining, niveauProche!.remaining > 1, 'encore {0} séance', 'encore {0} séances', niveauProche!.remaining), visuel: <LevelPlate color={niveauProche!.next?.color ?? niveauProche!.belt.color} edge={niveauProche!.next?.edge ?? niveauProche!.belt.edge} size={30} />, onPress: () => go('/dojo/ceintures') };
+        case 'rang':
+        default:
+          return { key: 'rang', etat: e.etat, titre: traduire('Rang {0} : {1}', rank.index + 2, rangNom(rank.index + 1, u)), sous: traduire('la suite de ton chemin'), reste: traduire('encore {0}{1}XP', formatXp(resteRang), NB), visuel: rondImage(imageDuRang(espace.personnage, Math.min(4, rank.index + 1), u).image ?? cons.piece.image), onPress: () => go('/dojo/rangs') };
+      }
+    });
+  }, [st?.coffre, cons, nextSeal, palierSuivant, sceneProche, niveauProche, resteRang, rank.index, u, espace.personnage]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Mesures de la scene
   // 30 octobre 2026 : en grand ecran, ton personnage et ta journee a gauche, le reste du Dojo a droite ; sur iPhone, comme avant
   const page = usePageLarge();
   const grand = page.grand;
+  // 6 décembre 2026 : sur iPhone, le reste du Dojo derrière « Voir tout le Dojo » (toujours ouvert en grand écran et pendant la visite)
+  const [voirTout, setVoirTout] = useState(false);
+  const montrerTout = grand || voirTout || visite;
   // 31 octobre 2026 : un tableau de bord (Bento) de 2, 3 ou 4 colonnes ; la scene et ton rang sur deux colonnes,
   // ta serie, ton coffre et ta recompense a cote, puis tes semaines, tes sceaux et tes niveaux, en colonnes equilibrees
   const W = grand ? page.caseDe(1) : width - 32;
@@ -451,19 +492,26 @@ export default function Dojo() {
         </Section>
         </Case>
 
-        {/* Vague 47 : aujourd'hui, ta serie de jours et ton coffre du jour (la raison de revenir chaque jour) */}
+        {/* 6 décembre 2026 (maquette 18D) : tes quêtes du jour à cocher (ta série, ton coffre, ta séance) et la quête de la semaine */}
         {st?.serie && st.coffre && !(nouveauDojo && coffreFerme) ? (
           <Case>
           <Section i={1} ancre="aujourdhui">
             <TourAnchor id="dojo.aujourdhui" rayon={24}>
-              <Aujourdhui serie={st.serie} coffre={st.coffre} onOuvrir={ouvrirCoffre} onVerre={noterVerre} onCadeau={(id) => void mettreScene(id, true)} onFerme={apresOuverture} palier={isPremium ? undefined : textePalier} suite={cons.resteXp > 0 ? traduire("Encore {0}{1}XP pour {2}", formatXp(cons.resteXp), NB, cons.palier) : undefined} />
+              <QuetesDuJour
+                serie={st.serie}
+                coffre={st.coffre}
+                onOuvrir={ouvrirCoffre}
+                onVerre={noterVerre}
+                onCadeau={(id) => void mettreScene(id, true)}
+                onFerme={apresOuverture}
+                suite={cons.resteXp > 0 ? traduire("Encore {0}{1}XP pour {2}", formatXp(cons.resteXp), NB, cons.palier) : undefined}
+                semaine={{ faites: st.thisWeekSessions ?? 0, objectif: Math.max(1, weekGoal || 3), xp: st.weekXp ?? 50 }}
+              />
             </TourAnchor>
-            {/* 18 octobre : ton rang, ton XP et ta serie a l'abri, copie automatique dans ton cloud */}
             <AbriDojo rang={title} xp={xp} serie={st.serie.jours} />
           </Section>
           </Case>
         ) : null}
-
 
         {/* 5 décembre 2026 : un nouveau voit comment gagner des XP et son premier coffre (remplace « Ta première séance ») */}
         {nouveauDojo ? (
@@ -474,48 +522,60 @@ export default function Dojo() {
           </Case>
         ) : null}
 
-        {/* Vague 45 : « Ta prochaine recompense », la piece qui se construit et la barre vers le prochain rang, toujours visibles */}
+        {/* 6 décembre 2026 (maquette 18B) : « Ton chemin », tes prochaines récompenses l'une sous l'autre. Le détail de la
+            pièce qui se construit reste dans « Le chemin du champion » (/dojo/rangs). */}
         <Case>
         <Section i={1} ancre="recompense">
           <TourAnchor id="dojo.recompense" rayon={22}>
-          <Pressable
-            onPress={() => {
-              tap();
-              go('/dojo/rangs');
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={traduire("Ta prochaine récompense : {0}, {1}, étape {2} sur 3, {3}. {4} XP sur {5}, encore {6} XP", cons.palier, cons.piece.nom, cons.enCours, cons.piece.etapes[cons.faites], formatXp(xp), formatXp(cons.objectifXp), formatXp(cons.resteXp))}
-            style={({ pressed }) => ({ ...carteBlanche(c.surface, c.border), backgroundColor: pressed ? c.fillSoft : c.surface, padding: 16, gap: 14 })}
-          >
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <View style={{ alignItems: 'center', gap: 8 }}>
-                <ArmureEnConstruction piece={cons.piece} progres={cons.progres} taille={88} eclat={eclat} />
-                <EtapesPiece faites={cons.faites} />
-              </View>
-              <View style={{ flex: 1, gap: 3 }}>
-                <Ink size={12.5} weight="extraBold" color={ton('creme').encre}>{traduire("Ta prochaine récompense")}</Ink>
-                <Ink size={20} weight="black" tight numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.85}>{cons.palier}</Ink>
-                <Ink size={14} weight="extraBold" numberOfLines={2}>{traduire(cons.piece.nom)}</Ink>
-                <Ink size={12} color={c.textSecondary} numberOfLines={3}>
-                  {traduire("{0} : étape {1} sur 3, {2}", tenueEvolue ? libelleConstruction(u) : traduire('Ta récompense se construit'), cons.enCours, cons.piece.etapes[cons.faites])}
-                </Ink>
-              </View>
-              <ChevronIcon />
-            </View>
-            <View style={{ gap: 6 }}>
-              <Bar progress={cons.progres} color={c.gold} track={c.fillSoft} height={8} />
-              <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 8, rowGap: 2 }}>
-                <Ink size={13} weight="bold" color={c.textSecondary} style={{ flexGrow: 1 }}>{traduire("{0}{1}XP sur {2}", formatXp(xp), NB, formatXp(cons.objectifXp))}</Ink>
-                <Ink size={13} weight="extraBold" color={c.accent}>{traduire("encore {0}{1}XP", formatXp(cons.resteXp), NB)}</Ink>
-              </View>
-            </View>
-          </Pressable>
+            <CheminRecompenses items={itemsChemin.slice(0, 3)} titre={traduire('CE QUE TES QUÊTES DÉBLOQUENT')} onTout={() => go('/dojo/rangs')} />
           </TourAnchor>
         </Section>
         </Case>
 
-        {/* Vague 47 : tes semaines reussies, avec des jokers et une pause faciles a comprendre */}
+        {/* 6 décembre 2026 : trois portes vers ta collection, le reste du Dojo derrière « Voir tout le Dojo » */}
         {nouveauDojo ? null : (
+        <Case>
+        <Section i={2}>
+          <FeatureList
+            title={traduire("Ta collection")}
+            items={[
+              { label: traduire('Tes sceaux'), sub: traduirePluriel(sealsCount, sealsCount > 1, "{0} sceau sur {1}", "{0} sceaux sur {1}", sealsCount, sealsTotal), href: '/dojo/sceaux' },
+              { label: traduire('Tes niveaux par sport'), sub: belts.length ? traduirePluriel(belts.length, belts.length > 1, "{0} sport en cours", "{0} sports en cours", belts.length) : traduire('Un niveau par sport'), href: '/dojo/ceintures' },
+              { label: avecPerso ? traduire('Personnages et scènes') : traduire('Scènes'), sub: traduire('Ta tenue, tes scènes, la boutique'), href: '/dojo/boutique' },
+            ]}
+          />
+        </Section>
+        </Case>
+        )}
+
+        {!montrerTout ? (
+        <Case>
+          <Pressable
+            onPress={() => {
+              tap();
+              setVoirTout(true);
+            }}
+            accessibilityRole="button"
+            style={({ pressed }) => ({ alignSelf: 'stretch', minHeight: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.divider })}
+          >
+            <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Voir tout le Dojo')}</Ink>
+          </Pressable>
+        </Case>
+        ) : null}
+
+        {/* 6 décembre 2026 : ta série en détail (les 7 jours, le rappel du soir) reste dans « Voir tout le Dojo » */}
+        {/* Vague 47 : aujourd'hui, ta serie de jours et ton coffre du jour (la raison de revenir chaque jour) */}
+        {montrerTout && st?.serie && st.coffre && !(nouveauDojo && coffreFerme) ? (
+          <Case>
+          <Section i={1}>
+              <Aujourdhui serie={st.serie} coffre={st.coffre} onOuvrir={ouvrirCoffre} onVerre={noterVerre} onCadeau={(id) => void mettreScene(id, true)} onFerme={apresOuverture} palier={isPremium ? undefined : textePalier} suite={cons.resteXp > 0 ? traduire("Encore {0}{1}XP pour {2}", formatXp(cons.resteXp), NB, cons.palier) : undefined} />
+          </Section>
+          </Case>
+        ) : null}
+
+
+        {/* Vague 47 : tes semaines reussies, avec des jokers et une pause faciles a comprendre */}
+        {nouveauDojo || !montrerTout ? null : (
         <Case>
         <Section i={4} ancre="semaines">
           <View style={{ ...carteBlanche(c.surface, c.border), padding: 16, gap: 14 }}>
@@ -561,7 +621,7 @@ export default function Dojo() {
         )}
 
         {/* Sceaux */}
-        {nouveauDojo ? null : (
+        {nouveauDojo || !montrerTout ? null : (
         <Case>
         <Section i={5} ancre="sceaux">
           <SectionHead title={traduire("Tes sceaux")} action={traduire("Collection")} onAction={() => go('/dojo/sceaux')} />
@@ -605,7 +665,7 @@ export default function Dojo() {
         )}
 
         {/* Niveaux de pratique par sport */}
-        {nouveauDojo ? null : (
+        {nouveauDojo || !montrerTout ? null : (
         <Case span={2}>
         <Section i={4}>
           <SectionHead title={traduire("Tes niveaux par sport")} action={traduire("Tout voir")} onAction={() => go('/dojo/ceintures')} />
@@ -639,6 +699,7 @@ export default function Dojo() {
         )}
 
         {/* Portes du Dojo */}
+        {montrerTout ? (
         <Case>
         <Section i={6}>
           <SectionHead title={traduire("Explorer le Dojo")} />
@@ -666,15 +727,19 @@ export default function Dojo() {
           />
         </Section>
         </Case>
+        ) : null}
 
         {/* Vague 45 : la vitrine de la boutique remplace la porte « Personnages et scènes » */}
+        {montrerTout ? (
         <Case>
         <Section i={6}>
           <SectionHead title={avecPerso ? traduire('Personnages et scènes') : traduire('Scènes')} action={traduire("Boutique")} onAction={() => go('/dojo/boutique')} />
           <VitrineBoutique vignettes={vignettes} total={traduire("{0} personnages, {1} scènes", PACKS.length + 1, THEMES.length)} onOuvrir={() => go('/dojo/boutique')} />
         </Section>
         </Case>
+        ) : null}
 
+        {montrerTout ? (
         <Case>
         <Section i={7}>
           <FeatureList
@@ -691,6 +756,7 @@ export default function Dojo() {
           />
         </Section>
         </Case>
+        ) : null}
         </BentoEnfants>
       </ScrollView>
       </LargeurPage>
@@ -736,7 +802,8 @@ export default function Dojo() {
 function SportCard({ b, gender, onPress }: { b: BeltInfo; gender: Gender; onPress: () => void }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
-  const pack = PACKS.find((p) => p.kind === 'sport' && p.sports.includes(b.sport));
+  // 6 décembre 2026 : un sport sans personnage dédié (marche, football…) montre le sportif, plus un simple rond vide
+  const pack = PACKS.find((p) => p.kind === 'sport' && p.sports.includes(b.sport)) ?? PACKS[0];
   const lvl = b.count >= 100 ? 3 : b.count >= 25 ? 2 : 1;
   const barColor = b.belt.id === 'blanche' ? b.next?.color ?? '#E8C33A' : b.belt.color;
   return (
@@ -773,7 +840,8 @@ function WeekTile({ w }: { w: WeekStatus }) {
   let bg: string = c.fillSoft;
   let border = 'transparent';
   let color: string = c.textSecondary;
-  let label = traduire("{0} sur {1}", w.count, w.goal);
+  // 6 décembre 2026 : « 8 sur 3 » se lisait mal ; au dessus de l'objectif, on dit simplement le nombre de séances
+  let label = w.count > w.goal ? traduirePluriel(w.count, w.count > 1, "{0} séance", "{0} séances", w.count) : traduire("{0} sur {1}", w.count, w.goal);
   let dashed = false;
   if (w.status === 'tenue') {
     bg = c.primary;
