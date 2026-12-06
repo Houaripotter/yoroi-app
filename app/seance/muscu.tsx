@@ -14,6 +14,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { accordSouleve, formatTonnage, tonnageOfSets } from '@/lib/v2/trainingWeek';
 import { Modal, AppState, Image, Pressable, ScrollView, TextInput, Vibration, View, useWindowDimensions } from 'react-native';
+// 6 décembre 2026 (règle 2 de la vidéo « app premium » : le mouvement) : la série en cours arrive en glissant,
+// une série validée se pose en fondu, la liste se resserre en douceur. « Réduire les animations » est respecté.
+import Reanimated, { FadeIn, FadeInDown, LinearTransition } from 'react-native-reanimated';
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -1889,7 +1892,7 @@ export default function SeanceMuscu() {
                   </View>
                 </View>
 
-                <View style={{ flexDirection: 'row', borderRadius: 24, backgroundColor: c.surface, paddingVertical: 12, paddingHorizontal: 8 }}>
+                <Reanimated.View key={s.id} entering={FadeInDown.duration(260)} style={{ flexDirection: 'row', borderRadius: 24, backgroundColor: c.surface, paddingVertical: 12, paddingHorizontal: 8 }}>
                   <View style={{ flex: 1, alignItems: 'center', gap: 6 }}>
                     {choixUnite(current, true)}
                     {current.plaques ? (
@@ -1905,7 +1908,7 @@ export default function SeanceMuscu() {
                     </View>
                     <Stepper value={s.reps} step={1} max={200} unit={traduire('répétitions')} size={32} button={44} onChange={(v) => setValue(current.id, s.id, { reps: v })} />
                   </View>
-                </View>
+                </Reanimated.View>
 
                 {/* 6 décembre 2026 (Houari : « un coach toujours là ») : la phrase du moment, qui change à chaque série */}
                 <CoachDirect draft={draft} femme={femme} unite={unite} sports={sportsCoach} />
@@ -2212,6 +2215,7 @@ export default function SeanceMuscu() {
               if (vueFocus && i !== activeIndex) return null;
               if (i === activeIndex) {
                 return (
+                  <Reanimated.View key={s.id} entering={FadeInDown.duration(280).springify().damping(18)} layout={LinearTransition.duration(220)}>
                   <View key={s.id} onLayout={(e) => { serieBas.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height; }} style={{ borderRadius: 24, backgroundColor: c.surface, borderWidth: 2, borderColor: serieManquante(i) ? intensite(4).fill : etatSerie(s) === 'moitie' ? intensite(3).text : c.primary, padding: 14, gap: 12, shadowColor: c.shadow, shadowOpacity: 0.07, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 3 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 4 }}>
                       <View style={{ minWidth: 32, height: 32, paddingHorizontal: 8, borderRadius: 12, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
@@ -2291,6 +2295,7 @@ export default function SeanceMuscu() {
                       />
                     ) : null}
                   </View>
+                  </Reanimated.View>
                 );
               }
               // 31 octobre 2026 : une serie validee touchee s'ouvre en correction ici, les autres lignes restent visibles
@@ -2355,6 +2360,7 @@ export default function SeanceMuscu() {
                 );
               }
               return (
+                <Reanimated.View key={s.id} entering={FadeIn.duration(240)} layout={LinearTransition.duration(220)}>
                 <Pressable
                   key={s.id}
                   onPress={() => {
@@ -2401,6 +2407,7 @@ export default function SeanceMuscu() {
                     </View>
                   ) : null}
                 </Pressable>
+                </Reanimated.View>
               );
             })}
 
@@ -3024,12 +3031,12 @@ const CoachDirect = React.memo(function CoachDirect({ draft, femme, unite, sport
   const fort = mot.moment === 'derniere' || mot.moment === 'fin' || mot.moment === 'moitie';
   const sport = mot.moment === 'sport';
   return (
-    <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 20, paddingVertical: 12, paddingHorizontal: 14, backgroundColor: fort ? ton('lilas').fond : sport ? ton('peche').fond : c.accentTint }}>
+    <Reanimated.View key={mot.texte} entering={FadeIn.duration(320)} accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 20, paddingVertical: 12, paddingHorizontal: 14, backgroundColor: fort ? ton('lilas').fond : sport ? ton('peche').fond : c.accentTint }}>
       <StickerSinon nom="coach" taille={30} />
       <View style={{ flex: 1 }}>
         <TexteColore texte={mot.texte} taille={14.5} couleur={c.ink} style={{ lineHeight: 20 }} />
       </View>
-    </View>
+    </Reanimated.View>
   );
 });
 
