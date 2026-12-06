@@ -13,7 +13,7 @@ import { seFaitAvec } from '@/lib/v2/seance/materielBiblio';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { accordSouleve, formatTonnage, tonnageOfSets } from '@/lib/v2/trainingWeek';
-import { Modal, AppState, Image, Pressable, ScrollView, TextInput, Vibration, View } from 'react-native';
+import { Modal, AppState, Image, Pressable, ScrollView, TextInput, Vibration, View, useWindowDimensions } from 'react-native';
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -30,7 +30,7 @@ import { ChoiceRow, Sheet } from '@/components/yoroi/v2/seance/Sheet';
 import { Stepper } from '@/components/yoroi/v2/seance/Stepper';
 import { AlerteManquantes, TamponValide } from '@/components/yoroi/v2/seance/EtatExercice';
 import { etatExo, texteManquantes } from '@/lib/v2/seances/etatExo';
-import { getActiveInjuries, getProfile, getTrainingById, getTrainings, getWeeklyPlanById } from '@/lib/database';
+import { getActiveInjuries, getClubs, getProfile, getTrainingById, getTrainings, getWeeklyPlanById } from '@/lib/database';
 import type { Exercise } from '@/lib/database';
 import { MUSCLES, getSportName } from '@/lib/sports';
 import { logger } from '@/lib/security/logger';
@@ -120,7 +120,9 @@ import { chargerMinuteurRepos, enregistrerMinuteurRepos, reposApresSerie } from 
 import { objectifExo, seriesVisees, texteReps, texteSerie } from '@/lib/v2/seances/objectifExo';
 import { chargerReglages, enregistrerCran, typeReglage, CRAN_MAX } from '@/lib/v2/seances/reglagesMachine';
 import { chargerPasPile, enregistrerPasPile, pasDe, surLaPile, PAS_PILE, type PasPile } from '@/lib/v2/seances/pasPile';
-import { chargerPetitsPas, enregistrerPetitPas, lirePetitPas, petitPasDe, PETIT_PAS_DEFAUT, type PetitsPas } from '@/lib/v2/seances/petitPas';
+import { chargerPetitsPas, petitPasDe, type PetitsPas } from '@/lib/v2/seances/petitPas';
+import { familleCombat, type FamilleCombat } from '@/lib/v2/coach/coachCombat';
+import { lirePratiques } from '@/lib/v2/profil/pratiques';
 import { CarteEchauffement, CarteEtirements } from '@/components/yoroi/v2/seance/EtapesSeance';
 import { echauffementDesExos, etirementsDesExos } from '@/lib/v2/programmes/etapesSeance';
 import { chargerUnitesMachines, enregistrerUniteMachine, uniteDe, type UnitesMachines } from '@/lib/v2/seances/uniteMachine';
@@ -586,6 +588,9 @@ export default function SeanceMuscu() {
     AsyncStorage.setItem('yoroi.seance.focus', v ? '1' : '0').catch(() => {});
   };
   const vueFocus = focusPref && !!draft && !draft.form && !!current && !current.cardio && activeIndex >= 0;
+  const [echOuvert, setEchOuvert] = useState(false);
+  const { height: hauteurEcran } = useWindowDimensions();
+  const hVideo = Math.round(Math.min(270, Math.max(170, hauteurEcran * 0.25)));
   const etapeEtirements = useMemo(() => {
     if (!draft || draft.form || draft.editId || draft.etirements || !draft.exercises.length) return null;
     const muscu = draft.exercises.filter((e) => !e.cardio);
@@ -717,7 +722,21 @@ export default function SeanceMuscu() {
   }, []);
   // 6 décembre 2026 (Houari) : le petit pas des kilos s'écrit directement sous les boutons (0,2, 1...), sans fenêtre
   const [petitsPas, setPetitsPas] = useState<PetitsPas>({});
-  const [saisiePas, setSaisiePas] = useState<string | null>(null);
+  // 6 décembre 2026 : ton sport de combat, pour que le coach relie chaque exercice à ton sport (coachCombat.ts)
+  const [sportsCoach, setSportsCoach] = useState<FamilleCombat | null>(null);
+  useEffect(() => {
+    let vivant = true;
+    void (async () => {
+      try {
+        const cl = await getClubs().catch(() => []);
+        const e = await lirePratiques(cl);
+        if (vivant) setSportsCoach(familleCombat(e.pratiques.map((x) => x.sport)));
+      } catch (err) {
+        logger.error('[Seance] sports du coach', err);
+      }
+    })();
+    return () => { vivant = false; };
+  }, []);
   const [reglagesSeanceOuverts, setReglagesSeanceOuverts] = useState(false);
   const [reglageOuvert, setReglageOuvert] = useState<string[]>([]);
   useEffect(() => {
@@ -754,7 +773,38 @@ export default function SeanceMuscu() {
     setUnitesCharge((u) => avecChoix(u ?? {}, ex.name, mode));
     void enregistrerUnite(ex.name, mode);
     impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
+  };  /** 6 décembre 2026 (Houari : « un petit toggle facile, kilo, LB ou plaques ») : un seul choix, gardé pour cette machine */
+  const choixUnite = (ex: LiveExercise, petit: boolean) => {
+    const actuel: 'kg' | 'lb' | 'plaques' = ex.plaques ? 'plaques' : unite === 'lb' ? 'lb' : 'kg';
+    const h = petit ? 28 : 34;
+    return (
+      <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', padding: 3, gap: 3, borderRadius: h / 2 + 3, backgroundColor: c.fillSoft }}>
+        {(['kg', 'lb', 'plaques'] as const).map((u) => {
+          const actif = actuel === u;
+          return (
+            <Pressable
+              key={u}
+              onPress={() => {
+                if (actif) return;
+                if (u === 'plaques') { changerUniteCharge(ex, { kgParPlaque: null }); return; }
+                if (ex.plaques) changerUniteCharge(ex, null);
+                void enregistrerUniteMachine(ex.name, u, uniteApp).then(setUnitesMachines);
+                impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
+              }}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: actif }}
+              accessibilityLabel={u === 'kg' ? traduire('En kilos') : u === 'lb' ? traduire('En livres') : traduire('En plaques de la pile')}
+              hitSlop={4}
+              style={{ height: h, minWidth: petit ? 40 : 52, paddingHorizontal: 10, borderRadius: h / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: actif ? c.primary : 'transparent' }}
+            >
+              <Ink size={petit ? 11.5 : 13} weight="black" color={actif ? c.onPrimary : c.textSecondary}>{u === 'kg' ? traduire('KG') : u === 'lb' ? traduire('LB') : traduire('Plaques')}</Ink>
+            </Pressable>
+          );
+        })}
+      </View>
+    );
   };
+
   /** Le poids d'une plaque, seulement si tu le donnes : les series en plaques de l'exercice comptent alors en kilos */
   const changerKgParPlaque = (ex: LiveExercise, kg: number) => {
     const mode: ModePlaques = { kgParPlaque: kg > 0 ? kg : null };
@@ -1739,9 +1789,9 @@ export default function SeanceMuscu() {
         <View style={{ alignItems: 'center', marginTop: 8, gap: 6 }}>
           {/* 1er décembre 2026 : la vidéo de l'exercice en cours toujours visible en haut, à côté du chrono */}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            <ChronoSeance debut={draft.startedAt} taille={52} />
+            <ChronoSeance debut={draft.startedAt} taille={vueFocus ? 30 : 52} />
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'center', paddingHorizontal: 16 }}>
+          {vueFocus ? null : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'center', paddingHorizontal: 16 }}>
             <PastilleDebut debut={draft.startedAt} onPress={ouvrirDebut} />
             {draft.exercises.length > 0 ? (() => {
               const reste = draft.exercises.filter((e) => !(e.sets.length > 0 && e.sets.every((s) => s.done))).length;
@@ -1755,7 +1805,7 @@ export default function SeanceMuscu() {
                 </View>
               );
             })() : null}
-          </View>
+          </View>}
         </View>
       ) : null}
 
@@ -1782,6 +1832,91 @@ export default function SeanceMuscu() {
             onPick={(h) => addExercise(h.name, h.muscle)}
             onLibrary={() => setPickerOpen(true)}
           />
+        ) : vueFocus ? (
+          (() => {
+            // 6 décembre 2026 (Houari : « voir la vidéo et en même temps noter le poids ») : l'écran focus tient sur un
+            // seul écran : le nom, la vidéo, tes séries, les kilos et les répétitions côte à côte, la phrase du coach.
+            // « Valider la série » et la suite restent dans la barre du bas.
+            const s = current.sets[activeIndex];
+            const travail = current.sets.filter((x) => x.type !== 'warmup');
+            const label = s.type === 'warmup'
+              ? traduire('Échauffement {0} sur {1}', current.sets.slice(0, activeIndex + 1).filter((x) => x.type === 'warmup').length, current.sets.filter((x) => x.type === 'warmup').length)
+              : traduire('Série {0} sur {1}', travail.indexOf(s) + 1, travail.length);
+            return (
+              <View style={{ gap: 10 }}>
+                {etapeEchauffement ? (
+                  echOuvert ? (
+                    <CarteEchauffement e={etapeEchauffement} onFait={() => update((d) => ({ ...d, echauffement: 'fait' }))} onPasser={() => update((d) => ({ ...d, echauffement: 'passe' }))} />
+                  ) : (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 18, backgroundColor: ton('peche').fond, paddingLeft: 14, paddingRight: 6, paddingVertical: 6 }}>
+                      <Ink size={14} weight="black" color={ton('peche').encre} style={{ flex: 1 }}>{traduire('Échauffement, {0} min', etapeEchauffement.minutes)}</Ink>
+                      <Pressable onPress={() => setEchOuvert(true)} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 14, borderRadius: 12, justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface })}>
+                        <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Voir')}</Ink>
+                      </Pressable>
+                      <Pressable onPress={() => update((d) => ({ ...d, echauffement: 'passe' }))} accessibilityRole="button" hitSlop={6} style={{ minHeight: 36, paddingHorizontal: 8, justifyContent: 'center' }}>
+                        <Ink size={13.5} weight="extraBold" color={c.textSecondary}>{traduire('Passer')}</Ink>
+                      </Pressable>
+                    </View>
+                  )
+                ) : null}
+
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 }}>
+                  <Ink size={22} weight="black" tight numberOfLines={2} style={{ flex: 1 }}>{sansTiret(traduire(nomFr(sansPrise(current.name).base)))}</Ink>
+                  <Pressable onPress={() => changerFocus(false)} accessibilityRole="button" accessibilityLabel={traduire('Tout voir : repères, guide, toutes les séries')} style={({ pressed }) => ({ height: 40, paddingHorizontal: 12, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface })}>
+                    <Ink size={13} weight="extraBold" color={c.textSecondary}>{traduire('Tout voir')}</Ink>
+                  </Pressable>
+                  <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Conseils et technique')} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.accentTint })}>
+                    <Ink size={17} weight="black" color={c.accentText}>i</Ink>
+                  </Pressable>
+                </View>
+
+                {aUneVideo(sansPrise(current.name).base) ? (
+                  <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice, toucher pour les conseils')}>
+                    <VideoExo nom={sansPrise(current.name).base} hauteur={hVideo} arrondi={24} />
+                  </Pressable>
+                ) : null}
+
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 }}>
+                  <Ink size={13.5} weight="black" color={s.type === 'warmup' ? ton('peche').encre : c.accent}>{label}</Ink>
+                  <View style={{ flex: 1, flexDirection: 'row', gap: 4 }}>
+                    {current.sets.map((x, k) => (
+                      <View key={x.id} style={{ flex: 1, height: 7, borderRadius: 4, backgroundColor: x.done ? (theme.isDark ? '#8FE0B4' : '#1C6B45') : k === activeIndex ? c.accent : c.fillSoft }} />
+                    ))}
+                  </View>
+                </View>
+
+                <View style={{ flexDirection: 'row', borderRadius: 24, backgroundColor: c.surface, paddingVertical: 12, paddingHorizontal: 8 }}>
+                  <View style={{ flex: 1, alignItems: 'center', gap: 6 }}>
+                    {choixUnite(current, true)}
+                    {current.plaques ? (
+                      <Stepper value={s.plaques ?? 0} step={1} max={PLAQUES_MAX} unit={traduire('plaques')} size={32} button={44} onChange={(v) => setValue(current.id, s.id, { plaques: v, weight: kgDePlaques(v, current.plaques?.kgParPlaque) })} />
+                    ) : (
+                      <Stepper value={saisieDepuisKg(s.weight, unite)} step={lb ? 2 : 1} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={32} button={44} onChange={(v) => setValue(current.id, s.id, { weight: kgDepuisSaisie(v, unite) })} />
+                    )}
+                  </View>
+                  <View style={{ width: 1, marginVertical: 6, backgroundColor: c.divider }} />
+                  <View style={{ flex: 1, alignItems: 'center', gap: 6 }}>
+                    <View style={{ height: 24, justifyContent: 'center' }}>
+                      <Ink size={11.5} weight="black" color={c.textSecondary} style={{ letterSpacing: 0.8 }}>{traduire('RÉPÉTITIONS')}</Ink>
+                    </View>
+                    <Stepper value={s.reps} step={1} max={200} unit={traduire('répétitions')} size={32} button={44} onChange={(v) => setValue(current.id, s.id, { reps: v })} />
+                  </View>
+                </View>
+
+                {/* 6 décembre 2026 (Houari : « un coach toujours là ») : la phrase du moment, qui change à chaque série */}
+                <CoachDirect draft={draft} femme={femme} unite={unite} sports={sportsCoach} />
+                {coachExo && !enPlaques && !current.sets.some((x) => x.done) ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 18, backgroundColor: ton('creme').fond, paddingHorizontal: 14, paddingVertical: 10 }}>
+                    <StickerSinon nom="coach" taille={28} />
+                    <View style={{ flex: 1 }}>
+                      <TexteColore texte={phraseConseilExo(coachExo, unite)} taille={14} couleur={c.ink} lignes={3} />
+                    </View>
+                  </View>
+                ) : null}
+
+              </View>
+            );
+          })()
         ) : (
           <>
             {/* 7 novembre 2026 : un cardio de la séance est sur ta montre, mais tu es sur un autre exercice */}
@@ -1803,7 +1938,7 @@ export default function SeanceMuscu() {
               <CarteEtirements e={etapeEtirements} onFait={() => update((d) => ({ ...d, etirements: 'fait' }))} onPasser={() => update((d) => ({ ...d, etirements: 'passe' }))} />
             ) : null}
             {/* 25 octobre 2026 : le coach en direct, une phrase qui change à chaque moment (lib/v2/seance/coachSeance.ts) */}
-            <CoachDirect draft={draft} femme={femme} unite={unite} />
+            <CoachDirect draft={draft} femme={femme} unite={unite} sports={sportsCoach} />
             {/* 31 octobre 2026 : superset ou circuit en cours, les exercices lies et celui ou tu en es (superset.ts) */}
             {draft.form ? null : <EnTeteSuperset exercises={draft.exercises} currentId={current.id} onAller={(id) => update((d) => ({ ...d, currentId: id }))} />}
             <View onLayout={(e) => { carteY.current = e.nativeEvent.layout.y; }} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingHorizontal: 4, marginTop: 4 }}>
@@ -1848,29 +1983,7 @@ export default function SeanceMuscu() {
 
             {/* 4 décembre 2026 (Houari : « tout est important, même le cran ») : tes repères en pleine largeur, puis le cran,
                 avant la vidéo : ton record, ta meilleure série de la dernière fois et sa date, toutes tes séries de ce jour là */}
-            {/* 6 décembre 2026 : en vue focus, la vidéo monte ici, en grand ; « Conseils » ouvre la fiche */}
-            {vueFocus ? (
-              <View style={{ gap: 8 }}>
-                {aUneVideo(sansPrise(current.name).base) ? (
-                  <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice, toucher pour les conseils')}>
-                    <VideoExo nom={sansPrise(current.name).base} hauteur={250} arrondi={24} style={{ marginHorizontal: 4 }} />
-                  </Pressable>
-                ) : null}
-                <View style={{ flexDirection: 'row', gap: 5, marginHorizontal: 6 }} accessible accessibilityLabel={traduire('Série {0} sur {1}', activeIndex + 1, current.sets.length)}>
-                  {current.sets.map((x, k) => (
-                    <View key={x.id} style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: x.done ? (theme.isDark ? '#8FE0B4' : '#1C6B45') : k === activeIndex ? c.accent : c.fillSoft }} />
-                  ))}
-                </View>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginHorizontal: 6 }}>
-                  <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" hitSlop={8} style={{ minHeight: 32, justifyContent: 'center' }}>
-                    <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('ⓘ Conseils et technique')}</Ink>
-                  </Pressable>
-                  <Pressable onPress={() => changerFocus(false)} accessibilityRole="button" hitSlop={8} style={{ minHeight: 32, justifyContent: 'center' }}>
-                    <Ink size={13.5} weight="extraBold" color={c.textSecondary}>{traduire('Tout voir')}</Ink>
-                  </Pressable>
-                </View>
-              </View>
-            ) : !draft.form && !current.cardio && activeIndex >= 0 ? (
+            {!draft.form && !current.cardio && !current.plaques && activeIndex >= 0 ? (
               <Pressable onPress={() => changerFocus(true)} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'flex-end', minHeight: 32, justifyContent: 'center', marginHorizontal: 6 }}>
                 <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Vue focus')}</Ink>
               </Pressable>
@@ -2036,7 +2149,7 @@ export default function SeanceMuscu() {
               />
             ) : (<>
             {/* 3 novembre 2026 (Houari) : sur une machine sans poids ecrit, la charge en plaques de la pile (lib/v2/seances/plaques.ts) */}
-            {current.plaques || typeReglage(current.name) !== 'aucun' || machineDe(machinesEnMemoire(), sansPrise(current.name).base) ? (
+            {current.plaques ? (
               <View style={[carteBlanche(c.surface, c.divider), { marginHorizontal: 4, paddingVertical: 10, paddingHorizontal: 12, gap: 8 }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                   <StickerSinon nom="reglage_machine" taille={30} />
@@ -2136,55 +2249,19 @@ export default function SeanceMuscu() {
                       <View style={{ flex: 1 }}>
                         {current.plaques ? (
                           <Stepper layout="stack" value={s.plaques ?? 0} step={1} saut={5} max={PLAQUES_MAX} unit={traduire('plaques')} size={38} button={50} hint={motPlaques(s.plaques ?? 0)} onChange={(v) => setValue(current.id, s.id, { plaques: v, weight: kgDePlaques(v, current.plaques?.kgParPlaque) })} />
+                        ) : null}
+                        {current.plaques ? (
+                          <View style={{ alignItems: 'center', marginTop: 8 }}>{choixUnite(current, false)}</View>
                         ) : (
                           (() => {
                             // 6 décembre 2026 : l'ancien choix de pile n'est plus proposé ; le petit pas écrit le remplace
                             const pas: number | null = null;
-                            const fin = lb ? 1 : petitPasDe(petitsPas, current.name) ?? PETIT_PAS_DEFAUT;
                             // 1er décembre 2026 : au poids du corps, on ne montre pas « 0 kg » seul
                             const pdc = current.cible?.raison === 'poids_du_corps' || (seFaitAvec(current.name, 'corps') && !seFaitAvec(current.name, 'machine'));
                             return (
                               <>
-                                <Stepper layout="stack" hint={pdc ? (s.weight > 0 ? traduire('de lest en plus de ton poids') : traduire('Poids du corps, ajoute du lest si tu veux')) : undefined} value={saisieDepuisKg(s.weight, unite)} step={pas ?? (lb ? 2 : Math.max(1, fin))} fine={pas ? undefined : fin} saut={pas ? pas * 4 : lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: pas ? surLaPile(kgDepuisSaisie(v, unite), pas) : kgDepuisSaisie(v, unite) })} />
-                                {!lb ? (
-                                  <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 6 }}>
-                                    <Ink size={12} weight="bold" color={c.textMuted}>{traduire('Petit pas')}</Ink>
-                                    <TextInput
-                                      value={saisiePas ?? fmtNum(fin)}
-                                      onFocus={() => setSaisiePas(fmtNum(fin))}
-                                      onChangeText={setSaisiePas}
-                                      onEndEditing={() => {
-                                        const v = saisiePas === null ? null : lirePetitPas(saisiePas);
-                                        setSaisiePas(null);
-                                        if (v !== null) void enregistrerPetitPas(current.name, v).then(setPetitsPas);
-                                      }}
-                                      keyboardType="decimal-pad"
-                                      returnKeyType="done"
-                                      selectTextOnFocus
-                                      maxLength={5}
-                                      accessibilityLabel={traduire('Petit pas des kilos, par exemple 0,5 ou 1')}
-                                      style={{ minWidth: 52, height: 34, borderRadius: 10, paddingHorizontal: 8, textAlign: 'center', fontSize: 15, fontWeight: '800', color: c.accentText, backgroundColor: c.accentTint }}
-                                    />
-                                    <Ink size={12} weight="bold" color={c.textMuted}>{traduire('kg')}</Ink>
-                                  </View>
-                                ) : null}
-                                {/* 6 décembre 2026 (Houari) : kilos ou livres, pour cette machine seulement */}
-                                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 6 }}>
-                                  <Ink size={12} weight="bold" color={c.textMuted}>{traduire('Cette machine en')}</Ink>
-                                  {(['kg', 'lb'] as const).map((u) => (
-                                    <Pressable
-                                      key={u}
-                                      onPress={() => void enregistrerUniteMachine(current.name, u, uniteApp).then(setUnitesMachines)}
-                                      accessibilityRole="button"
-                                      accessibilityState={{ selected: unite === u }}
-                                      accessibilityLabel={u === 'kg' ? traduire('Cette machine en kilos') : traduire('Cette machine en livres')}
-                                      hitSlop={6}
-                                      style={{ minWidth: 44, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: unite === u ? c.accent : c.fillSoft }}
-                                    >
-                                      <Ink size={13} weight="black" color={unite === u ? '#FFFFFF' : c.textSecondary}>{u === 'kg' ? 'KG' : 'LB'}</Ink>
-                                    </Pressable>
-                                  ))}
-                                </View>
+                                <Stepper layout="stack" hint={pdc ? (s.weight > 0 ? traduire('de lest en plus de ton poids') : traduire('Poids du corps, ajoute du lest si tu veux')) : undefined} value={saisieDepuisKg(s.weight, unite)} step={pas ?? (lb ? 2 : 1)} saut={pas ? pas * 4 : lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: pas ? surLaPile(kgDepuisSaisie(v, unite), pas) : kgDepuisSaisie(v, unite) })} />
+                                <View style={{ alignItems: 'center', marginTop: 8 }}>{choixUnite(current, false)}</View>
                               </>
                             );
                           })()
@@ -2926,7 +3003,7 @@ const StatDuree = React.memo(function StatDuree({ debut, minutes }: { debut: num
 });
 
 /** 25 octobre 2026 : le coach en direct, une phrase qui change a chaque moment (lib/v2/seance/coachSeance.ts) */
-const CoachDirect = React.memo(function CoachDirect({ draft, femme, unite }: { draft: MuscuDraft; femme: boolean; unite: ReturnType<typeof useUnitePoids> }) {
+const CoachDirect = React.memo(function CoachDirect({ draft, femme, unite, sports }: { draft: MuscuDraft; femme: boolean; unite: ReturnType<typeof useUnitePoids>; sports?: FamilleCombat | null }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const now = useNow(1000, !draft.form);
@@ -2936,13 +3013,18 @@ const CoachDirect = React.memo(function CoachDirect({ draft, femme, unite }: { d
     maintenant: now,
     charge: (kg) => (lb ? traduire('{0} lb', fmtNum(saisieDepuisKg(kg, unite))) : traduire('{0} kg', fmtNum(kg))),
     nom: (n) => sansTiret(traduire(nomFr(n))),
+    famille: sports ?? null,
+    muscle: (() => { const ex = draft.exercises.find((e) => e.id === draft.currentId) ?? draft.exercises[0]; return ex ? musclePour(ex.name, { muscle: ex.muscle, perso: machinesEnMemoire() }) : null; })(),
   });
   if (!mot) return null;
   const fort = mot.moment === 'derniere' || mot.moment === 'fin' || mot.moment === 'moitie';
+  const sport = mot.moment === 'sport';
   return (
-    <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 20, paddingVertical: 12, paddingHorizontal: 14, backgroundColor: fort ? ton('lilas').fond : c.accentTint }}>
-      <Ink size={11} weight="black" color={fort ? ton('lilas').encre : c.accentText} style={{ letterSpacing: 0.6, textTransform: 'uppercase' }}>{traduire('Coach')}</Ink>
-      <Ink size={14} weight="extraBold" color={c.ink} style={{ flex: 1, lineHeight: 19 }}>{mot.texte}</Ink>
+    <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 20, paddingVertical: 12, paddingHorizontal: 14, backgroundColor: fort ? ton('lilas').fond : sport ? ton('peche').fond : c.accentTint }}>
+      <StickerSinon nom="coach" taille={30} />
+      <View style={{ flex: 1 }}>
+        <TexteColore texte={mot.texte} taille={14.5} couleur={c.ink} style={{ lineHeight: 20 }} />
+      </View>
     </View>
   );
 });
