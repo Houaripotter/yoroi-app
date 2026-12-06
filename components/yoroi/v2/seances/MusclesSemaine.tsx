@@ -10,6 +10,9 @@
  * Progrès Force, à la place de l'ancienne silhouette grise. zones : les zones précises des exercices
  * (lib/v2/seances/musclesExercices.ts : des mollets allument les mollets, pas toute la jambe) ; liste false : la
  * carte et la légende seules, quand l'écran a déjà sa liste.
+ * 6 décembre 2026 (Houari : « le 2 fois n'est pas clair ») : en haut, l'objectif en clair et ton score en grand
+ * (« 4 sur 6 muscles ont eu leurs 2 jours ») avec une barre ; sur chaque ligne, une pastille de couleur qui dit
+ * où en est le muscle : « 2 jours ✓ », « encore 1 jour » ou « pas encore ».
  */
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -23,7 +26,7 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { tap } from '@/components/yoroi/v2/seances/ui';
 import { Icon } from '@/components/yoroi/v2/seances/Icon';
 import { FeuillePourquoi } from '@/components/yoroi/v2/programmes/Pourquoi';
-import { libelleFois, resumeFrequence } from '@/lib/v2/frequence/deuxFois';
+import { resumeFrequence } from '@/lib/v2/frequence/deuxFois';
 import type { FrequenceMuscle } from '@/lib/v2/frequence/deuxFois';
 import { POURQUOI_DEUX_FOIS } from '@/lib/v2/frequence/pourquoiDeuxFois';
 
@@ -37,13 +40,18 @@ const ZONES: Record<string, ZoneId[]> = {
 };
 const CHALEUR = { clair: ['#D3D9EA', '#FFCDB8', '#F7A383', '#E9694A'], sombre: ['#3A4156', '#8A5546', '#C9765E', '#F08C6E'] };
 
-/** Deux petits points : remplis selon les jours (0, 1, 2) */
-function Points({ n, plein, vide }: { n: number; plein: string; vide: string }) {
+function PastilleJours({ f }: { f: FrequenceMuscle }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const sombre = theme.isDark;
+  const ok = f.atteint;
+  const un = !ok && f.jours === 1;
+  const fond = ok ? (sombre ? 'rgba(95,192,143,0.18)' : '#E3F5EA') : un ? (sombre ? 'rgba(242,201,76,0.16)' : '#FFF1D6') : c.fillSoft;
+  const encre = ok ? (sombre ? '#8FE0B4' : '#1C6B45') : un ? (sombre ? '#F2C94C' : '#8A5A00') : c.textSecondary;
+  const texte = ok ? traduire('{0} jours ✓', f.jours) : un ? traduire('encore 1 jour') : traduire('pas encore');
   return (
-    <View style={{ flexDirection: 'row', gap: 3 }}>
-      {[0, 1].map((k) => (
-        <View key={k} style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: k < n ? plein : 'transparent', borderWidth: 1.5, borderColor: k < n ? plein : vide }} />
-      ))}
+    <View style={{ borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3, backgroundColor: fond }}>
+      <Ink size={11.5} weight="black" color={encre} numberOfLines={1}>{texte}</Ink>
     </View>
   );
 }
@@ -70,6 +78,30 @@ export function MusclesSemaine({ loads, largeur, frequence, zones, liste: avecLi
   const resume = frequence ? resumeFrequence(frequence) : null;
   return (
     <View style={{ gap: 10 }}>
+      {avecFrequence && resume ? (
+        <View style={{ gap: 6 }} accessible accessibilityLabel={traduire('{0} muscles sur {1} ont eu leurs 2 jours cette semaine', resume.atteints, resume.total)}>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
+            <Ink size={26} weight="black" tight color={resume.atteints === resume.total ? (theme.isDark ? '#8FE0B4' : '#1C6B45') : c.accent}>{String(resume.atteints)}</Ink>
+            <Ink size={14} weight="extraBold">{traduire('sur {0} muscles ont eu leurs 2 jours', resume.total)}</Ink>
+          </View>
+          <View style={{ height: 7, borderRadius: 4, backgroundColor: c.fillSoft, overflow: 'hidden' }}>
+            <View style={{ width: `${Math.round((resume.atteints / Math.max(1, resume.total)) * 100)}%`, height: '100%', borderRadius: 4, backgroundColor: theme.isDark ? '#8FE0B4' : '#1C6B45' }} />
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            <Ink size={12.5} color={c.textSecondary} style={{ flexShrink: 1 }}>{traduire('L’objectif : travailler chaque muscle 2 jours différents par semaine.')}</Ink>
+            <Pressable
+              onPress={() => { tap(); setPourquoi(true); }}
+              accessibilityRole="button"
+              accessibilityLabel={traduire('Pourquoi 2 jours ?')}
+              hitSlop={8}
+              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 28, opacity: pressed ? 0.6 : 1 })}
+            >
+              <Icon name="book" size={13} color={c.accent} />
+              <Ink size={12.5} weight="extraBold" color={c.accent}>{traduire('Pourquoi ?')}</Ink>
+            </Pressable>
+          </View>
+        </View>
+      ) : null}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: avecListe ? 'flex-start' : 'center', gap: 12 }}>
         <View style={{ flexDirection: 'row', gap: 4 }} accessible accessibilityLabel={traduire('Muscles travaillés cette semaine : {0}', liste.map((m) => traduire(m.name)).join(', '))}>
           <CarteMuscles vue="face" largeur={corps} choisies={choisies} accent={ch[3]} libelle />
@@ -81,46 +113,15 @@ export function MusclesSemaine({ loads, largeur, frequence, zones, liste: avecLi
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: ch[m.level] }} />
                 <Ink size={13.5} weight="extraBold" style={{ flex: 1 }} numberOfLines={1}>{sansTiret(traduire(m.name))}</Ink>
-                <Ink size={12} weight="bold" color={c.textSecondary} numberOfLines={1}>
+                <Ink size={11.5} weight="bold" color={c.textMuted} numberOfLines={1}>
                   {m.sets > 0 ? traduirePluriel(m.sets, m.sets > 1, '{0} série', '{0} séries', m.sets) : m.engaged ? traduire('sollicité') : ''}
                 </Ink>
+                {avecFrequence && freq(m.name) ? <PastilleJours f={freq(m.name)!} /> : null}
               </View>
-              {(() => {
-                const f = avecFrequence ? freq(m.name) : undefined;
-                if (!f) return null;
-                const l = libelleFois(f);
-                return (
-                  <View
-                    style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginLeft: 20, marginTop: 2 }}
-                    accessible
-                    accessibilityLabel={`${traduire(m.name)}, ${traduire(l.gabarit, l.valeur)}`}
-                  >
-                    <Points n={f.points} plein={ch[3]} vide={ch[0]} />
-                    <Ink size={11.5} weight={f.atteint ? 'extraBold' : 'bold'} color={f.atteint ? c.ink : c.textSecondary} numberOfLines={1}>{traduire(l.gabarit, l.valeur)}</Ink>
-                  </View>
-                );
-              })()}
             </View>
           ))}
         </View> : null}
       </View>
-      {avecFrequence && resume ? (
-        <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-          <Ink size={13} weight="extraBold" style={{ flexShrink: 1 }}>
-            {traduirePluriel(resume.atteints, resume.atteints > 1, '{0} muscle sur {1} travaillé 2 fois', '{0} muscles sur {1} travaillés 2 fois', resume.atteints, resume.total)}
-          </Ink>
-          <Pressable
-            onPress={() => { tap(); setPourquoi(true); }}
-            accessibilityRole="button"
-            accessibilityLabel={traduire('Pourquoi 2 fois ?')}
-            hitSlop={8}
-            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 32, opacity: pressed ? 0.6 : 1 })}
-          >
-            <Icon name="book" size={13} color={c.accent} />
-            <Ink size={12.5} weight="extraBold" color={c.accent}>{traduire('Pourquoi 2 fois ?')}</Ink>
-          </Pressable>
-        </View>
-      ) : null}
       <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
         <Ink size={11.5} weight="bold" color={c.textSecondary}>{traduire('Léger')}</Ink>
         {[1, 2, 3].map((n) => <View key={n} style={{ width: 22, height: 8, borderRadius: 4, backgroundColor: ch[n] }} />)}
