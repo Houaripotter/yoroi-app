@@ -23,7 +23,7 @@
         "NSRemindersFullAccessUsageDescription": "YOROI ne lit pas et ne crée pas de rappels dans ton app Rappels, et ne te demande pas cet accès. Tes rappels, par exemple celui du coucher, arrivent en notifications YOROI.",
         "NSFaceIDUsageDescription": "YOROI utilise Face ID seulement si tu actives le verrouillage de l'app, pour que personne d'autre n'ouvre ton journal et tes pesées.",
         "NSLocationWhenInUseUsageDescription": "YOROI utilise ta position seulement quand tu la demandes dans une séance, pour y inscrire le nom du lieu, par exemple ta salle et ta ville. Jamais en arrière-plan, et rien n'est envoyé à un serveur de YOROI.",
-        "NSMicrophoneUsageDescription": "YOROI utilise le micro pour le son des vidéos que tu filmes dans ton journal d'entraînement et pour les notes vocales de la fiche d'un partenaire de sparring. Par exemple, filmer une technique avec les explications de ton coach. Rien n'est envoyé à un serveur de YOROI.",
+        "NSMicrophoneUsageDescription": "YOROI utilise le micro pour le son des vidéos que tu filmes dans ton journal d'entraînement, pour les notes vocales de la fiche d'un partenaire de sparring, et pour tes messages vocaux et tes appels dans Yoroi Chat. Seuls les messages et les appels que tu envoies quittent ton téléphone.",
         "NSPhotoLibraryAddUsageDescription": "YOROI enregistre dans ta photothèque les cartes de partage que tu crées, seulement quand tu le demandes. Par exemple, ta carte de record ou ta comparaison avant et après. Rien n'est envoyé à un serveur de YOROI.",
         "LSApplicationQueriesSchemes": [
           "x-apple-health"
@@ -65,6 +65,11 @@
           "ro",
           "cs",
           "ar"
+        ],
+        "NSCameraUsageDescription": "YOROI utilise la caméra pour scanner le QR code d'un ami, pour les photos que tu envoies dans Yoroi Chat et pour tes appels vidéo. Seules les photos que tu envoies quittent ton téléphone.",
+        "UIBackgroundModes": [
+          "audio",
+          "voip"
         ]
       },
       "entitlements": {
@@ -340,6 +345,19 @@
             }
           }
         ]
+      ],
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "microphonePermission": "YOROI utilise le micro pour le son des vidéos que tu filmes dans ton journal d'entraînement, pour les notes vocales de la fiche d'un partenaire de sparring, et pour tes messages vocaux et tes appels dans Yoroi Chat. Seuls les messages et les appels que tu envoies quittent ton téléphone.",
+          "cameraPermission": "YOROI utilise la caméra pour scanner le QR code d'un ami, pour les photos que tu envoies dans Yoroi Chat et pour tes appels vidéo. Seules les photos que tu envoies quittent ton téléphone."
+        }
       ]
     ],
     "experiments": {

@@ -4,6 +4,7 @@
  * puis le fil, le classement complet et le public. La première fois, une page simple avec un seul bouton.
  * Données chargées au montage, rechargées sur événement (règle du projet : pas de useFocusEffect pour charger).
  */
+import { CarteMessenger } from '@/components/messenger/CarteMessenger';
 import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, Pressable, ScrollView, View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -170,6 +171,9 @@ export default function AmisScreen() {
             </>
           ) : null}
         </View>
+
+        {/* 6 decembre 2026 : Yoroi Chat, la messagerie chiffree (le meme service qu'INRO Chat) */}
+        <CarteMessenger />
 
         {etat.etape === 'chargement' ? null : etat.etape === 'hors_ligne' ? (
           <CarteHorsLigne onReessayer={recharger} />

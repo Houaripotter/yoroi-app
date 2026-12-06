@@ -1,0 +1,8 @@
+{
+  "platforms": ["apple"],
+  "apple": {
+    "modules": ["InroAppelsModule"],
+    "appDelegateSubscribers": ["InroAppelsDemarrage"],
+    "podspecPath": "apple/InroAppels.podspec"
+  }
+}

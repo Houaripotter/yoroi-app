@@ -47,6 +47,12 @@ import { initAutoWatchSync, syncAllWatchesEnriched } from '@/lib/unifiedWatchSyn
 import { GlobalPasswordPromptMount } from '@/components/GlobalPasswordPromptMount';
 import { FenetreHost } from '@/components/yoroi/v2/fenetre/FenetreHost';
 import { ToastActualiser } from '@/components/yoroi/v2/actualiser/ToastActualiser';
+// 6 decembre 2026 : Yoroi Chat (le meme service qu'INRO Chat)
+import { MessengerProvider } from '@/lib/messenger/MessengerContext';
+import { EcranAppel } from '@/components/messenger/EcranAppel';
+import { EcranAppelGroupe } from '@/components/messenger/EcranAppelGroupe';
+import { Toasts as ToastsMessenger } from '@/components/messenger/Toasts';
+import { SecousseWizz } from '@/components/messenger/SecousseWizz';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { logger } from '@/lib/security/logger';
 import { healthConnect } from '@/lib/healthConnect';
@@ -457,6 +463,8 @@ function RootLayoutContent() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
+      {/* Yoroi Chat : un wizz reçu fait trembler toute l'app */}
+      <SecousseWizz>
       <Stack
         screenOptions={{
           headerShown: false,
@@ -468,6 +476,7 @@ function RootLayoutContent() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="messenger" options={{ headerShown: false, gestureEnabled: true, fullScreenGestureEnabled: true, animation: 'slide_from_right', animationDuration: 260 }} />
         {/* 6 décembre 2026 (règle 2 de la vidéo « app premium ») : le fondu reste entre les pages ; un écran de détail
             glisse depuis la droite, pour sentir qu'on entre dans quelque chose et qu'on en ressort. */}
         <Stack.Screen name="workout-detail" options={{ presentation: 'card', animation: 'slide_from_right', animationDuration: 260 }} />
@@ -588,6 +597,7 @@ function RootLayoutContent() {
         <Stack.Screen name="partners-tier-list" options={{ presentation: 'card' }} />
         <Stack.Screen name="+not-found" />
       </Stack>
+      </SecousseWizz>
       <StatusBar style={isDark ? 'light' : 'dark'} backgroundColor={colors.background} />
       {/* Liens des widgets et du Centre de controle : ouvre l'ecran vise une fois l'app prete */}
       <LiensWidgets />
@@ -606,6 +616,10 @@ function RootLayoutContent() {
       <GlobalPasswordPromptMount />
       {/* 28 octobre 2026 : message discret apres un tirer pour actualiser (« À jour » ou la raison d'un echec) */}
       <ToastActualiser />
+      {/* Yoroi Chat : « X vient de se connecter », puis l'écran d'un appel, par dessus tout */}
+      <ToastsMessenger />
+      <EcranAppel />
+      <EcranAppelGroupe />
       {/* Fenetre maison unique (appAlert, appChoices, appPrompt), au-dessus de tout, y compris des ecrans modaux */}
       <FenetreHost />
       {/* Biometric lock (FaceID / TouchID), tout en haut pour masquer l'UI */}
@@ -820,7 +834,9 @@ export default function RootLayout() {
                       <SynchroMontre />
                       <SynchroGrands />
                       <SynchroAuto />
-                      <RootLayoutContent />
+                      <MessengerProvider>
+                        <RootLayoutContent />
+                      </MessengerProvider>
                     </BadgeProvider>
                   </AvatarProvider>
                 </SportPackProvider>
