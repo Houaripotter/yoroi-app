@@ -55,7 +55,11 @@ export function ChoixProfil({ actuel, onFini, onAnnuler, onPhoto }: { actuel: Mo
   const retirerPhoto = () => {
     tapLeger();
     setAvatar('kabuto');
-    void retirerPhotoProfil();
+    setErreur(null);
+    retirerPhotoProfil().catch((e) => {
+      logger.warn('[profil] retrait de la photo', e);
+      setErreur(traduire('Ta photo n’a pas pu être retirée du serveur. Réessaie quand tu as du réseau.'));
+    });
   };
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);

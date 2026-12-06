@@ -84,5 +84,7 @@ export async function retirerPhotoProfil(): Promise<void> {
   const c = await obtenirClient();
   const uid = await idConnecte();
   if (!c || !uid) return;
-  await c.storage.from(ESPACE).remove([`${uid}/avatar.jpg`]).catch(() => undefined);
+  // 6 décembre 2026 (audit) : une erreur remonte, pour que l'écran dise que la photo est encore sur le serveur
+  const { error } = await c.storage.from(ESPACE).remove([`${uid}/avatar.jpg`]);
+  if (error) throw error;
 }
