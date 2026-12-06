@@ -1891,7 +1891,7 @@ export default function SeanceMuscu() {
                     {current.plaques ? (
                       <Stepper value={s.plaques ?? 0} step={1} max={PLAQUES_MAX} unit={traduire('plaques')} size={32} button={44} onChange={(v) => setValue(current.id, s.id, { plaques: v, weight: kgDePlaques(v, current.plaques?.kgParPlaque) })} />
                     ) : (
-                      <Stepper value={saisieDepuisKg(s.weight, unite)} step={lb ? 2 : 1} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={32} button={44} onChange={(v) => setValue(current.id, s.id, { weight: kgDepuisSaisie(v, unite) })} />
+                      <Stepper value={saisieDepuisKg(s.weight, unite)} step={lb ? 2 : 1} fine={0.1} saut={lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={32} button={44} onChange={(v) => setValue(current.id, s.id, { weight: kgDepuisSaisie(v, unite) })} />
                     )}
                   </View>
                   <View style={{ width: 1, marginVertical: 6, backgroundColor: c.divider }} />
@@ -2260,7 +2260,7 @@ export default function SeanceMuscu() {
                             const pdc = current.cible?.raison === 'poids_du_corps' || (seFaitAvec(current.name, 'corps') && !seFaitAvec(current.name, 'machine'));
                             return (
                               <>
-                                <Stepper layout="stack" hint={pdc ? (s.weight > 0 ? traduire('de lest en plus de ton poids') : traduire('Poids du corps, ajoute du lest si tu veux')) : undefined} value={saisieDepuisKg(s.weight, unite)} step={pas ?? (lb ? 2 : 1)} saut={pas ? pas * 4 : lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: pas ? surLaPile(kgDepuisSaisie(v, unite), pas) : kgDepuisSaisie(v, unite) })} />
+                                <Stepper layout="stack" hint={pdc ? (s.weight > 0 ? traduire('de lest en plus de ton poids') : traduire('Poids du corps, ajoute du lest si tu veux')) : undefined} value={saisieDepuisKg(s.weight, unite)} step={pas ?? (lb ? 2 : 1)} fine={pas ? undefined : 0.1} saut={pas ? pas * 4 : lb ? 20 : 10} max={lb ? 1100 : 500} decimals unit={lb ? traduire('livres') : traduire('kilos')} size={38} button={50} uniteForte={lb ? traduire('LB') : traduire('KG')} onChange={(v) => setValue(current.id, s.id, { weight: pas ? surLaPile(kgDepuisSaisie(v, unite), pas) : kgDepuisSaisie(v, unite) })} />
                                 <View style={{ alignItems: 'center', marginTop: 8 }}>{choixUnite(current, false)}</View>
                               </>
                             );
