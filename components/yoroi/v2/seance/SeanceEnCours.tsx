@@ -159,6 +159,12 @@ export function SeanceEnCours() {
     router.push({ pathname: (draft ? draftRoute(draft) : sprints ? '/seance/sprints' : '/timer') as any, params: { resume: '1' } });
   };
 
+  // 6 décembre 2026 (Houari : « rends la plus belle ») : bleu nuit, le chrono dans une pastille, le repos en or
+  // quand il tourne, une barre de progression des séries, et « Reprendre » en bouton blanc.
+  const NUIT = '#1D2033';
+  const OR = '#F2C94C';
+  const series = draft && draft.kind === 'muscu' ? draft.exercises.reduce((acc, e) => ({ faites: acc.faites + e.sets.filter((x) => x.done).length, total: acc.total + e.sets.length }), { faites: 0, total: 0 }) : null;
+  const part = series && series.total > 0 ? Math.min(1, series.faites / series.total) : null;
   return (
     <AnimatedRN.View pointerEvents="box-none" {...glisser.panHandlers} style={{ position: 'absolute', left: 0, right: 0, bottom: Math.max(insets.bottom - 8, 0) + 14 + 64 + 10, transform: [{ translateY: decalage }] }}>
       <Pressable
@@ -167,35 +173,48 @@ export function SeanceEnCours() {
         accessibilityLabel={traduire('Séance en cours : {0}, {1}. Toucher pour reprendre', titre, fmtClock(Math.floor((now - debut) / 1000)))}
         style={({ pressed }) => ({
           marginHorizontal: 16,
-          minHeight: 62,
-          borderRadius: 20,
+          borderRadius: 24,
           paddingHorizontal: 14,
-          paddingVertical: 10,
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 12,
-          backgroundColor: pressed ? c.primaryPressed : c.primary,
-          shadowColor: c.shadow,
-          shadowOpacity: 0.12,
-          shadowRadius: 16,
+          paddingTop: 12,
+          paddingBottom: part !== null ? 12 : 12,
+          gap: 10,
+          backgroundColor: NUIT,
+          opacity: pressed ? 0.92 : 1,
+          shadowColor: '#000',
+          shadowOpacity: 0.25,
+          shadowRadius: 18,
           shadowOffset: { width: 0, height: 8 },
-          elevation: 8,
+          elevation: 10,
         })}
       >
-        <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: blancA(0.75), alignItems: 'center', justifyContent: 'center' }}>
-          <Animated.View style={[{ width: 12, height: 12, borderRadius: 6, backgroundColor: c.detail }, point]} />
-        </View>
-        <View style={{ flex: 1, gap: 1 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <Ink size={12} weight="extraBold" color={c.onPrimary} style={{ opacity: 0.8 }}>{vieille ? traduire('SÉANCE NON TERMINÉE') : traduire('SÉANCE EN COURS')}</Ink>
-            {vieille ? null : <Ink size={14} weight="black" color={c.onPrimary} style={{ fontVariant: ['tabular-nums'] }}>{fmtClock(Math.floor((now - debut) / 1000))}</Ink>}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center' }}>
+            <Animated.View style={[{ width: 12, height: 12, borderRadius: 6, backgroundColor: repos > 0 ? OR : '#6EE7A8' }, point]} />
           </View>
-          <Ink size={15} weight="black" color={c.onPrimary} numberOfLines={1}>{sous || titre}</Ink>
+          <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Ink size={11} weight="black" color="rgba(255,255,255,0.65)" style={{ letterSpacing: 1 }}>{vieille ? traduire('SÉANCE NON TERMINÉE') : repos > 0 ? traduire('REPOS') : traduire('SÉANCE EN COURS')}</Ink>
+              {vieille ? null : (
+                <View style={{ borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, backgroundColor: repos > 0 ? 'rgba(242,201,76,0.18)' : 'rgba(255,255,255,0.12)' }}>
+                  <Ink size={13} weight="black" color={repos > 0 ? OR : '#FFFFFF'} style={{ fontVariant: ['tabular-nums'] }}>{repos > 0 ? fmtClock(repos) : fmtClock(Math.floor((now - debut) / 1000))}</Ink>
+                </View>
+              )}
+            </View>
+            <Ink size={15.5} weight="black" color="#FFFFFF" numberOfLines={1}>{(repos > 0 && draft ? ligneEnCours(draft) : sous) || titre}</Ink>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2, borderRadius: 999, backgroundColor: '#FFFFFF', paddingLeft: 12, paddingRight: 8, minHeight: 36 }}>
+            <Ink size={13} weight="black" color={NUIT}>{vieille ? traduire('Voir') : traduire('Reprendre')}</Ink>
+            <Icon name="chevron" size={15} color={NUIT} />
+          </View>
         </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-          <Ink size={13} weight="extraBold" color={c.onPrimary}>{vieille ? traduire('Voir') : traduire('Reprendre')}</Ink>
-          <Icon name="chevron" size={16} color={c.onPrimary} />
-        </View>
+        {part !== null && series ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <View style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
+              <View style={{ width: `${Math.round(part * 100)}%`, height: 6, borderRadius: 3, backgroundColor: '#6EE7A8' }} />
+            </View>
+            <Ink size={11.5} weight="extraBold" color="rgba(255,255,255,0.7)" style={{ fontVariant: ['tabular-nums'] }}>{traduire('{0} sur {1} séries', series.faites, series.total)}</Ink>
+          </View>
+        ) : null}
       </Pressable>
     </AnimatedRN.View>
   );
