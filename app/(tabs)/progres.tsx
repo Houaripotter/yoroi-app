@@ -94,8 +94,12 @@ import { traduire } from '@/lib/i18n/tr';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
 import { Bento, Colonne, LargeurPage, Rangee, type CaseBento } from '@/components/yoroi/v2/PageLarge';
-import { avantApres } from '@/lib/v2/accueil/enPlus';
-import { CarresCorps, ProgresNouveau, TitreBloc, estNouveauProgres } from '@/components/yoroi/v2/progres/VueEnsemble';
+import { ProgresNouveau, estNouveauProgres } from '@/components/yoroi/v2/progres/VueEnsemble';
+import { TroisCases, type CaseChiffre } from '@/components/yoroi/v2/progres/TroisCases';
+import { quandRelatif } from '@/lib/v2/progres/quand';
+import { casesCorps, premierDernier } from '@/lib/v2/progres/casesCorps';
+import { muscleKgOf, useBiomarkers } from '@/lib/v2/progres/biomarkers';
+import { FeatureList } from '@/components/yoroi/v2/FeatureList';
 import { MusclesSemaine } from '@/components/yoroi/v2/seances/MusclesSemaine';
 import { musclesSemaine } from '@/lib/v2/seances/weekSummary';
 import { frequenceSemaine } from '@/lib/v2/frequence/deuxFois';
@@ -205,14 +209,6 @@ export default function Progres() {
   const bilanMuscles = useMemo(() => musclesSemaine(trainings, today), [trainings, today]);
   const frequenceMuscles = useMemo(() => frequenceSemaine(trainings, today), [trainings, today]);
   const aDesMuscles = bilanMuscles.loads.some((m) => m.level > 0);
-  // la paire avant et après de la même pose (comme le comparateur) : la pose qui a le plus de photos
-  const paireAvantApres = useMemo(() => {
-    const liste = (photos.photos ?? []).filter((p) => !!p.file_uri);
-    const parPose = new Map<string, typeof liste>();
-    for (const p of liste) parPose.set(p.pose ?? 'face', [...(parPose.get(p.pose ?? 'face') ?? []), p]);
-    const meilleure = [...parPose.values()].sort((x, y) => y.length - x.length)[0] ?? [];
-    return avantApres(meilleure.map((p) => ({ uri: p.file_uri, date: p.date })));
-  }, [photos.photos]);
 
   useEffect(() => {
     getProfile()
@@ -294,6 +290,49 @@ export default function Progres() {
     },
     [section, scrollRef, essentielActif],
   );
+  // 6 décembre 2026 (maquette 13A) : L'essentiel en trois gros chiffres (ton poids, tes muscles, tes records), le détail à un toucher
+  const [musclesOuverts, setMusclesOuverts] = useState(false);
+  const casesEssentiel: CaseChiffre[] = useMemo(() => {
+    const out: CaseChiffre[] = [];
+    const last = weights.series[weights.series.length - 1];
+    if (last) {
+      const courbe = courbeTendance(weights.series.map((p) => ({ date: p.date, value: p.value })), today);
+      const tend = courbe[courbe.length - 1]?.tendance ?? last.trend;
+      const pr = pastilleRythme(weeklyRate(weights.series), obj.sens);
+      out.push({ cle: 'poids', label: traduire('Ton poids'), valeur: formatKg(tend), suffixe: 'kg', sous: pr?.texte ?? traduire('en tendance'), couleurSous: pr ? teinte(pr.t).encre : undefined, onPress: () => choisir('Corps') });
+    }
+    if (aDesMuscles) {
+      const faits = bilanMuscles.loads.filter((m) => m.level > 0).length;
+      out.push({ cle: 'muscles', label: traduire('Muscles'), valeur: String(faits), suffixe: traduire('sur {0}', bilanMuscles.loads.length), sous: traduire('cette semaine'), couleurSous: teinte('bleu').encre, actif: musclesOuverts, onPress: () => setMusclesOuverts((v) => !v) });
+    }
+    if (trainings.length > 0) {
+      const nb = computeRecords(trainings).lines.filter((l) => l.stamps > 0).length;
+      out.push({ cle: 'records', label: traduire('Records'), valeur: String(nb), sous: faits.record ? traduire('dernier : {0}', quandRelatif(faits.record.date, today)) : traduire('à battre'), couleurSous: teinte('creme').encre, onPress: () => router.push('/records' as any) });
+    }
+    return out;
+  }, [weights.series, today, obj.sens, aDesMuscles, bilanMuscles.loads, musclesOuverts, trainings, faits.record, choisir, router]);
+
+  // 6 décembre 2026 (maquette 14A) : le thème Corps en trois cases (taille, graisse, muscle), trois portes, le reste derrière « Voir tout le détail »
+  const bio = useBiomarkers();
+  const [corpsTout, setCorpsTout] = useState(false);
+  const casesCorpsUI: CaseChiffre[] = useMemo(() => {
+    const ecartTexte = (x: number | null, u: string) => (x === null ? traduire('première mesure') : x === 0 ? traduire('stable') : `${x > 0 ? '+' : '−'}${num(Math.abs(x), 1)} ${u}`);
+    const LABELS = { taille: traduire('Tour de taille'), gras: traduire('Masse grasse'), muscle: traduire('Muscle') } as const;
+    const ROUTES = { taille: '/measurements-detail', gras: '/composition-detail', muscle: '/composition-detail' } as const;
+    return casesCorps({
+      taille: premierDernier(viewSeries(measures.points, 'waist'), (p) => p.value),
+      gras: premierDernier(bio.points, (p) => p.fat),
+      muscle: premierDernier(bio.points, (p) => muscleKgOf(p)),
+    }).map((k) => ({
+      cle: k.cle,
+      label: LABELS[k.cle],
+      valeur: num(k.valeur, 1),
+      suffixe: k.unite,
+      sous: ecartTexte(k.ecart, k.unite),
+      couleurSous: k.bon === null ? undefined : k.bon ? teinte('menthe').encre : (theme.isDark ? '#F6B09C' : '#C2410C'),
+      onPress: () => router.push(ROUTES[k.cle] as any),
+    }));
+  }, [measures.points, bio.points, router, theme.isDark]);
 
   const info = THEME_INFO[section];
   const intro = INTRO[section];
@@ -518,7 +557,8 @@ export default function Progres() {
           </View>
         ) : null}
 
-        {/* L'essentiel : ta semaine, ton poids, tes records, tes muscles, mensurations et photos */}
+        {/* L'essentiel (maquette 13A, 6 décembre 2026) : ta semaine en une phrase, trois gros chiffres, ton chemin.
+            Tes records, tes muscles et tes photos restent à un toucher (la case, ou leur thème). */}
         {!nouveauProgres && essentielActif ? (
           <View style={{ marginTop: 14, gap: 12 }}>
             {semaine ? (
@@ -526,26 +566,17 @@ export default function Progres() {
                 <CarteSemaine phrase={semaine} victoire={victoire} />
               </TourAnchor>
             ) : null}
+            {casesEssentiel.length ? <TroisCases cases={casesEssentiel} /> : null}
+            {musclesOuverts && aDesMuscles ? (
+              <Animated.View entering={FadeIn.duration(160)} style={{ borderRadius: 24, backgroundColor: c.surface, padding: 14 }}>
+                <MusclesSemaine loads={bilanMuscles.loads} zones={bilanMuscles.zones} frequence={frequenceMuscles} largeur={largeurEcran - 32 - 28} />
+              </Animated.View>
+            ) : null}
             {weights.series.length > 0 ? (
               <View style={{ marginHorizontal: -16 }}>
-                <WeightSection obj={obj} today={today} morceau="heros" />
+                <WeightSection obj={obj} today={today} morceau="chemin" />
               </View>
             ) : null}
-            {trainings.length > 0 ? (
-              <View style={{ gap: 8 }}>
-                <TitreBloc texte={traduire('Tes records')} action={traduire('Tout voir')} onAction={() => router.push('/records' as any)} />
-                <RecordsCard trainings={trainings} femme={femme} />
-              </View>
-            ) : null}
-            {aDesMuscles ? (
-              <View style={{ gap: 8 }}>
-                <TitreBloc texte={traduire('Tes muscles cette semaine')} />
-                <View style={{ borderRadius: 24, backgroundColor: c.surface, padding: 14 }}>
-                  <MusclesSemaine loads={bilanMuscles.loads} zones={bilanMuscles.zones} frequence={frequenceMuscles} largeur={largeurEcran - 32 - 28} />
-                </View>
-              </View>
-            ) : null}
-            <CarresCorps paire={paireAvantApres} />
           </View>
         ) : null}
 
@@ -558,9 +589,43 @@ export default function Progres() {
         <View style={{ marginHorizontal: -16 }}>
           {section === 'Corps' ? (
             <>
-              <WeightSection obj={obj} today={today} />
-              <View style={{ height: 22 }} />
-              <CorpsSection part="corps" pastel />
+              {/* 6 décembre 2026 (maquette 14A) : ton poids et ta courbe, trois cases, trois portes ; tout le reste à un toucher */}
+              <View style={{ marginTop: 12 }}>
+                <WeightSection obj={obj} today={today} morceau="heros" />
+              </View>
+              {casesCorpsUI.length ? (
+                <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
+                  <TroisCases cases={casesCorpsUI} />
+                </View>
+              ) : null}
+              <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
+                <FeatureList
+                  title={traduire('Le détail')}
+                  items={[
+                    { label: traduire('Tes mensurations'), sub: traduire('chaque mesure, ton corps en image'), href: '/measurements-detail' },
+                    { label: traduire('Ta composition'), sub: traduire('graisse, muscle, eau, biomarqueurs'), href: '/composition-detail' },
+                    { label: traduire('Ton historique'), sub: traduire('poids, graisse, muscle, eau, mensurations'), href: '/body-history' },
+                  ]}
+                />
+              </View>
+              {corpsTout ? (
+                <>
+                  <WeightSection obj={obj} today={today} morceau="detail" />
+                  <View style={{ height: 22 }} />
+                  <CorpsSection part="corps" pastel />
+                </>
+              ) : (
+                <Pressable
+                  onPress={() => {
+                    selectionAsync().catch(() => {});
+                    setCorpsTout(true);
+                  }}
+                  accessibilityRole="button"
+                  style={({ pressed }) => ({ marginHorizontal: 16, marginTop: 12, minHeight: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.divider })}
+                >
+                  <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Voir tout le détail')}</Ink>
+                </Pressable>
+              )}
             </>
           ) : section === 'Force' ? (
             <>
@@ -653,7 +718,7 @@ function pastilleRythme(rate: number | null, sens: SensObjectif | null): { texte
 }
 
 /** 31 octobre 2026 : en grand ecran, `morceau` coupe la section en deux cartes du tableau de bord (la courbe, le detail) */
-function WeightSection({ obj, today, morceau }: { obj: Objectif; today: string; morceau?: 'heros' | 'detail' }) {
+function WeightSection({ obj, today, morceau }: { obj: Objectif; today: string; morceau?: 'heros' | 'detail' | 'chemin' }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const router = useRouter();
@@ -676,7 +741,7 @@ function WeightSection({ obj, today, morceau }: { obj: Objectif; today: string; 
   };
 
   if (!loading && series.length === 0) {
-    if (morceau === 'detail') return null;
+    if (morceau === 'detail' || morceau === 'chemin') return null;
     return (
       <View>
         <WeightExample />
@@ -695,12 +760,17 @@ function WeightSection({ obj, today, morceau }: { obj: Objectif; today: string; 
   const paliers = ch ? paliersFranchis(ch.part, obj.atteint) : 0;
   const arrivee = ch && !obj.atteint ? arriveePrevueTexte({ torii: obj.plan.torii, atteint: obj.atteint }, today) : null;
   const derniere = isolees[isolees.length - 1] ?? null;
+  // 6 décembre 2026 (maquette 13A) : L'essentiel ne montre que ton chemin vers l'objectif (ta courbe est dans Corps)
+  const seulChemin = morceau === 'chemin';
+  if (seulChemin && !(ch && goal != null && obj.depart != null)) return null;
 
   return (
     <View style={{ paddingHorizontal: 16 }}>
       {/* le heros du theme Corps : ton poids, ta courbe, ton chemin */}
       {morceau !== 'detail' ? (
       <CarteB style={{ marginTop: morceau ? 0 : 12, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 14 }}>
+        {!seulChemin ? (
+        <>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
           <Capitales texte={scrub ? traduire('Ce jour') : traduire('Ton poids')} couleur={bleu.encre} style={{ flexShrink: 1 }} />
           {pr && !scrub ? <Pastille texte={pr.texte} t={pr.t} /> : null}
@@ -747,9 +817,13 @@ function WeightSection({ obj, today, morceau }: { obj: Objectif; today: string; 
           {goal != null && capOn && obj.plan.ligne ? <LegendMark kind="dash" color="#5FC08F" label={traduire('ton rythme prévu')} /> : null}
         </View>
 
+        </>
+        ) : (
+          <Capitales texte={traduire('Ton chemin')} couleur={teinte('bleu').encre} />
+        )}
         {/* ton chemin de pierres vers le torii (le meme dessin que l'accueil) */}
         {ch && goal != null && obj.depart != null ? (
-          <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderColor: c.divider }}>
+          <View style={seulChemin ? { marginTop: 6 } : { marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderColor: c.divider }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
               <View style={{ flexShrink: 1, minWidth: 0 }}>
                 <Ink size={15} weight="extraBold" color={obj.atteint ? (theme.isDark ? '#F6B09C' : '#B8432F') : c.ink} numberOfLines={1}>
@@ -786,7 +860,7 @@ function WeightSection({ obj, today, morceau }: { obj: Objectif; today: string; 
       </CarteB>
       ) : null}
 
-      {morceau !== 'heros' ? (
+      {morceau !== 'heros' && morceau !== 'chemin' ? (
       <>
       {/* ton poids, le detail */}
       <Capitales texte={traduire('Ton poids, le détail')} couleur={creme.encre} style={{ marginTop: morceau ? 0 : 22 }} />
