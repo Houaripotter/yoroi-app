@@ -16,6 +16,8 @@ import { CLASSEMENTS_CHANGED_EVENT, idConnecte, lireInterrupteur, serveurConfigu
 export type EtatDefi =
   | { etape: 'chargement' }
   | { etape: 'pas_pret' }
+  // 6 décembre 2026 : sans réseau, on ne te renvoie plus à la découverte comme si tu n'avais pas de compte
+  | { etape: 'hors_ligne' }
   | { etape: 'sans_ami'; moi: MonProfil }
   | { etape: 'pret'; moi: MonProfil; entrees: EntreeClassement[] };
 
@@ -41,7 +43,7 @@ export function useDefi(): { etat: EtatDefi; recharger: () => Promise<void> } {
       poser({ etape: 'pret', moi, entrees });
     } catch (e) {
       logger.warn('[amis] classement de la semaine', e);
-      if (vivant.current) setEtat((x) => (x.etape === 'chargement' ? { etape: 'pas_pret' } : x));
+      if (vivant.current) setEtat((x) => (x.etape === 'chargement' || x.etape === 'pas_pret' ? { etape: 'hors_ligne' } : x));
     }
   }, []);
 

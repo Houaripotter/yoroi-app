@@ -14,7 +14,7 @@ import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { Petites } from '@/components/yoroi/v2/seances/kitA';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { Avatar, BoutonTexte, Carte, Champ, Message } from '@/components/yoroi/v2/classements/kit';
-import { PasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
+import { SocialPasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
@@ -95,7 +95,7 @@ export default function AbonnesScreen() {
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 40, gap: 16, maxWidth: 640, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
         <EnTete titre={traduire('Abonnés')} sousTitre={traduire('Qui voit tes publications')} onRetour={() => router.back()} repli="/fil" zoneSure="insets" style={{ marginHorizontal: -16 }} />
-        {social.etape === 'pas_pret' ? <PasPret /> : null}
+        <SocialPasPret etat={social} />
         {social.etape === 'pret' ? (
           <>
             <Carte style={{ gap: 10 }}>

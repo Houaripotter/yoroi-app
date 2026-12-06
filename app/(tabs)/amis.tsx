@@ -171,7 +171,9 @@ export default function AmisScreen() {
           ) : null}
         </View>
 
-        {etat.etape === 'chargement' ? null : !pret ? (
+        {etat.etape === 'chargement' ? null : etat.etape === 'hors_ligne' ? (
+          <CarteHorsLigne onReessayer={recharger} />
+        ) : !pret ? (
           <PremiereFois onCommencer={() => router.push('/classements')} />
         ) : (
           <>

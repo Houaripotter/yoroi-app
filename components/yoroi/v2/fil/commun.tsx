@@ -12,11 +12,14 @@ import { jourMois, traduire } from '@/lib/i18n/tr';
 import { lireMonProfil } from '@/lib/v2/social/compte';
 import type { MonProfil } from '@/lib/v2/social/compte';
 import { idConnecte, lireInterrupteur, serveurConfigure } from '@/lib/v2/social/supabase';
+import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 
-export type EtatSocial = { etape: 'chargement' } | { etape: 'pas_pret' } | { etape: 'pret'; moi: MonProfil };
+// 6 décembre 2026 (audit « casse ton app ») : sans réseau, « hors_ligne » au lieu de « Active d'abord les classements »
+export type EtatSocial = { etape: 'chargement' } | { etape: 'pas_pret' } | { etape: 'hors_ligne'; reessayer: () => void } | { etape: 'pret'; moi: MonProfil };
 
 export function usePretSocial(): EtatSocial {
   const [etat, setEtat] = useState<EtatSocial>({ etape: 'chargement' });
+  const [essai, setEssai] = useState(0);
   useEffect(() => {
     let vivant = true;
     (async () => {
@@ -28,14 +31,21 @@ export function usePretSocial(): EtatSocial {
         const moi = await lireMonProfil();
         if (vivant) setEtat(moi ? { etape: 'pret', moi } : { etape: 'pas_pret' });
       } catch {
-        if (vivant) setEtat({ etape: 'pas_pret' });
+        if (vivant) setEtat({ etape: 'hors_ligne', reessayer: () => setEssai((n) => n + 1) });
       }
     })();
     return () => {
       vivant = false;
     };
-  }, []);
+  }, [essai]);
   return etat;
+}
+
+/** La bonne carte quand le fil n'est pas prêt : activer les classements, ou attendre le réseau */
+export function SocialPasPret({ etat }: { etat: EtatSocial }) {
+  if (etat.etape === 'pas_pret') return <PasPret />;
+  if (etat.etape === 'hors_ligne') return <CarteHorsLigne onReessayer={etat.reessayer} />;
+  return null;
 }
 
 export function PasPret() {

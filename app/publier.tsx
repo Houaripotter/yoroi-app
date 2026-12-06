@@ -16,7 +16,7 @@ import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { Pastille, useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { BoutonTexte, Carte, Champ, Message } from '@/components/yoroi/v2/classements/kit';
-import { PasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
+import { SocialPasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { getTrainings } from '@/lib/database';
 import { getSportName } from '@/lib/sports';
 import { traduire } from '@/lib/i18n/tr';
@@ -95,8 +95,8 @@ export default function PublierScreen() {
           zoneSure="insets"
           style={{ marginHorizontal: -16 }}
         />
-        {social.etape === 'pas_pret' ? (
-          <PasPret />
+        {social.etape === 'pas_pret' || social.etape === 'hors_ligne' ? (
+          <SocialPasPret etat={social} />
         ) : social.etape === 'pret' ? (
           <>
             <Carte>

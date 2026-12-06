@@ -15,7 +15,7 @@ import { BoutonTexte, Carte, Message, TeteCarte } from '@/components/yoroi/v2/cl
 import { FeuilleSignaler } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import type { SignalementOuvert } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
-import { PasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
+import { SocialPasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { traduire } from '@/lib/i18n/tr';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import { logger } from '@/lib/security/logger';
@@ -98,7 +98,7 @@ export default function FilScreen() {
     return (
       <View style={{ flex: 1, backgroundColor: c.background, paddingHorizontal: 16 }}>
         {entete}
-        {social.etape === 'pas_pret' ? <PasPret /> : null}
+        <SocialPasPret etat={social} />
       </View>
     );
   }

@@ -14,7 +14,7 @@ import { Avatar, Champ, Message } from '@/components/yoroi/v2/classements/kit';
 import { FeuilleSignaler } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import type { SignalementOuvert } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
-import { ilYA, PasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
+import { ilYA, SocialPasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
@@ -79,7 +79,7 @@ export default function PublicationScreen() {
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: c.background }}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24, gap: 14, maxWidth: 640, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
         <EnTete titre={traduire('Publication')} onRetour={() => router.back()} repli="/fil" zoneSure="insets" style={{ marginHorizontal: -16 }} />
-        {social.etape === 'pas_pret' ? <PasPret /> : null}
+        <SocialPasPret etat={social} />
         {pub ? (
           <CartePublication
             p={pub}
