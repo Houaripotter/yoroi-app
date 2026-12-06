@@ -12,6 +12,7 @@
  * Toute l'app relit ces bornes par getEffectiveHRZones (lib/hrZones.ts) : seances, statistiques, cartes.
  * Ancienne version : _archive_ancien_design_2026-10-09/zones_cardio_2026-10-28/app/heart-zones-settings.tsx
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -366,6 +367,7 @@ export default function HeartZonesSettingsScreen() {
       tap('success');
       laisserPartir();
       setEnregistre(true);
+      montrerToast(traduire('Zones enregistrées'));
       router.back();
     } catch (e) {
       logger.error('[Zones] enregistrement', e);

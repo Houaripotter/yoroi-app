@@ -2,6 +2,7 @@
  * Formulaire de club v2 (ajout et modification) : logo, nom, sport, objectif par semaine, couleur.
  * Remplace visuellement l'ancien AddClubModal, memes donnees (addClub, updateClub, setGoal).
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -100,6 +101,7 @@ export function ClubFormContent({ editingClub, onDone, onCancel }: { editingClub
       if (goal > 0) await setGoal(sport, goal);
       else if (hadGoal) await deactivateGoal(sport);
       notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      montrerToast(editingClub?.id ? traduire('Club enregistré') : traduire('Club ajouté'));
       onDone();
     } catch (e) {
       logger.error('Erreur sauvegarde club', e);

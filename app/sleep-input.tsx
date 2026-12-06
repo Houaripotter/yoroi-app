@@ -1,6 +1,7 @@
 /**
  * Noter ta nuit : heures pre-remplies avec ta derniere nuit, qualite en un appui.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { track } from '@/utils/telemetry';
 import React, { useEffect, useMemo, useState } from 'react';
 import { DeviceEventEmitter, View } from 'react-native';
@@ -102,6 +103,7 @@ export default function NoterMaNuit() {
         logger.warn('[Sommeil] nuit non écrite dans Santé ou Health Connect', e);
       }
       tap('success');
+      montrerToast(traduire('Nuit enregistrée'));
       router.back();
     } catch (err) {
       logger.error('Enregistrement de la nuit impossible', err);

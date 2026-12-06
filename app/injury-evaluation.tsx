@@ -3,6 +3,7 @@
  * echelle de douleur de 0 a 10, type de douleur, cause, notes et duree de recuperation.
  * Sert a la creation et a la modification (parametre injuryId).
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useEffect, useState } from 'react';
 import { DeviceEventEmitter, KeyboardAvoidingView, Platform, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -83,12 +84,14 @@ export default function InjuryEvaluationScreen() {
         });
         DeviceEventEmitter.emit(DATA_CHANGED_EVENT);
         tap('success');
-        appAlert(traduire('Blessure mise à jour'), traduire('Tes modifications sont enregistrées.'), [{ text: traduire('D’accord'), onPress: leave }]);
+        montrerToast(traduire('Blessure mise à jour'));
+        leave();
       } else {
         await createInjury({ zone_id: zoneId, zone_view: zoneView, pain_type: painType!, cause: cause!, eva_score: eva, estimated_recovery_days: days, notes: notes.trim() || undefined });
         DeviceEventEmitter.emit(DATA_CHANGED_EVENT);
         tap('success');
         const rec = await checkZoneRecurrence(zoneId, zoneView);
+        montrerToast(traduire('Blessure enregistrée'));
         if (rec.isRecurring) {
           appAlert(traduire('Zone déjà touchée'), traduire("Cette zone a été blessée {0} fois ces 30 derniers jours. Un avis médical serait utile.", rec.count), [{ text: traduire('D’accord'), onPress: leave }]);
         } else {

@@ -3,6 +3,7 @@
  * mise a jour de la douleur, courbe de l'historique au pinceau, soins, impact sur le planning,
  * plan de retour progressif, guerison et suppression. Mode chirurgien pour le mode createur.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, KeyboardAvoidingView, Platform, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -140,6 +141,7 @@ export default function InjuryDetailScreen() {
     try {
       await updateInjuryEva(injuryId, newEva, evaNote.trim() || undefined);
       tap('success');
+      montrerToast(traduire('Douleur enregistrée'));
       setEvaNote('');
       notify();
       load();
@@ -204,6 +206,7 @@ export default function InjuryDetailScreen() {
           try {
             await recordTreatment({ injury_id: injuryId, treatment_type: type });
             tap('success');
+            montrerToast(traduire('Soin enregistré'));
             notify();
             load();
           } catch {
@@ -240,6 +243,7 @@ export default function InjuryDetailScreen() {
         onPress: async () => {
           await updateInjuryEva(injuryId, value, note);
           tap('success');
+          montrerToast(traduire('Douleur enregistrée'));
           notify();
           load();
         },

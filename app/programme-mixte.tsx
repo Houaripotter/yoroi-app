@@ -14,6 +14,7 @@
  *     2 prochaines semaines ou jusqu'à une date, par dessus ton programme en cours).
  * Le modèle : lib/v2/programmes/mixte.ts ; l'enregistrement : suivi.ts (creerMixteHabituel, lancerMixtePonctuel).
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, Image, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -182,6 +183,7 @@ export default function ProgrammeMixte() {
         appAlert(traduire('Ta semaine n’a pas pu être enregistrée'), traduire('Vérifie qu’il y a au moins une séance d’exercices, puis réessaie.'));
         return;
       }
+      montrerToast(traduire('Ta semaine est enregistrée'));
       if (router.canGoBack()) router.back();
       else router.replace({ pathname: '/programmes/[id]' as any, params: { id: base.id } });
     } catch (e) {

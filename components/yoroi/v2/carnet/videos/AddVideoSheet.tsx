@@ -4,6 +4,7 @@
  * 2. Son titre et son rangement : un muscle travaille (exemple d'exercice) ou une technique d'un sport.
  * La video de la galerie est copiee dans YOROI pour rester lisible.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
@@ -138,6 +139,7 @@ export function AddVideoSheet({ visible, onClose, onSaved, preset, editing }: Pr
         const p = place();
         await patchVideo(editing.id, { title: title.trim(), kind: fromBenchmark ? 'muscle' : kind, ...p });
         onSaved?.({ ...editing, title: title.trim(), kind, ...p });
+        montrerToast(traduire('Vidéo enregistrée'));
         onClose();
         return;
       }
@@ -156,6 +158,7 @@ export function AddVideoSheet({ visible, onClose, onSaved, preset, editing }: Pr
       }
       const v = await saveVideo({ title: title.trim(), uri, isUrl, kind: fromBenchmark ? 'muscle' : kind, durationSec: asset?.durationSec, ...place() });
       tap('success');
+      montrerToast(traduire('Vidéo rangée'));
       onSaved?.(v);
       onClose();
     } catch (e) {

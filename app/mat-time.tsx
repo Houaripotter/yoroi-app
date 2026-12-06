@@ -3,6 +3,7 @@
  * Objectif de la semaine en anneau au pinceau (modifiable), chemin vers 1 000 h
  * en tatamis qui s'encrent, semaine en colonnes, repartition par discipline.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -248,6 +249,7 @@ export default function MatTimeScreen() {
               setGoal(draftGoal);
               AsyncStorage.setItem(GOAL_KEY, String(draftGoal)).catch(() => {});
               setGoalOpen(false);
+              montrerToast(traduire('Objectif enregistré'));
             }}
           />
         </FormSheet>

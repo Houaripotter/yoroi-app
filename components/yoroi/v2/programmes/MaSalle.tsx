@@ -4,6 +4,7 @@
  * Chaque programme s'adapte tout seul : un exercice que ta salle ne permet pas est remplace par le plus proche
  * (lib/v2/programmes/materiel.ts). Enregistre sur le telephone avec « Mon matériel » (lib/v2/programmes/suivi.ts).
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -35,7 +36,9 @@ export function MaSalle({ visible, onClose }: { visible: boolean; onClose: () =>
   const valider = () => {
     tap();
     // sans « Machines guidées », le detail des machines ne sert plus
-    void enregistrerSalle(liste, avecMachines && machines.length ? machines : null);
+    void enregistrerSalle(liste, avecMachines && machines.length ? machines : null)
+      .then(() => montrerToast(traduire('Ta salle est enregistrée')))
+      .catch(() => montrerToast(traduire('Ta salle n’a pas pu être enregistrée'), 'erreur'));
     onClose();
   };
 

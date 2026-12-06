@@ -2,6 +2,7 @@
  * Etat du corps : 8 zones a surveiller (ancien ecran body-status).
  * Appui sur une zone : tout va bien, gene (douleur de 1 a 10) ou blessure (note obligatoire).
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -61,6 +62,7 @@ export function BodyZones({ body, onChange }: { body: BodyStatusData; onChange: 
       const next = { ...body, [zone]: data };
       await saveUserBodyStatus(next);
       tap('success');
+      montrerToast(traduire('Zone enregistrée'));
       onChange(next);
       setZone(null);
     } catch (err) {
