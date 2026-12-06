@@ -4,14 +4,19 @@
  * les points qu'il te reste avant le palier suivant, une fine barre, ton coffre et ton geste du jour, et une phrase
  * qui dit comment on gagne des points. Rien d'inventé : tout vient de l'état de l'armure (lib/v2/armure.ts).
  */
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
-import { Image, Pressable, View } from 'react-native';
+import { DeviceEventEmitter, Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useCoffrePret } from '@/components/yoroi/v2/dojo/useCoffrePret';
 import type { ArmureState } from '@/lib/v2/armure';
+import { ARMURE_CHANGED_EVENT, openDailyChest } from '@/lib/v2/armure';
+import { OuvertureCoffre } from '@/components/yoroi/v2/dojo/OuvertureCoffre';
+import { appAlert } from '@/components/yoroi/v2/fenetre/api';
+import { GLASS_L, loadHydration, saveHydrationAmount } from '@/lib/v2/accueil/hydration';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { LANG, LANGUES_INFO, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { P, Press } from './kit';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
@@ -163,12 +168,37 @@ export function BandeProgression({ armure }: { armure: ArmureState | null }) {
 export function ProgressionDansScene({ armure }: { armure: ArmureState | null }) {
   const router = useRouter();
   const illus = useIllustrations();
+  // 7 décembre 2026 (Houari : « quand je clique sur le coffre, ça n'ouvre pas le coffre ») : le coffre s'ouvre ici même
+  const [ouverture, setOuverture] = useState(false);
   if (!armure) return null;
   const part = Math.max(0, Math.min(1, armure.rankProgress ?? 0));
   const etat = armure.coffre?.etat ?? (armure.gesteToday?.done ? 'pret' : 'verrouille');
   const nom = armure.rankTitle ?? armure.rank?.name ?? '';
-  const T = 46;
-  const ep = 4;
+  const grand = !!armure.coffre?.grand;
+  const toucherCoffre = () => {
+    impactAsync(ImpactFeedbackStyle.Medium).catch(() => {});
+    // le grand coffre garde son ouverture dans le Dojo (essai de scène offert)
+    if (etat === 'pret' && !grand) return setOuverture(true);
+    if (etat === 'pret' || etat === 'ouvert') return router.push('/(tabs)/dojo' as never);
+    appAlert(traduire('Ton coffre est encore fermé'), traduire('Il s’ouvre après ton geste du jour : une séance, une pesée ou un verre d’eau.'), [
+      { text: traduire('Plus tard'), style: 'cancel' },
+      { text: traduire('Noter une séance ou une pesée'), onPress: () => router.push('/ajouter' as never) },
+      {
+        text: traduire('Boire un verre d’eau'),
+        onPress: () => {
+          void (async () => {
+            const h = await loadHydration();
+            await saveHydrationAmount(Math.round((h.amount + GLASS_L) * 1000) / 1000, h.goal);
+            DeviceEventEmitter.emit(ARMURE_CHANGED_EVENT);
+            DeviceEventEmitter.emit('YOROI_DATA_CHANGED');
+          })().catch(() => {});
+        },
+      },
+    ]);
+  };
+  // 7 décembre 2026 (Houari : « trop grand et trop moche ») : une petite pastille sombre en verre, anneau doré
+  const T = 26;
+  const ep = 3;
   const r = (T - ep) / 2;
   const tour = 2 * Math.PI * r;
   const coffre =
@@ -183,19 +213,20 @@ export function ProgressionDansScene({ armure }: { armure: ArmureState | null })
         onPress={() => router.push('/(tabs)/dojo' as never)}
         accessibilityRole="button"
         accessibilityLabel={traduire('Ton rang : {0}, {1} pour cent vers le palier suivant. Voir le Dojo', nom, Math.round(part * 100))}
-        style={{ position: 'absolute', left: 12, top: 12, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 4, paddingRight: 12, paddingVertical: 4, borderRadius: 30, backgroundColor: 'rgba(255,255,255,0.94)' }}
+        hitSlop={8}
+        style={({ pressed }) => ({ position: 'absolute', left: 12, top: 12, flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 3, paddingRight: 10, paddingVertical: 3, borderRadius: 18, backgroundColor: 'rgba(14,17,38,0.55)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)', opacity: pressed ? 0.8 : 1 })}
       >
         <View style={{ width: T, height: T, alignItems: 'center', justifyContent: 'center' }}>
           <Svg width={T} height={T} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
-            <Circle cx={T / 2} cy={T / 2} r={r} stroke="#E3E8F6" strokeWidth={ep} fill="none" />
-            <Circle cx={T / 2} cy={T / 2} r={r} stroke="#2B3A8F" strokeWidth={ep} fill="none" strokeLinecap="round" strokeDasharray={`${tour * part} ${tour}`} />
+            <Circle cx={T / 2} cy={T / 2} r={r} stroke="rgba(255,255,255,0.22)" strokeWidth={ep} fill="none" />
+            <Circle cx={T / 2} cy={T / 2} r={r} stroke="#F2C14E" strokeWidth={ep} fill="none" strokeLinecap="round" strokeDasharray={`${tour * part} ${tour}`} />
           </Svg>
-          <Ink size={15} weight="black" color={P.ink}>{String((armure.rank?.index ?? 0) + 1)}</Ink>
+          <Ink size={11} weight="black" color="#FFFFFF">{String((armure.rank?.index ?? 0) + 1)}</Ink>
         </View>
-        <Ink size={14} weight="black" color={P.ink} numberOfLines={1}>{nom}</Ink>
+        <Ink size={12.5} weight="extraBold" color="#FFFFFF" numberOfLines={1} style={{ letterSpacing: 0.3 }}>{nom}</Ink>
       </Pressable>
       <Pressable
-        onPress={() => router.push(coffre.route as never)}
+        onPress={toucherCoffre}
         accessibilityRole="button"
         accessibilityLabel={coffre.a11y}
         style={({ pressed }) => ({ position: 'absolute', right: 12, bottom: 12, flexDirection: 'row', alignItems: 'center', gap: 4, height: 54, minWidth: 54, paddingHorizontal: coffre.mot ? 10 : 0, justifyContent: 'center', borderRadius: 27, backgroundColor: coffre.fond, borderWidth: 2, borderColor: coffre.bord, opacity: pressed ? 0.85 : 1, shadowColor: coffre.ombre, shadowOpacity: etat === 'pret' ? 0.6 : 0.2, shadowRadius: etat === 'pret' ? 14 : 8, shadowOffset: { width: 0, height: 4 }, elevation: 6 })}
@@ -205,6 +236,19 @@ export function ProgressionDansScene({ armure }: { armure: ArmureState | null })
         </CoffreTremble>
         {coffre.mot ? <Ink size={13} weight="black" color="#1B1F3B">{coffre.mot}</Ink> : null}
       </Pressable>
+      <OuvertureCoffre
+        visible={ouverture}
+        grand={false}
+        serie={armure.serie?.jours ?? 0}
+        ouvrir={async () => {
+          const r = await openDailyChest().catch(() => null);
+          return r ? { ...r, cadeau: null } : null;
+        }}
+        onClose={() => {
+          setOuverture(false);
+          DeviceEventEmitter.emit(ARMURE_CHANGED_EVENT);
+        }}
+      />
     </View>
   );
 }
