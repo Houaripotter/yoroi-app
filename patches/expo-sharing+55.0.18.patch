@@ -1,0 +1,24 @@
+diff --git a/node_modules/expo-sharing/ios/SharingModule.swift b/node_modules/expo-sharing/ios/SharingModule.swift
+index 71c61a1..dad8f2d 100644
+--- a/node_modules/expo-sharing/ios/SharingModule.swift
++++ b/node_modules/expo-sharing/ios/SharingModule.swift
+@@ -51,6 +51,19 @@ public final class SharingModule: Module {
+         )
+         activityController.popoverPresentationController?.sourceView = currentViewcontroller.view
+         activityController.modalPresentationStyle = .pageSheet
++      } else {
++        // YOROI 6 décembre 2026 : sur iPhone (iOS 26), la feuille de partage s'ouvrait toute petite, collée en bas à
++        // droite. On la pose au centre du bas de l'écran, sans flèche, et on lui donne la hauteur d'une vraie feuille.
++        let vue = currentViewcontroller.view!
++        if let pop = activityController.popoverPresentationController {
++          pop.sourceView = vue
++          pop.sourceRect = CGRect(x: vue.bounds.midX, y: vue.bounds.maxY, width: 0, height: 0)
++          pop.permittedArrowDirections = []
++        }
++        if #available(iOS 15.0, *), let feuille = activityController.sheetPresentationController {
++          feuille.detents = [.medium(), .large()]
++          feuille.prefersGrabberVisible = true
++        }
+       }
+ 
+       currentViewcontroller.present(activityController, animated: true)
