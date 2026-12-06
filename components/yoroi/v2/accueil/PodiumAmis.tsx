@@ -5,7 +5,7 @@
  * activés, ou sans ami. Chargé au montage, rechargé seulement quand un classement ou une séance change.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { DeviceEventEmitter, Pressable, View } from 'react-native';
+import { AppState, DeviceEventEmitter, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -81,10 +81,13 @@ export function PodiumAmis() {
     void charger(true);
     const a = DeviceEventEmitter.addListener(CLASSEMENTS_CHANGED_EVENT, () => void charger(true));
     const b = DeviceEventEmitter.addListener('YOROI_DATA_CHANGED', () => void charger());
+    // 6 décembre 2026 : retour dans l'app (un ami t'a ajouté depuis son téléphone) : relu, au plus une fois par minute
+    const r = AppState.addEventListener('change', (e) => { if (e === 'active') void charger(); });
     return () => {
       vivant.current = false;
       a.remove();
       b.remove();
+      r.remove();
     };
   }, [charger]);
 

@@ -4,7 +4,7 @@
  * dans ce cas : la montre et Santé envoient souvent l'événement).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DeviceEventEmitter } from 'react-native';
+import { AppState, DeviceEventEmitter } from 'react-native';
 import { logger } from '@/lib/security/logger';
 import { lireAmis, lireClassement, lireMonProfil } from '@/lib/v2/social/compte';
 import type { MonProfil } from '@/lib/v2/social/compte';
@@ -50,10 +50,13 @@ export function useDefi(): { etat: EtatDefi; recharger: () => Promise<void> } {
     void charger(true);
     const a = DeviceEventEmitter.addListener(CLASSEMENTS_CHANGED_EVENT, () => void charger(true));
     const b = DeviceEventEmitter.addListener('YOROI_DATA_CHANGED', () => void charger());
+    // 6 décembre 2026 : retour dans l'app (un ami t'a ajouté depuis son téléphone) : relu, au plus une fois par minute
+    const r = AppState.addEventListener('change', (e) => { if (e === 'active') void charger(); });
     return () => {
       vivant.current = false;
       a.remove();
       b.remove();
+      r.remove();
     };
   }, [charger]);
 
