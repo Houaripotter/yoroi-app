@@ -120,6 +120,7 @@ import { objectifExo, seriesVisees, texteReps, texteSerie } from '@/lib/v2/seanc
 import { chargerReglages, enregistrerCran, typeReglage, CRAN_MAX } from '@/lib/v2/seances/reglagesMachine';
 import { chargerPasPile, enregistrerPasPile, pasDe, surLaPile, PAS_PILE, type PasPile } from '@/lib/v2/seances/pasPile';
 import { chargerPetitsPas, enregistrerPetitPas, lirePetitPas, petitPasDe, PETIT_PAS_DEFAUT, type PetitsPas } from '@/lib/v2/seances/petitPas';
+import { chargerUnitesMachines, enregistrerUniteMachine, uniteDe, type UnitesMachines } from '@/lib/v2/seances/uniteMachine';
 import { cranAvant, indexReperes, libelleCharge, recordBattu, recordPlaquesBattuEnSeance, reperesDe, serieDerniereFois } from '@/lib/v2/seances/reperesExo';
 import { avecChoix, chargerUnites, enregistrerUnite, modeOuverture, type UnitesCharge } from '@/lib/v2/seances/plaques';
 import { exerciceEnPlaques, kgDePlaques, libelleKgParPlaque, libellePlaques, libelleSeriePlaques, motPlaques, plaquesDe, recordPlaquesBattu, serieEnMode, KG_PAR_PLAQUE_MAX, PLAQUES_MAX, type ModePlaques } from '@/lib/v2/seances/plaquesSerie';
@@ -225,8 +226,13 @@ export default function SeanceMuscu() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   // 18 octobre 2026 : en livres, tu saisis et tu lis tes charges en livres ; elles sont enregistrees en kilos
-  const unite = useUnitePoids();
-  const lb = unite === 'lb';
+  const uniteApp = useUnitePoids();
+  // 6 décembre 2026 : une machine peut avoir sa propre unité (lib/v2/seances/uniteMachine.ts) ; unite et lb sont
+  // calculés plus bas, pour l'exercice en cours
+  const [unitesMachines, setUnitesMachines] = useState<UnitesMachines>({});
+  useEffect(() => {
+    void chargerUnitesMachines().then(setUnitesMachines);
+  }, []);
   const raw = useLocalSearchParams();
   const params = useMemo(() => readParams(raw), []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -558,6 +564,8 @@ export default function SeanceMuscu() {
   };
 
   const current = draft?.exercises.find((e) => e.id === draft.currentId) ?? draft?.exercises[0] ?? null;
+  const unite = uniteDe(unitesMachines, current?.name, uniteApp);
+  const lb = unite === 'lb';
   const activeIndex = current ? current.sets.findIndex((s) => !s.done) : -1;
   // 31 octobre 2026 : l'exercice en cours est il dans le bloc abdos (bouton « Ajouter un exercice » en superset)
   const abdosEnCours = useMemo(() => (current ? musclePour(current.name, { muscle: current.muscle, perso: machinesEnMemoire() }) === 'ABDOS' : false), [current?.name, current?.muscle]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -2097,6 +2105,23 @@ export default function SeanceMuscu() {
                                     <Ink size={12} weight="bold" color={c.textMuted}>{traduire('kg')}</Ink>
                                   </View>
                                 ) : null}
+                                {/* 6 décembre 2026 (Houari) : kilos ou livres, pour cette machine seulement */}
+                                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 6 }}>
+                                  <Ink size={12} weight="bold" color={c.textMuted}>{traduire('Cette machine en')}</Ink>
+                                  {(['kg', 'lb'] as const).map((u) => (
+                                    <Pressable
+                                      key={u}
+                                      onPress={() => void enregistrerUniteMachine(current.name, u, uniteApp).then(setUnitesMachines)}
+                                      accessibilityRole="button"
+                                      accessibilityState={{ selected: unite === u }}
+                                      accessibilityLabel={u === 'kg' ? traduire('Cette machine en kilos') : traduire('Cette machine en livres')}
+                                      hitSlop={6}
+                                      style={{ minWidth: 44, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: unite === u ? c.accent : c.fillSoft }}
+                                    >
+                                      <Ink size={13} weight="black" color={unite === u ? '#FFFFFF' : c.textSecondary}>{u === 'kg' ? 'KG' : 'LB'}</Ink>
+                                    </Pressable>
+                                  ))}
+                                </View>
                               </>
                             );
                           })()
