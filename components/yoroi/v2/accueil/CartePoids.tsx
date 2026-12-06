@@ -907,7 +907,7 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
                 if (w > 0 && Math.abs(w - largeurPoids) > 1) setLargeurPoids(w);
               }}
             >
-              <Ink size={42} weight="black" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: 46, letterSpacing: -1 }}>
+              <Ink size={36} weight="black" tight numberOfLines={1} color={fg} style={{ fontVariant: ['tabular-nums'], lineHeight: 40, letterSpacing: -1 }}>
                 {formatKg(last.value)}
               </Ink>
               <Ink size={17} weight="extraBold" color={fg2}>
@@ -929,7 +929,7 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
           {demo ? (
             <Image source={illus.img('balance')} style={{ width: 68, height: 68 }} resizeMode="contain" accessibilityIgnoresInvertColors />
           ) : (
-            <Press onPress={() => router.push('/pesee' as any)} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Me peser')} style={{ width: 68, height: 68, marginTop: 2, borderRadius: 20, backgroundColor: '#2B3A8F', alignItems: 'center', justifyContent: 'center', gap: 6, shadowColor: '#2B3A8F', shadowOpacity: 0.28, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 }}>
+            <Press onPress={() => router.push('/pesee' as any)} haptic="medium" accessibilityRole="button" accessibilityLabel={traduire('Me peser')} style={{ width: 58, height: 58, marginTop: 2, borderRadius: 18, backgroundColor: '#2B3A8F', alignItems: 'center', justifyContent: 'center', gap: 3, shadowColor: '#2B3A8F', shadowOpacity: 0.28, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 4 }}>
               <Icon name="plus" size={22} color="#FFFFFF" width={2.6} />
               <Ink size={11} weight="black" color="#FFFFFF" numberOfLines={1}>{traduire('Me peser')}</Ink>
             </Press>
@@ -942,68 +942,44 @@ export function CartePoids({ series: seriesIn, targetWeight, startWeight, today:
           <Press onPress={openDetail} haptic="none" accessibilityRole="button" accessibilityLabel={goal !== null ? traduire("{0}. Voir le détail", [texteMontagne(ligne, chemin.reste, kgCible ?? formatKg(goal), atteint), arrivee ? `${plan.choisie ? traduire('ta date du cap') : traduire('arrivée prévue')} ${arrivee}` : null].filter(Boolean).join(', ')) : traduire("Voir le détail de ton poids")}>
             <BarrePaliers ligne={ligne} depart={start} objectif={goal!} actuel={last.value} reste={chemin.reste} atteint={atteint} sombre={sombre} legendeAtteint={legendePaliers} largeurInitiale={W - 36} sansLigne />
           </Press>
-          {/* 5 décembre 2026 (maquette validée) : Départ, Objectif, Il reste en trois cases ; l'objectif s'ouvre au toucher */}
-          {!atteint && goal !== null ? (
-            <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
-              {[
-                { cle: 'depart', libelle: traduire('Départ'), valeur: `${formatKg(start)} kg`, couleur: fg },
-                { cle: 'objectif', libelle: traduire('Objectif'), valeur: `${formatKg(goal)} kg`, couleur: sombre ? '#AFC0F2' : '#2B3A8F' },
-                { cle: 'reste', libelle: traduire('Il reste'), valeur: `${formatKg(chemin.reste)} kg`, couleur: sombre ? '#FDBA74' : '#C2410C' },
-              ].map((x) => (
-                <Pressable
-                  key={x.cle}
-                  onPress={() => { selectionAsync().catch(() => {}); if (x.cle === 'objectif') setFeuille({ quoi: null }); else openDetail(); }}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${x.libelle} ${x.valeur}`}
-                  style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 54, borderRadius: 14, backgroundColor: sombre ? 'rgba(255,255,255,0.06)' : '#F6F8FC', alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 4, opacity: pressed ? 0.8 : 1 })}
-                >
-                  <Ink size={11} weight="bold" color={fg2} numberOfLines={1}>{x.libelle}</Ink>
-                  <Ink size={15.5} weight="black" color={x.couleur} numberOfLines={1} style={{ fontVariant: ['tabular-nums'] }}>{x.valeur}</Ink>
-                </Pressable>
-              ))}
-            </View>
-          ) : null}
-          {/* ta prochaine pesée et ton rythme, deux cases égales, comme la maquette */}
-          <View style={{ flexDirection: 'row', gap: 8, marginTop: 8, marginBottom: 4 }}>
+          {/* 6 décembre 2026 (Houari : « réduis la taille, je veux qu'il soit simple ») : une seule rangée de trois
+              petites cases au lieu de deux rangées. Objectif, Il reste (avec ton rythme en couleur dessous), Prochaine
+              pesée. Le départ se lit déjà dans « −4 kg depuis ton début ». */}
+          <View style={{ flexDirection: 'row', gap: 6, marginTop: 10, marginBottom: 6 }}>
+            {!atteint && goal !== null ? (
+              <Pressable
+                onPress={() => { selectionAsync().catch(() => {}); setFeuille({ quoi: null }); }}
+                accessibilityRole="button"
+                accessibilityLabel={`${traduire('Objectif')} ${formatKg(goal)} kg`}
+                style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 48, borderRadius: 14, backgroundColor: sombre ? 'rgba(255,255,255,0.06)' : '#F6F8FC', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, opacity: pressed ? 0.8 : 1 })}
+              >
+                <Ink size={10.5} weight="bold" color={fg2} numberOfLines={1}>{traduire('Objectif')}</Ink>
+                <Ink size={14.5} weight="black" color={sombre ? '#AFC0F2' : '#2B3A8F'} numberOfLines={1} style={{ fontVariant: ['tabular-nums'] }}>{`${formatKg(goal)} kg`}</Ink>
+              </Pressable>
+            ) : null}
+            {!atteint && goal !== null ? (
+              <Pressable
+                onPress={() => { selectionAsync().catch(() => {}); openDetail(); }}
+                accessibilityRole="button"
+                accessibilityLabel={[`${traduire('Il reste')} ${formatKg(chemin.reste)} kg`, rythmeCourt].filter(Boolean).join(', ')}
+                style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 48, borderRadius: 14, backgroundColor: sombre ? 'rgba(255,255,255,0.06)' : '#F6F8FC', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, opacity: pressed ? 0.8 : 1 })}
+              >
+                <Ink size={10.5} weight="bold" color={fg2} numberOfLines={1}>{traduire('Il reste')}</Ink>
+                <Ink size={14.5} weight="black" color={sombre ? '#FDBA74' : '#C2410C'} numberOfLines={1} style={{ fontVariant: ['tabular-nums'] }}>{`${formatKg(chemin.reste)} kg`}</Ink>
+                {rythmeCourt ? <Ink size={10} weight="extraBold" color={couleurRythme ?? fg2} numberOfLines={1}>{rythmeCourt}</Ink> : null}
+              </Pressable>
+            ) : null}
             {pesee !== undefined && !exemple ? (
               <Pressable
                 onPress={() => { selectionAsync().catch(() => {}); router.push((peseeDuJour ? '/pesee' : '/notifications') as any); }}
                 accessibilityRole="button"
                 accessibilityLabel={quandPesee ? traduire('Ta prochaine pesée : {0}', quandPesee) : traduire('Ta prochaine pesée : choisis tes jours de pesée')}
-                style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 58, borderRadius: 16, borderWidth: 1, borderColor: peseeDuJour ? accent : P.line, backgroundColor: sombre ? 'rgba(175,192,242,0.08)' : '#F1F4FD', flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: 8, paddingHorizontal: 8, opacity: pressed ? 0.8 : 1 })}
+                style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 48, borderRadius: 14, borderWidth: peseeDuJour ? 1 : 0, borderColor: accent, backgroundColor: sombre ? 'rgba(175,192,242,0.08)' : '#F1F4FD', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, opacity: pressed ? 0.8 : 1 })}
               >
-                <Image source={illus.img('calendrier')} style={{ width: 30, height: 30 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-                {/* 5 décembre 2026 (Houari : « il faut qu'on comprenne en direct ») : ce que c'est en petit, la date en couleur */}
-                <View style={{ flexShrink: 1, minWidth: 0 }}>
-                  <Ink size={11} weight="bold" color={fg2} numberOfLines={1}>{traduire('Prochaine pesée')}</Ink>
-                  <Ink size={14.5} weight="black" color={sombre ? '#AFC0F2' : '#2B3A8F'} numberOfLines={1}>
-                    {pesee ? texteProchaine : traduire('Mes jours de pesée')}
-                  </Ink>
-                </View>
-              </Pressable>
-            ) : null}
-            {rythmeCourt ? (
-              <Pressable
-                onPress={() => { selectionAsync().catch(() => {}); openDetail(); }}
-                accessibilityRole="button"
-                accessibilityLabel={texteStatut ?? rythmeCourt}
-                style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 58, borderRadius: 16, borderWidth: 1, borderColor: P.line, backgroundColor: phrase?.ton === 'bleu' ? (sombre ? 'rgba(251,113,133,0.10)' : '#FDEEF1') : phrase?.ton === 'vert' || phrase?.ton === 'orange' ? (sombre ? 'rgba(110,231,168,0.10)' : '#EAF7EF') : undefined, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: 8, paddingHorizontal: 8, opacity: pressed ? 0.8 : 1 })}
-              >
-                {/* 5 décembre 2026 (Houari : « l'icône est pas bien ») : un rond coché quand tu es dans les temps, une horloge sinon */}
-                <Svg width={26} height={26} viewBox="0 0 24 24" fill="none">
-                  <Circle cx={12} cy={12} r={9} stroke={couleurRythme ?? P.muted} strokeWidth={2.2} />
-                  {phrase?.ton === 'vert' ? (
-                    <Path d="M8 12.5l2.7 2.7L16 9.8" stroke={couleurRythme ?? P.muted} strokeWidth={2.3} strokeLinecap="round" strokeLinejoin="round" />
-                  ) : (
-                    <Path d="M12 7.5V12l3 2" stroke={couleurRythme ?? P.muted} strokeWidth={2.3} strokeLinecap="round" strokeLinejoin="round" />
-                  )}
-                </Svg>
-                <View style={{ flexShrink: 1, minWidth: 0 }}>
-                  <Ink size={11} weight="bold" color={fg2} numberOfLines={1}>{traduire('Ton objectif')}</Ink>
-                  <Ink size={14.5} weight="black" color={couleurRythme ?? fg} numberOfLines={1}>
-                  {rythmeCourt}
-                  </Ink>
-                </View>
+                <Ink size={10.5} weight="bold" color={fg2} numberOfLines={1}>{traduire('Prochaine pesée')}</Ink>
+                <Ink size={13.5} weight="black" color={sombre ? '#AFC0F2' : '#2B3A8F'} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+                  {pesee ? texteProchaine : traduire('Mes jours de pesée')}
+                </Ink>
               </Pressable>
             ) : null}
           </View>
