@@ -112,8 +112,10 @@
 	<string>YOROI ajoute une compétition à ton calendrier quand tu le demandes, par exemple ton prochain tournoi avec un rappel la veille. Tu valides toi-même l'événement avant qu'il soit enregistré.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>YOROI ajoute une compétition à ton calendrier quand tu le demandes, par exemple ton prochain tournoi avec un rappel la veille. Tu valides toi-même l'événement avant qu'il soit enregistré.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>YOROI utilise le Bluetooth seulement pour lire le poids que ta balance Xiaomi affiche quand tu montes dessus. Rien n'est envoyé ailleurs.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>YOROI utilise la caméra seulement quand tu le choisis : ta photo de profil, tes photos de progression, la photo d'une carte de partage, le logo de ton club ou une vidéo de technique pour ton journal. Par exemple, une photo de face chaque mois pour voir ta forme évoluer. Rien n'est envoyé à un serveur de YOROI.</string>
+	<string>YOROI utilise la caméra seulement quand tu le choisis : ta photo de profil, tes photos de progression, la photo d'une carte de partage, le logo de ton club, une vidéo de technique pour ton journal, le QR code d'un ami, et tes photos et appels vidéo dans Yoroi Chat. Rien d'autre n'est envoyé.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>YOROI utilise Face ID seulement si tu actives le verrouillage de l'app, pour que personne d'autre n'ouvre ton journal et tes pesées.</string>
 	<key>NSHealthShareUsageDescription</key>
@@ -125,7 +127,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>YOROI utilise ta position seulement quand tu la demandes dans une séance, pour y inscrire le nom du lieu, par exemple ta salle et ta ville. Jamais en arrière-plan, et rien n'est envoyé à un serveur de YOROI.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>YOROI utilise le micro pour le son des vidéos que tu filmes dans ton journal d'entraînement et pour les notes vocales de la fiche d'un partenaire de sparring. Par exemple, filmer une technique avec les explications de ton coach. Rien n'est envoyé à un serveur de YOROI.</string>
+	<string>YOROI utilise le micro pour le son des vidéos que tu filmes dans ton journal d'entraînement, pour les notes vocales de la fiche d'un partenaire de sparring, et pour tes messages vocaux et tes appels dans Yoroi Chat. Seuls les messages et les appels que tu envoies quittent ton téléphone.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>YOROI enregistre dans ta photothèque les cartes de partage que tu crées, seulement quand tu le demandes. Par exemple, ta carte de record ou ta comparaison avant et après. Rien n'est envoyé à un serveur de YOROI.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
@@ -159,6 +161,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>voip</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>SplashScreen</string>
