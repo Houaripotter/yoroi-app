@@ -116,7 +116,7 @@ export function chargeSuivanteMateriel(kg: number, nom: string, unite: UnitePoid
 /** Historique minimal pour parler : 2 séances (règle de coach, pas d'étude) */
 export const SEANCES_MIN_CONSEIL = 2;
 
-export type TypeConseilExo = 'monte' | 'reps' | 'doucement' | 'allege' | 'pdc';
+export type TypeConseilExo = 'monte' | 'reps' | 'doucement' | 'allege' | 'pdc' | 'depart';
 
 export type ConseilExo = {
   type: TypeConseilExo;
@@ -125,8 +125,12 @@ export type ConseilExo = {
   derniere: { kg: number; reps: number };
   /** la charge du jour, en kilos (0 au poids du corps) */
   charge: number;
-  /** les répétitions visées (reps, pdc) */
+  /** les répétitions visées (reps, pdc ; le haut de la fourchette pour depart) */
   reps?: number;
+  /** depart : le bas de la fourchette de ton objectif */
+  repsMin?: number;
+  /** depart : ton objectif, pour le dire en clair */
+  objectif?: Objectif;
   /** ids de lib/v2/programmes/sources.ts ; vide pour une règle de coach */
   sources: string[];
 };
@@ -162,6 +166,15 @@ export function enBaisseDeuxSeances(dernieres: SerieFaite[][]): boolean {
 /** Le conseil du jour pour un exercice, null si l'historique est trop court ou s'il n'y a rien d'utile à dire */
 export function conseilExo(e: EntreeConseilExo): ConseilExo | null {
   const r = e.dernieres.filter((s) => s && s.length > 0);
+  // 6 décembre 2026 (Houari : « le coach doit me dire quel poids et combien de répétitions, selon mon objectif ») :
+  // première fois sur l'exercice, sans historique : la fourchette de ton objectif, et une charge qui te laisse
+  // 2 répétitions en réserve (Refalo 2023, Steele 2017). Une seule séance : on attend la deuxième, comme avant.
+  if (r.length === 0) {
+    const max = e.fourchette?.max ?? e.programme?.repsMax ?? null;
+    if (!max) return null;
+    const min = e.fourchette?.min ?? Math.max(1, max - 2);
+    return { type: 'depart', nom: e.nom, derniere: { kg: 0, reps: 0 }, charge: 0, reps: max, repsMin: min, objectif: e.objectif, sources: ['refalo2023', 'steele2017rir'] };
+  }
   if (r.length < SEANCES_MIN_CONSEIL) return null;
   const derniere = r[0];
   const w = chargeDeTravail(derniere);
@@ -217,6 +230,11 @@ export function phraseConseilExo(c: ConseilExo, unite: UnitePoids): string {
   const dk = texteCharge(c.derniere.kg, unite);
   const ck = texteCharge(c.charge, unite);
   switch (c.type) {
+    case 'depart': {
+      const fourchette = c.repsMin && c.repsMin < (c.reps ?? 0) ? traduire('{0} à {1}', c.repsMin, c.reps ?? c.repsMin) : String(c.reps ?? '');
+      const pour = c.objectif === 'perte' ? traduire('Pour sécher en gardant ton muscle : ') : c.objectif === 'force' ? traduire('Pour la force : ') : c.objectif === 'masse' ? traduire('Pour prendre du muscle : ') : '';
+      return traduire('{0}vise **{1}** répétitions. Choisis une charge qui te laisse **2 répétitions** en réserve.', pour, fourchette);
+    }
     case 'monte':
       return traduire('La dernière fois **{0} × {1}**. Aujourd’hui, tente **{2}**.', dk, c.derniere.reps, ck);
     case 'reps':

@@ -81,6 +81,16 @@ export function pourquoiConseilExo(c: ConseilExo, o: { dernieres: SerieFaite[][]
     ...(noteRegle ? { noteRegle } : {}),
   });
   switch (c.type) {
+    case 'depart':
+      return avec(
+        traduire('Pourquoi cette fourchette ?'),
+        [
+          traduire('C’est ta première fois sur cet exercice : pas encore de chiffres à toi.'),
+          traduire('La fourchette suit ton objectif. Une charge qui laisse **2 répétitions** en réserve fait progresser sans aller à l’échec.'),
+          traduire('La prochaine fois, le coach te dira la charge exacte, d’après ce que tu auras fait aujourd’hui.'),
+        ],
+        ['refalo2023', 'steele2017rir'],
+      );
     case 'monte': {
       const deux = !!r[1] && chargeDeTravail(r[1]) === w && toutAuHaut(r[1]) && toutAuHaut(der);
       const p2 = deux
