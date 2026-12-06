@@ -10,6 +10,7 @@ import { VideoExo, aUneVideo } from '@/components/yoroi/v2/programmes/VideoExo';
 import { FicheExercice, type ExoFiche } from '@/components/yoroi/v2/programmes/FicheExercice';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { seFaitAvec } from '@/lib/v2/seance/materielBiblio';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { accordSouleve, formatTonnage, tonnageOfSets } from '@/lib/v2/trainingWeek';
 import { Modal, AppState, Image, Pressable, ScrollView, TextInput, Vibration, View } from 'react-native';
@@ -574,6 +575,17 @@ export default function SeanceMuscu() {
     if (draft.exercises.some((e) => e.sets.some((x) => x.done))) return null;
     return echauffementDesExos(musclesSeance);
   }, [draft, musclesSeance]);
+  // 6 décembre 2026 (maquette 20A choisie par Houari) : la vue focus, par défaut : la vidéo en haut, ta série en
+  // cours en grand, le coach, et « Valider » en bas ; le reste (repères, conseils, toutes les séries) à un toucher
+  const [focusPref, setFocusPref] = useState(true);
+  useEffect(() => {
+    AsyncStorage.getItem('yoroi.seance.focus').then((v) => v === '0' && setFocusPref(false), () => {});
+  }, []);
+  const changerFocus = (v: boolean) => {
+    setFocusPref(v);
+    AsyncStorage.setItem('yoroi.seance.focus', v ? '1' : '0').catch(() => {});
+  };
+  const vueFocus = focusPref && !!draft && !draft.form && !!current && !current.cardio && activeIndex >= 0;
   const etapeEtirements = useMemo(() => {
     if (!draft || draft.form || draft.editId || draft.etirements || !draft.exercises.length) return null;
     const muscu = draft.exercises.filter((e) => !e.cardio);
@@ -1836,7 +1848,34 @@ export default function SeanceMuscu() {
 
             {/* 4 décembre 2026 (Houari : « tout est important, même le cran ») : tes repères en pleine largeur, puis le cran,
                 avant la vidéo : ton record, ta meilleure série de la dernière fois et sa date, toutes tes séries de ce jour là */}
-            {!draft.form && !current.cardio && rep ? (
+            {/* 6 décembre 2026 : en vue focus, la vidéo monte ici, en grand ; « Conseils » ouvre la fiche */}
+            {vueFocus ? (
+              <View style={{ gap: 8 }}>
+                {aUneVideo(sansPrise(current.name).base) ? (
+                  <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice, toucher pour les conseils')}>
+                    <VideoExo nom={sansPrise(current.name).base} hauteur={250} arrondi={24} style={{ marginHorizontal: 4 }} />
+                  </Pressable>
+                ) : null}
+                <View style={{ flexDirection: 'row', gap: 5, marginHorizontal: 6 }} accessible accessibilityLabel={traduire('Série {0} sur {1}', activeIndex + 1, current.sets.length)}>
+                  {current.sets.map((x, k) => (
+                    <View key={x.id} style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: x.done ? (theme.isDark ? '#8FE0B4' : '#1C6B45') : k === activeIndex ? c.accent : c.fillSoft }} />
+                  ))}
+                </View>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginHorizontal: 6 }}>
+                  <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" hitSlop={8} style={{ minHeight: 32, justifyContent: 'center' }}>
+                    <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('ⓘ Conseils et technique')}</Ink>
+                  </Pressable>
+                  <Pressable onPress={() => changerFocus(false)} accessibilityRole="button" hitSlop={8} style={{ minHeight: 32, justifyContent: 'center' }}>
+                    <Ink size={13.5} weight="extraBold" color={c.textSecondary}>{traduire('Tout voir')}</Ink>
+                  </Pressable>
+                </View>
+              </View>
+            ) : !draft.form && !current.cardio && activeIndex >= 0 ? (
+              <Pressable onPress={() => changerFocus(true)} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'flex-end', minHeight: 32, justifyContent: 'center', marginHorizontal: 6 }}>
+                <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Vue focus')}</Ink>
+              </Pressable>
+            ) : null}
+            {!vueFocus && !draft.form && !current.cardio && rep ? (
               <CarteReperes
                 grand={grandEcran}
                 record={rep.record ? { valeur: chargeRepere(rep.record), neuf: recordNeuf } : null}
@@ -1891,17 +1930,17 @@ export default function SeanceMuscu() {
             })()}
 
             {/* 1er décembre 2026 : une seule vidéo, en grand sous le nom de l'exercice ; la toucher ouvre la fiche */}
-            {aUneVideo(sansPrise(current.name).base) ? (
+            {!vueFocus && aUneVideo(sansPrise(current.name).base) ? (
               <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice')}>
                 <VideoExo nom={sansPrise(current.name).base} hauteur={230} arrondi={22} style={{ marginHorizontal: 4 }} />
               </Pressable>
             ) : null}
 
             {/* 30 octobre 2026 : position, mouvement, à éviter, en trois lignes (lib/v2/programmes/explications.ts) */}
-            <GuideExo nom={sansPrise(current.name).base} sansVideo style={{ marginHorizontal: 4 }} />
+            {!vueFocus ? <GuideExo nom={sansPrise(current.name).base} sansVideo style={{ marginHorizontal: 4 }} /> : null}
 
             {/* 17 novembre 2026 : repos conseille pour cet exercice et son pourquoi, reglable ici (reposConseille.ts) */}
-            {!draft.form && minuteurOn !== false && current.repos && !current.cardio ? (
+            {!vueFocus && !draft.form && minuteurOn !== false && current.repos && !current.cardio ? (
               <View style={[carteBlanche(c.surface, c.divider), { marginHorizontal: 4, paddingVertical: 10, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 10 }]}>
                 <Icon name="clock" size={20} color={c.textSecondary} />
                 <View style={{ flex: 1, gap: 2 }}>
@@ -1934,7 +1973,7 @@ export default function SeanceMuscu() {
               </View>
             ) : null}
 
-            {current.cible ? (
+            {!vueFocus && current.cible ? (
               <View style={{ marginHorizontal: 4, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 18, backgroundColor: c.accentTint, gap: 3 }}>
                 <Ink size={13} weight="extraBold" color={c.accent}>
                   {current.cible.secondes
@@ -1966,7 +2005,7 @@ export default function SeanceMuscu() {
               </View>
             ) : null}
 
-            {current.notes ? (
+            {!vueFocus && current.notes ? (
               <Pressable onPress={() => setNoteFor(current.id)} style={{ marginHorizontal: 4, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 18, backgroundColor: ton('creme').fond }}>
                 <Ink size={13} color={c.textSecondary}>{current.notes}</Ink>
               </Pressable>
@@ -2044,14 +2083,16 @@ export default function SeanceMuscu() {
                 style={{ marginHorizontal: 4 }}
               />
             ) : null}
-            <View style={{ flexDirection: 'row', paddingHorizontal: 8, marginTop: 6 }}>
+            {vueFocus ? null : <View style={{ flexDirection: 'row', paddingHorizontal: 8, marginTop: 6 }}>
               <Ink size={12} weight="bold" color={c.textMuted} style={{ width: 44 }}>{traduire("Série")}</Ink>
               <Ink size={12} weight="bold" color={c.textMuted} style={{ flex: 1, textAlign: 'center' }}>{current.plaques ? traduire('PLAQUES') : lb ? traduire('LB') : traduire('KG')}</Ink>
               <Ink size={12} weight="bold" color={c.textMuted} style={{ flex: 1, textAlign: 'center' }}>{traduire("Répétitions")}</Ink>
               <View style={{ width: current.sets.length > 1 ? 82 : 48 }} />
-            </View>
+            </View>}
 
             {current.sets.map((s, i) => {
+              // vue focus : seulement la série en cours
+              if (vueFocus && i !== activeIndex) return null;
               if (i === activeIndex) {
                 return (
                   <View key={s.id} onLayout={(e) => { serieBas.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height; }} style={{ borderRadius: 24, backgroundColor: c.surface, borderWidth: 2, borderColor: serieManquante(i) ? intensite(4).fill : etatSerie(s) === 'moitie' ? intensite(3).text : c.primary, padding: 14, gap: 12, shadowColor: c.shadow, shadowOpacity: 0.07, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 3 }}>
