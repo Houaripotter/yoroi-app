@@ -1837,7 +1837,8 @@ export default function SeanceMuscu() {
               const avant = cranAvant(cransAvant, current.name);
               const valeur = current.cran !== undefined ? current.cran : avant;
               if (type === 'aucun' && valeur == null && !hauteur) return null;
-              const ouvert = type === 'ouvert' || valeur != null || !!hauteur || reglageOuvert.includes(current.id);
+              // 6 décembre 2026 (Houari : « des exercices ont des crans et tu me le proposes pas ») : ouvert dès qu'une machine ou une poulie peut servir
+              const ouvert = type !== 'aucun' || valeur != null || !!hauteur || reglageOuvert.includes(current.id);
               if (!ouvert) {
                 return (
                   <Pressable onPress={() => setReglageOuvert((l) => [...l, current.id])} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'flex-start', marginHorizontal: 4, minHeight: 36, justifyContent: 'center' }}>
