@@ -105,7 +105,7 @@ import { BackupNotice } from '@/components/yoroi/v2/accueil/BackupNotice';
 import { PropositionCoach } from '@/components/yoroi/v2/onboarding/PropositionCoach';
 import { CarteSante } from '@/components/yoroi/v2/accueil/CarteSante';
 import { CarteImportSante, useCarteImportSante } from '@/components/yoroi/v2/accueil/CarteImportSante';
-import { BANDEAU_PROGRESSION, ProgressionBas, ProgressionHaut , BandeProgression } from '@/components/yoroi/v2/accueil/ProgressionScene';
+import { BANDEAU_PROGRESSION, ProgressionBas, ProgressionHaut , ProgressionDansScene } from '@/components/yoroi/v2/accueil/ProgressionScene';
 import { CarteRepriseApp, useCarteRepriseApp } from '@/components/yoroi/v2/accueil/CarteRepriseApp';
 import { CompleterProfil, useCompleterProfil } from '@/components/yoroi/v2/profil/CompleterProfil';
 import { BlocMange } from '@/components/yoroi/v2/accueil/Mange';
@@ -577,10 +577,9 @@ export default function Accueil() {
               photo={espace.identite === 'photo' ? data.photo : null}
               decor={saison ? <DecorScene saison={saison} largeur={largeurCarte} hauteur={hauteurSceneAccueil} haut={HAUT_VOL_CARTE} scrollY={scrollY} dansCarte /> : null}
             />
+            {/* 6 décembre 2026 (Houari) : ton rang en rond et ton coffre, dans la scène ; la bande dessous disparaît */}
+            <ProgressionDansScene armure={armure} />
           </TourAnchor>
-
-          {/* 5 décembre 2026 (idée E) : ta progression sous la scène, le coffre en jaune quand il est prêt */}
-          <BandeProgression armure={armure} />
 
           {/* 5 décembre 2026 (maquette 8B) : le mini podium de tes amis, seulement si les classements sont activés */}
           <PodiumAmis />

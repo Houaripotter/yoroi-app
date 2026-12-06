@@ -7,7 +7,7 @@
 import React from 'react';
 import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useCoffrePret } from '@/components/yoroi/v2/dojo/useCoffrePret';
 import type { ArmureState } from '@/lib/v2/armure';
@@ -146,6 +146,61 @@ export function BandeProgression({ armure }: { armure: ArmureState | null }) {
       >
         <Image source={illus.img(bouton.sticker)} style={{ width: 30, height: 30 }} resizeMode="contain" accessibilityIgnoresInvertColors />
         <Ink size={13} weight="black" color={bouton.texte} numberOfLines={1}>{bouton.libelle}</Ink>
+      </Pressable>
+    </View>
+  );
+}
+
+/**
+ * 6 décembre 2026 (Houari, après l'avis d'un collègue : « trop d'infos sur l'accueil ») : la bande de progression
+ * entre DANS la scène, pour gagner de la place.
+ *  - en haut à gauche : un rond de progression vers le palier suivant, ton rang au milieu, son nom à côté ;
+ *  - en bas à droite : un rond avec ton coffre. Bleu nuit « geste à faire », or qui brille « prêt à ouvrir »,
+ *    blanc discret « déjà ouvert ».
+ * Le détail (points, série, paliers) reste dans l'onglet Dojo, qui s'ouvre d'un toucher sur le rond.
+ */
+export function ProgressionDansScene({ armure }: { armure: ArmureState | null }) {
+  const router = useRouter();
+  const illus = useIllustrations();
+  if (!armure) return null;
+  const part = Math.max(0, Math.min(1, armure.rankProgress ?? 0));
+  const etat = armure.coffre?.etat ?? (armure.gesteToday?.done ? 'pret' : 'verrouille');
+  const nom = armure.rankTitle ?? armure.rank?.name ?? '';
+  const T = 46;
+  const ep = 4;
+  const r = (T - ep) / 2;
+  const tour = 2 * Math.PI * r;
+  const coffre =
+    etat === 'pret'
+      ? { fond: '#F2C14E', bord: '#FFFFFF', sticker: 'coffre_ferme' as const, route: '/(tabs)/dojo', a11y: traduire('Ton coffre est prêt : l’ouvrir'), ombre: '#F2C14E', mot: traduire('Ouvrir') }
+      : etat === 'ouvert'
+        ? { fond: 'rgba(255,255,255,0.9)', bord: 'rgba(255,255,255,0.9)', sticker: 'coffre_ouvert' as const, route: '/(tabs)/dojo', a11y: traduire('Coffre du jour ouvert. Voir le Dojo'), ombre: '#000', mot: null }
+        : { fond: '#2B3A8F', bord: '#FFFFFF', sticker: 'coffre_ferme' as const, route: '/ajouter', a11y: traduire('Fais ton geste du jour : une séance, une pesée ou un verre d’eau ouvre ton coffre'), ombre: '#000', mot: null };
+  return (
+    <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}>
+      <Pressable
+        onPress={() => router.push('/(tabs)/dojo' as never)}
+        accessibilityRole="button"
+        accessibilityLabel={traduire('Ton rang : {0}, {1} pour cent vers le palier suivant. Voir le Dojo', nom, Math.round(part * 100))}
+        style={{ position: 'absolute', left: 12, top: 12, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 4, paddingRight: 12, paddingVertical: 4, borderRadius: 30, backgroundColor: 'rgba(255,255,255,0.94)' }}
+      >
+        <View style={{ width: T, height: T, alignItems: 'center', justifyContent: 'center' }}>
+          <Svg width={T} height={T} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
+            <Circle cx={T / 2} cy={T / 2} r={r} stroke="#E3E8F6" strokeWidth={ep} fill="none" />
+            <Circle cx={T / 2} cy={T / 2} r={r} stroke="#2B3A8F" strokeWidth={ep} fill="none" strokeLinecap="round" strokeDasharray={`${tour * part} ${tour}`} />
+          </Svg>
+          <Ink size={15} weight="black" color={P.ink}>{String((armure.rank?.index ?? 0) + 1)}</Ink>
+        </View>
+        <Ink size={14} weight="black" color={P.ink} numberOfLines={1}>{nom}</Ink>
+      </Pressable>
+      <Pressable
+        onPress={() => router.push(coffre.route as never)}
+        accessibilityRole="button"
+        accessibilityLabel={coffre.a11y}
+        style={({ pressed }) => ({ position: 'absolute', right: 12, bottom: 12, flexDirection: 'row', alignItems: 'center', gap: 4, height: 54, minWidth: 54, paddingHorizontal: coffre.mot ? 10 : 0, justifyContent: 'center', borderRadius: 27, backgroundColor: coffre.fond, borderWidth: 2, borderColor: coffre.bord, opacity: pressed ? 0.85 : 1, shadowColor: coffre.ombre, shadowOpacity: etat === 'pret' ? 0.6 : 0.2, shadowRadius: etat === 'pret' ? 14 : 8, shadowOffset: { width: 0, height: 4 }, elevation: 6 })}
+      >
+        <Image source={illus.img(coffre.sticker)} style={{ width: 36, height: 36 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+        {coffre.mot ? <Ink size={13} weight="black" color="#1B1F3B">{coffre.mot}</Ink> : null}
       </Pressable>
     </View>
   );
