@@ -9,7 +9,7 @@
 import React, { useMemo, useRef } from 'react';
 import { Animated, PanResponder, Pressable } from 'react-native';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { X } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { traduire } from '@/lib/i18n/tr';
 
@@ -56,7 +56,7 @@ export function CroixFermer({ onPress, label }: { onPress: () => void; label?: s
       accessibilityLabel={label ?? traduire('Fermer')}
       style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
     >
-      <MaterialCommunityIcons name="close" size={22} color={c.ink} />
+      <X size={22} color={c.ink} strokeWidth={2.4} />
     </Pressable>
   );
 }

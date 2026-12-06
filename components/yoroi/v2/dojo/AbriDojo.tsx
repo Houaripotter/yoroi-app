@@ -8,7 +8,7 @@ import React, { useCallback, useState } from 'react';
 import { DeviceEventEmitter, Pressable, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { CloudAlert, ShieldCheck } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { carteBlanche } from '@/components/yoroi/v2/seance/pastel';
@@ -63,7 +63,7 @@ export function AbriDojo({ rang, xp, serie }: { rang: string; xp: number; serie:
     <View style={{ ...carteBlanche(c.surface, c.border), marginTop: 14, padding: 16, gap: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.goldTint, alignItems: 'center', justifyContent: 'center' }}>
-          <MaterialCommunityIcons name={etat === 'en_panne' ? 'cloud-alert' : 'shield-check'} size={24} color={c.goldDeep} />
+          {etat === 'en_panne' ? <CloudAlert size={24} color={c.goldDeep} strokeWidth={2.2} /> : <ShieldCheck size={24} color={c.goldDeep} strokeWidth={2.2} />}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <Ink size={16} weight="black" accessibilityRole="header">{traduire(t.titre)}</Ink>

@@ -8,7 +8,7 @@ import { ScrollView, View } from 'react-native';
 import { Chip, SegmentedControl, useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Pastille, Petites, useTeinte } from '@/components/yoroi/v2/seances/kitA';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Crown } from 'lucide-react-native';
 import { DECIMAL, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, lireClassement, messageErreur } from '@/lib/v2/social/compte';
@@ -120,7 +120,7 @@ function Marche({ e, m, place }: { e: EntreeClassement; m: Metrique; place: numb
       accessibilityLabel={[traduire('rang {0}', e.rang), e.pseudo, e.moi ? traduire('toi') : '', valeur(e, m)].filter(Boolean).join(', ')}
       style={{ flex: 1, alignItems: 'center', gap: 5, maxWidth: 112 }}
     >
-      {place === 0 ? <MaterialCommunityIcons name="crown" size={24} color={ANNEAUX[0]} /> : null}
+      {place === 0 ? <Crown size={22} color={ANNEAUX[0]} fill={ANNEAUX[0]} strokeWidth={2} /> : null}
       <View style={{ borderRadius: taille, borderWidth: 3, borderColor: ANNEAUX[place], padding: 2 }}>
         <Avatar cle={e.avatar} taille={taille} />
       </View>

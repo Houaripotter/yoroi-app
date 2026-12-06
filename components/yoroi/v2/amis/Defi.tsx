@@ -6,7 +6,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Crown, Timer } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useTeinte } from '@/components/yoroi/v2/seances/kitA';
@@ -58,7 +58,7 @@ export function CompteARebours() {
       accessibilityLabel={traduire('Fin de la semaine dans {0} jours, {1} heures et {2} minutes', r.j, r.h, r.m)}
       style={{ flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, backgroundColor: creme.fond, paddingHorizontal: 10, paddingVertical: 5 }}
     >
-      <MaterialCommunityIcons name="timer-outline" size={15} color={c.accent} />
+      <Timer size={15} color={c.accent} strokeWidth={2.4} />
       <Ink size={13} weight="black" color={c.accent} style={{ fontVariant: ['tabular-nums'] }}>
         {texte}
       </Ink>
@@ -87,7 +87,7 @@ function Marche({ e, place }: { e: EntreeClassement; place: number }) {
   const hauteurs = [48, 34, 22];
   return (
     <View style={{ width: 92, alignItems: 'center', gap: 3 }}>
-      {place === 0 ? <MaterialCommunityIcons name="crown" size={26} color={ANNEAUX[0]} style={{ marginBottom: -6 }} /> : null}
+      {place === 0 ? <Crown size={24} color={ANNEAUX[0]} fill={ANNEAUX[0]} strokeWidth={2} style={{ marginBottom: -4 }} /> : null}
       <Rond e={e} taille={tailles[place]} anneau={ANNEAUX[place]} />
       <Ink size={13} weight={e.moi ? 'black' : 'extraBold'} color={e.moi ? creme.texte : theme.colors.ink} numberOfLines={1} style={{ maxWidth: 92, textAlign: 'center' }}>
         {nomDe(e)}
@@ -121,7 +121,7 @@ export function Duel({ entrees }: { entrees: EntreeClassement[] }) {
     const devant = e.rang === 1 && entrees.filter((x) => x.rang === 1).length === 1;
     return (
       <View style={{ width: 118, alignItems: 'center', gap: 4 }}>
-        <View style={{ height: 22, justifyContent: 'flex-end' }}>{devant ? <MaterialCommunityIcons name="crown" size={26} color={ANNEAUX[0]} /> : null}</View>
+        <View style={{ height: 22, justifyContent: 'flex-end' }}>{devant ? <Crown size={24} color={ANNEAUX[0]} fill={ANNEAUX[0]} strokeWidth={2} /> : null}</View>
         <Rond e={e} taille={70} anneau={devant ? ANNEAUX[0] : ANNEAUX[1]} />
         <Ink size={15} weight="black" numberOfLines={1}>
           {nomDe(e)}

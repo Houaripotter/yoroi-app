@@ -11,7 +11,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Modal, Platform, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { ChevronRight, FileUp, Sparkle } from 'lucide-react-native';
 import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -132,7 +132,7 @@ export function ListeSauvegardes({ onRestauree, onRetour, demo }: { onRestauree:
   const lienImporter = (
     <Pressable onPress={() => void importerFichier()} accessibilityRole="button" hitSlop={6} style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center', gap: 2, paddingTop: 6 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        {importEnCours ? <ActivityIndicator size="small" color={c.accentText} /> : <MaterialCommunityIcons name="file-upload-outline" size={17} color={c.accentText} />}
+        {importEnCours ? <ActivityIndicator size="small" color={c.accentText} /> : <FileUp size={17} color={c.accentText} strokeWidth={2.4} />}
         <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Importer un fichier')}</Ink>
       </View>
       <Ink size={12} color={c.textSecondary} style={{ textAlign: 'center' }}>{traduire('Pour une sauvegarde venue d’ailleurs, comme un export fait à la main.')}</Ink>
@@ -238,12 +238,12 @@ function Ligne({ l, os, unite, onPress }: { l: LigneListe; os: string; unite: 'k
         {resume ? <Ink size={13} weight="bold" color={c.ink} numberOfLines={2}>{resume}</Ink> : l.etat === 'lecture' ? <Ink size={12.5} color={c.textSecondary}>{traduire('Lecture…')}</Ink> : null}
         {l.plusRecente || etat ? (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-            {l.plusRecente ? <Pastille texte={traduire('La plus récente')} fond={menthe.fond} couleur={menthe.texte} icone={<MaterialCommunityIcons name="star-four-points" size={12} color={menthe.texte} />} /> : null}
+            {l.plusRecente ? <Pastille texte={traduire('La plus récente')} fond={menthe.fond} couleur={menthe.texte} icone={<Sparkle size={12} color={menthe.texte} fill={menthe.texte} strokeWidth={2} />} /> : null}
             {etat ? <Pastille texte={etat} fond={l.etat === 'abimee' ? peche.fond : l.etat === 'nuage' ? bleu.fond : creme.fond} couleur={l.etat === 'abimee' ? peche.texte : l.etat === 'nuage' ? bleu.texte : creme.texte} /> : null}
           </View>
         ) : null}
       </View>
-      {actif ? <View style={miroirSiRTL}><MaterialCommunityIcons name="chevron-right" size={22} color={c.textSecondary} /></View> : null}
+      {actif ? <View style={miroirSiRTL}><ChevronRight size={22} color={c.textSecondary} strokeWidth={2.4} /></View> : null}
     </Pressable>
   );
 }

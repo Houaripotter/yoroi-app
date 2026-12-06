@@ -14,7 +14,7 @@ import Svg, { Path, Rect as SvgRect } from 'react-native-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { appliquerVitesse, libelleVitesse, useVitesseVoix } from '@/lib/v2/visite/vitesseVoix';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Volume2, VolumeX } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated from 'react-native-reanimated';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -236,7 +236,7 @@ export function VisiteDojo({ visible, mesurer, onClose }: Props) {
             <Ink size={11.5} weight="black" color={c.accentText} numberOfLines={1} style={{ letterSpacing: 1.3, flexShrink: 1 }}>{traduire('Ton Dojo').toUpperCase()}</Ink>
             <Ink size={12.5} weight="extraBold" color={c.textSecondary} style={{ flex: 1 }}>{traduire("{0} sur {1}", i + 1, ETAPES_DOJO.length)}</Ink>
             <Pressable onPress={basculerVoix} accessibilityRole="button" accessibilityLabel={voix ? traduire('Couper la voix') : traduire('Remettre la voix')} hitSlop={8} style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: c.accentTint, alignItems: 'center', justifyContent: 'center' }}>
-              <MaterialCommunityIcons name={voix ? 'volume-high' : 'volume-off'} size={18} color={c.accentText} />
+              {voix ? <Volume2 size={18} color={c.accentText} strokeWidth={2.4} /> : <VolumeX size={18} color={c.accentText} strokeWidth={2.4} />}
             </Pressable>
             {voix ? (
               <Pressable onPress={vitesseSuivante} accessibilityRole="button" accessibilityLabel={traduire("Vitesse de la voix : {0}. Changer", libelleVitesse(vitesse))} hitSlop={8} style={{ minWidth: 44, height: 34, borderRadius: 17, paddingHorizontal: 9, backgroundColor: c.accentTint, alignItems: 'center', justifyContent: 'center' }}>
