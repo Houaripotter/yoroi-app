@@ -1,16 +1,20 @@
 /**
  * 6 décembre 2026 (Houari : « il faut un onglet adapté », maquettes 9A à 9E) : l'onglet Amis.
+ * 6 décembre 2026, soir (Houari : « celui d'INRO est bien meilleur ») : refait sur le modèle de l'onglet Équipe d'INRO.
+ * En-tête avec sticker, quatre parties en pilule (Fil, Classement, Messages, Mes amis), bannières en dégradé.
+ * Fil : tes amis en ronds façon stories (anneau s'ils se sont entraînés cette semaine), puis les publications.
  * En haut le défi de la semaine (compte à rebours, podium ou duel, « Plus qu'1 séance », la piste de tout le monde),
  * puis le fil, le classement complet et le public. La première fois, une page simple avec un seul bouton.
  * Données chargées au montage, rechargées sur événement (règle du projet : pas de useFocusEffect pour charger).
  */
 import { CarteMessenger } from '@/components/messenger/CarteMessenger';
 import React, { useCallback, useEffect, useState } from 'react';
-import { DeviceEventEmitter, Pressable, ScrollView, View } from 'react-native';
+import { DeviceEventEmitter, Image, Pressable, ScrollView, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 // 6 décembre 2026 (règle 4 de la vidéo « app premium ») : une seule famille d'icônes, Lucide
-import { CircleCheck, Crown, ScanQrCode, UserPlus, type LucideIcon } from 'lucide-react-native';
+import { ChevronRight, CircleCheck, Crown, Globe, ListOrdered, Plus, ScanQrCode, UserPlus, type LucideIcon } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { INK_TAB_BAR_SPACE } from '@/components/yoroi/v2/InkTabBar';
@@ -20,11 +24,15 @@ import { Avatar, Carte, TeteCarte, tapLeger } from '@/components/yoroi/v2/classe
 import { FeuilleSignaler } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import type { SignalementOuvert } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
-import { ANNEAUX, CarteDefi } from '@/components/yoroi/v2/amis/Defi';
+import { ANNEAUX, CarteDefi, CompteARebours } from '@/components/yoroi/v2/amis/Defi';
+import { useIllustrations } from '@/components/yoroi/v2/stickers';
+import type { NomSticker } from '@/components/yoroi/v2/stickers';
+import { useBadgeMessenger } from '@/lib/messenger/useBadgeMessenger';
+import type { EntreeClassement } from '@/lib/v2/social/classement';
 import { useDefi } from '@/components/yoroi/v2/amis/useDefi';
 import { useDefilementBarre } from '@/lib/v2/nav/barreDefilement';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
-import { traduire } from '@/lib/i18n/tr';
+import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
 import { codeErreur } from '@/lib/v2/social/compte';
@@ -43,22 +51,6 @@ function BoutonRond({ icone, label, onPress }: { icone: LucideIcon; label: strin
       style={({ pressed }) => ({ minHeight: 44, minWidth: 44, paddingHorizontal: 12, borderRadius: 22, backgroundColor: pressed ? c.fillSoft : c.surface, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, shadowColor: '#1B2A44', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 })}
     >
       <Icone size={20} color={c.ink} strokeWidth={2.2} />
-    </Pressable>
-  );
-}
-
-function Puce({ label, actif, onPress }: { label: string; actif?: boolean; onPress: () => void }) {
-  const { theme } = useYoroiTheme();
-  const c = theme.colors;
-  return (
-    <Pressable
-      onPress={() => { tapLeger(); onPress(); }}
-      accessibilityRole="button"
-      style={({ pressed }) => ({ flex: 1, minHeight: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: actif ? (theme.isDark ? '#2A3150' : '#1D2033') : pressed ? c.fillSoft : c.surface })}
-    >
-      <Ink size={13.5} weight={actif ? 'extraBold' : 'bold'} color={actif ? '#FFFFFF' : c.ink}>
-        {label}
-      </Ink>
     </Pressable>
   );
 }
@@ -117,23 +109,149 @@ function PremiereFois({ onCommencer }: { onCommencer: () => void }) {
   );
 }
 
+type Onglet = 'fil' | 'classement' | 'messages' | 'amis';
+
+/** Le grand sticker de l'en-tête, comme dans INRO */
+function GrandSticker({ nom, taille }: { nom: NomSticker; taille: number }) {
+  const illus = useIllustrations();
+  return <Image source={illus.img(nom)} style={{ width: taille, height: taille }} resizeMode="contain" accessibilityIgnoresInvertColors />;
+}
+
+/** Les quatre parties de l'onglet, en pilule : Fil, Classement, Messages, Amis */
+function Segments({ onglet, onChange, pointMessages }: { onglet: Onglet; onChange: (o: Onglet) => void; pointMessages: boolean }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const bleu = useTeinte('bleu');
+  const items: { id: Onglet; label: string }[] = [
+    { id: 'fil', label: traduire('Fil') },
+    { id: 'classement', label: traduire('Classement') },
+    { id: 'messages', label: traduire('Messages') },
+    { id: 'amis', label: traduire('Mes amis') },
+  ];
+  return (
+    <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderRadius: 999, borderWidth: 1, borderColor: c.divider, backgroundColor: c.surface, padding: 4 }}>
+      {items.map((it) => {
+        const on = onglet === it.id;
+        return (
+          <Pressable
+            key={it.id}
+            onPress={() => { tapLeger(); onChange(it.id); }}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            style={{ flex: 1, minHeight: 42, borderRadius: 999, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 5, paddingHorizontal: 2, backgroundColor: on ? bleu.fond : 'transparent' }}
+          >
+            <Ink size={13.5} weight={on ? 'black' : 'extraBold'} color={on ? bleu.texte : c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+              {it.label}
+            </Ink>
+            {it.id === 'messages' && pointMessages ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#E5484D' }} /> : null}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** Une grande bannière en dégradé avec son sticker, comme « Ma garde » et « Ligue » d'INRO */
+function Banniere({ couleurs, sur, titre, sous, sticker, enBas, onPress }: { couleurs: [string, string, ...string[]]; sur: string; titre: string; sous?: string; sticker: NomSticker; enBas?: React.ReactNode; onPress?: () => void }) {
+  return (
+    <Pressable onPress={onPress ? () => { tapLeger(); onPress(); } : undefined} disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.985 : 1 }] })}>
+      <LinearGradient colors={couleurs} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 24, paddingVertical: 18, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', gap: 10, overflow: 'hidden' }}>
+        <View style={{ flex: 1, gap: 4 }}>
+          <Ink size={11.5} weight="black" color="rgba(255,255,255,0.88)" style={{ letterSpacing: 1.4 }}>{sur.toLocaleUpperCase()}</Ink>
+          <Ink size={24} weight="black" color="#FFFFFF" tight>{titre}</Ink>
+          {sous ? <Ink size={13.5} weight="bold" color="rgba(255,255,255,0.92)">{sous}</Ink> : null}
+          {enBas ? <View style={{ marginTop: 6, alignSelf: 'flex-start' }}>{enBas}</View> : null}
+        </View>
+        <GrandSticker nom={sticker} taille={84} />
+      </LinearGradient>
+    </Pressable>
+  );
+}
+
+/** Une ligne cliquable : sticker, titre, sous-titre, chevron */
+function Ligne({ icone, titre, sous, onPress }: { icone: LucideIcon; titre: string; sous: string; onPress: () => void }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const Icone = icone;
+  return (
+    <Pressable onPress={() => { tapLeger(); onPress(); }} accessibilityRole="button" accessibilityLabel={titre} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : c.surface })}>
+      <View style={{ width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: c.fillSubtle }}>
+        <Icone size={20} color={c.ink} strokeWidth={2.2} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Ink size={15} weight="black">{titre}</Ink>
+        <Ink size={12.5} weight="medium" color={c.textSecondary}>{sous}</Ink>
+      </View>
+      <ChevronRight size={20} color={c.textSecondary} strokeWidth={2.2} />
+    </Pressable>
+  );
+}
+
+/**
+ * Tes amis en ronds, comme des stories : toi d'abord (le « + » pour publier), puis chacun avec un anneau de couleur
+ * s'il s'est entraîné cette semaine, et son nombre de séances.
+ */
+function RondsAmis({ entrees, onToi, onAmi }: { entrees: EntreeClassement[]; onToi: () => void; onAmi: () => void }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const tries = [...entrees].sort((a, b) => (a.moi ? -1 : b.moi ? 1 : b.seances - a.seances));
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 2, paddingVertical: 4 }} style={{ marginHorizontal: -2 }}>
+      {tries.map((e) => {
+        const actif = e.seances > 0;
+        return (
+          <Pressable key={e.id} onPress={() => { tapLeger(); (e.moi ? onToi : onAmi)(); }} accessibilityRole="button" accessibilityLabel={e.moi ? traduire('Publier') : traduirePluriel(e.seances, e.seances > 1, '{0}, {1} séance cette semaine', '{0}, {1} séances cette semaine', e.pseudo, e.seances)} style={{ width: 72, alignItems: 'center', gap: 5 }}>
+            <View>
+              {actif ? (
+                <LinearGradient colors={['#F7B733', '#F2643A', '#D9468E']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 3, borderRadius: 40 }}>
+                  <View style={{ padding: 2, borderRadius: 36, backgroundColor: c.background }}>
+                    <Avatar cle={e.avatar} taille={58} />
+                  </View>
+                </LinearGradient>
+              ) : (
+                <View style={{ padding: 3, borderRadius: 40, borderWidth: 2, borderColor: c.divider }}>
+                  <Avatar cle={e.avatar} taille={58} />
+                </View>
+              )}
+              {e.moi ? (
+                <View style={{ position: 'absolute', right: -2, bottom: -2, width: 26, height: 26, borderRadius: 13, backgroundColor: c.accent, borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
+                  <Plus size={15} color="#FFFFFF" strokeWidth={3} />
+                </View>
+              ) : actif ? (
+                <View style={{ position: 'absolute', right: -4, bottom: -2, minWidth: 24, height: 24, paddingHorizontal: 5, borderRadius: 12, backgroundColor: '#1D2033', borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
+                  <Ink size={11} weight="black" color="#FFFFFF">{String(e.seances)}</Ink>
+                </View>
+              ) : null}
+            </View>
+            <Ink size={12} weight="bold" numberOfLines={1} style={{ maxWidth: 72 }}>{e.moi ? traduire('Toi') : e.pseudo}</Ink>
+          </Pressable>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
 export default function AmisScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const { etat, recharger } = useDefi();
+  const { nonLus, demandes } = useBadgeMessenger();
+  const [onglet, setOnglet] = useState<Onglet>('fil');
   const [pubs, setPubs] = useState<Publication[] | null>(null);
   // 6 décembre 2026 : sans réseau, on le dit, au lieu d'afficher un fil vide
   const [horsLigne, setHorsLigne] = useState(false);
   const [signalement, setSignalement] = useState<SignalementOuvert>(null);
   const defilement = useDefilementBarre();
   const pret = etat.etape === 'pret' || etat.etape === 'sans_ami';
+  const entrees = etat.etape === 'pret' ? etat.entrees : [];
+  const amis = entrees.filter((e) => !e.moi);
 
   const chargerFil = useCallback(async () => {
     try {
       const r = await lireFil(null);
-      setPubs(r.slice(0, 3));
+      setPubs(r.slice(0, 10));
       setHorsLigne(false);
     } catch (e) {
       logger.warn('[amis] fil', e);
@@ -151,6 +269,115 @@ export default function AmisScreen() {
 
   const { refreshControl } = useTirerPourActualiser({ relire: async () => { await recharger(); if (pret) await chargerFil(); } });
 
+  const ajouterAmi = () => router.push('/classements');
+  const publier = () => router.push('/publier');
+
+  // pas encore de compte : la page de découverte (sauf Messages, qui a sa propre connexion)
+  const decouverte =
+    etat.etape === 'chargement' ? null : etat.etape === 'hors_ligne' ? <CarteHorsLigne onReessayer={recharger} /> : !pret ? <PremiereFois onCommencer={ajouterAmi} /> : null;
+
+  const sansAmi = (
+    <Carte>
+      <TeteCarte sticker="groupe" teinte="creme" titre={traduire('Ajoute ton premier ami')} texte={traduire('Donne-lui ton code ou ton QR code. Dès qu’il est là, la course de la semaine commence.')} />
+      <BoutonPrincipal label={traduire('Ajouter un ami')} onPress={ajouterAmi} />
+    </Carte>
+  );
+
+  // ---- FIL ----
+  const partieFil = (
+    <>
+      {entrees.length ? <RondsAmis entrees={entrees} onToi={publier} onAmi={() => setOnglet('classement')} /> : null}
+      {pubs && pubs.length ? (
+        pubs.map((p) => (
+          <CartePublication
+            key={p.id}
+            p={p}
+            onOuvrir={() => router.push({ pathname: '/publication/[id]', params: { id: p.id } })}
+            onSignaler={(x) => setSignalement({ cible: { type: 'post', id: x.id }, auteurId: x.author, pseudo: x.pseudo })}
+            onRetiree={(id, auteur) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur)))}
+          />
+        ))
+      ) : pubs && horsLigne ? (
+        <CarteHorsLigne onReessayer={chargerFil} />
+      ) : pubs ? (
+        <Carte>
+          <TeteCarte sticker="partager" teinte="bleu" titre={traduire('Le fil est encore vide')} texte={traduire('Publie ta prochaine séance : tes amis la verront ici.')} />
+          <BoutonPrincipal label={traduire('Publier')} onPress={publier} />
+        </Carte>
+      ) : null}
+      {pubs && pubs.length >= 10 ? (
+        <Pressable onPress={() => router.push('/fil')} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
+          <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Voir tout le fil')}</Ink>
+        </Pressable>
+      ) : null}
+    </>
+  );
+
+  // ---- CLASSEMENT ----
+  const partieClassement = (
+    <>
+      <Banniere
+        couleurs={['#C99A3E', '#D9B45F', '#E8C979']}
+        sur={traduire('Course de la semaine')}
+        titre={traduire('Entre amis')}
+        sous={amis.length ? traduirePluriel(amis.length + 1, amis.length + 1 > 1, '{0} participant, qui fera le plus de séances ?', '{0} participants, qui fera le plus de séances ?', amis.length + 1) : traduire('Ajoute un ami pour lancer la course')}
+        sticker="trophee"
+        enBas={<CompteARebours />}
+        onPress={() => router.push('/classements')}
+      />
+      {entrees.length >= 2 ? <CarteDefi entrees={entrees} onOuvrir={() => router.push('/classements')} /> : sansAmi}
+      <Ligne icone={ListOrdered} titre={traduire('Classement complet')} sous={traduire('Séances, minutes, jours, poids')} onPress={() => router.push('/classements')} />
+      <Ligne icone={Globe} titre={traduire('Classement public')} sous={traduire('Tout YOROI, si tu le veux')} onPress={() => router.push('/classements')} />
+    </>
+  );
+
+  // ---- MESSAGES ----
+  const partieMessages = <CarteMessenger />;
+
+  // ---- MES AMIS ----
+  const partieAmis = (
+    <>
+      <Banniere
+        couleurs={['#2F6FE0', '#1E5BC6', '#163F96']}
+        sur={traduire('Ton équipe')}
+        titre={amis.length ? traduirePluriel(amis.length, amis.length > 1, '{0} ami', '{0} amis', amis.length) : traduire('Pas encore d’ami')}
+        sous={traduire('Ajoute-les avec ton code ou ton QR code')}
+        sticker="groupe"
+      />
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        <View style={{ flex: 1 }}>
+          <BoutonPrincipal label={traduire('Ajouter')} onPress={ajouterAmi} icone={(col) => <UserPlus size={20} color={col} strokeWidth={2.4} />} />
+        </View>
+        <Pressable onPress={() => { tapLeger(); router.push('/scanner-ami' as never); }} accessibilityRole="button" accessibilityLabel={traduire('Scanner le QR code d’un ami')} style={({ pressed }) => ({ width: 64, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.divider })}>
+          <ScanQrCode size={24} color={c.ink} strokeWidth={2.2} />
+        </Pressable>
+      </View>
+      {amis.length ? (
+        <View style={{ borderRadius: 22, borderWidth: 1, borderColor: c.divider, backgroundColor: c.surface, overflow: 'hidden' }}>
+          {amis.map((a, i) => (
+            <Pressable key={a.id} onPress={() => { tapLeger(); router.push('/classements'); }} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderTopWidth: i ? 1 : 0, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
+              <Avatar cle={a.avatar} taille={44} />
+              <View style={{ flex: 1 }}>
+                <Ink size={15} weight="black" numberOfLines={1}>{a.pseudo}</Ink>
+                <Ink size={12.5} weight="medium" color={c.textSecondary}>
+                  {a.seances > 0 ? traduirePluriel(a.seances, a.seances > 1, '{0} séance cette semaine', '{0} séances cette semaine', a.seances) : traduire('Pas encore de séance cette semaine')}
+                </Ink>
+              </View>
+              <Ink size={13} weight="black" color={c.textSecondary}>{`#${a.rang}`}</Ink>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
+    </>
+  );
+
+  const contenu =
+    onglet === 'messages' ? partieMessages
+      : decouverte ? decouverte
+        : onglet === 'fil' ? partieFil
+          : onglet === 'classement' ? partieClassement
+            : partieAmis;
+
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <ScrollView
@@ -158,76 +385,27 @@ export default function AmisScreen() {
         scrollEventThrottle={16}
         refreshControl={refreshControl}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 16, paddingBottom: insets.bottom + INK_TAB_BAR_SPACE, gap: 12, maxWidth: 640, width: '100%', alignSelf: 'center' }}
+        contentContainerStyle={{ paddingTop: insets.top + 10, paddingHorizontal: 16, paddingBottom: insets.bottom + INK_TAB_BAR_SPACE, gap: 12, maxWidth: 640, width: '100%', alignSelf: 'center' }}
       >
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Ink size={28} weight="black" tight style={{ flex: 1, letterSpacing: -0.5 }} accessibilityRole="header">
-            {traduire('Amis')}
-          </Ink>
-          {pret ? (
-            <>
-              <BoutonRond icone={UserPlus} label={traduire('Ajouter un ami')} onPress={() => router.push('/classements')} />
-              <BoutonRond icone={ScanQrCode} label={traduire('Scanner le QR code d’un ami')} onPress={() => router.push('/scanner-ami' as never)} />
-            </>
+        {/* l'en-tete : sticker, titre, sous-titre et le bouton qui va avec la partie ouverte */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 2 }}>
+          <GrandSticker nom="groupe" taille={56} />
+          <View style={{ flex: 1 }}>
+            <Ink size={30} weight="black" tight accessibilityRole="header">{traduire('Amis')}</Ink>
+            <Ink size={14} weight="bold" color={c.textSecondary} numberOfLines={1}>{traduire('Tes amis, ta course, tes messages')}</Ink>
+          </View>
+          {pret && onglet === 'fil' ? (
+            <Pressable onPress={() => { tapLeger(); publier(); }} accessibilityRole="button" accessibilityLabel={traduire('Publier')} style={({ pressed }) => ({ width: 46, height: 46, borderRadius: 23, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.85 : 1 })}>
+              <Plus size={26} color="#FFFFFF" strokeWidth={2.6} />
+            </Pressable>
+          ) : pret && onglet !== 'messages' ? (
+            <BoutonRond icone={UserPlus} label={traduire('Ajouter un ami')} onPress={ajouterAmi} />
           ) : null}
         </View>
 
-        {/* 6 decembre 2026 : Yoroi Chat, la messagerie chiffree (le meme service qu'INRO Chat) */}
-        <CarteMessenger />
+        <Segments onglet={onglet} onChange={setOnglet} pointMessages={nonLus + demandes > 0} />
 
-        {etat.etape === 'chargement' ? null : etat.etape === 'hors_ligne' ? (
-          <CarteHorsLigne onReessayer={recharger} />
-        ) : !pret ? (
-          <PremiereFois onCommencer={() => router.push('/classements')} />
-        ) : (
-          <>
-            {etat.etape === 'pret' && etat.entrees.length >= 2 ? (
-              <CarteDefi entrees={etat.entrees} onOuvrir={() => router.push('/classements')} />
-            ) : (
-              <Carte>
-                <TeteCarte sticker="groupe" teinte="creme" titre={traduire('Ajoute ton premier ami')} texte={traduire('Donne-lui ton code ou ton QR code. Dès qu’il est là, la course de la semaine commence.')} />
-                <BoutonPrincipal label={traduire('Ajouter un ami')} onPress={() => router.push('/classements')} />
-              </Carte>
-            )}
-
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <Puce label={traduire('Le fil')} actif onPress={() => router.push('/fil')} />
-              <Puce label={traduire('Classement')} onPress={() => router.push('/classements')} />
-              <Puce label={traduire('Public')} onPress={() => router.push('/classements')} />
-            </View>
-
-            {pubs && pubs.length ? (
-              pubs.map((p) => (
-                <CartePublication
-                  key={p.id}
-                  p={p}
-                  onOuvrir={() => router.push({ pathname: '/publication/[id]', params: { id: p.id } })}
-                  onSignaler={(x) => setSignalement({ cible: { type: 'post', id: x.id }, auteurId: x.author, pseudo: x.pseudo })}
-                  onRetiree={(id, auteur) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur)))}
-                />
-              ))
-            ) : pubs && horsLigne ? (
-              <CarteHorsLigne onReessayer={chargerFil} />
-            ) : pubs ? (
-              <Carte>
-                <TeteCarte sticker="partager" teinte="bleu" titre={traduire('Le fil est encore vide')} texte={traduire('Publie ta prochaine séance : tes amis la verront ici.')} />
-              </Carte>
-            ) : null}
-
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <View style={{ flex: 1 }}>
-                <BoutonPrincipal label={traduire('Publier')} onPress={() => router.push('/publier')} />
-              </View>
-            </View>
-            {pubs && pubs.length >= 3 ? (
-              <Pressable onPress={() => router.push('/fil')} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
-                <Ink size={14} weight="extraBold" color={c.accentText}>
-                  {traduire('Voir tout le fil')}
-                </Ink>
-              </Pressable>
-            ) : null}
-          </>
-        )}
+        {contenu}
       </ScrollView>
       <FeuilleSignaler ouvert={signalement} onClose={() => setSignalement(null)} onBloque={() => void chargerFil()} />
     </View>
