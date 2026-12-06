@@ -171,6 +171,7 @@ export default function Seances() {
   const sections = useSectionsOuvertes();
   // la visite guidée montre ta dernière séance et ton mois : ces sections restent ouvertes pendant la visite
   const visite = useVisiteEnCours();
+  const montrer = (v: 'jour' | 'historique' | 'idees') => grand || nouveau || visite || vue === v;
   const mesSeances = useMesSeances();
   const mois = useMois(trainings);
   const femme = gender === 'femme';
@@ -244,6 +245,9 @@ export default function Seances() {
   // 5 décembre 2026 (maquettes validées) : le haut de l'onglet n'est pas le même pour un nouveau et un habitué
   const mode = useModeSeances(trainings, loaded);
   const nouveau = !grand && mode === 'nouveau';
+  // 6 décembre 2026 (maquette 12B choisie par Houari) : trois onglets en haut, Aujourd'hui, Historique, Idées.
+  // Grand écran, nouveau venu et visite guidée : tout reste affiché, comme avant.
+  const [vue, setVue] = useState<'jour' | 'historique' | 'idees'>('jour');
   const repriseApp = useCarteRepriseApp();
 
   return (
@@ -294,6 +298,22 @@ export default function Seances() {
           </Pressable>
           </View>
         </View>
+
+        {!grand && !nouveau && !visite ? (
+          <Segments
+            items={[
+              { key: 'jour', label: traduire('Aujourd’hui') },
+              { key: 'historique', label: traduire('Historique') },
+              { key: 'idees', label: traduire('Idées') },
+            ]}
+            value={vue}
+            onChange={(k) => {
+              tap();
+              setVue(k);
+              scrollRef.current?.scrollTo({ y: 0, animated: false });
+            }}
+          />
+        ) : null}
 
         {/* 1er décembre 2026 (Houari : « un endroit où voir tous les exercices ») : la bibliothèque avec les vidéos */}
         {grand ? (
@@ -365,6 +385,8 @@ export default function Seances() {
           </>
         ) : (
           <>
+        {montrer('jour') ? (
+        <>
         {/* 28 octobre 2026 (maquette A) : la seance du jour d'abord (programme du Coach, creneau prevu, ou le Coach) */}
         <Rangee actif={grand}>
         <Colonne actif={grand} largeur={col2}>
@@ -378,7 +400,11 @@ export default function Seances() {
         <ActionsRapides last={trainings[0]} />
         {/* 5 décembre 2026 : pour qui fait du combat, le tatami, les positions, les partenaires et les matchs */}
         <TonTatami trainings={trainings} />
-        <TrouverIdee />
+        </>
+        ) : null}
+        {montrer('idees') ? <TrouverIdee /> : null}
+        {montrer('jour') ? (
+        <>
 
         <Rangee actif={grand}>
 
@@ -407,18 +433,23 @@ export default function Seances() {
         </TourAnchor>
         </Colonne>
 
-        {/* Tes chiffres de la semaine : duree, tonnage, charge, jours */}
-        <Colonne actif={grand} largeur={col2}>
+        </Rangee>
+        </>
+        ) : null}
+
+        {/* Tes chiffres de la semaine : duree, tonnage, charge, jours (6 décembre 2026 : dans Historique) */}
+        {montrer('historique') ? (
+        <>
         <Petites texte={traduire('Tes chiffres de la semaine')} teinte="creme" style={{ marginTop: 8, marginBottom: -4 }} />
         <WeekTiles week={week} onOpenCharge={() => router.push('/charge' as any)} />
-        </Colonne>
-        </Rangee>
+        </>
+        ) : null}
 
           </>
         )}
 
-        {/* En detail : les sections repliables, chacune avec son resume */}
-        {grand || trainings.length > 0 ? (
+        {/* En detail : les sections repliables, chacune avec son resume (6 décembre 2026 : dans Historique) */}
+        {(grand || trainings.length > 0) && montrer('historique') ? (
         <>
         <Petites
           texte={traduire('En détail')}
@@ -565,6 +596,8 @@ export default function Seances() {
         </>
         ) : null}
 
+        {montrer('historique') ? (
+        <>
         {/* Historique */}
         <TourAnchor
           id="seances.historique"
@@ -690,6 +723,8 @@ export default function Seances() {
             tone="soft"
             onPress={() => setGroupsShown((n) => n + (grouping === 'mois' ? 4 : 6))}
           />
+        ) : null}
+        </>
         ) : null}
       </ScrollView>
       </LargeurPage>
