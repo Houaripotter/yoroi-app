@@ -15,6 +15,7 @@ import { PlayerModal } from './videos/PlayerModal';
 import { AddVideoSheet } from './videos/AddVideoSheet';
 import { ChargementBloc } from '@/components/yoroi/v2/chargement/Chargement';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 
 /** Liste du module conservee pour les anciens appelants */
@@ -118,11 +119,14 @@ export function VideosView({ refreshKey, addKey = 0 }: Props) {
       {
         text: traduire('Supprimer'),
         style: 'destructive',
-        onPress: () =>
-          appAlert(traduire('Supprimer la vidéo ?'), traduire("« {0} » sera retirée de YOROI.", v.title), [
-            { text: traduire('Annuler'), style: 'cancel' },
-            { text: traduire('Supprimer'), style: 'destructive', onPress: () => removeVideo(v).then(load) },
-          ]),
+        // 6 décembre 2026 (vidéo « app premium ») : plus de deuxième fenêtre. La vidéo disparaît tout de suite,
+        // « Annuler » reste 5 secondes ; sans annulation, elle est effacée pour de bon ensuite.
+        onPress: () => {
+          setVideos((l) => l.filter((x) => x.id !== v.id));
+          let annule = false;
+          montrerToast(traduire('Vidéo supprimée'), 'ok', { libelle: traduire('Annuler'), faire: () => { annule = true; void load(); } });
+          setTimeout(() => { if (!annule) void removeVideo(v).then(load).catch(() => load()); }, 5600);
+        },
       },
       { text: traduire('Annuler'), style: 'cancel' },
     ]);

@@ -11,6 +11,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { logger } from '@/lib/security/logger';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { exportPartnerPDF } from '@/lib/partnerPdfService';
 import { usePremium } from '@/context/PremiumContext';
 import { checkAndUnlockPartnerBadges } from '@/lib/partnerBadgesService';
@@ -151,7 +152,7 @@ export function PartnerDetail({ partner, entries, loaded, onClose, onDeleted }: 
   };
 
   const confirmDelete = () => {
-    appAlert(traduire("Supprimer {0} ?", p.name), traduire('Sa fiche, ses notes et ses médias seront effacés. Tes séances restent intactes.'), [
+    appAlert(traduire("Supprimer {0} ?", p.name), traduire('Sa fiche, ses notes et ses médias seront effacés pour de bon. Tes séances restent intactes.'), [
       { text: traduire('Annuler'), style: 'cancel' },
       {
         text: traduire('Supprimer'),
@@ -339,12 +340,12 @@ export function PartnerDetail({ partner, entries, loaded, onClose, onDeleted }: 
                         icon="trash"
                         size={36}
                         label={traduire("Supprimer la note")}
-                        onPress={() =>
-                          appAlert(traduire('Supprimer cette note ?'), undefined, [
-                            { text: traduire('Annuler'), style: 'cancel' },
-                            { text: traduire('Supprimer'), style: 'destructive', onPress: () => update({ notes: p.notes.filter((x) => x.id !== n.id) }, true) },
-                          ])
-                        }
+                        onPress={() => {
+                          // 6 décembre 2026 : la note part tout de suite, « Annuler » la remet 5 secondes
+                          const avant = p.notes;
+                          update({ notes: p.notes.filter((x) => x.id !== n.id) }, true);
+                          montrerToast(traduire('Note supprimée'), 'ok', { libelle: traduire('Annuler'), faire: () => update({ notes: avant }, true) });
+                        }}
                       />
                     </View>
                     <Ink size={15}>{n.content}</Ink>
