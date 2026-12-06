@@ -28,12 +28,13 @@ import { formatDuration } from '@/lib/v2/trainingWeek';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import type { DayWeight } from '@/lib/v2/weightStats';
 import type { Training } from '@/lib/database';
+import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 
 const CLE_COACH_LU = 'yoroi.taJournee.coachLu';
 const VERT = '#1C6B45';
 const BLEU = '#2B3A8F';
 
-type Ligne = { cle: string; sticker: NomSticker; titre: string; sous: string; fait: boolean | null; bouton?: string; onPress: () => void };
+type Ligne = { cle: string; sticker: NomSticker; titre: string; sous: string; fait: boolean | null; bouton?: string; onPress: () => void; vignettes?: { nom: string; muscle?: string | null }[] };
 
 function LigneJour({ l }: { l: Ligne }) {
   const { theme } = useYoroiTheme();
@@ -56,6 +57,14 @@ function LigneJour({ l }: { l: Ligne }) {
       <View style={{ flex: 1, minWidth: 0 }}>
         <Ink size={15} weight="black" numberOfLines={1} style={l.fait ? { textDecorationLine: 'line-through' } : undefined}>{l.titre}</Ink>
         <Ink size={12.5} weight="bold" color={c.textSecondary} numberOfLines={2}>{l.sous}</Ink>
+        {/* 6 décembre 2026 (Houari : « des petites vidéos ») : les 3 premiers exercices de la séance, animés */}
+        {l.vignettes && l.vignettes.length && !l.fait ? (
+          <View style={{ flexDirection: 'row', gap: 6, marginTop: 6 }}>
+            {l.vignettes.slice(0, 3).map((e, i) => (
+              <VignetteExo key={`${e.nom}-${i}`} nom={e.nom} muscle={e.muscle} taille={52} arrondi={12} />
+            ))}
+          </View>
+        ) : null}
       </View>
       {!l.fait && l.bouton ? (
         <View style={{ borderRadius: 14, backgroundColor: BLEU, paddingHorizontal: 14, paddingVertical: 9 }}>
@@ -115,6 +124,7 @@ export function TaJournee({ series, trainings }: { series: DayWeight[]; training
         sous: detail,
         fait: seanceFaite,
         bouton: traduire('Go'),
+        vignettes: exos.map((e) => ({ nom: e.nom, muscle: e.muscle })),
         onPress: () => {
           const r = routeDuJour(d.p, v.jp.jour!, semaineDuProgramme(d.actif, new Date(`${v.jp.date}T12:00:00`)));
           router.push({ pathname: r.pathname as never, params: r.params });
@@ -156,6 +166,21 @@ export function TaJournee({ series, trainings }: { series: DayWeight[]; training
     });
   }
 
+  // 6 décembre 2026 (Houari : « ta semaine, un truc léger ») : 7 petits ronds, plein les jours avec une séance
+  const semaine = (() => {
+    const auj = new Date(`${jour}T12:00:00`);
+    const lundi = new Date(auj);
+    lundi.setDate(auj.getDate() - ((auj.getDay() + 6) % 7));
+    const faits = new Set(trainings.map((t) => (t.date ?? '').slice(0, 10)));
+    return Array.from({ length: 7 }, (_, i) => {
+      const x = new Date(lundi);
+      x.setDate(lundi.getDate() + i);
+      const iso = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+      return { iso, fait: faits.has(iso), auj: iso === jour, futur: iso > jour };
+    });
+  })();
+  const LETTRES = [traduire('L'), traduire('M'), traduire('M'), traduire('J'), traduire('V'), traduire('S'), traduire('D')];
+
   const aCocher = lignes.filter((l) => l.fait !== null);
   const faites = aCocher.filter((l) => l.fait).length;
   const tout = aCocher.length > 0 && faites === aCocher.length;
@@ -169,6 +194,15 @@ export function TaJournee({ series, trainings }: { series: DayWeight[]; training
       {lignes.map((l) => (
         <LigneJour key={l.cle} l={l} />
       ))}
+      <View accessible accessibilityLabel={traduire('Ta semaine : {0} jours avec une séance', semaine.filter((j) => j.fait).length)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderRadius: 18, backgroundColor: c.surface, paddingVertical: 10, paddingHorizontal: 14 }}>
+        <Ink size={12.5} weight="extraBold" color={c.textSecondary}>{traduire('Ta semaine')}</Ink>
+        {semaine.map((j, i) => (
+          <View key={j.iso} style={{ alignItems: 'center', gap: 3 }}>
+            <View style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: j.fait ? BLEU : 'transparent', borderWidth: 2, borderColor: j.fait ? BLEU : j.auj ? BLEU : c.border, opacity: j.futur ? 0.45 : 1 }} />
+            <Ink size={10} weight={j.auj ? 'black' : 'bold'} color={j.auj ? c.accentText : c.textMuted}>{LETTRES[i]}</Ink>
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
