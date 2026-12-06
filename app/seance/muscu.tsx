@@ -95,7 +95,7 @@ import { avecVersion } from '@/lib/v2/programmes/alternance';
 import { EXPLICATION_PRISE, PRISES, avecPrise, sansPrise } from '@/lib/v2/seance/prise';
 import type { Prise } from '@/lib/v2/seance/prise';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
-import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoroi/v2/seance/SeriePrevue';
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
@@ -3092,9 +3092,13 @@ type Etape =
 function BarreAction({ bottom, etape, aSuivre, onValider, onSuivant, onApercu, vignette, onTerminer, onAjouter }: { bottom: number; etape: Etape; aSuivre: string | null; onValider: () => void; onSuivant: () => void; onApercu: () => void; vignette: React.ReactNode; onTerminer: () => void; onAjouter: () => void }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
+  // 7 décembre 2026 (Houari) : comme partout depuis la vidéo « app premium », valider une série resserre le bouton
+  // en rond vert avec la coche, un court instant, puis il revient pour la série suivante
+  const [serieOk, marquerSerieOk] = useReussi(850);
+  const validerAvecRond = () => { marquerSerieOk(); onValider(); };
   const principal =
     etape.quoi === 'valider'
-      ? { label: traduire('Valider la série {0} sur {1}', etape.serie, etape.total), sous: etape.detail, icon: 'check' as const, onPress: onValider, fond: c.primary, texte: c.onPrimary, actif: etape.possible }
+      ? { label: traduire('Valider la série {0} sur {1}', etape.serie, etape.total), sous: etape.detail, icon: 'check' as const, onPress: validerAvecRond, fond: c.primary, texte: c.onPrimary, actif: etape.possible }
       : etape.quoi === 'suivant'
         ? { label: traduire('Exercice suivant'), sous: etape.nom, icon: 'chevron' as const, onPress: onSuivant, fond: ton('menthe').fond, texte: ton('menthe').encre, actif: true }
         : etape.quoi === 'terminer'
@@ -3123,6 +3127,7 @@ function BarreAction({ bottom, etape, aSuivre, onValider, onSuivant, onApercu, v
         <BoutonPrincipal
           onPress={principal.onPress}
           disabled={!principal.actif}
+          reussi={serieOk ? traduire('Série validée') : false}
           accessibilityLabel={principal.sous ? `${principal.label}, ${principal.sous}` : principal.label}
           hauteur={64}
           rayon={22}
