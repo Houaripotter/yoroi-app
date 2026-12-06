@@ -1141,6 +1141,15 @@ export const SOURCES: Source[] = [
     apport: 'Continuer à s’entraîner avec une douleur qui reste à 5 sur 10 ou moins, et qui ne monte pas le lendemain, n’a pas aggravé la blessure.',
   },
   {
+    id: 'herbert2011',
+    auteurs: 'Herbert RD, de Noronha M, Kamper SJ',
+    annee: 2011,
+    titre: 'Stretching to prevent or reduce muscle soreness after exercise',
+    revue: 'Cochrane Database of Systematic Reviews (7):CD004577',
+    lien: 'https://doi.org/10.1002/14651858.CD004577.pub3',
+    apport: '12 essais : s’étirer avant ou après l’effort ne diminue presque pas les courbatures des jours suivants.',
+  },
+  {
     id: 'fradkin2010',
     auteurs: 'Fradkin AJ, Zazryn TR, Smoliga JM',
     annee: 2010,

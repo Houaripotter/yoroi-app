@@ -150,6 +150,9 @@ export type MuscuDraft = DraftBase & {
   sansRepos?: boolean;
   /** 7 novembre 2026 : la montre a arme sa sonnerie pour ce repos (lib/v2/seance/sonneurRepos.ts), le telephone se tait */
   reposSurMontre?: { fin: number; debut: number } | null;
+  /** 6 décembre 2026 : l'étape d'échauffement avant la séance, et les étirements à la fin (lib/v2/programmes/etapesSeance.ts) */
+  echauffement?: 'fait' | 'passe';
+  etirements?: 'fait' | 'passe';
 };
 
 export type RoundIntensity = 'detendu' | 'technique' | 'guerre';

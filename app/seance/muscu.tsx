@@ -120,6 +120,8 @@ import { objectifExo, seriesVisees, texteReps, texteSerie } from '@/lib/v2/seanc
 import { chargerReglages, enregistrerCran, typeReglage, CRAN_MAX } from '@/lib/v2/seances/reglagesMachine';
 import { chargerPasPile, enregistrerPasPile, pasDe, surLaPile, PAS_PILE, type PasPile } from '@/lib/v2/seances/pasPile';
 import { chargerPetitsPas, enregistrerPetitPas, lirePetitPas, petitPasDe, PETIT_PAS_DEFAUT, type PetitsPas } from '@/lib/v2/seances/petitPas';
+import { CarteEchauffement, CarteEtirements } from '@/components/yoroi/v2/seance/EtapesSeance';
+import { echauffementDesExos, etirementsDesExos } from '@/lib/v2/programmes/etapesSeance';
 import { chargerUnitesMachines, enregistrerUniteMachine, uniteDe, type UnitesMachines } from '@/lib/v2/seances/uniteMachine';
 import { cranAvant, indexReperes, libelleCharge, recordBattu, recordPlaquesBattuEnSeance, reperesDe, serieDerniereFois } from '@/lib/v2/seances/reperesExo';
 import { avecChoix, chargerUnites, enregistrerUnite, modeOuverture, type UnitesCharge } from '@/lib/v2/seances/plaques';
@@ -565,6 +567,19 @@ export default function SeanceMuscu() {
 
   const current = draft?.exercises.find((e) => e.id === draft.currentId) ?? draft?.exercises[0] ?? null;
   const unite = uniteDe(unitesMachines, current?.name, uniteApp);
+  // 6 décembre 2026 : l'échauffement avant la première série, les étirements une fois tout fait (etapesSeance.ts)
+  const musclesSeance = useMemo(() => (draft?.exercises ?? []).map((e) => e.muscle ?? null), [draft?.exercises]);
+  const etapeEchauffement = useMemo(() => {
+    if (!draft || draft.form || draft.editId || draft.echauffement) return null;
+    if (draft.exercises.some((e) => e.sets.some((x) => x.done))) return null;
+    return echauffementDesExos(musclesSeance);
+  }, [draft, musclesSeance]);
+  const etapeEtirements = useMemo(() => {
+    if (!draft || draft.form || draft.editId || draft.etirements || !draft.exercises.length) return null;
+    const muscu = draft.exercises.filter((e) => !e.cardio);
+    if (!muscu.length || !muscu.every((e) => e.laisse || e.sets.every((x) => x.done))) return null;
+    return etirementsDesExos(musclesSeance);
+  }, [draft, musclesSeance]);
   const lb = unite === 'lb';
   const activeIndex = current ? current.sets.findIndex((s) => !s.done) : -1;
   // 31 octobre 2026 : l'exercice en cours est il dans le bloc abdos (bouton « Ajouter un exercice » en superset)
@@ -1768,6 +1783,12 @@ export default function SeanceMuscu() {
                 }}
                 onNon={ignorerBanniere}
               />
+            ) : null}
+            {etapeEchauffement ? (
+              <CarteEchauffement e={etapeEchauffement} onFait={() => update((d) => ({ ...d, echauffement: 'fait' }))} onPasser={() => update((d) => ({ ...d, echauffement: 'passe' }))} />
+            ) : null}
+            {etapeEtirements ? (
+              <CarteEtirements e={etapeEtirements} onFait={() => update((d) => ({ ...d, etirements: 'fait' }))} onPasser={() => update((d) => ({ ...d, etirements: 'passe' }))} />
             ) : null}
             {/* 25 octobre 2026 : le coach en direct, une phrase qui change à chaque moment (lib/v2/seance/coachSeance.ts) */}
             <CoachDirect draft={draft} femme={femme} unite={unite} />
