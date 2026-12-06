@@ -142,11 +142,11 @@ export default function ModifierMaSeance() {
     try {
       if (id && trouvee) await modifierMaSeance(id, { nom: nomFinal, exos });
       else await creerMaSeance(nomFinal, sport, exos);
-      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
       change.current = false;
       setModifie(false);
       laisserPartir();
       router.back();
+      return true;
     } catch (err) {
       enCours.current = false;
       logger.error('Séance non enregistrée', err);
@@ -280,7 +280,7 @@ export default function ModifierMaSeance() {
       </ScrollView>
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 16, backgroundColor: c.background }}>
-        <BoutonPrincipal onPress={enregistrer} disabled={vide} label={traduire('Enregistrer')} hauteur={60} rayon={22} tailleTexte={17} />
+        <BoutonPrincipal onPress={enregistrer} confirmer={traduire('Ta séance est enregistrée')} disabled={vide} label={traduire('Enregistrer')} hauteur={60} rayon={22} tailleTexte={17} />
       </View>
 
       <ExercisePicker visible={picker} onClose={() => setPicker(false)} onPick={ajouter} history={hist.map} recent={hist.recent} already={lignes.map((l) => l.nom)} />

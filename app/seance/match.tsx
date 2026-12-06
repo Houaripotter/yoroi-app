@@ -26,7 +26,8 @@ import { DATA_CHANGED_EVENT } from '@/lib/v2/useWeightData';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { P, blancA } from '@/components/yoroi/livePalette';
 import { traduire, DECIMAL } from '@/lib/i18n/tr';
-import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
+import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 
 const RESULTS: { value: CombatResultat; label: string }[] = [
   { value: 'victoire', label: traduire('Victoire') },
@@ -98,6 +99,7 @@ export default function SeanceMatch() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const [ok, marquerOk] = useReussi(4000);
   const save = async () => {
     if (savingRef.current || saving) return;
     if (!opponent.trim()) {
@@ -123,6 +125,10 @@ export default function SeanceMatch() {
       });
       notificationAsync(NotificationFeedbackType.Success).catch(() => {});
       DeviceEventEmitter.emit(DATA_CHANGED_EVENT);
+      // 6 décembre 2026 : le bouton se resserre en rond vert avec la coche, puis on repart avec « Combat enregistré »
+      marquerOk();
+      await new Promise((r) => setTimeout(r, 650));
+      montrerToast(traduire('Combat enregistré'));
       router.back();
     } catch (err) {
       logger.error('Enregistrement du combat impossible', err);
@@ -224,7 +230,7 @@ export default function SeanceMatch() {
       </ScrollView>
 
       <View style={{ position: 'absolute', left: 22, right: 22, bottom: insets.bottom + 18 }}>
-        <BoutonPrincipal onPress={save} disabled={saving} loading={saving} label={traduire('Enregistrer ce combat')} hauteur={58} />
+        <BoutonPrincipal onPress={save} disabled={saving && !ok} loading={saving && !ok} reussi={ok} label={traduire('Enregistrer ce combat')} hauteur={58} />
       </View>
     </View>
   );

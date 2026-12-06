@@ -63,6 +63,7 @@ export default function PublicationScreen() {
     try {
       await commenter(String(id), texte);
       setTexte('');
+      return true;
     } catch (e) {
       setErreur(messageErreur(codeErreur(e)));
     } finally {
@@ -126,7 +127,7 @@ export default function PublicationScreen() {
               accessibilityLabel={traduire('Ton commentaire')}
             />
             <Message texte={erreur} erreur />
-            <BoutonPrincipal label={traduire('Commenter')} onPress={() => void envoyer()} loading={occupe} disabled={occupe || !texte.trim()} />
+            <BoutonPrincipal label={traduire('Commenter')} confirmer={traduire('Commentaire envoyé')} onPress={envoyer} loading={occupe} disabled={occupe || !texte.trim()} />
           </View>
         ) : null}
       </ScrollView>

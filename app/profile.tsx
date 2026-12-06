@@ -264,8 +264,8 @@ export default function TonProfil() {
       if (tw && fmt(tw) !== fmt(profile?.target_weight)) track('objectif_defini', { type: 'poids' });
       DeviceEventEmitter.emit('YOROI_PROFILE_CHANGED');
       DeviceEventEmitter.emit(DATA_CHANGED_EVENT);
-      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
       await load();
+      return true;
     } catch (err) {
       logger.error('[Profil] enregistrement', err);
       showPopup(traduire('Oups'), traduire('Ton profil n’a pas pu être enregistré.'));
@@ -474,7 +474,7 @@ export default function TonProfil() {
       fondDes={40}
       scrollRef={scrollRef}
       refreshControl={refreshControl}
-      footer={dirty ? <BoutonPrincipal label={traduire("Enregistrer")} loading={saving} onPress={handleSave} lignes={1} /> : undefined}
+      footer={dirty ? <BoutonPrincipal label={traduire("Enregistrer")} loading={saving} onPress={handleSave} confirmer={traduire('C’est enregistré')} lignes={1} /> : undefined}
       hero={(top) => (
         <View onLayout={(e) => { posContenu.current = e.nativeEvent.layout.height + 6; }}>
           <CarteAthlete

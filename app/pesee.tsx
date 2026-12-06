@@ -40,7 +40,8 @@ import { weighTime } from '@/lib/v2/progres/weighTime';
 import { proposerNotificationsApresReussite } from '@/lib/v2/notifications/permission';
 import { apresMesure } from '@/lib/v2/bilan/reglage';
 import { traduire } from '@/lib/i18n/tr';
-import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 
 const TICK = 12; // pixels pour 0,1 kg
 const SPAN = 30; // kilos de part et d'autre
@@ -351,6 +352,7 @@ export default function Pesee() {
     }
   };
 
+  const [ok, marquerOk] = useReussi(5000);
   const save = async () => {
     if (saving) return;
     setSaving(true);
@@ -370,6 +372,10 @@ export default function Pesee() {
       }
       DeviceEventEmitter.emit(DATA_CHANGED_EVENT);
       notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      // 6 décembre 2026 (vidéo « app premium ») : le bouton se resserre en rond vert avec la coche, puis on repart
+      marquerOk();
+      await new Promise((r) => setTimeout(r, 650));
+      montrerToast(editId || row ? traduire('Pesée corrigée') : traduire('Pesée enregistrée'));
       // Le bilan seulement pour ta pesee la plus recente (pas pour une correction du passe)
       const latest = !editId && !history.some((w) => w.date.slice(0, 10) > date);
       if (!latest) {
@@ -528,7 +534,7 @@ export default function Pesee() {
       </ScrollView>
 
       <View style={{ position: 'absolute', left: 22, right: 22, bottom: insets.bottom + 20 }}>
-        <StampButton label={saving ? 'Enregistrement en cours' : traduire('Enregistrer')} onPress={save} disabled={saving || !ready} dim={saving} />
+        <BoutonPrincipal label={traduire('Enregistrer')} onPress={save} disabled={!ok && (saving || !ready)} loading={saving && !ok} reussi={ok} hauteur={60} />
       </View>
     </KeyboardAvoidingView>
   );

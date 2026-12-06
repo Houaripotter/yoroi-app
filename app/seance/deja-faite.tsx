@@ -23,6 +23,7 @@ import { Stepper } from '@/components/yoroi/v2/seance/Stepper';
 import { DayNav } from '@/components/yoroi/v2/DateChips';
 import { getTrainings } from '@/lib/database';
 import type { Training } from '@/lib/database';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { logger } from '@/lib/security/logger';
 import { SPORTS, getSportName } from '@/lib/sports';
 import { getEspace } from '@/lib/v2/espace';
@@ -33,7 +34,8 @@ import { DEFAULT_SPORTS, sportShortName, sportTint } from '@/lib/v2/seance/sport
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { P, blancA } from '@/components/yoroi/livePalette';
 import { traduire } from '@/lib/i18n/tr';
-import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
+import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { effacerFormulaire, lireFormulaire, useFormulaireGarde } from '@/lib/v2/seance/formulaireGarde';
 import { effacerBrouillonChrono } from '@/lib/v2/carnet/brouillonChrono';
 
@@ -186,6 +188,7 @@ export default function SeanceDejaFaite() {
 
   const dayLabel = date === today ? traduire('Aujourd’hui') : date === shift(today, -1) ? traduire('Hier') : longDay(date).charAt(0).toUpperCase() + longDay(date).slice(1);
 
+  const [ok, marquerOk] = useReussi(4000);
   const save = async () => {
     if (!sport || savingRef.current || saving) return;
     savingRef.current = true;
@@ -207,6 +210,10 @@ export default function SeanceDejaFaite() {
       // enregistrée : la saisie gardée et le chrono d'où elle venait partent
       await effacerFormulaire(CLE_FORMULAIRE);
       if (params.chrono === '1') await effacerBrouillonChrono();
+      // 6 décembre 2026 : le bouton se resserre en rond vert avec la coche, puis l'écran de fin
+      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      marquerOk();
+      await new Promise((r) => setTimeout(r, 600));
       router.replace({ pathname: '/seance/fin' as any, params: { id: String(result.id) } });
     } catch (err) {
       logger.error('Enregistrement impossible', err);
@@ -285,7 +292,7 @@ export default function SeanceDejaFaite() {
       </ScrollView>
 
       <View style={{ position: 'absolute', left: 22, right: 22, bottom: insets.bottom + 18 }}>
-        <BoutonPrincipal onPress={save} disabled={!sport} loading={saving} label={traduire('Enregistrer la séance')} hauteur={58} />
+        <BoutonPrincipal onPress={save} disabled={!sport} loading={saving && !ok} reussi={ok} label={traduire('Enregistrer la séance')} hauteur={58} />
       </View>
     </View>
   );

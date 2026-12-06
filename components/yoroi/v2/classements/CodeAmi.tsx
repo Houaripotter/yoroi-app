@@ -78,6 +78,7 @@ export function CodeAmi() {
       if (r.ok) {
         setSaisie('');
         setInfo({ texte: traduire('{0} est maintenant dans tes amis.', r.ami.pseudo), erreur: false });
+        return true;
       } else {
         setInfo({ texte: messageErreur(r.erreur), erreur: true });
       }
@@ -139,7 +140,7 @@ export function CodeAmi() {
         style={{ letterSpacing: 3 }}
       />
       <Message texte={info?.texte ?? null} erreur={info?.erreur} />
-      <BoutonPrincipal label={traduire('Ajouter cet ami')} onPress={ajouter} loading={occupe} disabled={occupe || saisie.replace(/[^A-Za-z0-9]/g, '').length !== 8} />
+      <BoutonPrincipal label={traduire('Ajouter cet ami')} confirmer={traduire('Ami ajouté')} onPress={ajouter} loading={occupe} disabled={occupe || saisie.replace(/[^A-Za-z0-9]/g, '').length !== 8} />
       <BoutonTexte label={traduire('Scanner le QR code d’un ami')} onPress={() => router.push('/scanner-ami')} />
     </Carte>
   );

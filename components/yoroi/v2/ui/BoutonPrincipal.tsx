@@ -11,6 +11,7 @@ import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path } from 'react-native-svg';
 import { traduire } from '@/lib/i18n/tr';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import * as Haptics from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -99,8 +100,16 @@ export function useCouleursBoutonPrincipal(disabled?: boolean) {
 
 export type BoutonPrincipalProps = {
   label?: string;
-  onPress?: () => void;
+  /** Peut renvoyer une promesse : avec `confirmer`, la confirmation suit sa réussite (voir plus bas) */
+  onPress?: () => unknown;
   disabled?: boolean;
+  /**
+   * 6 décembre 2026 (vidéo « app premium », règle 1) : le texte de confirmation, « C'est enregistré » par exemple.
+   * Quand l'action renvoie true (ou une promesse qui donne true) : le bouton se resserre en
+   * rond vert avec la coche, la main vibre, et le message part en bas de l'écran. Si l'action renvoie une fonction,
+   * le message porte « Annuler » qui l'appelle. Autre chose (erreur, champ manquant) : rien n'est confirmé.
+   */
+  confirmer?: string;
   loading?: boolean;
   /**
    * 6 décembre 2026 (règle 1 de la vidéo « app premium » : savoir que ça a marché) : le bouton devient une coche
@@ -150,6 +159,7 @@ export function BoutonPrincipal({
   disabled,
   loading,
   reussi,
+  confirmer,
   accessibilityLabel,
   accessibilityHint,
   icone,
@@ -169,6 +179,7 @@ export function BoutonPrincipal({
   const { fort, fond, texte } = useCouleursBoutonPrincipal(disabled);
   const actif = !disabled && !loading;
   const [largeur, setLargeur] = React.useState(0);
+  const [okInterne, setOkInterne] = React.useState(false);
   const padding = compact ? 12 : 18;
   const plat = StyleSheet.flatten(styleBouton) ?? {};
   const padG = Number(plat.paddingLeft ?? plat.paddingHorizontal ?? plat.padding ?? padding) || 0;
@@ -181,6 +192,11 @@ export function BoutonPrincipal({
     const w = Math.round(e.nativeEvent.layout.width);
     if (w > 0 && w !== largeur) setLargeur(w);
   };
+  // 6 décembre 2026 (Houari, d'après la vidéo « app premium ») : une fois réussi, le bouton se resserre jusqu'à
+  // former un rond vert, et la coche apparaît dedans avec un petit rebond
+  if (reussi || okInterne) {
+    return <MorphReussi style={style} largeur={largeur} hauteur={hauteur} rayon={rayon} libelle={typeof reussi === 'string' ? reussi : confirmer ?? traduire('C’est fait')} />;
+  }
   return (
     <Pressable
       testID={testID}
@@ -198,7 +214,17 @@ export function BoutonPrincipal({
             // retour haptique indisponible : sans importance
           }
         }
-        onPress?.();
+        const r = onPress?.();
+        if (!confirmer) return;
+        const reussite = (res: unknown) => {
+          if (res !== true && typeof res !== 'function') return;
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+          setOkInterne(true);
+          setTimeout(() => setOkInterne(false), 1600);
+          montrerToast(confirmer, 'ok', typeof res === 'function' ? { libelle: traduire('Annuler'), faire: res as () => void } : undefined);
+        };
+        if (r && typeof (r as Promise<unknown>).then === 'function') (r as Promise<unknown>).then(reussite, () => undefined);
+        else reussite(r);
       }}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
@@ -348,5 +374,35 @@ function CocheReussi({ children }: { children: React.ReactNode }) {
     <Animated.View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, transform: [{ scale: v }] }}>
       {children}
     </Animated.View>
+  );
+}
+
+const VERT_REUSSI = '#3FAF74';
+
+/** Le bouton qui se resserre en rond vert, puis la coche qui saute dedans */
+function MorphReussi({ style, largeur, hauteur, rayon, libelle }: { style?: StyleProp<ViewStyle>; largeur: number; hauteur: number; rayon: number; libelle: string }) {
+  const depart = largeur > 0 ? largeur : 260;
+  const w = React.useRef(new Animated.Value(depart)).current;
+  const r = React.useRef(new Animated.Value(rayon)).current;
+  const coche = React.useRef(new Animated.Value(0)).current;
+  React.useEffect(() => {
+    Animated.sequence([
+      Animated.parallel([
+        Animated.timing(w, { toValue: hauteur, duration: 320, useNativeDriver: false }),
+        Animated.timing(r, { toValue: hauteur / 2, duration: 320, useNativeDriver: false }),
+      ]),
+      Animated.spring(coche, { toValue: 1, friction: 4, tension: 170, useNativeDriver: false }),
+    ]).start();
+  }, [w, r, coche, hauteur]);
+  return (
+    <View style={[style, { alignItems: 'center', justifyContent: 'center', minHeight: hauteur }]} accessible accessibilityLabel={libelle} accessibilityLiveRegion="polite">
+      <Animated.View style={{ width: w, height: hauteur, borderRadius: r, backgroundColor: VERT_REUSSI, alignItems: 'center', justifyContent: 'center', shadowColor: VERT_REUSSI, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 5 }}>
+        <Animated.View style={{ opacity: coche, transform: [{ scale: coche.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }) }] }}>
+          <Svg width={hauteur * 0.46} height={hauteur * 0.46} viewBox="0 0 24 24" fill="none">
+            <Path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+          </Svg>
+        </Animated.View>
+      </Animated.View>
+    </View>
   );
 }

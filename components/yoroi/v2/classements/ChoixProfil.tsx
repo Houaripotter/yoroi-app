@@ -76,6 +76,7 @@ export function ChoixProfil({ actuel, onFini, onAnnuler, onPhoto }: { actuel: Mo
       // l'âge a été vérifié avant l'activation (Presentation)
       const p = await enregistrerProfil(pseudo, avatar, true);
       onFini(p);
+      return true;
     } catch (e) {
       setErreur(messageErreur(codeErreur(e)));
     } finally {
@@ -135,7 +136,7 @@ export function ChoixProfil({ actuel, onFini, onAnnuler, onPhoto }: { actuel: Mo
       </View>
 
       <Message texte={erreur} erreur />
-      <BoutonPrincipal label={actuel ? traduire('Enregistrer') : traduire('Continuer')} onPress={valider} loading={envoi} disabled={!valide || envoi} />
+      <BoutonPrincipal label={actuel ? traduire('Enregistrer') : traduire('Continuer')} confirmer={actuel ? traduire('C’est enregistré') : undefined} onPress={valider} loading={envoi} disabled={!valide || envoi} />
       {onAnnuler ? <BoutonTexte label={traduire('Annuler')} onPress={onAnnuler} /> : null}
     </Carte>
   );

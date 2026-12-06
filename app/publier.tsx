@@ -70,6 +70,7 @@ export default function PublierScreen() {
     try {
       await publier({ texte, resume: joindre ? resume : null, photoUri: photo });
       router.back();
+      return true;
     } catch (e) {
       const code = codeErreur(e);
       setErreur(code === 'photo_trop_lourde' ? traduire('La photo est trop lourde. Essaie une autre.') : messageErreur(code));
@@ -178,7 +179,7 @@ export default function PublierScreen() {
                 : traduire('Visible par tes amis et les abonnés que tu as acceptés.')}
             </Ink>
             <Message texte={erreur} erreur />
-            <BoutonPrincipal label={traduire('Publier')} onPress={() => void envoyer()} loading={occupe} disabled={occupe || vide} />
+            <BoutonPrincipal label={traduire('Publier')} confirmer={traduire('C’est publié')} onPress={envoyer} loading={occupe} disabled={occupe || vide} />
           </>
         ) : null}
       </ScrollView>

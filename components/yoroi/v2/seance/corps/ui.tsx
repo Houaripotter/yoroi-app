@@ -77,6 +77,7 @@ export function ValueSheet({
     if (!Number.isFinite(n) || n <= 0) return setError(traduire('Écris une valeur, par exemple 72,5.'));
     if (!d) return setError(traduire('Écris le jour comme ceci : 12/03/2026.'));
     onSave(n, d);
+    return true;
   };
 
   return (
@@ -107,7 +108,7 @@ export function ValueSheet({
         />
       </View>
       {error ? <Ink size={13} weight="bold" color={c.danger} style={{ paddingHorizontal: 4 }}>{error}</Ink> : null}
-      <BoutonPrincipal onPress={submit} label={traduire("Enregistrer")} hauteur={54} tailleTexte={16} />
+      <BoutonPrincipal onPress={submit} confirmer={traduire('C’est enregistré')} label={traduire("Enregistrer")} hauteur={54} tailleTexte={16} />
       {onDelete ? (
         <Pressable onPress={onDelete} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Ink size={14} weight="bold" color={c.danger}>{traduire("Supprimer")}</Ink>

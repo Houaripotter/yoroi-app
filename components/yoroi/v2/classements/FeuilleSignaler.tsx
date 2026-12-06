@@ -55,6 +55,7 @@ export function FeuilleSignaler({ ouvert, onClose, onBloque }: { ouvert: Signale
     try {
       await signaler(ouvert.cible, raison, details);
       setEnvoye(true);
+      return true;
     } catch (e) {
       setErreur(messageErreur(codeErreur(e)));
     } finally {
@@ -142,7 +143,7 @@ export function FeuilleSignaler({ ouvert, onClose, onBloque }: { ouvert: Signale
                 accessibilityLabel={traduire('Un mot de plus (facultatif)')}
               />
               <Message texte={erreur} erreur />
-              <BoutonPrincipal label={traduire('Envoyer le signalement')} onPress={() => void envoyer()} loading={occupe} disabled={!raison || occupe} />
+              <BoutonPrincipal label={traduire('Envoyer le signalement')} confirmer={traduire('Signalement envoyé')} onPress={envoyer} loading={occupe} disabled={!raison || occupe} />
               <BoutonTexte label={traduire('Annuler')} onPress={onClose} />
             </>
           )}

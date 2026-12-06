@@ -325,6 +325,7 @@ function AddRowSheet({ visible, onClose, onSave }: { visible: boolean; onClose: 
     if (Object.values(f).every((v) => v === undefined)) return setError(traduire('Remplis au moins une valeur.'));
     if (f.weight === undefined && [f.fat, f.muscle, f.water].some((v) => v !== undefined)) return setError(traduire('La graisse, le muscle et l’eau se notent avec le poids du jour.'));
     onSave(day, f);
+    return true;
   };
 
   const field = [fontStyle('bold'), { height: 48, fontSize: 16, color: c.ink, paddingHorizontal: 12, borderRadius: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border }];
@@ -344,7 +345,7 @@ function AddRowSheet({ visible, onClose, onSave }: { visible: boolean; onClose: 
         ))}
       </View>
       {error ? <Ink size={13} weight="bold" color={c.danger} style={{ paddingHorizontal: 4 }}>{error}</Ink> : null}
-      <BoutonPrincipal onPress={submit} haptique="light" label={traduire("Ajouter")} hauteur={54} tailleTexte={16} />
+      <BoutonPrincipal onPress={submit} haptique="light" confirmer={traduire('C’est ajouté')} label={traduire("Ajouter")} hauteur={54} tailleTexte={16} />
     </Sheet>
   );
 }
