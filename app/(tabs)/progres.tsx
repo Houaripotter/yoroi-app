@@ -18,7 +18,7 @@
  * Avant : _archive_ancien_design_2026-10-09/progres_C_2026-10-28/progres.tsx.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { DeviceEventEmitter, Image, Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, useAnimatedRef } from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -100,6 +100,9 @@ import { quandRelatif } from '@/lib/v2/progres/quand';
 import { casesCorps, premierDernier } from '@/lib/v2/progres/casesCorps';
 import { muscleKgOf, useBiomarkers } from '@/lib/v2/progres/biomarkers';
 import { FeatureList } from '@/components/yoroi/v2/FeatureList';
+import { useVisiteEnCours } from '@/components/yoroi/v2/tour/VisiteGuidee';
+import { WeekTiles } from '@/components/yoroi/v2/seances/WeekHero';
+import { weekCompare } from '@/lib/v2/seances/weekCompare';
 import { MusclesSemaine } from '@/components/yoroi/v2/seances/MusclesSemaine';
 import { musclesSemaine } from '@/lib/v2/seances/weekSummary';
 import { frequenceSemaine } from '@/lib/v2/frequence/deuxFois';
@@ -290,6 +293,17 @@ export default function Progres() {
     },
     [section, scrollRef, essentielActif],
   );
+  // 6 décembre 2026 : Séances > Historique peut ouvrir un thème précis (« Tes chiffres de la semaine » vont dans Cardio)
+  useEffect(() => {
+    const sub = DeviceEventEmitter.addListener('YOROI_PROGRES_THEME', (t: ThemeProgres) => {
+      if ((THEMES as readonly string[]).includes(t)) {
+        setEssentielActif(false);
+        setSection(t);
+      }
+    });
+    return () => sub.remove();
+  }, []);
+  const semaineChiffres = useMemo(() => weekCompare(trainings, today), [trainings, today]);
   // 6 décembre 2026 (maquette 13A) : L'essentiel en trois gros chiffres (ton poids, tes muscles, tes records), le détail à un toucher
   const [musclesOuverts, setMusclesOuverts] = useState(false);
   const casesEssentiel: CaseChiffre[] = useMemo(() => {
@@ -333,6 +347,35 @@ export default function Progres() {
       onPress: () => router.push(ROUTES[k.cle] as any),
     }));
   }, [measures.points, bio.points, router, theme.isDark]);
+
+  // 6 décembre 2026 (maquettes 15, 16, 17) : Force, Cardio et Santé suivent la règle de Corps : le héros, 3 cases,
+  // 3 portes, puis « Voir tout le détail » qui montre tout ce qu'il y avait avant
+  const visiteEnCours = useVisiteEnCours();
+  const [themeTout, setThemeTout] = useState<Partial<Record<ThemeProgres, boolean>>>({});
+  const casesForce: CaseChiffre[] = useMemo(() => {
+    if (!trainings.length) return [];
+    const nbRecords = computeRecords(trainings).lines.filter((l) => l.stamps > 0).length;
+    const nbLifts = computeLifts(trainings).length;
+    return [
+      { cle: 'records', label: traduire('Records'), valeur: String(nbRecords), sous: faits.record ? traduire('dernier : {0}', quandRelatif(faits.record.date, today)) : traduire('à battre'), couleurSous: teinte('creme').encre, onPress: () => router.push('/records' as any) },
+      { cle: 'suivis', label: traduire('Exercices'), valeur: String(nbLifts), sous: traduire('suivis'), couleurSous: teinte('bleu').encre, onPress: () => router.push('/force-detail' as any) },
+      { cle: 'semaine', label: traduire('Cette semaine'), valeur: String(faits.seancesSemaine), sous: traduirePluriel(faits.seancesSemaine, faits.seancesSemaine > 1, 'séance', 'séances'), couleurSous: teinte('menthe').encre },
+    ];
+  }, [trainings, faits.record, faits.seancesSemaine, today, router]);
+  const casesCardio: CaseChiffre[] = useMemo(() => {
+    if (!trainings.length) return [];
+    const mois = today.slice(0, 7);
+    const du = trainings.filter((t) => (t.date || '').slice(0, 7) === mois);
+    const minutes = du.reduce((s2, t) => s2 + durationOf(t), 0);
+    const km = du.reduce((s2, t) => s2 + (t.distance || 0), 0);
+    const debut = Date.parse(`${today}T12:00:00`) - 56 * 86400000;
+    const sur8 = trainings.filter((t) => Date.parse(`${(t.date || '').slice(0, 10)}T12:00:00`) >= debut).length;
+    return [
+      { cle: 'rythme', label: traduire('Par semaine'), valeur: num(sur8 / 8, 1), sous: traduire('séances en moyenne'), couleurSous: teinte('menthe').encre, onPress: () => router.push('/activity-history' as any) },
+      { cle: 'duree', label: traduire('Ce mois'), valeur: formatDuration(minutes), sous: traduirePluriel(du.length, du.length > 1, '{0} séance', '{0} séances', du.length), couleurSous: teinte('bleu').encre },
+      { cle: 'km', label: traduire('Distance'), valeur: num(km, 1), suffixe: 'km', sous: traduire('ce mois'), couleurSous: teinte('creme').encre },
+    ];
+  }, [trainings, today, router]);
 
   const info = THEME_INFO[section];
   const intro = INTRO[section];
@@ -632,29 +675,115 @@ export default function Progres() {
               <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
                 <HeroForce trainings={trainings} />
               </View>
+              {casesForce.length ? (
+                <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
+                  <TroisCases cases={casesForce} />
+                </View>
+              ) : null}
               {/* Tes records : le seul endroit de l'app avec leur detail (Seances n'en montre qu'un apercu) */}
               <TourAnchor id="progres.records" rayon={22} style={{ marginHorizontal: 16, marginTop: 20, gap: 8 }}>
                 <Capitales texte={traduire('Tes records')} couleur={teinte('bleu').encre} action={traduire('Tout voir')} onAction={() => router.push('/records' as any)} />
                 <RecordsCard trainings={trainings} femme={femme} />
               </TourAnchor>
-              <ForceSection part="force" />
+              <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
+                <FeatureList
+                  title={traduire('Le détail')}
+                  items={[
+                    { label: traduire('Tous tes records'), sub: traduire('chaque exercice, chaque répétition'), href: '/records' },
+                    { label: traduire('Ta force, exercice par exercice'), sub: traduire('ton maximum estimé et sa courbe'), href: '/force-detail' },
+                    { label: traduire('Ton profil'), sub: traduire('ton radar de performance'), href: '/radar-performance' },
+                  ]}
+                />
+              </View>
+              {themeTout.Force || visiteEnCours ? <ForceSection part="force" /> : (
+                <Pressable
+                  onPress={() => {
+                    selectionAsync().catch(() => {});
+                    setThemeTout((t) => ({ ...t, Force: true }));
+                  }}
+                  accessibilityRole="button"
+                  style={({ pressed }) => ({ marginHorizontal: 16, marginTop: 12, minHeight: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.divider })}
+                >
+                  <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Voir tout le détail')}</Ink>
+                </Pressable>
+              )}
             </>
           ) : section === 'Cardio' ? (
             <>
               <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
                 <HeroCardio trainings={trainings} today={today} />
               </View>
-              <ForceSection part="cardio" />
-              <AnneeSection />
+              {casesCardio.length ? (
+                <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
+                  <TroisCases cases={casesCardio} />
+                </View>
+              ) : null}
+              {/* 6 décembre 2026 : tes chiffres de la semaine (durée, tonnage, charge, jours), venus de Séances > Historique */}
+              {trainings.length ? (
+                <View style={{ paddingHorizontal: 16, marginTop: 18, gap: 8 }}>
+                  <Capitales texte={traduire('Tes chiffres de la semaine')} couleur={teinte('creme').encre} />
+                  <WeekTiles week={semaineChiffres} onOpenCharge={() => router.push('/charge' as any)} />
+                </View>
+              ) : null}
+              <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
+                <FeatureList
+                  title={traduire('Le détail')}
+                  items={[
+                    { label: traduire('Ta charge'), sub: traduire('fatigue et forme, semaine après semaine'), href: '/charge' },
+                    { label: traduire('Ton profil'), sub: traduire('ton radar de performance'), href: '/radar-performance' },
+                    { label: traduire('Par sport'), sub: traduire('toutes tes séances, sport par sport'), href: '/activity-history' },
+                  ]}
+                />
+              </View>
+              {themeTout.Cardio || visiteEnCours ? (
+                <>
+                  <ForceSection part="cardio" />
+                  <AnneeSection />
+                </>
+              ) : (
+                <Pressable
+                  onPress={() => {
+                    selectionAsync().catch(() => {});
+                    setThemeTout((t) => ({ ...t, Cardio: true }));
+                  }}
+                  accessibilityRole="button"
+                  style={({ pressed }) => ({ marginHorizontal: 16, marginTop: 12, minHeight: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.divider })}
+                >
+                  <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Voir tout le détail')}</Ink>
+                </Pressable>
+              )}
             </>
           ) : section === 'Santé' ? (
             <>
               <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
                 <HeroSante forme={forme} />
               </View>
-              <View style={{ marginTop: 8 }}>
-                <HealthNutritionCards />
+              <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
+                <FeatureList
+                  title={traduire('Le détail')}
+                  items={[
+                    { label: traduire('Infirmerie'), sub: traduire('tes blessures et ta reprise'), href: '/infirmary' },
+                    { label: traduire('Nutrition et repas'), sub: traduire('ton plan, tes repas, le jeûne'), href: '/nutrition-plan' },
+                    { label: traduire('Coupe de poids'), sub: traduire('ta pesée de compétition et tes calculs'), href: '/weight-cut' },
+                  ]}
+                />
               </View>
+              {themeTout['Santé'] || visiteEnCours ? (
+                <View style={{ marginTop: 8 }}>
+                  <HealthNutritionCards />
+                </View>
+              ) : (
+                <Pressable
+                  onPress={() => {
+                    selectionAsync().catch(() => {});
+                    setThemeTout((t) => ({ ...t, 'Santé': true }));
+                  }}
+                  accessibilityRole="button"
+                  style={({ pressed }) => ({ marginHorizontal: 16, marginTop: 12, minHeight: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.divider })}
+                >
+                  <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Voir tout le détail')}</Ink>
+                </Pressable>
+              )}
             </>
           ) : (
             <CorpsSection part="photos" />

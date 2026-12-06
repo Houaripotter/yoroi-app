@@ -26,7 +26,7 @@
  */
 import { AFFICHER_NOMS_APPS, APPS } from '@/lib/v2/import/apps';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
+import { DeviceEventEmitter, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { format } from 'date-fns';
 import { DATE_FNS_LOCALE } from '@/lib/i18n/dateLocale';
@@ -440,8 +440,19 @@ export default function Seances() {
         {/* Tes chiffres de la semaine : duree, tonnage, charge, jours (6 décembre 2026 : dans Historique) */}
         {montrer('historique') ? (
         <>
-        <Petites texte={traduire('Tes chiffres de la semaine')} teinte="creme" style={{ marginTop: 8, marginBottom: -4 }} />
-        <WeekTiles week={week} onOpenCharge={() => router.push('/charge' as any)} />
+        {/* 6 décembre 2026 (Houari) : tes chiffres de la semaine sont rangés dans Progrès, thème Cardio */}
+        <Pressable
+          onPress={() => {
+            tap();
+            router.push('/(tabs)/progres' as any);
+            setTimeout(() => DeviceEventEmitter.emit('YOROI_PROGRES_THEME', 'Cardio'), 350);
+          }}
+          accessibilityRole="button"
+          style={({ pressed }) => ({ marginTop: 8, minHeight: 52, borderRadius: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.divider })}
+        >
+          <Ink size={14.5} weight="extraBold" style={{ flex: 1 }}>{traduire('Tes chiffres de la semaine sont dans Progrès')}</Ink>
+          <Icon name="chevron" size={15} color={c.accentText} />
+        </Pressable>
         </>
         ) : null}
 
