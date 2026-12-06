@@ -8,6 +8,7 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { intensite } from '@/lib/v2/intensite';
 import { traduire } from '@/lib/i18n/tr';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useFeuilleCentree } from '@/lib/v2/nav/useGrandEcran';
 import { CroixFermer } from '@/components/yoroi/v2/ui/FermerFeuille';
 
@@ -70,7 +71,7 @@ export function ChoiceRow<T extends string | number>({ options, value, onChange,
         return (
           <Pressable
             key={String(o.value)}
-            onPress={() => onChange(on ? null : o.value)}
+            onPress={() => { selectionAsync().catch(() => {}); onChange(on ? null : o.value); }}
             accessibilityRole="button"
             accessibilityState={{ selected: on }}
             style={({ pressed }) => ({
@@ -87,7 +88,8 @@ export function ChoiceRow<T extends string | number>({ options, value, onChange,
               borderColor: c.border,
             })}
           >
-            <Ink size={14} weight={on ? 'extraBold' : 'bold'} color={on ? (teinte ? teinte.onFill : c.onPrimary) : teinte ? teinte.text : c.ink}>{traduire(o.label)}</Ink>
+            {/* 6 décembre 2026 : le choix fait porte une coche, on voit qu'il est pris */}
+            <Ink size={14} weight={on ? 'extraBold' : 'bold'} color={on ? (teinte ? teinte.onFill : c.onPrimary) : teinte ? teinte.text : c.ink}>{on ? `✓ ${traduire(o.label)}` : traduire(o.label)}</Ink>
           </Pressable>
         );
       })}

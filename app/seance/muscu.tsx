@@ -16,7 +16,7 @@ import { accordSouleve, formatTonnage, tonnageOfSets } from '@/lib/v2/trainingWe
 import { Modal, AppState, Image, Pressable, ScrollView, TextInput, Vibration, View, useWindowDimensions } from 'react-native';
 // 6 décembre 2026 (règle 2 de la vidéo « app premium » : le mouvement) : la série en cours arrive en glissant,
 // une série validée se pose en fondu, la liste se resserre en douceur. « Réduire les animations » est respecté.
-import Reanimated, { FadeIn, FadeInDown, LinearTransition } from 'react-native-reanimated';
+import Reanimated, { FadeIn, FadeInDown, LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -1374,9 +1374,18 @@ export default function SeanceMuscu() {
         return { ...ex, sets };
       }),
     }));
-    if (anyRecord) notificationAsync(NotificationFeedbackType.Success).catch(() => {});
-    else impactAsync(ImpactFeedbackStyle.Medium).catch(() => {});
+    // 6 décembre 2026 (Houari : « quand c'est validé, le bouton change de forme et je le sens dans la main ») :
+    // toujours la vibration de réussite, et la carte jaune devient verte « Toutes tes séries sont validées »
+    notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+    setToutValide(true);
   };
+  const [toutValide, setToutValide] = useState(false);
+  const [enregistree, setEnregistree] = useState(false);
+  useEffect(() => {
+    if (!toutValide) return;
+    const t = setTimeout(() => setToutValide(false), 2600);
+    return () => clearTimeout(t);
+  }, [toutValide]);
 
   /** Ferme la feuille de fin sur le premier exercice qui a une serie a valider */
   const showPending = () => {
@@ -1551,6 +1560,7 @@ export default function SeanceMuscu() {
       ]);
       return;
     }
+    notificationAsync(NotificationFeedbackType.Warning).catch(() => {});
     appAlert(traduire('Abandonner la séance ?'), traduire('Rien ne sera enregistré.'), [
       { text: traduire('Continuer la séance'), style: 'cancel' },
       {
@@ -1644,6 +1654,10 @@ export default function SeanceMuscu() {
         return;
       }
       terminerActiviteSeance();
+      // 6 décembre 2026 : le bouton devient « Séance enregistrée ✓ » et la main le sent, puis l'écran de fin s'ouvre
+      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      setEnregistree(true);
+      await new Promise((r) => setTimeout(r, 550));
       router.replace({ pathname: '/seance/fin' as any, params: { id: String(result.id), ...(draft.maSeance ? { maSeance: draft.maSeance } : {}) } });
     } catch (err) {
       finished.current = false;
@@ -2840,11 +2854,20 @@ export default function SeanceMuscu() {
             {draft.label && sansTiret(draft.label) !== getSportName(draft.sport) ? sansTiret(traduire(draft.label)) : traduire(getSportName(draft.sport))}
           </Ink>
         </View>
+        {/* 6 décembre 2026 : juste après « Tout valider », la confirmation verte qui se pose avec un petit rebond */}
+        {toutValide && summary.pending === 0 ? (
+          <Reanimated.View entering={ZoomIn.springify().damping(13)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 18, backgroundColor: theme.isDark ? 'rgba(95,192,143,0.18)' : '#E3F5EA' }}>
+            <View style={{ width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.isDark ? '#8FE0B4' : '#1C6B45' }}>
+              <Icon name="check" size={18} color="#FFFFFF" strokeWidth={3} />
+            </View>
+            <Ink size={15.5} weight="black" color={theme.isDark ? '#8FE0B4' : '#1C6B45'} style={{ flex: 1 }}>{traduire('Toutes tes séries sont validées')}</Ink>
+          </Reanimated.View>
+        ) : null}
         {/* series pas encore validees : en haut, avec de quoi agir (16 octobre 2026) */}
         {summary.pending > 0 ? (
           <View style={{ gap: 10, padding: 14, borderRadius: 18, backgroundColor: intensite(3).tint }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Icon name="check" size={20} color={intensite(3).text} strokeWidth={2.8} />
+              <Icon name="clock" size={20} color={intensite(3).text} strokeWidth={2.6} />
               <Ink size={15} weight="extraBold" color={intensite(3).text} style={{ flex: 1 }}>
                 {summary.pending === 1 ? traduire('Une série pas encore validée') : traduire("{0} séries pas encore validées", summary.pending)}
               </Ink>
@@ -2923,7 +2946,7 @@ export default function SeanceMuscu() {
         {summary.sets === 0 && !draft.form ? (
           <Ink size={14} color={c.textSecondary} style={{ paddingHorizontal: 4 }}>{traduire("Valide au moins une série pour enregistrer ta séance.")}</Ink>
         ) : null}
-        <BoutonPrincipal onPress={save} disabled={saving || (summary.sets === 0 && !draft.form)} loading={saving} label={draft.editId ? traduire('Enregistrer les changements') : traduire('Enregistrer la séance')} />
+        <BoutonPrincipal onPress={save} disabled={!enregistree && (saving || (summary.sets === 0 && !draft.form))} loading={saving && !enregistree} reussi={enregistree ? traduire('Séance enregistrée') : false} label={draft.editId ? traduire('Enregistrer les changements') : traduire('Enregistrer la séance')} />
         <Pressable onPress={abandon} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Ink size={14} weight="bold" color={c.textMuted}>{draft.form ? traduire('Quitter sans enregistrer') : traduire('Abandonner la séance')}</Ink>
         </Pressable>
