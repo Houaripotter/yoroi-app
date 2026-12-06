@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { FlatList, Image, Modal, Pressable, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { Ink } from '../Ink';
 import { Sheet } from '../progres/Sheet';
 import type { Photo } from '@/lib/storage';

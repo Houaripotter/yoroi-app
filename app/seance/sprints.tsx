@@ -18,7 +18,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, ScrollView, Vibration, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { P, ScreenHead, CIcon } from '@/components/yoroi/v2/carnet/ui';

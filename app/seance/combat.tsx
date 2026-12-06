@@ -11,7 +11,7 @@ import { Pressable, ScrollView, TextInput, Vibration, View, useWindowDimensions 
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
-import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { keepAwakeOn, keepAwakeOff } from '@/lib/keepAwakeSafe';
 import { useYoroiTheme } from '@/components/yoroi';
 import { fontStyle } from '@/components/yoroi/fonts';

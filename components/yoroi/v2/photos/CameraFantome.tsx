@@ -8,7 +8,7 @@ import { Image, Linking, Modal, Pressable, View, useWindowDimensions } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { Ink } from '../Ink';
 import type { Photo } from '@/lib/storage';
 import { dateCourte, dernierePose, POSES } from '@/lib/v2/photos/outils';

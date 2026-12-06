@@ -22,7 +22,7 @@ import { sportTint } from '@/lib/v2/seance/sportVisuals';
 import { PLAN_DAYS } from '@/lib/v2/seances/sessionData';
 import { findNextSlot } from '@/components/yoroi/v2/seances/NextUp';
 import type { NextSlot } from '@/components/yoroi/v2/seances/NextUp';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { LANG, traduire } from '@/lib/i18n/tr';
 
 /** cri : le mot du coach après une séance du programme (lib/v2/programmes/coach.ts) */

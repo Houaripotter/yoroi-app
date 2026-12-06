@@ -5,7 +5,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { ton } from '@/components/yoroi/v2/seance/pastel';

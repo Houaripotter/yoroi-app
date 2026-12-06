@@ -8,7 +8,7 @@ import React from 'react';
 import { Glyph } from '@/components/yoroi/v2/ornements/Glyph';
 import { View, StyleSheet, Pressable, Platform } from 'react-native';
 import { router } from 'expo-router';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import Animated from 'react-native-reanimated';
 import { ENTREE } from '@/components/yoroi/v2/accueil/kit';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';

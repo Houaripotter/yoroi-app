@@ -5,7 +5,7 @@
 import React, { useEffect } from 'react';
 import { Pressable, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { usePremium } from '@/context/PremiumContext';
 import { FREE_LIMITS } from '@/lib/v2/premium/limits';

@@ -31,7 +31,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, Line, LinearGradient, Path, Rect, Stop, Text as SvgText } from 'react-native-svg';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { Ink } from '../Ink';
 import { ToriiImage, TORII_RATIO } from './ToriiImage';
 import { fontFamilies } from '../../fonts';

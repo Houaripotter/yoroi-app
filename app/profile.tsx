@@ -16,7 +16,7 @@ import { useRouter } from 'expo-router';
 import { launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync, requestMediaLibraryPermissionsAsync } from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as FileSystem from 'expo-file-system/legacy';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Icon } from '@/components/yoroi/v2/espace/ui';

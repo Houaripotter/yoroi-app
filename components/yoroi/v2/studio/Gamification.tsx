@@ -8,7 +8,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Button, Card, Row } from '@/components/yoroi/v2/espace/ui';

@@ -26,7 +26,7 @@ import {
   BookMarked,
   Plus,
 } from 'lucide-react-native';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { getActionGridOrder, ActionGridItem } from '@/lib/actionGridCustomizationService';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');

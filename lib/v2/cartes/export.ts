@@ -10,7 +10,7 @@ import { captureRef } from 'react-native-view-shot';
 import { setImageAsync } from 'expo-clipboard';
 import { isAvailableAsync, shareAsync } from 'expo-sharing';
 import { requestPermissionsAsync, saveToLibraryAsync } from 'expo-media-library';
-import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { logger } from '@/lib/security/logger';
 import { noterPartage } from '@/lib/v2/partage/mesure';

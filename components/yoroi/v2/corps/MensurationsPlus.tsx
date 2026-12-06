@@ -6,7 +6,7 @@
  */
 import React, { useEffect, useMemo, useState } from 'react';
 import { DeviceEventEmitter, Pressable, View } from 'react-native';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { casesPlus, creerMensuration, enregistrerMensurationsPlus, lireMensurationsPlus, serieZone, ZONE_PLUS, ZONES_PLUS } from '@/lib/v2/mesures/mensurationsPlus';

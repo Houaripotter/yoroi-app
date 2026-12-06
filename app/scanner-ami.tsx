@@ -7,7 +7,7 @@ import React, { useRef, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';

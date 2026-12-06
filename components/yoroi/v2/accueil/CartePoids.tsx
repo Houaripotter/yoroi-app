@@ -32,7 +32,7 @@
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { ScrollView as PagesScroll } from 'react-native-gesture-handler';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { useRouter } from 'expo-router';

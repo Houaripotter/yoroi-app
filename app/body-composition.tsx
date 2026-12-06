@@ -8,7 +8,7 @@ import { useRouter } from 'expo-router';
 import { apresMesure } from '@/lib/v2/bilan/reglage';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
-import { notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { fontStyle } from '@/components/yoroi/fonts';

@@ -7,7 +7,7 @@
 import React, { useRef } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '../../YoroiThemeProvider';
 import { Ink } from '../Ink';
 import type { DayCell } from '@/lib/v2/progres/year';

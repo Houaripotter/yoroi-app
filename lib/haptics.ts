@@ -1,4 +1,4 @@
-import { impactAsync, notificationAsync, selectionAsync, ImpactFeedbackStyle, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, notificationAsync, selectionAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
 
 // ============================================
 // 🎮 HAPTICS FEEDBACK

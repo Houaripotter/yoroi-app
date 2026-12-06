@@ -27,7 +27,7 @@ import { useDevMode } from '@/lib/DevModeContext';
 import { format, parseISO, isSameMonth, addMonths, subMonths } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 import { router } from 'expo-router';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { WorkoutMapRoute } from '@/components/WorkoutMapRoute';
 import { healthConnect } from '@/lib/healthConnect';
 import AsyncStorage from '@react-native-async-storage/async-storage';

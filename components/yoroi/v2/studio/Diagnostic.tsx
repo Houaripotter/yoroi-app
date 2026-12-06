@@ -8,7 +8,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Button, Card, Row } from '@/components/yoroi/v2/espace/ui';

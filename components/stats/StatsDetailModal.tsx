@@ -16,7 +16,7 @@ import { MetricRangeIndicator, MetricRange } from './charts/MetricRangeIndicator
 import { getMetricRange } from '@/constants/metricRanges';
 import { getUserSettings } from '@/lib/storage';
 import { getProfile } from '@/lib/database';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { logger } from '@/lib/security/logger';
 import { parseISO } from 'date-fns';
 import { genreDesReglages, type GenreFormule } from '@/lib/genreCalcul';

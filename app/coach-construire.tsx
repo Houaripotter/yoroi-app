@@ -24,7 +24,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Image, Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { PisteInterrupteur } from '@/components/yoroi/Interrupteur';
 import Animated, { FadeIn, LinearTransition, ZoomIn } from 'react-native-reanimated';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { playBadgeSound } from '@/lib/soundManager';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

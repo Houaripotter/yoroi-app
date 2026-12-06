@@ -9,7 +9,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Smartphone, ArrowRight } from 'lucide-react-native';
 import { useTheme } from '@/lib/ThemeContext';
 import { CrossPlatformMigration } from './CrossPlatformMigration';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { traduire } from '@/lib/i18n/tr';
 
 const CrossPlatformMigrationButtonInner: React.FC = () => {

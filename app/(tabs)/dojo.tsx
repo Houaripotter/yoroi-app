@@ -14,7 +14,7 @@ import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualis
 import type { ImageSourcePropType } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import Animated from 'react-native-reanimated';
 import { ENTREE } from '@/components/yoroi/v2/accueil/kit';
 import { useYoroiTheme } from '@/components/yoroi';

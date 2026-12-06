@@ -9,7 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { DeviceEventEmitter, Keyboard } from 'react-native';
 import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { BigButton } from '@/components/yoroi/v2/accueil/kit';
 import { DetailScreen } from '@/components/yoroi/v2/ornements/screens';
 import { beltsFor, CompetitionForm, selectedCategory } from '@/components/yoroi/v2/competition/CompetitionForm';

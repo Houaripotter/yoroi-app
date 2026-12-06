@@ -10,7 +10,7 @@
 import React from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { P } from '@/components/yoroi/livePalette';
 import { Ink } from '@/components/yoroi/v2/Ink';

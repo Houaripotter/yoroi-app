@@ -10,7 +10,7 @@ import { Image, Pressable, View } from 'react-native';
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import { useIllustrations, type NomSticker } from '@/components/yoroi/v2/stickers';
 import Animated, { FadeIn } from 'react-native-reanimated';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Icon } from '@/components/yoroi/v2/espace/ui';

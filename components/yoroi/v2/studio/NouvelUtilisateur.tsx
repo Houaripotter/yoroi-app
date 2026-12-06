@@ -9,7 +9,7 @@
  */
 import { useCallback } from 'react';
 import { useRouter } from 'expo-router';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { usePremium } from '@/context/PremiumContext';
 import { isDemoDataActive } from '@/lib/demoDataService';

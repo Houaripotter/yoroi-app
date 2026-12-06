@@ -12,7 +12,7 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FullWindowOverlay } from 'react-native-screens';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { usePremium } from '@/context/PremiumContext';

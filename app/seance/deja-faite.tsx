@@ -9,7 +9,7 @@ import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { fontStyle } from '@/components/yoroi/fonts';
 import { Ink } from '@/components/yoroi/v2/Ink';

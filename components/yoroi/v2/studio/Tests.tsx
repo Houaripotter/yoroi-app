@@ -8,7 +8,7 @@ import { Image, Linking, Platform, Vibration, View, useWindowDimensions } from '
 import * as Notifications from 'expo-notifications';
 import * as StoreReview from 'expo-store-review';
 import * as ImagePicker from 'expo-image-picker';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import { useRouter } from 'expo-router';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';

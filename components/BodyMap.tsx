@@ -12,7 +12,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import { setStringAsync } from 'expo-clipboard';
-import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import {
   Eye,
   EyeOff,

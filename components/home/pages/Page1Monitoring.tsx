@@ -6,7 +6,7 @@ import React, { useState, useEffect, useRef, useMemo, memo, useCallback } from '
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, useWindowDimensions, Animated, FlatList, Easing, DeviceEventEmitter, RefreshControl } from 'react-native';
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useTheme } from '@/lib/ThemeContext';
 import { formatHoursHM } from '@/lib/formatDuration';
 import { format, parseISO } from 'date-fns';
@@ -25,7 +25,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { getUserSettings } from '@/lib/storage';
 // getTrainings import supprime - calories et données santé viennent d'Apple Health
 import Svg, { Path, Circle as SvgCircle, Rect as SvgRect, Defs, ClipPath, G, Image as SvgImage, LinearGradient as SvgLinearGradient, Stop, Ellipse, Line, Text as SvgText } from 'react-native-svg';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { HomeHeroSection } from '@/components/home/HomeHeroSection';
 import { FramedProfilePhoto } from '@/components/FramedProfilePhoto';
 import { logger } from '@/lib/security/logger';

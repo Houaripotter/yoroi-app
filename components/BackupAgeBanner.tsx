@@ -10,7 +10,7 @@ import { AlertTriangle, Shield, ChevronRight } from 'lucide-react-native';
 import { useTheme } from '@/lib/ThemeContext';
 import { router } from 'expo-router';
 import { getLastAutoBackupDate, runAutoBackupIfDue } from '@/lib/autoBackupService';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import logger from '@/lib/security/logger';
 

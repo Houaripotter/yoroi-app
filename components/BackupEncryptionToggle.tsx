@@ -16,7 +16,7 @@ import {
   getStoredEncryptionPassword,
   clearStoredEncryptionPassword,
 } from '@/lib/backupEncryption';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import logger from '@/lib/security/logger';
 import { usePasswordPrompt } from './PasswordPromptModal';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';

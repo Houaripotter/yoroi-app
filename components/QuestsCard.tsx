@@ -24,7 +24,7 @@ import {
   QuestProgress,
   QuestId,
 } from '@/lib/quests';
-import { notificationAsync, NotificationFeedbackType , impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType , impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import logger from '@/lib/security/logger';
 import {
   Target,

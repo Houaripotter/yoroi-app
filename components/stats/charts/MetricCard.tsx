@@ -7,7 +7,7 @@ import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Platform, LayoutChangeEvent } from 'react-native';
 import { useTheme } from '@/lib/ThemeContext';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react-native';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { SparklineChart } from './SparklineChart';
 
 interface MetricCardProps {

@@ -14,7 +14,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { BlurView } from 'expo-blur';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { Sparkles, Star, Gift } from 'lucide-react-native';
 import { useTheme } from '@/lib/ThemeContext';
 

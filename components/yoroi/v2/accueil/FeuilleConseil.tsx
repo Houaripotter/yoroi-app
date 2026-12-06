@@ -14,7 +14,7 @@ import { PanResponder, Pressable, View, useWindowDimensions } from 'react-native
 import Reanimated, { Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import type { Conseil, ConseilPicto } from '@/lib/v2/accueil/conseil';
 import { morceauxConseil } from '@/lib/v2/accueil/conseil';

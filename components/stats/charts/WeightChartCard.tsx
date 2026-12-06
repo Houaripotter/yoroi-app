@@ -10,7 +10,7 @@ import {
   View, Text, StyleSheet, TouchableOpacity,
   LayoutChangeEvent, ScrollView, Platform,
 } from 'react-native';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useTheme } from '@/lib/ThemeContext';
 import Svg, {
   Path, Circle as SvgCircle, Line, Text as SvgText,

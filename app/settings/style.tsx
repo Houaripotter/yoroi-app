@@ -17,7 +17,7 @@
 import React, { useCallback, useState } from 'react';
 import { Image, Pressable, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { EspaceScreen, GUTTER, Icon } from '@/components/yoroi/v2/espace/ui';

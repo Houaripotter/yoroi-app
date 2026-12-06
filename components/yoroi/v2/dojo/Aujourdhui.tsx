@@ -9,7 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Pressable, View } from 'react-native';
 import { PisteInterrupteur } from '@/components/yoroi/Interrupteur';
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Pastille } from '@/components/yoroi/v2/dojo/Kozane';

@@ -4,7 +4,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { Droplets, Minus, Settings, Trophy } from 'lucide-react-native';
 import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 
 import { getGridColumns } from '@/constants/responsive';
 import logger from '@/lib/security/logger';

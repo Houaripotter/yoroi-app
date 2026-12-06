@@ -8,7 +8,7 @@ import { Ornement } from '@/components/yoroi/v2/ornements/Ornement';
 import { DeviceEventEmitter, RefreshControl, ScrollView, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { RoundButton } from '@/components/yoroi/v2/accueil/kit';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { SanteIcon } from '@/components/yoroi/v2/sante/SanteIcon';

@@ -17,7 +17,7 @@ import {
   KeyboardAvoidingView,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { X, Search, Check, Plus, Star, Trash2, Save } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';

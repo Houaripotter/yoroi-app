@@ -11,7 +11,7 @@ import { format, parseISO } from 'date-fns';
 import { DATE_FNS_LOCALE as fr } from '@/lib/i18n/dateLocale';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { ChevronRight } from 'lucide-react-native';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useTheme } from '@/lib/ThemeContext';
 import { getSportIcon, getSportName, getSportColor } from '@/lib/sports';
 import type { Training } from '@/lib/database';

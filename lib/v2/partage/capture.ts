@@ -16,7 +16,7 @@ import {
   requestCameraPermissionsAsync,
 } from 'expo-image-picker';
 import type { UIImagePickerPreferredAssetRepresentationMode } from 'expo-image-picker';
-import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import logger from '@/lib/security/logger';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { signaturePartage } from '@/constants/partage';

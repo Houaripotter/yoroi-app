@@ -11,7 +11,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { listSafetyBackups } from '@/lib/safetyBackupService';
 import { importDataFromBackupObject } from '@/lib/exportService';
 import * as FileSystem from 'expo-file-system/legacy';
-import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { formatRelative } from '@/lib/utils/formatDate';
 import logger from '@/lib/security/logger';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';

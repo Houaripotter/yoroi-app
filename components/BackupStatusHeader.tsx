@@ -11,7 +11,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { getLastAutoBackupDate, runAutoBackupIfDue, isAutoBackupEnabled } from '@/lib/autoBackupService';
 import { getSavedCloudFolder, CloudFolder } from '@/lib/cloudFolderService';
 import { shareLatestBackup } from '@/lib/backupShareService';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 
 import { formatRelative } from '@/lib/utils/formatDate';
 import { traduire } from '@/lib/i18n/tr';

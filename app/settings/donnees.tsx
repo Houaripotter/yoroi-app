@@ -7,7 +7,7 @@ import { DeviceEventEmitter, Linking, Platform, TextInput, View } from 'react-na
 import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Button, Card, EspaceScreen, SectionTitle, ToggleRow } from '@/components/yoroi/v2/espace/ui';

@@ -7,7 +7,7 @@ import React, { useCallback, useState } from 'react';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { Pressable, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Card, EspaceScreen } from '@/components/yoroi/v2/espace/ui';

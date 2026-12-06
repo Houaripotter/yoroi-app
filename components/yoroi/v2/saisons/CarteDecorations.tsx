@@ -11,7 +11,7 @@ import { Pressable, View } from 'react-native';
 import { PisteInterrupteur } from '@/components/yoroi/Interrupteur';
 import { useSharedValue } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { CitrouilleInro } from '@/components/yoroi/v2/saisons/inro/halloween';

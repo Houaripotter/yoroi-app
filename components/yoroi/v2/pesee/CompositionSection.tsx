@@ -5,7 +5,7 @@
 import React from 'react';
 import { Platform, Pressable, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { fontStyle } from '@/components/yoroi/fonts';

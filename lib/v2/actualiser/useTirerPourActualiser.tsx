@@ -7,7 +7,7 @@
  */
 import React, { useCallback, useRef, useState } from 'react';
 import { RefreshControl } from 'react-native';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import { actualiser } from './actualiser';
 import type { EtapesActualiser } from './actualiser';
 import { montrerToast } from './toast';

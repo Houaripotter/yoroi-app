@@ -7,7 +7,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient as SvgGradient, Path, Rect, Stop } from 'react-native-svg';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme, libelleMode } from '@/components/yoroi/YoroiThemeProvider';
 import type { YoroiMode } from '@/components/yoroi/tokens';
 import { Press, RondRelief } from './kit';

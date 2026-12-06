@@ -27,7 +27,7 @@ import { BlurView } from 'expo-blur';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
-import { selectionAsync, impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { selectionAsync, impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useYoroiTheme } from '../YoroiThemeProvider';
 import { Ink } from './Ink';

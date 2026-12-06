@@ -19,7 +19,7 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
-import { impactAsync, ImpactFeedbackStyle, selectionAsync } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { fontStyle } from '@/components/yoroi/fonts';

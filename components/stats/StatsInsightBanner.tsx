@@ -7,7 +7,7 @@
 import React from 'react';
 import { View, StyleSheet, Pressable, Platform } from 'react-native';
 import { router } from 'expo-router';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import Svg, { Path } from 'react-native-svg';
 import type { Insight } from '@/lib/statsInsights';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';

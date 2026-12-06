@@ -8,7 +8,7 @@ import type { ImageSourcePropType, StyleProp, ViewStyle } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
-import { impactAsync, ImpactFeedbackStyle, selectionAsync } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '../../YoroiThemeProvider';
 import { Ink } from '../Ink';
 import { EnTete, RetourCompact } from '@/components/yoroi/v2/entete/EnTete';

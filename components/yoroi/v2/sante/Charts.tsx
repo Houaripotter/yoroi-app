@@ -7,7 +7,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { PanResponder, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { fontFamilies } from '@/components/yoroi/fonts';
 import type { DayPoint } from '@/lib/v2/sante/stats';

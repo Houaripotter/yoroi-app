@@ -9,7 +9,7 @@ import React, { createContext, useContext, useState } from 'react';
 import { Image, Pressable, ScrollView, TextInput, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { ENTREE } from '@/components/yoroi/v2/accueil/kit';

@@ -12,7 +12,7 @@ import { Image, Pressable, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path, Rect } from 'react-native-svg';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { Ink } from '../Ink';
 import { useYoroiTheme } from '../../YoroiThemeProvider';
 import { useIllustrations } from '../stickers';

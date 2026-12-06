@@ -19,7 +19,7 @@ import {
 } from 'react-native';
 import { useCustomPopup } from '@/components/CustomPopup';
 import { launchImageLibraryAsync, launchCameraAsync, requestMediaLibraryPermissionsAsync, requestCameraPermissionsAsync } from 'expo-image-picker';
-import { notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import {
   X,
   Check,

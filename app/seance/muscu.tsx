@@ -17,7 +17,7 @@ import { Modal, AppState, Image, Pressable, ScrollView, TextInput, Vibration, Vi
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { fontStyle } from '@/components/yoroi/fonts';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -587,7 +587,6 @@ export default function SeanceMuscu() {
     setFocusPref(v);
     AsyncStorage.setItem('yoroi.seance.focus', v ? '1' : '0').catch(() => {});
   };
-  const vueFocus = focusPref && !!draft && !draft.form && !!current && !current.cardio && activeIndex >= 0;
   const [echOuvert, setEchOuvert] = useState(false);
   const { height: hauteurEcran } = useWindowDimensions();
   const hVideo = Math.round(Math.min(270, Math.max(170, hauteurEcran * 0.25)));
@@ -599,6 +598,8 @@ export default function SeanceMuscu() {
   }, [draft, musclesSeance]);
   const lb = unite === 'lb';
   const activeIndex = current ? current.sets.findIndex((s) => !s.done) : -1;
+  // 6 décembre 2026 : calculé après activeIndex (sinon l'écran plante au chargement)
+  const vueFocus = focusPref && !!draft && !draft.form && !!current && !current.cardio && activeIndex >= 0;
   // 31 octobre 2026 : l'exercice en cours est il dans le bloc abdos (bouton « Ajouter un exercice » en superset)
   const abdosEnCours = useMemo(() => (current ? musclePour(current.name, { muscle: current.muscle, perso: machinesEnMemoire() }) === 'ABDOS' : false), [current?.name, current?.muscle]); // eslint-disable-line react-hooks/exhaustive-deps
 

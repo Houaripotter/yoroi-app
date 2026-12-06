@@ -11,7 +11,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { DeviceEventEmitter, Image, Pressable, View } from 'react-native';
-import { notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { P } from '@/components/yoroi/livePalette';
 import { Ink } from '@/components/yoroi/v2/Ink';

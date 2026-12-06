@@ -8,7 +8,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Image, Modal, Pressable, View, useWindowDimensions } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
 import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { illustration } from '@/components/yoroi/v2/stickers';

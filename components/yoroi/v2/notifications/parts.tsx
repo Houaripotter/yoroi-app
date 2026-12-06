@@ -8,7 +8,7 @@ import { Platform, Pressable, View } from 'react-native';
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Animated, { FadeIn } from 'react-native-reanimated';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import Svg, { Path } from 'react-native-svg';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';

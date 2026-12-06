@@ -8,7 +8,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, LayoutAnimation, Platform, UIManager } from 'react-native';
 import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react-native';
 import { useTheme } from '@/lib/ThemeContext';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { traduire } from '@/lib/i18n/tr';
 import { IconeOuSticker } from '@/components/yoroi/v2/ui/StickerIcone';
 

@@ -11,7 +11,7 @@ import { View, Text, StyleSheet, Platform, ActivityIndicator, Modal, Pressable, 
 import ViewShot from 'react-native-view-shot';
 import * as Sharing from 'expo-sharing';
 import Svg, { Path, Rect, Circle } from 'react-native-svg';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { logger } from '@/lib/security/logger';
 import { format } from 'date-fns';
 import { DATE_FNS_LOCALE as fr } from '@/lib/i18n/dateLocale';

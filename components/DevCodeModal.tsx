@@ -12,7 +12,7 @@ import {
 import { useTheme } from '@/lib/ThemeContext';
 import { useDevMode } from '@/lib/DevModeContext';
 import { X, Unlock, Lock } from 'lucide-react-native';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 
 const DevCodeModal: React.FC = () => {
   const { colors } = useTheme();

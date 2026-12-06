@@ -22,7 +22,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, Image, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Card, EspaceHeader, Icon } from '@/components/yoroi/v2/espace/ui';
@@ -61,6 +61,7 @@ import { usePremium } from '@/context/PremiumContext';
 import { isDemoDataActive } from '@/lib/demoDataService';
 import { ecrireBilanAuto, lireBilanAuto } from '@/lib/v2/bilan/reglage';
 import { ecrireSonsActifs, lireSonsActifs } from '@/lib/v2/sons/reglage';
+import { changerVibrations, chargerVibrations } from '@/lib/v2/vibrations';
 import { niveauSuivant, useNiveauCoach } from '@/lib/v2/coachVocal/reglages';
 import { detailNiveauCoach, libelleNiveauCoach, remarqueCoach } from '@/components/yoroi/v2/seance/CoachVocal';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
@@ -113,11 +114,14 @@ export default function Reglages() {
   const [bilanAuto, setBilanAuto] = useState(true);
   // 27 octobre 2026 : couper tous les sons de l'app (badges, rangs, records, chronos), les vibrations restent
   const [sonsOn, setSonsOn] = useState(true);
+  // 6 décembre 2026 : couper toutes les vibrations d'un coup (lib/v2/vibrations.ts)
+  const [vibrationsOn, setVibrationsOn] = useState(true);
   // 28 octobre 2026 : coach vocal de la seance en direct (lib/v2/coachVocal), chaque appui passe au niveau suivant
   const [coachVocal, setCoachVocal] = useNiveauCoach();
   useEffect(() => {
     lireBilanAuto().then(setBilanAuto).catch(() => {});
     lireSonsActifs().then(setSonsOn).catch(() => {});
+    chargerVibrations().then(setVibrationsOn).catch(() => {});
   }, []);
 
   const loadValues = useCallback(async () => {
@@ -297,6 +301,7 @@ export default function Reglages() {
           <ValueRow tint={TUILE.ardoise} icon="save" sticker="donnees" label={traduire("Données et sauvegardes")} sub={backupSub} valueColor={backupLate ? c.accent : undefined} onPress={() => go('/settings/sauvegardes')} action={<MiniAction label={traduire("Sauvegarder")} onPress={backupNow} busy={backingUp} />} />
           <ValueRow tint={TUILE.bleu} icon="globe" sticker="langue" label={traduire('Langue')} value={langueEnCours()} onPress={() => setLangueOpen(true)} />
           <ValueRow tint={TUILE.or} icon="bell" sticker="gong" label={traduire("Sons de l’app")} sub={traduire("Badges, rangs, records et chronos")} value={sonsOn ? traduire('Activés') : traduire('Coupés')} valueColor={sonsOn ? c.successText : undefined} onPress={() => { const n = !sonsOn; setSonsOn(n); ecrireSonsActifs(n).catch(() => {}); }} />
+          <ValueRow tint={TUILE.or} icon="bell" sticker="telephone" label={traduire('Vibrations')} sub={traduire('Le petit retour dans la main à chaque appui')} value={vibrationsOn ? traduire('Activées') : traduire('Coupées')} valueColor={vibrationsOn ? c.successText : undefined} onPress={() => { const n = !vibrationsOn; setVibrationsOn(n); changerVibrations(n).catch(() => {}); }} />
           <ValueRow tint={TUILE.indigo} icon="dumbbell" sticker="coach" label={traduire("Coach vocal")} sub={remarqueCoach() ?? detailNiveauCoach(coachVocal)} value={libelleNiveauCoach(coachVocal)} valueColor={coachVocal !== 'off' ? c.successText : undefined} onPress={() => setCoachVocal(niveauSuivant(coachVocal))} />
         </Card>
 

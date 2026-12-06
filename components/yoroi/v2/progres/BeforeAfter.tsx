@@ -12,7 +12,7 @@ import type { LayoutChangeEvent } from 'react-native';
 import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Svg, { Path } from 'react-native-svg';
-import { impactAsync, ImpactFeedbackStyle, selectionAsync } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '../../YoroiThemeProvider';
 import { Ink } from '../Ink';
 import { P } from '@/components/yoroi/livePalette';

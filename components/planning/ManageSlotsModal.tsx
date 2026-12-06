@@ -21,7 +21,7 @@ import { SlotValidationSheet } from './SlotValidationSheet';
 import { getSportName } from '@/lib/sports';
 import { isSportImpactedByInjury } from '@/lib/slotInjuryService';
 import { useEffect } from 'react';
-import { selectionAsync, notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { selectionAsync, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 
 const DAY_LABELS = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
 const DAY_FULL = ['LUNDI', 'MARDI', 'MERCREDI', 'JEUDI', 'VENDREDI', 'SAMEDI', 'DIMANCHE'];

@@ -23,7 +23,7 @@ import Animated, { FadeIn, FadeOut, useAnimatedRef } from 'react-native-reanimat
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { TourAnchor, registerTourScroller } from '@/components/yoroi/v2/tour/TourAnchor';
@@ -90,7 +90,7 @@ import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 import { versUnitePoids } from '@/lib/v2/unitePoids';
 import { grammes, phraseCardio, phraseCorps, phraseForce, phrasePhotos, phraseSante, phraseSemaine, victoireDuJour } from '@/lib/v2/progres/phrasesProgres';
 import type { FaitsProgres, Phrase, SensObjectif } from '@/lib/v2/progres/phrasesProgres';
-import { traduire } from '@/lib/i18n/tr';
+import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
 import { Bento, Colonne, LargeurPage, Rangee, type CaseBento } from '@/components/yoroi/v2/PageLarge';
@@ -359,7 +359,7 @@ export default function Progres() {
     return [
       { cle: 'records', label: traduire('Records'), valeur: String(nbRecords), sous: faits.record ? traduire('dernier : {0}', quandRelatif(faits.record.date, today)) : traduire('à battre'), couleurSous: teinte('creme').encre, onPress: () => router.push('/records' as any) },
       { cle: 'suivis', label: traduire('Exercices'), valeur: String(nbLifts), sous: traduire('suivis'), couleurSous: teinte('bleu').encre, onPress: () => router.push('/force-detail' as any) },
-      { cle: 'semaine', label: traduire('Cette semaine'), valeur: String(faits.seancesSemaine), sous: traduirePluriel(faits.seancesSemaine, faits.seancesSemaine > 1, 'séance', 'séances'), couleurSous: teinte('menthe').encre },
+      { cle: 'semaine', label: traduire('Cette semaine'), valeur: String(faits.seancesSemaine ?? 0), sous: traduirePluriel(faits.seancesSemaine ?? 0, (faits.seancesSemaine ?? 0) > 1, 'séance', 'séances'), couleurSous: teinte('menthe').encre },
     ];
   }, [trainings, faits.record, faits.seancesSemaine, today, router]);
   const casesCardio: CaseChiffre[] = useMemo(() => {

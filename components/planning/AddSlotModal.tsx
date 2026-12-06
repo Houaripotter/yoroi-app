@@ -24,7 +24,7 @@ import {
   Club,
 } from '@/lib/database';
 import { SPORTS, SPORTS_BY_CATEGORY, CATEGORY_LABELS, getSportIcon } from '@/lib/sports';
-import { notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 
 const DAY_LABELS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];

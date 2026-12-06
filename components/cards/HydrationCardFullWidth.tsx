@@ -8,7 +8,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { useI18n } from '@/lib/I18nContext';
 import { Droplets, Plus, Minus, Settings, Check } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { router } from 'expo-router';
 import Svg, { Path, Defs, ClipPath, LinearGradient as SvgGradient, Stop, Circle } from 'react-native-svg';
 

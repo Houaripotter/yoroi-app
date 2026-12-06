@@ -15,7 +15,7 @@ import {
   WeeklyChallenge as WeeklyChallengeType,
   Challenge,
 } from '@/lib/challenges';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { Check } from 'lucide-react-native';
 import logger from '@/lib/security/logger';
 

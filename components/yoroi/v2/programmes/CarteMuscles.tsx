@@ -18,7 +18,7 @@ import { Image, Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import type { GestureResponderEvent, ImageSourcePropType } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useYoroiTheme } from '@/components/yoroi';
 import { usePastel } from '@/components/yoroi/v2/programmes/Habillage';

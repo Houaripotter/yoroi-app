@@ -16,7 +16,7 @@ import { cancelSlot, Injury } from '@/lib/database';
 import { getSportIcon, getSportColor, getSportName } from '@/lib/sports';
 import { WeeklySlotWithStatus } from '@/hooks/useWeeklySlots';
 import { isSportImpactedByInjury } from '@/lib/slotInjuryService';
-import { notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 
 interface SlotValidationSheetProps {
   visible: boolean;

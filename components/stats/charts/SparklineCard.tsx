@@ -8,7 +8,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Platform, Dimensions } from '
 import { useTheme } from '@/lib/ThemeContext';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react-native';
 import { ModernLineChart } from './ModernLineChart';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_PADDING_H = 16;

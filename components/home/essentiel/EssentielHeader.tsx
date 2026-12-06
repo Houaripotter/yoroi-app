@@ -12,7 +12,7 @@ import { Profile, calculateStreak, getWeights, getTrainings } from '@/lib/databa
 import { getCurrentRank } from '@/lib/ranks';
 import { getLevel } from '@/lib/gamification';
 import { LinearGradient } from 'expo-linear-gradient';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { logger } from '@/lib/security/logger';
 
 // Clés des citations motivantes (pour i18n)

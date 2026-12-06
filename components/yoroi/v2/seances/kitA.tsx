@@ -8,7 +8,7 @@ import { Image, Pressable, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 // 3 novembre 2026 : le theme lu a sa source et le petit retour haptique ici, pour que les briques servent aussi
 // hors de l'onglet (Mes cartes, studio des cartes, import des pesees) sans tirer tout le kit de l'onglet
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';

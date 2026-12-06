@@ -7,7 +7,7 @@
  */
 import React, { useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, TextInput, View } from 'react-native';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { launchImageLibraryAsync, requestMediaLibraryPermissionsAsync } from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { useYoroiTheme } from '@/components/yoroi';

@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useScreenshotMode } from '@/lib/ScreenshotModeContext';
 import { StudioGate } from '@/components/yoroi/v2/studio/StudioLock';
 import { Ink } from '@/components/yoroi/v2/Ink';

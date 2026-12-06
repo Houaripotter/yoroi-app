@@ -11,7 +11,7 @@ import { DeviceEventEmitter, KeyboardAvoidingView, Platform, Pressable, ScrollVi
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BlurView } from 'expo-blur';
-import { notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { DetailHeader, GLASS, GUTTER, IconButton, StampButton } from '@/components/yoroi/v2/progres/ui';

@@ -10,7 +10,7 @@ import React from 'react';
 import { Image, Pressable, View } from 'react-native';
 import type { GestureResponderEvent } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import type { ZoneId } from '@/lib/v2/programmes/zones';

@@ -8,7 +8,7 @@ import { DeviceEventEmitter, Pressable, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
 import { ENTREE } from '@/components/yoroi/v2/accueil/kit';
-import { selectionAsync, impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { selectionAsync, impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { EspaceScreen, Icon } from '@/components/yoroi/v2/espace/ui';

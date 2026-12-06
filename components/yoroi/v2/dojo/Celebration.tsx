@@ -11,7 +11,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Image, Modal, ScrollView, View } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { XP_VALUES, danAffiche } from '@/lib/v2/armure';
 import { Ink } from '@/components/yoroi/v2/Ink';

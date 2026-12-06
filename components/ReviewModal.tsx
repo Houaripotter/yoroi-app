@@ -18,7 +18,7 @@ import {
 import { BlurView } from 'expo-blur';
 import { useTheme } from '@/lib/ThemeContext';
 import { useI18n } from '@/lib/I18nContext';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { requestReview } from 'expo-store-review';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Star, Check, Clock } from 'lucide-react-native';

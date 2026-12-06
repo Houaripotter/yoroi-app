@@ -8,7 +8,7 @@
 import React from 'react';
 import { Image, Pressable, View } from 'react-native';
 import type { ImageSourcePropType } from 'react-native';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { CheckIcon, DOJO, LockIcon } from '@/components/yoroi/v2/dojo/parts';

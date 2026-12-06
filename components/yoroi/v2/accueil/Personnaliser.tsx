@@ -19,7 +19,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { Gesture, GestureDetector, GestureHandlerRootView, ScrollView } from 'react-native-gesture-handler';
 import Animated, { SlideInDown, interpolateColor, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { BLOCS_ACCUEIL, DISPOSITION_DEFAUT, useDisposition } from '@/lib/v2/accueil/disposition';
 import type { BlocAccueil } from '@/lib/v2/accueil/disposition';

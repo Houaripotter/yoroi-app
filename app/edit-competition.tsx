@@ -5,7 +5,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, DeviceEventEmitter, Keyboard, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { BigButton, P } from '@/components/yoroi/v2/accueil/kit';
 import { DetailScreen, EmptyState } from '@/components/yoroi/v2/ornements/screens';
 import { beltsFor, CompetitionForm, selectedCategory } from '@/components/yoroi/v2/competition/CompetitionForm';

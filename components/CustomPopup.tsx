@@ -6,7 +6,7 @@
 import React, { memo } from 'react';
 import { View, StyleSheet, Modal, Pressable, useWindowDimensions, Platform } from 'react-native';
 import { BlurView } from 'expo-blur';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { Ink } from '@/components/yoroi/v2/Ink';

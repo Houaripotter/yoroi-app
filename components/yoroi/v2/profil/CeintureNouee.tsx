@@ -7,7 +7,7 @@
 import React, { useId } from 'react';
 import { Pressable, View } from 'react-native';
 import Svg, { Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { TEINTES, type CeintureId } from '@/lib/v2/profil/gammes';
 import { traduire } from '@/lib/i18n/tr';
 

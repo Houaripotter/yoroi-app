@@ -25,7 +25,7 @@ import { getDynamicTitle } from '@/lib/dynamicTitleService';
 import { useI18n } from '@/lib/I18nContext';
 import { useTheme } from '@/lib/ThemeContext';
 import { router } from 'expo-router';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 
 const LEVEL_MAP: Record<string, number> = {
   ashigaru: 1, bushi: 2, samurai: 3, ronin: 4, shogun: 5,

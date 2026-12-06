@@ -4,7 +4,7 @@
  */
 import React, { useMemo, useState } from 'react';
 import { Image, Pressable, TextInput, View, useWindowDimensions } from 'react-native';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Card, Check, EspaceScreen, GUTTER, Icon, SectionTitle } from '@/components/yoroi/v2/espace/ui';

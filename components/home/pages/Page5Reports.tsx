@@ -7,7 +7,7 @@ import { View, Text, StyleSheet, Dimensions, ScrollView, TouchableOpacity, Share
 import { useTheme } from '@/lib/ThemeContext';
 import { StreakCalendar } from '@/components/StreakCalendar';
 import { FileText, Share2, TrendingUp, TrendingDown, Minus } from 'lucide-react-native';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_PADDING = 16;

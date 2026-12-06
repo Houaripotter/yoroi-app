@@ -8,7 +8,7 @@ import { View, ScrollView, StyleSheet, TouchableOpacity, Text, useWindowDimensio
 import PagerView from 'react-native-pager-view';
 import { useTheme } from '@/lib/ThemeContext';
 import { useI18n } from '@/lib/I18nContext';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { DashboardPage } from './pages/DashboardPage';
 import { CorpsTabPage } from './pages/CorpsTabPage';
 import { TrainingTabPage } from './pages/TrainingTabPage';

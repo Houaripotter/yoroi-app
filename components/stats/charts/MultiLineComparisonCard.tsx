@@ -12,7 +12,7 @@ import { ArrowLeftRight, TrendingUp, TrendingDown, Minus, Maximize2, X } from 'l
 import { format, parseISO } from 'date-fns';
 import { DATE_FNS_LOCALE as fr } from '@/lib/i18n/dateLocale';
 import { useI18n } from '@/lib/I18nContext';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 
 interface LineSeries {
   label: string;

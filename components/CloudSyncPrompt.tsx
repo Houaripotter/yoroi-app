@@ -11,7 +11,7 @@ import { useTheme } from '@/lib/ThemeContext';
 import { acceptCloudSync, dismissCloudSync } from '@/lib/multiDeviceSyncService';
 import { computeBackupDiff, formatDiffMessage } from '@/lib/backupDiffService';
 import { readCloudBackupFile } from '@/lib/cloudFolderService';
-import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import logger from '@/lib/security/logger';
 
 import { formatRelative, formatSize } from '@/lib/utils/formatDate';

@@ -5,7 +5,7 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, DeviceEventEmitter, Image, View } from 'react-native';
 import { router } from 'expo-router';
-import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import { parseWorkoutFile, activityToTraining, ParsedActivity } from '@/lib/workoutImporter';

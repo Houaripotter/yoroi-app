@@ -18,7 +18,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import Svg, { Path } from 'react-native-svg';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { fontStyle } from '@/components/yoroi/fonts';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { format, parseISO } from 'date-fns';
 import { DATE_FNS_LOCALE as fr } from '@/lib/i18n/dateLocale';
 import { usePremium } from '@/context/PremiumContext';

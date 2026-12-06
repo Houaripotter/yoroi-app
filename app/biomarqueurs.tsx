@@ -7,7 +7,7 @@
  */
 import React, { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Aide, Carte, ChampNombre, EcranCorps, Lien, MiniCourbe, nb, Puce, TitreCarte } from '@/components/yoroi/v2/corps/kit';

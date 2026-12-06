@@ -78,7 +78,7 @@ import { useParallaxe } from './parallaxe';
 import { TourAnchor } from '@/components/yoroi/v2/tour/TourAnchor';
 import { BoutonSon, SonDeScene, VideoScene, useEcranVisible, useVideoDeScene } from './SceneAnimee';
 import { BusteRond } from '@/components/yoroi/v2/espace/BusteRond';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { ROUTES_PERSONNALISER } from '@/lib/v2/personnaliser/acces';
 import { traduire } from '@/lib/i18n/tr';
 import { useLargeurEcran } from '@/lib/v2/nav/useGrandEcran';

@@ -9,7 +9,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { X, ZoomIn, ZoomOut } from 'lucide-react-native';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useTheme } from '@/lib/ThemeContext';
 import AvatarDisplay from '@/components/AvatarDisplay';
 

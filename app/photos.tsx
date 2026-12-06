@@ -20,7 +20,7 @@ import { getAssetInfoAsync, getPermissionsAsync as getLibraryPermissionsAsync } 
 import { DatePickerSheet } from '@/components/yoroi/v2/DateChips';
 import { cameraDay, photoDay } from '@/lib/v2/photos/datePhoto';
 import type { PhotoDay } from '@/lib/v2/photos/datePhoto';
-import { notificationAsync, NotificationFeedbackType, selectionAsync } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { DetailHeader, GhostButton, GLASS, GUTTER, IconButton, Pills, PrimaryButton, StatStrip, tapLight } from '@/components/yoroi/v2/progres/ui';

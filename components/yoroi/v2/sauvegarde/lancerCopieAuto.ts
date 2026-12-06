@@ -5,7 +5,7 @@
  * 3. La premiere copie part tout de suite, et une fenetre dit si c'est bon.
  * Sans module natif (web, Expo Go) : la copie a la main (feuille de partage), comme avant.
  */
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { activerCopieAuto, nomDuCloud } from '@/lib/v2/sauvegarde/copieAuto';
 import { sauvegarderMaintenant } from '@/lib/v2/sauvegarde/rappel';

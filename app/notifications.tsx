@@ -9,7 +9,7 @@ import { Glyph } from '@/components/yoroi/v2/ornements/Glyph';
 import { DeviceEventEmitter, Linking, Pressable, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
-import { impactAsync, ImpactFeedbackStyle, selectionAsync } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, selectionAsync } from '@/lib/v2/vibrations';
 import Animated from 'react-native-reanimated';
 import { ENTREE } from '@/components/yoroi/v2/accueil/kit';
 import { useYoroiTheme } from '@/components/yoroi';

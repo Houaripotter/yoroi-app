@@ -9,7 +9,7 @@ import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { DeviceEventEmitter, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { addWeeklyPlanItem, cancelSlot, deleteWeeklyPlanItem, getClubs, getSlotAttendanceRate, getSlotOccurrences, getWeeklyPlan, updateWeeklyPlanItem } from '@/lib/database';

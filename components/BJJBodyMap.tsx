@@ -3,7 +3,7 @@
 // ============================================
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Star, Check, X, Search } from 'lucide-react-native';
 import { useTheme } from '@/lib/ThemeContext';

@@ -8,7 +8,7 @@ import {
   Animated,
 } from 'react-native';
 import { X, Check, AlertTriangle, Flame, Zap, Target } from 'lucide-react-native';
-import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useTheme } from '@/lib/ThemeContext';
 import { calculateSessionLoad } from '@/lib/trainingLoadService';
 

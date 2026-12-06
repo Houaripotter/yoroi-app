@@ -24,7 +24,7 @@ import { Image, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDime
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import Constants from 'expo-constants';
 import Animated, { Easing, FadeOut, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, Path, RadialGradient, Stop, Circle } from 'react-native-svg';

@@ -8,7 +8,7 @@ import { ActivityIndicator, DeviceEventEmitter, Image, ImageBackground, View } f
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import * as WebBrowser from 'expo-web-browser';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { BigButton, Card, Enter, Glass, Icon, P, Pill, Press, SectionTitle } from '@/components/yoroi/v2/accueil/kit';
 import { DetailScreen, EmptyState, Hanko } from '@/components/yoroi/v2/ornements/screens';

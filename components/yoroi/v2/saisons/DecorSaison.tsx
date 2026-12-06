@@ -39,7 +39,7 @@ import { Image, Pressable, View } from 'react-native';
 import Animated, { Easing, Extrapolation, interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useFrameCallback, useSharedValue, withTiming } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { Flocons } from '@/components/yoroi/v2/scenes/effets';
 import type { EffetFlocons } from '@/lib/v2/scenes/animations';
 import { useEcranVisible, useReduireAnimations } from '@/components/yoroi/v2/accueil/SceneAnimee';

@@ -16,7 +16,7 @@ import { ActivityIndicator, Image, Pressable, TextInput, View } from 'react-nati
 import { PisteInterrupteur } from '@/components/yoroi/Interrupteur';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { useRouter } from 'expo-router';
-import { selectionAsync } from 'expo-haptics';
+import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { fontStyle } from '@/components/yoroi/fonts';
 import { Ink } from '@/components/yoroi/v2/Ink';

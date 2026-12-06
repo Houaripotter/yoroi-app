@@ -12,7 +12,7 @@ import { StyleSheet, View, Image, Pressable, StatusBar, useWindowDimensions } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated from 'react-native-reanimated';
 import { ENTREE } from '@/components/yoroi/v2/accueil/kit';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import Svg, { Path } from 'react-native-svg';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { Ink } from '@/components/yoroi/v2/Ink';

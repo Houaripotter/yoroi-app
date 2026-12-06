@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated, Platform } from 'react-native';
 import { Target, Trophy, ChevronRight } from 'lucide-react-native';
 import { router } from 'expo-router';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { getCompetitions, Competition } from '@/lib/database';
 import { differenceInDays, parseISO } from 'date-fns';
 import logger from '@/lib/security/logger';

@@ -9,7 +9,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, Platform, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Card, Row } from '@/components/yoroi/v2/espace/ui';

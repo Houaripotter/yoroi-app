@@ -11,7 +11,7 @@
 import React, { useEffect, useRef } from 'react';
 import { AppState, Image, Pressable, Vibration, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { playClapSound, playWizzSound } from '@/lib/soundManager';
 import { decisionFinRepos } from '@/lib/v2/seances/finRepos';

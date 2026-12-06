@@ -22,7 +22,7 @@ import { useI18n } from '@/lib/I18nContext';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
-import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from 'expo-haptics';
+import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { requestReview, isAvailableAsync } from 'expo-store-review';
 import { router } from 'expo-router';
 import { traduire } from '@/lib/i18n/tr';

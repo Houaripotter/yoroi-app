@@ -21,7 +21,7 @@ import { Ornement } from '@/components/yoroi/v2/ornements/Ornement';
 import { AppState, BackHandler, Pressable, ScrollView, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Celebration } from '@/components/yoroi/v2/dojo/Celebration';

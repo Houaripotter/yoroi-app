@@ -10,7 +10,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, Platform } from 'react-native';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
+import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Card, EspaceScreen } from '@/components/yoroi/v2/espace/ui';
 import { MiniAction, ValueRow } from '@/components/yoroi/v2/espace/reglages/parts';

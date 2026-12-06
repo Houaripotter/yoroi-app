@@ -12,7 +12,7 @@ import { SceauEtoile } from './Ornements';
 import { Ornement } from '@/components/yoroi/v2/ornements/Ornement';
 import { ornementPour } from '@/components/yoroi/v2/ornements/images';
 import type { OrnementKey } from '@/components/yoroi/v2/ornements/images';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/v2/vibrations';
 import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { EnTete } from '@/components/yoroi/v2/entete/EnTete';

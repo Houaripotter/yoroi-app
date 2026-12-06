@@ -7,7 +7,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, StyleSheet, Pressable, Modal, ScrollView, Animated, Easing, useWindowDimensions } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { traduire } from '@/lib/i18n/tr';
