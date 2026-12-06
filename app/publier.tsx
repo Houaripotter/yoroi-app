@@ -5,7 +5,8 @@
  * Le résumé de séance ne contient aucune donnée de santé (ni fréquence cardiaque, ni calories, ni poids du corps).
  */
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Switch, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Image } from 'expo-image';
@@ -26,6 +27,8 @@ import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { LONGUEUR_TEXTE, preparerPhoto, publier, resumeDeSeance } from '@/lib/v2/social/fil';
 import type { ResumePublication } from '@/lib/v2/social/fil';
 
+const CLE_BROUILLON = 'yoroi.fil.brouillon';
+
 export default function PublierScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -40,6 +43,21 @@ export default function PublierScreen() {
   const [joindre, setJoindre] = useState(params.seance === '1');
   const [occupe, setOccupe] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
+
+  // 6 décembre 2026 (audit « casse ton app ») : le texte est gardé en brouillon. Sans réseau, ou si tu quittes,
+  // tu le retrouves en revenant ; il s'efface une fois publié.
+  const brouillonLu = useRef(false);
+  useEffect(() => {
+    AsyncStorage.getItem(CLE_BROUILLON)
+      .then((t) => { if (t && !brouillonLu.current) setTexte(t); })
+      .catch(() => undefined)
+      .finally(() => { brouillonLu.current = true; });
+  }, []);
+  useEffect(() => {
+    if (!brouillonLu.current) return;
+    const t = setTimeout(() => { (texte.trim() ? AsyncStorage.setItem(CLE_BROUILLON, texte) : AsyncStorage.removeItem(CLE_BROUILLON)).catch(() => undefined); }, 400);
+    return () => clearTimeout(t);
+  }, [texte]);
 
   // la dernière séance des 7 derniers jours, pour la joindre en résumé
   useEffect(() => {
@@ -69,6 +87,7 @@ export default function PublierScreen() {
     setErreur(null);
     try {
       await publier({ texte, resume: joindre ? resume : null, photoUri: photo });
+      await AsyncStorage.removeItem(CLE_BROUILLON).catch(() => undefined);
       router.back();
       return true;
     } catch (e) {

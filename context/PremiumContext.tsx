@@ -29,6 +29,7 @@ import type { EtatAbonnement } from '@/lib/v2/premium/finPremium';
 import { statutApresGarde } from '@/lib/v2/premium/gardeDegradation';
 import { idInstanceMesure, track } from '@/utils/telemetry';
 import { Platform } from 'react-native';
+import { messageEchecAchat } from '@/lib/v2/premium/erreurAchat';
 import {
   RC_API_KEY,
   PREMIUM_ENTITLEMENT_ID,
@@ -419,9 +420,10 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
           error: traduire('Le store a validé ton achat, mais Premium ne s’est pas encore activé. Touche Restaurer mes achats pour le récupérer. Si ça ne marche pas, écris à yoroiapp@hotmail.com.'),
         };
       } catch (e) {
-        const err = e as { userCancelled?: boolean; message?: string };
+        const err = e as { userCancelled?: boolean; message?: string; code?: string };
         if (err.userCancelled) return { success: false, cancelled: true };
-        return { success: false, error: traduire('L’achat n’a pas pu aboutir. Vérifie ta connexion, puis ton moyen de paiement dans les réglages de ton compte {0}.', Platform.OS === 'ios' ? 'Apple' : 'Google') };
+        // 6 décembre 2026 : un message par cas (paiement en attente, achats bloqués, déjà acheté…), lib/v2/premium/erreurAchat.ts
+        return { success: false, error: messageEchecAchat(err.code, Platform.OS === 'ios' ? 'Apple' : 'Google') };
       }
     },
     [isStoreReady, applyEntitlement]
