@@ -1,0 +1,16 @@
+// Module local YOROI (modules/yoroi-audio) : relie tout seul par l'autolinking d'Expo.
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.yoroiaudio'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.yoroiaudio"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}

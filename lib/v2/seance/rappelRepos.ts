@@ -12,6 +12,8 @@
 import { useEffect, useRef } from 'react';
 import { AppState, Platform } from 'react-native';
 import { contenuNotificationSur } from '@/lib/v2/notifications/contenuSur';
+import { ecouteursBranches } from '@/modules/yoroi-audio';
+import { arreterClocheEcouteurs, ID_CLOCHE_ECOUTEURS, programmerClocheEcouteurs } from './clocheEcouteurs';
 import { annulerAlarmeRepos, delaiRetraitPremierPlan, estIdAlarme, programmerAlarmeRepos, chargerSonnerieRepos, retirerAlarmeRepos, retirerToutesAlarmesRepos } from '@/lib/v2/seances/alarmeRepos';
 import { assurerReglageFinRepos, estFinSurMontre, noterFinSurMontre } from './sonneurRepos';
 
@@ -207,6 +209,11 @@ function depsApp(titre: () => string, corps: () => string = () => ''): DepsRappe
     planifier: async (secondes, finMs) => {
       // 7 novembre 2026 : ce repos sonne sur la montre, le telephone se tait (lib/v2/seance/sonneurRepos.ts)
       if (estFinSurMontre(typeof finMs === 'number' ? finMs : Date.now() + secondes * 1000)) return null;
+      // 6 décembre 2026 : écouteurs branchés, le wizz joue dans les écouteurs seulement (ni alarme, ni montre)
+      if (ecouteursBranches()) {
+        const id = await programmerClocheEcouteurs(typeof finMs === 'number' ? finMs : Date.now() + secondes * 1000);
+        if (id) return id;
+      }
       // 31 octobre 2026 : d'abord l'alarme du systeme (AlarmKit, iOS 26), qui sonne comme le minuteur d'Apple
       if (await finReposVoulue()) {
         const fin = typeof finMs === 'number' ? finMs : Date.now() + secondes * 1000;
@@ -221,6 +228,10 @@ function depsApp(titre: () => string, corps: () => string = () => ''): DepsRappe
       return Notif.scheduleNotificationAsync(requeteFinRepos({ titre: titre(), corps: corps(), secondes, sonnerie, son: sonnerie ? sonFinRepos() : 'default', os: Platform.OS, typeIntervalle: Notif.SchedulableTriggerInputTypes?.TIME_INTERVAL }));
     },
     annuler: async (id) => {
+      if (id === ID_CLOCHE_ECOUTEURS) {
+        arreterClocheEcouteurs();
+        return;
+      }
       if (estIdAlarme(id)) {
         await annulerAlarmeRepos(id);
         return;

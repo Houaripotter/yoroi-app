@@ -13,6 +13,7 @@
  * Logique pure et testee (__tests__/unit/sonneurRepos.test.ts).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ecouteursBranches } from '@/modules/yoroi-audio';
 
 export type ReglageFinRepos = 'montre' | 'iphone';
 
@@ -34,9 +35,13 @@ export function lireReglageFinRepos(v: unknown): ReglageFinRepos {
   return v === 'iphone' ? 'iphone' : 'montre';
 }
 
-/** Le reglage en memoire (Montre tant qu'il n'a pas ete lu) */
+/**
+ * Le reglage en memoire (Montre tant qu'il n'a pas ete lu).
+ * 6 decembre 2026 (Houari) : ecouteurs branches, la montre affiche le repos sans sonner, le wizz part dans les
+ * ecouteurs (lib/v2/seance/clocheEcouteurs.ts).
+ */
 export function reglageFinRepos(): ReglageFinRepos {
-  return reglage;
+  return ecouteursBranches() ? 'iphone' : reglage;
 }
 
 export async function chargerReglageFinRepos(): Promise<ReglageFinRepos> {
@@ -87,7 +92,7 @@ export function accuseValable(d: ReposDraft, fin: number, at: number): AccuseMon
 }
 
 /** La montre sonne la fin du repos en cours : le telephone se tait */
-export function montreSonne(d: ReposDraft | null | undefined, r: ReglageFinRepos = reglage): boolean {
+export function montreSonne(d: ReposDraft | null | undefined, r: ReglageFinRepos = reglageFinRepos()): boolean {
   if (!d || r === 'iphone' || d.restEndsAt == null || !d.reposSurMontre) return false;
   return Math.abs(d.reposSurMontre.fin - d.restEndsAt) <= TOLERANCE_FIN_MS;
 }
@@ -101,7 +106,7 @@ export function noterFinSurMontre(fin: number | null): void {
 
 /** Vrai si cette fin de repos sonne sur la montre : ni notification ni alarme sur le telephone */
 export function estFinSurMontre(fin: number | null | undefined): boolean {
-  if (reglage === 'iphone' || finSurMontre === null || typeof fin !== 'number') return false;
+  if (reglageFinRepos() === 'iphone' || finSurMontre === null || typeof fin !== 'number') return false;
   return Math.abs(fin - finSurMontre) <= TOLERANCE_FIN_MS;
 }
 

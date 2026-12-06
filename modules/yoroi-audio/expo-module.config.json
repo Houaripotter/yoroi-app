@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["YoroiAudioModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.yoroiaudio.YoroiAudioModule"]
+  }
+}
