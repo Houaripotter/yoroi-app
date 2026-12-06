@@ -22,6 +22,7 @@ import { ChoiceRow, Sheet } from '@/components/yoroi/v2/seance/Sheet';
 import { Stepper } from '@/components/yoroi/v2/seance/Stepper';
 import { getTrainings, getWeeklyPlanById } from '@/lib/database';
 import type { CombatRound, Training } from '@/lib/database';
+import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
 import { logger } from '@/lib/security/logger';
 import { playBeepSound, playBellSound, playClapSound, playGongSound, prepareSounds } from '@/lib/soundManager';
 import { CLAQUETTES_S, tapsClaquettes } from '@/lib/v2/carnet/claquettes';
@@ -247,10 +248,14 @@ export default function SeanceCombat() {
         setDraft(fresh());
       } catch (err) {
         logger.error('Ouverture de la seance de combat impossible', err);
+        setOuvertureRatee(true);
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // 6 décembre 2026 (audit « casse ton app ») : jamais d'écran blanc sans sortie
+  const [ouvertureRatee, setOuvertureRatee] = useState(false);
 
   // 26 octobre 2026 : le brouillon est ecrit tout de suite, et encore au passage en arriere plan (lib/v2/seance/useSauvegardeBrouillon.ts)
   useSauvegardeBrouillon(draft, finished);
@@ -486,7 +491,19 @@ export default function SeanceCombat() {
   };
 
   if (!draft) {
-    return <View style={{ flex: 1, backgroundColor: c.background }}><Stack.Screen options={{ gestureEnabled: false }} /></View>;
+    return (
+      <View style={{ flex: 1, backgroundColor: c.background, justifyContent: 'center', paddingHorizontal: 20 }}>
+        <Stack.Screen options={{ gestureEnabled: !!ouvertureRatee }} />
+        {ouvertureRatee ? (
+          <EtatVide
+            sticker="kabu_pardon"
+            titre={traduire('La séance n’a pas pu s’ouvrir')}
+            texte={traduire('Rien n’est perdu : tes séances enregistrées sont intactes. Reviens en arrière et relance la.')}
+            action={{ libelle: traduire('Revenir'), onPress: () => (router.canGoBack() ? router.back() : router.replace('/(tabs)' as never)) }}
+          />
+        ) : null}
+      </View>
+    );
   }
 
   const t = draft.timer;
