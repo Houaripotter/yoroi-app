@@ -1943,6 +1943,66 @@ export default function SeanceMuscu() {
                   </View>
                 </Reanimated.View>
 
+                {/* 7 décembre 2026 (Houari : « je n'ai plus accès au cran, c'était ce qui faisait la différence ») : dans l'écran
+                    focus aussi, le cran de la machine, la hauteur de poulie, le repos, l'objectif et ta note, en une carte compacte */}
+                {(() => {
+                  const type = machineDe(machinesEnMemoire(), sansPrise(current.name).base) ? 'ouvert' : typeReglage(current.name);
+                  const hauteur = libelleHauteurPoulie(current.name);
+                  const avant = cranAvant(cransAvant, current.name);
+                  const valeur = current.cran !== undefined ? current.cran : avant;
+                  const avecCran = type !== 'aucun' || valeur != null || reglageOuvert.includes(current.id);
+                  const avecRepos = minuteurOn !== false && !!current.repos;
+                  const cible = current.cible;
+                  const ligne = { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 10, minHeight: 44 };
+                  const sep = { height: 1, backgroundColor: c.divider };
+                  return (
+                    <View style={[carteBlanche(c.surface, c.divider), { paddingVertical: 6, paddingHorizontal: 14, gap: 4 }]}>
+                      {avecCran ? (
+                        <View style={ligne}>
+                          <StickerSinon nom="reglage_machine" taille={30} />
+                          <View style={{ flex: 1 }}>
+                            <Ink size={14} weight="extraBold">{traduire('Cran de la machine')}</Ink>
+                            {avant != null ? <Ink size={12} weight="extraBold" color={c.accentText}>{traduire('Dernière fois : cran {0}', avant)}</Ink> : hauteur ? <Ink size={12} weight="bold" color={c.accentText}>{traduire(hauteur)}</Ink> : null}
+                          </View>
+                          <Stepper value={valeur ?? 0} step={1} min={0} max={CRAN_MAX} unit={traduire('cran')} size={18} button={36} format={(v) => (v > 0 ? traduire('cran {0}', v) : traduire('Aucun'))} onChange={(v) => changerCran(current, v)} />
+                        </View>
+                      ) : (
+                        <Pressable onPress={() => setReglageOuvert((l) => [...l, current.id])} accessibilityRole="button" style={[ligne, { minHeight: 40 }]}>
+                          <StickerSinon nom="reglage_machine" taille={26} />
+                          <Ink size={13.5} weight="extraBold" color={c.textSecondary} style={{ flex: 1 }}>{hauteur ? traduire(hauteur) : traduire('Noter le réglage de la machine')}</Ink>
+                        </Pressable>
+                      )}
+                      {avecRepos ? (
+                        <>
+                          <View style={sep} />
+                          <View style={ligne}>
+                            <Icon name="clock" size={20} color={c.textSecondary} />
+                            <View style={{ flex: 1 }}>
+                              <Ink size={14} weight="extraBold">{traduire('Repos {0}', libelleDureeRepos(reposAffiche))}</Ink>
+                              {cible ? (
+                                <Ink size={12} weight="extraBold" color={c.accent}>
+                                  {cible.secondes ? traduire('Objectif : {0} à {1} secondes', cible.repsMin, cible.repsMax) : cible.repsMin === cible.repsMax ? traduire('Objectif : {0} répétitions', cible.repsMin) : traduire('Objectif : {0} à {1} répétitions', cible.repsMin, cible.repsMax)}
+                                </Ink>
+                              ) : null}
+                            </View>
+                            <Pressable onPress={() => changeRest(-15)} accessibilityLabel={traduire('Moins 15 secondes de repos')} style={({ pressed }) => ({ width: 38, height: 38, borderRadius: 19, backgroundColor: pressed ? c.border : c.fillSoft, alignItems: 'center', justifyContent: 'center' })}>
+                              <Icon name="minus" size={15} strokeWidth={2.8} />
+                            </Pressable>
+                            <Pressable onPress={() => changeRest(15)} accessibilityLabel={traduire('Plus 15 secondes de repos')} style={({ pressed }) => ({ width: 38, height: 38, borderRadius: 19, backgroundColor: pressed ? c.border : c.fillSoft, alignItems: 'center', justifyContent: 'center' })}>
+                              <Icon name="plus" size={15} strokeWidth={2.8} />
+                            </Pressable>
+                          </View>
+                        </>
+                      ) : null}
+                      <View style={sep} />
+                      <Pressable onPress={() => setNoteFor(current.id)} accessibilityRole="button" style={[ligne, { minHeight: 40 }]}>
+                        <Icon name="pencil" size={18} color={c.textSecondary} />
+                        <Ink size={13.5} weight={current.notes ? 'bold' : 'extraBold'} color={current.notes ? c.ink : c.textSecondary} numberOfLines={2} style={{ flex: 1 }}>{current.notes ? current.notes : traduire('Ajouter une note')}</Ink>
+                      </Pressable>
+                    </View>
+                  );
+                })()}
+
                 {/* 6 décembre 2026 (Houari : « un coach toujours là ») : la phrase du moment, qui change à chaque série */}
                 <CoachDirect draft={draft} femme={femme} unite={unite} sports={sportsCoach} />
                 {coachExo && !enPlaques && !current.sets.some((x) => x.done) ? (
