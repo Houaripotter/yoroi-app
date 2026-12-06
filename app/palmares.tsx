@@ -25,6 +25,7 @@ import { useSeancesData } from '@/lib/v2/seances/useSeancesData';
 import { Icon } from '@/components/yoroi/v2/seances/Icon';
 import { BackButton, BigButton, Chip, ChipRow, EmptyState, Glass, Hanko, SectionTitle, tap } from '@/components/yoroi/v2/seances/ui';
 import { P, blancA } from '@/components/yoroi/livePalette';
+import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
@@ -249,7 +250,7 @@ export default function PalmaresScreen() {
                 <Chip label={traduire("Défaites {0}", record.defaites)} on={filter === 'defaite'} onPress={() => setFilter('defaite')} />
                 <Chip label={traduire("Nuls {0}", record.nuls)} on={filter === 'nul'} onPress={() => setFilter('nul')} />
               </ChipRow>
-              {list.length === 0 ? <Ink size={14} color={c.textSecondary} style={{ paddingHorizontal: 4 }}>{traduire("Aucun combat dans ce filtre.")}</Ink> : null}
+              {list.length === 0 ? <EtatVide compact sticker="gants" titre={filter === 'victoire' ? traduire('Pas encore de victoire ici') : traduire('Aucun combat dans ce filtre')} texte={traduire('Ton prochain combat viendra s’ajouter ici.')} /> : null}
               {list.map((x) => {
                 const win = x.resultat === 'victoire';
                 const loss = x.resultat === 'defaite';

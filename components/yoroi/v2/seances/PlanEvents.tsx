@@ -20,6 +20,7 @@ import { BigButton, Chip, ChipRow, EmptyState, SectionTitle, tap } from './ui';
 import { ChargementBloc } from '@/components/yoroi/v2/chargement/Chargement';
 import { P } from '@/components/yoroi/livePalette';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
 import { traduire, traduirePluriel, traduireSens } from '@/lib/i18n/tr';
 
 const SAVED_EVENTS_KEY = 'my_saved_events';
@@ -226,7 +227,7 @@ export function PlanEvents({ competitions }: { competitions: Competition[] }) {
         ))}
       </ChipRow>
       {loading ? <ChargementBloc style={{ paddingVertical: 20 }} /> : null}
-      {!loading && filtered.length === 0 ? <Ink size={14} color={c.textSecondary} style={{ paddingHorizontal: 4 }}>{traduire("Aucun événement ne correspond. Essaie une autre région ou un autre mot.")}</Ink> : null}
+      {!loading && filtered.length === 0 ? <EtatVide compact sticker="recherche" titre={traduire('Rien trouvé pour l’instant')} texte={traduire("Aucun événement ne correspond. Essaie une autre région ou un autre mot.")} /> : null}
       {filtered.slice(0, shown).map((e) => (
         <EventCard key={e.id} e={e} />
       ))}

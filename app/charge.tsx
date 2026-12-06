@@ -18,6 +18,7 @@ import type { ChargeReelle } from '@/lib/v2/chargeReelle';
 import { dayShort, parseLocalDate } from '@/lib/v2/competition/dates';
 import logger from '@/lib/security/logger';
 import { intensite, type NiveauIntensite } from '@/lib/v2/intensite';
+import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
 import { traduire, traduirePluriel, DECIMAL } from '@/lib/i18n/tr';
 
 const LEVELS = [
@@ -182,7 +183,7 @@ export default function ChargeScreen() {
         </Enter>
       ) : null}
 
-      {sessions === 0 ? <Note>{traduire("Aucune séance sur les sept derniers jours. Enregistre une séance avec ton effort ressenti : la charge se calcule toute seule.")}</Note> : null}
+      {sessions === 0 ? <EtatVide sticker="jauge" titre={traduire('Pas de séance cette semaine')} texte={traduire('Enregistre une séance avec ton effort ressenti : la charge se calcule toute seule.')} /> : null}
       {stats && stats.estimatedCount > 0 ? (
         <Note>{traduirePluriel(stats.estimatedCount, stats.estimatedCount !== 1, "{0} séance n’a pas d’effort noté : compté à {1} sur 10. Note ton effort à la fin de la séance pour un calcul juste.", "{0} séances n’ont pas d’effort noté : compté à {1} sur 10. Note ton effort à la fin de la séance pour un calcul juste.", stats.estimatedCount, DEFAULT_RPE)}</Note>
       ) : null}
