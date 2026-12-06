@@ -6,6 +6,7 @@
  * Lecture depuis Apple Santé (iPhone) ou Health Connect (Android).
  * Dans Expo Go : connexion expliquée en trois gestes et données déjà enregistrées.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { setProprietes, track } from '@/utils/telemetry';
 import React, { useMemo, useState } from 'react';
 import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
@@ -203,6 +204,7 @@ export default function SanteScreen() {
           await saveRingGoals(g);
           st.setGoals(g);
           tap('success');
+          montrerToast(traduire('Objectifs enregistrés'));
           setGoalsOpen(false);
         }}
       />

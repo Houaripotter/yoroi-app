@@ -3,6 +3,7 @@
  * en plaques kozane, et un palier par technique qui monte a mesure que tu
  * approches de ton objectif total (1 000 repetitions par defaut).
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -205,6 +206,8 @@ export default function DrillTrackerScreen() {
     tap('medium');
     if (editing) await save(list.map((t) => (t.id === editing.id ? { ...t, name: name.trim(), weekGoal: goal, targetTotal: target } : t)));
     else await save([...list, { id: `custom_${Date.now()}`, name: name.trim(), totalReps: 0, weekReps: 0, weekGoal: goal, targetTotal: target }]);
+    tap('success');
+    montrerToast(editing ? traduire('Technique enregistrée') : traduire('Technique ajoutée'));
     setSheet(null);
   };
   const remove = (t: DrillTechnique) => {

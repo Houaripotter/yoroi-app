@@ -3,6 +3,7 @@
  * mission du mois, series, badges, chronologie, face a face chiffre, arsenal,
  * niveau percu, progression, schemas, zones attaquees, objectifs, historique.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Glyph } from '@/components/yoroi/v2/ornements/Glyph';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -655,6 +656,7 @@ export function ActiveGoal({ p, onSet, onAchieved }: { p: Partner; onSet: (text:
               if (!draft.trim()) return;
               onSet(draft.trim());
               setEditing(false);
+              montrerToast(traduire('Objectif enregistré'));
             }}
           />
         </View>
@@ -721,6 +723,7 @@ export function LongTermGoal({ p, winRate, onSet, onClear }: { p: Partner; winRa
               const deadline = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
               onSet({ text: text.trim(), targetWinRate: rate, deadline });
               setEditing(false);
+              montrerToast(traduire('Objectif enregistré'));
             }}
           />
         </View>

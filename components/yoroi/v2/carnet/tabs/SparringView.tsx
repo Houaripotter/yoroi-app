@@ -3,6 +3,7 @@
  * Conseils, podium, objectif de la semaine, rounds par semaine, taux de victoire par mois,
  * partenaires (photo, fiche, renommage), techniques, finitions, records, intensite, jours, cardio.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Glyph } from '@/components/yoroi/v2/ornements/Glyph';
 import { DeviceEventEmitter, View } from 'react-native';
@@ -223,6 +224,7 @@ export function SparringView({ refreshKey }: { refreshKey: number }) {
     setSavingEdit(true);
     try {
       await renamePartner(editing, editName.trim(), editPhoto);
+      montrerToast(traduire('Fiche enregistrée'));
       setEditing(null);
       await reload();
       await refreshPhotos();

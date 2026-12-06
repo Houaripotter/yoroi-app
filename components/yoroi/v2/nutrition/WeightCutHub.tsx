@@ -5,6 +5,7 @@
  * Les deux routes /cut-mode et /weight-cut ouvrent cet ecran.
  * Aucune recompense n'encourage a perdre vite : les avertissements de securite restent visibles.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { DeviceEventEmitter, KeyboardAvoidingView, Platform, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -459,6 +460,7 @@ function CutForm({ current, initial, competition, onSaved, onCancel }: { current
         await AsyncStorage.setItem(CUT_KEY, JSON.stringify(data));
         await AsyncStorage.setItem(GOAL_KEY, JSON.stringify({ weight: String(t), date: isoDay(date) }));
         tap('success');
+        montrerToast(initial ? traduire('Ta coupe est enregistrée') : traduire('Ta coupe est lancée'));
         DeviceEventEmitter.emit(DATA_CHANGED_EVENT);
         onSaved(data);
       } catch (err) {

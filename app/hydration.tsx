@@ -1,6 +1,7 @@
 /**
  * Ton eau : ajout en un appui, objectif, rappels par moment de la journee, semaine et historique.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { track } from '@/utils/telemetry';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { DeviceEventEmitter, View, useWindowDimensions } from 'react-native';
@@ -138,6 +139,7 @@ export default function Hydratation() {
       return;
     }
     tap('success');
+    montrerToast(traduire('Objectif enregistré'));
     setGoal(goalDraft);
     setGoalDraft(null);
   };
@@ -165,9 +167,11 @@ export default function Hydratation() {
       const settings = await notificationService.loadSettings();
       await notificationService.updateSettings({ hydration: { ...settings.hydration, useSlots: true, slots } });
       tap('success');
+      montrerToast(traduire('Rappels enregistrés'));
       setSlotsOpen(false);
     } catch (err) {
       logger.error('Créneaux d’hydratation non enregistrés', err);
+      montrerToast(traduire('Tes rappels n’ont pas pu être enregistrés'), 'erreur');
     }
   };
 

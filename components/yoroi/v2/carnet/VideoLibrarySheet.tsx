@@ -2,6 +2,7 @@
  * Bibliotheque de videos de mouvements (carnet v2) : par groupe musculaire, par sport ou par exercice.
  * Ajout depuis la galerie (copie permanente) ou par lien, lecture integree des fichiers, suppression.
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Modal, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -126,6 +127,7 @@ export function VideoLibrarySheet({ visible, onClose, muscleGroup, muscleGroupLa
       const destUri = `${FileSystem.documentDirectory}video_${Date.now()}.${ext}`;
       await FileSystem.copyAsync({ from: pendingAsset, to: destUri });
       await addVideo({ title: title.trim(), uri: destUri, isUrl: false, ...target() });
+      montrerToast(traduire('Vidéo rangée'));
       setAddOpen(false);
       await load();
     } catch (e) {

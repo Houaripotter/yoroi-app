@@ -2,6 +2,7 @@
  * Partage en image des cartes YOROI : capture de la vue, partage, enregistrement dans la galerie,
  * choix d'une photo de fond (reduite a 1440 px au plus grand cote, sans conversion du fichier d'origine).
  */
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import type { RefObject } from 'react';
 import { Share } from 'react-native';
 import type { View } from 'react-native';
@@ -173,7 +174,7 @@ export async function saveCard(ref: RefObject<View | null>): Promise<boolean> {
     if (!uri) return false;
     await saveToLibraryAsync(uri);
     notificationAsync(NotificationFeedbackType.Success).catch(() => {});
-    appAlert(traduire('Enregistrée'), traduire('Ta carte est dans ta galerie.'));
+    montrerToast(traduire('Ta carte est dans ta galerie'));
     return true;
   } catch (e) {
     logger.error('[partage] save', e);
