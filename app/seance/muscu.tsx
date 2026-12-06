@@ -1955,7 +1955,9 @@ export default function SeanceMuscu() {
                 ) : null}
 
                 {/* 6 décembre 2026 (Houari : « je n'ai plus accès à mes prochains exercices ») : toute la séance en un coup
-                    d'œil, l'exercice en cours en couleur, les faits cochés ; un toucher y va directement */}
+                    d'œil, l'exercice en cours en couleur, les faits cochés.
+                    7 décembre 2026 (Houari : « quand je clique, ça me change carrément d'exercice, c'est nul ») : un toucher
+                    ouvre l'aperçu (la vidéo, le nom, les séries) ; « Faire cet exercice maintenant » y change seulement si tu veux */}
                 {draft.exercises.length > 1 ? (
                   <View style={{ borderRadius: 20, backgroundColor: c.surface, paddingVertical: 6, paddingHorizontal: 6 }}>
                     <Ink size={11.5} weight="black" color={c.textSecondary} style={{ letterSpacing: 0.8, paddingHorizontal: 10, paddingTop: 6, paddingBottom: 2 }}>{traduire('TA SÉANCE')}</Ink>
@@ -1967,8 +1969,9 @@ export default function SeanceMuscu() {
                       return (
                         <Pressable
                           key={e.id}
-                          onPress={() => { if (!enCours) { selectionAsync().catch(() => {}); update((d) => allerAExercice(d, e.id)); } }}
+                          onPress={() => { selectionAsync().catch(() => {}); ouvrirApercu(e); }}
                           accessibilityRole="button"
+                          accessibilityLabel={traduire('Voir {0}', sansTiret(traduire(nomFr(sansPrise(e.name).base))))}
                           accessibilityState={{ selected: enCours }}
                           style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, borderRadius: 14, backgroundColor: enCours ? c.accentTint : pressed ? c.fillSoft : 'transparent' })}
                         >
