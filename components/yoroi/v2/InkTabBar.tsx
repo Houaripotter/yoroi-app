@@ -101,9 +101,12 @@ const BULLES: Record<IdRaccourci, { sticker: NomSticker; nom: () => string; a11y
 };
 
 // Mesures de la maquette
-const HAUT = 70;
+// 7 décembre 2026 (Houari : « comme INRO, avec la vague, et l'agrandir ») : 70 devient 78
+const HAUT = 78;
 // 6 décembre 2026 (Houari : « le + plus gros, en bleu, qu'on le voie bien ») : 66 au lieu de 62, bleu plein
 const ROND = 66;
+/** 7 décembre 2026 : des bouts moins ronds, pour que la bosse des onglets du bord se pose à plat (comme INRO) */
+const RAYON_BARRE = 26;
 const BORD = 14;
 const DROITE_PILULE = 90;
 const MINI_HAUT = 52;
@@ -141,34 +144,48 @@ function Verre({ rayon, sombre, surface, voile = 0.9 }: { rayon: number; sombre:
   );
 }
 
-/**
- * 6 décembre 2026 (Houari : « quand je sélectionne un onglet, il pourrait être un peu plus gros que les autres et
- * faire une petite vague ») : l'onglet choisi grossit de 10 %, monte de 4 points avec un petit rebond, et une onde
- * pâle part de lui une fois. Rien de tout ça si « Réduire les animations » est allumé : il est juste un peu plus gros.
+/*
+ * 7 décembre 2026 (Houari : « fais-moi comme INRO, avec la vague quand un onglet est sélectionné, et agrandis-la »).
+ * Repris de la barre d'INRO (components/BarreBpm.tsx) : plus de pastille sous l'onglet ouvert. Le bord de la barre
+ * se soulève en une bosse douce au-dessus de lui, de la même couleur, avec le même contour ; son icône pleine, en
+ * couleur, grossit et monte dans la bosse ; son nom passe en couleur. Les autres restent au trait, en gris.
+ * Avec « Réduire les animations », tout se pose d'un coup, sans glisser.
  */
-function OngletAnime({ focused, couleurVague, style, children }: { focused: boolean; couleurVague: string; style: React.ComponentProps<typeof View>['style']; children: React.ReactNode }) {
+const BOSSE_L = 64;
+const BOSSE_H = 18;
+const BOSSE_PIED = 4;
+const BOSSE_COURBE = `C 14 ${BOSSE_H} 12 0 ${BOSSE_L / 2} 0 C ${BOSSE_L - 12} 0 ${BOSSE_L - 14} ${BOSSE_H} ${BOSSE_L} ${BOSSE_H}`;
+/** L'écart entre le haut de la barre et le haut de la zone d'un onglet (la zone fait HAUT - 12, centrée) */
+const ECART_HAUT = 6;
+
+function Bosse({ actif, fond, trait }: { actif: boolean; fond: string; trait: string }) {
   const reduit = useReducedMotion();
-  const v = useSharedValue(focused ? 1 : 0);
-  const onde = useSharedValue(0);
+  const v = useSharedValue(actif ? 1 : 0);
   useEffect(() => {
-    if (reduit) {
-      v.value = focused ? 1 : 0;
-      return;
-    }
-    v.value = withSpring(focused ? 1 : 0, { damping: 8, stiffness: 220, mass: 0.6 });
-    if (focused) {
-      onde.value = 0;
-      onde.value = withTiming(1, { duration: 520, easing: Easing.out(Easing.quad) });
-    }
-  }, [focused, reduit, v, onde]);
-  const corps = useAnimatedStyle(() => ({ transform: [{ translateY: -4 * v.value }, { scale: 1 + 0.1 * v.value }] }));
-  const vague = useAnimatedStyle(() => ({ opacity: onde.value > 0 && onde.value < 1 ? 0.45 * (1 - onde.value) : 0, transform: [{ scale: 0.7 + 0.7 * onde.value }] }));
+    v.value = reduit ? (actif ? 1 : 0) : withTiming(actif ? 1 : 0, { duration: 220, easing: Easing.out(Easing.cubic) });
+  }, [actif, reduit, v]);
+  const st = useAnimatedStyle(() => ({ transform: [{ translateY: interpolate(v.value, [0, 1], [BOSSE_H + BOSSE_PIED, 0]) }] }));
   return (
-    <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>
-      <Animated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, borderRadius: 26, backgroundColor: couleurVague }, vague]} />
-      <Animated.View style={[style, corps]}>{children}</Animated.View>
+    <View pointerEvents="none" style={{ position: 'absolute', top: -(ECART_HAUT + BOSSE_H + 1), left: '50%', marginLeft: -BOSSE_L / 2, width: BOSSE_L, height: BOSSE_H + BOSSE_PIED, overflow: 'hidden' }}>
+      <Animated.View style={st}>
+        <Svg width={BOSSE_L} height={BOSSE_H + BOSSE_PIED}>
+          <Path d={`M 0 ${BOSSE_H} ${BOSSE_COURBE} L ${BOSSE_L} ${BOSSE_H + BOSSE_PIED} L 0 ${BOSSE_H + BOSSE_PIED} Z`} fill={fond} />
+          <Path d={`M 0 ${BOSSE_H + 0.5} ${BOSSE_COURBE}`} stroke={trait} strokeWidth={1} fill="none" />
+        </Svg>
+      </Animated.View>
     </View>
   );
+}
+
+/** L'icône de l'onglet ouvert grossit et monte dans la bosse, en douceur, sans rebond */
+function Grossit({ actif, children }: { actif: boolean; children: React.ReactNode }) {
+  const reduit = useReducedMotion();
+  const v = useSharedValue(actif ? 1 : 0);
+  useEffect(() => {
+    v.value = reduit ? (actif ? 1 : 0) : withTiming(actif ? 1 : 0, { duration: 220, easing: Easing.out(Easing.cubic) });
+  }, [actif, reduit, v]);
+  const st = useAnimatedStyle(() => ({ transform: [{ translateY: interpolate(v.value, [0, 1], [0, -12]) }, { scale: interpolate(v.value, [0, 1], [1, 1.5]) }] }));
+  return <Animated.View style={st}>{children}</Animated.View>;
 }
 
 export function InkTabBar({ state, navigation, onPressAdd }: Props) {
@@ -367,7 +384,7 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
     return (
       <Svg width={taille * 0.66} height={taille * 0.66} viewBox="0 0 24 24" fill="none">
         {focused
-          ? icon.plein.map((d) => <Path key={d} d={d} fill={c.onPrimary} fillRule="evenodd" clipRule="evenodd" />)
+          ? icon.plein.map((d) => <Path key={d} d={d} fill={couleurActive} fillRule="evenodd" clipRule="evenodd" />)
           : icon.d.map((d) => (
               <Path key={d} d={d} stroke={c.textSecondary} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin={icon.join ? 'round' : undefined} />
             ))}
@@ -376,6 +393,9 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
   };
 
   const pastel = opacite(c.primary, 0.9);
+  // l'onglet ouvert, en couleur (bleu de la marque en clair, bleu pâle en sombre)
+  const couleurActive = isDark ? '#A9BBFF' : c.accent;
+  const traitBarre = isDark ? c.border : opacite(c.accent, 0.16);
   const bordVerre = isDark ? c.border : 'rgba(255,255,255,0.85)';
   const ombre = isDark ? c.shadow : c.accent;
 
@@ -396,15 +416,18 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
           style={styles.tabZone}
           hitSlop={4}
         >
-          {/* 6 décembre 2026 (Houari : « un peu plus gros que les autres, et une petite vague ») */}
-          <OngletAnime focused={focused} couleurVague={c.primary} style={[styles.tab, focused ? { backgroundColor: pastel } : null]}>
-            {icone(name, focused, 32)}
+          {/* 7 décembre 2026 (Houari, comme INRO) : la bosse de la barre au-dessus de l'onglet ouvert */}
+          <Bosse actif={focused && !repliee} fond={c.surface} trait={traitBarre} />
+          <View style={styles.tab}>
+            <Grossit actif={focused}>
+              {icone(name, focused, 40)}
+              {point ? <View pointerEvents="none" style={[styles.point, { backgroundColor: c.gold, borderColor: c.surface }]} /> : null}
+            </Grossit>
             {/* le nom toujours en entier, dans toutes les langues : un nom long s'ecrit plus petit, et peut encore se reduire */}
-            <Ink size={libelleLong(nom) ? 9.5 : 11} weight="black" color={focused ? c.onPrimary : c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={styles.nom}>
+            <Ink size={libelleLong(nom) ? 10.5 : 12.5} weight="black" color={focused ? couleurActive : c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={styles.nom}>
               {nom}
             </Ink>
-            {point ? <View pointerEvents="none" style={[styles.point, { backgroundColor: c.gold, borderColor: c.surface }]} /> : null}
-          </OngletAnime>
+          </View>
         </Pressable>
       </TourAnchor>
     );
@@ -443,9 +466,9 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
 
       {/* 1. la barre de verre, au repos */}
       <Animated.View pointerEvents={repliee || ouvert ? 'none' : 'box-none'} style={[styles.barre, { bottom, left: BORD, right: DROITE_PILULE }, styleBarre]}>
-        <View style={[styles.ombre, { shadowColor: ombre, borderRadius: HAUT / 2 }]}>
-          <TourAnchor id="onglet.barre" rayon="rond" style={[styles.pilule, { borderColor: bordVerre }]}>
-            <Verre rayon={HAUT / 2} sombre={isDark} surface={c.surface} />
+        <View style={[styles.ombre, { shadowColor: ombre, borderRadius: RAYON_BARRE }]}>
+          <TourAnchor id="onglet.barre" rayon="rond" style={[styles.pilule, { borderColor: traitBarre }]}>
+            <Verre rayon={RAYON_BARRE} sombre={isDark} surface={c.surface} />
             {ONGLETS.map(renderTab)}
           </TourAnchor>
         </View>
@@ -579,7 +602,7 @@ const styles = StyleSheet.create({
   barre: { position: 'absolute', height: HAUT },
   pilule: {
     height: HAUT,
-    borderRadius: HAUT / 2,
+    borderRadius: RAYON_BARRE,
     borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
@@ -594,10 +617,10 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
   ancre: { flex: 1, height: HAUT - 12, marginHorizontal: 1 },
-  tab: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', borderRadius: 24, paddingHorizontal: 4, gap: 1 },
+  tab: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 2, gap: 3 },
   tabZone: { flex: 1, alignItems: 'stretch', justifyContent: 'center' },
   nom: { maxWidth: '100%', textAlign: 'center' },
-  point: { position: 'absolute', top: 4, right: 8, width: 11, height: 11, borderRadius: 6, borderWidth: 2 },
+  point: { position: 'absolute', top: -3, right: -5, width: 11, height: 11, borderRadius: 6, borderWidth: 2 },
   mini: { position: 'absolute', height: MINI_HAUT },
   miniPilule: {
     height: MINI_HAUT,
