@@ -6,7 +6,9 @@
  */
 import { track } from '@/utils/telemetry';
 import React, { useEffect, useRef, useState } from 'react';
-import { DeviceEventEmitter, Keyboard } from 'react-native';
+import { DeviceEventEmitter, Keyboard, View } from 'react-native';
+import { Ink } from '@/components/yoroi/v2/Ink';
+import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
@@ -16,7 +18,9 @@ import { beltsFor, CompetitionForm, selectedCategory } from '@/components/yoroi/
 import type { CompetitionDraft } from '@/components/yoroi/v2/competition/CompetitionForm';
 import { addCompetition, getCompetitionById, getUpcomingCompetitions, getUserSport } from '@/lib/fighterModeService';
 import { usePremium } from '@/context/PremiumContext';
-import { canAddMore } from '@/lib/v2/premium/limits';
+import { canAddMore, FREE_LIMITS } from '@/lib/v2/premium/limits';
+
+const LIMITE_COMPETITIONS = FREE_LIMITS.upcomingCompetitions;
 import { LimitNotice } from '@/components/yoroi/v2/premium/LimitNotice';
 import { ouvrirPaywall } from '@/lib/v2/premium/sources';
 import { isoLocal, startOfToday, addDays } from '@/lib/v2/competition/dates';
@@ -38,14 +42,26 @@ export default function AddCompetitionScreen() {
   const [draft, setDraft] = useState<CompetitionDraft>({ nom: '', lieu: '', typeEvenement: '', date: addDays(startOfToday(), 30), sport: 'jjb', categorieId: '', ceinture: '', url: '', pesee: '', rappels: true });
   const [saving, setSaving] = useState(false);
   const { isPremium } = usePremium();
+  const c = useYoroiTheme().theme.colors;
   // Version gratuite : un nombre limite de competitions a venir en meme temps (lib/v2/premium/limits.ts).
   // Celles deja enregistrees restent toutes visibles ; seule la nouvelle est bloquee.
   const [upcoming, setUpcoming] = useState<number | null>(null);
+  // la plus proche : le lendemain de sa date, une place se libere
+  const [placeLibre, setPlaceLibre] = useState<string | null>(null);
   const blocked = upcoming !== null && !canAddMore(isPremium, 'upcomingCompetitions', upcoming);
 
   useEffect(() => {
     getUpcomingCompetitions()
-      .then((l) => setUpcoming(Array.isArray(l) ? l.length : 0))
+      .then((l) => {
+        const liste = Array.isArray(l) ? l : [];
+        setUpcoming(liste.length);
+        const dates = liste.map((c) => String(c.date || '').slice(0, 10)).filter(Boolean).sort();
+        if (dates[0]) {
+          const d = new Date(dates[0] + 'T12:00:00');
+          d.setDate(d.getDate() + 1);
+          setPlaceLibre(d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' }));
+        }
+      })
       .catch(() => setUpcoming(null));
   }, []);
 
@@ -131,7 +147,13 @@ export default function AddCompetitionScreen() {
 
   return (
     <DetailScreen title={traduire("Nouvelle compétition")} subtitle={traduire("Ta prochaine compétition")} footer={blocked ? <BigButton label={traduire("Voir YOROI Premium")} onPress={() => ouvrirPaywall('competitions_limite', upcoming)} /> : <BigButton label={saving ? 'Enregistrement' : traduire('Enregistrer')} icon="check" onPress={save} disabled={saving} />}>
-      {blocked && upcoming !== null ? <LimitNotice limit="upcomingCompetitions" count={upcoming} /> : null}
+      {blocked && upcoming !== null ? (
+        <View style={{ gap: 8 }}>
+          <Ink size={13} weight="extraBold" color={c.accent}>{traduire("{0} sur {1} compétitions à venir", upcoming, LIMITE_COMPETITIONS)}</Ink>
+          {placeLibre ? <Ink size={13} color={c.textSecondary}>{traduire("Une place se libère le {0}.", placeLibre)}</Ink> : null}
+          <LimitNotice limit="upcomingCompetitions" count={upcoming} />
+        </View>
+      ) : null}
       <CompetitionForm draft={draft} onChange={setDraft} gender={gender} lastWeight={lastWeight?.weight} minimumDate={startOfToday()} />
     </DetailScreen>
   );

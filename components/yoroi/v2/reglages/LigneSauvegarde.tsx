@@ -7,7 +7,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, Platform, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { CloudAlert, CloudCheck, CloudOff } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { MiniAction } from '@/components/yoroi/v2/espace/reglages/parts';
@@ -51,7 +51,7 @@ export function LigneSauvegarde({ infosDemo }: { infosDemo?: InfosProtection } =
   const l = ligneEtatSauvegarde(infos, Platform.OS);
   const couleur = l.ton === 'vert' ? c.successText : l.ton === 'rouge' ? c.danger : c.textSecondary;
   const fond = l.ton === 'vert' ? c.successTint : l.ton === 'rouge' ? c.dangerTint : c.fillSubtle;
-  const icone = l.ton === 'vert' ? 'cloud-check' : l.ton === 'rouge' ? 'cloud-alert' : 'cloud-off-outline';
+  const Icone = l.ton === 'vert' ? CloudCheck : l.ton === 'rouge' ? CloudAlert : CloudOff;
 
   const sauver = async () => {
     if (busy) return;
@@ -67,7 +67,7 @@ export function LigneSauvegarde({ infosDemo }: { infosDemo?: InfosProtection } =
   return (
     <View style={{ borderRadius: 18, backgroundColor: fond, paddingVertical: 12, paddingHorizontal: 14, gap: 10 }} accessibilityLiveRegion="polite">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <MaterialCommunityIcons name={icone} size={22} color={couleur} />
+        <Icone size={22} color={couleur} strokeWidth={2} />
         <Ink size={13.5} weight="extraBold" color={couleur} style={{ flex: 1, lineHeight: 19 }}>{l.texte}</Ink>
       </View>
       {l.bouton ? (

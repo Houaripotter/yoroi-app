@@ -2,7 +2,7 @@
 // (avant, elle etait cachee tout en bas dans « Combat et partage »)
 import React from 'react';
 import { Pressable, View } from 'react-native';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Medal, Trophy, Users, type LucideIcon } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { carteBlanche, ton } from '@/components/yoroi/v2/seance/pastel';
@@ -20,7 +20,7 @@ export function CarteCommunaute({ onClassements, onFil }: Props) {
   const ciel = ton('ciel');
   const bouton = (
     libelle: string,
-    icone: React.ComponentProps<typeof MaterialCommunityIcons>['name'],
+    Icone: LucideIcon,
     fond: string,
     encre: string,
     onPress: () => void,
@@ -42,7 +42,7 @@ export function CarteCommunaute({ onClassements, onFil }: Props) {
         paddingHorizontal: 10,
       })}
     >
-      <MaterialCommunityIcons name={icone} size={20} color={encre} />
+      <Icone size={20} color={encre} strokeWidth={2.2} />
       <Ink size={14} weight="extraBold" color={encre} numberOfLines={1}>{libelle}</Ink>
     </Pressable>
   );
@@ -56,7 +56,7 @@ export function CarteCommunaute({ onClassements, onFil }: Props) {
         style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}
       >
         <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: creme.fond, alignItems: 'center', justifyContent: 'center' }}>
-          <MaterialCommunityIcons name="trophy" size={28} color={creme.encre} />
+          <Trophy size={28} color={creme.encre} strokeWidth={2} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <Ink size={12.5} weight="extraBold" color={creme.encre}>{traduire('Nouveau')}</Ink>
@@ -65,8 +65,8 @@ export function CarteCommunaute({ onClassements, onFil }: Props) {
         </View>
       </Pressable>
       <View style={{ flexDirection: 'row', gap: 10 }}>
-        {bouton(traduire('Classements'), 'podium', creme.fond, creme.encre, onClassements)}
-        {bouton(traduire('Le fil'), 'account-group', ciel.fond, ciel.encre, onFil)}
+        {bouton(traduire('Classements'), Medal, creme.fond, creme.encre, onClassements)}
+        {bouton(traduire('Le fil'), Users, ciel.fond, ciel.encre, onFil)}
       </View>
     </View>
   );

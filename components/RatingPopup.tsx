@@ -19,7 +19,7 @@ import { safeOpenURL } from '@/lib/security/validators';
 import { APP_CONFIG } from '@/lib/appConfig';
 import { useTheme } from '@/lib/ThemeContext';
 import { useI18n } from '@/lib/I18nContext';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { Heart, Lightbulb, Star, Users, X } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
 import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
@@ -186,7 +186,7 @@ export const RatingPopup: React.FC<RatingPopupProps> = ({
             style={[styles.closeButton, { backgroundColor: `${colors.textMuted}20` }]}
             onPress={handleLater}
           >
-            <Ionicons name="close" size={20} color={colors.textMuted} />
+            <X size={20} color={colors.textMuted} strokeWidth={2.2} />
           </TouchableOpacity>
 
           {/* Photo du développeur ou avatar */}
@@ -208,7 +208,7 @@ export const RatingPopup: React.FC<RatingPopupProps> = ({
                 { backgroundColor: '#FF6B6B', transform: [{ scale: heartAnim }] },
               ]}
             >
-              <IconeOuSticker sticker="coeur" taille={14}><Ionicons name="heart" size={14} color="#FFFFFF" /></IconeOuSticker>
+              <IconeOuSticker sticker="coeur" taille={14}><Heart size={14} color="#FFFFFF" fill="#FFFFFF" /></IconeOuSticker>
             </Animated.View>
           </View>
 
@@ -229,7 +229,7 @@ export const RatingPopup: React.FC<RatingPopupProps> = ({
 
           {/* Statistique encourageante */}
           <View style={[styles.statBox, { backgroundColor: `${colors.accent}15`, borderColor: `${colors.accent}30`, borderWidth: 1 }]}>
-            <Ionicons name="people" size={20} color={colors.accent} />
+            <Users size={20} color={colors.accent} strokeWidth={2.2} />
             <Text style={[styles.statText, { color: colors.textPrimary }]}>
               {t('rating.familyGrowing') || traduire('Chaque note aide la famille Yoroi à grandir !')}
             </Text>
@@ -248,7 +248,7 @@ export const RatingPopup: React.FC<RatingPopupProps> = ({
               activeOpacity={0.8}
             >
               <View style={styles.rateButtonGradient}>
-                <IconeOuSticker sticker="etoile" taille={22}><Ionicons name="star" size={22} color={colors.textOnAccent} /></IconeOuSticker>
+                <IconeOuSticker sticker="etoile" taille={22}><Star size={22} color={colors.textOnAccent} fill={colors.textOnAccent} /></IconeOuSticker>
                 <Text style={[styles.rateButtonText, { color: colors.textOnAccent }]}>
                   {t('rating.rateButton') || traduire("Je note l'app !")}
                 </Text>
@@ -261,7 +261,7 @@ export const RatingPopup: React.FC<RatingPopupProps> = ({
               onPress={handleSuggestionBox}
               activeOpacity={0.7}
             >
-              <IconeOuSticker sticker="boite_idees" taille={20}><Ionicons name="bulb-outline" size={20} color={colors.accent} /></IconeOuSticker>
+              <IconeOuSticker sticker="boite_idees" taille={20}><Lightbulb size={20} color={colors.accent} strokeWidth={2} /></IconeOuSticker>
               <Text style={[styles.suggestionButtonText, { color: isDark ? colors.accent : colors.textPrimary }]}>
                 {t('rating.suggestionButton') || traduire("J'ai une idée / un problème")}
               </Text>

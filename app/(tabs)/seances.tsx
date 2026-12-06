@@ -26,6 +26,7 @@
  */
 import { AFFICHER_NOMS_APPS, APPS } from '@/lib/v2/import/apps';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
 import { DeviceEventEmitter, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { format } from 'date-fns';
@@ -711,10 +712,13 @@ export default function Seances() {
           </>
         ) : null}
         {loaded && trainings.length > 0 && groups.length === 0 ? (
-          <Glass style={{ gap: 4 }}>
-            <Ink size={15} weight="extraBold">{traduire("Aucune séance ne correspond")}</Ink>
-            <Ink size={13} color={c.textSecondary}>{traduire("Essaie un autre mot ou un autre sport.")}</Ink>
-          </Glass>
+          <EtatVide
+            compact
+            sticker="kabu_cherche"
+            titre={traduire("Aucune séance ne correspond")}
+            texte={traduire("Essaie un autre mot ou un autre sport.")}
+            action={{ libelle: traduire("Effacer la recherche"), onPress: () => { setQuery(''); setFilter({ kind: 'tous' }); } }}
+          />
         ) : null}
 
         {groups.slice(0, groupsShown).map((g) => (

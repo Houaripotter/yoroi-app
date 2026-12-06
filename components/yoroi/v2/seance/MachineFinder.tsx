@@ -5,6 +5,7 @@
  * tu l'envoies avec ta photo a ton IA, tu colles sa reponse (bloc YOROI MACHINE v1) et la machine est proposee.
  * Rien n'est envoye par l'app. Catalogue et lecture du bloc : lib/v2/seance/machines.ts.
  */
+import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { videoExoDe } from '@/lib/v2/programmes/videosExo';
@@ -378,10 +379,13 @@ export function MachineFinder({ visible, onClose, onPick, nommer = nomFr }: Prop
           </BoutonPrincipal>
         }
         ListEmptyComponent={
-          <View style={{ paddingVertical: 40, alignItems: 'center', gap: 6 }}>
-            <Ink size={15} color={c.textSecondary}>{traduire("Aucune machine ne correspond.")}</Ink>
-            <Ink size={13} color={c.textMuted}>{traduire("Essaie un autre nom, ou prends la machine en photo.")}</Ink>
-          </View>
+          <EtatVide
+            compact
+            sticker="kabu_cherche"
+            titre={traduire("Aucune machine ne correspond.")}
+            texte={traduire("Essaie un autre nom, ou prends la machine en photo.")}
+            action={query ? { libelle: traduire("Effacer la recherche"), onPress: () => setQuery('') } : undefined}
+          />
         }
         ListFooterComponent={
           liste.length ? (
