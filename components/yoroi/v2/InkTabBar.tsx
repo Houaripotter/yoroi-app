@@ -41,13 +41,49 @@ import { FeuillePlus } from '@/components/yoroi/v2/plus/FeuillePlus';
 import { TAILLE_BULLE, bulleSousLeDoigt, positionsBulles, routeRaccourci, type IdRaccourci } from '@/lib/v2/nav/raccourcisPlus';
 import { getEspace } from '@/lib/v2/espace';
 
-const ICONS: Record<string, { label: string; d: string[]; join?: boolean; sticker: NomSticker }> = {
-  index: { label: traduire('Accueil'), d: ['M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], join: true, sticker: 'torii' },
-  seances: { label: traduire('Séances'), d: ['M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11'], sticker: 'musculation' },
-  progres: { label: traduire('Progrès'), d: ['M3 17l5-5 4 3 8-8', 'M15 7h5v5'], join: true, sticker: 'bilan' },
-  // 6 décembre 2026 : l'onglet Amis (classements et fil), deux silhouettes au trait
-  amis: { label: traduire('Amis'), d: ['M12.2 8a3.2 3.2 0 1 1-6.4 0a3.2 3.2 0 1 1 6.4 0', 'M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5', 'M19.1 9a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0', 'M16 14c2.5 0 4.2 1.5 4.6 4.5'], join: true, sticker: 'groupe' },
-  dojo: { label: traduire('Dojo'), d: ['M3 6h18M5 9.5h14M7 6v15M17 6v15'], sticker: 'kabuto' },
+/*
+ * 6 décembre 2026 (règle 4 de la vidéo « app premium », Houari : « regarde les packs gratuits sur heroicons.com ») :
+ * un seul style. Au repos, l'icône au trait ; l'onglet où tu es, la même icône PLEINE : tu sais où tu es sans lire.
+ * Accueil, Progrès et Amis viennent de Heroicons v2 (licence MIT, home, chart-bar, user-group) ; Séances (haltère) et
+ * Dojo (torii) sont dessinés dans le même esprit (grille 24, bouts arrondis), Heroicons n'en a pas.
+ */
+type IconeOnglet = { label: string; d: string[]; plein: string[]; join?: boolean; sticker: NomSticker };
+const ICONS: Record<string, IconeOnglet> = {
+  index: {
+    label: traduire('Accueil'),
+    d: ['m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25'],
+    plein: ['M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z', 'm12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z'],
+    join: true,
+    sticker: 'torii',
+  },
+  seances: {
+    label: traduire('Séances'),
+    d: ['M5.5 6.5h1.25c.55 0 1 .45 1 1v9c0 .55-.45 1-1 1H5.5c-.55 0-1-.45-1-1v-9c0-.55.45-1 1-1ZM17.25 6.5h1.25c.55 0 1 .45 1 1v9c0 .55-.45 1-1 1h-1.25c-.55 0-1-.45-1-1v-9c0-.55.45-1 1-1ZM7.75 12h8.5M4.5 9.5H3.25v5H4.5M19.5 9.5h1.25v5H19.5'],
+    plein: ['M5.5 6h1.5a1.25 1.25 0 0 1 1.25 1.25v9.5A1.25 1.25 0 0 1 7 18H5.5a1.25 1.25 0 0 1-1.25-1.25v-9.5A1.25 1.25 0 0 1 5.5 6Z', 'M17 6h1.5a1.25 1.25 0 0 1 1.25 1.25v9.5A1.25 1.25 0 0 1 18.5 18H17a1.25 1.25 0 0 1-1.25-1.25v-9.5A1.25 1.25 0 0 1 17 6Z', 'M2.75 9h.75a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-.75A.75.75 0 0 1 2 14.25v-4.5A.75.75 0 0 1 2.75 9Z', 'M20.5 9h.75a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-.75a.75.75 0 0 1-.75-.75v-4.5A.75.75 0 0 1 20.5 9Z', 'M8.25 11h7.5v2h-7.5Z'],
+    join: true,
+    sticker: 'musculation',
+  },
+  progres: {
+    label: traduire('Progrès'),
+    d: ['M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z'],
+    plein: ['M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 19.875v-6.75Z'],
+    join: true,
+    sticker: 'bilan',
+  },
+  amis: {
+    label: traduire('Amis'),
+    d: ['M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z'],
+    plein: ['M8.25 6.75a3.75 3.75 0 1 1 7.5 0 3.75 3.75 0 0 1-7.5 0ZM15.75 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM2.25 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM6.31 15.117A6.745 6.745 0 0 1 12 12a6.745 6.745 0 0 1 6.709 7.498.75.75 0 0 1-.372.568A12.696 12.696 0 0 1 12 21.75c-2.305 0-4.47-.612-6.337-1.684a.75.75 0 0 1-.372-.568 6.787 6.787 0 0 1 1.019-4.38Z', 'M5.082 14.254a8.287 8.287 0 0 0-1.308 5.135 9.687 9.687 0 0 1-1.764-.44l-.115-.04a.563.563 0 0 1-.373-.487l-.01-.121a3.75 3.75 0 0 1 3.57-4.047ZM20.226 19.389a8.287 8.287 0 0 0-1.308-5.135 3.75 3.75 0 0 1 3.57 4.047l-.01.121a.563.563 0 0 1-.373.486l-.115.04c-.567.2-1.156.349-1.764.441Z'],
+    join: true,
+    sticker: 'groupe',
+  },
+  dojo: {
+    label: traduire('Dojo'),
+    d: ['M3.5 4.75h17M5.25 9.25h13.5M7.25 4.75V20.5M16.75 4.75V20.5'],
+    plein: ['M3.5 3.75h17a1.5 1.5 0 0 1 0 3h-17a1.5 1.5 0 0 1 0-3Z', 'M5 8.5h14a.875.875 0 0 1 0 1.75H5A.875.875 0 0 1 5 8.5Z', 'M6.25 6.75h2v13.5a1 1 0 0 1-2 0Z', 'M15.75 6.75h2v13.5a1 1 0 0 1-2 0Z'],
+    join: true,
+    sticker: 'kabuto',
+  },
 };
 /** Un nom d'onglet long (plus de 9 lettres) s'ecrit un peu plus petit */
 export function libelleLong(l: string): boolean {
@@ -330,9 +366,11 @@ export function InkTabBar({ state, navigation, onPressAdd }: Props) {
     // Toujours l'icône au trait, comme en Encre japonaise ; les stickers restent dans les bulles du +.
     return (
       <Svg width={taille * 0.66} height={taille * 0.66} viewBox="0 0 24 24" fill="none">
-        {icon.d.map((d) => (
-          <Path key={d} d={d} stroke={focused ? c.onPrimary : c.textSecondary} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin={icon.join ? 'round' : undefined} />
-        ))}
+        {focused
+          ? icon.plein.map((d) => <Path key={d} d={d} fill={c.onPrimary} fillRule="evenodd" clipRule="evenodd" />)
+          : icon.d.map((d) => (
+              <Path key={d} d={d} stroke={c.textSecondary} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin={icon.join ? 'round' : undefined} />
+            ))}
       </Svg>
     );
   };

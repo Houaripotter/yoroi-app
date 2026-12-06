@@ -8,7 +8,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, Pressable, ScrollView, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+// 6 décembre 2026 (règle 4 de la vidéo « app premium ») : une seule famille d'icônes, Lucide
+import { CircleCheck, Crown, ScanQrCode, UserPlus, type LucideIcon } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { INK_TAB_BAR_SPACE } from '@/components/yoroi/v2/InkTabBar';
@@ -29,9 +30,10 @@ import { codeErreur } from '@/lib/v2/social/compte';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import type { Publication } from '@/lib/v2/social/fil';
 
-function BoutonRond({ icone, label, onPress }: { icone: React.ComponentProps<typeof MaterialCommunityIcons>['name']; label: string; onPress: () => void }) {
+function BoutonRond({ icone, label, onPress }: { icone: LucideIcon; label: string; onPress: () => void }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
+  const Icone = icone;
   return (
     <Pressable
       onPress={() => { tapLeger(); onPress(); }}
@@ -39,7 +41,7 @@ function BoutonRond({ icone, label, onPress }: { icone: React.ComponentProps<typ
       accessibilityLabel={label}
       style={({ pressed }) => ({ minHeight: 44, minWidth: 44, paddingHorizontal: 12, borderRadius: 22, backgroundColor: pressed ? c.fillSoft : c.surface, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, shadowColor: '#1B2A44', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 })}
     >
-      <MaterialCommunityIcons name={icone} size={20} color={c.ink} />
+      <Icone size={20} color={c.ink} strokeWidth={2.2} />
     </Pressable>
   );
 }
@@ -80,7 +82,7 @@ function PremiereFois({ onCommencer }: { onCommencer: () => void }) {
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6, paddingTop: 10 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {marches.map((m) => (
           <View key={m.cle} style={{ width: 72, alignItems: 'center', gap: 4 }}>
-            {m.place === 0 ? <MaterialCommunityIcons name="crown" size={24} color={ANNEAUX[0]} style={{ marginBottom: -6 }} /> : null}
+            {m.place === 0 ? <Crown size={22} color={ANNEAUX[0]} fill={ANNEAUX[0]} strokeWidth={2} style={{ marginBottom: -4 }} /> : null}
             <View style={{ borderRadius: m.t, borderWidth: 3, borderColor: ANNEAUX[m.place], padding: 1, backgroundColor: '#FFFFFF' }}>
               <Avatar cle={m.cle} taille={m.t} />
             </View>
@@ -97,7 +99,7 @@ function PremiereFois({ onCommencer }: { onCommencer: () => void }) {
       <View style={{ alignSelf: 'stretch', borderRadius: 18, backgroundColor: creme.fond, padding: 14, gap: 8 }}>
         {promesses.map((p) => (
           <View key={p} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-            <MaterialCommunityIcons name="check-circle" size={18} color={creme.texte} />
+            <CircleCheck size={18} color={creme.texte} strokeWidth={2.4} />
             <Ink size={13.5} weight="bold" color={creme.texte} style={{ flex: 1 }}>
               {p}
             </Ink>
@@ -163,8 +165,8 @@ export default function AmisScreen() {
           </Ink>
           {pret ? (
             <>
-              <BoutonRond icone="account-plus" label={traduire('Ajouter un ami')} onPress={() => router.push('/classements')} />
-              <BoutonRond icone="qrcode-scan" label={traduire('Scanner le QR code d’un ami')} onPress={() => router.push('/scanner-ami' as never)} />
+              <BoutonRond icone={UserPlus} label={traduire('Ajouter un ami')} onPress={() => router.push('/classements')} />
+              <BoutonRond icone={ScanQrCode} label={traduire('Scanner le QR code d’un ami')} onPress={() => router.push('/scanner-ami' as never)} />
             </>
           ) : null}
         </View>

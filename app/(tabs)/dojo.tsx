@@ -55,7 +55,7 @@ import { DojoNouveau } from '@/components/yoroi/v2/dojo/DojoNouveau';
 import { CarteCommunaute } from '@/components/yoroi/v2/classements/CarteCommunaute';
 import { BoutonPause, FeuillePause } from '@/components/yoroi/v2/dojo/PauseSemaine';
 import { VisiteDojo, etatVisiteDojo, type CibleDojo, type Rect } from '@/components/yoroi/v2/dojo/VisiteDojo';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { RectangleVertical } from 'lucide-react-native';
 import { programmerRappelCoffre } from '@/lib/v2/dojo/rappelCoffre';
 import { proposerNotifications, reprogrammerRappels } from '@/lib/v2/notifications/permission';
 import type { BeltInfo, Celebration as CelebrationData, PauseKind, WeekStatus, WelcomeSummary } from '@/lib/v2/armure';
@@ -599,8 +599,8 @@ export default function Dojo() {
               </View>
               <View style={{ alignItems: 'center', gap: 2 }} accessible accessibilityLabel={traduirePluriel((st?.shields ?? 0), (st?.shields ?? 0) > 1, "{0} joker sur 2", "{0} jokers sur 2", st?.shields ?? 0)}>
                 <View style={{ flexDirection: 'row', gap: 2 }}>
-                  <MaterialCommunityIcons name={(st?.shields ?? 0) >= 1 ? 'cards-playing' : 'cards-playing-outline'} size={28} color={(st?.shields ?? 0) >= 1 ? c.gold : c.textMuted} />
-                  <MaterialCommunityIcons name={(st?.shields ?? 0) >= 2 ? 'cards-playing' : 'cards-playing-outline'} size={28} color={(st?.shields ?? 0) >= 2 ? c.gold : c.textMuted} />
+                  <RectangleVertical size={26} strokeWidth={2.2} color={(st?.shields ?? 0) >= 1 ? c.gold : c.textMuted} fill={(st?.shields ?? 0) >= 1 ? c.gold : 'transparent'} />
+                  <RectangleVertical size={26} strokeWidth={2.2} color={(st?.shields ?? 0) >= 2 ? c.gold : c.textMuted} fill={(st?.shields ?? 0) >= 2 ? c.gold : 'transparent'} />
                 </View>
                 <Ink size={11} weight="bold" color={c.textMuted}>{(st?.shields ?? 0) === 0 ? traduire('aucun joker') : traduirePluriel(st?.shields ?? 0, (st?.shields ?? 0) > 1, "{0} joker", "{0} jokers", st?.shields)}</Ink>
               </View>
