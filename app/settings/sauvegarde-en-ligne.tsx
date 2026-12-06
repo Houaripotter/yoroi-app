@@ -27,6 +27,7 @@ import type { TeinteA } from '@/components/yoroi/v2/seances/kitA';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { traduire, LOCALE, DECIMAL } from '@/lib/i18n/tr';
+import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import { logger } from '@/lib/security/logger';
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
 import { connexionDisponible, seConnecter } from '@/lib/v2/social/connexion';
@@ -155,7 +156,8 @@ export default function SauvegardeEnLigneScreen() {
       if (e === 'connexion' || e === 'eteinte') setFournisseur(await connexionDisponible());
     } catch (err) {
       logger.warn('[sauvegarde en ligne] état', err);
-      setEtape('eteinte');
+      // 6 décembre 2026 : une erreur n'éteint pas ta sauvegarde, elle attend le réseau
+      setEtape('hors_ligne');
     }
   }, []);
 
@@ -390,6 +392,8 @@ export default function SauvegardeEnLigneScreen() {
         <BoutonTexte label={traduire('Repartir de zéro')} onPress={repartir} danger disabled={!!occupe} />
       </Carte>
     );
+  } else if (etape === 'hors_ligne') {
+    contenu = <CarteHorsLigne texte={traduire('Ta sauvegarde en ligne reste active. YOROI vérifiera dès que le réseau revient, rien ne sera écrasé.')} onReessayer={charger} />;
   } else if (etape === 'sans_cle') {
     contenu = (
       <Ink size={14} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', paddingVertical: 40 }}>

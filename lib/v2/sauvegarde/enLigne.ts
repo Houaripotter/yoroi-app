@@ -167,7 +167,7 @@ async function ecrireEtatLocal(e: Partial<EtatLocal>): Promise<void> {
 // ---------------------------------------------------------------------------------------------
 // L'état, pour l'écran
 // ---------------------------------------------------------------------------------------------
-export type Etape = 'non_configure' | 'eteinte' | 'connexion' | 'existe_ailleurs' | 'sans_cle' | 'prete';
+export type Etape = 'non_configure' | 'eteinte' | 'connexion' | 'existe_ailleurs' | 'sans_cle' | 'prete' | 'hors_ligne';
 
 export async function etapeActuelle(): Promise<Etape> {
   if (!serveurConfigure()) return 'non_configure';
@@ -175,10 +175,13 @@ export async function etapeActuelle(): Promise<Etape> {
   if (!(await idConnecteSauvegarde())) return 'connexion';
   if (await lireSecrets()) return 'prete';
   // connecté sans clé : une sauvegarde existe déjà (nouveau téléphone) ou tout est à créer
+  // 6 décembre 2026 (audit « casse ton app ») : si la liste ne se lit pas (réseau coupé, serveur en erreur), on ne
+  // conclut JAMAIS « aucune sauvegarde » : l'écran créerait une nouvelle clé et rendrait illisibles les sauvegardes
+  // d'un ancien téléphone. On attend le réseau.
   try {
     return (await listerEnLigne()).length > 0 ? 'existe_ailleurs' : 'sans_cle';
   } catch {
-    return 'sans_cle';
+    return 'hors_ligne';
   }
 }
 
