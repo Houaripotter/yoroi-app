@@ -2639,8 +2639,14 @@ export default function SeanceMuscu() {
       </Sheet>
 
       {/* Fin de seance */}
-      <Sheet visible={finishOpen} onClose={() => setFinishOpen(false)} title={draft.editId ? traduire('Enregistrer les changements ?') : draft.form ? traduire('Enregistrer la séance ?') : traduire('Terminer la séance ?')} scroll>
-        <SportRibbon sport={draft.sport} femme={femme} sub={draft.label && sansTiret(draft.label) !== getSportName(draft.sport) ? sansTiret(traduire(draft.label)) : undefined} />
+      {/* 6 décembre 2026 (Houari : « une bonne pop-up bien au milieu, plus belle ») : fenêtre centrée, médaille en haut, chiffres en grand */}
+      <Sheet centre visible={finishOpen} onClose={() => setFinishOpen(false)} title={draft.editId ? traduire('Enregistrer les changements ?') : draft.form ? traduire('Enregistrer la séance ?') : summary.sets > 0 ? traduire('Bien joué !') : traduire('Terminer la séance ?')} scroll>
+        <View style={{ alignItems: 'center', gap: 4, marginTop: -2 }}>
+          {summary.sets > 0 ? <StickerSinon nom={summary.records > 0 ? 'medaille_or' : 'medaille_argent'} taille={72} /> : null}
+          <Ink size={14.5} weight="extraBold" color={c.textSecondary} numberOfLines={1}>
+            {draft.label && sansTiret(draft.label) !== getSportName(draft.sport) ? sansTiret(traduire(draft.label)) : traduire(getSportName(draft.sport))}
+          </Ink>
+        </View>
         {/* series pas encore validees : en haut, avec de quoi agir (16 octobre 2026) */}
         {summary.pending > 0 ? (
           <View style={{ gap: 10, padding: 14, borderRadius: 18, backgroundColor: intensite(3).tint }}>
@@ -2861,10 +2867,11 @@ function CarteCardioEnDirect(p: Omit<React.ComponentProps<typeof CarteCardio>, '
 
 function Stat({ label, value, ton: t }: { label: string; value: string; ton: TonSeance }) {
   const p = ton(t);
+  // 6 décembre 2026 : le chiffre en grand, centré, dans la couleur de la case
   return (
-    <View style={{ flex: 1, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 20, backgroundColor: p.fond, gap: 2 }}>
-      <Ink size={12.5} weight="extraBold" color={p.encre} numberOfLines={1}>{label.charAt(0).toUpperCase() + label.slice(1)}</Ink>
-      <Ink size={22} weight="black" tight numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{value}</Ink>
+    <View style={{ flex: 1, minWidth: 0, paddingVertical: 12, paddingHorizontal: 8, borderRadius: 20, backgroundColor: p.fond, gap: 2, alignItems: 'center' }}>
+      <Ink size={26} weight="black" tight color={p.encre} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{value}</Ink>
+      <Ink size={12} weight="extraBold" color={p.encre} numberOfLines={1} style={{ opacity: 0.8 }}>{label.charAt(0).toUpperCase() + label.slice(1)}</Ink>
     </View>
   );
 }

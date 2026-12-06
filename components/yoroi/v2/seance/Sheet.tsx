@@ -9,8 +9,10 @@ import { Ink } from '@/components/yoroi/v2/Ink';
 import { intensite } from '@/lib/v2/intensite';
 import { traduire } from '@/lib/i18n/tr';
 import { useFeuilleCentree } from '@/lib/v2/nav/useGrandEcran';
+import { CroixFermer } from '@/components/yoroi/v2/ui/FermerFeuille';
 
-export function Sheet({ visible, onClose, title, children, scroll = false }: { visible: boolean; onClose: () => void; title?: string; children: React.ReactNode; scroll?: boolean }) {
+/** 6 décembre 2026 (Houari : « une bonne pop-up bien au milieu ») : `centre` en fait une fenêtre au centre de l'écran, avec une croix */
+export function Sheet({ visible, onClose, title, children, scroll = false, centre = false }: { visible: boolean; onClose: () => void; title?: string; children: React.ReactNode; scroll?: boolean; centre?: boolean }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
@@ -18,10 +20,26 @@ export function Sheet({ visible, onClose, title, children, scroll = false }: { v
   const centree = useFeuilleCentree();
   const body = (
     <View style={{ gap: 12 }}>
-      {title ? <Ink size={22} weight="black" tight style={{ paddingHorizontal: 4 }}>{title}</Ink> : null}
+      {title ? <Ink size={centre ? 24 : 22} weight="black" tight style={{ paddingHorizontal: centre ? 36 : 4, textAlign: centre ? 'center' : undefined }}>{title}</Ink> : null}
       {children}
     </View>
   );
+  if (centre) {
+    return (
+      <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent supportedOrientations={['portrait', 'landscape']}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+          <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(16,18,30,0.55)', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 16, paddingTop: insets.top + 12, paddingBottom: insets.bottom + 12 }} accessibilityLabel={traduire('Fermer')}>
+            <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: 460, maxHeight: '100%', backgroundColor: c.background, borderRadius: 30, paddingTop: 20, paddingHorizontal: 18, paddingBottom: 16, shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 30, shadowOffset: { width: 0, height: 14 }, elevation: 16 }}>
+              <View style={{ position: 'absolute', right: 12, top: 12, zIndex: 2 }}>
+                <CroixFermer onPress={onClose} />
+              </View>
+              {scroll ? <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>{body}</ScrollView> : body}
+            </Pressable>
+          </Pressable>
+        </KeyboardAvoidingView>
+      </Modal>
+    );
+  }
   return (
     <Modal visible={visible} transparent animationType={centree ? 'fade' : 'slide'} onRequestClose={onClose} statusBarTranslucent supportedOrientations={centree ? ['portrait', 'landscape'] : undefined}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
