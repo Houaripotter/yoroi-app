@@ -18,7 +18,7 @@ import { Hanko } from '@/components/yoroi/v2/seance/Hanko';
 import { Icon } from '@/components/yoroi/v2/seance/Icon';
 import { Stepper } from '@/components/yoroi/v2/seance/Stepper';
 import type { CombatMethode, CombatResultat, Competition } from '@/lib/fighterMode';
-import { addCombat, getCompetitions } from '@/lib/fighterModeService';
+import { addCombat, deleteCombat, getCompetitions } from '@/lib/fighterModeService';
 import { getLatestWeight } from '@/lib/database';
 import { logger } from '@/lib/security/logger';
 import { isoDay } from '@/lib/v2/seance/format';
@@ -109,7 +109,7 @@ export default function SeanceMatch() {
     savingRef.current = true;
     setSaving(true);
     try {
-      await addCombat({
+      const idCombat = await addCombat({
         competition_id: competitionId ?? undefined,
         date,
         resultat: result,
@@ -128,7 +128,10 @@ export default function SeanceMatch() {
       // 6 décembre 2026 : le bouton se resserre en rond vert avec la coche, puis on repart avec « Combat enregistré »
       marquerOk();
       await new Promise((r) => setTimeout(r, 650));
-      montrerToast(traduire('Combat enregistré'));
+      montrerToast(traduire('Combat enregistré'), 'ok', idCombat ? {
+        libelle: traduire('Annuler'),
+        faire: () => { void deleteCombat(idCombat).then(() => DeviceEventEmitter.emit(DATA_CHANGED_EVENT)).catch((e) => logger.warn('[combat] annuler', e)); },
+      } : undefined);
       router.back();
     } catch (err) {
       logger.error('Enregistrement du combat impossible', err);

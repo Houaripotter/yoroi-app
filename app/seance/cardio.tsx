@@ -10,7 +10,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Image, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { selectionAsync } from '@/lib/v2/vibrations';
+import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { fontStyle } from '@/components/yoroi/fonts';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -41,7 +41,7 @@ import { P, blancA } from '@/components/yoroi/livePalette';
 import { traduire } from '@/lib/i18n/tr';
 import { programmeParId } from '@/lib/v2/programmes/catalogue';
 import { marquerJourFait } from '@/lib/v2/programmes/suivi';
-import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 
 const RPE = [
@@ -77,6 +77,7 @@ export default function SeanceCardio() {
   const [femme, setFemme] = useState(false);
   const [finishOpen, setFinishOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [ok, marquerOk] = useReussi(5000);
   // garde synchrone : deux appuis rapproches n'enregistrent jamais la seance deux fois
   const savingRef = useRef(false);
   const finished = useRef(false);
@@ -327,6 +328,10 @@ export default function SeanceCardio() {
         router.back();
         return;
       }
+      // 6 décembre 2026 : le bouton se resserre en rond vert avec la coche, la main vibre, puis l'écran de fin
+      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      marquerOk();
+      await new Promise((r) => setTimeout(r, 600));
       router.replace({ pathname: '/seance/fin' as any, params: { id: String(result.id) } });
     } catch (err) {
       finished.current = false;
@@ -486,7 +491,7 @@ export default function SeanceCardio() {
           {calories > 0 ? <MiniStat label="calories" value={String(Math.round(calories))} /> : null}
         </View>
         {draft.details ? <SessionDetailsForm value={draft.details} onChange={setDetails} sport={draft.sport} showWhen={!!draft.form} hideDuration /> : null}
-        <BoutonPrincipal onPress={save} disabled={saving} loading={saving} label={draft.editId ? traduire('Enregistrer les changements') : traduire('Enregistrer la séance')} />
+        <BoutonPrincipal onPress={save} disabled={saving && !ok} loading={saving && !ok} reussi={ok ? traduire('Séance enregistrée') : false} label={draft.editId ? traduire('Enregistrer les changements') : traduire('Enregistrer la séance')} />
         <Pressable onPress={abandon} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Ink size={14} weight="bold" color={c.textMuted}>{draft.form ? traduire('Quitter sans enregistrer') : traduire('Abandonner la séance')}</Ink>
         </Pressable>

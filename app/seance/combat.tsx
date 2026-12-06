@@ -49,7 +49,7 @@ import { P, blancA } from '@/components/yoroi/livePalette';
 import { traduire, LOCALE } from '@/lib/i18n/tr';
 import { programmeParId } from '@/lib/v2/programmes/catalogue';
 import { marquerJourFait } from '@/lib/v2/programmes/suivi';
-import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 
@@ -93,6 +93,7 @@ export default function SeanceCombat() {
   const [detailFor, setDetailFor] = useState<number | null>(null);
   const [finishOpen, setFinishOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [ok, marquerOk] = useReussi(5000);
   // garde synchrone : deux appuis rapproches n'enregistrent jamais la seance deux fois
   const savingRef = useRef(false);
   const [themeCat, setThemeCat] = useState(0);
@@ -480,6 +481,10 @@ export default function SeanceCombat() {
         router.back();
         return;
       }
+      // 6 décembre 2026 : le bouton se resserre en rond vert avec la coche, la main vibre, puis l'écran de fin
+      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      marquerOk();
+      await new Promise((r) => setTimeout(r, 600));
       router.replace({ pathname: '/seance/fin' as any, params: { id: String(result.id) } });
     } catch (err) {
       finished.current = false;
@@ -912,7 +917,7 @@ export default function SeanceCombat() {
           </Pressable>
         )}
         {draft.details ? <SessionDetailsForm value={draft.details} onChange={(patch) => update((d) => (d.details ? { ...d, details: { ...d.details, ...patch } } : d))} sport={draft.sport} showWhen={!!draft.form} /> : null}
-        <BoutonPrincipal onPress={save} disabled={saving} loading={saving} label={draft.editId ? traduire('Enregistrer les changements') : traduire('Enregistrer la séance')} />
+        <BoutonPrincipal onPress={save} disabled={saving && !ok} loading={saving && !ok} reussi={ok ? traduire('Séance enregistrée') : false} label={draft.editId ? traduire('Enregistrer les changements') : traduire('Enregistrer la séance')} />
         <Pressable onPress={abandon} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Ink size={14} weight="bold" color={c.textMuted}>{draft.form ? traduire('Quitter sans enregistrer') : traduire('Abandonner la séance')}</Ink>
         </Pressable>

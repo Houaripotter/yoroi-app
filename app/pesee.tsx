@@ -42,6 +42,7 @@ import { apresMesure } from '@/lib/v2/bilan/reglage';
 import { traduire } from '@/lib/i18n/tr';
 import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
+import { deleteWeight } from '@/lib/database';
 
 const TICK = 12; // pixels pour 0,1 kg
 const SPAN = 30; // kilos de part et d'autre
@@ -364,7 +365,7 @@ export default function Pesee() {
         const v = parseValue(text[f.key], f);
         if (v !== undefined) compo[f.key] = v;
       }
-      await saveWeighIn({ date, weight: value, compo, rowId: editId ?? row?.id ?? null, health: healthDay }, history);
+      const ecrit = await saveWeighIn({ date, weight: value, compo, rowId: editId ?? row?.id ?? null, health: healthDay }, history);
       if (!editId && !row) {
         // mesure : le fait, jamais la valeur
         track('poids_saisi', { methode: healthDay ? 'sante' : 'manuel', tranche_pesees: trancheUsage(history.length + 1) });
@@ -375,7 +376,12 @@ export default function Pesee() {
       // 6 décembre 2026 (vidéo « app premium ») : le bouton se resserre en rond vert avec la coche, puis on repart
       marquerOk();
       await new Promise((r) => setTimeout(r, 650));
-      montrerToast(editId || row ? traduire('Pesée corrigée') : traduire('Pesée enregistrée'));
+      // une nouvelle pesée peut être annulée 5 secondes (elle part à la corbeille, comme une suppression)
+      const idNouveau = ecrit.inserted ? ecrit.id : undefined;
+      montrerToast(editId || row ? traduire('Pesée corrigée') : traduire('Pesée enregistrée'), 'ok', idNouveau ? {
+        libelle: traduire('Annuler'),
+        faire: () => { void deleteWeight(idNouveau).then(() => DeviceEventEmitter.emit(DATA_CHANGED_EVENT)).catch((e) => logger.warn('[pesee] annuler', e)); },
+      } : undefined);
       // Le bilan seulement pour ta pesee la plus recente (pas pour une correction du passe)
       const latest = !editId && !history.some((w) => w.date.slice(0, 10) > date);
       if (!latest) {
