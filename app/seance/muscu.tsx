@@ -283,6 +283,10 @@ export default function SeanceMuscu() {
   const [femme, setFemme] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [menuFor, setMenuFor] = useState<string | null>(null);
+  // 7 décembre 2026 (Houari : « c'est trop compliqué, il faut faciliter », il choisit « liste unique comme Hevy ») :
+  // en direct, tous les exercices les uns sous les autres, chacun avec son tableau de séries. false : un exercice
+  // ouvert seul (un cardio, par exemple), avec « Tous les exercices » pour revenir.
+  const [vueListe, setVueListe] = useState(true);
   const [noteFor, setNoteFor] = useState<string | null>(null);
   const [priseFor, setPriseFor] = useState<string | null>(null);
   const [finishOpen, setFinishOpen] = useState(false);
@@ -671,6 +675,8 @@ export default function SeanceMuscu() {
     if (exoVu.current === id) return;
     exoVu.current = id;
     serieBas.current = null;
+    // 7 décembre 2026 : en liste, cocher une série d'un autre exercice ne fait pas remonter la page
+    if (vueListe && !draft?.form) return;
     // 1er décembre 2026, Houari : un nouvel exercice s'ouvre toujours en haut de la page (vidéo, guide, puis séries)
     const t = setTimeout(() => {
       scrollRef.current?.scrollTo({ y: 0, animated: false });
@@ -1736,7 +1742,8 @@ export default function SeanceMuscu() {
   // en direct : la barre d'action fixe du bas (valider, exercice suivant, terminer) prend sa place
   const cardioActif = !!current?.cardio && activeIndex >= 0;
   // 7 décembre 2026 : pendant l'étape d'échauffement, ses propres boutons ; la barre revient au premier exercice
-  const barreOn = !draft.form && !restOn && !cardioActif && !(vueFocus && etapeEchauffement);
+  const modeListe = !draft.form && vueListe && !!current;
+  const barreOn = !draft.form && !restOn && !cardioActif && !(vueFocus && etapeEchauffement) && !modeListe;
   const bottomSpace = insets.bottom + (restOn ? (draft.form ? 110 : 420) : barreOn ? 130 : 30);
   const hCurrent = current ? hist.map.get(normName(current.name)) : undefined;
   const repTous = current ? reperesDe(indexRep, current.name) : null;
@@ -1871,8 +1878,8 @@ export default function SeanceMuscu() {
         </View>
       ) : null}
 
-      {/* Avancement : une barre par exercice */}
-      {draft.exercises.length > 0 ? (
+      {/* Avancement : une barre par exercice (pas en liste : tout est déjà sous tes yeux) */}
+      {draft.exercises.length > 0 && !modeListe ? (
         <View style={{ flexDirection: 'row', gap: 5, paddingHorizontal: 16, marginTop: 10 }} accessibilityLabel={traduire("Exercice {0} sur {1}", draft.exercises.indexOf(current!) + 1, draft.exercises.length)}>
           {draft.exercises.map((e) => {
             const isCur = e.id === current?.id;
@@ -1887,6 +1894,12 @@ export default function SeanceMuscu() {
       ) : null}
 
       <ScrollView ref={scrollRef} onScroll={(e) => { scrollY.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={32} onLayout={(e) => { vueH.current = e.nativeEvent.layout.height; }} contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: bottomSpace, gap: 12 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="interactive" showsVerticalScrollIndicator={false}>
+        {!draft.form && !vueListe && current ? (
+          <Pressable onPress={() => setVueListe(true)} accessibilityRole="button" accessibilityLabel={traduire('Tous les exercices')} hitSlop={6} style={({ pressed }) => ({ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: pressed ? c.border : c.accentTint })}>
+            <Icon name="back" size={14} color={c.accentText} strokeWidth={2.6} />
+            <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Tous les exercices')}</Ink>
+          </Pressable>
+        ) : null}
         {!current ? (
           <EmptyStart
             image={sportImage(draft.sport, femme, 1)}
@@ -1894,6 +1907,70 @@ export default function SeanceMuscu() {
             onPick={(h) => addExercise(h.name, h.muscle)}
             onLibrary={() => setPickerOpen(true)}
           />
+        ) : modeListe ? (
+          // 7 décembre 2026 : la séance en une liste, comme Hevy. Chaque exercice : sa vignette et son nom (un toucher
+          // ouvre la fiche et la vidéo), ses séries en tableau, la coche. Rien d'autre à apprendre.
+          <View style={{ gap: 14 }}>
+            {etapeEchauffement ? (() => {
+              const exM = draft.exercises.find((e) => e.sets.some((x) => x.type === 'warmup')) ?? null;
+              return (
+                <CarteEchauffement
+                  e={etapeEchauffement}
+                  libelleFait={traduire('Échauffement fini, on attaque')}
+                  libellePasser={traduire('Passer l’échauffement')}
+                  onFait={() => update((d) => ({ ...d, echauffement: 'fait', exercises: d.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => (x.type === 'warmup' ? { ...x, done: true } : x)) })) }))}
+                  onPasser={() => update((d) => ({ ...d, echauffement: 'passe', exercises: d.exercises.map((e) => ({ ...e, sets: e.sets.filter((x) => x.type !== 'warmup' || x.done) })) }))}
+                >
+                  {exM ? <MonteeEchauffement nom={sansTiret(traduire(nomFr(sansPrise(exM.name).base)))} sets={exM.sets.filter((x) => x.type === 'warmup')} unite={unite} onCocher={(id, fait) => setValue(exM.id, id, { done: fait })} /> : null}
+                </CarteEchauffement>
+              );
+            })() : null}
+            {draft.exercises.map((e) => {
+              const travailE = e.sets.filter((x) => x.type !== 'warmup');
+              const faitesE = travailE.filter((x) => x.done).length;
+              const fini = travailE.length > 0 && faitesE === travailE.length;
+              const actifE = e.sets.findIndex((x) => !x.done && x.type !== 'warmup');
+              const titre = sansTiret(traduire(nomFr(sansPrise(e.name).base)));
+              return (
+                <View key={e.id} style={[carteBlanche(c.surface, c.divider), { padding: 12, gap: 10, borderRadius: 24 }]}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <Pressable onPress={() => ouvrirApercu(e)} accessibilityRole="button" accessibilityLabel={traduire('Voir {0}', titre)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                      <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={50} />
+                      <View style={{ flex: 1 }}>
+                        <Ink size={16} weight="black" color={c.accentText} numberOfLines={2}>{titre}</Ink>
+                        <Ink size={12.5} weight="bold" color={fini ? ton('menthe').encre : c.textSecondary}>
+                          {e.cardio ? traduire('Cardio') : fini ? traduire('Terminé · {0} séries', faitesE) : traduire('{0} sur {1} séries · repos {2}', faitesE, travailE.length, fmtClock(reposDe(draft, e)))}
+                        </Ink>
+                      </View>
+                    </Pressable>
+                    <Pressable onPress={() => setMenuFor(e.id)} accessibilityRole="button" accessibilityLabel={traduire("Options de l'exercice")} hitSlop={6} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.border : c.fillSoft })}>
+                      <Icon name="more" size={18} color={c.textSecondary} />
+                    </Pressable>
+                  </View>
+                  {e.notes ? <Ink size={13} color={c.textSecondary} numberOfLines={2} style={{ paddingHorizontal: 4 }}>{e.notes}</Ink> : null}
+                  {e.cardio ? (
+                    <BoutonPrincipal label={traduire('Ouvrir le cardio')} hauteur={50} rayon={16} tailleTexte={15} onPress={() => { update((d) => allerAExercice(d, e.id)); setVueListe(false); }} />
+                  ) : (
+                    <ListeSeries
+                      nom={sansPrise(e.name).base}
+                      sets={e.sets}
+                      activeIndex={actifE}
+                      unite={unite}
+                      onModifier={(id, patch) => setValue(e.id, id, patch)}
+                      onAjouter={() => addSet(e)}
+                      onCocher={(i) => { update((d) => allerAExercice(d, e.id)); validate(e, i); }}
+                      onDecocher={(id) => { setValue(e.id, id, { done: false, record: false }); update((d) => ({ ...d, restEndsAt: null })); }}
+                    />
+                  )}
+                </View>
+              );
+            })}
+            <Pressable onPress={() => setPickerOpen(true)} accessibilityRole="button" accessibilityLabel={traduire('Ajouter un exercice')} style={({ pressed }) => ({ minHeight: 54, borderRadius: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: pressed ? c.border : c.accentTint })}>
+              <Icon name="plus" size={18} color={c.accentText} strokeWidth={2.6} />
+              <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Ajouter un exercice')}</Ink>
+            </Pressable>
+            <BoutonPrincipal label={traduire('Terminer la séance')} onPress={() => setFinishOpen(true)} />
+          </View>
         ) : vueFocus ? (
           (() => {
             // 6 décembre 2026 (Houari : « voir la vidéo et en même temps noter le poids ») : l'écran focus tient sur un
