@@ -275,6 +275,11 @@ export default function Reglages() {
           <ProfileHeader profile={profile} espace={espace} rankIndex={rankIndex} onPress={() => go('/profile')} onEditPhoto={() => go(ROUTES_PERSONNALISER.photo)} />
         </View>
 
+        {/* 7 décembre 2026 (Houari : « les rappels, faciles à trouver ») : une ligne à part, tout en haut */}
+        <Card>
+          <ValueRow first tint={TUILE.or} icon="bell" sticker="rappels" label={traduire("Rappels")} sub={traduire("Ta pesée, tes séances, l’eau")} value={remValue} onPress={() => go('/notifications')} />
+        </Card>
+
         {/* 30 octobre 2026 : en grand ecran, Ton entrainement et Tes reglages cote a cote */}
         <Rangee actif={page.grand}>
         <Colonne actif={page.grand} largeur={demi} espace={10}>
@@ -283,7 +288,6 @@ export default function Reglages() {
           <ValueRow first tint={TUILE.indigo} icon="dumbbell" sticker="mes_sports" label={traduire("Mes sports")} value={nbSports ? traduirePluriel(nbSports, nbSports > 1, "{0} sport", "{0} sports", nbSports) : traduire('À choisir')} valueColor={nbSports ? undefined : c.accent} onPress={() => go('/espace/sports')} />
           <ValueRow tint={TUILE.bleu} icon="calendar" sticker="calendrier" label={traduire("Calendrier et clubs")} onPress={() => go('/planning?tab=mois')} />
           <ValueRow tint={TUILE.mousse} icon="target" sticker="objectif_semaine" label={traduire("Objectif de la semaine")} sub={espace.joursSemaine?.length ? joursTexte(espace.joursSemaine).replace(/^./, (x) => x.toUpperCase()) : undefined} value={obj ? traduirePluriel(obj, obj > 1, "{0} séance", "{0} séances", obj) : traduire('À choisir')} valueColor={obj ? undefined : c.accent} onPress={() => setObjectifOpen(true)} />
-          <ValueRow tint={TUILE.or} icon="bell" sticker="rappels" label={traduire("Rappels")} value={remValue} onPress={() => go('/notifications')} />
           {/* 30 octobre 2026 : exercices écartés en séance (lib/v2/seances/exercicesEcartes.ts) */}
           <ValueRow tint={TUILE.ardoise} icon="dumbbell" sticker="refresh" label={traduire('Exercices écartés')} value={nbEcartes ? String(nbEcartes) : traduire('Aucun')} onPress={() => go('/settings/exercices-ecartes')} />
           <ValueRow tint={TUILE.bleu} icon="pulse" sticker="bilan" label={traduire("Bilan après chaque mesure")} sub={traduire("Pesée, composition, mensurations et séances")} value={bilanAuto ? traduire('Activé') : traduire('Coupé')} valueColor={bilanAuto ? c.successText : undefined} onPress={() => { const n = !bilanAuto; setBilanAuto(n); ecrireBilanAuto(n).catch(() => {}); }} />

@@ -4,13 +4,16 @@
  * et le menu « ... » : Masquer, Signaler, Bloquer l'auteur, ou Supprimer si c'est la tienne.
  */
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
-import React, { useEffect, useState } from 'react';
-import { ActionSheetIOS, Platform, Pressable, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { ActionSheetIOS, Animated, Platform, Pressable, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Heart, MessageCircle } from 'lucide-react-native';
+import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { Image } from 'expo-image';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
-import { Pastille, useCarteA, useTeinte } from '@/components/yoroi/v2/seances/kitA';
+import { useCarteA } from '@/components/yoroi/v2/seances/kitA';
 import { Avatar } from '@/components/yoroi/v2/classements/kit';
 import { getSportName } from '@/lib/sports';
 import { DECIMAL, traduire, traduirePluriel } from '@/lib/i18n/tr';
@@ -19,16 +22,29 @@ import { basculerJaime, lienPhoto, masquerPublication, supprimerPublication } fr
 import type { Publication, ResumePublication } from '@/lib/v2/social/fil';
 import { ilYA } from './commun';
 
+/**
+ * 7 décembre 2026 (Houari : « les deux apps doivent avoir le même bel affichage ») : la séance en grande carte
+ * orange, comme dans le fil d'INRO (components/social/CarteFil.tsx) : le titre, puis la ligne des chiffres.
+ */
+const DEGRADE_SEANCE: [string, string] = ['#B4532A', '#F28C1B'];
+
+function nomSport(id: string): string {
+  try {
+    return getSportName(id);
+  } catch {
+    return id;
+  }
+}
+
+function titreResume(r: ResumePublication): string {
+  if (r.titre) return r.titre;
+  return r.sport ? traduire('Séance de {0}', nomSport(r.sport)) : traduire('Séance du jour');
+}
+
 function pastillesResume(r: ResumePublication | null): string[] {
   if (!r) return [];
   const p: string[] = [];
-  if (r.sport) {
-    try {
-      p.push(getSportName(r.sport));
-    } catch {
-      p.push(r.sport);
-    }
-  }
+  if (r.titre && r.sport) p.push(nomSport(r.sport));
   if (r.minutes) p.push(traduire('{0} min', r.minutes));
   if (r.exercices) p.push(traduirePluriel(r.exercices, r.exercices > 1, '{0} exercice', '{0} exercices', r.exercices));
   if (r.series) p.push(traduirePluriel(r.series, r.series > 1, '{0} série', '{0} séries', r.series));
@@ -57,9 +73,12 @@ export function CartePublication({
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const carte = useCarteA();
-  const menthe = useTeinte('menthe');
-  const peche = useTeinte('peche');
   const [photo, setPhoto] = useState<string | null>(null);
+  // la photo (ou la carte de séance choisie) garde ses proportions : rien n'est coupé
+  const [ratio, setRatio] = useState(4 / 5);
+  // double toucher sur la carte ou la photo pour aimer, avec un cœur qui apparaît (comme INRO)
+  const dernierToucher = useRef(0);
+  const coeur = useRef(new Animated.Value(0)).current;
   const [aime, setAime] = useState(p.liked_by_me);
   const [nb, setNb] = useState(p.likes);
 
@@ -123,9 +142,24 @@ export function CartePublication({
   };
 
   const pastilles = pastillesResume(p.summary);
+  const resume = p.summary && Object.keys(p.summary).length ? p.summary : null;
+  const toucher = () => {
+    const t = Date.now();
+    if (t - dernierToucher.current < 300) {
+      dernierToucher.current = 0;
+      if (!aime) void jaime();
+      coeur.setValue(0);
+      Animated.sequence([
+        Animated.spring(coeur, { toValue: 1, useNativeDriver: true, friction: 5 }),
+        Animated.timing(coeur, { toValue: 0, duration: 260, delay: 380, useNativeDriver: true }),
+      ]).start();
+    } else {
+      dernierToucher.current = t;
+    }
+  };
 
   return (
-    <View style={[carte, { padding: 16, gap: 12 }]}>
+    <View style={[carte, { padding: 14, gap: 12 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <Avatar cle={p.avatar_key} taille={44} />
         <View style={{ flex: 1, minWidth: 0 }}>
@@ -133,7 +167,7 @@ export function CartePublication({
             {p.pseudo}
           </Ink>
           <Ink size={12.5} weight="medium" color={c.textMuted}>
-            {p.kind === 'seance' ? `${traduire('Séance')} · ${ilYA(p.created_at)}` : ilYA(p.created_at)}
+            {ilYA(p.created_at)}
           </Ink>
         </View>
         <Pressable onPress={menu} hitSlop={10} accessibilityRole="button" accessibilityLabel={traduire('Plus d’actions')} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
@@ -143,54 +177,81 @@ export function CartePublication({
         </Pressable>
       </View>
 
+      <Pressable onPress={toucher} accessibilityHint={traduire('Touche deux fois pour aimer')} style={{ gap: 10 }}>
+        {resume ? (
+          <LinearGradient colors={DEGRADE_SEANCE} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 20, padding: 18, minHeight: 124, justifyContent: 'center', overflow: 'hidden' }}>
+            <Ink size={10.5} weight="black" color="rgba(255,255,255,0.92)" style={{ letterSpacing: 1, paddingRight: 80 }}>{traduire('SÉANCE YOROI')}</Ink>
+            <Ink size={25} weight="black" tight color="#FFFFFF" numberOfLines={2} style={{ marginTop: 4, paddingRight: 76 }}>{titreResume(resume)}</Ink>
+            {pastilles.length ? (
+              <Ink size={13} weight="extraBold" color="rgba(255,255,255,0.94)" numberOfLines={2} style={{ marginTop: 4, paddingRight: 86 }}>{pastilles.join(', ')}</Ink>
+            ) : null}
+            <View pointerEvents="none" style={{ position: 'absolute', right: 6, bottom: 2 }}>
+              <StickerSinon nom="force_eclair" taille={92} />
+            </View>
+          </LinearGradient>
+        ) : null}
+
+        {p.photo_path ? (
+          <View style={{ borderRadius: 18, overflow: 'hidden', backgroundColor: c.fillSoft, aspectRatio: ratio }}>
+            {photo ? (
+              <Image
+                source={{ uri: photo }}
+                style={{ flex: 1 }}
+                contentFit="cover"
+                accessibilityLabel={traduire('Photo de {0}', p.pseudo)}
+                transition={150}
+                onLoad={(e) => {
+                  const w = e.source?.width ?? 0;
+                  const h = e.source?.height ?? 0;
+                  if (w > 0 && h > 0) setRatio(Math.max(0.6, Math.min(1.6, w / h)));
+                }}
+              />
+            ) : null}
+          </View>
+        ) : null}
+        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center', opacity: coeur, transform: [{ scale: coeur.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1.15] }) }] }}>
+          <Heart size={96} color="#FFFFFF" fill="#FFFFFF" />
+        </Animated.View>
+      </Pressable>
+
       {p.body ? (
-        <Ink size={15.5} weight="medium" style={{ lineHeight: 22 }}>
+        <Ink size={15} weight="medium" style={{ lineHeight: 21, paddingHorizontal: 2 }}>
           {p.body}
         </Ink>
       ) : null}
 
-      {pastilles.length ? (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-          {pastilles.map((t) => (
-            <Pastille key={t} texte={t} fond={menthe.fond} couleur={menthe.texte} />
-          ))}
-        </View>
-      ) : null}
-
-      {p.photo_path ? (
-        <View style={{ borderRadius: 20, overflow: 'hidden', backgroundColor: c.fillSoft, aspectRatio: 4 / 5 }}>
-          {photo ? <Image source={{ uri: photo }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={traduire('Photo de {0}', p.pseudo)} transition={150} /> : null}
-        </View>
-      ) : null}
-
-      <View style={{ flexDirection: 'row', gap: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: 2 }}>
         <Pressable
           onPress={() => void jaime()}
+          hitSlop={6}
           accessibilityRole="button"
           accessibilityState={{ selected: aime }}
           accessibilityLabel={aime ? traduire('Ne plus aimer') : traduire('J’aime')}
-          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 14, borderRadius: 22, backgroundColor: aime ? peche.fond : pressed ? c.fillSoft : theme.isDark ? 'rgba(255,255,255,0.05)' : c.background })}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, opacity: pressed ? 0.6 : 1 })}
         >
-          <Ink size={16} weight="black" color={aime ? peche.texte : c.textSecondary}>
-            {aime ? '♥' : '♡'}
-          </Ink>
-          <Ink size={14} weight="extraBold" color={aime ? peche.texte : c.textSecondary}>
-            {String(nb)}
-          </Ink>
+          <Heart size={26} color={aime ? '#E5484D' : c.ink} fill={aime ? '#E5484D' : 'transparent'} strokeWidth={2.2} />
+          {nb > 0 ? <Ink size={15} weight="extraBold">{String(nb)}</Ink> : null}
         </Pressable>
         {onOuvrir ? (
           <Pressable
             onPress={onOuvrir}
+            hitSlop={6}
             accessibilityRole="button"
             accessibilityLabel={traduirePluriel(p.comments, p.comments > 1, '{0} commentaire', '{0} commentaires', p.comments)}
-            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 14, borderRadius: 22, backgroundColor: pressed ? c.fillSoft : theme.isDark ? 'rgba(255,255,255,0.05)' : c.background })}
+            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, opacity: pressed ? 0.6 : 1 })}
           >
-            <Ink size={14} weight="extraBold" color={c.textSecondary}>
-              {traduirePluriel(p.comments, p.comments > 1, '{0} commentaire', '{0} commentaires', p.comments)}
-            </Ink>
+            <MessageCircle size={24} color={c.ink} strokeWidth={2.2} />
+            {p.comments > 0 ? <Ink size={15} weight="extraBold">{String(p.comments)}</Ink> : null}
           </Pressable>
         ) : null}
       </View>
+      {onOuvrir && p.comments > 0 ? (
+        <Pressable onPress={onOuvrir} accessibilityRole="button" style={{ paddingHorizontal: 2, marginTop: -6 }}>
+          <Ink size={14} weight="bold" color={c.textMuted}>
+            {p.comments > 1 ? traduire('Voir les {0} commentaires', p.comments) : traduire('Voir le commentaire')}
+          </Ink>
+        </Pressable>
+      ) : null}
     </View>
   );
 }

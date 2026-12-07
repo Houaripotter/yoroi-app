@@ -84,6 +84,7 @@ export default function TesNotifications() {
   const [timer, setTimer] = useState<TimerNotifSettings | null>(null);
   const [recap, setRecap] = useState(true);
   const [risk, setRisk] = useState(true);
+  const [toutVoir, setToutVoir] = useState(false);
   const [hab, setHab] = useState<HabitudePesee>({ moment: null, actif: false });
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [unread, setUnread] = useState(0);
@@ -389,14 +390,9 @@ export default function TesNotifications() {
         </Pressable>
       </Animated.View>
 
-      {discipline ? (
-        <>
-          <SectionTitle title={traduire("Ta discipline")} sub={traduire("La régularité fait le résultat")} />
-          <RappelsDiscipline value={discipline} onChange={(n) => void changerDiscipline(n)} ecran="reglages" />
-        </>
-      ) : null}
-
-      <SectionTitle title={traduire("Ton suivi")} sub={traduire("Poids, séances et régularité")} />
+      {/* 7 décembre 2026 (Houari : « les rappels, faut que ce soit plus simple, facile à trouver ») : l'essentiel
+          d'abord (ta pesée, tes séances), tout le reste rangé derrière « Tous les autres rappels » */}
+      <SectionTitle title={traduire("L’essentiel")} sub={traduire("Tes jours de pesée et tes jours de séance")} />
       <NotifCard
         index={idx++}
         icon="scale"
@@ -408,10 +404,45 @@ export default function TesNotifications() {
         preview={{ title: traduire(`Pesée du jour`), body: traduire("Monte sur la balance pour suivre ta progression{0}!", NB), when: sayTime(settings.weighing.time) }}
       >
         <TimeField label={traduire("Heure de la pesée")} value={settings.weighing.time} onChange={(v) => patch('weighing', { time: v })} />
-        <DaysPicker value={weighDays} onChange={(d) => patch('weighing', { days: d })} />
+        <DaysPicker value={weighDays} onChange={(d) => { patch('weighing', { days: d }); void pickHabJours(d); }} />
         <Ink size={12} color={c.textMuted}>{traduire("Au réveil, à jeun et après être passé aux toilettes : c’est là que ton poids est le plus comparable d’un jour à l’autre.")}</Ink>
       </NotifCard>
 
+      <NotifCard
+        index={idx++}
+        icon="dumbbell"
+        title={traduire("Rappel d’entraînement")}
+        pitch={traduire("Les jours où tu t’entraînes")}
+        summary={`${sayTime(settings.training.time)}, ${sayDays(trainDays)}`}
+        on={settings.training.enabled}
+        onToggle={(v) => patch('training', { enabled: v })}
+        preview={{ title: traduire("C’est l’heure{0}!", NB), body: traduire("Ton entraînement t’attend. Donne tout{0}!", NB), when: sayTime(settings.training.time) }}
+        test={{ label: traduire('M’envoyer un essai'), run: () => sendTest('training') }}
+      >
+        <TimeField label={traduire("Heure du rappel")} value={settings.training.time} onChange={(v) => patch('training', { time: v })} />
+        <DaysPicker value={trainDays} onChange={(d) => patch('training', { days: d })} />
+      </NotifCard>
+
+      <Pressable
+        onPress={() => setToutVoir((v) => !v)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: toutVoir }}
+        style={({ pressed }) => ({ minHeight: 56, borderRadius: 20, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1, borderColor: c.border })}
+      >
+        <Icon name="bell" size={18} color={c.accent} />
+        <Ink size={15} weight="extraBold" style={{ flex: 1 }}>{toutVoir ? traduire('Masquer les autres rappels') : traduire('Tous les autres rappels')}</Ink>
+        <Ink size={13} weight="bold" color={c.textSecondary}>{traduire('Eau, sommeil, motivation…')}</Ink>
+      </Pressable>
+      {toutVoir ? (
+        <>
+      {discipline ? (
+        <>
+          <SectionTitle title={traduire("Ta discipline")} sub={traduire("La régularité fait le résultat")} />
+          <RappelsDiscipline value={discipline} onChange={(n) => void changerDiscipline(n)} ecran="reglages" />
+        </>
+      ) : null}
+
+      <SectionTitle title={traduire("Ton suivi")} sub={traduire("Poids, séances et régularité")} />
       <NotifCard
         index={idx++}
         icon="bell"
@@ -436,21 +467,6 @@ export default function TesNotifications() {
         {hab.moment === 'heure' ? <TimeField label={traduire("Ton heure de pesée")} value={hab.heure ?? '07:00'} onChange={(v) => void pickHabHeure(v)} /> : null}
         <DaysPicker value={habJours} onChange={(d) => void pickHabJours(d)} />
         <Ink size={12} color={c.textMuted}>{habJours.length ? traduire("Un seul rappel, environ 2{0}h après, seulement ces jours et seulement si ta pesée manque.", NB) : traduire('Sans jours choisis : seulement les jours où tu t’es pesé la semaine d’avant.')}</Ink>
-      </NotifCard>
-
-      <NotifCard
-        index={idx++}
-        icon="dumbbell"
-        title={traduire("Rappel d’entraînement")}
-        pitch={traduire("Les jours où tu t’entraînes")}
-        summary={`${sayTime(settings.training.time)}, ${sayDays(trainDays)}`}
-        on={settings.training.enabled}
-        onToggle={(v) => patch('training', { enabled: v })}
-        preview={{ title: traduire("C’est l’heure{0}!", NB), body: traduire("Ton entraînement t’attend. Donne tout{0}!", NB), when: sayTime(settings.training.time) }}
-        test={{ label: traduire('M’envoyer un essai'), run: () => sendTest('training') }}
-      >
-        <TimeField label={traduire("Heure du rappel")} value={settings.training.time} onChange={(v) => patch('training', { time: v })} />
-        <DaysPicker value={trainDays} onChange={(d) => patch('training', { days: d })} />
       </NotifCard>
 
       {/* 5 décembre 2026 : le rappel du coach (lib/v2/notifications/rappelCoach.ts) : au plus un par jour, à ton heure
@@ -648,6 +664,9 @@ export default function TesNotifications() {
         <View style={{ height: 1, backgroundColor: c.divider }} />
         <MiniToggle label={traduire("Séance terminée")} sub={traduire("À la toute fin du minuteur")} value={timer.workoutFinished} onChange={(v) => setTimerOpt('workoutFinished', v)} />
       </View>
+
+        </>
+      ) : null}
 
     </EspaceScreen>
   );

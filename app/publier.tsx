@@ -7,7 +7,8 @@
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Switch, View } from 'react-native';
+import { KeyboardAvoidingView, PixelRatio, Platform, Pressable, ScrollView, Switch, View, useWindowDimensions } from 'react-native';
+import { captureRef } from 'react-native-view-shot';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Image } from 'expo-image';
 import { launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync, requestMediaLibraryPermissionsAsync } from 'expo-image-picker';
@@ -27,6 +28,11 @@ import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { LONGUEUR_TEXTE, partagerDansInro, preparerPhoto, publier, resumeDeSeance } from '@/lib/v2/social/fil';
 import { lireProfilInro } from '@/lib/v2/social/photoProfil';
 import type { ResumePublication } from '@/lib/v2/social/fil';
+import { CarteClassiqueVue, cartesDisponibles } from '@/components/yoroi/v2/partage/CartesClassiques';
+import type { CarteClassique } from '@/components/yoroi/v2/partage/CartesClassiques';
+import { chargerSeanceClassique } from '@/lib/v2/partage/seanceClassique';
+import type { SeanceClassique } from '@/lib/v2/partage/seanceClassique';
+import { useCardIdentity } from '@/lib/v2/partage/identity';
 
 const CLE_BROUILLON = 'yoroi.fil.brouillon';
 
@@ -46,6 +52,16 @@ export default function PublierScreen() {
   const [resume, setResume] = useState<ResumePublication | null>(null);
   const [joindre, setJoindre] = useState(params.seance === '1');
   const [occupe, setOccupe] = useState(false);
+  // 7 décembre 2026 (Houari : « que je puisse partager une carte que je choisis, au lieu d'un truc léger ») :
+  // les cartes de « Partager ma séance », la carte choisie part en image sur le fil (et dans INRO)
+  const { width: largeurEcran } = useWindowDimensions();
+  const ident = useCardIdentity();
+  const [seanceCarte, setSeanceCarte] = useState<SeanceClassique | null>(null);
+  const [carte, setCarte] = useState<CarteClassique | null>(null);
+  const vueCarte = useRef<View>(null);
+  const tailleCarte = Math.min(largeurEcran - 64, 420);
+  const cartes = seanceCarte ? cartesDisponibles(seanceCarte) : [];
+  const pseudoCarte = (ident.name || '').replace(/\s+/g, '').toLowerCase();
   const [erreur, setErreur] = useState<string | null>(null);
   // 6 décembre 2026 (compte commun) : partager aussi dans le fil d'INRO, seulement si tu as un profil INRO
   const [aInro, setAInro] = useState(false);
@@ -81,7 +97,17 @@ export default function PublierScreen() {
   // la dernière séance des 7 derniers jours, pour la joindre en résumé
   useEffect(() => {
     getTrainings(7, 1)
-      .then((t) => setResume(t?.[0] ? resumeDeSeance(t[0] as Parameters<typeof resumeDeSeance>[0]) : null))
+      .then((t) => {
+        setResume(t?.[0] ? resumeDeSeance(t[0] as Parameters<typeof resumeDeSeance>[0]) : null);
+        const id = Number((t?.[0] as { id?: number } | undefined)?.id);
+        if (id > 0) {
+          void chargerSeanceClassique(id).then((x) => {
+            setSeanceCarte(x);
+            // depuis la fin de séance : la première carte est déjà choisie
+            if (x && params.seance === '1') setCarte(cartesDisponibles(x)[0] ?? null);
+          }).catch((e) => logger.warn('[fil] cartes', e));
+        }
+      })
       .catch((e) => logger.warn('[fil] dernière séance', e));
   }, []);
 
@@ -95,6 +121,7 @@ export default function PublierScreen() {
       if (r.canceled || !r.assets?.[0]) return;
       const a = r.assets[0];
       setPhoto(await preparerPhoto(a.uri, a.width));
+      setCarte(null);
     } catch (e) {
       logger.warn('[fil] photo', e);
       setErreur(traduire('Cette photo ne s’ouvre pas. Essaie une autre.'));
@@ -106,8 +133,14 @@ export default function PublierScreen() {
     setOccupe(true);
     setErreur(null);
     try {
-      await publier({ texte, resume: joindre ? resume : null, photoUri: photo });
-      if (aInro && aussiInro) await partagerDansInro({ texte, resume: joindre ? resume : null, photoUri: photo });
+      // la carte choisie devient l'image de la publication
+      let image = photo;
+      if (carte && vueCarte.current) {
+        const brut = await captureRef(vueCarte.current, { format: 'jpg', quality: 0.92, result: 'tmpfile' });
+        image = await preparerPhoto(brut, Math.round(tailleCarte * PixelRatio.get()));
+      }
+      await publier({ texte, resume: joindre ? resume : null, photoUri: image });
+      if (aInro && aussiInro) await partagerDansInro({ texte, resume: joindre ? resume : null, photoUri: image });
       await AsyncStorage.removeItem(CLE_BROUILLON).catch(() => undefined);
       router.back();
       return true;
@@ -119,7 +152,7 @@ export default function PublierScreen() {
     }
   };
 
-  const vide = !texte.trim() && !photo && !(joindre && resume);
+  const vide = !texte.trim() && !photo && !carte && !(joindre && resume);
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: c.background }}>
@@ -178,6 +211,44 @@ export default function PublierScreen() {
                     {resume.tonnage_kg ? <Pastille texte={traduire('{0} kg soulevés', resume.tonnage_kg.toLocaleString())} fond={menthe.fond} couleur={menthe.texte} /> : null}
                   </View>
                 ) : null}
+              </Carte>
+            ) : null}
+
+            {seanceCarte && cartes.length ? (
+              <Carte style={{ gap: 12 }}>
+                <View>
+                  <Ink size={15.5} weight="black">{traduire('Choisis ta carte')}</Ink>
+                  <Ink size={12.5} weight="medium" color={c.textSecondary}>{traduire('La carte de ta dernière séance part sur le fil, en grand.')}</Ink>
+                </View>
+                {carte ? (
+                  <View ref={vueCarte} collapsable={false} style={{ alignSelf: 'center', borderRadius: 28, overflow: 'hidden' }}>
+                    <CarteClassiqueVue s={seanceCarte} carte={carte} taille={tailleCarte} pseudo={pseudoCarte} fond="nuit" />
+                  </View>
+                ) : null}
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingVertical: 2 }}>
+                  <Pressable
+                    onPress={() => setCarte(null)}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: !carte }}
+                    style={{ width: 96, height: 96, borderRadius: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 2.5, borderColor: !carte ? c.accent : c.border, backgroundColor: c.fillSoft }}
+                  >
+                    <Ink size={13} weight="extraBold" color={c.textSecondary}>{traduire('Sans carte')}</Ink>
+                  </Pressable>
+                  {cartes.map((k) => (
+                    <Pressable
+                      key={k}
+                      onPress={() => { setCarte(k); setPhoto(null); }}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: carte === k }}
+                      accessibilityLabel={traduire('Choisir cette carte')}
+                      style={{ borderRadius: 18, borderWidth: 2.5, borderColor: carte === k ? c.accent : 'transparent', overflow: 'hidden' }}
+                    >
+                      <View pointerEvents="none" style={{ width: 91, height: 91, overflow: 'hidden' }}>
+                        <CarteClassiqueVue s={seanceCarte} carte={k} taille={91} pseudo={pseudoCarte} fond="nuit" />
+                      </View>
+                    </Pressable>
+                  ))}
+                </ScrollView>
               </Carte>
             ) : null}
 
