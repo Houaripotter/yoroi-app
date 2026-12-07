@@ -39,6 +39,7 @@ import { MUSCLES, getSportName } from '@/lib/sports';
 import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
 import { regrouperParPoste } from '@/lib/v2/programmes/ordrePostes';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
+import { ficheDe } from '@/lib/v2/programmes/fiches';
 import { logger } from '@/lib/security/logger';
 import { fmtClock, fmtMinutes, fmtNum, hhmm, isoDay, niceGroup, relativeDay } from '@/lib/v2/seance/format';
 import { bestSet, buildExerciseHistory, epley, normName, setLabel } from '@/lib/v2/seance/history';
@@ -133,7 +134,7 @@ import { familleCombat, type FamilleCombat } from '@/lib/v2/coach/coachCombat';
 import { lirePratiques } from '@/lib/v2/profil/pratiques';
 import { CarteEchauffement, CarteEtirements } from '@/components/yoroi/v2/seance/EtapesSeance';
 import { CarteCoachDirect, ChoixRessenti, ListeSeries, MonteeEchauffement, SuiteSeance, type ExoSuite } from '@/components/yoroi/v2/seance/direct/SeanceDirect';
-import { appliquerForme, appliquerRessenti, enRetard, pasDeCharge, phraseApresSerie, phraseLenteur, reporterAvecProgression, type Forme, type Ressenti } from '@/lib/v2/seance/direct';
+import { appliquerForme, appliquerRessenti, bilanSerie, enRetard, pasDeCharge, phraseApresSerie, phraseLenteur, reporterAvecProgression, type Forme, type Ressenti } from '@/lib/v2/seance/direct';
 import { echauffementDesExos, etirementsDesExos } from '@/lib/v2/programmes/etapesSeance';
 import { chargerUnitesMachines, enregistrerUniteMachine, uniteDe, type UnitesMachines } from '@/lib/v2/seances/uniteMachine';
 import { cranAvant, indexReperes, libelleCharge, recordBattu, recordPlaquesBattuEnSeance, reperesDe, serieDerniereFois } from '@/lib/v2/seances/reperesExo';
@@ -2883,6 +2884,28 @@ export default function SeanceMuscu() {
                   <StickerSinon nom="coach" taille={30} />
                   <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{phraseApresSerie(faitesR.length, { derniere: !prochaine, record: !!derniere?.x.record })}</Ink>
                 </View>
+                {/* 7 décembre 2026 (Houari : « que le coach me dise un peu plus de choses ») : ta série face à la dernière
+                    fois, ce qui reste, et un conseil de technique pour la série qui vient */}
+                {(() => {
+                  const lignes = derniere ? bilanSerie({
+                    poids: derniere.x.weight,
+                    reps: derniere.x.reps,
+                    avantPoids: derniere.x.prevWeight,
+                    avantReps: derniere.x.prevReps,
+                    charge: (kg) => (unite === 'lb' ? traduire('{0} lb', fmtNum(saisieDepuisKg(kg, unite))) : traduire('{0} kg', fmtNum(kg))),
+                    restantes: travailR.filter((x) => !x.done).length,
+                  }) : [];
+                  const exoConseil = prochaine ? current : nextEx;
+                  const fiche = exoConseil ? ficheDe(sansPrise(exoConseil.name).base) : undefined;
+                  const conseil = fiche && fiche.consignes.length ? fiche.consignes[faitesR.length % fiche.consignes.length] : null;
+                  if (!lignes.length && !conseil) return null;
+                  return (
+                    <View style={{ gap: 6, paddingLeft: 40 }}>
+                      {lignes.map((l) => <Ink key={l} size={13} weight="bold" color={encre} style={{ opacity: 0.85, lineHeight: 18 }}>{l}</Ink>)}
+                      {conseil ? <Ink size={13} weight="bold" color={encre} style={{ lineHeight: 18 }}>{`💡 ${prochaine ? '' : traduire('Pour {0} : ', sansTiret(traduire(nomFr(sansPrise(exoConseil!.name).base))))}${traduire(conseil)}`}</Ink> : null}
+                    </View>
+                  );
+                })()}
                 {prochaine ? (
                   // 7 décembre 2026 (Houari : « c'est chiant de naviguer pendant mon repos pour ajouter du poids ») : la série
                   // qui vient se règle ici, sans quitter le repos : charge et répétitions avec moins et plus

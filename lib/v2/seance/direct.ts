@@ -134,3 +134,29 @@ export function enRetard(derniereSerie: number | null | undefined, reposSec: num
   if (!derniereSerie) return false;
   return maintenant - derniereSerie > (Math.max(0, reposSec) + 120) * 1000;
 }
+
+/**
+ * 7 décembre 2026 (Houari : « je veux que le coach me dise un peu plus de choses, c'est super important ») :
+ * ce que le coach te dit pendant le repos, en plus de sa phrase : ta série face à la dernière fois, et ce qui reste.
+ * charge : la charge déjà mise en forme (« 25 kg »), ou null au poids du corps.
+ */
+export function bilanSerie(o: {
+  poids: number;
+  reps: number;
+  avantPoids?: number;
+  avantReps?: number;
+  charge: (kg: number) => string;
+  restantes: number;
+}): string[] {
+  const out: string[] = [];
+  const { poids, reps, avantPoids, avantReps, charge } = o;
+  if (typeof avantPoids === 'number' && typeof avantReps === 'number' && (avantPoids > 0 || avantReps > 0)) {
+    const avant = avantPoids > 0 ? `${charge(avantPoids)} × ${avantReps}` : traduire('{0} répétitions', avantReps);
+    if (poids > avantPoids + 0.001 || (Math.abs(poids - avantPoids) < 0.001 && reps > avantReps)) out.push(traduire('Mieux que la dernière fois ({0}). Tu progresses.', avant));
+    else if (Math.abs(poids - avantPoids) < 0.001 && reps === avantReps) out.push(traduire('Comme la dernière fois ({0}). La prochaine, vise une répétition de plus.', avant));
+    else out.push(traduire('Un peu sous la dernière fois ({0}). Ça arrive, garde une technique propre.', avant));
+  }
+  if (o.restantes === 1) out.push(traduire('Encore une série sur cet exercice : donne tout, proprement.'));
+  else if (o.restantes > 1) out.push(traduire('Encore {0} séries sur cet exercice.', o.restantes));
+  return out;
+}

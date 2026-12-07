@@ -69,3 +69,17 @@ describe('séance en direct, le coach', () => {
     expect(enRetard(1, 90, 1 + 211_000)).toBe(true);
   });
 });
+
+describe('bilan de série pendant le repos', () => {
+  const { bilanSerie } = require('@/lib/v2/seance/direct');
+  const kg = (x: number) => `${x} kg`;
+  it('mieux, pareil, moins bien que la dernière fois', () => {
+    expect(bilanSerie({ poids: 25, reps: 13, avantPoids: 22.5, avantReps: 13, charge: kg, restantes: 1 })[0]).toContain('Mieux');
+    expect(bilanSerie({ poids: 25, reps: 13, avantPoids: 25, avantReps: 13, charge: kg, restantes: 0 })[0]).toContain('Comme');
+    expect(bilanSerie({ poids: 25, reps: 10, avantPoids: 25, avantReps: 13, charge: kg, restantes: 0 })[0]).toContain('sous');
+  });
+  it('ce qui reste', () => {
+    expect(bilanSerie({ poids: 20, reps: 12, charge: kg, restantes: 1 })).toEqual(['Encore une série sur cet exercice : donne tout, proprement.']);
+    expect(bilanSerie({ poids: 20, reps: 12, charge: kg, restantes: 0 })).toEqual([]);
+  });
+});
