@@ -10,7 +10,7 @@
  */
 import React, { useEffect, useRef } from 'react';
 import { AppState, Image, Pressable, Vibration, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { playClapSound, playWizzSound } from '@/lib/soundManager';
@@ -34,11 +34,14 @@ type Props = {
   onFinish: (enRetard: boolean) => void;
   /** la montre sonne la fin de ce repos : le telephone se tait (une seule sonnerie) */
   silencieux?: boolean;
+  /** 7 décembre 2026 (maquette validée par Houari) : le grand repos, un anneau, et dessous la suite (children) */
+  grand?: boolean;
+  children?: React.ReactNode;
 };
 
 const INK = '#1D2029';
 
-export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silencieux = false }: Props) {
+export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silencieux = false, grand = false, children }: Props) {
   const now = useAlignedNow(endsAt, true);
   // 30 octobre 2026 (Houari : des stickers partout) : le sablier du repos, rien en Encre japonaise comme avant
   const illus = useIllustrations();
@@ -105,6 +108,41 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
       <Ink size={14} weight="extraBold" color={INK}>{label}</Ink>
     </Pressable>
   );
+
+  if (grand) {
+    const R = 50;
+    const tour = 2 * Math.PI * R;
+    return (
+      <View
+        style={{ position: 'absolute', left: 12, right: 12, bottom, borderRadius: 28, backgroundColor: pc.soft, borderWidth: 1, borderColor: 'rgba(255,255,255,0.9)', padding: 14, gap: 12, shadowColor: INK, shadowOpacity: 0.18, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 12 }}
+        accessibilityLiveRegion="polite"
+        accessibilityLabel={traduire("Repos, {0}", fmtClock(left))}
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          <View style={{ width: 120, height: 120, alignItems: 'center', justifyContent: 'center' }}>
+            <Svg width={120} height={120} viewBox="0 0 120 120" style={{ position: 'absolute' }}>
+              <Circle cx={60} cy={60} r={R} stroke="rgba(29,32,41,0.08)" strokeWidth={10} fill="none" />
+              <Circle cx={60} cy={60} r={R} stroke={pc.main} strokeWidth={10} fill="none" strokeLinecap="round" strokeDasharray={`${tour} ${tour}`} strokeDashoffset={tour * (1 - frac)} transform="rotate(-90 60 60)" />
+            </Svg>
+            <Ink size={30} weight="black" color={final ? pc.deep : INK} style={{ fontVariant: ['tabular-nums'] }}>{fmtClock(left)}</Ink>
+            <Ink size={11} weight="extraBold" color={pc.deep}>{traduire('sur {0}', fmtClock(total))}</Ink>
+          </View>
+          <View style={{ flex: 1, gap: 8 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              {illus.stickers ? <Image source={illus.img('sablier')} style={{ width: 28, height: 28 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
+              <Ink size={16} weight="black" color={pc.deep} numberOfLines={1} style={{ flex: 1 }}>{silencieux ? traduire('Sonne sur ta montre') : final ? traduire('Ça repart') : traduire('Repos')}</Ink>
+            </View>
+            <View style={{ flexDirection: 'row', gap: 6 }}>
+              {btn('15 s', traduire('Enlever 15 secondes de repos'), () => onAdd(-15), 'minus')}
+              {btn('15 s', traduire('Ajouter 15 secondes de repos'), () => onAdd(15), 'plus')}
+            </View>
+            {btn(traduire('Passer le repos'), traduire('Passer le repos'), onSkip)}
+          </View>
+        </View>
+        {children}
+      </View>
+    );
+  }
 
   return (
     <View

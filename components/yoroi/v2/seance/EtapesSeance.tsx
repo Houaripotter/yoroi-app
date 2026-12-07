@@ -46,13 +46,13 @@ function Minuteur({ minutes, couleur }: { minutes: number; couleur: string }) {
   );
 }
 
-function Boutons({ onFait, onPasser, libellePasser }: { onFait: () => void; onPasser: () => void; libellePasser: string }) {
+function Boutons({ onFait, onPasser, libellePasser, libelleFait }: { onFait: () => void; onPasser: () => void; libellePasser: string; libelleFait?: string }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   return (
     <View style={{ flexDirection: 'row', gap: 8 }}>
       <Pressable onPress={() => { tap(); onFait(); }} accessibilityRole="button" style={({ pressed }) => ({ flex: 1, minHeight: 50, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent, opacity: pressed ? 0.85 : 1 })}>
-        <Ink size={15.5} weight="black" color="#FFFFFF">{traduire('C’est fait')}</Ink>
+        <Ink size={15.5} weight="black" color="#FFFFFF" style={{ textAlign: 'center' }}>{libelleFait ?? traduire('C’est fait')}</Ink>
       </Pressable>
       <Pressable onPress={() => { tap(); onPasser(); }} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 50, paddingHorizontal: 18, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface })}>
         <Ink size={14.5} weight="extraBold" color={c.textSecondary}>{libellePasser}</Ink>
@@ -61,7 +61,8 @@ function Boutons({ onFait, onPasser, libellePasser }: { onFait: () => void; onPa
   );
 }
 
-export function CarteEchauffement({ e, onFait, onPasser }: { e: EchauffementGeneral; onFait: () => void; onPasser: () => void }) {
+/** 7 décembre 2026 : une étape à part avant le premier exercice ; children (tes séries de montée) avant les boutons */
+export function CarteEchauffement({ e, onFait, onPasser, children, libelleFait, libellePasser }: { e: EchauffementGeneral; onFait: () => void; onPasser: () => void; children?: React.ReactNode; libelleFait?: string; libellePasser?: string }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const t = ton('peche');
@@ -86,7 +87,8 @@ export function CarteEchauffement({ e, onFait, onPasser }: { e: EchauffementGene
           </View>
         ))}
       </View>
-      <Boutons onFait={onFait} onPasser={onPasser} libellePasser={traduire('Passer')} />
+      {children}
+      <Boutons onFait={onFait} onPasser={onPasser} libellePasser={libellePasser ?? traduire('Passer')} libelleFait={libelleFait} />
     </View>
   );
 }

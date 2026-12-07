@@ -130,6 +130,8 @@ import { chargerPetitsPas, petitPasDe, type PetitsPas } from '@/lib/v2/seances/p
 import { familleCombat, type FamilleCombat } from '@/lib/v2/coach/coachCombat';
 import { lirePratiques } from '@/lib/v2/profil/pratiques';
 import { CarteEchauffement, CarteEtirements } from '@/components/yoroi/v2/seance/EtapesSeance';
+import { CarteCoachDirect, ChoixRessenti, ListeSeries, MonteeEchauffement, SuiteSeance, type ExoSuite } from '@/components/yoroi/v2/seance/direct/SeanceDirect';
+import { appliquerForme, appliquerRessenti, enRetard, pasDeCharge, phraseApresSerie, phraseLenteur, reporterAvecProgression, type Forme, type Ressenti } from '@/lib/v2/seance/direct';
 import { echauffementDesExos, etirementsDesExos } from '@/lib/v2/programmes/etapesSeance';
 import { chargerUnitesMachines, enregistrerUniteMachine, uniteDe, type UnitesMachines } from '@/lib/v2/seances/uniteMachine';
 import { cranAvant, indexReperes, libelleCharge, recordBattu, recordPlaquesBattuEnSeance, reperesDe, serieDerniereFois } from '@/lib/v2/seances/reperesExo';
@@ -585,7 +587,8 @@ export default function SeanceMuscu() {
   const musclesSeance = useMemo(() => (draft?.exercises ?? []).map((e) => e.muscle ?? null), [draft?.exercises]);
   const etapeEchauffement = useMemo(() => {
     if (!draft || draft.form || draft.editId || draft.echauffement) return null;
-    if (draft.exercises.some((e) => e.sets.some((x) => x.done))) return null;
+    // 7 décembre 2026 : cocher une série de montée ne ferme pas l'étape d'échauffement
+    if (draft.exercises.some((e) => e.sets.some((x) => x.done && x.type !== 'warmup'))) return null;
     return echauffementDesExos(musclesSeance);
   }, [draft, musclesSeance]);
   // 6 décembre 2026 (maquette 20A choisie par Houari) : la vue focus, par défaut : la vidéo en haut, ta série en
@@ -598,8 +601,7 @@ export default function SeanceMuscu() {
     setFocusPref(v);
     AsyncStorage.setItem('yoroi.seance.focus', v ? '1' : '0').catch(() => {});
   };
-  const [echOuvert, setEchOuvert] = useState(false);
-  const { height: hauteurEcran } = useWindowDimensions();
+  const { height: hauteurEcran, width: largeurEcran } = useWindowDimensions();
   const hVideo = Math.round(Math.min(270, Math.max(170, hauteurEcran * 0.25)));
   const etapeEtirements = useMemo(() => {
     if (!draft || draft.form || draft.editId || draft.etirements || !draft.exercises.length) return null;
@@ -1257,7 +1259,9 @@ export default function SeanceMuscu() {
     if (!record && typeof set.plaques === 'number') record = recordPlaquesBattu(reperesDe(indexRep, ex.name).recordPlaques ?? null, earlier.filter((s) => s.type !== 'warmup'), set);
     // 17 novembre 2026 (retour de Houari, 20 kg puis 40 kg affiches) : les series suivantes pas encore faites
     // reprennent les valeurs de celle-ci, qu'il y ait une derniere fois ou non (lib/v2/seances/seriesSaisie.ts)
-    const sets = reporterSerie(ex.sets.map((s, i) => (i === index ? { ...s, done: true, record } : s)), index);
+    // 7 décembre 2026 : une progression prévue par le coach (forme du jour, ressenti) se garde (lib/v2/seance/direct.ts)
+    const marquees = ex.sets.map((s, i) => (i === index ? { ...s, done: true, record } : s));
+    const sets = reporterAvecProgression(marquees, index, pasDeCharge(unite)) ?? reporterSerie(marquees, index);
     update((d) => {
       const exercises = d.exercises.map((e) => (e.id === ex.id ? { ...e, sets } : e));
       // 31 octobre 2026 : superset, A puis B sans repos, le repos apres le dernier puis retour au premier (superset.ts)
@@ -1265,6 +1269,7 @@ export default function SeanceMuscu() {
       return {
         ...d,
         exercises,
+        derniereSerie: Date.now(),
         ...(suite.suivantId ? { currentId: suite.suivantId } : {}),
         // seance de programme : le repos prevu pour cet exercice ; drop set suivi d'un autre drop set : pas de repos
         // 30 octobre 2026 : minuteur de repos coupe, pas de repos du tout (lib/v2/seances/minuteurRepos.ts)
@@ -1728,8 +1733,9 @@ export default function SeanceMuscu() {
   const restOn = !!draft.restEndsAt;
   // en direct : la barre d'action fixe du bas (valider, exercice suivant, terminer) prend sa place
   const cardioActif = !!current?.cardio && activeIndex >= 0;
-  const barreOn = !draft.form && !restOn && !cardioActif;
-  const bottomSpace = insets.bottom + (restOn ? 110 : barreOn ? 130 : 30);
+  // 7 décembre 2026 : pendant l'étape d'échauffement, ses propres boutons ; la barre revient au premier exercice
+  const barreOn = !draft.form && !restOn && !cardioActif && !(vueFocus && etapeEchauffement);
+  const bottomSpace = insets.bottom + (restOn ? (draft.form ? 110 : 420) : barreOn ? 130 : 30);
   const hCurrent = current ? hist.map.get(normName(current.name)) : undefined;
   const repTous = current ? reperesDe(indexRep, current.name) : null;
   // 3 novembre 2026 : exercice en plaques, record et derniere fois en plaques (jamais les kilos d'un autre jour)
@@ -1795,10 +1801,18 @@ export default function SeanceMuscu() {
       </View>
 
       <FicheExercice exo={apercu?.fiche ?? null} onClose={() => setApercu(null)}>
+        {/* 7 décembre 2026 (Houari : « voir la suite pendant le repos sans changer d'exercice ») : revenir est l'action
+            principale ; changer d'exercice reste possible, en second */}
         {apercu && apercu.id !== current?.id ? (
-          <Pressable onPress={() => { const id = apercu.id; setApercu(null); update((d) => allerAExercice(d, id)); }} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 54, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.accentText : c.primary })}>
-            <Ink size={16} weight="black" color={c.onPrimary}>{traduire('Faire cet exercice maintenant')}</Ink>
-          </Pressable>
+          <View style={{ gap: 8 }}>
+            <Pressable onPress={() => setApercu(null)} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 54, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.accentText : c.primary })}>
+              <Ink size={16} weight="black" color={c.onPrimary}>{traduire('Revenir à ma série')}</Ink>
+            </Pressable>
+            <Ink size={12.5} weight="bold" color={c.textSecondary} style={{ textAlign: 'center' }}>{traduire('Ton exercice en cours ne change pas.')}</Ink>
+            <Pressable onPress={() => { const id = apercu.id; setApercu(null); update((d) => allerAExercice(d, id)); }} accessibilityRole="button" hitSlop={6} style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
+              <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Faire cet exercice maintenant')}</Ink>
+            </Pressable>
+          </View>
         ) : null}
       </FicheExercice>
       <Modal visible={!!bravo} transparent animationType="fade" onRequestClose={() => setBravo(null)}>
@@ -1886,24 +1900,49 @@ export default function SeanceMuscu() {
             const label = s.type === 'warmup'
               ? traduire('Échauffement {0} sur {1}', current.sets.slice(0, activeIndex + 1).filter((x) => x.type === 'warmup').length, current.sets.filter((x) => x.type === 'warmup').length)
               : traduire('Série {0} sur {1}', travail.indexOf(s) + 1, travail.length);
+            // 7 décembre 2026 (maquette validée par Houari) : la suite de ta séance en vignettes, ta forme du jour, l'objectif
+            const suiteExos: ExoSuite[] = draft.exercises
+              .filter((e) => e.id !== current.id && !(e.sets.length > 0 && e.sets.every((x) => x.done)))
+              .map((e) => {
+                const total = e.sets.filter((x) => x.type !== 'warmup').length;
+                const prochaine = e.sets.find((x) => !x.done && x.type !== 'warmup');
+                return { id: e.id, nom: sansPrise(e.name).base, titre: sansTiret(traduire(nomFr(sansPrise(e.name).base))), muscle: e.muscle, cardio: !!e.cardio, detail: e.cardio ? undefined : prochaine ? traduire('{0} séries, {1}', total, setLabel(prochaine, unite)) : undefined };
+              });
+            const voirExo = (id: string) => { const e = draft.exercises.find((x) => x.id === id); if (e) ouvrirApercu(e); };
+            if (etapeEchauffement) {
+              // l'échauffement, une étape à part avant le premier exercice : les mouvements, puis tes séries de montée
+              const exM = draft.exercises.find((e) => e.sets.some((x) => x.type === 'warmup')) ?? null;
+              return (
+                <View style={{ gap: 14 }}>
+                  <CarteEchauffement
+                    e={etapeEchauffement}
+                    libelleFait={traduire('Échauffement fini, on attaque')}
+                    libellePasser={traduire('Passer l’échauffement')}
+                    onFait={() => update((d) => ({ ...d, echauffement: 'fait', exercises: d.exercises.map((e) => ({ ...e, sets: e.sets.map((x) => (x.type === 'warmup' ? { ...x, done: true } : x)) })) }))}
+                    onPasser={() => update((d) => ({ ...d, echauffement: 'passe', exercises: d.exercises.map((e) => ({ ...e, sets: e.sets.filter((x) => x.type !== 'warmup' || x.done) })) }))}
+                  >
+                    {exM ? <MonteeEchauffement nom={sansTiret(traduire(nomFr(sansPrise(exM.name).base)))} sets={exM.sets.filter((x) => x.type === 'warmup')} unite={unite} onCocher={(id, fait) => setValue(exM.id, id, { done: fait })} /> : null}
+                  </CarteEchauffement>
+                  <SuiteSeance exos={draft.exercises.map((e) => ({ id: e.id, nom: sansPrise(e.name).base, titre: sansTiret(traduire(nomFr(sansPrise(e.name).base))), muscle: e.muscle, cardio: !!e.cardio }))} onVoir={voirExo} />
+                </View>
+              );
+            }
+            const cibleJour = current.cible;
+            const nbTravail = travail.length;
+            const objectifJour = cibleJour
+              ? cibleJour.secondes
+                ? traduire('Aujourd’hui : {0} séries de {1} à {2} secondes.', nbTravail, cibleJour.repsMin, cibleJour.repsMax)
+                : cibleJour.repsMin === cibleJour.repsMax
+                  ? traduire('Aujourd’hui : {0} séries de {1} répétitions.', nbTravail, cibleJour.repsMin)
+                  : traduire('Aujourd’hui : {0} séries de {1} à {2} répétitions.', nbTravail, cibleJour.repsMin, cibleJour.repsMax)
+              : null;
+            const conseilJour = coachExo && !enPlaques && !current.sets.some((x) => x.done && x.type !== 'warmup') ? phraseConseilExo(coachExo, unite) : null;
+            const changerForme = (f: Forme) => update((d) => ({ ...d, forme: f, exercises: d.exercises.map((e) => (e.cardio ? e : { ...e, sets: appliquerForme(e.sets, f, pasDeCharge(unite)) })) }));
             return (
               <View style={{ gap: 10 }}>
-                {etapeEchauffement ? (
-                  echOuvert ? (
-                    <CarteEchauffement e={etapeEchauffement} onFait={() => update((d) => ({ ...d, echauffement: 'fait' }))} onPasser={() => update((d) => ({ ...d, echauffement: 'passe' }))} />
-                  ) : (
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 18, backgroundColor: ton('peche').fond, paddingLeft: 14, paddingRight: 6, paddingVertical: 6 }}>
-                      <Ink size={14} weight="black" color={ton('peche').encre} style={{ flex: 1 }}>{traduire('Échauffement, {0} min', etapeEchauffement.minutes)}</Ink>
-                      <Pressable onPress={() => setEchOuvert(true)} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 14, borderRadius: 12, justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface })}>
-                        <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Voir')}</Ink>
-                      </Pressable>
-                      <Pressable onPress={() => update((d) => ({ ...d, echauffement: 'passe' }))} accessibilityRole="button" hitSlop={6} style={{ minHeight: 36, paddingHorizontal: 8, justifyContent: 'center' }}>
-                        <Ink size={13.5} weight="extraBold" color={c.textSecondary}>{traduire('Passer')}</Ink>
-                      </Pressable>
-                    </View>
-                  )
+                {draft.exercises.length > 1 ? (
+                  <Ink size={12.5} weight="black" color={c.accent} style={{ paddingHorizontal: 4, letterSpacing: 0.6 }}>{traduire('EXERCICE {0} SUR {1}', draft.exercises.indexOf(current) + 1, draft.exercises.length)}</Ink>
                 ) : null}
-
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 }}>
                   <Ink size={22} weight="black" tight numberOfLines={2} style={{ flex: 1 }}>{sansTiret(traduire(nomFr(sansPrise(current.name).base)))}</Ink>
                   <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Conseils et technique')} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.accentTint })}>
@@ -1913,9 +1952,12 @@ export default function SeanceMuscu() {
 
                 {aUneVideo(sansPrise(current.name).base) ? (
                   <Pressable onPress={() => ouvrirApercu(current)} accessibilityRole="button" accessibilityLabel={traduire('Vidéo de l’exercice, toucher pour les conseils')}>
-                    <VideoExo nom={sansPrise(current.name).base} hauteur={hVideo} arrondi={24} />
+                    <VideoExo nom={sansPrise(current.name).base} hauteur={Math.round(Math.max(hVideo, Math.min(largeurEcran - 32, hauteurEcran * 0.42)))} arrondi={24} />
                   </Pressable>
                 ) : null}
+
+                {/* 7 décembre 2026 : le coach en direct, l'objectif du jour, ta forme (les charges suivent), sa phrase du moment */}
+                <CoachEnDirect draft={draft} femme={femme} unite={unite} sports={sportsCoach} objectif={[objectifJour, conseilJour].filter(Boolean).join(' ') || null} onForme={changerForme} />
 
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 }}>
                   <Ink size={13.5} weight="black" color={s.type === 'warmup' ? ton('peche').encre : c.accent}>{label}</Ink>
@@ -2004,76 +2046,11 @@ export default function SeanceMuscu() {
                   );
                 })()}
 
-                {/* 7 décembre 2026 : toutes tes séries de l'exercice, faites et à venir, et « Ajouter une série » */}
-                {current.sets.length > 1 ? (
-                  <View style={[carteBlanche(c.surface, c.divider), { paddingVertical: 6, paddingHorizontal: 10 }]}>
-                    {current.sets.map((x, k) => {
-                      const enCours = k === activeIndex;
-                      const rang = x.type === 'warmup' ? traduire('Échauffement') : traduire('Série {0}', current.sets.slice(0, k + 1).filter((y) => y.type !== 'warmup').length);
-                      return (
-                        <View key={x.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 38, paddingHorizontal: 6, borderRadius: 12, backgroundColor: enCours ? c.accentTint : 'transparent' }}>
-                          <View style={{ width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: x.done ? (theme.isDark ? '#8FE0B4' : '#1C6B45') : enCours ? c.accent : c.fillSoft }}>
-                            {x.done ? <Icon name="check" size={12} color="#FFFFFF" strokeWidth={3} /> : <Ink size={11} weight="black" color={enCours ? '#FFFFFF' : c.textSecondary}>{String(k + 1)}</Ink>}
-                          </View>
-                          <Ink size={13.5} weight={enCours ? 'black' : 'bold'} color={x.done ? c.textMuted : c.ink} style={{ flex: 1 }}>{rang}</Ink>
-                          <Ink size={13.5} weight="extraBold" color={x.done ? c.textMuted : enCours ? c.accent : c.textSecondary}>{setLabel(x, unite)}</Ink>
-                        </View>
-                      );
-                    })}
-                    <Pressable onPress={() => addSet(current)} accessibilityRole="button" accessibilityLabel={traduire('Ajouter une série')} hitSlop={4} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 40, marginTop: 2, borderRadius: 12, backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
-                      <Icon name="plus" size={15} color={c.accentText} strokeWidth={2.6} />
-                      <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Ajouter une série')}</Ink>
-                    </Pressable>
-                  </View>
-                ) : (
-                  <Pressable onPress={() => addSet(current)} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 44, borderRadius: 16, backgroundColor: pressed ? c.fillSoft : c.accentTint })}>
-                    <Icon name="plus" size={15} color={c.accentText} strokeWidth={2.6} />
-                    <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Ajouter une série')}</Ink>
-                  </Pressable>
-                )}
+                {/* 7 décembre 2026 : tes séries de travail conseillées, modifiables, jamais mélangées à l'échauffement */}
+                <ListeSeries nom={sansPrise(current.name).base} sets={current.sets} activeIndex={activeIndex} unite={unite} pas={pasDeCharge(unite)} onModifier={(id, patch) => setValue(current.id, id, patch)} onAjouter={() => addSet(current)} />
 
-                {/* 6 décembre 2026 (Houari : « un coach toujours là ») : la phrase du moment, qui change à chaque série */}
-                <CoachDirect draft={draft} femme={femme} unite={unite} sports={sportsCoach} />
-                {coachExo && !enPlaques && !current.sets.some((x) => x.done) ? (
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 18, backgroundColor: ton('creme').fond, paddingHorizontal: 14, paddingVertical: 10 }}>
-                    <StickerSinon nom="coach" taille={28} />
-                    <View style={{ flex: 1 }}>
-                      <TexteColore texte={phraseConseilExo(coachExo, unite)} taille={14} couleur={c.ink} lignes={3} />
-                    </View>
-                  </View>
-                ) : null}
-
-                {/* 6 décembre 2026 (Houari : « je n'ai plus accès à mes prochains exercices ») : toute la séance en un coup
-                    d'œil, l'exercice en cours en couleur, les faits cochés.
-                    7 décembre 2026 (Houari : « quand je clique, ça me change carrément d'exercice, c'est nul ») : un toucher
-                    ouvre l'aperçu (la vidéo, le nom, les séries) ; « Faire cet exercice maintenant » y change seulement si tu veux */}
-                {draft.exercises.length > 1 ? (
-                  <View style={{ borderRadius: 20, backgroundColor: c.surface, paddingVertical: 6, paddingHorizontal: 6 }}>
-                    <Ink size={11.5} weight="black" color={c.textSecondary} style={{ letterSpacing: 0.8, paddingHorizontal: 10, paddingTop: 6, paddingBottom: 2 }}>{traduire('TA SÉANCE')}</Ink>
-                    {draft.exercises.map((e, k) => {
-                      const enCours = e.id === current.id;
-                      const fini = e.sets.length > 0 && e.sets.every((x) => x.done);
-                      const faites = e.sets.filter((x) => x.done && x.type !== 'warmup').length;
-                      const total = e.sets.filter((x) => x.type !== 'warmup').length;
-                      return (
-                        <Pressable
-                          key={e.id}
-                          onPress={() => { selectionAsync().catch(() => {}); ouvrirApercu(e); }}
-                          accessibilityRole="button"
-                          accessibilityLabel={traduire('Voir {0}', sansTiret(traduire(nomFr(sansPrise(e.name).base))))}
-                          accessibilityState={{ selected: enCours }}
-                          style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, borderRadius: 14, backgroundColor: enCours ? c.accentTint : pressed ? c.fillSoft : 'transparent' })}
-                        >
-                          <View style={{ width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: fini ? (theme.isDark ? '#8FE0B4' : '#1C6B45') : enCours ? c.accent : c.fillSoft }}>
-                            {fini ? <Icon name="check" size={13} color="#FFFFFF" strokeWidth={3} /> : <Ink size={12} weight="black" color={enCours ? '#FFFFFF' : c.textSecondary}>{String(k + 1)}</Ink>}
-                          </View>
-                          <Ink size={14} weight={enCours ? 'black' : 'bold'} color={fini ? c.textMuted : c.ink} numberOfLines={1} style={{ flex: 1, textDecorationLine: fini ? 'line-through' : 'none' }}>{sansTiret(traduire(nomFr(sansPrise(e.name).base)))}</Ink>
-                          {total > 0 && !e.cardio ? <Ink size={12} weight="extraBold" color={c.textMuted}>{traduire('{0} sur {1}', faites, total)}</Ink> : null}
-                        </Pressable>
-                      );
-                    })}
-                  </View>
-                ) : null}
+                {/* 7 décembre 2026 : la suite de ta séance ; un toucher ouvre l'aperçu, ton exercice en cours ne change pas */}
+                <SuiteSeance exos={suiteExos} onVoir={voirExo} />
 
               </View>
             );
@@ -2706,6 +2683,7 @@ export default function SeanceMuscu() {
           total={draft.restTotal}
           bottom={insets.bottom + 12}
           silencieux={reposSurMontre}
+          grand={!draft.form}
           onAdd={(sec) => update((d) => ({ ...d, restEndsAt: (d.restEndsAt ?? Date.now()) + sec * 1000, restTotal: d.restTotal + sec }))}
           onSkip={() => update((d) => ({ ...d, restEndsAt: null }))}
           onFinish={(enRetard) => {
@@ -2716,7 +2694,42 @@ export default function SeanceMuscu() {
             setReposFiniVu(true);
             impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
           }}
-        />
+        >
+          {/* 7 décembre 2026 (maquette validée par Houari) : pendant le repos, la série qui vient avec sa charge conseillée,
+              ton ressenti sur celle d'avant (le coach ajuste la suivante), une phrase, et la suite de ta séance à voir */}
+          {!draft.form && current ? (() => {
+            const encre = '#1D2029';
+            const travailR = current.sets.filter((x) => x.type !== 'warmup');
+            const faitesR = current.sets.map((x, i) => ({ x, i })).filter(({ x }) => x.done && x.type !== 'warmup');
+            const derniere = faitesR[faitesR.length - 1];
+            const prochaine = activeIndex >= 0 ? current.sets[activeIndex] : null;
+            const ensuite = prochaine
+              ? traduire('ENSUITE · SÉRIE {0} SUR {1}, {2}', travailR.indexOf(prochaine) + 1, travailR.length, setLabel(prochaine, unite))
+              : nextEx ? traduire('ENSUITE · {0}', sansTiret(traduire(nomFr(sansPrise(nextEx.name).base)))) : null;
+            const monte = prochaine && derniere && prochaine.weight > derniere.x.weight + 0.001;
+            const pourquoi = !prochaine || !derniere ? null : monte ? traduire('Le coach monte la charge : tu as tenu la précédente.') : prochaine.weight < derniere.x.weight - 0.001 ? traduire('Le coach baisse un peu pour garder une technique propre.') : traduire('Même charge : vise les mêmes répétitions, ou une de plus.');
+            const suiteR = draft.exercises
+              .filter((e) => e.id !== current.id && !(e.sets.length > 0 && e.sets.every((x) => x.done)))
+              .map((e) => ({ id: e.id, nom: sansPrise(e.name).base, titre: sansTiret(traduire(nomFr(sansPrise(e.name).base))), muscle: e.muscle, cardio: !!e.cardio }));
+            return (
+              <View style={{ gap: 12 }}>
+                {ensuite ? (
+                  <View style={{ borderRadius: 16, backgroundColor: blancA(0.7), paddingHorizontal: 12, paddingVertical: 10, gap: 2 }}>
+                    <Ink size={13} weight="black" color={encre}>{ensuite}</Ink>
+                    {pourquoi ? <Ink size={12.5} weight="bold" color={encre} style={{ opacity: 0.75 }}>{pourquoi}</Ink> : null}
+                  </View>
+                ) : null}
+                {derniere ? (
+                  <ChoixRessenti
+                    choisi={derniere.x.ressenti}
+                    onChoix={(r: Ressenti) => updateExercise(current.id, (e) => ({ ...e, sets: appliquerRessenti(e.sets, derniere.i, r, { pas: pasDeCharge(unite), repsMin: e.cible?.repsMin }) }))}
+                  />
+                ) : null}
+                <SuiteSeance exos={suiteR} onVoir={(id) => { const e = draft.exercises.find((x) => x.id === id); if (e) ouvrirApercu(e); }} taille={76} encre={encre} />
+              </View>
+            );
+          })() : null}
+        </RestBar>
       ) : null}
 
       {cardioFiniVu ? (
@@ -3210,6 +3223,34 @@ const CoachDirect = React.memo(function CoachDirect({ draft, femme, unite, sport
       </View>
     </Reanimated.View>
   );
+});
+
+/**
+ * 7 décembre 2026 (maquette validée par Houari) : le coach en direct de l'écran de série. L'objectif du jour, ta
+ * forme, et sa phrase : juste après une série, une phrase qui motive (le record en or) ; si tu traînes après le
+ * repos, « ne relâche pas » ; sinon la phrase du moment (coachSeance). Jamais de « frérot ».
+ */
+const CoachEnDirect = React.memo(function CoachEnDirect({ draft, femme, unite, sports, objectif, onForme }: { draft: MuscuDraft; femme: boolean; unite: ReturnType<typeof useUnitePoids>; sports?: FamilleCombat | null; objectif: string | null; onForme: (f: Forme) => void }) {
+  const now = useNow(1000, !draft.form);
+  const lb = unite === 'lb';
+  const ex = draft.exercises.find((e) => e.id === draft.currentId) ?? draft.exercises[0];
+  const mot = draft.form ? null : coachSeance(draft, {
+    femme,
+    maintenant: now,
+    charge: (kg) => (lb ? traduire('{0} lb', fmtNum(saisieDepuisKg(kg, unite))) : traduire('{0} kg', fmtNum(kg))),
+    nom: (n) => sansTiret(traduire(nomFr(n))),
+    famille: sports ?? null,
+    muscle: ex ? musclePour(ex.name, { muscle: ex.muscle, perso: machinesEnMemoire() }) : null,
+  });
+  const faites = draft.exercises.reduce((n, e) => n + e.sets.filter((x) => x.done && x.type !== 'warmup').length, 0);
+  const derniere = draft.derniereSerie ?? null;
+  const lent = !draft.restEndsAt && enRetard(derniere, draft.restTotal || draft.restSec, now);
+  const recent = !!derniere && now - derniere < 25_000;
+  const tous = draft.exercises.flatMap((e) => e.sets).filter((x) => x.done && x.type !== 'warmup');
+  const record = recent && !!tous.length && !!draft.exercises.some((e) => e.sets.some((x) => x.done && x.record && x.type !== 'warmup' && e.sets.filter((y) => y.done).slice(-1)[0]?.id === x.id));
+  const finiExo = !!ex && ex.sets.length > 0 && ex.sets.every((x) => x.done);
+  const message = lent ? phraseLenteur(faites) : recent ? phraseApresSerie(faites, { record, derniere: finiExo }) : mot?.texte ?? null;
+  return <CarteCoachDirect objectif={objectif} message={message} forme={draft.forme ?? 'normal'} onForme={onForme} record={record} alerte={lent} />;
 });
 
 /** la carte cardio garde son horloge a la seconde, seule */

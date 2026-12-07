@@ -58,6 +58,10 @@ export type LiveSet = {
   /** 3 novembre 2026 : charge comptee en plaques de la pile ; weight reste en kilos (0 sans poids de plaque connu) */
   plaques?: number;
   prevPlaques?: number;
+  /** 7 décembre 2026 : la charge proposée par le coach, celle qu'il affiche, et ton ressenti (lib/v2/seance/direct.ts) */
+  conseil?: number;
+  prevu?: number;
+  ressenti?: 'facile' | 'correct' | 'dur';
 };
 
 export type LiveExercise = {
@@ -153,6 +157,9 @@ export type MuscuDraft = DraftBase & {
   /** 6 décembre 2026 : l'étape d'échauffement avant la séance, et les étirements à la fin (lib/v2/programmes/etapesSeance.ts) */
   echauffement?: 'fait' | 'passe';
   etirements?: 'fait' | 'passe';
+  /** 7 décembre 2026 : ta forme du jour (faible, normal, en forme) et l'heure de ta dernière série validée */
+  forme?: 'faible' | 'normal' | 'forme';
+  derniereSerie?: number;
 };
 
 export type RoundIntensity = 'detendu' | 'technique' | 'guerre';
