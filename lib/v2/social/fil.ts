@@ -142,8 +142,17 @@ export async function lireFil(avant?: string | null, auteur?: string | null): Pr
 
 /** Le fil selon la source : Découvrir (tout ce que je peux voir), Abonnements, Amis */
 export async function lireFilSource(source: SourceFil, avant?: string | null): Promise<Publication[]> {
-  const r = await rpc<Publication[]>('feed_v2', { p_source: source, p_before: avant ?? null, p_limit: 20 });
-  return r ?? [];
+  try {
+    const r = await rpc<Publication[]>('feed_v2', { p_source: source, p_before: avant ?? null, p_limit: 20 });
+    return r ?? [];
+  } catch (e) {
+    // 7 décembre 2026 (Houari : « le fil ne marche pas, même en 5G ») : si la lecture par source échoue côté serveur
+    // (fonction pas encore connue de l'API, par exemple), on lit le fil d'avant plutôt que d'afficher « pas de réseau »
+    const code = (e as { message?: string })?.message ?? '';
+    if (code === 'reseau' || code === 'non_connecte') throw e;
+    logger.warn('[fil] feed_v2, repli sur feed', code);
+    return lireFil(avant);
+  }
 }
 
 /** Une publication seule (pour l'écran des commentaires) : on la cherche dans la page de son auteur */
