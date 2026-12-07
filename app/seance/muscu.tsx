@@ -1945,7 +1945,23 @@ export default function SeanceMuscu() {
             return (
               <View style={{ gap: 10 }}>
                 {draft.exercises.length > 1 ? (
-                  <Ink size={12.5} weight="black" color={c.accent} style={{ paddingHorizontal: 4, letterSpacing: 0.6 }}>{traduire('EXERCICE {0} SUR {1}', draft.exercises.indexOf(current) + 1, draft.exercises.length)}</Ink>
+                  // 7 décembre 2026 (Houari : « j'ai mis exercice suivant sans faire exprès, je n'arrive pas à revenir ») :
+                  // « Précédent » à côté du numéro de l'exercice
+                  <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }}>
+                    <Ink size={12.5} weight="black" color={c.accent} style={{ flex: 1, letterSpacing: 0.6 }}>{traduire('EXERCICE {0} SUR {1}', draft.exercises.indexOf(current) + 1, draft.exercises.length)}</Ink>
+                    {draft.exercises.indexOf(current) > 0 ? (
+                      <Pressable
+                        onPress={() => { const prec = draft.exercises[draft.exercises.indexOf(current) - 1]; if (prec) { selectionAsync().catch(() => {}); update((d) => allerAExercice(d, prec.id)); } }}
+                        accessibilityRole="button"
+                        accessibilityLabel={traduire('Exercice précédent')}
+                        hitSlop={8}
+                        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 36, paddingHorizontal: 12, borderRadius: 18, backgroundColor: pressed ? c.border : c.fillSoft })}
+                      >
+                        <Icon name="back" size={13} color={c.accentText} strokeWidth={2.6} />
+                        <Ink size={12.5} weight="extraBold" color={c.accentText}>{traduire('Précédent')}</Ink>
+                      </Pressable>
+                    ) : null}
+                  </View>
                 ) : null}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 }}>
                   <Ink size={22} weight="black" tight numberOfLines={2} style={{ flex: 1 }}>{sansTiret(traduire(nomFr(sansPrise(current.name).base)))}</Ink>
@@ -2689,7 +2705,13 @@ export default function SeanceMuscu() {
             if (etatSerie(current.sets[activeIndex]) === 'vide' && current.sets.length > 1) return supprimerSerie(current, activeIndex);
             validate(current, activeIndex);
           }}
-          onSuivant={() => nextEx && update((d) => allerAExercice(d, nextEx.id))}
+          onSuivant={() => {
+            if (!nextEx || !current) return;
+            // 7 décembre 2026 : passer à l'exercice suivant se rattrape d'un toucher
+            const depuis = current.id;
+            update((d) => allerAExercice(d, nextEx.id));
+            montrerToast(traduire('Exercice suivant : {0}', sansTiret(traduire(nomFr(sansPrise(nextEx.name).base)))), 'ok', { libelle: traduire('Annuler'), faire: () => update((d) => allerAExercice(d, depuis)) });
+          }}
           onApercu={() => nextEx && ouvrirApercu(nextEx)}
           vignette={nextEx ? <VignetteExo nom={sansPrise(nextEx.name).base} muscle={nextEx.muscle} cardio={!!nextEx.cardio} taille={40} /> : null}
           onTerminer={() => setFinishOpen(true)}
