@@ -13,7 +13,7 @@
  *    les autres rappels de l'app ne sont jamais touches.
  * Reprogramme au lancement, au retour dans l'app et apres chaque pesee : sept jours d'avance au plus.
  */
-import { Platform } from 'react-native';
+import { DeviceEventEmitter, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { logger } from '@/lib/security/logger';
@@ -23,6 +23,8 @@ import { traduire } from '@/lib/i18n/tr';
 
 const KEY = '@yoroi_pesee_habitude_v1';
 export const RAPPEL_PESEE_TYPE = 'pesee_habitude';
+/** émis quand tes jours ou ton heure de pesée changent */
+export const PESEE_HABITUDE_CHANGEE = 'YOROI_PESEE_HABITUDE_CHANGED';
 const SOURCE = 'rappelHabitude';
 
 export type HabitudePesee = {
@@ -97,6 +99,8 @@ export async function saveHabitudePesee(patch: Partial<HabitudePesee>): Promise<
   } catch {
     // stockage indisponible : rien de grave, le rappel reste simplement absent
   }
+  // 7 décembre 2026 (Houari : « j'ai changé le jour de pesée, elle s'affiche toujours ») : l'accueil (Ta journée) se met à jour
+  DeviceEventEmitter.emit(PESEE_HABITUDE_CHANGEE);
   return next;
 }
 

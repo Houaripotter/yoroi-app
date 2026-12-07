@@ -8,7 +8,7 @@
  * Rien d'inventé : pesées, séances et programme sont les tiens. Une ligne sans donnée n'apparaît pas.
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { DeviceEventEmitter, Image, Pressable, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -31,7 +31,7 @@ import type { Training } from '@/lib/database';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
 import { sansMarquage } from '@/lib/v2/texte/segmentsColores';
-import { getHabitudePesee } from '@/lib/v2/pesee/rappelHabitude';
+import { getHabitudePesee, PESEE_HABITUDE_CHANGEE } from '@/lib/v2/pesee/rappelHabitude';
 
 const CLE_COACH_LU = 'yoroi.taJournee.coachLu';
 const VERT = '#1C6B45';
@@ -93,7 +93,11 @@ export function TaJournee({ series, trainings }: { series: DayWeight[]; training
 
   useEffect(() => {
     AsyncStorage.getItem(CLE_COACH_LU).then((v) => setCoachLu(v === jour), () => {});
-    getHabitudePesee().then((h) => setJoursPesee(h.jours ?? []), () => setJoursPesee([]));
+    const lire = () => getHabitudePesee().then((h) => setJoursPesee(h.jours ?? []), () => setJoursPesee([]));
+    void lire();
+    // tu changes tes jours de pesée dans les Rappels : Ta journée suit tout de suite
+    const sub = DeviceEventEmitter.addListener(PESEE_HABITUDE_CHANGEE, () => { void lire(); });
+    return () => sub.remove();
   }, [jour]);
 
   const peseeJour = useMemo(() => series.find((p) => p.date === jour) ?? null, [series, jour]);

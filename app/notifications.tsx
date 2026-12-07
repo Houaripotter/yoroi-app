@@ -103,7 +103,10 @@ export default function TesNotifications() {
       setTimer(await timerNotifications.loadSettings());
       setRecap(await isWeeklyRecapEnabled().catch(() => true));
       setRisk(await isStreakRiskEnabled().catch(() => true));
-      setHab(await getHabitudePesee());
+      // 7 décembre 2026 : des jours de pesée réglés ici avant que Ta journée les lise : on les recopie une fois
+      const h0 = await getHabitudePesee();
+      const joursReglage = notificationService.getSettings().weighing.days;
+      setHab(!h0.jours?.length && joursReglage.length ? await saveHabitudePesee({ jours: joursReglage }) : h0);
       try {
         const q = await getDailyQuote();
         if (q?.text) setQuote(q.text);
