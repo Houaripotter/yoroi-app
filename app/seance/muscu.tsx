@@ -2717,10 +2717,42 @@ export default function SeanceMuscu() {
               .map((e) => ({ id: e.id, nom: sansPrise(e.name).base, titre: sansTiret(traduire(nomFr(sansPrise(e.name).base))), muscle: e.muscle, cardio: !!e.cardio }));
             return (
               <View style={{ gap: 12 }}>
-                {ensuite ? (
+                {/* 7 décembre 2026 (Houari : « pendant mon repos, aucun texte du coach pour m'encourager ») : la phrase du coach */}
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                  <StickerSinon nom="coach" taille={30} />
+                  <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{phraseApresSerie(faitesR.length, { derniere: !prochaine })}</Ink>
+                </View>
+                {prochaine ? (
+                  // 7 décembre 2026 (Houari : « c'est chiant de naviguer pendant mon repos pour ajouter du poids ») : la série
+                  // qui vient se règle ici, sans quitter le repos : charge et répétitions avec moins et plus
+                  <View style={{ borderRadius: 18, backgroundColor: blancA(0.85), padding: 12, gap: 8 }}>
+                    <Ink size={12} weight="black" color={encre} style={{ letterSpacing: 0.8 }} numberOfLines={1}>{traduire('ENSUITE · SÉRIE {0} SUR {1}', travailR.indexOf(prochaine) + 1, travailR.length)}</Ink>
+                    <View style={{ flexDirection: 'row', gap: 10 }}>
+                      {([
+                        ...(prochaine.weight > 0 || derniere?.x.weight
+                          ? [{ cle: 'kg', valeur: fmtNum(saisieDepuisKg(prochaine.weight, unite)), unite: unite === 'lb' ? 'lb' : 'kg', moins: () => setValue(current.id, prochaine.id, { weight: Math.max(0, prochaine.weight - pasDeCharge(unite)) }), plus: () => setValue(current.id, prochaine.id, { weight: prochaine.weight + pasDeCharge(unite) }) }]
+                          : []),
+                        { cle: 'reps', valeur: String(prochaine.reps), unite: traduire('rép.'), moins: () => setValue(current.id, prochaine.id, { reps: Math.max(1, prochaine.reps - 1) }), plus: () => setValue(current.id, prochaine.id, { reps: prochaine.reps + 1 }) },
+                      ] as const).map((r) => (
+                        <View key={r.cle} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 4, borderRadius: 14, backgroundColor: '#FFFFFF', padding: 4 }}>
+                          <Pressable onPress={() => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); r.moins(); }} accessibilityRole="button" accessibilityLabel={r.cle === 'kg' ? traduire('Baisser la charge') : traduire('Une répétition de moins')} hitSlop={4} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? 'rgba(29,32,41,0.12)' : 'rgba(29,32,41,0.06)' })}>
+                            <Ink size={20} weight="black" color={encre}>−</Ink>
+                          </Pressable>
+                          <View style={{ alignItems: 'center' }}>
+                            <Ink size={20} weight="black" color={encre} style={{ fontVariant: ['tabular-nums'] }}>{r.valeur}</Ink>
+                            <Ink size={10.5} weight="extraBold" color={encre} style={{ opacity: 0.6 }}>{r.unite}</Ink>
+                          </View>
+                          <Pressable onPress={() => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); r.plus(); }} accessibilityRole="button" accessibilityLabel={r.cle === 'kg' ? traduire('Monter la charge') : traduire('Une répétition de plus')} hitSlop={4} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? 'rgba(29,32,41,0.12)' : 'rgba(29,32,41,0.06)' })}>
+                            <Ink size={20} weight="black" color={encre}>+</Ink>
+                          </Pressable>
+                        </View>
+                      ))}
+                    </View>
+                    {pourquoi ? <Ink size={12.5} weight="bold" color={encre} style={{ opacity: 0.75 }}>{pourquoi}</Ink> : null}
+                  </View>
+                ) : ensuite ? (
                   <View style={{ borderRadius: 16, backgroundColor: blancA(0.7), paddingHorizontal: 12, paddingVertical: 10, gap: 2 }}>
                     <Ink size={13} weight="black" color={encre}>{ensuite}</Ink>
-                    {pourquoi ? <Ink size={12.5} weight="bold" color={encre} style={{ opacity: 0.75 }}>{pourquoi}</Ink> : null}
                   </View>
                 ) : null}
                 {derniere ? (
