@@ -28,6 +28,8 @@ import { barreOlympique } from '@/lib/v2/programmes/materiel';
 import type { Forme, Ressenti } from '@/lib/v2/seance/direct';
 import type { LiveSet } from '@/lib/v2/seance/model';
 import { traduire } from '@/lib/i18n/tr';
+import { dureeCibleSerie } from '@/lib/v2/seance/horloge';
+import { ChronoSerie } from '@/components/yoroi/v2/seance/horloge/ChronoSerie';
 
 const OR = { fond: '#FFF1C9', encre: '#8A6200', vif: '#D9A21B' };
 const VERT = '#1C6B45';
@@ -152,8 +154,13 @@ function Reglage({ libelle, valeur, onMoins, onPlus, nomA11y }: { libelle: strin
   );
 }
 
-export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher }: {
+export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher, enDuree }: {
   nom: string;
+  /**
+   * 7 décembre 2026 (Hevy) : la série se note en secondes (gainage, chaise...). La colonne des répétitions devient
+   * celle des secondes, et la série en cours a son chronomètre (ChronoSerie). `cible` : l'objectif du programme.
+   */
+  enDuree?: { cible?: { secondes?: boolean; repsMin?: number } | null } | null;
   sets: readonly LiveSet[];
   activeIndex: number;
   unite: Unite;
@@ -195,7 +202,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
         {enTete(traduire('SÉRIE'), 0.55)}
         {enTete(traduire('PRÉCÉDENT'), 1.5)}
         {enTete(lb ? 'LB' : 'KG', 1)}
-        {enTete(traduire('RÉPS'), 1)}
+        {enTete(enDuree ? traduire('SEC') : traduire('RÉPS'), 1)}
         <View style={{ width: 40, alignItems: 'center' }}><Icon name="check" size={13} color={c.textSecondary} strokeWidth={2.6} /></View>
       </View>
       {travail.map(({ s, i }, k) => {
@@ -204,7 +211,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
         const disques = enCours ? texteDisques(nom, s.weight, unite, materiel) : null;
         const fond = s.done ? (s.record ? OR.fond : vertFond) : enCours ? c.accentTint : 'transparent';
         const precedent = typeof s.prevWeight === 'number' && typeof s.prevReps === 'number'
-          ? (s.prevWeight > 0 ? traduire('{0} × {1}', charge(s.prevWeight, unite), s.prevReps) : traduire('{0} rép.', s.prevReps))
+          ? (s.prevWeight > 0 ? traduire('{0} × {1}', charge(s.prevWeight, unite), s.prevReps) : enDuree ? traduire('{0} s', s.prevReps) : traduire('{0} rép.', s.prevReps))
           : '—';
         return (
           <View key={s.id} style={{ borderRadius: 14, backgroundColor: fond, paddingHorizontal: 4, paddingVertical: 5, marginBottom: 2 }}>
@@ -220,7 +227,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
               ) : (
                 <CaseNombre valeur={lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight} label={traduire('Charge de la série {0}', k + 1)} actif={enCours} fait={s.done} onValeur={(v) => onModifier(s.id, { weight: lb ? kgDepuisSaisie(v, unite) : v })} />
               )}
-              <CaseNombre valeur={s.reps} label={traduire('Répétitions de la série {0}', k + 1)} actif={enCours} fait={s.done} onValeur={(v) => onModifier(s.id, { reps: Math.max(0, Math.min(200, Math.round(v))) })} />
+              <CaseNombre valeur={s.reps} label={enDuree ? traduire('Secondes de la série {0}', k + 1) : traduire('Répétitions de la série {0}', k + 1)} actif={enCours} fait={s.done} onValeur={(v) => onModifier(s.id, { reps: Math.max(0, Math.min(enDuree ? 3600 : 200, Math.round(v))) })} />
               <Pressable
                 onPress={() => { selectionAsync().catch(() => {}); if (s.done) onDecocher(s.id); else onCocher(i); }}
                 accessibilityRole="checkbox"
@@ -259,13 +266,17 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
                   />
                 )}
                 <Reglage
-                  libelle={traduire('rép.')}
-                  nomA11y={traduire('répétitions')}
+                  libelle={enDuree ? traduire('s') : traduire('rép.')}
+                  nomA11y={enDuree ? traduire('secondes') : traduire('répétitions')}
                   valeur={String(s.reps)}
-                  onMoins={() => regler(i, 'reps', s.reps, Math.max(0, s.reps - 1))}
-                  onPlus={() => regler(i, 'reps', s.reps, Math.min(200, s.reps + 1))}
+                  onMoins={() => regler(i, 'reps', s.reps, Math.max(0, s.reps - (enDuree ? 5 : 1)))}
+                  onPlus={() => regler(i, 'reps', s.reps, Math.min(enDuree ? 3600 : 200, s.reps + (enDuree ? 5 : 1)))}
                 />
               </Reanimated.View>
+            ) : null}
+            {/* 7 décembre 2026 (Hevy) : série tenue, le chronomètre remplit la durée (horloge/ChronoSerie.tsx) */}
+            {enDuree && enCours && !s.done ? (
+              <ChronoSerie cible={dureeCibleSerie({ cible: enDuree.cible, prevu: s.reps })} onFini={(sec) => regler(i, 'reps', s.reps, sec)} />
             ) : null}
             {s.done && s.record ? <Ink size={11.5} weight="black" color={OR.encre} style={{ paddingLeft: 8, paddingTop: 3 }}>{traduire('🏆 Record battu')}</Ink> : null}
             {disques ? <Ink size={12} weight="bold" color={c.textSecondary} style={{ paddingLeft: 8, paddingTop: 3 }}>{disques}</Ink> : null}

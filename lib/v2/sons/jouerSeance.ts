@@ -56,3 +56,14 @@ export async function ecouterRecord(volume: Volume): Promise<void> {
   const v = volumeJoue(volume, BASE_RECORD);
   if (v !== null) await playSound('ring', v);
 }
+
+/**
+ * 7 décembre 2026 : les bips du chronomètre d'une série tenue et de l'Horloge (décompte, durée atteinte), au volume
+ * du minuteur de tes réglages ; coupé, rien ne sonne. L'interrupteur général des sons reste au dessus.
+ */
+const BASE_BIP_CHRONO = 0.6;
+export async function jouerBipChrono(): Promise<void> {
+  const v = volumeJoue(sonsSeance().volumeMinuteur, BASE_BIP_CHRONO);
+  if (v === null) return;
+  await playSound('beep', v);
+}

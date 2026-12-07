@@ -89,6 +89,8 @@ import { libelleDureeRepos, avecRetenu, chargerReposRetenus, objectifRepos, phra
 import { dureeFixe, useReposDefaut } from '@/lib/v2/seances/reposDefaut';
 import { avecFaitsDuProgramme, cadreDe, chargerModePrerempl, chargerOrigines, historiqueSelonMode, retenirOrigine, seancesDuCadre, selonMode, useModePrerempl, type Origines } from '@/lib/v2/seances/preremplissage';
 import { Preremplissage, resumePrerempl } from '@/components/yoroi/v2/seance/reglages/Preremplissage';
+import { serieEnDuree } from '@/lib/v2/seance/horloge';
+import { HORLOGE_DEPART, HorlogeSeance, useFinMinuteur, type EtatHorloge } from '@/components/yoroi/v2/seance/horloge/HorlogeSeance';
 import { ReposParDefaut, resumeReposDefaut } from '@/components/yoroi/v2/seance/reglages/ReposParDefaut';
 import { coachSeance } from '@/lib/v2/seance/coachSeance';
 import type { TextesIle } from '@/lib/v2/seance/actionsIle';
@@ -769,6 +771,12 @@ export default function SeanceMuscu() {
       }),
     }));
   }, [draft?.exercises, draft?.form, ctxRepos, reposFixe, reposDefautR === null]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* (Q) 7 décembre 2026 (Hevy) : l'Horloge de la séance, minuteur et chronomètre libres (horloge/HorlogeSeance.tsx).
+     Le minuteur sonne à la fin même feuille fermée ; le minuteur de repos (RestBar) est à part. */
+  const [horlogeOuverte, setHorlogeOuverte] = useState(false);
+  const [horloge, setHorloge] = useState<EtatHorloge>(HORLOGE_DEPART);
+  useFinMinuteur(horloge, setHorloge);
 
   /*
    * (P) 7 décembre 2026 (Hevy) : les séries d'un exercice ajouté, changé ou enchaîné reprennent la dernière fois
@@ -2058,6 +2066,7 @@ export default function SeanceMuscu() {
                   ) : (
                     <ListeSeries
                       nom={sansPrise(e.name).base}
+                      enDuree={!e.cardio && serieEnDuree(sansPrise(e.name).base, e.cible) ? { cible: e.cible } : null}
                       sets={e.sets}
                       activeIndex={actifE}
                       unite={unite}
@@ -2258,6 +2267,7 @@ export default function SeanceMuscu() {
                 {/* 7 décembre 2026 : tes séries de travail conseillées, modifiables, jamais mélangées à l'échauffement */}
                 <ListeSeries
                   nom={sansPrise(current.name).base}
+                  enDuree={!current.cardio && serieEnDuree(sansPrise(current.name).base, current.cible) ? { cible: current.cible } : null}
                   sets={current.sets}
                   activeIndex={activeIndex}
                   unite={unite}
@@ -2871,6 +2881,13 @@ export default function SeanceMuscu() {
           <Icon name="clock" size={16} color={c.textSecondary} />
           <Ink size={14} weight="extraBold" color={c.textSecondary}>{minuteurOn !== false && !draft.form ? traduire('Réglages de la séance · repos {0}', fmtClock(reposAffiche)) : traduire('Réglages de la séance')}</Ink>
         </Pressable>
+        {/* 7 décembre 2026 (Hevy) : l'Horloge, un minuteur et un chronomètre libres pendant la séance */}
+        {!draft.form ? (
+          <Pressable onPress={() => setHorlogeOuverte(true)} accessibilityRole="button" style={({ pressed }) => ({ marginTop: 8, minHeight: 52, borderRadius: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: pressed ? c.fillSubtle : c.fillSoft })}>
+            <Icon name="clock" size={16} color={c.textSecondary} />
+            <Ink size={14} weight="extraBold" color={c.textSecondary}>{traduire('Horloge : minuteur et chronomètre')}</Ink>
+          </Pressable>
+        ) : null}
       </ScrollView>
 
       {/* 24 octobre 2026 : la barre d'action fixe, toujours visible (Houari : « pour passer a l'exercice suivant c'est chaud a voir ») */}
@@ -3106,6 +3123,8 @@ export default function SeanceMuscu() {
       {!draft.form ? <FeuilleDebut visible={debutOuvert} debut={draft.startedAt} maintenant={Date.now()} suggestions={suggDebut.liste} lecture={suggDebut.lecture} onValider={changerDebut} onClose={() => setDebutOuvert(false)} /> : null}
       {/* 31 octobre 2026 : « Ton cardio », type, duree, ou passer (components/yoroi/v2/seance/cardio/FeuilleChoixCardio.tsx) */}
       <FeuilleChoixCardio visible={!!exoChoixCardio} depart={departCardio} onValider={validerChoixCardio} onPasser={passerCardio} onFermer={() => setChoixCardioFor(null)} />
+
+      {!draft.form ? <HorlogeSeance visible={horlogeOuverte} onClose={() => setHorlogeOuverte(false)} etat={horloge} setEtat={setHorloge} /> : null}
 
       <Sheet visible={reglagesSeanceOuverts} onClose={() => setReglagesSeanceOuverts(false)} title={traduire('Réglages de la séance')}>
         {pageReglages === 'sons' ? (
