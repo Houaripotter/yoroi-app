@@ -51,6 +51,7 @@ import { allerAExercice, seriesRestantes, chargerSaisie, clearDraft, effacerSais
 import { offrirSaisie } from '@/lib/v2/seance/repriseSaisie';
 import type { LiveExercise, LiveSet, MuscuDraft, SessionDetails } from '@/lib/v2/seance/model';
 import { detailsFromTraining, loadTrainingForEdit, trainingFromDetails } from '@/lib/v2/seance/edit';
+import type { Training } from '@/lib/database';
 import { initialDetails, readParams, timeOf, wantsForm } from '@/lib/v2/seance/params';
 import { draftAgo, draftRoute, draftTitle } from '@/lib/v2/seance/resume';
 import { saveSeance } from '@/lib/v2/seance/save';
@@ -86,6 +87,8 @@ import type { EtatSeance } from '@/lib/v2/widgets/activiteSeance';
 import { appliquerActionsIle, ecouterActionsIle, planIle, prendreActionsHorsEcran, reposDe } from '@/lib/v2/seance/actionsIle';
 import { libelleDureeRepos, avecRetenu, chargerReposRetenus, objectifRepos, phraseReps, raisonRepos, repsConseillees, reposAJour, reposConseille, reposRetenuDe, retenirReposExo, titreRepos, REPOS_MAX, REPOS_MIN, type ObjectifRepos, type ReposRetenus } from '@/lib/v2/seances/reposConseille';
 import { dureeFixe, useReposDefaut } from '@/lib/v2/seances/reposDefaut';
+import { avecFaitsDuProgramme, cadreDe, chargerModePrerempl, chargerOrigines, historiqueSelonMode, retenirOrigine, seancesDuCadre, selonMode, useModePrerempl, type Origines } from '@/lib/v2/seances/preremplissage';
+import { Preremplissage, resumePrerempl } from '@/components/yoroi/v2/seance/reglages/Preremplissage';
 import { ReposParDefaut, resumeReposDefaut } from '@/components/yoroi/v2/seance/reglages/ReposParDefaut';
 import { coachSeance } from '@/lib/v2/seance/coachSeance';
 import type { TextesIle } from '@/lib/v2/seance/actionsIle';
@@ -407,6 +410,13 @@ export default function SeanceMuscu() {
             // les seances des semaines legeres passees ne comptent pas dans la progression
             const legeres = prog && actif && actif.id === prog.id ? actif.legeres ?? [] : [];
             const horsLegere = trainings.filter((t) => !legeres.some((d) => t.date.slice(0, 10) >= d && t.date.slice(0, 10) <= plusJours(d, 6)));
+            // 7 décembre 2026 (Hevy) : les valeurs reprises selon ton choix, dernière fois partout, dans ce programme,
+            // ou rien (lib/v2/seances/preremplissage.ts). La « dernière fois » affichée reste ta vraie dernière fois.
+            const modeP = await chargerModePrerempl();
+            const origines = avecFaitsDuProgramme(await chargerOrigines(), actif?.id, actif?.faits);
+            const cadreProg = prog ? `prog:${prog.id}` : null;
+            const duProg = seancesDuCadre(trainings, origines, cadreProg);
+            const duProgHorsLegere = seancesDuCadre(horsLegere, origines, cadreProg);
             // 31 octobre 2026 : les exercices ajoutes au bloc et les liens (superset) gardes pour ce jour du programme
             // 6 décembre 2026 (Houari) : les exercices d'un même poste (banc, poulie, rack) se suivent (ordrePostes.ts)
             const exosJour = regrouperParPoste(appliquerEnchainements(jour.exos, blocDuJour(await blocsP, prog?.id, jour.id)));
@@ -416,7 +426,9 @@ export default function SeanceMuscu() {
                 const ec = ecartesEnMemoire();
                 return exoCardio(e.minutes, ec.has(e.nom) ? nomCardioFin(ec) : e.nom);
               }
-              const prop = legere ? proposerLegere(e, seancesDeLExo(trainings, e.nom)) : proposer(e, seancesDeLExo(horsLegere, e.nom));
+              const prop = legere
+                ? proposerLegere(e, selonMode(modeP, () => seancesDeLExo(trainings, e.nom), () => seancesDeLExo(duProg, e.nom)))
+                : proposer(e, selonMode(modeP, () => seancesDeLExo(horsLegere, e.nom), () => seancesDeLExo(duProgHorsLegere, e.nom)));
               // series proposees ; « la derniere fois » reste ta vraie derniere seance (rien si premiere fois)
               const hx = h.map.get(normName(e.nom));
               const travail: LiveSet[] = prop.series.map((sv, i) => {
@@ -455,10 +467,12 @@ export default function SeanceMuscu() {
           // 25 octobre 2026 : une seance de « Mes séances » ; les charges viennent de ta derniere fois sur chaque exercice
           const maSeanceId = param1(raw.maSeance);
           if (maSeanceId && exercises.length === 0) {
-            const [m, h] = await Promise.all([maSeanceParId(maSeanceId), histP]);
+            const [m, h, modeP, origines, toutes] = await Promise.all([maSeanceParId(maSeanceId), histP, chargerModePrerempl(), chargerOrigines(), trainingsP]);
             if (m) {
+              // 7 décembre 2026 (Hevy) : dernière fois partout, dans cette séance enregistrée, ou rien (preremplissage.ts)
+              const hCadre = modeP === 'programme' ? buildExerciseHistory(seancesDuCadre(toutes, origines, `seance:${m.id}`)) : null;
               exercises = m.exos.map((e) => {
-                const hx = h.map.get(normName(e.nom));
+                const hx = historiqueSelonMode(modeP, normName(e.nom), h.map, hCadre?.map);
                 const sets = makeSets(seriesPrevues(e, hx?.travail ?? hx?.lastSets), !!hx);
                 return { id: uid(), name: e.nom, muscle: e.muscle ?? hx?.muscle, sets, objectifSeries: e.series, objectifReps: e.reps };
               });
@@ -756,6 +770,25 @@ export default function SeanceMuscu() {
     }));
   }, [draft?.exercises, draft?.form, ctxRepos, reposFixe, reposDefautR === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /*
+   * (P) 7 décembre 2026 (Hevy) : les séries d'un exercice ajouté, changé ou enchaîné reprennent la dernière fois
+   * partout, la dernière fois dans ce programme (ou cette séance enregistrée), ou rien (lib/v2/seances/preremplissage.ts)
+   */
+  const [modeP] = useModePrerempl();
+  const [origines, setOrigines] = useState<Origines>({});
+  useEffect(() => {
+    let vivant = true;
+    Promise.all([chargerOrigines(), chargerProgrammeActif().catch(() => null)])
+      .then(([o, a]) => { if (vivant) setOrigines(avecFaitsDuProgramme(o, a?.id, a?.faits)); }, () => {});
+    return () => { vivant = false; };
+  }, []);
+  const cadreSeance = draft ? cadreDe(draft) : null;
+  const histCadre = useMemo(
+    () => (cadreSeance && modeP === 'programme' ? buildExerciseHistory(seancesDuCadre(toutesSeances as Training[], origines, cadreSeance)) : null),
+    [cadreSeance, modeP, toutesSeances, origines],
+  );
+  const histPrerempl = (nom: string) => historiqueSelonMode(modeP, normName(nom), hist.map, histCadre?.map);
+
   /* (D) le cran de la machine de la derniere fois, lu une fois a l'ouverture (lib/v2/seances/reglagesMachine.ts) */
   const [cransAvant, setCransAvant] = useState<Reglages>({});
   // 30 novembre 2026 : le pas de la pile de la machine (pile en livres : 2,3, 4,5, 6,8 kg...), par exercice (pasPile.ts)
@@ -784,7 +817,7 @@ export default function SeanceMuscu() {
   }, []);
   const [reglagesSeanceOuverts, setReglagesSeanceOuverts] = useState(false);
   // 7 décembre 2026 : la feuille des réglages s'ouvre sur sa liste, « Sons » et « Ma barre et mes disques » s'y ouvrent dedans
-  const [pageReglages, setPageReglages] = useState<'liste' | 'sons' | 'barre' | 'repos'>('liste');
+  const [pageReglages, setPageReglages] = useState<'liste' | 'sons' | 'barre' | 'repos' | 'series'>('liste');
   useEffect(() => {
     if (!reglagesSeanceOuverts) setPageReglages('liste');
   }, [reglagesSeanceOuverts]);
@@ -1153,7 +1186,7 @@ export default function SeanceMuscu() {
       if (r.raison !== 'occupee') void ecarterExercice(ex.name, r.raison).then((l) => setEcartes(nomsEcartes(l)));
       return;
     }
-    const h = hist.map.get(normName(nom));
+    const h = histPrerempl(nom);
     // (E3) meme objectif de series et de repetitions ; charges de ta derniere fois sur l'exercice choisi
     const reps = ex.cible?.repsMin ?? ex.objectifReps ?? ex.sets.find((x) => !x.done)?.reps ?? 10;
     const sets: LiveSet[] = ex.sets.map((_, i) => {
@@ -1196,7 +1229,7 @@ export default function SeanceMuscu() {
   /** Le cran et la hauteur de poulie suivent le nouvel exercice ; les series faites restent sur l'ancien (changerExo.ts) */
   const changerPour = (ex: LiveExercise, nom: string, muscle: string, portee: PorteeChangement) => {
     if (!draft) return;
-    const h = hist.map.get(normName(nom));
+    const h = histPrerempl(nom);
     const reps = ex.cible?.repsMin ?? ex.objectifReps ?? ex.sets.find((x) => !x.done)?.reps ?? 10;
     const seriesNeuves = (l: LiveSet[]): LiveSet[] =>
       l.map((_, i) => {
@@ -1225,7 +1258,7 @@ export default function SeanceMuscu() {
   /** Ajoute un exercice a la suite, en superset : memes series visees, repos apres le dernier du groupe */
   const enchainerApres = (ex: LiveExercise, nom: string, muscle: string, portee: PorteeChangement) => {
     if (!draft) return;
-    const h = hist.map.get(normName(nom));
+    const h = histPrerempl(nom);
     const n = Math.max(1, ex.objectifSeries ?? ex.sets.length);
     const tenu = EXERCISE_LIBRARY.find((x) => x.name === nom)?.unit === 'time';
     const repsMin = tenu ? 30 : ex.cible && !ex.cible.secondes ? ex.cible.repsMin : 10;
@@ -1269,7 +1302,7 @@ export default function SeanceMuscu() {
 
   const addExercise = (name: string, muscle?: string) => {
     setPickerOpen(false);
-    const ex = exerciseFrom(name, muscle, hist.map.get(normName(name)));
+    const ex = exerciseFrom(name, muscle, histPrerempl(name));
     update((d) => allerAExercice({ ...d, exercises: [...d.exercises, ex] }, ex.id));
     impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
   };
@@ -1694,6 +1727,8 @@ export default function SeanceMuscu() {
       if (!draft.form) await clearDraft();
       else void effacerSaisie(draft);
       void annulerFinCardio();
+      // 7 décembre 2026 : d'où vient la séance, pour « Dernière fois dans ce programme » (preremplissage.ts)
+      if (!draft.editId) void retenirOrigine(result.id, cadreDe(draft));
       if (draft.programme && !draft.editId) await marquerJourFait(draft.programme.id, draft.programme.jourId, result.id, draft.form && det ? det.date : undefined).catch(() => {});
       if (draft.maSeance && !draft.editId && exercises.length > 0) await marquerFaite(draft.maSeance, draft.form && det ? det.date : undefined).catch(() => {});
       if (draft.editId) {
@@ -3083,6 +3118,11 @@ export default function SeanceMuscu() {
             <RetourReglages titre={traduire('Repos par défaut')} onRetour={() => setPageReglages('liste')} />
             <ReposParDefaut />
           </View>
+        ) : pageReglages === 'series' ? (
+          <View style={{ gap: 12 }}>
+            <RetourReglages titre={traduire('Valeurs des séances précédentes')} onRetour={() => setPageReglages('liste')} />
+            <Preremplissage />
+          </View>
         ) : pageReglages === 'barre' ? (
           <View style={{ gap: 12 }}>
             <RetourReglages titre={traduire('Ma barre et mes disques')} onRetour={() => setPageReglages('liste')} />
@@ -3120,6 +3160,15 @@ export default function SeanceMuscu() {
               valeur={resumeReposDefaut(reposDefautR)}
               onPress={() => setPageReglages('repos')}
               icone={illus.stickers ? <Image source={illus.img('sablier')} style={{ width: 30, height: 30, marginVertical: -4 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : <Icon name="clock" size={20} color={c.textSecondary} />}
+            />
+          ) : null}
+          {/* 7 décembre 2026 (Hevy) : d'où viennent les valeurs préremplies des séries (preremplissage.ts) */}
+          {!draft.form ? (
+            <LigneReglage
+              titre={traduire('Valeurs des séances précédentes')}
+              valeur={resumePrerempl(modeP)}
+              onPress={() => setPageReglages('series')}
+              icone={<Icon name="pencil" size={20} color={c.textSecondary} />}
             />
           ) : null}
           {/* 7 décembre 2026 (Houari, d'après Hevy) : les sons de la séance et ta barre, dans la même feuille */}
