@@ -67,6 +67,11 @@ class MultipeerBridge: RCTEventEmitter {
   private var sessionsALiberer: [MCSession] = []
   private var advertiser: MCNearbyServiceAdvertiser?
   private var browser: MCNearbyServiceBrowser?
+  /// 7 décembre 2026 (plantage au retour dans l'app : CFNetwork _BrowserCancel, _CFAssertMismatchedTypeID) :
+  /// vrai seulement entre start et stop. Un même chercheur arrêté deux fois, ou arrêté puis relancé, fait planter iOS.
+  private var rechercheActive = false
+  /// Les anciens chercheurs et annonceurs, gardés 5 s après l'arrêt le temps qu'iOS finisse de les fermer
+  private var aLiberer: [NSObject] = []
   private var hasListeners = false
   private var isRunning = false
   private var enPause = false
@@ -159,7 +164,11 @@ class MultipeerBridge: RCTEventEmitter {
     if monId.isEmpty { monId = MultipeerBridge.identifiantPersistant() }
     let peer = MultipeerBridge.peerPersistant(nom: MultipeerBridge.nomAffiche(), id: monId)
     myPeerID = peer
+  }
 
+  /// 7 décembre 2026 : un annonceur et un chercheur NEUFS à chaque lancement (jamais relancer un ancien)
+  private func nouveauxChercheurs() {
+    guard let peer = myPeerID else { return }
     let ad = MCNearbyServiceAdvertiser(
       peer: peer,
       discoveryInfo: ["app": "yoroi", "id": monId],
@@ -193,8 +202,11 @@ class MultipeerBridge: RCTEventEmitter {
   private func lancer() {
     nouvelleSession()
     viderEtat()
+    if rechercheActive { arreterChercheurs() }
+    nouveauxChercheurs()
     advertiser?.startAdvertisingPeer()
     browser?.startBrowsingForPeers()
+    rechercheActive = true
     controle?.invalidate()
     controle = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
       self?.controler()
@@ -204,11 +216,31 @@ class MultipeerBridge: RCTEventEmitter {
   private func arreter() {
     controle?.invalidate()
     controle = nil
-    advertiser?.stopAdvertisingPeer()
-    browser?.stopBrowsingForPeers()
+    arreterChercheurs()
     libererPlusTard(session)
     session = nil
     viderEtat()
+  }
+
+  /// Arrête une seule fois, puis garde les objets 5 s avant de les lâcher
+  private func arreterChercheurs() {
+    guard rechercheActive else { return }
+    rechercheActive = false
+    let ad = advertiser
+    let br = browser
+    ad?.stopAdvertisingPeer()
+    br?.stopBrowsingForPeers()
+    ad?.delegate = nil
+    br?.delegate = nil
+    advertiser = nil
+    browser = nil
+    var vieux: [NSObject] = []
+    if let ad = ad { vieux.append(ad) }
+    if let br = br { vieux.append(br) }
+    aLiberer.append(contentsOf: vieux)
+    DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+      self?.aLiberer.removeAll { o in vieux.contains { $0 === o } }
+    }
   }
 
   /// Deconnecte la session tout de suite, mais ne la libere que 5 s plus tard
