@@ -18,8 +18,9 @@ jest.mock('expo-file-system', () => ({ Directory: jest.fn(), File: jest.fn(), Pa
 jest.mock('expo-image-manipulator', () => ({ manipulateAsync: jest.fn(), SaveFormat: { JPEG: 'jpeg' } }));
 
 import { DeviceEventEmitter } from 'react-native';
-import { ajouterMachinePerso, ajouterMachinesPerso, avecMachine, chargerMachinesPerso, detailsPropres, EXOS_PERSO_CHANGES, nettoyerMachines } from '@/lib/v2/seances/machinesPerso';
-import { nomPhotoExo } from '@/lib/v2/seances/photoExoPerso';
+import { ajouterMachinePerso, ajouterMachinesPerso, avecMachine, chargerMachinesPerso, detailsPropres, EXOS_PERSO_CHANGES, fusionDetails, nettoyerMachines } from '@/lib/v2/seances/machinesPerso';
+import { nomPhotoExo, supprimerPhotoExo } from '@/lib/v2/seances/photoExoPerso';
+import { File } from 'expo-file-system';
 
 describe('détails d’un exercice créé', () => {
   it('garde seulement les valeurs connues', () => {
@@ -66,6 +67,32 @@ describe('plusieurs exercices d’un coup (relecture du 7 décembre 2026)', () =
     await ajouterMachinesPerso([{ nom: 'rowing t bar', muscle: 'DOS' }]);
     expect(ecoute).toHaveBeenCalledTimes(1);
     sub.remove();
+  });
+});
+
+describe('recréer un exercice qui porte le nom d’un des tiens (relecture du 7 décembre 2026)', () => {
+  const avant = [{ nom: 'Presse inclinée', muscle: 'JAMBES', le: '2026-11-01', equipement: 'machine' as const, type: 'poids_reps' as const, secondaires: ['FESSIERS'], photo: 'presse_1.jpg' }];
+  it('un champ vide ne remplace pas une valeur, un champ rempli la remplace', () => {
+    expect(fusionDetails(avant[0], { secondaires: [] })).toEqual({ equipement: 'machine', type: 'poids_reps', secondaires: ['FESSIERS'], photo: 'presse_1.jpg' });
+    expect(fusionDetails(avant[0], { photo: 'presse_2.jpg', type: 'leste' })).toMatchObject({ photo: 'presse_2.jpg', type: 'leste', equipement: 'machine' });
+    expect(fusionDetails(undefined, { type: 'duree' })).toEqual({ type: 'duree' });
+  });
+  it('mis à jour sans perdre la photo ni le matériel, et garde sa date d’ajout', () => {
+    const l = avecMachine(avant, 'presse inclinee', 'FESSIERS', '2026-12-07', { secondaires: [] });
+    expect(l).toHaveLength(1);
+    expect(l[0]).toEqual({ nom: 'Presse inclinee', muscle: 'FESSIERS', le: '2026-11-01', equipement: 'machine', type: 'poids_reps', photo: 'presse_1.jpg' });
+  });
+  it('l’ancienne photo s’efface sans jamais planter', () => {
+    const efface = jest.fn();
+    (File as unknown as jest.Mock).mockImplementation(() => ({ exists: true, delete: efface }));
+    supprimerPhotoExo('presse_1.jpg');
+    expect(efface).toHaveBeenCalledTimes(1);
+    supprimerPhotoExo('../secret');
+    supprimerPhotoExo(null);
+    expect(efface).toHaveBeenCalledTimes(1);
+    (File as unknown as jest.Mock).mockImplementation(() => ({ exists: true, delete: () => { throw new Error('verrou'); } }));
+    expect(() => supprimerPhotoExo('presse_1.jpg')).not.toThrow();
+    (File as unknown as jest.Mock).mockReset();
   });
 });
 

@@ -35,6 +35,20 @@ export async function garderPhotoExo(uri: string, nom: string): Promise<string |
   }
 }
 
+/**
+ * Efface une photo qui n'est plus utilisée (7 décembre 2026, relecture : une nouvelle photo du même exercice laissait
+ * l'ancienne dans le dossier). Ne plante jamais : une photo absente ou un fichier verrouillé sont ignorés.
+ */
+export function supprimerPhotoExo(fichier: string | null | undefined): void {
+  if (!fichier || !/^[a-z0-9_]{1,80}\.jpg$/i.test(fichier)) return;
+  try {
+    const f = new File(dossier(), fichier);
+    if (f.exists) f.delete();
+  } catch (e) {
+    logger.warn('Ancienne photo exercice non effacée', e);
+  }
+}
+
 /** L'adresse de la photo sur ce téléphone, ou null si elle n'y est pas (autre appareil, photo effacée) */
 export function uriPhotoExo(fichier: string | null | undefined): string | null {
   if (!fichier) return null;

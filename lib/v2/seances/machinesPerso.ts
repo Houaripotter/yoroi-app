@@ -72,13 +72,34 @@ export function nettoyerMachines(x: unknown): MachinePerso[] {
   return out.slice(-MAX_MACHINES_PERSO);
 }
 
-/** Ajoute la machine, ou change son muscle si elle existe deja (meme nom, sans accents ni majuscules) */
+/**
+ * 7 décembre 2026 (relecture) : les détails d'un exercice que tu recrées sous le même nom. Un champ laissé vide ne
+ * remplace pas ce qui était déjà enregistré (photo, matériel, muscles secondaires, façon de noter) ; un champ rempli
+ * le remplace.
+ */
+export function fusionDetails(ancien: DetailsPerso | null | undefined, nouveaux: DetailsPerso): DetailsPerso {
+  const a = ancien ? detailsPropres(ancien as Record<string, unknown>) : {};
+  return {
+    ...a,
+    ...(nouveaux.equipement ? { equipement: nouveaux.equipement } : {}),
+    ...(nouveaux.type ? { type: nouveaux.type } : {}),
+    ...(nouveaux.secondaires && nouveaux.secondaires.length ? { secondaires: nouveaux.secondaires } : {}),
+    ...(nouveaux.photo ? { photo: nouveaux.photo } : {}),
+  };
+}
+
+/**
+ * Ajoute la machine, ou la met a jour si elle existe deja (meme nom, sans accents ni majuscules) : le muscle change,
+ * les details remplis remplacent les anciens, les autres sont gardes (fusionDetails), et sa date d'ajout reste.
+ */
 export function avecMachine(liste: readonly MachinePerso[], nom: string, muscle: string, le: string, details: DetailsPerso = {}): MachinePerso[] {
   const n = nomMachinePropre(nom);
   if (!n || !muscle) return [...liste];
+  const ancien = liste.find((m) => plier(m.nom) === plier(n));
+  const f = fusionDetails(ancien, details);
   // les secondaires ne reprennent pas le muscle principal
-  const d = { ...details, secondaires: details.secondaires?.filter((x) => x !== muscle) };
-  return nettoyerMachines([...liste.filter((m) => plier(m.nom) !== plier(n)), { nom: n, muscle, le, ...d }]);
+  const d = { ...f, secondaires: f.secondaires?.filter((x) => x !== muscle) };
+  return nettoyerMachines([...liste.filter((m) => plier(m.nom) !== plier(n)), { nom: n, muscle, le: ancien?.le || le, ...d }]);
 }
 
 export function sansMachine(liste: readonly MachinePerso[], nom: string): MachinePerso[] {

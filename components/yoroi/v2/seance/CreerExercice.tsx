@@ -21,9 +21,9 @@ import { traduire } from '@/lib/i18n/tr';
 import { niceGroup } from '@/lib/v2/seance/format';
 import { MUSCLE_ORDER } from '@/lib/v2/seance/history';
 import { groupesMuscu } from '@/lib/v2/seances/changerExo';
-import { ajouterMachinePerso, LONGUEUR_NOM_MACHINE, nomMachinePropre } from '@/lib/v2/seances/machinesPerso';
-import type { EquipementPerso, TypePerso } from '@/lib/v2/seances/machinesPerso';
-import { garderPhotoExo } from '@/lib/v2/seances/photoExoPerso';
+import { ajouterMachinePerso, chargerMachinesPerso, LONGUEUR_NOM_MACHINE, machineDe, machinesEnMemoire, nomMachinePropre } from '@/lib/v2/seances/machinesPerso';
+import type { EquipementPerso, MachinePerso, TypePerso } from '@/lib/v2/seances/machinesPerso';
+import { garderPhotoExo, supprimerPhotoExo } from '@/lib/v2/seances/photoExoPerso';
 import { selectionAsync } from '@/lib/v2/vibrations';
 import { logger } from '@/lib/security/logger';
 import { track } from '@/utils/telemetry';
@@ -87,10 +87,14 @@ export function CreerExercice({ visible, onClose, nomDepart, muscleDepart, libel
   const [type, setType] = useState<TypePerso | null>(null);
   const [enCours, setEnCours] = useState(false);
   const [info, setInfo] = useState('');
+  // 7 décembre 2026 (relecture) : tes exercices, pour prévenir quand le nom tapé en est déjà un
+  const [tiens, setTiens] = useState<readonly MachinePerso[]>(machinesEnMemoire());
 
   // chaque ouverture repart du nom et du muscle de départ
   useEffect(() => {
     if (!visible) return;
+    let vivant = true;
+    chargerMachinesPerso().then((l) => { if (vivant) setTiens(l); }, () => {});
     setNom(nomMachinePropre(nomDepart ?? ''));
     setMuscle(muscleDepart ?? null);
     setPhoto(null);
@@ -98,7 +102,10 @@ export function CreerExercice({ visible, onClose, nomDepart, muscleDepart, libel
     setSecondaires([]);
     setType(null);
     setInfo('');
+    return () => { vivant = false; };
   }, [visible, nomDepart, muscleDepart]);
+
+  const existant = nomMachinePropre(nom) ? machineDe(tiens, nomMachinePropre(nom)) : undefined;
 
   const groupes = [...MUSCLE_ORDER.filter((g) => groupesMuscu().includes(g)), ...groupesMuscu().filter((g) => !MUSCLE_ORDER.includes(g))];
   const pret = !!muscle && !!nomMachinePropre(nom) && !enCours;
@@ -127,12 +134,16 @@ export function CreerExercice({ visible, onClose, nomDepart, muscleDepart, libel
     setEnCours(true);
     try {
       const fichier = photo ? await garderPhotoExo(photo, n) : null;
+      // un exercice à ce nom existe déjà : mis à jour, ce que tu n'as pas rempli garde sa valeur (fusionDetails)
+      const ancien = machineDe(await chargerMachinesPerso(), n);
       await ajouterMachinePerso(n, muscle, new Date(), {
         equipement: equipement ?? undefined,
         secondaires,
-        type: type ?? typeParDefaut(equipement),
+        type: type ?? (ancien?.type ? undefined : typeParDefaut(equipement)),
         photo: fichier ?? undefined,
       });
+      // la nouvelle photo remplace l'ancienne : l'ancien fichier ne reste pas orphelin
+      if (fichier && ancien?.photo && ancien.photo !== fichier) supprimerPhotoExo(ancien.photo);
       // mesure : les catégories seulement, jamais le nom tapé (la politique de confidentialité le promet)
       try { track('exercice_cree', { muscle, equipement: equipement ?? 'aucun_choisi', type: type ?? typeParDefaut(equipement), photo: fichier ? 'oui' : 'non', secondaires: String(secondaires.length) }); } catch { /* rien */ }
       onCree(n, muscle);
@@ -205,6 +216,7 @@ export function CreerExercice({ visible, onClose, nomDepart, muscleDepart, libel
               accessibilityLabel={traduire('Nom de l’exercice')}
               style={[fontStyle('bold'), { height: 58, borderRadius: 18, paddingHorizontal: 16, fontSize: 17, color: c.ink, backgroundColor: c.surface, ...OMBRE_CARTE }]}
             />
+            {existant ? <Ink size={12.5} weight="bold" color={c.textSecondary} accessibilityLiveRegion="polite">{traduire('Tu as déjà un exercice à ce nom : il sera mis à jour')}</Ink> : null}
           </View>
 
           <View style={{ gap: 10 }}>
