@@ -14,8 +14,6 @@ import { useCoffrePret } from '@/components/yoroi/v2/dojo/useCoffrePret';
 import type { ArmureState } from '@/lib/v2/armure';
 import { ARMURE_CHANGED_EVENT, openDailyChest } from '@/lib/v2/armure';
 import { OuvertureCoffre } from '@/components/yoroi/v2/dojo/OuvertureCoffre';
-import { appAlert } from '@/components/yoroi/v2/fenetre/api';
-import { GLASS_L, loadHydration, saveHydrationAmount } from '@/lib/v2/accueil/hydration';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { LANG, LANGUES_INFO, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { P, Press } from './kit';
@@ -178,23 +176,9 @@ export function ProgressionDansScene({ armure }: { armure: ArmureState | null })
   const toucherCoffre = () => {
     impactAsync(ImpactFeedbackStyle.Medium).catch(() => {});
     // le grand coffre garde son ouverture dans le Dojo (essai de scène offert)
-    if (etat === 'pret' && !grand) return setOuverture(true);
-    if (etat === 'pret' || etat === 'ouvert') return router.push('/(tabs)/dojo' as never);
-    appAlert(traduire('Ton coffre est encore fermé'), traduire('Il s’ouvre après ton geste du jour : une séance, une pesée ou un verre d’eau.'), [
-      { text: traduire('Plus tard'), style: 'cancel' },
-      { text: traduire('Noter une séance ou une pesée'), onPress: () => router.push('/ajouter' as never) },
-      {
-        text: traduire('Boire un verre d’eau'),
-        onPress: () => {
-          void (async () => {
-            const h = await loadHydration();
-            await saveHydrationAmount(Math.round((h.amount + GLASS_L) * 1000) / 1000, h.goal);
-            DeviceEventEmitter.emit(ARMURE_CHANGED_EVENT);
-            DeviceEventEmitter.emit('YOROI_DATA_CHANGED');
-          })().catch(() => {});
-        },
-      },
-    ]);
+    // 7 décembre 2026 : le coffre s'ouvre toujours d'un toucher (plus de fenêtre « fais d'abord ton geste »)
+    if (etat !== 'ouvert' && !grand) return setOuverture(true);
+    router.push('/(tabs)/dojo' as never);
   };
   // 7 décembre 2026 (Houari : « trop grand et trop moche ») : une petite pastille sombre en verre, anneau doré
   const T = 26;

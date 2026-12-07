@@ -1128,7 +1128,9 @@ async function runSync(): Promise<ArmureSnapshot> {
   const coffreCle = `coffre:${today}`;
   const chance = coupDeChance(today, meta.migratedAt ?? stamp);
   const coffreCalc = coffreXp(serieJours, chance, gesteFort);
-  if (meta.coffreDemande === today && gesteFait) {
+  // 7 décembre 2026 (Houari : « le coffre, tu cliques dessus, ça te donne des points, c'était l'idée de base ») :
+  // le coffre du jour s'ouvre d'un toucher, sans geste à faire avant. Le geste du jour garde la série et son bonus.
+  if (meta.coffreDemande === today) {
     add(coffreCle, today, 'coffre', coffreCalc.xp, traduirePluriel(serieJours, serieJours > 1, "{0}, {1} jour d’affilée{2}", "{0}, {1} jours d’affilée{2}", coffreCalc.grand ? traduire('Grand coffre') : traduire('Coffre du jour'), serieJours, coffreCalc.chance ? traduire(', coup de chance') : ''));
   }
   meta.coffreDemande = null;
@@ -1397,7 +1399,7 @@ async function runSync(): Promise<ArmureSnapshot> {
     gesteToday: { done: gesteFait, kind: gesteKind, xp: XP_VALUES.geste },
     serie: { jours: serieJours, record: Math.max(meta.serieRecord ?? 0, serieJours), aSauver: !gesteFait && serieJours > 0, semaine: semaineSerie },
     coffre: {
-      etat: coffreRow ? 'ouvert' : gesteFait ? 'pret' : 'verrouille',
+      etat: coffreRow ? 'ouvert' : 'pret',
       xp: coffreRow ? coffreRow.a : coffreXp(serieDuCoffre, chance, gesteFort || !gesteFait).xp,
       grand: coffreRow ? coffreRow.l.startsWith('Grand') || coffreRow.l.startsWith(traduire('Grand coffre')) : coffreXp(serieDuCoffre).grand,
       chance: coffreRow ? coffreRow.l.includes('coup de chance') || coffreRow.l.includes(traduire(', coup de chance').trim()) : false,
