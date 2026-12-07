@@ -1928,19 +1928,30 @@ export default function SeanceMuscu() {
                 </CarteEchauffement>
               );
             })() : null}
-            {draft.exercises.map((e) => {
+            {draft.exercises.map((e, _k, tous) => {
+              // 7 décembre 2026 (Houari : « l'exercice en cours, agrandis le pour qu'on voie où on en est ») : l'exercice en
+              // cours (celui ouvert s'il n'est pas fini, sinon le premier pas fini) a une carte plus grande et encadrée
+              const finiDe = (x: LiveExercise) => !x.cardio && x.sets.some((y) => y.type !== 'warmup') && x.sets.every((y) => y.type === 'warmup' || y.done);
+              const idEnCours = current && !finiDe(current) ? current.id : tous.find((x) => !finiDe(x))?.id;
+              const enCoursE = e.id === idEnCours;
               const travailE = e.sets.filter((x) => x.type !== 'warmup');
               const faitesE = travailE.filter((x) => x.done).length;
               const fini = travailE.length > 0 && faitesE === travailE.length;
               const actifE = e.sets.findIndex((x) => !x.done && x.type !== 'warmup');
               const titre = sansTiret(traduire(nomFr(sansPrise(e.name).base)));
               return (
-                <View key={e.id} style={[carteBlanche(c.surface, c.divider), { padding: 12, gap: 10, borderRadius: 24 }]}>
+                <View key={e.id} style={[carteBlanche(c.surface, c.divider), { padding: enCoursE ? 14 : 12, gap: 10, borderRadius: 24 }, enCoursE ? { borderWidth: 2.5, borderColor: c.accent, shadowColor: c.accent, shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 } : fini ? { opacity: 0.72 } : null]}>
+                  {enCoursE ? (
+                    <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, backgroundColor: c.accent }}>
+                      <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: '#FFFFFF' }} />
+                      <Ink size={11} weight="black" color="#FFFFFF" style={{ letterSpacing: 1 }}>{traduire('EN COURS')}</Ink>
+                    </View>
+                  ) : null}
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                    <Pressable onPress={() => ouvrirApercu(e)} accessibilityRole="button" accessibilityLabel={traduire('Voir {0}', titre)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                      <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={50} />
+                    <Pressable onPress={() => ouvrirApercu(e)} accessibilityRole="button" accessibilityLabel={traduire('Voir {0}', titre)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: enCoursE ? 12 : 10 }}>
+                      <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={enCoursE ? 84 : fini ? 42 : 50} />
                       <View style={{ flex: 1 }}>
-                        <Ink size={16} weight="black" color={c.accentText} numberOfLines={2}>{titre}</Ink>
+                        <Ink size={enCoursE ? 21 : fini ? 14.5 : 16} weight="black" color={c.accentText} numberOfLines={2}>{titre}</Ink>
                         <Ink size={12.5} weight="bold" color={fini ? ton('menthe').encre : c.textSecondary}>
                           {e.cardio ? traduire('Cardio') : fini ? traduire('Terminé · {0} séries', faitesE) : traduire('{0} sur {1} séries · repos {2}', faitesE, travailE.length, fmtClock(reposDe(draft, e)))}
                         </Ink>
