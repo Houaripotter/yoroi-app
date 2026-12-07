@@ -17,6 +17,14 @@
  * 1er novembre 2026 (Houari : « la synchro en premiere ligne, seule, pour donner envie ») : la grande carte
  * EntreeSynchro passe tout en haut, avant Personnaliser, avec le carrousel Mac, iPad, iPhone. La ligne « Synchro
  * entre tes appareils » de Tes reglages est retiree (celle de Donnees et sauvegardes reste).
+ * 7 décembre 2026 (Houari, d'après Hevy), rien n'est retiré :
+ * - Compte en premier groupe : Ton profil, Compte social (/classements), Abonnement, Notifications (l'ancienne
+ *   ligne Rappels) ;
+ * - L'app : Unité des charges et Mensurations au premier niveau (même réglage que le Profil, useUnits), Premier
+ *   jour de la semaine ;
+ * - Confidentialité au premier niveau (/settings/confidentialite, la mesure y est, et reste aussi dans Mes données) ;
+ * - Aide à part : Aide et questions, YOROI sur Instagram (adresse déjà dans l'app), Quoi de neuf, Revoir la
+ *   présentation, Noter l'app, Conditions et confidentialité. L'ancien groupe « YOROI » est réparti ainsi.
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, Image, Platform, Pressable, ScrollView, View } from 'react-native';
@@ -29,7 +37,8 @@ import { Card, EspaceHeader, Icon } from '@/components/yoroi/v2/espace/ui';
 import { personnageImage, personnageNom } from '@/components/yoroi/v2/espace/assets';
 import { imageDeTaScene, nomDeTaScene, useEspaceAuRetour } from '@/components/yoroi/v2/espace/apercuScene';
 import { aUnPersonnage } from '@/lib/v2/dojo/personnages';
-import { MiniAction, ProfileHeader, ValueRow } from '@/components/yoroi/v2/espace/reglages/parts';
+import { ChoiceSheet, MiniAction, ProfileHeader, ValueRow } from '@/components/yoroi/v2/espace/reglages/parts';
+import { useUnits } from '@/components/yoroi/v2/espace/reglages/prefs';
 import { ObjectifSheet } from '@/components/yoroi/v2/espace/ObjectifSheet';
 import { joursTexte } from '@/components/yoroi/v2/espace/JoursPicker';
 import { TokenSheet } from '@/components/yoroi/v2/studio/TokenSheet';
@@ -222,6 +231,9 @@ export default function Reglages() {
   const go = (href: string) => router.push(href as any);
   const niveauSuivi = useNiveauSuivi();
   const premierJourSemaine = usePremierJour();
+  // 7 décembre 2026 : les unités, même réglage et même stockage que dans ton Profil (components/yoroi/v2/espace/reglages/prefs.ts)
+  const { weightUnit, measurementUnit, setWeightUnit, setMeasurementUnit } = useUnits();
+  const [unitePref, setUnitePref] = useState<'poids' | 'mesures' | null>(null);
   // 30 octobre 2026 : en grand ecran (Mac, iPad en grande fenetre), la page centree, sans barre laterale ici
   const page = usePageLarge(false);
   const rankIndex = armure?.rank.index ?? 0;
@@ -272,10 +284,19 @@ export default function Reglages() {
           onPress={() => go(ROUTES_PERSONNALISER.personnaliser)}
         />
 
+        {/* 7 décembre 2026 (Houari, d'après Hevy) : ton compte en premier (profil, compte social, abonnement,
+            notifications), puis tes préférences, la confidentialité, tes données, et l'aide à part. Rien n'est retiré. */}
+        <Groupe title={traduire("Compte")} />
+        <Card>
+          <ValueRow first tint={TUILE.indigo} icon="user" sticker="corps" label={traduire("Ton profil")} sub={traduire("Tes infos et tes préférences")} onPress={() => go('/profile')} />
+          <ValueRow tint={TUILE.bleu} icon="share" sticker="trois_apps" label={traduire("Compte social")} sub={traduire("Ton pseudo, tes amis, tes classements")} onPress={() => go('/classements')} />
+          <ValueRow tint={TUILE.or} icon="crown" sticker="abonnement" label={traduire("Abonnement")} value={subValue} valueColor={isPremium && !simulateFreeUser ? c.goldDeep : undefined} onPress={isPremium && hasActiveSubscription ? manageSub : () => ouvrirPaywall('reglages')} />
+          <ValueRow tint={TUILE.or} icon="bell" sticker="rappels" label={traduire("Notifications")} sub={traduire("Ta pesée, tes séances, l’eau, ton rapport mensuel")} value={remValue} onPress={() => go('/notifications')} />
+        </Card>
+
         <Groupe title={traduire("Au quotidien")} />
         <Card>
-          <ValueRow first tint={TUILE.or} icon="bell" sticker="rappels" label={traduire("Rappels")} sub={traduire("Ta pesée, tes séances, l’eau")} value={remValue} onPress={() => go('/notifications')} />
-          <ValueRow tint={TUILE.mousse} icon="target" sticker="objectif_semaine" label={traduire("Objectif de la semaine")} sub={espace.joursSemaine?.length ? joursTexte(espace.joursSemaine).replace(/^./, (x) => x.toUpperCase()) : undefined} value={obj ? traduirePluriel(obj, obj > 1, "{0} séance", "{0} séances", obj) : traduire('À choisir')} valueColor={obj ? undefined : c.accent} onPress={() => setObjectifOpen(true)} />
+          <ValueRow first tint={TUILE.mousse} icon="target" sticker="objectif_semaine" label={traduire("Objectif de la semaine")} sub={espace.joursSemaine?.length ? joursTexte(espace.joursSemaine).replace(/^./, (x) => x.toUpperCase()) : undefined} value={obj ? traduirePluriel(obj, obj > 1, "{0} séance", "{0} séances", obj) : traduire('À choisir')} valueColor={obj ? undefined : c.accent} onPress={() => setObjectifOpen(true)} />
           <ValueRow tint={TUILE.indigo} icon="dumbbell" sticker="mes_sports" label={traduire("Mes sports")} value={nbSports ? traduirePluriel(nbSports, nbSports > 1, "{0} sport", "{0} sports", nbSports) : traduire('À choisir')} valueColor={nbSports ? undefined : c.accent} onPress={() => go('/espace/sports')} />
           <ValueRow tint={TUILE.bleu} icon="calendar" sticker="calendrier" label={traduire("Calendrier et clubs")} onPress={() => go('/planning?tab=mois')} />
         </Card>
@@ -293,10 +314,19 @@ export default function Reglages() {
         <Groupe title={traduire("L’app")} />
         <Card>
           <ValueRow first tint={TUILE.bleu} icon="globe" sticker="langue" label={traduire('Langue')} value={langueEnCours()} onPress={() => setLangueOpen(true)} />
-          <ValueRow tint={TUILE.or} icon="bell" sticker="gong" label={traduire("Sons de l’app")} sub={traduire("Badges, rangs, records et chronos")} value={sonsOn ? traduire('Activés') : traduire('Coupés')} valueColor={sonsOn ? c.successText : undefined} onPress={() => { const n = !sonsOn; setSonsOn(n); ecrireSonsActifs(n).catch(() => {}); }} />
+          {/* 7 décembre 2026 (Hevy) : les unités au premier niveau, le même réglage que dans ton Profil (prefs.ts, useUnits) */}
+          <ValueRow tint={TUILE.mousse} icon="dumbbell" sticker="poids" label={traduire("Unité des charges")} value={weightUnit === 'kg' ? 'kg' : traduire('livres')} onPress={() => setUnitePref('poids')} />
+          <ValueRow tint={TUILE.mousse} icon="ruler" sticker="metre_ruban" label={traduire("Mensurations")} value={measurementUnit === 'cm' ? 'cm' : traduire('pouces')} onPress={() => setUnitePref('mesures')} />
           {/* 7 décembre 2026 (Hevy) : lundi ou dimanche, pour les calendriers et « ta semaine » (lib/v2/semaine/premierJour.ts) */}
           <ValueRow tint={TUILE.bleu} icon="calendar" sticker="calendrier" label={traduire('Premier jour de la semaine')} sub={traduire('Calendriers et ta semaine')} value={premierJourSemaine === 'dimanche' ? traduire('Dimanche') : traduire('Lundi')} onPress={() => { void enregistrerPremierJour(premierJourSemaine === 'dimanche' ? 'lundi' : 'dimanche'); }} />
+          <ValueRow tint={TUILE.or} icon="bell" sticker="gong" label={traduire("Sons de l’app")} sub={traduire("Badges, rangs, records et chronos")} value={sonsOn ? traduire('Activés') : traduire('Coupés')} valueColor={sonsOn ? c.successText : undefined} onPress={() => { const n = !sonsOn; setSonsOn(n); ecrireSonsActifs(n).catch(() => {}); }} />
           <ValueRow tint={TUILE.or} icon="bell" sticker="telephone" label={traduire('Vibrations')} sub={traduire('Le petit retour dans la main à chaque appui')} value={vibrationsOn ? traduire('Activées') : traduire('Coupées')} valueColor={vibrationsOn ? c.successText : undefined} onPress={() => { const n = !vibrationsOn; setVibrationsOn(n); changerVibrations(n).catch(() => {}); }} />
+        </Card>
+
+        {/* 7 décembre 2026 (Hevy) : la confidentialité au premier niveau (avant : seulement dans Mes données) */}
+        <Groupe title={traduire("Confidentialité")} />
+        <Card>
+          <ValueRow first tint={TUILE.ardoise} icon="shield" sticker="conditions" label={traduire("Confidentialité")} sub={traduire("Statistiques d’usage et plantages, tes données")} onPress={() => go('/settings/confidentialite')} />
         </Card>
 
         <Groupe title={traduire("Tes données")} />
@@ -307,12 +337,13 @@ export default function Reglages() {
           <ValueRow tint={TUILE.ardoise} icon="info" sticker="info" label={traduire('Mes infos')} sub={traduire('Ton identifiant et ta version, à copier')} onPress={() => go('/settings/mes-infos')} />
         </Card>
 
-        <Groupe title={"YOROI"} />
+        <Groupe title={traduire("Aide")} />
         <Card>
-          <ValueRow first tint={TUILE.or} icon="crown" sticker="abonnement" label={traduire("Abonnement")} value={subValue} valueColor={isPremium && !simulateFreeUser ? c.goldDeep : undefined} onPress={isPremium && hasActiveSubscription ? manageSub : () => ouvrirPaywall('reglages')} />
+          <ValueRow first tint={TUILE.bleu} icon="info" sticker="aide" label={traduire("Aide et questions")} onPress={() => go('/settings/aide')} />
+          {/* l'adresse Instagram de YOROI, déjà utilisée dans l'app (app/partners.tsx, app/health-professionals.tsx) */}
+          <ValueRow tint={TUILE.indigo} icon="share" sticker="trois_apps" label={traduire("YOROI sur Instagram")} sub={traduire("Les nouveautés et un message direct")} onPress={() => safeOpenURL('https://www.instagram.com/yoroiapp')} />
           <ValueRow tint={TUILE.or} icon="spark" sticker="etincelles" label={traduire(TEXTES_QUOI_DE_NEUF.reglage)} sub={traduire(TEXTES_QUOI_DE_NEUF.reglageSous, VERSION_NOUVEAUTES)} onPress={() => setQuoiDeNeuf(true)} />
           <ValueRow tint={TUILE.indigo} icon="spark" sticker="presentation" label={traduire("Revoir la présentation")} sub={traduire("Personnage, Santé, scène et visite guidée")} onPress={() => go('/nouveautes?revoir=1')} />
-          <ValueRow tint={TUILE.bleu} icon="info" sticker="aide" label={traduire("Aide et questions")} onPress={() => go('/settings/aide')} />
           <ValueRow tint={TUILE.or} icon="star" sticker="noter" label={traduire("Noter l’app")} onPress={rate} />
           <ValueRow tint={TUILE.ardoise} icon="doc" sticker="conditions" label={traduire("Conditions et confidentialité")} onPress={() => go('/settings/legal')} />
         </Card>
@@ -356,6 +387,22 @@ export default function Reglages() {
       <FeuilleLangue visible={langueOpen} onClose={() => setLangueOpen(false)} />
       <ObjectifSheet visible={objectifOpen} onClose={() => setObjectifOpen(false)} espace={espace} onSave={(p) => { update(p).catch(() => {}); }} />
 
+      <ChoiceSheet
+        visible={unitePref === 'poids'}
+        onClose={() => setUnitePref(null)}
+        title={traduire("Unité des charges")}
+        options={[{ key: 'kg', label: traduire('Kilos'), sub: traduire('Exemple : 100 kg au squat') }, { key: 'lbs', label: traduire('Livres'), sub: traduire('Exemple : 220 lb au squat. Ton poids de corps reste en kilos') }]}
+        value={weightUnit}
+        onChange={(v) => setWeightUnit(v as 'kg' | 'lbs')}
+      />
+      <ChoiceSheet
+        visible={unitePref === 'mesures'}
+        onClose={() => setUnitePref(null)}
+        title={traduire("Mensurations")}
+        options={[{ key: 'cm', label: traduire('Centimètres'), sub: traduire('Exemple : 84 cm') }, { key: 'in', label: traduire('Pouces'), sub: traduire('Exemple : 33 in') }]}
+        value={measurementUnit}
+        onChange={(v) => setMeasurementUnit(v as 'cm' | 'in')}
+      />
       <WhatsNewSheet visible={whatsNew} onClose={() => setWhatsNew(false)} />
       <QuoiDeNeuf visible={quoiDeNeuf} onClose={() => setQuoiDeNeuf(false)} />
       <TokenSheet visible={codeVisible} onClose={() => setCodeVisible(false)} onUnlocked={onCreatorUnlocked} />
