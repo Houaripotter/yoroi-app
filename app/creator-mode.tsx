@@ -369,6 +369,7 @@ function Studio() {
     { id: 'rang', label: traduire('Passage de rang'), icon: 'trophy', state: traduire('Samouraï, fictif'), keywords: 'celebration gamification', run: () => setOverlay({ kind: 'rang', rankIndex: 2 }) },
     { id: 'bienvenue', label: traduire('Bienvenue des anciens'), icon: 'user', state: traduire('Résumé de reprise'), keywords: 'reprise anciens', run: () => setOverlay({ kind: 'bienvenue' }) },
     { id: 'premium', label: traduire('Bienvenue Premium'), icon: 'crown', state: traduire('L’écran après l’achat'), keywords: 'achat essai notification', run: () => openPaywallPreview(router, 'bienvenue') },
+    { id: 'course', label: traduire('Course de démo'), icon: 'trophy', state: traduire('2 à 15 coureurs fictifs, ou 60 amis'), keywords: 'course piste vehicule amis defi depassement rang classement', run: () => router.push('/studio/course-demo' as never) },
     { id: 'kit', label: traduire('Kit marketing'), icon: 'camera', state: traduire('Les 6 captures'), keywords: 'captures store', run: () => router.push('/marketing-kit' as never) },
   ];
 

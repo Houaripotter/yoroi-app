@@ -36,7 +36,8 @@ export function useMonVehicule(): { vehicule: Vehicule | null; choisir: (v: Vehi
 /** Ton choix n'est renvoyé au serveur qu'une fois par session s'il y diffère */
 let resynchroFaite = false;
 
-export function useVehiculesCourse(coureurs: readonly { id: string; moi: boolean }[]): Record<string, Vehicule> {
+/** sansServeur : rien n'est lu sur le serveur (course de démo du Studio, coureurs fictifs) */
+export function useVehiculesCourse(coureurs: readonly { id: string; moi: boolean }[], sansServeur = false): Record<string, Vehicule> {
   const { vehicule: mien } = useMonVehicule();
   const [serveur, setServeur] = useState<Record<string, Vehicule>>({});
   const ids = useMemo(() => coureurs.map((c) => c.id).sort().join(','), [coureurs]);
@@ -46,6 +47,7 @@ export function useVehiculesCourse(coureurs: readonly { id: string; moi: boolean
 
   useEffect(() => {
     let vivant = true;
+    if (sansServeur) return undefined;
     const liste = ids ? ids.split(',') : [];
     void lireVehiculesServeur(liste).then((r) => {
       if (!vivant) return;
@@ -60,7 +62,7 @@ export function useVehiculesCourse(coureurs: readonly { id: string; moi: boolean
     return () => {
       vivant = false;
     };
-  }, [ids, monId]);
+  }, [ids, monId, sansServeur]);
 
   return useMemo(() => {
     const res: Record<string, Vehicule> = {};

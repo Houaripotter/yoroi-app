@@ -3,6 +3,7 @@
  *  - « Partager ma variation de poids » : consentement exprès, à part (donnée de santé, CNIL), éteint par défaut ;
  *  - « Afficher mes kilos à mes amis » : éteint par défaut, seulement avec le premier ;
  *  - « Mon véhicule de course » (7 décembre 2026) : le véhicule qui roule pour toi sur la piste de la semaine ;
+ *  - la course (7 décembre 2026, soir) : la période (aujourd'hui ou cette semaine) et le nombre de coureurs sur la piste ;
  *  - modifier son profil, éteindre les classements, « Supprimer mon compte » (tout effacé côté serveur, après confirmation).
  */
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
@@ -19,6 +20,8 @@ import { vehiculeParDefaut } from '@/lib/v2/social/course';
 import { FeuilleVehicule } from '@/components/yoroi/v2/amis/FeuilleVehicule';
 import { nomVehicule, VehiculeSeul } from '@/components/yoroi/v2/amis/Vehicules';
 import { useMonVehicule } from '@/components/yoroi/v2/amis/useVehicules';
+import { ChoixMaxi, ChoixPeriode } from '@/components/yoroi/v2/amis/Defi';
+import { useMaxiPiste, usePeriodeCourse } from '@/lib/v2/social/reglagesCourse';
 import { BoutonTexte, Carte, Message, tapLeger } from './kit';
 
 /** La ligne « Mon véhicule de course » : le dessin, son nom, et toute la ligne ouvre la feuille de choix */
@@ -51,6 +54,34 @@ function LigneVehicule({ moi }: { moi: MonProfil }) {
       </Pressable>
       <FeuilleVehicule visible={ouvert} onClose={() => setOuvert(false)} vehicule={v} avatar={moi.avatar_key} onChoisir={choisir} />
     </>
+  );
+}
+
+/** La course entre amis : la période et le nombre de coureurs sur la piste (les mêmes choix que sur la carte) */
+function LignesCourse() {
+  const { theme } = useYoroiTheme();
+  const { periode, choisir } = usePeriodeCourse();
+  const { maxi, choisir: choisirMaxi } = useMaxiPiste();
+  return (
+    <View style={{ gap: 12 }}>
+      <View style={{ gap: 6 }}>
+        <Ink size={15.5} weight="extraBold">
+          {traduire('Période de la course')}
+        </Ink>
+        <View style={{ alignSelf: 'flex-start' }}>
+          <ChoixPeriode periode={periode} onChange={choisir} />
+        </View>
+      </View>
+      <View style={{ gap: 6 }}>
+        <Ink size={15.5} weight="extraBold">
+          {traduire('Coureurs sur la piste')}
+        </Ink>
+        <Ink size={13} weight="medium" color={theme.colors.textSecondary} style={{ lineHeight: 18 }}>
+          {traduire('Toi toujours, puis les mieux classés. Le classement complet garde tout le monde.')}
+        </Ink>
+        <ChoixMaxi maxi={maxi} onChange={choisirMaxi} deplie />
+      </View>
+    </View>
   );
 }
 
@@ -188,6 +219,7 @@ export function Reglages({ moi, onModifierProfil, onFini }: { moi: MonProfil; on
       <View style={{ height: 1, backgroundColor: c.divider }} />
 
       <LigneVehicule moi={moi} />
+      <LignesCourse />
 
       <View style={{ height: 1, backgroundColor: c.divider }} />
 

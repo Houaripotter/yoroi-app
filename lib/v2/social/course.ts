@@ -1,18 +1,23 @@
 /**
  * 7 décembre 2026 (demande de Houari) : la course de la semaine entre amis.
  * Chacun choisit son véhicule (voiture, moto, trottinette...) et roule sur la piste DÉPART → ARRIVÉE
- * selon ses séances. Toutes les 5 secondes la course se rejoue depuis le départ.
+ * selon ses séances. La course se rejoue en boucle (soir : 4,5 s de course, 4 s de pause à l'arrivée).
  *
  * Fonctions PURES (aucun import) : la liste fermée des véhicules, la lecture tolérante d'une valeur,
- * le véhicule par défaut (stable, tiré de l'identifiant), les places sur la piste et la durée du trajet.
+ * le véhicule par défaut (stable, tiré de l'identifiant), les couloirs, les rangs et qui roule sur la piste.
  */
 
 /** La liste fermée des véhicules, dans l'ordre de la grille de choix */
 export const VEHICULES = ['voiture', 'moto', 'trottinette', 'velo', 'skate', 'kart', 'cheval', 'fusee'] as const;
 export type Vehicule = (typeof VEHICULES)[number];
 
-/** Toutes les 5 secondes, la course repart du départ */
-export const INTERVALLE_COURSE_MS = 5000;
+/**
+ * 7 décembre 2026, soir (Houari) : la course se fait doucement en DUREE_COURSE_MS, reste PAUSE_ARRIVEE_MS à
+ * l'arrivée (les rangs s'affichent), puis repart du départ. Un tour complet dure INTERVALLE_COURSE_MS.
+ */
+export const DUREE_COURSE_MS = 4500;
+export const PAUSE_ARRIVEE_MS = 4000;
+export const INTERVALLE_COURSE_MS = DUREE_COURSE_MS + PAUSE_ARRIVEE_MS;
 
 /**
  * Lecture tolérante : accepte « moto », « Moto », «  moto  », « "moto" » (valeur JSON), « vélo », « fusée ».
@@ -63,40 +68,80 @@ export interface Coureur {
 
 export interface Place<T extends Coureur> {
   e: T;
+  /** la position finale du centre, en points depuis le bord de départ */
   x: number;
-  /** décalage vertical, quand deux coureurs se touchent : l'un monte, l'autre descend */
+  /** le couloir (0 = celui du haut) */
+  couloir: number;
+  /** décalage vertical du couloir depuis le premier couloir, en points */
   dy: number;
   fraction: number;
 }
 
-/** Les couloirs quand deux coureurs se touchent : sur la piste, un peu au dessus, un peu en dessous */
-export const COULOIRS = [0, -14, 12] as const;
-
 /**
- * Place tout le monde sur la piste, du dernier au premier. Quand un coureur touche le précédent
- * (moins de ecartMin points), il prend le couloir suivant. Toi dessiné en dernier, au dessus des autres.
+ * La taille des coureurs et l'écart entre couloirs selon leur nombre (2 à 15 sur la piste) :
+ * plus il y a de monde, plus les véhicules et les badges rapetissent, pour que chacun reste lisible.
  */
-export function placerCoureurs<T extends Coureur>(entrees: readonly T[], largeur: number, debut: number, fin: number, ecartMin = 34): Place<T>[] {
-  if (!largeur || largeur <= 0) return [];
-  const max = Math.max(1, ...entrees.map((e) => (Number.isFinite(e.seances) ? e.seances : 0)));
-  const tries = [...entrees].sort((a, b) => a.seances - b.seances || (a.moi === b.moi ? a.id.localeCompare(b.id) : a.moi ? 1 : -1));
-  const res: Place<T>[] = [];
-  let precedent = -Infinity;
-  let couloir = 0;
-  for (const e of tries) {
-    const x = positionX(e.seances, max, largeur, debut, fin);
-    couloir = x - precedent < ecartMin ? (couloir + 1) % COULOIRS.length : 0;
-    res.push({ e, x, dy: COULOIRS[couloir], fraction: fractionCourse(e.seances, max) });
-    precedent = x;
-  }
-  return [...res.filter((p) => !p.e.moi), ...res.filter((p) => p.e.moi)];
+export function geometriePiste(n: number): { largeur: number; pas: number; avatar: number; badge: number } {
+  const k = Math.max(1, Math.floor(Number.isFinite(n) ? n : 1));
+  if (k <= 2) return { largeur: 60, pas: 26, avatar: 22, badge: 11 };
+  if (k <= 4) return { largeur: 56, pas: 22, avatar: 21, badge: 11 };
+  if (k <= 6) return { largeur: 52, pas: 19, avatar: 20, badge: 10.5 };
+  if (k <= 9) return { largeur: 46, pas: 16, avatar: 18, badge: 10 };
+  if (k <= 12) return { largeur: 42, pas: 14, avatar: 16, badge: 9.5 };
+  return { largeur: 38, pas: 13, avatar: 15, badge: 9 };
 }
 
 /**
- * La durée du trajet depuis le départ : environ 1,6 s, un peu plus court pour qui va loin,
- * pour que celui qui mène passe la ligne en premier. Entre 1250 et 1600 ms.
+ * Place tout le monde sur la piste. 7 décembre 2026, soir : chacun a SON couloir (au départ, tout le monde est
+ * sur la même ligne : sans couloir à soi, le 4e recouvrait le 1er). Couloirs dans l'ordre du classement final
+ * (le premier en haut), à égalité par identifiant pour rester stable. Le résultat est dans l'ordre des couloirs,
+ * du haut vers le bas : dessinés dans cet ordre, ceux du bas passent devant et chacun garde sa tête visible.
  */
-export function dureeTrajet(fraction: number): number {
-  const f = Math.min(1, Math.max(0, Number.isFinite(fraction) ? fraction : 0));
-  return Math.round(1600 - 350 * f);
+export function placerCoureurs<T extends Coureur>(entrees: readonly T[], largeur: number, debut: number, fin: number, pas = geometriePiste(entrees.length).pas): Place<T>[] {
+  if (!largeur || largeur <= 0) return [];
+  const score = (e: T) => (Number.isFinite(e.seances) ? Math.max(0, e.seances) : 0);
+  const max = Math.max(1, ...entrees.map(score));
+  const tries = [...entrees].sort((a, b) => score(b) - score(a) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return tries.map((e, i) => ({ e, x: positionX(score(e), max, largeur, debut, fin), couloir: i, dy: i * pas, fraction: fractionCourse(score(e), max) }));
+}
+
+/** Les rangs, ex aequo au même rang (1, 1, 3) */
+export function rangsAvecEgalite(items: readonly { id: string; score: number }[]): Record<string, number> {
+  const val = (x: number) => (Number.isFinite(x) ? x : 0);
+  const tries = [...items].sort((a, b) => val(b.score) - val(a.score));
+  const res: Record<string, number> = {};
+  let rang = 0;
+  let prec: number | null = null;
+  tries.forEach((it, i) => {
+    if (prec === null || val(it.score) !== prec) rang = i + 1;
+    res[it.id] = rang;
+    prec = val(it.score);
+  });
+  return res;
+}
+
+/** Le nombre de coureurs sur la piste : au choix 3, 5, 8, 10 ou 15 */
+export const MAXIS_PISTE = [3, 5, 8, 10, 15] as const;
+export type MaxiPiste = (typeof MAXIS_PISTE)[number];
+export const MAXI_PISTE_DEFAUT: MaxiPiste = 8;
+
+export function maxiPropre(v: unknown): MaxiPiste {
+  const n = typeof v === 'string' ? Number(v.trim()) : v;
+  return (MAXIS_PISTE as readonly unknown[]).includes(n) ? (n as MaxiPiste) : MAXI_PISTE_DEFAUT;
+}
+
+/**
+ * Qui roule sur la piste quand il y a trop de monde : toujours toi, puis les mieux classés.
+ * Si tu es loin derrière : le haut du classement, puis toi (loin = vrai : la piste montre un « … » et ton vrai rang).
+ * Entrée : le classement complet, déjà trié (meilleur d'abord).
+ */
+export function choisirCoureurs<T extends Coureur>(classement: readonly T[], maxi: number): { coureurs: T[]; loin: boolean } {
+  const m = Math.max(1, Math.floor(maxi));
+  if (classement.length <= m) return { coureurs: [...classement], loin: false };
+  const i = classement.findIndex((e) => e.moi);
+  if (i < 0 || i < m) return { coureurs: classement.slice(0, m), loin: false };
+  // « … » seulement si quelqu'un de caché a un autre score que toi (à égalité, tu es au même rang qu'eux)
+  const moi = classement[i];
+  const loin = classement.slice(m - 1, i).some((e) => e.seances !== moi.seances);
+  return { coureurs: [...classement.slice(0, m - 1), moi], loin };
 }

@@ -2,7 +2,7 @@
  * 7 décembre 2026 : la course de la semaine (véhicules, places sur la piste, durée du trajet, réglage).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { COULOIRS, dureeTrajet, fractionCourse, placerCoureurs, positionX, VEHICULES, vehiculeDe, vehiculeParDefaut, vehiculePropre } from '@/lib/v2/social/course';
+import { DUREE_COURSE_MS, fractionCourse, INTERVALLE_COURSE_MS, PAUSE_ARRIVEE_MS, placerCoureurs, positionX, VEHICULES, vehiculeDe, vehiculeParDefaut, vehiculePropre } from '@/lib/v2/social/course';
 import { CLE_VEHICULE, lireMonVehicule } from '@/lib/v2/social/vehiculeCourse';
 import { erreurAbsence } from '@/lib/v2/social/vehiculeServeur';
 
@@ -58,38 +58,28 @@ describe('positions sur la piste', () => {
     expect(positionX(2, 4, 300, 30, 48)).toBe(141);
     expect(positionX(4, 4, 50, 30, 48)).toBe(30);
   });
-  it('place le meneur au plus loin, toi en dernier dans la liste (dessiné au dessus)', () => {
+  it('place le meneur au plus loin, chacun dans son couloir, le premier en haut', () => {
     const e = [
       { id: 'a', seances: 4, moi: false },
       { id: 'b', seances: 2, moi: true },
       { id: 'c', seances: 0, moi: false },
     ];
-    const p = placerCoureurs(e, 300, 30, 48);
-    expect(p[p.length - 1].e.id).toBe('b');
+    const p = placerCoureurs(e, 300, 30, 48, 20);
     const x = Object.fromEntries(p.map((q) => [q.e.id, q.x]));
     expect(x.a).toBe(252);
     expect(x.c).toBe(30);
     expect(x.b).toBe(141);
-    expect(p.every((q) => q.dy === 0)).toBe(true);
-  });
-  it('deux coureurs qui se touchent changent de couloir', () => {
-    const e = [
-      { id: 'a', seances: 3, moi: false },
-      { id: 'b', seances: 3, moi: true },
-      { id: 'c', seances: 3, moi: false },
-    ];
-    const dys = placerCoureurs(e, 300, 30, 48).map((q) => q.dy).sort((m, n) => m - n);
-    expect(dys).toEqual([...COULOIRS].sort((m, n) => m - n));
+    expect(p.map((q) => q.e.id)).toEqual(['a', 'b', 'c']);
+    expect(p.map((q) => q.dy)).toEqual([0, 20, 40]);
   });
   it('rien tant que la largeur n’est pas connue', () => {
     expect(placerCoureurs([{ id: 'a', seances: 1, moi: true }], 0, 30, 48)).toEqual([]);
   });
-  it('celui qui mène arrive en premier', () => {
-    expect(dureeTrajet(1)).toBeLessThan(dureeTrajet(0.5));
-    expect(dureeTrajet(1)).toBe(1250);
-    expect(dureeTrajet(0)).toBe(1600);
-    expect(dureeTrajet(NaN)).toBe(1600);
-    expect(dureeTrajet(7)).toBe(1250);
+  it('la course dure environ 4,5 s, puis 4 s de pause à l’arrivée', () => {
+    expect(DUREE_COURSE_MS).toBeGreaterThanOrEqual(4000);
+    expect(DUREE_COURSE_MS).toBeLessThanOrEqual(5000);
+    expect(PAUSE_ARRIVEE_MS).toBe(4000);
+    expect(INTERVALLE_COURSE_MS).toBe(DUREE_COURSE_MS + PAUSE_ARRIVEE_MS);
   });
 });
 

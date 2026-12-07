@@ -30,6 +30,7 @@ import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { useBadgeMessenger } from '@/lib/messenger/useBadgeMessenger';
 import type { EntreeClassement } from '@/lib/v2/social/classement';
 import { useDefi } from '@/components/yoroi/v2/amis/useDefi';
+import { usePeriodeCourse } from '@/lib/v2/social/reglagesCourse';
 import { useDefilementBarre } from '@/lib/v2/nav/barreDefilement';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
@@ -248,6 +249,8 @@ export default function AmisScreen() {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const { etat, recharger } = useDefi();
+  // 7 décembre 2026, soir : la bannière suit la période choisie sur la carte (aujourd'hui ou cette semaine)
+  const { periode } = usePeriodeCourse();
   const { nonLus, demandes } = useBadgeMessenger();
   const [onglet, setOnglet] = useState<Onglet>('fil');
   const [pubs, setPubs] = useState<Publication[] | null>(null);
@@ -391,7 +394,7 @@ export default function AmisScreen() {
     <>
       <Banniere
         couleurs={['#C99A3E', '#D9B45F', '#E8C979']}
-        sur={traduire('Course de la semaine')}
+        sur={periode === 'jour' ? traduire('Course du jour') : traduire('Course de la semaine')}
         titre={traduire('Entre amis')}
         sous={amis.length ? traduirePluriel(amis.length + 1, amis.length + 1 > 1, '{0} participant, qui fera le plus de séances ?', '{0} participants, qui fera le plus de séances ?', amis.length + 1) : traduire('Ajoute un ami pour lancer la course')}
         sticker="trophee"
