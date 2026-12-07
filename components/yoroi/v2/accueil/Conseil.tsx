@@ -10,6 +10,7 @@ import { useRouter } from 'expo-router';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import type { Training } from '@/lib/database';
 import { conseilDuJour } from '@/lib/v2/accueil/conseil';
+import { usePremierJour } from '@/lib/v2/semaine/premierJour';
 import Svg, { Path } from 'react-native-svg';
 import { PlusHint } from '@/components/yoroi/v2/PlusHint';
 import { Card, P, Press, useAccent } from './kit';
@@ -48,7 +49,10 @@ export function ConseilDuJour({ trainings, lastWeighIso, goal, freins }: { train
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const freinsKey = (freins ?? []).join(',');
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const c = useMemo(() => conseilDuJour({ trainings, lastWeighIso, goal, now: devNow(), freins }), [trainings, lastWeighIso, goal, today, freinsKey]);
+  // 7 décembre 2026 (relecture) : « cette semaine » suit ton premier jour, en direct
+  const premier = usePremierJour();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const c = useMemo(() => conseilDuJour({ trainings, lastWeighIso, goal, now: devNow(), freins, premier }), [trainings, lastWeighIso, goal, today, freinsKey, premier]);
   const { accent, accentTint } = useAccent();
   const illus = useIllustrations();
   const stickerPicto = illus.stickers ? STICKER_PICTO[c.picto] : undefined;

@@ -6,6 +6,7 @@
 import type { Training } from '@/lib/database';
 import { getSportName } from '@/lib/sports';
 import { trainingsThisWeek } from '@/lib/v2/trainingWeek';
+import { premierJour, rangDansSemaine, type PremierJour } from '@/lib/v2/semaine/premierJour';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 
 /** Petite icone dessinee (plus aucun kanji) */
@@ -79,7 +80,7 @@ export function conseilFrein(freins: string[] | null | undefined, today: number)
  * semaineVisible (16 octobre, grille de l'accueil) : la tuile Ta semaine montre deja tes seances et ton objectif ;
  * le conseil ne le repete pas (ni « Semaine réussie » ni « Encore n séances ») et passe au conseil suivant.
  */
-export function conseilDuJour({ trainings, lastWeighIso, goal, now = new Date(), freins, semaineVisible = false }: { trainings: Training[]; lastWeighIso: string | null; goal: number; now?: Date; freins?: string[] | null; semaineVisible?: boolean }): Conseil {
+export function conseilDuJour({ trainings, lastWeighIso, goal, now = new Date(), freins, semaineVisible = false, premier = premierJour() }: { trainings: Training[]; lastWeighIso: string | null; goal: number; now?: Date; freins?: string[] | null; semaineVisible?: boolean; premier?: PremierJour }): Conseil {
   const todayIso = isoLocal(now);
   const today = dayIndex(todayIso);
 
@@ -103,8 +104,9 @@ export function conseilDuJour({ trainings, lastWeighIso, goal, now = new Date(),
     return { picto: 'moon', title: traduire('Un jour de repos'), text: traduire("{0}{1}jours d’entraînement sur les 7 derniers. Ton corps progresse pendant la récupération.", last7, NB), action: traduire('Voir ta récupération'), href: '/readiness-detail', tone: 'indigo' };
   }
 
-  // semaine calendaire, du lundi a aujourd'hui : regle unique de lib/v2/trainingWeek
-  const weekSessions = trainingsThisWeek(trainings, todayIso).length;
+  // semaine calendaire, de ton premier jour (lundi ou dimanche) a aujourd'hui : regle unique de lib/v2/trainingWeek
+  // (7 decembre 2026, relecture : le premier jour est passe par l'ecran, qui le suit en direct)
+  const weekSessions = trainingsThisWeek(trainings, todayIso, premier).length;
   if (!semaineVisible && goal > 0 && weekSessions >= goal) {
     return { picto: 'check', title: traduire('Semaine réussie'), text: traduire("{0}{1}séances sur {2} cette semaine. Tout ce qui vient en plus est du bonus.", weekSessions, NB, goal), tone: 'moss' };
   }
@@ -116,7 +118,7 @@ export function conseilDuJour({ trainings, lastWeighIso, goal, now = new Date(),
     }
   }
 
-  const dow = (now.getDay() + 6) % 7; // 0 = lundi
+  const dow = rangDansSemaine(now, premier); // 0 = ton premier jour de la semaine
   const left = goal - weekSessions;
   if (!semaineVisible && goal > 0 && left > 0 && left >= 7 - dow - 1 && weekSessions > 0) {
     return { picto: 'target', title: traduirePluriel(left, left > 1, "Encore {0}{1}séance", "Encore {0}{1}séances", left, NB), text: traduirePluriel(7 - dow, 7 - dow > 1, "Tu en es à {0} sur {1} cette semaine. Il reste {2}{3}jour.", "Tu en es à {0} sur {1} cette semaine. Il reste {2}{3}jours.", weekSessions, goal, 7 - dow, NB), action: traduire('M’entraîner'), href: '/seance', tone: 'red' };

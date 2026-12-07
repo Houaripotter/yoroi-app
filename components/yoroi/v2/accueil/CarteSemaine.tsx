@@ -1,7 +1,7 @@
 /**
  * Carte « Ta semaine » de l'accueil (27 octobre 2026, refonte Pastel, maquette Pastel-Final-Accueil).
  * Une carte blanche fine sous tes outils : « TA SEMAINE » en petites capitales lilas, tes seances de la semaine a
- * droite (« 2 séances sur 4 »), puis les 7 jours du lundi au dimanche, chacun avec deux anneaux : dehors, tes minutes
+ * droite (« 2 séances sur 4 »), puis les 7 jours de ta semaine (du lundi, ou du dimanche si tu l'as choisi), chacun avec deux anneaux : dehors, tes minutes
  * d'exercice (tes seances de l'app comprises), dedans, tes pas ; aujourd'hui en bleu nuit. Les vraies valeurs de
  * lib/v2/sante/anneauxJours.ts, rien d'invente : un jour sans donnee garde ses pistes vides.
  * Un toucher ouvre tes seances (ou le choix de ton objectif s'il n'y en a pas).
@@ -17,6 +17,7 @@ import { trainingsThisWeek } from '@/lib/v2/trainingWeek';
 import { LETTRES_JOURS, partsAnneaux, semaineAnneaux } from '@/lib/v2/sante/anneauxJours';
 import type { SeriesJour } from '@/lib/v2/sante/anneauxJours';
 import type { ObjectifsSante } from '@/lib/v2/accueil/enPlus';
+import { lettresSemaine, usePremierJour } from '@/lib/v2/semaine/premierJour';
 import { ombreCarte, P, Press } from './kit';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 
@@ -48,8 +49,12 @@ function DoubleAnneau({ dehors, dedans, futur, taille = 30 }: { dehors: number; 
 
 export function CarteSemaine({ trainings, goal, series, objectifs, jour, grand = false }: { trainings: Training[]; goal: number; series: SeriesJour | null | undefined; objectifs: ObjectifsSante; jour: string; grand?: boolean }) {
   const router = useRouter();
-  const n = trainingsThisWeek(trainings, jour).length;
-  const jours = useMemo(() => semaineAnneaux(series, trainings, jour), [series, trainings, jour]);
+  // 7 décembre 2026 (relecture) : compteur, anneaux et lettres partent du même premier jour (lundi ou dimanche),
+  // et se redessinent dès que le réglage change (usePremierJour écoute YOROI_PREMIER_JOUR_CHANGED)
+  const premier = usePremierJour();
+  const n = trainingsThisWeek(trainings, jour, premier).length;
+  const jours = useMemo(() => semaineAnneaux(series, trainings, jour, undefined, premier), [series, trainings, jour, premier]);
+  const lettres = useMemo(() => lettresSemaine(LETTRES_JOURS, premier), [premier]);
   // 5 décembre 2026 : au-delà de ton objectif, plus de « 6 séances sur 1 » : « 6 séances, objectif tenu »
   const droite = goal > 0 ? (n >= goal ? traduirePluriel(n, n > 1, '{0} séance, objectif tenu', '{0} séances, objectif tenu', n) : traduirePluriel(n, n > 1, '{0} séance sur {1}', '{0} séances sur {1}', n, goal)) : traduirePluriel(n, n > 1, '{0} séance', '{0} séances', n);
   return (
@@ -59,7 +64,7 @@ export function CarteSemaine({ trainings, goal, series, objectifs, jour, grand =
       accessibilityLabel={traduire('Ta semaine : {0}. Voir tes séances', droite)}
     >
       {grand ? (
-        <SemaineLarge jours={jours} objectifs={objectifs} jour={jour} droite={droite} />
+        <SemaineLarge jours={jours} lettres={lettres} objectifs={objectifs} jour={jour} droite={droite} />
       ) : (
       <View style={[{ borderRadius: 22, backgroundColor: P.white, paddingVertical: 12, paddingHorizontal: 14 }, ombreCarte]}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
@@ -78,7 +83,7 @@ export function CarteSemaine({ trainings, goal, series, objectifs, jour, grand =
               <View key={a.date} style={{ flex: 1, alignItems: 'center', gap: 2 }}>
                 <DoubleAnneau dehors={parts[1]} dedans={parts[0]} futur={a.futur} />
                 <Ink size={10.5} weight="black" color={aujourdhui ? P.accentText : P.ink2}>
-                  {LETTRES_JOURS[i]}
+                  {lettres[i]}
                 </Ink>
               </View>
             );
@@ -94,7 +99,7 @@ export function CarteSemaine({ trainings, goal, series, objectifs, jour, grand =
  * 30 octobre 2026 (grand ecran, maquette validee par Houari) : Ta semaine en vraie rangee. A gauche le petit titre et
  * tes seances de la semaine, a droite les 7 jours en grands doubles anneaux, avec la date ; aujourd'hui sur fond pastel.
  */
-function SemaineLarge({ jours, objectifs, jour, droite }: { jours: ReturnType<typeof semaineAnneaux>; objectifs: ObjectifsSante; jour: string; droite: string }) {
+function SemaineLarge({ jours, lettres, objectifs, jour, droite }: { jours: ReturnType<typeof semaineAnneaux>; lettres: string[]; objectifs: ObjectifsSante; jour: string; droite: string }) {
   return (
     <View style={[{ borderRadius: 26, backgroundColor: P.white, paddingVertical: 18, paddingHorizontal: 26, flexDirection: 'row', alignItems: 'center', gap: 28 }, ombreCarte]}>
       <View style={{ width: 190, gap: 6 }}>
@@ -113,7 +118,7 @@ function SemaineLarge({ jours, objectifs, jour, droite }: { jours: ReturnType<ty
             <View key={a.date} style={{ flex: 1, alignItems: 'center', gap: 6, paddingVertical: 10, borderRadius: 18, backgroundColor: aujourdhui ? P.primary : 'transparent' }}>
               <DoubleAnneau dehors={parts[1]} dedans={parts[0]} futur={a.futur} taille={56} />
               <Ink size={13} weight="black" color={aujourdhui ? P.accentText : P.ink2}>
-                {LETTRES_JOURS[i]}
+                {lettres[i]}
               </Ink>
               <Ink size={12} weight="extraBold" color={aujourdhui ? P.accentText : P.muted}>
                 {String(Number(a.date.slice(8, 10)))}

@@ -19,6 +19,7 @@ import type { Training } from '@/lib/database';
 import { activiteAvecSeances, objectifMesure, santeDuJour } from '@/lib/v2/accueil/enPlus';
 import type { MesureSanteJour, ObjectifsSante } from '@/lib/v2/accueil/enPlus';
 import { LOCALE, traduire } from '@/lib/i18n/tr';
+import { debutSemaineIso, type PremierJour } from '@/lib/v2/semaine/premierJour';
 
 export type Point = { date: string; value: number };
 export type SeriesJour = Partial<Record<string, Point[] | null | undefined>>;
@@ -195,9 +196,14 @@ export function aUneDonnee(a: AnneauxJour | null | undefined): boolean {
   return !!a && (a.pas !== null || a.exercice !== null || a.kcal !== null);
 }
 
-/** Les 7 jours de la semaine d'un jour (lundi a dimanche) ; aujourdhuiMesures remplace le calcul pour aujourd'hui */
-export function semaineAnneaux(series: SeriesJour | null | undefined, trainings: Training[] | null | undefined, aujourdhui: string, aujourdhuiMesures?: MesureSanteJour[] | null): AnneauxJour[] {
-  return semaineDe(aujourdhui).map((iso) => (iso === aujourdhui && aujourdhuiMesures ? anneauxDesMesures(aujourdhuiMesures, iso, aujourdhui) : anneauxDuJour(series, trainings, iso, aujourdhui)));
+/**
+ * Les 7 jours de la semaine d'un jour ; aujourdhuiMesures remplace le calcul pour aujourd'hui.
+ * premier (7 decembre 2026, relecture) : la semaine commence au premier jour choisi dans Reglages (lundi par defaut),
+ * comme le compteur de seances (trainingsThisWeek) : anneaux, lettres et compteur restent alignes.
+ */
+export function semaineAnneaux(series: SeriesJour | null | undefined, trainings: Training[] | null | undefined, aujourdhui: string, aujourdhuiMesures?: MesureSanteJour[] | null, premier: PremierJour = 'lundi'): AnneauxJour[] {
+  const debut = debutSemaineIso(aujourdhui, premier);
+  return Array.from({ length: 7 }, (_, i) => ajouterJours(debut, i)).map((iso) => (iso === aujourdhui && aujourdhuiMesures ? anneauxDesMesures(aujourdhuiMesures, iso, aujourdhui) : anneauxDuJour(series, trainings, iso, aujourdhui)));
 }
 
 /* ============ Semaines de la rangee de l'accueil ============ */

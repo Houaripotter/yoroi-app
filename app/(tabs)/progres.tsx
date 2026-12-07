@@ -83,6 +83,7 @@ import { computeLifts, stagnations } from '@/lib/v2/progres/strength';
 import { computeRecords, formatRecordValue, recordShortTitle } from '@/lib/v2/seances/records';
 import { weekStreaks } from '@/lib/v2/progres/year';
 import { durationOf, formatDuration, trainingsThisWeek } from '@/lib/v2/trainingWeek';
+import { usePremierJour } from '@/lib/v2/semaine/premierJour';
 import { monthLong, num, sinceText } from '@/lib/v2/progres/format';
 import { safeComputeForme } from '@/lib/v2/accueil/forme';
 import type { FormeResult } from '@/lib/v2/accueil/forme';
@@ -193,6 +194,8 @@ export default function Progres() {
   }, []);
 
   const today = localISO();
+  // 7 décembre 2026 (relecture) : « cette semaine » suit ton premier jour (lundi ou dimanche), en direct
+  const premier = usePremierJour();
   const weights = useWeightData();
   const measures = useMeasuresData();
   const photos = usePhotosData();
@@ -250,9 +253,9 @@ export default function Progres() {
       taille: taille.length > 1 ? { ecart: taille[taille.length - 1].value - taille[0].value, texteDepuis: sinceText(taille[0].date) } : null,
       record: r ? { titre: recordShortTitle(r), valeur: formatRecordValue(r, undefined, unite).main, date: r.date.slice(0, 10) } : null,
       semaines: weekStreaks(trainings, today).current,
-      seancesSemaine: trainingsThisWeek(trainings, today).length,
+      seancesSemaine: trainingsThisWeek(trainings, today, premier).length,
     };
-  }, [weights.series, measures.points, trainings, today, obj.sens, obj.atteint, obj.chemin, obj.etat.variation, unite]);
+  }, [weights.series, measures.points, trainings, today, obj.sens, obj.atteint, obj.chemin, obj.etat.variation, unite, premier]);
   const semaine = useMemo(() => phraseSemaine(faits), [faits]);
   const victoire = useMemo(() => (semaine ? victoireDuJour(faits, semaine.cles) : null), [faits, semaine]);
 

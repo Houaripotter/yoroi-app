@@ -942,8 +942,10 @@ export function LigneConseil({ trainings, lastWeighIso, goal, freins, semaineVis
   const [ouvert, setOuvert] = useState(false);
   const { style } = useStyleCitation();
   const freinsCle = (freins ?? []).join(',');
+  // 7 décembre 2026 (relecture) : « cette semaine » suit ton premier jour, en direct
+  const premier = usePremierJour();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const c = useMemo(() => conseilDuJour({ trainings, lastWeighIso, goal, now: devNow(), freins, semaineVisible }), [trainings, lastWeighIso, goal, jourIso, freinsCle, semaineVisible]);
+  const c = useMemo(() => conseilDuJour({ trainings, lastWeighIso, goal, now: devNow(), freins, semaineVisible, premier }), [trainings, lastWeighIso, goal, jourIso, freinsCle, semaineVisible, premier]);
   // 16 octobre : la ligne montre une citation courte du jour (lib/v2/accueil/citations.ts), qui tient en une ligne ;
   // le toucher ouvre toujours le conseil du jour complet
   // eslint-disable-next-line react-hooks/exhaustive-deps

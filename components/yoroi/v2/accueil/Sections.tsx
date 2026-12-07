@@ -14,6 +14,7 @@ import type { RingItem } from '@/components/yoroi/v2/sante/Rings';
 import type { Training } from '@/lib/database';
 import { getSportName } from '@/lib/sports';
 import { accordSouleve, durationOf, formatDuration, formatTonnage, tonnage, trainingsThisWeek } from '@/lib/v2/trainingWeek';
+import { lettresSemaine, ordreLundi, rangDansSemaine, usePremierJour } from '@/lib/v2/semaine/premierJour';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 import { thousands } from '@/lib/v2/progres/format';
 import { artKey, artByKey } from '@/lib/v2/seances/illustrations';
@@ -228,13 +229,19 @@ export function WeekCard({ trainings, goal, femme = false, plannedDays = [], nex
   const router = useRouter();
   const { accent } = useAccent();
   const unite = useUnitePoids();
-  // semaine calendaire, du lundi a aujourd'hui (regle unique de lib/v2/trainingWeek), comme l'onglet Seances
-  const week = trainingsThisWeek(trainings, localISO());
+  // semaine calendaire, de ton premier jour (lundi ou dimanche) a aujourd'hui (regle unique de lib/v2/trainingWeek)
+  // 7 décembre 2026 (relecture) : colonnes, lettres et compteur suivent le même premier jour, et le réglage en direct
+  const premier = usePremierJour();
+  const week = trainingsThisWeek(trainings, localISO(), premier);
   const n = week.length;
   const minutes = week.reduce((s, t) => s + durationOf(t), 0);
   const tons = week.reduce((s, t) => s + tonnage(t), 0);
-  const done = new Set(week.map((t) => (new Date(t.date.slice(0, 10) + 'T12:00:00').getDay() + 6) % 7));
-  const todayIdx = (devNow().getDay() + 6) % 7;
+  const colonne = (t: Training) => rangDansSemaine(new Date(t.date.slice(0, 10) + 'T12:00:00'), premier);
+  const done = new Set(week.map(colonne));
+  const todayIdx = rangDansSemaine(devNow(), premier);
+  const lettres = lettresSemaine(DAY_LETTERS, premier);
+  // plannedDays est enregistré avec 0 = lundi : l'index lundi de chaque colonne affichée
+  const ordre = ordreLundi(premier);
   // goal 0 : pas d'objectif choisi, on ne montre que le nombre de seances
   const reached = goal > 0 && n >= goal;
   const over = goal > 0 && n > goal;
@@ -245,7 +252,7 @@ export function WeekCard({ trainings, goal, femme = false, plannedDays = [], nex
   const volume = `${formatTonnage(tons, unite)} ${accordSouleve(tons, unite)}`;
   const facts = [formatDuration(minutes) ? traduire("{0} de sport", formatDuration(minutes)) : null, tons > 0 ? volume : null, n > 0 ? traduirePluriel(done.size, done.size > 1, "{0} jour actif", "{0} jours actifs", done.size) : null].filter(Boolean).join(', ');
   // barre du jour : hauteur selon le temps de sport (minimum visible si une seance est notee sans duree)
-  const perDay = DAY_LETTERS.map((_, i) => week.filter((t) => (new Date(t.date.slice(0, 10) + 'T12:00:00').getDay() + 6) % 7 === i).reduce((s, t) => s + Math.max(1, durationOf(t)), 0));
+  const perDay = lettres.map((_, i) => week.filter((t) => colonne(t) === i).reduce((s, t) => s + Math.max(1, durationOf(t)), 0));
   const maxDay = Math.max(60, ...perDay);
 
   // ta derniere seance, toutes semaines confondues
@@ -262,7 +269,7 @@ export function WeekCard({ trainings, goal, femme = false, plannedDays = [], nex
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12 }}>
             <View style={{ flex: 1, gap: 0 }}>
               <Ink size={13} weight="bold" color={P.ink2} numberOfLines={1}>
-                {traduire("Ta semaine, depuis lundi")}</Ink>
+                {premier === 'dimanche' ? traduire('Ta semaine, depuis dimanche') : traduire("Ta semaine, depuis lundi")}</Ink>
               <Ink size={36} weight="black" tight numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
                 {String(n)}
                 <Ink size={16} weight="black" color={P.muted}>{goal > 0 && !over ? traduire(" / {0} séances", goal) : n > 1 ? traduire(' séances') : traduire(' séance')}</Ink>
@@ -274,9 +281,9 @@ export function WeekCard({ trainings, goal, femme = false, plannedDays = [], nex
               ) : null}
             </View>
             <View style={{ width: 122, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }} accessible={false} importantForAccessibility="no-hide-descendants">
-              {DAY_LETTERS.map((d, i) => (
+              {lettres.map((d, i) => (
                 <View key={i} style={{ alignItems: 'center', gap: 4 }}>
-                  <View style={[{ width: 12, height: 46, borderRadius: 6, backgroundColor: P.line2, justifyContent: 'flex-end', overflow: 'hidden' }, !done.has(i) && i >= todayIdx && plannedDays.includes(i) ? { backgroundColor: 'transparent', borderWidth: 1.5, borderStyle: 'dashed', borderColor: P.ink2 } : null]}>
+                  <View style={[{ width: 12, height: 46, borderRadius: 6, backgroundColor: P.line2, justifyContent: 'flex-end', overflow: 'hidden' }, !done.has(i) && i >= todayIdx && plannedDays.includes(ordre[i]) ? { backgroundColor: 'transparent', borderWidth: 1.5, borderStyle: 'dashed', borderColor: P.ink2 } : null]}>
                     {done.has(i) ? <View style={{ height: Math.max(12, Math.round((46 * perDay[i]) / maxDay)), borderRadius: 6, backgroundColor: P.ink }} /> : null}
                   </View>
                   <Ink size={10} weight={i === todayIdx ? 'black' : 'bold'} color={i === todayIdx ? accent : P.muted}>
