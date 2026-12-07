@@ -30,6 +30,7 @@ import type { LiveSet } from '@/lib/v2/seance/model';
 import { traduire } from '@/lib/i18n/tr';
 import { dureeCibleSerie } from '@/lib/v2/seance/horloge';
 import { ChronoSerie } from '@/components/yoroi/v2/seance/horloge/ChronoSerie';
+import { changementsReglage, serieCiblee, toucherCase, type CleSerie } from '@/lib/v2/seance/selectionSerie';
 
 const OR = { fond: '#FFF1C9', encre: '#8A6200', vif: '#D9A21B' };
 const VERT = '#1C6B45';
@@ -108,24 +109,61 @@ export function texteDisques(nom: string, kg: number, unite: Unite, materiel?: M
  * directement, et la coche. Toucher une coche verte la retire : la série redevient à faire et se corrige.
  * Les séries d'échauffement n'y sont jamais (elles ont leur étape).
  */
-function CaseNombre({ valeur, onValeur, label, actif, fait }: { valeur: number; onValeur: (v: number) => void; label: string; actif: boolean; fait: boolean }) {
+function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onToucher, onFinSaisie, entier }: {
+  valeur: number;
+  onValeur: (v: number) => void;
+  label: string;
+  actif: boolean;
+  fait: boolean;
+  /** la série porte la rangée − / + (la case est encadrée) */
+  choisie?: boolean;
+  /** la case est ouverte au clavier */
+  saisie?: boolean;
+  /** un toucher (long : appui long, le clavier tout de suite) */
+  onToucher?: (long: boolean) => void;
+  onFinSaisie?: () => void;
+  /** plaques : un nombre entier */
+  entier?: boolean;
+}) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const texte = fmtNum(valeur);
+  const fond = fait ? 'transparent' : actif || choisie ? c.surface : c.fillSoft;
+  const cadre = choisie || (actif && !fait) ? 1.5 : 0;
+  // 7 décembre 2026 (Houari : « pas le clavier, les gros − / + ») : la case n'ouvre plus le clavier au premier
+  // toucher. Elle choisit la série (la rangée − / + vient dessous) ; le clavier vient au deuxième toucher.
+  if (saisie) {
+    return (
+      <TextInput
+        defaultValue={texte}
+        autoFocus
+        keyboardType={entier ? 'number-pad' : 'decimal-pad'}
+        selectTextOnFocus
+        returnKeyType="done"
+        accessibilityLabel={label}
+        onEndEditing={(e) => {
+          const v = Number(String(e.nativeEvent.text).replace(',', '.'));
+          if (Number.isFinite(v) && v >= 0 && v !== valeur) onValeur(entier ? Math.round(v) : v);
+          onFinSaisie?.();
+        }}
+        style={{ flex: 1, minHeight: 40, borderRadius: 12, textAlign: 'center', fontFamily: fontFamilies.black, fontSize: 16, color: c.ink, backgroundColor: c.surface, borderWidth: 1.5, borderColor: c.accent, paddingVertical: 0 }}
+      />
+    );
+  }
   return (
-    <TextInput
-      key={texte}
-      defaultValue={texte}
-      keyboardType="decimal-pad"
-      selectTextOnFocus
-      returnKeyType="done"
+    <Pressable
+      onPress={() => { selectionAsync().catch(() => {}); onToucher?.(false); }}
+      onLongPress={() => { selectionAsync().catch(() => {}); onToucher?.(true); }}
+      delayLongPress={380}
+      accessibilityRole="button"
       accessibilityLabel={label}
-      onEndEditing={(e) => {
-        const v = Number(String(e.nativeEvent.text).replace(',', '.'));
-        if (Number.isFinite(v) && v >= 0 && v !== valeur) onValeur(v);
-      }}
-      style={{ flex: 1, minHeight: 40, borderRadius: 12, textAlign: 'center', fontFamily: fontFamilies.black, fontSize: 16, color: fait ? c.ink : c.ink, backgroundColor: fait ? 'transparent' : actif ? c.surface : c.fillSoft, borderWidth: actif && !fait ? 1.5 : 0, borderColor: c.accent, paddingVertical: 0 }}
-    />
+      accessibilityValue={{ text: texte }}
+      accessibilityHint={choisie ? traduire('Touche encore pour taper une valeur') : traduire('Touche pour régler avec moins et plus')}
+      hitSlop={2}
+      style={({ pressed }) => ({ flex: 1, minHeight: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.border : fond, borderWidth: cadre, borderColor: c.accent })}
+    >
+      <Ink size={16} weight="black" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontVariant: ['tabular-nums'] }}>{entier ? traduire('{0} plq', texte) : texte}</Ink>
+    </Pressable>
   );
 }
 
@@ -159,7 +197,7 @@ function Reglage({ libelle, valeur, onMoins, onPlus, nomA11y }: { libelle: strin
   );
 }
 
-export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher, enDuree }: {
+export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher, enDuree, choisie: choisieProp, onChoisir }: {
   nom: string;
   /**
    * 7 décembre 2026 (Hevy) : la série se note en secondes (gainage, chaise...). La colonne des répétitions devient
@@ -177,6 +215,12 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
   onCocher: (index: number) => void;
   /** retirer la validation d'une série faite par erreur */
   onDecocher: (setId: string) => void;
+  /**
+   * 7 décembre 2026 : la série choisie d'un toucher (la rangée − / + passe dessous). Tenue par l'écran pour qu'un
+   * toucher ailleurs la rende à la série en cours ; sans ces deux props, le tableau la garde lui même.
+   */
+  choisie?: string | null;
+  onChoisir?: (setId: string | null) => void;
 }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
@@ -187,16 +231,29 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
   const vertCoche = theme.isDark ? '#3FAF74' : '#2E9E5B';
   // un cran de charge : 2,5 kg, ou 5 lb
   const cran = pas && pas > 0 ? pas : lb ? kgDepuisSaisie(5, unite) : 2.5;
+  // la série choisie (lib/v2/seance/selectionSerie.ts) et la case ouverte au clavier
+  const [choisieLocale, setChoisieLocale] = React.useState<string | null>(null);
+  const controle = onChoisir !== undefined;
+  const choisie = controle ? choisieProp ?? null : choisieLocale;
+  const choisir = (id: string | null) => (controle ? onChoisir!(id) : setChoisieLocale(id));
+  const [saisie, setSaisie] = React.useState<{ id: string; cle: CleSerie } | null>(null);
+  // la sélection est rendue ailleurs (toucher ailleurs, série cochée) : le clavier se referme avec elle
+  React.useEffect(() => {
+    if (saisie && saisie.id !== choisie) setSaisie(null);
+  }, [choisie]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cible = serieCiblee(sets, activeIndex, choisie);
+  const toucher = (id: string, cle: CleSerie, long: boolean) => {
+    const e = toucherCase({ choisie, saisie }, id, cle, long);
+    if (e.choisie !== choisie) choisir(e.choisie);
+    setSaisie(e.saisie);
+  };
   /**
-   * Changer la série en cours change aussi les séries suivantes pas faites qui avaient la même valeur :
-   * tu montes à 62,5 kg sur la série 1, les séries 2 et 3 suivent. Une série déjà réglée autrement ne bouge pas.
+   * Un − ou un + : sur la série en cours, les séries suivantes pas faites qui avaient la même valeur suivent (tu
+   * montes à 62,5 kg sur la série 1, les séries 2 et 3 suivent). Sur une autre série, faite ou à venir, elle seule
+   * change : une série faite reste cochée, sans repos ni coach.
    */
-  const regler = (depuis: number, cle: 'weight' | 'reps' | 'plaques', avant: number, apres: number) => {
-    for (const { s, i } of travail) {
-      if (i < depuis || s.done) continue;
-      const v = cle === 'plaques' ? s.plaques : s[cle];
-      if (i === depuis || v === avant) onModifier(s.id, { [cle]: apres } as Partial<LiveSet>);
-    }
+  const regler = (id: string, cle: CleSerie, apres: number) => {
+    for (const ch of changementsReglage(sets, activeIndex, id, cle, apres)) onModifier(ch.id, ch.patch as Partial<LiveSet>);
   };
   const enTete = (t: string, flex: number, centre = true) => (
     <Ink size={10.5} weight="black" color={c.textSecondary} style={{ flex, letterSpacing: 0.8, textAlign: centre ? 'center' : 'left' }}>{t}</Ink>
@@ -212,14 +269,18 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
       </View>
       {travail.map(({ s, i }, k) => {
         const enCours = i === activeIndex;
+        const avecReglage = s.id === cible;
+        const choisieIci = s.id === choisie;
         const enPlaques = typeof s.plaques === 'number';
-        const disques = enCours ? texteDisques(nom, s.weight, unite, materiel) : null;
+        const disques = avecReglage ? texteDisques(nom, s.weight, unite, materiel) : null;
         const fond = s.done ? (s.record ? OR.fond : vertFond) : enCours ? c.accentTint : 'transparent';
         const precedent = typeof s.prevWeight === 'number' && typeof s.prevReps === 'number'
           ? (s.prevWeight > 0 ? traduire('{0} × {1}', charge(s.prevWeight, unite), s.prevReps) : enDuree ? traduire('{0} s', s.prevReps) : traduire('{0} rép.', s.prevReps))
           : '—';
+        const maxReps = enDuree ? 3600 : 200;
+        const pasReps = enDuree ? 5 : 1;
         return (
-          <View key={s.id} style={{ borderRadius: 14, backgroundColor: fond, paddingHorizontal: 4, paddingVertical: 5, marginBottom: 2 }}>
+          <View key={s.id} style={{ borderRadius: 14, backgroundColor: fond, paddingHorizontal: 4, paddingVertical: 5, marginBottom: 2, borderWidth: choisieIci && !enCours ? 1.5 : 0, borderColor: c.accent }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <View style={{ flex: 0.55, alignItems: 'center' }}>
                 <View style={{ width: 26, height: 26, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: enCours ? c.accent : c.fillSoft }}>
@@ -228,13 +289,50 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
               </View>
               <Ink size={12.5} weight="bold" color={c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ flex: 1.5, textAlign: 'center' }}>{precedent}</Ink>
               {enPlaques ? (
-                <Ink size={15} weight="black" style={{ flex: 1, textAlign: 'center' }}>{traduire('{0} plq', s.plaques ?? 0)}</Ink>
+                <CaseNombre
+                  entier
+                  valeur={s.plaques ?? 0}
+                  label={traduire('Plaques de la série {0}', k + 1)}
+                  actif={enCours}
+                  fait={s.done}
+                  choisie={choisieIci}
+                  saisie={saisie?.id === s.id && saisie.cle === 'plaques'}
+                  onToucher={(long) => toucher(s.id, 'plaques', long)}
+                  onFinSaisie={() => setSaisie(null)}
+                  onValeur={(v) => regler(s.id, 'plaques', v)}
+                />
               ) : (
-                <CaseNombre valeur={lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight} label={traduire('Charge de la série {0}', k + 1)} actif={enCours} fait={s.done} onValeur={(v) => onModifier(s.id, { weight: lb ? kgDepuisSaisie(v, unite) : v })} />
+                <CaseNombre
+                  valeur={lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight}
+                  label={traduire('Charge de la série {0}', k + 1)}
+                  actif={enCours}
+                  fait={s.done}
+                  choisie={choisieIci}
+                  saisie={saisie?.id === s.id && saisie.cle === 'weight'}
+                  onToucher={(long) => toucher(s.id, 'weight', long)}
+                  onFinSaisie={() => setSaisie(null)}
+                  onValeur={(v) => regler(s.id, 'weight', lb ? kgDepuisSaisie(v, unite) : v)}
+                />
               )}
-              <CaseNombre valeur={s.reps} label={enDuree ? traduire('Secondes de la série {0}', k + 1) : traduire('Répétitions de la série {0}', k + 1)} actif={enCours} fait={s.done} onValeur={(v) => onModifier(s.id, { reps: Math.max(0, Math.min(enDuree ? 3600 : 200, Math.round(v))) })} />
+              <CaseNombre
+                valeur={s.reps}
+                label={enDuree ? traduire('Secondes de la série {0}', k + 1) : traduire('Répétitions de la série {0}', k + 1)}
+                actif={enCours}
+                fait={s.done}
+                choisie={choisieIci}
+                saisie={saisie?.id === s.id && saisie.cle === 'reps'}
+                onToucher={(long) => toucher(s.id, 'reps', long)}
+                onFinSaisie={() => setSaisie(null)}
+                onValeur={(v) => regler(s.id, 'reps', Math.max(0, Math.min(maxReps, Math.round(v))))}
+              />
               <Pressable
-                onPress={() => { selectionAsync().catch(() => {}); if (s.done) onDecocher(s.id); else onCocher(i); }}
+                onPress={() => {
+                  selectionAsync().catch(() => {});
+                  // cocher ou décocher rend la rangée − / + à la série en cours
+                  setSaisie(null);
+                  if (choisie) choisir(null);
+                  if (s.done) onDecocher(s.id); else onCocher(i);
+                }}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: s.done }}
                 accessibilityLabel={s.done ? traduire('Retirer la validation de la série {0}', k + 1) : traduire('Valider la série {0}', k + 1)}
@@ -251,37 +349,37 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
                 )}
               </Pressable>
             </View>
-            {enCours && !s.done ? (
-              <Reanimated.View entering={FadeIn.duration(180)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 8, paddingBottom: 2, paddingHorizontal: 2 }}>
+            {avecReglage ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 8, paddingBottom: 2, paddingHorizontal: 2 }}>
                 {enPlaques ? (
                   <Reglage
                     libelle={traduire('plaques')}
                     nomA11y={traduire('plaques')}
                     valeur={String(s.plaques ?? 0)}
-                    onMoins={() => regler(i, 'plaques', s.plaques ?? 0, Math.max(0, (s.plaques ?? 0) - 1))}
-                    onPlus={() => regler(i, 'plaques', s.plaques ?? 0, (s.plaques ?? 0) + 1)}
+                    onMoins={() => regler(s.id, 'plaques', Math.max(0, (s.plaques ?? 0) - 1))}
+                    onPlus={() => regler(s.id, 'plaques', (s.plaques ?? 0) + 1)}
                   />
                 ) : (
                   <Reglage
                     libelle={lb ? 'lb' : 'kg'}
                     nomA11y={traduire('charge')}
                     valeur={fmtNum(lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight)}
-                    onMoins={() => regler(i, 'weight', s.weight, Math.max(0, Math.round((s.weight - cran) * 1000) / 1000))}
-                    onPlus={() => regler(i, 'weight', s.weight, Math.round((s.weight + cran) * 1000) / 1000)}
+                    onMoins={() => regler(s.id, 'weight', Math.max(0, Math.round((s.weight - cran) * 1000) / 1000))}
+                    onPlus={() => regler(s.id, 'weight', Math.round((s.weight + cran) * 1000) / 1000)}
                   />
                 )}
                 <Reglage
                   libelle={enDuree ? traduire('s') : traduire('rép.')}
                   nomA11y={enDuree ? traduire('secondes') : traduire('répétitions')}
                   valeur={String(s.reps)}
-                  onMoins={() => regler(i, 'reps', s.reps, Math.max(0, s.reps - (enDuree ? 5 : 1)))}
-                  onPlus={() => regler(i, 'reps', s.reps, Math.min(enDuree ? 3600 : 200, s.reps + (enDuree ? 5 : 1)))}
+                  onMoins={() => regler(s.id, 'reps', Math.max(0, s.reps - pasReps))}
+                  onPlus={() => regler(s.id, 'reps', Math.min(maxReps, s.reps + pasReps))}
                 />
-              </Reanimated.View>
+              </View>
             ) : null}
             {/* 7 décembre 2026 (Hevy) : série tenue, le chronomètre remplit la durée (horloge/ChronoSerie.tsx) */}
             {enDuree && enCours && !s.done ? (
-              <ChronoSerie cible={dureeCibleSerie({ cible: enDuree.cible, prevu: s.reps })} onFini={(sec) => regler(i, 'reps', s.reps, sec)} />
+              <ChronoSerie cible={dureeCibleSerie({ cible: enDuree.cible, prevu: s.reps })} onFini={(sec) => regler(s.id, 'reps', sec)} />
             ) : null}
             {s.done && s.record ? <Ink size={11.5} weight="black" color={OR.encre} style={{ paddingLeft: 8, paddingTop: 3 }}>{traduire('🏆 Record battu')}</Ink> : null}
             {disques ? <Ink size={12} weight="bold" color={c.textSecondary} style={{ paddingLeft: 8, paddingTop: 3 }}>{disques}</Ink> : null}

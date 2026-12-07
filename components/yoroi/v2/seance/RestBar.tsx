@@ -9,9 +9,16 @@
  * claquettes, « Sonne sur ta montre ». Avec le coach vocal, les claquettes jouent et le coach laisse sa phrase des 10 s.
  * 7 décembre 2026 (Houari : « une fois que je note les choses, un bouton qui réduit l'écran ») : le grand repos se
  * réduit en barre d'un toucher (flèche en haut à droite), et se rouvre de la même façon. Il revient en grand au repos suivant.
+ * 7 décembre 2026 (Houari : « une fenêtre au milieu de l'écran, pas une feuille qui prend tout ») : le grand repos est
+ * une fenêtre posée au milieu, environ la moitié de la hauteur, grands coins arrondis, fond légèrement assombri derrière.
+ * Toucher le fond ou la flèche la réduit en barre. Elle est par dessus l'écran : elle ne change jamais la page de la
+ * séance, qui ne bouge pas quand elle s'ouvre ou se ferme. Apparition en fondu avec un léger agrandissement (220 ms),
+ * immobile avec « Réduire les animations ». Sur un petit téléphone, son contenu défile à l'intérieur.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { AppState, Image, Pressable, Vibration, View } from 'react-native';
+import { Animated, AppState, Easing, Image, Pressable, ScrollView, StyleSheet, Vibration, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -51,6 +58,27 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
   const illus = useIllustrations();
   const fired = useRef(false);
   const [reduit, setReduit] = useState(false);
+  const { height: H } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const mouvementReduit = useMouvementReduit();
+  // apparition de la fenêtre : 0 fermée, 1 ouverte
+  const apparition = useRef(new Animated.Value(0)).current;
+  const fenetre = grand && !reduit;
+  useEffect(() => {
+    if (!fenetre) {
+      apparition.setValue(0);
+      return;
+    }
+    if (mouvementReduit !== false) {
+      // « Réduire les animations » (ou réglage pas encore lu) : la fenêtre est là, immobile
+      apparition.setValue(1);
+      return;
+    }
+    apparition.setValue(0);
+    const a = Animated.timing(apparition, { toValue: 1, duration: 220, easing: Easing.out(Easing.cubic), useNativeDriver: true });
+    a.start();
+    return () => a.stop();
+  }, [fenetre, mouvementReduit, apparition]);
 
   useEffect(() => {
     fired.current = false;
@@ -133,38 +161,51 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
     </Pressable>
   );
 
-  if (grand && !reduit) {
-    const R = 50;
+  if (fenetre) {
+    // petit téléphone (iPhone SE) : anneau un peu plus petit, et le contenu défile dans la fenêtre
+    const petit = H < 700;
+    const taille = petit ? 136 : 168;
+    const R = taille / 2 - 9;
     const tour = 2 * Math.PI * R;
+    const hauteurMax = Math.max(300, Math.min(Math.round(H * 0.58), H - insets.top - insets.bottom - 48));
+    const reduire = () => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); setReduit(true); };
+    const echelle = apparition.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] });
     return (
-      <View
-        style={{ position: 'absolute', left: 12, right: 12, bottom, borderRadius: 28, backgroundColor: pc.soft, borderWidth: 1, borderColor: 'rgba(255,255,255,0.9)', padding: 14, gap: 12, shadowColor: INK, shadowOpacity: 0.18, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 12 }}
-        accessibilityLiveRegion="polite"
-        accessibilityLabel={traduire("Repos, {0}", fmtClock(left))}
-      >
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-          <View style={{ width: 120, height: 120, alignItems: 'center', justifyContent: 'center' }}>
-            <Svg width={120} height={120} viewBox="0 0 120 120" style={{ position: 'absolute' }}>
-              <Circle cx={60} cy={60} r={R} stroke="rgba(29,32,41,0.08)" strokeWidth={10} fill="none" />
-              <Circle cx={60} cy={60} r={R} stroke={pc.main} strokeWidth={10} fill="none" strokeLinecap="round" strokeDasharray={`${tour} ${tour}`} strokeDashoffset={tour * (1 - frac)} transform="rotate(-90 60 60)" />
-            </Svg>
-            <Ink size={30} weight="black" color={final ? pc.deep : INK} style={{ fontVariant: ['tabular-nums'] }}>{fmtClock(left)}</Ink>
-            <Ink size={11} weight="extraBold" color={pc.deep}>{traduire('sur {0}', fmtClock(total))}</Ink>
-          </View>
-          <View style={{ flex: 1, gap: 8 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              {illus.stickers ? <Image source={illus.img('sablier')} style={{ width: 28, height: 28 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
-              <Ink size={16} weight="black" color={pc.deep} numberOfLines={1} style={{ flex: 1 }}>{silencieux ? traduire('Sonne sur ta montre') : final ? traduire('Ça repart') : traduire('Repos')}</Ink>
-              {fleche(false)}
+      <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+        {/* le fond légèrement assombri : un toucher réduit le repos en barre */}
+        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(17,19,26,0.36)', opacity: apparition }]}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={reduire} accessibilityRole="button" accessibilityLabel={traduire('Réduire le repos')} />
+        </Animated.View>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 16, paddingTop: insets.top, paddingBottom: insets.bottom }} pointerEvents="box-none">
+          <Animated.View
+            accessibilityViewIsModal
+            style={{ width: '100%', maxWidth: 520, maxHeight: hauteurMax, borderRadius: 32, backgroundColor: pc.soft, shadowColor: INK, shadowOpacity: 0.16, shadowRadius: 28, shadowOffset: { width: 0, height: 14 }, elevation: 14, opacity: apparition, transform: [{ scale: echelle }] }}
+          >
+            <View style={{ flexShrink: 1, borderRadius: 32, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.9)' }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 18, paddingRight: 12, paddingTop: 14, paddingBottom: 4 }} accessibilityLiveRegion="polite" accessibilityLabel={traduire("Repos, {0}", fmtClock(left))}>
+                {illus.stickers ? <Image source={illus.img('sablier')} style={{ width: 32, height: 32 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
+                <Ink size={17} weight="black" color={pc.deep} numberOfLines={1} style={{ flex: 1 }}>{silencieux ? traduire('Sonne sur ta montre') : final ? traduire('Ça repart') : traduire('Repos')}</Ink>
+                {fleche(false)}
+              </View>
+              <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 6, paddingBottom: 18, gap: 14 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+                <View style={{ alignSelf: 'center', width: taille, height: taille, alignItems: 'center', justifyContent: 'center' }}>
+                  <Svg width={taille} height={taille} viewBox={`0 0 ${taille} ${taille}`} style={{ position: 'absolute' }}>
+                    <Circle cx={taille / 2} cy={taille / 2} r={R} stroke="rgba(29,32,41,0.08)" strokeWidth={12} fill="none" />
+                    <Circle cx={taille / 2} cy={taille / 2} r={R} stroke={pc.main} strokeWidth={12} fill="none" strokeLinecap="round" strokeDasharray={`${tour} ${tour}`} strokeDashoffset={tour * (1 - frac)} transform={`rotate(-90 ${taille / 2} ${taille / 2})`} />
+                  </Svg>
+                  <Ink size={petit ? 40 : 48} weight="black" color={final ? pc.deep : INK} style={{ fontVariant: ['tabular-nums'] }} numberOfLines={1} adjustsFontSizeToFit>{fmtClock(left)}</Ink>
+                  <Ink size={12} weight="extraBold" color={pc.deep}>{traduire('sur {0}', fmtClock(total))}</Ink>
+                </View>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  {btn('15 s', traduire('Enlever 15 secondes de repos'), () => onAdd(-15), 'minus')}
+                  {btn('15 s', traduire('Ajouter 15 secondes de repos'), () => onAdd(15), 'plus')}
+                  <View style={{ flex: 1 }}>{btn(traduire('Passer le repos'), traduire('Passer le repos'), onSkip)}</View>
+                </View>
+                {children}
+              </ScrollView>
             </View>
-            <View style={{ flexDirection: 'row', gap: 6 }}>
-              {btn('15 s', traduire('Enlever 15 secondes de repos'), () => onAdd(-15), 'minus')}
-              {btn('15 s', traduire('Ajouter 15 secondes de repos'), () => onAdd(15), 'plus')}
-            </View>
-            {btn(traduire('Passer le repos'), traduire('Passer le repos'), onSkip)}
-          </View>
+          </Animated.View>
         </View>
-        {children}
       </View>
     );
   }

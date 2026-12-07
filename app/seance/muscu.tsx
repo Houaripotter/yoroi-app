@@ -28,6 +28,8 @@ import { ExercisePicker } from '@/components/yoroi/v2/seance/ExercisePicker';
 import { Hanko } from '@/components/yoroi/v2/seance/Hanko';
 import { Icon } from '@/components/yoroi/v2/seance/Icon';
 import { RestBar } from '@/components/yoroi/v2/seance/RestBar';
+import { cibleDefilement } from '@/lib/v2/seances/defilementExo';
+import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
 import { SessionDetailsForm, SportRibbon, dayLabel } from '@/components/yoroi/v2/seance/Details';
 import { ChoiceRow, Sheet } from '@/components/yoroi/v2/seance/Sheet';
 import { Stepper } from '@/components/yoroi/v2/seance/Stepper';
@@ -660,6 +662,27 @@ export default function SeanceMuscu() {
   const basMasque = useRef(0);
   const carteY = useRef(0);
   const serieBas = useRef<number | null>(null);
+  // 7 décembre 2026 : en liste, la place de chaque carte d'exercice (pour se poser sur le suivant quand un exercice finit)
+  const listeY = useRef(0);
+  const cartesListe = useRef<Record<string, { y: number; h: number }>>({});
+  const mouvementReduit = useMouvementReduit();
+  const minuteurDefile = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (minuteurDefile.current) clearTimeout(minuteurDefile.current); }, []);
+  /**
+   * Après la dernière série d'un exercice, en liste : la carte de l'exercice suivant se pose doucement sous l'en-tête,
+   * le début de ses séries visible (lib/v2/seances/defilementExo.ts). Rien si elle est déjà à l'écran. On attend que
+   * les cartes aient pris leur nouvelle taille (la carte « EN COURS » change d'exercice).
+   */
+  const allerEnHautDe = (exId: string) => {
+    if (minuteurDefile.current) clearTimeout(minuteurDefile.current);
+    minuteurDefile.current = setTimeout(() => {
+      const carte = cartesListe.current[exId];
+      if (!carte) return;
+      const y = listeY.current + carte.y;
+      const cible = cibleDefilement({ scrollY: scrollY.current, vueH: vueH.current, basMasque: basMasque.current, carteY: y, serieBas: y + Math.min(carte.h, 260) });
+      if (cible !== null) scrollRef.current?.scrollTo({ y: cible, animated: mouvementReduit !== true });
+    }, 420);
+  };
   // 31 octobre 2026 : la derniere serie ajoutee, pour la pastille « Serie 5 ajoutee » et l'animation d'entree
   const [serieAjoutee, setSerieAjoutee] = useState<string | null>(null);
   const [validePop, setValidePop] = useState<string | null>(null);
@@ -1318,6 +1341,27 @@ export default function SeanceMuscu() {
   const setValue = (exId: string, setId: string, patch: Partial<LiveSet>) =>
     updateExercise(exId, (e) => ({ ...e, sets: e.sets.map((s) => (s.id === setId ? { ...s, ...patch } : s)) }));
 
+  /**
+   * 7 décembre 2026 (Houari : corriger une série déjà faite avec les − / +) : une série faite qu'on règle reste cochée,
+   * son record est recompté comme à la correction (lib/v2/seances/correctionSerie.ts). Ni repos, ni coach, ni
+   * recopie aux séries suivantes (lib/v2/seance/selectionSerie.ts). Une série pas faite change simplement.
+   */
+  const modifierSerie = (exId: string, setId: string, patch: Partial<LiveSet>) => {
+    const ex = draft?.exercises.find((e) => e.id === exId);
+    const s = ex?.sets.find((x) => x.id === setId);
+    if (!ex || !s || !s.done || (patch.weight === undefined && patch.reps === undefined)) return setValue(exId, setId, patch);
+    const h = hist.map.get(normName(ex.name));
+    updateExercise(exId, (e) => {
+      const avant = e.sets.find((x) => x.id === setId);
+      if (!avant) return e;
+      const r = corrigerSerie(e.sets, setId, { weight: patch.weight ?? avant.weight, reps: patch.reps ?? avant.reps }, h);
+      return r ? { ...e, sets: r.sets } : e;
+    });
+  };
+  // 7 décembre 2026 : la série choisie d'un toucher dans la liste (la rangée − / + passe dessous), une seule pour
+  // tout l'écran. Un toucher ailleurs, ou une série cochée, la rend à la série en cours.
+  const [serieChoisie, setSerieChoisie] = useState<{ exId: string; setId: string } | null>(null);
+
   const validate = (ex: LiveExercise, index: number) => {
     if (!draft) return;
     const set = ex.sets[index];
@@ -1816,7 +1860,11 @@ export default function SeanceMuscu() {
   // 7 décembre 2026 : pendant l'étape d'échauffement, ses propres boutons ; la barre revient au premier exercice
   const modeListe = !draft.form && vueListe && !!current;
   const barreOn = !draft.form && !restOn && !cardioActif && !(vueFocus && etapeEchauffement) && !modeListe;
-  const bottomSpace = insets.bottom + (restOn ? (draft.form ? 110 : 420) : barreOn ? 130 : 30);
+  // 7 décembre 2026 (Houari : « en validant ma série, ça m'a fait sauter tout en bas de la page ») : en liste, la marge du
+  // bas ne bouge plus avec le repos. Avant elle passait de 30 à 420 points au début du repos et revenait à 30 à sa fin :
+  // la page perdait 390 points d'un coup, et iOS la ramenait en butée, tout en bas. Elle garde maintenant la place
+  // de la barre de repos réduite, que le repos soit lancé ou non (le grand repos est une fenêtre par dessus).
+  const bottomSpace = insets.bottom + (modeListe ? 116 : restOn ? (draft.form ? 110 : 420) : barreOn ? 130 : 30);
   const hCurrent = current ? hist.map.get(normName(current.name)) : undefined;
   const repTous = current ? reperesDe(indexRep, current.name) : null;
   // 3 novembre 2026 : exercice en plaques, record et derniere fois en plaques (jamais les kilos d'un autre jour)
@@ -1982,7 +2030,8 @@ export default function SeanceMuscu() {
         ) : modeListe ? (
           // 7 décembre 2026 : la séance en une liste, comme Hevy. Chaque exercice : sa vignette et son nom (un toucher
           // ouvre la fiche et la vidéo), ses séries en tableau, la coche. Rien d'autre à apprendre.
-          <View style={{ gap: 14 }}>
+          // Un toucher ailleurs que sur un bouton rend la rangée − / + à la série en cours.
+          <Pressable accessible={false} disabled={!serieChoisie} onPress={() => setSerieChoisie(null)} onLayout={(ev) => { listeY.current = ev.nativeEvent.layout.y; }} style={{ gap: 14 }}>
             {etapeEchauffement ? (() => {
               const exM = draft.exercises.find((e) => e.sets.some((x) => x.type === 'warmup')) ?? null;
               return (
@@ -2009,7 +2058,7 @@ export default function SeanceMuscu() {
               const actifE = e.sets.findIndex((x) => !x.done && x.type !== 'warmup');
               const titre = sansTiret(traduire(nomFr(sansPrise(e.name).base)));
               return (
-                <View key={e.id} style={[carteBlanche(c.surface, c.divider), { padding: enCoursE ? 14 : 12, gap: 10, borderRadius: 24 }, enCoursE ? { borderWidth: 2.5, borderColor: c.accent, shadowColor: c.accent, shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 } : fini ? { opacity: 0.72 } : null]}>
+                <View key={e.id} onLayout={(ev) => { cartesListe.current[e.id] = { y: ev.nativeEvent.layout.y, h: ev.nativeEvent.layout.height }; }} style={[carteBlanche(c.surface, c.divider), { padding: enCoursE ? 14 : 12, gap: 10, borderRadius: 24 }, enCoursE ? { borderWidth: 2.5, borderColor: c.accent, shadowColor: c.accent, shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 } : fini ? { opacity: 0.72 } : null]}>
                   {enCoursE ? (
                     <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, backgroundColor: c.accent }}>
                       <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: '#FFFFFF' }} />
@@ -2071,11 +2120,19 @@ export default function SeanceMuscu() {
                       activeIndex={actifE}
                       unite={unite}
                       pas={pasDeCharge(unite)}
-                      onModifier={(id, patch) => setValue(e.id, id, patch)}
+                      onModifier={(id, patch) => modifierSerie(e.id, id, patch)}
+                      choisie={serieChoisie?.exId === e.id ? serieChoisie.setId : null}
+                      onChoisir={(id) => setSerieChoisie(id ? { exId: e.id, setId: id } : null)}
                       onAjouter={() => addSet(e)}
                       onCocher={(i) => {
+                        setSerieChoisie(null);
                         update((d) => allerAExercice(d, e.id));
                         validate(e, i);
+                        // l'exercice est fini : la page se pose doucement en haut du suivant (sinon elle ne bouge pas)
+                        if (e.sets.every((x, j) => j === i || x.type === 'warmup' || x.done)) {
+                          const suivant = draft.exercises.find((x) => x.id !== e.id && !(!x.cardio && x.sets.some((y) => y.type !== 'warmup') && x.sets.every((y) => y.type === 'warmup' || y.done)));
+                          if (suivant) allerEnHautDe(suivant.id);
+                        }
                         // 7 décembre 2026 (Houari : « il valide sans faire exprès ») : une validation se rattrape d'un toucher
                         const idSerie = e.sets[i]?.id;
                         if (idSerie) montrerToast(traduire('Série validée'), 'ok', { libelle: traduire('Annuler'), faire: () => { setValue(e.id, idSerie, { done: false, record: false }); update((d) => ({ ...d, restEndsAt: null })); } });
@@ -2091,7 +2148,7 @@ export default function SeanceMuscu() {
               <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Ajouter un exercice')}</Ink>
             </Pressable>
             <BoutonPrincipal label={traduire('Terminer la séance')} onPress={() => setFinishOpen(true)} />
-          </View>
+          </Pressable>
         ) : vueFocus ? (
           (() => {
             // 6 décembre 2026 (Houari : « voir la vidéo et en même temps noter le poids ») : l'écran focus tient sur un
@@ -2272,7 +2329,7 @@ export default function SeanceMuscu() {
                   activeIndex={activeIndex}
                   unite={unite}
                   pas={pasDeCharge(unite)}
-                  onModifier={(id, patch) => setValue(current.id, id, patch)}
+                  onModifier={(id, patch) => modifierSerie(current.id, id, patch)}
                   onAjouter={() => addSet(current)}
                   onCocher={(i) => validate(current, i)}
                   // 7 décembre 2026 (Houari : « j'ai validé sans faire exprès, je ne peux pas revenir en arrière ») :
