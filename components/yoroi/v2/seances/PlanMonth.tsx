@@ -27,6 +27,7 @@ import { saisieDirecte } from '@/lib/v2/nav/direct';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
+import { lettresSemaine, usePremierJour } from '@/lib/v2/semaine/premierJour';
 
 type Props = {
   trainings: Training[];
@@ -55,7 +56,9 @@ export function PlanMonth({ trainings, competitions, plan, restDays, stampedTrai
   const compDays = useMemo(() => new Set(competitions.map((cp) => (cp.date ?? '').slice(0, 10))), [competitions]);
   const y = cursor.getFullYear();
   const mo = cursor.getMonth();
-  const cells = monthCells(y, mo);
+  // 7 décembre 2026 : la semaine commence au jour choisi dans Réglages (lib/v2/semaine/premierJour.ts)
+  const premier = usePremierJour();
+  const cells = monthCells(y, mo, premier);
 
   const monthTrainings = trainings.filter((t) => {
     const d = dateOf(t.date);
@@ -130,7 +133,7 @@ export function PlanMonth({ trainings, competitions, plan, restDays, stampedTrai
 
       <View style={{ borderRadius: 24, backgroundColor: P.carte, borderWidth: 1, borderColor: c.divider, padding: 10 }}>
         <View style={{ flexDirection: 'row' }}>
-          {PLAN_DAYS_SHORT.map((d, i) => (
+          {lettresSemaine(PLAN_DAYS_SHORT, premier).map((d, i) => (
             <View key={i} style={{ flex: 1, alignItems: 'center', paddingVertical: 6 }}>
               <Ink size={12} weight="bold" color={c.textMuted}>{d}</Ink>
             </View>

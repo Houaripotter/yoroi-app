@@ -6,6 +6,7 @@ import { devNow } from '@/lib/v2/creator/devClock';
 import { versUnitePoids, type UnitePoids } from '@/lib/v2/unitePoids';
 import { traduire, DECIMAL } from '@/lib/i18n/tr';
 import { estCardioEnregistre } from '@/lib/v2/seances/cardioJour';
+import { debutSemaineIso, premierJour, type PremierJour } from '@/lib/v2/semaine/premierJour';
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
@@ -125,11 +126,13 @@ export function formatTonnage(kg: number, unite: UnitePoids = 'kg'): string {
 // ============================================================
 // Periode « semaine » : SOURCE UNIQUE (vague 32)
 // Partout dans l'app, « cette semaine » = la semaine calendaire, du lundi a aujourd'hui (jamais les 7 derniers jours).
+// 7 décembre 2026 (Hevy) : du dimanche si tu l'as choisi dans Réglages (lib/v2/semaine/premierJour.ts).
+// mondayOf reste le lundi : il sert de clé à des données gardées (semaines réussies, programmes).
 // ============================================================
 
-/** Seances de la semaine en cours, du lundi a aujourd'hui */
-export function trainingsThisWeek(trainings: Training[], today: string = todayLocalIso()): Training[] {
-  const monday = mondayOf(today);
+/** Seances de la semaine en cours, de ton premier jour de la semaine (lundi par defaut) a aujourd'hui */
+export function trainingsThisWeek(trainings: Training[], today: string = todayLocalIso(), premier: PremierJour = premierJour()): Training[] {
+  const monday = debutSemaineIso(today, premier);
   return trainings.filter((t) => {
     const d = (t?.date || '').slice(0, 10);
     return d >= monday && d <= today;

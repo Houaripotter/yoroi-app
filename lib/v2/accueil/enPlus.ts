@@ -15,6 +15,7 @@ import { computeRecords, formatRecordValue, recordShortTitle } from '@/lib/v2/se
 import type { UnitePoids } from '@/lib/v2/unitePoids';
 import { dedupeTrainings } from '@/lib/v2/seances/dedupe';
 import { traduire, LOCALE, DECIMAL, LANG } from '@/lib/i18n/tr';
+import { debutSemaineIso, premierJour, type PremierJour } from '@/lib/v2/semaine/premierJour';
 
 type Point = { date: string; value: number };
 
@@ -328,9 +329,12 @@ export function septNuits(nuits: { date: string; duration: number }[] | null | u
   return out;
 }
 
-/** Tes seances de chaque jour de la semaine en cours (lundi a dimanche) */
-export function joursDeLaSemaine<T extends { date: string }>(trainings: T[], aujourdhui: string): { iso: string; seances: T[]; aujourdhui: boolean; futur: boolean }[] {
-  const l = lundi(aujourdhui);
+/**
+ * Tes seances de chaque jour de la semaine en cours (lundi a dimanche ; 7 décembre 2026 : du dimanche au samedi si
+ * tu l'as choisi, lib/v2/semaine/premierJour.ts)
+ */
+export function joursDeLaSemaine<T extends { date: string }>(trainings: T[], aujourdhui: string, premier: PremierJour = premierJour()): { iso: string; seances: T[]; aujourdhui: boolean; futur: boolean }[] {
+  const l = debutSemaineIso(aujourdhui, premier);
   const out: { iso: string; seances: T[]; aujourdhui: boolean; futur: boolean }[] = [];
   for (let i = 0; i < 7; i++) {
     const d = new Date(l + 'T12:00:00');

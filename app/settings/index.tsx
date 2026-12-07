@@ -71,6 +71,7 @@ import { FeuilleLangue, langueEnCours } from '@/components/yoroi/v2/langue/Choix
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
 import { LargeurPage } from '@/components/yoroi/v2/PageLarge';
 import { chargerEcartes } from '@/lib/v2/seances/exercicesEcartes';
+import { enregistrerPremierJour, usePremierJour } from '@/lib/v2/semaine/premierJour';
 
 
 const MODES: { key: string; label: string; court: string; sub: string }[] = [
@@ -220,6 +221,7 @@ export default function Reglages() {
 
   const go = (href: string) => router.push(href as any);
   const niveauSuivi = useNiveauSuivi();
+  const premierJourSemaine = usePremierJour();
   // 30 octobre 2026 : en grand ecran (Mac, iPad en grande fenetre), la page centree, sans barre laterale ici
   const page = usePageLarge(false);
   const rankIndex = armure?.rank.index ?? 0;
@@ -292,6 +294,8 @@ export default function Reglages() {
         <Card>
           <ValueRow first tint={TUILE.bleu} icon="globe" sticker="langue" label={traduire('Langue')} value={langueEnCours()} onPress={() => setLangueOpen(true)} />
           <ValueRow tint={TUILE.or} icon="bell" sticker="gong" label={traduire("Sons de l’app")} sub={traduire("Badges, rangs, records et chronos")} value={sonsOn ? traduire('Activés') : traduire('Coupés')} valueColor={sonsOn ? c.successText : undefined} onPress={() => { const n = !sonsOn; setSonsOn(n); ecrireSonsActifs(n).catch(() => {}); }} />
+          {/* 7 décembre 2026 (Hevy) : lundi ou dimanche, pour les calendriers et « ta semaine » (lib/v2/semaine/premierJour.ts) */}
+          <ValueRow tint={TUILE.bleu} icon="calendar" sticker="calendrier" label={traduire('Premier jour de la semaine')} sub={traduire('Calendriers et ta semaine')} value={premierJourSemaine === 'dimanche' ? traduire('Dimanche') : traduire('Lundi')} onPress={() => { void enregistrerPremierJour(premierJourSemaine === 'dimanche' ? 'lundi' : 'dimanche'); }} />
           <ValueRow tint={TUILE.or} icon="bell" sticker="telephone" label={traduire('Vibrations')} sub={traduire('Le petit retour dans la main à chaque appui')} value={vibrationsOn ? traduire('Activées') : traduire('Coupées')} valueColor={vibrationsOn ? c.successText : undefined} onPress={() => { const n = !vibrationsOn; setVibrationsOn(n); changerVibrations(n).catch(() => {}); }} />
         </Card>
 

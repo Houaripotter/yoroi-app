@@ -22,6 +22,7 @@ import { useScreenshotMode } from '@/lib/ScreenshotModeContext';
 import { LOGO_FIRST_JJA } from '@/lib/v2/demo/logoFirstJJA';
 import { useModeDemo } from '@/lib/v2/demo/useModeDemo';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { casesAvantLe1er, lettresSemaine, premierJour, usePremierJour, type PremierJour } from '@/lib/v2/semaine/premierJour';
 
 const SMALL_WORDS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'et', 'club', 'team', 'the']);
 
@@ -167,10 +168,9 @@ export function DayMarks({ list, size = 18, ring, sticker }: { list: Training[];
   );
 }
 
-/** Cases du mois (lundi en premier), null pour les cases vides */
-export function monthCells(y: number, mo: number): (string | null)[] {
-  const first = new Date(y, mo, 1, 12);
-  const lead = (first.getDay() + 6) % 7;
+/** Cases du mois (lundi en premier, ou dimanche si tu l'as choisi : lib/v2/semaine/premierJour.ts), null pour les cases vides */
+export function monthCells(y: number, mo: number, premier: PremierJour = premierJour()): (string | null)[] {
+  const lead = casesAvantLe1er(y, mo, premier);
   const nDays = new Date(y, mo + 1, 0).getDate();
   const cells: (string | null)[] = [];
   for (let i = 0; i < lead; i++) cells.push(null);
@@ -199,7 +199,8 @@ export function MonthCard({ trainings, competitions, onOpen }: { trainings: Trai
   const y = now.getFullYear();
   const mo = now.getMonth();
   const today = isoOf(now);
-  const cells = useMemo(() => monthCells(y, mo), [y, mo]);
+  const premier = usePremierJour();
+  const cells = useMemo(() => monthCells(y, mo, premier), [y, mo, premier]);
   const byDay = useMemo(() => groupByDay(trainings), [trainings]);
   const compDays = useMemo(() => new Set(competitions.map((cp) => (cp.date ?? '').slice(0, 10))), [competitions]);
   const inMonth = trainings.filter((t) => {
@@ -231,7 +232,7 @@ export function MonthCard({ trainings, competitions, onOpen }: { trainings: Trai
         </View>
       </View>
       <View style={{ flexDirection: 'row', marginTop: 10 }}>
-        {PLAN_DAYS_SHORT.map((d, i) => (
+        {lettresSemaine(PLAN_DAYS_SHORT, premier).map((d, i) => (
           <View key={i} style={{ flex: 1, alignItems: 'center', paddingBottom: 4 }}>
             <Ink size={11} weight="bold" color={c.textMuted}>{d}</Ink>
           </View>

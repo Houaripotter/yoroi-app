@@ -32,6 +32,7 @@ import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
 import { sansMarquage } from '@/lib/v2/texte/segmentsColores';
 import { getHabitudePesee, PESEE_HABITUDE_CHANGEE } from '@/lib/v2/pesee/rappelHabitude';
+import { debutSemaineIso, lettresSemaine, usePremierJour } from '@/lib/v2/semaine/premierJour';
 
 const CLE_COACH_LU = 'yoroi.taJournee.coachLu';
 const VERT = '#1C6B45';
@@ -86,6 +87,7 @@ export function TaJournee({ series, trainings }: { series: DayWeight[]; training
   const unite = useUnitePoids();
   const programme = useProgrammeAccueil();
   const jour = localISO();
+  const premier = usePremierJour();
   const [coachLu, setCoachLu] = useState(false);
   // 7 décembre 2026 (Houari : « j'ai dit une seule pesée le vendredi, elle est affichée tous les jours ») :
   // les jours de pesée choisis à l'onboarding (ou dans les rappels), comme Date.getDay(). null : pas encore lus.
@@ -181,10 +183,9 @@ export function TaJournee({ series, trainings }: { series: DayWeight[]; training
   }
 
   // 6 décembre 2026 (Houari : « ta semaine, un truc léger ») : 7 petits ronds, plein les jours avec une séance
+  // 7 décembre 2026 : à partir du premier jour choisi dans Réglages, lundi ou dimanche (lib/v2/semaine/premierJour.ts)
   const semaine = (() => {
-    const auj = new Date(`${jour}T12:00:00`);
-    const lundi = new Date(auj);
-    lundi.setDate(auj.getDate() - ((auj.getDay() + 6) % 7));
+    const lundi = new Date(`${debutSemaineIso(jour, premier)}T12:00:00`);
     const faits = new Set(trainings.map((t) => (t.date ?? '').slice(0, 10)));
     return Array.from({ length: 7 }, (_, i) => {
       const x = new Date(lundi);
@@ -193,7 +194,7 @@ export function TaJournee({ series, trainings }: { series: DayWeight[]; training
       return { iso, fait: faits.has(iso), auj: iso === jour, futur: iso > jour };
     });
   })();
-  const LETTRES = [traduire('L'), traduire('M'), traduire('M'), traduire('J'), traduire('V'), traduire('S'), traduire('D')];
+  const LETTRES = lettresSemaine([traduire('L'), traduire('M'), traduire('M'), traduire('J'), traduire('V'), traduire('S'), traduire('D')], premier);
 
   const aCocher = lignes.filter((l) => l.fait !== null);
   const faites = aCocher.filter((l) => l.fait).length;

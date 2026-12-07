@@ -84,6 +84,7 @@ import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
 import { sansMarquage } from '@/lib/v2/texte/segmentsColores';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
+import { lettresSemaine, usePremierJour } from '@/lib/v2/semaine/premierJour';
 
 type IconName = React.ComponentProps<typeof Icon>['name'];
 
@@ -479,9 +480,12 @@ export function TuileSemaine({ trainings, goal }: { trainings: Training[]; goal:
   const router = useRouter();
   const t = teinte('seances');
   const jour = localISO();
-  const n = trainingsThisWeek(trainings, jour).length;
+  // 7 décembre 2026 : la semaine commence au jour choisi dans Réglages, lundi ou dimanche (lib/v2/semaine/premierJour.ts)
+  const premier = usePremierJour();
+  const n = trainingsThisWeek(trainings, jour, premier).length;
   // 17 octobre soir : les 7 jours de la semaine, la pastille du sport fait sur chaque jour de seance
-  const jours = useMemo(() => joursDeLaSemaine(trainings, jour), [trainings, jour]);
+  const jours = useMemo(() => joursDeLaSemaine(trainings, jour, premier), [trainings, jour, premier]);
+  const lettres = lettresSemaine(JOURS_LETTRE, premier);
   const reached = goal > 0 && n >= goal;
   const ligne = goal <= 0 ? traduire('Choisis ton objectif') : n > goal ? traduire("objectif de {0} dépassé", goal) : reached ? traduire('objectif tenu') : n === 0 ? traduire('ta première t’attend') : traduire("encore {0} pour l’objectif", goal - n);
   return (
@@ -489,7 +493,7 @@ export function TuileSemaine({ trainings, goal }: { trainings: Training[]; goal:
       domaine="seances"
       demi
       onPress={() => router.push((goal <= 0 ? '/settings?objectif=1' : '/seances') as any)}
-      a11y={goal <= 0 ? traduirePluriel(n, n > 1, "Ta semaine : {0} séance depuis lundi. Choisir un objectif", "Ta semaine : {0} séances depuis lundi. Choisir un objectif", n) : traduirePluriel(n, n > 1, "Ta semaine : {0} séance sur {1}, {2}. Voir tes séances", "Ta semaine : {0} séances sur {1}, {2}. Voir tes séances", n, goal, ligne)}
+      a11y={goal <= 0 ? traduirePluriel(n, n > 1, "Ta semaine : {0} séance cette semaine. Choisir un objectif", "Ta semaine : {0} séances cette semaine. Choisir un objectif", n) : traduirePluriel(n, n > 1, "Ta semaine : {0} séance sur {1}, {2}. Voir tes séances", "Ta semaine : {0} séances sur {1}, {2}. Voir tes séances", n, goal, ligne)}
     >
       <Entete domaine="seances" icone="check" titre={traduire("Ta semaine")} />
       <Bas>
@@ -510,7 +514,7 @@ export function TuileSemaine({ trainings, goal }: { trainings: Training[]; goal:
                 <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 1.5, borderColor: j.aujourdhui ? t.texte : P.line, borderStyle: j.futur ? 'dashed' : 'solid' }} />
               )}
               <Ink size={9.5} weight={j.aujourdhui ? 'black' : 'bold'} color={j.aujourdhui ? t.texte : P.muted}>
-                {JOURS_LETTRE[i]}
+                {lettres[i]}
               </Ink>
             </View>
           ))}
@@ -1007,7 +1011,8 @@ export function TuileMois({ trainings, plannedDays, competitionDate }: { trainin
   const today = localISO();
   const y = now.getFullYear();
   const mo = now.getMonth();
-  const cases = useMemo(() => monthCells(y, mo), [y, mo]);
+  const premier = usePremierJour();
+  const cases = useMemo(() => monthCells(y, mo, premier), [y, mo, premier]);
   const parJour = useMemo(() => groupByDay(trainings), [trainings]);
   // largeur d'une colonne : ecran moins les marges (22 x 2) et l'interieur de la tuile (14 x 2 et les bords)
   const col = Math.max(34, (Math.min(width, 520) - 44 - 30) / 7);
@@ -1051,7 +1056,7 @@ export function TuileMois({ trainings, plannedDays, competitionDate }: { trainin
         </View>
         <View accessible={false} importantForAccessibility="no-hide-descendants">
           <View style={{ flexDirection: 'row' }}>
-            {JOURS_LETTRE.map((d, i) => (
+            {lettresSemaine(JOURS_LETTRE, premier).map((d, i) => (
               <View key={i} style={{ flex: 1, alignItems: 'center', paddingBottom: 2 }}>
                 <Ink size={11} weight="bold" color={P.muted}>
                   {d}

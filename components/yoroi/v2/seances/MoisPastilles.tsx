@@ -26,6 +26,7 @@ import { Icon } from './Icon';
 import { tap } from './ui';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { lettresSemaine, usePremierJour } from '@/lib/v2/semaine/premierJour';
 
 export type FamillePastille = 'sol' | 'muscu' | 'cardio' | 'frappe' | 'autre';
 const ORDRE: FamillePastille[] = ['sol', 'muscu', 'cardio', 'frappe', 'autre'];
@@ -158,13 +159,15 @@ export function MoisPastilles({ trainings, competitions, onOpen }: { trainings: 
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const m = useMois(trainings);
-  const cells = useMemo(() => monthCells(m.y, m.mo), [m.y, m.mo]);
+  // 7 décembre 2026 : la semaine commence au jour choisi dans Réglages (lib/v2/semaine/premierJour.ts)
+  const premier = usePremierJour();
+  const cells = useMemo(() => monthCells(m.y, m.mo, premier), [m.y, m.mo, premier]);
   const compDays = useMemo(() => new Set(competitions.map((cp) => (cp.date ?? '').slice(0, 10))), [competitions]);
   return (
     <View style={{ gap: 10 }}>
       <Pressable onPress={() => { tap(); onOpen(); }} accessibilityRole="button" accessibilityLabel={traduire('Ton mois, {0}. Ouvrir le calendrier', m.resume)}>
         <View style={{ flexDirection: 'row' }}>
-          {PLAN_DAYS_SHORT.map((d, i) => (
+          {lettresSemaine(PLAN_DAYS_SHORT, premier).map((d, i) => (
             <View key={i} style={{ flex: 1, alignItems: 'center', paddingBottom: 4 }}>
               <Ink size={11} weight="extraBold" color={c.textMuted}>{d}</Ink>
             </View>
