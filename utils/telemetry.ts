@@ -176,6 +176,8 @@ export interface Evenements {
   programme_seance_lancee: { type: TypeProgramme };
   seance_demarree: { famille: Famille; type: TypeSeance };
   seance_abandonnee: { famille: Famille; etat: EtatSeance };
+  /** 7 décembre 2026 : un exercice créé parce qu'il manquait. Les catégories seulement, jamais le nom tapé. */
+  exercice_cree: { muscle: string; equipement: string; type: string; photo: 'oui' | 'non'; secondaires: string };
   recompense_recuperee: { type: TypeRecompense };
   personnage_choisi: { type: TypePersonnage };
   visite_etape: { etape: EtapeVisite; section: PartieVisite };

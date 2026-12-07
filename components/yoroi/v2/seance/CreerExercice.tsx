@@ -26,6 +26,7 @@ import type { EquipementPerso, TypePerso } from '@/lib/v2/seances/machinesPerso'
 import { garderPhotoExo } from '@/lib/v2/seances/photoExoPerso';
 import { selectionAsync } from '@/lib/v2/vibrations';
 import { logger } from '@/lib/security/logger';
+import { track } from '@/utils/telemetry';
 
 /** Sticker d'un groupe de la bibliothèque */
 export const STICKER_MUSCLE: Record<string, NomSticker> = {
@@ -132,6 +133,8 @@ export function CreerExercice({ visible, onClose, nomDepart, muscleDepart, libel
         type: type ?? typeParDefaut(equipement),
         photo: fichier ?? undefined,
       });
+      // mesure : les catégories seulement, jamais le nom tapé (la politique de confidentialité le promet)
+      try { track('exercice_cree', { muscle, equipement: equipement ?? 'aucun_choisi', type: type ?? typeParDefaut(equipement), photo: fichier ? 'oui' : 'non', secondaires: String(secondaires.length) }); } catch { /* rien */ }
       onCree(n, muscle);
     } catch (e) {
       logger.warn('Exercice perso non gardé', e);
