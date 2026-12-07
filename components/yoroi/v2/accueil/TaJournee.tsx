@@ -29,6 +29,9 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import type { DayWeight } from '@/lib/v2/weightStats';
 import type { Training } from '@/lib/database';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
+import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
+import { sansMarquage } from '@/lib/v2/texte/segmentsColores';
+import { getHabitudePesee } from '@/lib/v2/pesee/rappelHabitude';
 
 const CLE_COACH_LU = 'yoroi.taJournee.coachLu';
 const VERT = '#1C6B45';
@@ -45,7 +48,7 @@ function LigneJour({ l }: { l: Ligne }) {
       onPress={l.onPress}
       accessibilityRole="button"
       accessibilityState={l.fait !== null ? { checked: l.fait } : undefined}
-      accessibilityLabel={`${l.titre}, ${l.sous}${l.fait ? `, ${traduire('fait')}` : ''}`}
+      accessibilityLabel={`${l.titre}, ${sansMarquage(l.sous)}${l.fait ? `, ${traduire('fait')}` : ''}`}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 20, backgroundColor: c.surface, paddingVertical: 12, paddingHorizontal: 14, opacity: pressed ? 0.85 : l.fait ? 0.62 : 1 })}
     >
       {l.fait !== null ? (
@@ -56,7 +59,8 @@ function LigneJour({ l }: { l: Ligne }) {
       <Image source={illus.img(l.sticker)} style={{ width: 36, height: 36 }} resizeMode="contain" accessibilityIgnoresInvertColors />
       <View style={{ flex: 1, minWidth: 0 }}>
         <Ink size={15} weight="black" numberOfLines={1} style={l.fait ? { textDecorationLine: 'line-through' } : undefined}>{l.titre}</Ink>
-        <Ink size={12.5} weight="bold" color={c.textSecondary} numberOfLines={2}>{l.sous}</Ink>
+        {/* 7 décembre 2026 : le conseil du coach a des **mots** marqués : ils sont mis en valeur, jamais affichés avec les étoiles */}
+        <TexteColore texte={l.sous} taille={12.5} couleur={c.textSecondary} couleurForte={c.ink} graisse="bold" graisseForte="black" lignes={2} />
         {/* 6 décembre 2026 (Houari : « des petites vidéos ») : les 3 premiers exercices de la séance, animés */}
         {l.vignettes && l.vignettes.length && !l.fait ? (
           <View style={{ flexDirection: 'row', gap: 6, marginTop: 6 }}>
@@ -83,9 +87,13 @@ export function TaJournee({ series, trainings }: { series: DayWeight[]; training
   const programme = useProgrammeAccueil();
   const jour = localISO();
   const [coachLu, setCoachLu] = useState(false);
+  // 7 décembre 2026 (Houari : « j'ai dit une seule pesée le vendredi, elle est affichée tous les jours ») :
+  // les jours de pesée choisis à l'onboarding (ou dans les rappels), comme Date.getDay(). null : pas encore lus.
+  const [joursPesee, setJoursPesee] = useState<number[] | null>(null);
 
   useEffect(() => {
     AsyncStorage.getItem(CLE_COACH_LU).then((v) => setCoachLu(v === jour), () => {});
+    getHabitudePesee().then((h) => setJoursPesee(h.jours ?? []), () => setJoursPesee([]));
   }, [jour]);
 
   const peseeJour = useMemo(() => series.find((p) => p.date === jour) ?? null, [series, jour]);
@@ -103,7 +111,9 @@ export function TaJournee({ series, trainings }: { series: DayWeight[]; training
   }, [exos, trainings, unite]);
 
   const lignes: Ligne[] = [];
-  lignes.push({
+  // aucun jour choisi : tous les jours, comme avant ; une pesée déjà faite aujourd'hui reste toujours affichée (cochée)
+  const jourDePesee = joursPesee === null ? false : joursPesee.length === 0 || joursPesee.includes(new Date(`${jour}T12:00:00`).getDay());
+  if (jourDePesee || peseeJour) lignes.push({
     cle: 'pesee',
     sticker: 'balance',
     titre: traduire('Te peser'),
