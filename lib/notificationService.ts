@@ -86,6 +86,11 @@ export interface NotificationSettings {
     enabled: boolean;
     weeklyTime: string; // HH:mm - rappel chaque dimanche
     monthlyTime: string; // HH:mm - rappel chaque 1er du mois
+    /**
+     * 7 décembre 2026 (d'après Hevy) : « Rapport mensuel », la notification du 1er du mois, coupable à part.
+     * Absent (réglages d'avant) : suit l'interrupteur de la carte à partager, comme avant (rapportMensuelActif).
+     */
+    monthly?: boolean;
   };
   briefing: {
     enabled: boolean;
@@ -215,6 +220,10 @@ const WEEKLY_CARD_MESSAGES = [
   { title: traduire('Le bilan de ta semaine'), body: traduire('Un coup d’œil sur tes sept derniers jours ?') },
   { title: traduire('Semaine bouclée'), body: traduire('Ta carte de la semaine est prête, à garder ou à partager.') },
 ];
+
+// 7 décembre 2026 : l'interrupteur « Rapport mensuel » (lib/v2/notifications/rapportMensuel.ts)
+import { rapportMensuelActif } from '@/lib/v2/notifications/rapportMensuel';
+export { rapportMensuelActif };
 
 const MONTHLY_CARD_MESSAGES = [
   { title: traduire('Ton mois en une carte'), body: traduire('Ta carte du mois est prête dans YOROI.') },
@@ -477,7 +486,7 @@ class NotificationService {
     if (this.settings.sleep.enabled) {
       await this.scheduleSleepNotifications();
     }
-    if (this.settings.socialCards?.enabled) {
+    if (this.settings.socialCards?.enabled || rapportMensuelActif(this.settings.socialCards)) {
       await this.scheduleSocialCardsNotifications();
     }
     if (this.settings.briefing?.enabled) {
@@ -756,23 +765,29 @@ class NotificationService {
     const { weeklyTime, monthlyTime } = this.settings.socialCards || { weeklyTime: '10:00', monthlyTime: '10:00' };
 
     // Notification hebdomadaire (chaque vendredi)
-    const [weeklyHours, weeklyMinutes] = weeklyTime.split(':').map(Number);
-    const weeklyMessage = WEEKLY_CARD_MESSAGES[Math.floor(Math.random() * WEEKLY_CARD_MESSAGES.length)];
+    // 7 décembre 2026 : seulement avec la carte à partager ; le rapport mensuel a son propre interrupteur
+    if (this.settings.socialCards?.enabled) {
+      const [weeklyHours, weeklyMinutes] = weeklyTime.split(':').map(Number);
+      const weeklyMessage = WEEKLY_CARD_MESSAGES[Math.floor(Math.random() * WEEKLY_CARD_MESSAGES.length)];
 
-    await Notifications.scheduleNotificationAsync({
-      content: {
-        title: weeklyMessage.title,
-        body: weeklyMessage.body,
-        data: { type: 'social_card_weekly', screen: 'social-share/weekly-recap-v2', autoShare: true },
-        sound: true,
-      },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
-        weekday: 6, // Vendredi = 6 dans Expo (1=dim, 2=lun, ..., 6=ven)
-        hour: weeklyHours,
-        minute: weeklyMinutes,
-      },
-    });
+      await Notifications.scheduleNotificationAsync({
+        content: {
+          title: weeklyMessage.title,
+          body: weeklyMessage.body,
+          data: { type: 'social_card_weekly', screen: 'social-share/weekly-recap-v2', autoShare: true },
+          sound: true,
+        },
+        trigger: {
+          type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
+          weekday: 6, // Vendredi = 6 dans Expo (1=dim, 2=lun, ..., 6=ven)
+          hour: weeklyHours,
+          minute: weeklyMinutes,
+        },
+      });
+    }
+
+    // 7 décembre 2026 : « Rapport mensuel » coupé dans Notifications, pas de notification du 1er du mois
+    if (!rapportMensuelActif(this.settings.socialCards)) return;
 
     // Notification mensuelle (chaque 1er du mois)
     // On programme pour les 12 prochains mois
@@ -791,7 +806,8 @@ class NotificationService {
         content: {
           title: monthlyMessage.title,
           body: monthlyMessage.body,
-          data: { type: 'social_card_monthly', screen: 'social-share/monthly-recap-v2', autoShare: true },
+          // 7 décembre 2026 : le toucher ouvre ton bilan du mois (app/bilan-periode.tsx?type=mois, lib/v2/notifications/toucher.ts)
+          data: { type: 'social_card_monthly', screen: 'bilan-periode' },
           sound: true,
         },
         trigger: {
@@ -1181,7 +1197,7 @@ class NotificationService {
 
   async sendMonthlyCardReminder(): Promise<void> {
     const message = MONTHLY_CARD_MESSAGES[Math.floor(Math.random() * MONTHLY_CARD_MESSAGES.length)];
-    await this.sendInstantNotification(message.title, message.body, { type: 'social_card_monthly', screen: 'social-share/monthly-recap-v2', autoShare: true }, true);
+    await this.sendInstantNotification(message.title, message.body, { type: 'social_card_monthly', screen: 'bilan-periode' }, true);
   }
 
   async sendBriefing(): Promise<void> {

@@ -32,6 +32,8 @@ export const ROUTE_SEANCES = '/(tabs)/seances';
 const ROUTES_PAR_TYPE: Record<string, string> = {
   // 25 octobre 2026 : « Ton bilan des sept derniers jours » ouvre enfin ce bilan (app/bilan-periode.tsx)
   weekly_recap: '/bilan-periode',
+  // 7 décembre 2026 : « Rapport mensuel » du 1er du mois, ton bilan du mois (même les notifications déjà programmées)
+  social_card_monthly: '/bilan-periode?type=mois',
   streak_at_risk: '/seance',
   smart_reminder: '/seance',
   pesee_habitude: '/pesee',

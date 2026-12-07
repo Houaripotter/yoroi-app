@@ -29,7 +29,7 @@ import {
   sayTime,
   sayWhen,
 } from '@/components/yoroi/v2/notifications/parts';
-import { notificationService, requestNotificationPermissions } from '@/lib/notificationService';
+import { notificationService, rapportMensuelActif, requestNotificationPermissions } from '@/lib/notificationService';
 import type { NotificationSettings } from '@/lib/notificationService';
 import { rappelDeuxFoisActif } from '@/lib/v2/frequence/deuxFois';
 import { getCitationNotifSettings, getDailyQuote, setCitationNotifSettings } from '@/lib/citations';
@@ -143,7 +143,8 @@ export default function TesNotifications() {
   const patch = useCallback(
     async <K extends keyof NotificationSettings>(parent: K, value: Partial<NotificationSettings[K]>) => {
       if (!settings) return;
-      const turningOn = (value as { enabled?: boolean }).enabled === true;
+      // 7 décembre 2026 : allumer le rapport mensuel demande aussi l'autorisation des notifications
+      const turningOn = (value as { enabled?: boolean }).enabled === true || (value as { monthly?: boolean }).monthly === true;
       if (turningOn && !(await askPermission())) return;
       const next = JSON.parse(JSON.stringify(settings)) as NotificationSettings;
       (next as any)[parent] = { ...((next as any)[parent] ?? {}), ...value };
@@ -262,6 +263,7 @@ export default function TesNotifications() {
           case 'hydration': await notificationService.sendHydrationReminder(); break;
           case 'streak': await notificationService.sendStreakWarning(5); break;
           case 'social_weekly': await notificationService.sendWeeklyCardReminder(); break;
+          case 'social_monthly': await notificationService.sendMonthlyCardReminder(); break;
           case 'briefing': await notificationService.sendBriefing(); break;
           case 'smart': await notificationService.sendSmartReminderTest(); break;
         }
@@ -321,10 +323,12 @@ export default function TesNotifications() {
   const hydHours = hydrationHours(hyd.startTime, hyd.endTime, hyd.interval);
   const smart = settings.smartReminders ?? { enabled: false, missedTrainingAlert: false, restDaySuggestion: false, frequencyAlert: false, checkTime: '19:00' };
   const social = settings.socialCards ?? { enabled: false, weeklyTime: '19:00', monthlyTime: '10:00' };
+  // 7 décembre 2026 (Hevy) : le rapport mensuel du 1er du mois, avec son propre interrupteur (notificationService.ts)
+  const mensuel = rapportMensuelActif(settings.socialCards);
 
   const states = [
     settings.weighing.enabled, habOn, settings.training.enabled, rappelDeuxFoisActif(settings), recap, settings.streak.enabled, risk, briefing.enabled,
-    settings.sleep.enabled, hyd.enabled, tips.enabled, cit.enabled, smart.enabled, social.enabled,
+    settings.sleep.enabled, hyd.enabled, tips.enabled, cit.enabled, smart.enabled, social.enabled, mensuel,
   ];
   const active = states.filter(Boolean).length;
   let idx = 0;
@@ -649,14 +653,28 @@ export default function TesNotifications() {
         index={idx++}
         icon="share"
         title={traduire("Carte à partager")}
-        pitch={traduire("Ta carte de la semaine, celle du mois le 1er")}
-        summary={traduire("Le vendredi à {0}, et le 1er du mois", sayTime(social.weeklyTime))}
+        pitch={traduire("Ta carte de la semaine, à garder ou à partager")}
+        summary={traduire("Le vendredi à {0}", sayTime(social.weeklyTime))}
         on={social.enabled}
         onToggle={(v) => patch('socialCards', { enabled: v })}
         preview={{ title: traduire("Ta semaine en image{0}!", NB), body: traduire('Ta carte hebdo est prête. Partage tes progrès.'), when: `ven. ${sayTime(social.weeklyTime)}` }}
         test={{ label: traduire('M’envoyer un essai'), run: () => sendTest('social_weekly') }}
       >
         <TimeField label={traduire("Heure du vendredi")} value={social.weeklyTime} onChange={(v) => patch('socialCards', { weeklyTime: v })} />
+      </NotifCard>
+
+      <NotifCard
+        index={idx++}
+        icon="calendar"
+        title={traduire("Rapport mensuel")}
+        pitch={traduire("Le bilan de ton mois, le 1er de chaque mois")}
+        summary={traduire("Le 1er du mois à {0}", sayTime(social.monthlyTime ?? '10:00'))}
+        on={mensuel}
+        onToggle={(v) => patch('socialCards', { monthly: v })}
+        preview={{ title: traduire('Le bilan de ton mois'), body: traduire('Un mois de plus sur ton chemin. Viens le voir.'), when: traduire('le 1er à {0}', sayTime(social.monthlyTime ?? '10:00')) }}
+        test={{ label: traduire('M’envoyer un essai'), run: () => sendTest('social_monthly') }}
+      >
+        <TimeField label={traduire("Heure du 1er du mois")} value={social.monthlyTime ?? '10:00'} onChange={(v) => patch('socialCards', { monthlyTime: v })} />
       </NotifCard>
 
       <SectionTitle title={traduire("Pendant la séance")} sub={traduire("Arrivent même téléphone verrouillé")} />
