@@ -8,7 +8,7 @@
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
-import { FlatList, Image, Modal, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
+import { DeviceEventEmitter, FlatList, Image, Modal, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -30,6 +30,9 @@ import { chargerEcartes, ecarterExercice, ecartesEnBas, remettreExercice } from 
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { sansPrise } from '@/lib/v2/seance/prise';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
+import { CreerExercice } from './CreerExercice';
+import { chargerMachinesPerso, EXOS_PERSO_CHANGES, machinesEnMemoire } from '@/lib/v2/seances/machinesPerso';
+import type { MachinePerso } from '@/lib/v2/seances/machinesPerso';
 import { FILTRES_MATERIEL, seFaitAvec, type MaterielFiltre } from '@/lib/v2/seance/materielBiblio';
 
 // en toutes lettres pour que chaque libellé soit traduit
@@ -93,8 +96,25 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
   // 26 octobre 2026 : « Creer mon exercice » visible tout de suite, pas seulement apres une recherche vide
   const champ = useRef<TextInput>(null);
   const [creation, setCreation] = useState(false);
+  // 7 décembre 2026 : « Créer » ouvre la fiche complète (photo, matériel, muscles, type), comme sur Hevy
+  const [creer, setCreer] = useState(false);
 
-  const all = useMemo<Item[]>(() => construireCatalogue(strengthLibrary(), history, normName), [history]);
+  // 7 décembre 2026 : tes exercices créés sont dans la liste dès leur création, même jamais faits
+  const [perso, setPerso] = useState<MachinePerso[]>(machinesEnMemoire());
+  useEffect(() => {
+    chargerMachinesPerso().then(setPerso, () => {});
+    const sub = DeviceEventEmitter.addListener(EXOS_PERSO_CHANGES, () => setPerso([...machinesEnMemoire()]));
+    return () => sub.remove();
+  }, []);
+  const all = useMemo<Item[]>(() => {
+    const cat: Item[] = construireCatalogue(strengthLibrary(), history, normName);
+    const cles = new Set(cat.map((i) => i.key));
+    for (const m of perso) {
+      const key = normName(m.nom);
+      if (!cles.has(key)) { cles.add(key); cat.push({ key, name: m.nom, muscle: m.muscle, count: 0 }); }
+    }
+    return cat;
+  }, [history, perso]);
 
   // nom enregistre pour un exercice de la bibliotheque : celui de ton historique s'il existe, sinon le francais
   const nommer = useMemo(() => {
@@ -203,13 +223,13 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
   }
 
   useEffect(() => {
-    if (machines || !choixMachine) return;
+    if (machines || creer || !choixMachine) return;
     const t = setTimeout(() => {
       setChoixMachine(null);
       pick(choixMachine.name, choixMachine.muscle);
     }, ATTENTE_FERMETURE_MS);
     return () => clearTimeout(t);
-  }, [machines, choixMachine]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [machines, creer, choixMachine]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const exact = query.trim() && all.some((i) => normName(i.name) === normName(query) || (!!i.autre && normName(i.autre) === normName(query)));
 
@@ -223,7 +243,7 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
     const q = query.trim();
     if (!q) return;
     noter(q);
-    pick(q);
+    setCreer(true);
   };
 
   const chip = (id: string | null, label: string) => {
@@ -289,7 +309,11 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: c.background, paddingTop: 18 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 22 }}>
-          <Ink size={26} weight="black" tight>{titre ?? traduire("Ajouter un exercice")}</Ink>
+          <Ink size={26} weight="black" tight style={{ flex: 1 }}>{titre ?? traduire("Ajouter un exercice")}</Ink>
+          <Pressable onPress={() => setCreer(true)} accessibilityRole="button" accessibilityLabel={traduire('Créer un exercice')} style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 14, marginRight: 8, borderRadius: 14, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: fondAjouter(pressed) })}>
+            <Icon name="plus" size={16} color={c.accentText} strokeWidth={2.8} />
+            <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Créer')}</Ink>
+          </Pressable>
           <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={traduire("Fermer")} style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: c.fillSubtle, alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="close" size={18} strokeWidth={2.6} />
           </Pressable>
@@ -375,11 +399,11 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
           }
           ListHeaderComponent={
             query.trim() ? null : (
-              <Pressable onPress={() => { setCreation(true); champ.current?.focus(); }} accessibilityRole="button" accessibilityLabel={traduire('Créer mon exercice')} style={({ pressed }) => ({ minHeight: 54, borderRadius: 18, paddingHorizontal: 16, marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: fondAjouter(pressed) })}>
+              <Pressable onPress={() => { setCreation(true); setCreer(true); }} accessibilityRole="button" accessibilityLabel={traduire('Créer mon exercice')} style={({ pressed }) => ({ minHeight: 54, borderRadius: 18, paddingHorizontal: 16, marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: fondAjouter(pressed) })}>
                 <PlusPastille />
                 <View style={{ flex: 1 }}>
                   <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Créer mon exercice')}</Ink>
-                  <Ink size={12} color={c.textSecondary}>{creation ? traduire('Tape son nom en haut, puis touche Ajouter') : traduire('Il n’est pas dans la liste ? Ajoute le tien')}</Ink>
+                  <Ink size={12} color={c.textSecondary}>{traduire('Pas dans la liste ? Crée le tien, avec une photo de la machine')}</Ink>
                 </View>
               </Pressable>
             )
@@ -408,6 +432,13 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
               </View>
             );
           }}
+        />
+        <CreerExercice
+          visible={creer}
+          onClose={() => setCreer(false)}
+          nomDepart={query.trim()}
+          muscleDepart={group && groups.includes(group) ? group : muscleDepart ?? null}
+          onCree={(nom, muscle) => { setChoixMachine({ name: nom, muscle }); setCreer(false); }}
         />
         <MachineFinder visible={machines} onClose={() => setMachines(false)} onPick={(name, muscle) => { setChoixMachine({ name, muscle }); setMachines(false); }} nommer={nommer} />
       </View>

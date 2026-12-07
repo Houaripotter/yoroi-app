@@ -9,7 +9,7 @@ import { ICONES_SENS, miroirSiRTL } from '@/lib/v2/rtl';
 
 export type IconName =
   | 'close' | 'check' | 'plus' | 'minus' | 'trash' | 'up' | 'down' | 'clock' | 'pencil' | 'pause' | 'play'
-  | 'search' | 'more' | 'chevron' | 'back' | 'swap' | 'flame' | 'heart' | 'route' | 'calendar' | 'bolt';
+  | 'search' | 'more' | 'chevron' | 'back' | 'swap' | 'flame' | 'heart' | 'route' | 'calendar' | 'bolt' | 'camera';
 
 /** 30 octobre 2026 : le sticker de l'icone quand il y en a un (reglage Stickers), voir ui/StickerIcone */
 export function Icon({ name, size = 22, color = '#1D2029', strokeWidth = 2.2, sticker }: { name: IconName; size?: number; color?: string; strokeWidth?: number; sticker?: NomSticker | false }) {
@@ -36,6 +36,7 @@ export function Icon({ name, size = 22, color = '#1D2029', strokeWidth = 2.2, st
     case 'heart': body = <Path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" {...p} />; break;
     case 'route': body = <><Circle cx={6} cy={18} r={2.4} {...p} /><Circle cx={18} cy={6} r={2.4} {...p} /><Path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6" {...p} /></>; break;
     case 'calendar': body = <><Rect x={4} y={5.5} width={16} height={15} rx={3} {...p} /><Path d="M4 10h16M9 3.5v4M15 3.5v4" {...p} /></>; break;
+    case 'camera': body = <><Path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z" {...p} /><Circle cx={12} cy={12.5} r={3.6} {...p} /></>; break;
     case 'bolt': body = <Path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" {...p} />; break;
   }
   return (

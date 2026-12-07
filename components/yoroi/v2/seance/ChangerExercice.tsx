@@ -19,6 +19,8 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { fontStyle } from '@/components/yoroi/fonts';
 import { Icon } from './Icon';
+import { CreerExercice, STICKER_MUSCLE } from './CreerExercice';
+import { photoDeExoPerso } from '@/lib/v2/seances/photoExoPerso';
 import { ExoDemo } from './ExoDemo';
 import { OMBRE_CARTE, ton } from './pastel';
 import type { TonSeance } from './pastel';
@@ -34,18 +36,13 @@ import type { ExerciseHistory } from '@/lib/v2/seance/history';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
 import { sansPrise } from '@/lib/v2/seance/prise';
 import { chargerEcartes } from '@/lib/v2/seances/exercicesEcartes';
-import { ajouterMachinePerso, chargerMachinesPerso, LONGUEUR_NOM_MACHINE, machinesEnMemoire, nomMachinePropre } from '@/lib/v2/seances/machinesPerso';
+import { chargerMachinesPerso, machinesEnMemoire, nomMachinePropre } from '@/lib/v2/seances/machinesPerso';
 import type { MachinePerso } from '@/lib/v2/seances/machinesPerso';
 import { chercherPourChanger, equivalents, groupesMuscu, musclePour, ORDRE_FAMILLES, TITRE_FAMILLE } from '@/lib/v2/seances/changerExo';
 import type { Equivalent, FamilleChange } from '@/lib/v2/seances/changerExo';
 
 export type PorteeChangement = 'jour' | 'toujours';
 
-/** Sticker d'un groupe de la bibliotheque */
-const STICKER_MUSCLE: Record<string, NomSticker> = {
-  ABDOS: 'abdos', PECTORAUX: 'pecs', FESSIERS: 'fessiers', BICEPS: 'bras', TRICEPS: 'bras', 'AVANT-BRAS': 'grip',
-  DOS: 'zones_corps', 'ÉPAULES': 'muscle', JAMBES: 'force', ISCHIOS: 'force', MOLLETS: 'chaussure', COU: 'cou',
-};
 const STICKER_FAMILLE: Record<FamilleChange, NomSticker> = { machine: 'reglage_machine', libre: 'barre', corps: 'muscle' };
 const TON_FAMILLE: Record<FamilleChange, TonSeance> = { machine: 'ciel', libre: 'peche', corps: 'menthe' };
 
@@ -130,13 +127,6 @@ export function ChangerExercice({ visible, onClose, mode, nom, muscle, deja, his
   };
 
   const ouvrirAjout = () => setAjout({ nom: nomMachinePropre(query), muscle: muscleDepart });
-  const validerAjout = async () => {
-    if (!ajout || !ajout.muscle || !nomMachinePropre(ajout.nom)) return;
-    const n = nomMachinePropre(ajout.nom);
-    const l = await ajouterMachinePerso(n, ajout.muscle).catch(() => null);
-    if (l) setPerso(l);
-    choisir(n, ajout.muscle);
-  };
 
   const titre = mode === 'enchainer' ? traduire('Enchaîner un exercice') : traduire('Changer l’exercice');
   const nomDepart = sansTiret(traduire(nomFr(base)));
@@ -150,6 +140,9 @@ export function ChangerExercice({ visible, onClose, mode, nom, muscle, deja, his
     // 1er décembre 2026 : la vidéo d'abord, pour voir l'exercice sans l'ouvrir
     if (!e.perso && videoExoDe(e.nom) != null) return <VignetteExo nom={e.nom} taille={taille} arrondi={16} />;
     if (!e.perso && aUneVideo(e.nom)) return <ExoDemo nom={e.nom} taille={taille} arrondi={16} />;
+    // 7 décembre 2026 : ton exercice créé avec une photo
+    const photo = e.perso ? photoDeExoPerso(e.nom) : null;
+    if (photo) return <Image source={{ uri: photo }} style={{ width: taille, height: taille, borderRadius: 16 }} resizeMode="cover" accessibilityIgnoresInvertColors />;
     const t = ton(TON_FAMILLE[e.famille]);
     // la famille se voit a l'image (machine, haltere, poids du corps), le muscle est dans l'etiquette
     const sticker = STICKER_FAMILLE[e.famille];
@@ -160,56 +153,20 @@ export function ChangerExercice({ visible, onClose, mode, nom, muscle, deja, his
     );
   };
 
-  // ------------------------------------------------ ajouter ma machine
+  // ------------------------------------------------ ajouter ma machine (7 décembre 2026 : la fiche complète, avec photo)
   if (ajout) {
-    const groupes = [...MUSCLE_ORDER.filter((g) => groupesMuscu().includes(g)), ...groupesMuscu().filter((g) => !MUSCLE_ORDER.includes(g))];
-    const pret = !!ajout.muscle && !!nomMachinePropre(ajout.nom);
     return (
-      <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setAjout(null)}>
-        <View style={{ flex: 1, backgroundColor: c.background, paddingTop: 18 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 22 }}>
-            <Pressable onPress={() => setAjout(null)} accessibilityRole="button" accessibilityLabel={traduire('Retour')} style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: c.fillSubtle, alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name="back" size={18} strokeWidth={2.6} />
-            </Pressable>
-            <Ink size={24} weight="black" tight style={{ flex: 1 }}>{traduire('Ajouter ma machine')}</Ink>
-          </View>
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingBottom: insets.bottom + 30, gap: 18 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 24, backgroundColor: ton('ciel').fond }}>
-              {illus.stickers ? <Image source={illus.img('reglage_machine')} style={{ width: 64, height: 64 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
-              <Ink size={14} weight="bold" color={ton('ciel').encre} style={{ flex: 1, lineHeight: 20 }}>
-                {traduire('Elle n’est pas dans la liste ? Donne lui le nom de ta salle et le muscle qu’elle travaille. Elle sera gardée avec tes exercices, son historique et ses records.')}
-              </Ink>
-            </View>
-            <View style={{ gap: 8 }}>
-              <Ink size={14} weight="black" color={c.textSecondary}>{traduire('Son nom')}</Ink>
-              <TextInput
-                value={ajout.nom}
-                onChangeText={(t) => setAjout((a) => (a ? { ...a, nom: t.slice(0, LONGUEUR_NOM_MACHINE) } : a))}
-                placeholder={traduire('Par exemple : mollets debout à charger')}
-                placeholderTextColor={c.textMuted}
-                autoFocus={!ajout.nom}
-                accessibilityLabel={traduire('Nom de ta machine')}
-                style={[fontStyle('bold'), { height: 58, borderRadius: 18, paddingHorizontal: 16, fontSize: 17, color: c.ink, backgroundColor: c.surface, ...OMBRE_CARTE }]}
-              />
-            </View>
-            <View style={{ gap: 10 }}>
-              <Ink size={14} weight="black" color={c.textSecondary}>{traduire('Le muscle qu’elle travaille')}</Ink>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                {groupes.map((g) => {
-                  const on = ajout.muscle === g;
-                  return (
-                    <Pressable key={g} onPress={() => setAjout((a) => (a ? { ...a, muscle: g } : a))} accessibilityRole="button" accessibilityState={{ selected: on }} style={({ pressed }) => ({ flexBasis: '30%', flexGrow: 1, minHeight: 84, borderRadius: 18, alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 8, backgroundColor: on ? c.primary : pressed ? c.fillSubtle : c.surface, borderWidth: 2, borderColor: on ? c.accentText : 'transparent', ...OMBRE_CARTE })}>
-                      {illus.stickers ? <Image source={illus.img(STICKER_MUSCLE[g] ?? 'musculation')} style={{ width: 40, height: 40 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
-                      <Ink size={13} weight="extraBold" color={on ? c.onPrimary : c.ink}>{traduire(niceGroup(g))}</Ink>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            </View>
-            <BoutonPrincipal onPress={() => void validerAjout()} disabled={!pret} label={mode === 'enchainer' ? traduire('Ajouter et enchaîner') : traduire('Ajouter et la prendre')} rayon={20} tailleTexte={16} />
-          </ScrollView>
-        </View>
-      </Modal>
+      <CreerExercice
+        visible={visible}
+        onClose={() => setAjout(null)}
+        nomDepart={ajout.nom}
+        muscleDepart={ajout.muscle}
+        libelleValider={mode === 'enchainer' ? traduire('Créer et enchaîner') : traduire('Créer et le prendre')}
+        onCree={(n, m) => {
+          chargerMachinesPerso().then(setPerso, () => {});
+          choisir(n, m);
+        }}
+      />
     );
   }
 

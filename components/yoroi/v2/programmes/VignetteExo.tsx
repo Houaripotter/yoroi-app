@@ -17,6 +17,7 @@ import { DEMOS_CHANGEES, sourceDemosChoisie } from '@/lib/v2/programmes/demosTes
 import { useCreatorMode } from '@/lib/v2/creator/CreatorModeContext';
 import { visuelExo } from '@/lib/v2/programmes/visuelExo';
 import { traduire } from '@/lib/i18n/tr';
+import { usePhotoExoPerso } from '@/lib/v2/seances/photoExoPerso';
 
 /**
  * Les GIF Gym visual autorisés ici ? Le mode créateur est lu avec useCreatorMode, le même drapeau que le Studio
@@ -53,7 +54,15 @@ export function VignetteExo({ nom, muscle, cardio = false, taille = 56, arrondi,
   // 1er décembre 2026 : la vidéo Gym visual passe avant tout le reste, même dans les petites vignettes
   // les listes montrent une image fixe de la vidéo (fluide), la vidéo tourne dans la fiche
   const image = React.useMemo(() => { const id = idVideoExo(nom); return id ? vignetteVideo(id) : null; }, [nom]);
-  if (image) {
+  // 7 décembre 2026 : un exercice que tu as créé avec une photo montre ta photo
+  const photo = usePhotoExoPerso(nom);
+  if (photo) {
+    dessin = (
+      <View style={{ width: taille, height: taille, borderRadius: r, backgroundColor: FOND_DEMO, overflow: 'hidden' }}>
+        <Image source={{ uri: photo }} style={{ width: taille, height: taille }} resizeMode="cover" accessibilityIgnoresInvertColors />
+      </View>
+    );
+  } else if (image) {
     dessin = (
       <View style={{ width: taille, height: taille, borderRadius: r, backgroundColor: '#FFFFFF', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
         <Image source={image} style={{ width: taille, height: taille }} resizeMode="contain" accessibilityIgnoresInvertColors />

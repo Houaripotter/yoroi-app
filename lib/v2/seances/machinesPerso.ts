@@ -6,6 +6,7 @@
  * (le nom sert de cle, comme pour tout exercice). Partagee avec tes appareils appaires (lib/v2/synchro/cles.ts).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DeviceEventEmitter } from 'react-native';
 import { signalerASynchroniser } from '@/lib/v2/synchro/cles';
 
 export const CLE_MACHINES_PERSO = 'yoroi_machines_perso_v1';
@@ -19,7 +20,32 @@ export const MAX_MACHINES_PERSO = 500;
 /** 18 novembre 2026 : 80 caracteres (50 avant) : un nom venu d'une autre app n'est pas coupe */
 export const LONGUEUR_NOM_MACHINE = 80;
 
-export type MachinePerso = { nom: string; muscle: string; le: string };
+/**
+ * 7 décembre 2026 (retour d'un utilisateur, « sur Hevy je crée l'exercice qui manque, avec une photo ») : un exercice
+ * créé garde aussi son matériel, ses muscles secondaires, sa façon de se noter et sa photo (fichier du téléphone,
+ * lib/v2/seances/photoExoPerso.ts). Tous facultatifs : une machine d'avant reste valable telle quelle.
+ */
+export const EQUIPEMENTS_PERSO = ['aucun', 'elastique', 'barre', 'disque', 'haltere', 'kettlebell', 'machine', 'poulie', 'sangles', 'autre'] as const;
+export type EquipementPerso = (typeof EQUIPEMENTS_PERSO)[number];
+export const TYPES_PERSO = ['poids_reps', 'pdc_reps', 'leste', 'assiste', 'duree', 'duree_poids', 'distance_duree', 'poids_distance'] as const;
+export type TypePerso = (typeof TYPES_PERSO)[number];
+export type DetailsPerso = { equipement?: EquipementPerso; secondaires?: string[]; type?: TypePerso; photo?: string };
+
+export type MachinePerso = { nom: string; muscle: string; le: string } & DetailsPerso;
+
+/** Les détails lus d'un objet inconnu (sauvegarde, synchro) : seulement des valeurs connues */
+export function detailsPropres(m: Record<string, unknown>): DetailsPerso {
+  const d: DetailsPerso = {};
+  if (typeof m.equipement === 'string' && (EQUIPEMENTS_PERSO as readonly string[]).includes(m.equipement)) d.equipement = m.equipement as EquipementPerso;
+  if (typeof m.type === 'string' && (TYPES_PERSO as readonly string[]).includes(m.type)) d.type = m.type as TypePerso;
+  if (Array.isArray(m.secondaires)) {
+    const sec = m.secondaires.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map((x) => x.trim().slice(0, 30)).slice(0, 6);
+    if (sec.length) d.secondaires = [...new Set(sec)];
+  }
+  // un nom de fichier seul, jamais un chemin
+  if (typeof m.photo === 'string' && /^[a-z0-9_.-]{1,80}$/i.test(m.photo)) d.photo = m.photo;
+  return d;
+}
 
 const plier = (s: string) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
@@ -40,16 +66,18 @@ export function nettoyerMachines(x: unknown): MachinePerso[] {
     const muscle = typeof m.muscle === 'string' ? m.muscle.trim().slice(0, 30) : '';
     if (!nom || !muscle || vus.has(plier(nom))) continue;
     vus.add(plier(nom));
-    out.push({ nom, muscle, le: typeof m.le === 'string' ? m.le.slice(0, 10) : '' });
+    out.push({ nom, muscle, le: typeof m.le === 'string' ? m.le.slice(0, 10) : '', ...detailsPropres(m as Record<string, unknown>) });
   }
   return out.slice(-MAX_MACHINES_PERSO);
 }
 
 /** Ajoute la machine, ou change son muscle si elle existe deja (meme nom, sans accents ni majuscules) */
-export function avecMachine(liste: readonly MachinePerso[], nom: string, muscle: string, le: string): MachinePerso[] {
+export function avecMachine(liste: readonly MachinePerso[], nom: string, muscle: string, le: string, details: DetailsPerso = {}): MachinePerso[] {
   const n = nomMachinePropre(nom);
   if (!n || !muscle) return [...liste];
-  return nettoyerMachines([...liste.filter((m) => plier(m.nom) !== plier(n)), { nom: n, muscle, le }]);
+  // les secondaires ne reprennent pas le muscle principal
+  const d = { ...details, secondaires: details.secondaires?.filter((x) => x !== muscle) };
+  return nettoyerMachines([...liste.filter((m) => plier(m.nom) !== plier(n)), { nom: n, muscle, le, ...d }]);
 }
 
 export function sansMachine(liste: readonly MachinePerso[], nom: string): MachinePerso[] {
@@ -124,9 +152,12 @@ export async function chargerMachinesPerso(): Promise<MachinePerso[]> {
 export const machinesEnMemoire = (): MachinePerso[] => memoire;
 
 let file: Promise<unknown> = Promise.resolve();
-export function ajouterMachinePerso(nom: string, muscle: string, maintenant = new Date()): Promise<MachinePerso[]> {
+/** émis après chaque ajout : les listes d'exercices se mettent à jour sans relancer l'app */
+export const EXOS_PERSO_CHANGES = 'YOROI_EXOS_PERSO_CHANGED';
+
+export function ajouterMachinePerso(nom: string, muscle: string, maintenant = new Date(), details: DetailsPerso = {}): Promise<MachinePerso[]> {
   const suite = file.then(async () => {
-    const l = avecMachine(await chargerMachinesPerso(), nom, muscle, maintenant.toISOString().slice(0, 10));
+    const l = avecMachine(await chargerMachinesPerso(), nom, muscle, maintenant.toISOString().slice(0, 10), details);
     memoire = l;
     try {
       await AsyncStorage.setItem(CLE_MACHINES_PERSO, JSON.stringify(l));
@@ -134,6 +165,7 @@ export function ajouterMachinePerso(nom: string, muscle: string, maintenant = ne
     } catch {
       // rien a faire : la machine reste en memoire pour cette ouverture de l'app
     }
+    DeviceEventEmitter.emit(EXOS_PERSO_CHANGES);
     return l;
   });
   file = suite.catch(() => {});

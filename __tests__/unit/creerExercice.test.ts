@@ -1,0 +1,58 @@
+/**
+ * Créer un exercice (7 décembre 2026) : les détails gardés avec tes exercices (lib/v2/seances/machinesPerso.ts)
+ * et le nom de fichier de la photo (lib/v2/seances/photoExoPerso.ts).
+ */
+jest.mock('@react-native-async-storage/async-storage', () => {
+  let store: Record<string, string> = {};
+  return {
+    __esModule: true,
+    default: {
+      getItem: jest.fn(async (k: string) => store[k] ?? null),
+      setItem: jest.fn(async (k: string, v: string) => { store[k] = v; }),
+      removeItem: jest.fn(async (k: string) => { delete store[k]; }),
+      clear: jest.fn(async () => { store = {}; }),
+    },
+  };
+});
+jest.mock('expo-file-system', () => ({ Directory: jest.fn(), File: jest.fn(), Paths: { document: '/doc' } }));
+jest.mock('expo-image-manipulator', () => ({ manipulateAsync: jest.fn(), SaveFormat: { JPEG: 'jpeg' } }));
+
+import { DeviceEventEmitter } from 'react-native';
+import { ajouterMachinePerso, avecMachine, chargerMachinesPerso, detailsPropres, EXOS_PERSO_CHANGES, nettoyerMachines } from '@/lib/v2/seances/machinesPerso';
+import { nomPhotoExo } from '@/lib/v2/seances/photoExoPerso';
+
+describe('détails d’un exercice créé', () => {
+  it('garde seulement les valeurs connues', () => {
+    expect(detailsPropres({ equipement: 'poulie', type: 'leste', secondaires: ['BICEPS', ' DOS ', 3, ''], photo: 'tirage_1.jpg' })).toEqual({
+      equipement: 'poulie', type: 'leste', secondaires: ['BICEPS', 'DOS'], photo: 'tirage_1.jpg',
+    });
+    expect(detailsPropres({ equipement: 'fusee', type: 'vol', photo: '../../secret' })).toEqual({});
+  });
+
+  it('une machine d’avant, sans détails, reste valable', () => {
+    expect(nettoyerMachines([{ nom: 'Presse', muscle: 'JAMBES', le: '2026-11-01' }])).toEqual([{ nom: 'Presse', muscle: 'JAMBES', le: '2026-11-01' }]);
+  });
+
+  it('le muscle principal ne revient pas dans les secondaires', () => {
+    const l = avecMachine([], 'tirage poulie', 'DOS', '2026-12-07', { secondaires: ['DOS', 'BICEPS'], equipement: 'poulie' });
+    expect(l[0]).toMatchObject({ nom: 'Tirage poulie', muscle: 'DOS', secondaires: ['BICEPS'], equipement: 'poulie' });
+  });
+
+  it('enregistre, puis prévient les autres écrans', async () => {
+    const ecoute = jest.fn();
+    const sub = DeviceEventEmitter.addListener(EXOS_PERSO_CHANGES, ecoute);
+    await ajouterMachinePerso('Hack squat Panatta', 'JAMBES', new Date('2026-12-07T10:00:00Z'), { type: 'poids_reps', photo: 'hack_1.jpg' });
+    sub.remove();
+    expect(ecoute).toHaveBeenCalled();
+    const l = await chargerMachinesPerso();
+    expect(l.find((m) => m.nom === 'Hack squat Panatta')).toMatchObject({ type: 'poids_reps', photo: 'hack_1.jpg', le: '2026-12-07' });
+  });
+});
+
+describe('nom de la photo', () => {
+  it('lettres simples, accepté par le contrôle des détails', () => {
+    const n = nomPhotoExo('Développé épaules (machine) !', 1700000000000);
+    expect(n).toBe('developpe_epaules_machine_1700000000000.jpg');
+    expect(detailsPropres({ photo: n }).photo).toBe(n);
+  });
+});
