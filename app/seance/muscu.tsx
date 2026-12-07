@@ -2411,8 +2411,8 @@ export default function SeanceMuscu() {
                       </View>
                     </View>
                     {/* en saisie apres coup, le bouton reste dans la carte ; en direct, il est dans la barre fixe du bas,
-                        sauf pour une serie en plus de l'objectif : la barre invite alors a passer a la suite */}
-                    {draft.form || enPlus ? (
+                        7 décembre 2026 : une série en plus se valide aussi dans la barre du bas */}
+                    {draft.form ? (
                       <BoutonPrincipal
                         onPress={() => validate(current, i)}
                         disabled={s.reps <= 0}
@@ -2660,13 +2660,15 @@ export default function SeanceMuscu() {
           etape={
             !current
               ? { quoi: 'ajouter' }
-              : activeIndex >= 0 && !enPlus
+              // 7 décembre 2026 (Houari : « quand j'ajoute une série, je ne peux pas la valider ») : une série ajoutée
+              // après l'objectif se valide comme les autres ; « Passer » au-dessus mène à l'exercice suivant
+              : activeIndex >= 0
                 ? { quoi: 'valider', serie: activeIndex + 1, total: Math.max(objectif?.total ?? current.sets.length, activeIndex + 1), detail: setLabel(current.sets[activeIndex], unite), possible: current.sets[activeIndex].reps > 0 || (etatSerie(current.sets[activeIndex]) === 'vide' && current.sets.length > 1) }
                 : nextEx
                   ? { quoi: 'suivant', nom: sansTiret(traduire(nomFr(nextEx.name))) }
                   : { quoi: 'terminer' }
           }
-          aSuivre={activeIndex >= 0 && !enPlus && nextEx ? sansTiret(traduire(nomFr(nextEx.name))) : null}
+          aSuivre={activeIndex >= 0 && nextEx ? sansTiret(traduire(nomFr(nextEx.name))) : null}
           onValider={() => {
             if (!current || activeIndex < 0) return;
             // 30 octobre 2026 (H2) : une serie vide est ignoree (retiree), la suivante prend sa place
