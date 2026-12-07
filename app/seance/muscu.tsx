@@ -84,7 +84,9 @@ import { marquerFaite, maSeanceParId, seriesPrevues } from '@/lib/v2/seance/mesS
 import { terminerActiviteSeance, useActiviteSeance } from '@/lib/v2/widgets/activiteSeance';
 import type { EtatSeance } from '@/lib/v2/widgets/activiteSeance';
 import { appliquerActionsIle, ecouterActionsIle, planIle, prendreActionsHorsEcran, reposDe } from '@/lib/v2/seance/actionsIle';
-import { libelleDureeRepos, avecRetenu, chargerReposRetenus, objectifRepos, phraseReps, raisonRepos, repsConseillees, reposConseille, reposRetenuDe, retenirReposExo, titreRepos, REPOS_MAX, REPOS_MIN, type ObjectifRepos, type ReposRetenus } from '@/lib/v2/seances/reposConseille';
+import { libelleDureeRepos, avecRetenu, chargerReposRetenus, objectifRepos, phraseReps, raisonRepos, repsConseillees, reposAJour, reposConseille, reposRetenuDe, retenirReposExo, titreRepos, REPOS_MAX, REPOS_MIN, type ObjectifRepos, type ReposRetenus } from '@/lib/v2/seances/reposConseille';
+import { dureeFixe, useReposDefaut } from '@/lib/v2/seances/reposDefaut';
+import { ReposParDefaut, resumeReposDefaut } from '@/components/yoroi/v2/seance/reglages/ReposParDefaut';
 import { coachSeance } from '@/lib/v2/seance/coachSeance';
 import type { TextesIle } from '@/lib/v2/seance/actionsIle';
 import { LIBELLE_REGION, regionsDesBlessures, unirRegions } from '@/lib/v2/programmes/blessures';
@@ -734,18 +736,25 @@ export default function SeanceMuscu() {
     }, () => { if (vivant) setCtxRepos({ programme: null, onboarding: [], retenus: {} }); });
     return () => { vivant = false; };
   }, []);
+  // 7 décembre 2026 (Hevy) : ton repos par défaut, conseillé par YOROI ou durée fixe (lib/v2/seances/reposDefaut.ts).
+  // Changé en pleine séance (feuille ou Réglages), il s'applique aux exercices dont tu n'as pas réglé le repos.
+  const [reposDefautR] = useReposDefaut();
+  const reposFixe = reposDefautR === null ? null : dureeFixe(reposDefautR);
   useEffect(() => {
-    if (!draft || draft.form || !ctxRepos || !draft.exercises.some((e) => !e.repos && !e.cardio)) return;
+    if (!draft || draft.form || !ctxRepos || reposDefautR === null) return;
     const objectif: ObjectifRepos = objectifRepos({ programme: (draft.programme ? programmeParId(draft.programme.id)?.objectif : null) ?? ctxRepos.programme, onboarding: ctxRepos.onboarding });
+    // seance reprise d'avant le 17 novembre avec un repos regle a la main : il reste le tien
+    const calcule = (e: LiveExercise, d: MuscuDraft) => reposConseille({ nom: e.name, muscle: e.muscle, objectif, reposProgramme: e.cible?.reposSec, reposRetenu: reposRetenuDe(ctxRepos.retenus, e.name) ?? (d.reposManuel ? d.restSec : null), reposDefaut: reposFixe });
+    if (!draft.exercises.some((e) => !e.cardio && reposAJour(e.repos, calcule(e, draft)) !== e.repos)) return;
     update((d) => ({
       ...d,
-      exercises: d.exercises.map((e) => (e.repos || e.cardio ? e : {
-        ...e,
-        // seance reprise d'avant le 17 novembre avec un repos regle a la main : il reste le tien
-        repos: reposConseille({ nom: e.name, muscle: e.muscle, objectif, reposProgramme: e.cible?.reposSec, reposRetenu: reposRetenuDe(ctxRepos.retenus, e.name) ?? (d.reposManuel ? d.restSec : null) }),
-      })),
+      exercises: d.exercises.map((e) => {
+        if (e.cardio) return e;
+        const r = reposAJour(e.repos, calcule(e, d));
+        return r === e.repos ? e : { ...e, repos: r };
+      }),
     }));
-  }, [draft?.exercises, draft?.form, ctxRepos]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [draft?.exercises, draft?.form, ctxRepos, reposFixe, reposDefautR === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* (D) le cran de la machine de la derniere fois, lu une fois a l'ouverture (lib/v2/seances/reglagesMachine.ts) */
   const [cransAvant, setCransAvant] = useState<Reglages>({});
@@ -775,7 +784,7 @@ export default function SeanceMuscu() {
   }, []);
   const [reglagesSeanceOuverts, setReglagesSeanceOuverts] = useState(false);
   // 7 décembre 2026 : la feuille des réglages s'ouvre sur sa liste, « Sons » et « Ma barre et mes disques » s'y ouvrent dedans
-  const [pageReglages, setPageReglages] = useState<'liste' | 'sons' | 'barre'>('liste');
+  const [pageReglages, setPageReglages] = useState<'liste' | 'sons' | 'barre' | 'repos'>('liste');
   useEffect(() => {
     if (!reglagesSeanceOuverts) setPageReglages('liste');
   }, [reglagesSeanceOuverts]);
@@ -2375,11 +2384,11 @@ export default function SeanceMuscu() {
                   {/* 1er décembre 2026 : quand tu changes le repos, le conseil reste écrit, avec de quoi y revenir */}
                   {current.repos.raison === 'toi' && ctxRepos ? (() => {
                     const obj = objectifRepos({ programme: (draft.programme ? programmeParId(draft.programme.id)?.objectif : null) ?? ctxRepos.programme, onboarding: ctxRepos.onboarding });
-                    const conseil = reposConseille({ nom: current.name, muscle: current.muscle, objectif: obj, reposProgramme: current.cible?.reposSec });
+                    const conseil = reposConseille({ nom: current.name, muscle: current.muscle, objectif: obj, reposProgramme: current.cible?.reposSec, reposDefaut: reposFixe });
                     if (conseil.sec === reposAffiche) return null;
                     return (
                       <Pressable onPress={() => { updateExercise(current.id, (e) => ({ ...e, repos: conseil })); setCtxRepos((x) => (x ? { ...x, retenus: avecRetenu(x.retenus, current.name, conseil.sec) } : x)); void retenirReposExo(current.name, conseil.sec); }} accessibilityRole="button" hitSlop={6}>
-                        <Ink size={13} weight="extraBold" color={c.accentText}>{traduire('Conseillé : {0}, touche pour y revenir', libelleDureeRepos(conseil.sec))}</Ink>
+                        <Ink size={13} weight="extraBold" color={c.accentText}>{conseil.raison === 'defaut' ? traduire('Par défaut : {0}, touche pour y revenir', libelleDureeRepos(conseil.sec)) : traduire('Conseillé : {0}, touche pour y revenir', libelleDureeRepos(conseil.sec))}</Ink>
                       </Pressable>
                     );
                   })() : null}
@@ -3069,6 +3078,11 @@ export default function SeanceMuscu() {
             <RetourReglages titre={traduire('Sons')} onRetour={() => setPageReglages('liste')} />
             <ReglagesSons />
           </View>
+        ) : pageReglages === 'repos' ? (
+          <View style={{ gap: 12 }}>
+            <RetourReglages titre={traduire('Repos par défaut')} onRetour={() => setPageReglages('liste')} />
+            <ReposParDefaut />
+          </View>
         ) : pageReglages === 'barre' ? (
           <View style={{ gap: 12 }}>
             <RetourReglages titre={traduire('Ma barre et mes disques')} onRetour={() => setPageReglages('liste')} />
@@ -3099,6 +3113,15 @@ export default function SeanceMuscu() {
               <Icon name="plus" size={16} strokeWidth={2.8} />
             </Pressable>
           </View> : null}
+          {/* 7 décembre 2026 (Hevy) : repos par défaut, conseillé par YOROI ou durée fixe (lib/v2/seances/reposDefaut.ts) */}
+          {!draft.form && minuteurOn !== false ? (
+            <LigneReglage
+              titre={traduire('Repos par défaut')}
+              valeur={resumeReposDefaut(reposDefautR)}
+              onPress={() => setPageReglages('repos')}
+              icone={illus.stickers ? <Image source={illus.img('sablier')} style={{ width: 30, height: 30, marginVertical: -4 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : <Icon name="clock" size={20} color={c.textSecondary} />}
+            />
+          ) : null}
           {/* 7 décembre 2026 (Houari, d'après Hevy) : les sons de la séance et ta barre, dans la même feuille */}
           {!draft.form ? (
             <LigneReglage

@@ -58,7 +58,7 @@ function useCouleurs() {
   return useYoroiTheme().theme.colors;
 }
 
-function Titre({ texte, aide }: { texte: string; aide?: string }) {
+export function Titre({ texte, aide }: { texte: string; aide?: string }) {
   const c = useCouleurs();
   return (
     <View style={{ gap: 2, marginTop: 6 }}>
@@ -69,7 +69,7 @@ function Titre({ texte, aide }: { texte: string; aide?: string }) {
 }
 
 /** Puce à choisir, comme dans Créer un exercice */
-function Puce({ libelle, on, faire, role = 'radio' }: { libelle: string; on: boolean; faire: () => void; role?: 'radio' | 'checkbox' | 'button' }) {
+export function Puce({ libelle, on, faire, role = 'radio' }: { libelle: string; on: boolean; faire: () => void; role?: 'radio' | 'checkbox' | 'button' }) {
   const c = useCouleurs();
   return (
     <Pressable
@@ -84,7 +84,7 @@ function Puce({ libelle, on, faire, role = 'radio' }: { libelle: string; on: boo
   );
 }
 
-function Puces({ children }: { children: React.ReactNode }) {
+export function Puces({ children }: { children: React.ReactNode }) {
   return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{children}</View>;
 }
 

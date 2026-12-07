@@ -3,6 +3,7 @@
  * musculation au même endroit, en dehors d'une séance. Les mêmes que dans la feuille « Réglages de la séance »
  * (app/seance/muscu.tsx), avec le même stockage :
  *  - Minuteur de repos (lib/v2/seances/minuteurRepos.ts) et Sonnerie de fin de repos (SonnerieFinRepos) ;
+ *  - Repos par défaut, conseillé par YOROI ou durée fixe (lib/v2/seances/reposDefaut.ts) ;
  *  - Garder l'écran allumé (lib/v2/seance/ecranAllume.ts) ;
  *  - Coach vocal (lib/v2/coachVocal/reglages.ts) ;
  *  - Sons (lib/v2/sons/reglagesSeance.ts) et Ma barre et mes disques (lib/v2/seance/maBarre.ts).
@@ -17,6 +18,7 @@ import { StickerOuIcone } from '@/components/yoroi/v2/profil/Rubriques';
 import { Groupe } from '@/components/yoroi/v2/reglages/kit';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
 import { MaBarreDisques, ReglagesSons } from '@/components/yoroi/v2/seance/reglages/ReglagesSeanceSons';
+import { ReposParDefaut } from '@/components/yoroi/v2/seance/reglages/ReposParDefaut';
 import { detailNiveauCoach, libelleNiveauCoach } from '@/components/yoroi/v2/seance/CoachVocal';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 import { niveauSuivant, useNiveauCoach } from '@/lib/v2/coachVocal/reglages';
@@ -65,6 +67,7 @@ export default function ReglagesSeance() {
             icone="clock"
           />
           {minuteur ? <SonnerieFinRepos /> : null}
+          {minuteur ? <ReposParDefaut /> : null}
         </View>
       </Card>
 

@@ -44,7 +44,8 @@ import { nomBibliotheque } from '@/lib/v2/seance/rechercheExo';
 
 export type ObjectifRepos = 'force' | 'muscle' | 'endurance';
 export type TypeMouvement = 'lourd' | 'poly' | 'isolation';
-export type RaisonRepos = 'toi' | 'programme' | `${ObjectifRepos}_${TypeMouvement}`;
+/** 7 décembre 2026 : 'defaut', ta durée fixe de Réglages, Séances, Repos par défaut (lib/v2/seances/reposDefaut.ts) */
+export type RaisonRepos = 'toi' | 'programme' | 'defaut' | `${ObjectifRepos}_${TypeMouvement}`;
 export type ReposExo = { sec: number; raison: RaisonRepos };
 
 export const REPOS_CONSEILLE: Record<ObjectifRepos, Record<TypeMouvement, number>> = {
@@ -93,10 +94,14 @@ export function objectifRepos(o: { programme?: string | null; onboarding?: reado
   return 'muscle';
 }
 
-/** Repos de l'exercice : ton choix, puis le programme, puis le conseil */
-export function reposConseille(o: { nom: string; muscle?: string | null; objectif: ObjectifRepos; reposProgramme?: number | null; reposRetenu?: number | null }): ReposExo {
+/**
+ * Repos de l'exercice : ton choix, puis le programme, puis ton repos par défaut s'il est fixe (7 décembre 2026,
+ * Réglages, Séances, Repos par défaut), puis le conseil.
+ */
+export function reposConseille(o: { nom: string; muscle?: string | null; objectif: ObjectifRepos; reposProgramme?: number | null; reposRetenu?: number | null; reposDefaut?: number | null }): ReposExo {
   if (reposValide(o.reposRetenu)) return { sec: Math.round(o.reposRetenu), raison: 'toi' };
   if (reposValide(o.reposProgramme)) return { sec: Math.round(o.reposProgramme), raison: 'programme' };
+  if (reposValide(o.reposDefaut)) return { sec: Math.round(o.reposDefaut), raison: 'defaut' };
   const t = typeMouvement(o.nom, o.muscle);
   return { sec: REPOS_CONSEILLE[o.objectif][t], raison: `${o.objectif}_${t}` };
 }
@@ -112,7 +117,7 @@ export function libelleDureeRepos(sec: number): string {
 
 /** « Repos conseillé 1 min 30 », ou « Ton repos 2 min » quand c'est ton choix */
 export function titreRepos(r: ReposExo): string {
-  return `${r.raison === 'toi' ? traduire('Ton repos') : traduire('Repos conseillé')} ${libelleDureeRepos(r.sec)}`;
+  return `${r.raison === 'toi' || r.raison === 'defaut' ? traduire('Ton repos') : traduire('Repos conseillé')} ${libelleDureeRepos(r.sec)}`;
 }
 
 /** La phrase courte du pourquoi */
@@ -120,6 +125,7 @@ export function raisonRepos(r: RaisonRepos): string {
   switch (r) {
     case 'toi': return traduire('Ton choix, gardé pour cet exercice');
     case 'programme': return traduire('Prévu par ton programme');
+    case 'defaut': return traduire('Ton repos par défaut, choisi dans Réglages');
     case 'force_lourd': return traduire('Gros mouvement lourd, force');
     case 'force_poly': return traduire('Polyarticulaire, force');
     case 'force_isolation': return traduire('Isolation, force');
@@ -152,6 +158,17 @@ export function lireRetenus(raw: string | null): ReposRetenus {
   } catch {
     return {};
   }
+}
+
+/**
+ * 7 décembre 2026 : le repos d'un exercice remis à jour quand ton repos par défaut change en cours de séance. Ton
+ * choix à la main et le repos du programme ne bougent pas ; la même durée garde le même objet (rien à redessiner).
+ */
+export function reposAJour(actuel: ReposExo | undefined, calcule: ReposExo): ReposExo {
+  if (!actuel) return calcule;
+  if (actuel.raison === 'toi' || actuel.raison === 'programme') return actuel;
+  // même durée : rien ne change, même si la raison écrite diffère (un conseil que tu viens de reprendre, par exemple)
+  return actuel.sec === calcule.sec ? actuel : calcule;
 }
 
 export function reposRetenuDe(retenus: ReposRetenus | null | undefined, nom: string): number | null {
