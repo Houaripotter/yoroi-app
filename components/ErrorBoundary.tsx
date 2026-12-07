@@ -55,6 +55,11 @@ function ErrorScreen({ error, onRetry, onHome }: { error: Error | null; onRetry:
             <Ink size={13} weight="bold" color={c.danger}>{error.toString()}</Ink>
             {error.stack ? <Ink size={11} color={c.textMuted}>{error.stack}</Ink> : null}
           </ScrollView>
+        ) : error?.message ? (
+          // 7 décembre 2026 : une ligne discrète, pour qu'une capture d'écran suffise à trouver la cause
+          <Ink size={11} color={c.textMuted} style={{ textAlign: 'center' }} numberOfLines={3} selectable>
+            {error.message.slice(0, 200)}
+          </Ink>
         ) : null}
 
         <View style={{ gap: 10, marginTop: 10 }}>
@@ -104,6 +109,11 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     logger.error('[ErrorBoundary] erreur attrapée', error, errorInfo?.componentStack);
+    // 7 décembre 2026 : l'erreur part aussi dans Sentry, pour retrouver l'écran et la ligne fautive
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      (require('@sentry/react-native') as { captureException: (e: unknown) => void }).captureException(error);
+    } catch { /* Sentry absent : sans gravité */ }
   }
 
   resetError = () => {
