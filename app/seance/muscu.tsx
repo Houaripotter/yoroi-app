@@ -96,6 +96,7 @@ import { EXPLICATION_PRISE, PRISES, avecPrise, sansPrise } from '@/lib/v2/seance
 import type { Prise } from '@/lib/v2/seance/prise';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { BoutonMorph } from '@/components/yoroi/v2/ui/BoutonMorph';
 import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoroi/v2/seance/SeriePrevue';
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
@@ -3081,14 +3082,14 @@ export default function SeanceMuscu() {
         {/* 7 décembre 2026 (Houari : « fais mieux les boutons pour terminer ou abandonner ») : deux vrais boutons.
             Continuer referme la fenêtre ; Abandonner est un bouton rouge bien visible (il demande encore confirmation) */}
         <View style={{ flexDirection: 'row', gap: 10 }}>
-          <Pressable onPress={() => setFinishOpen(false)} accessibilityRole="button" style={({ pressed }) => ({ flex: 1, minHeight: 54, borderRadius: 18, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1.5, borderColor: c.divider })}>
+          <BoutonMorph onPress={() => setFinishOpen(false)} couleur={c.accent} cadre={{ flex: 1 }} accessibilityRole="button" accessibilityLabel={traduire('Continuer')} style={({ pressed }) => ({ flex: 1, minHeight: 54, borderRadius: 18, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1.5, borderColor: c.divider })}>
             <Icon name="play" size={18} color={c.ink} />
             <Ink size={15} weight="extraBold" color={c.ink}>{traduire('Continuer')}</Ink>
-          </Pressable>
-          <Pressable onPress={abandon} accessibilityRole="button" style={({ pressed }) => ({ flex: 1, minHeight: 54, borderRadius: 18, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? (theme.isDark ? '#4A1F22' : '#F9D6D6') : theme.isDark ? '#3A1A1D' : '#FDECEC', borderWidth: 1.5, borderColor: theme.isDark ? '#7A2E33' : '#F4B4B4' })}>
+          </BoutonMorph>
+          <BoutonMorph onPress={abandon} couleur={theme.isDark ? '#E5484D' : '#D92D20'} cadre={{ flex: 1 }} accessibilityRole="button" accessibilityLabel={draft.form ? traduire('Quitter') : traduire('Abandonner')} style={({ pressed }) => ({ flex: 1, minHeight: 54, borderRadius: 18, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? (theme.isDark ? '#4A1F22' : '#F9D6D6') : theme.isDark ? '#3A1A1D' : '#FDECEC', borderWidth: 1.5, borderColor: theme.isDark ? '#7A2E33' : '#F4B4B4' })}>
             <Icon name="trash" size={18} color={theme.isDark ? '#FF9B9B' : '#B42318'} />
             <Ink size={15} weight="extraBold" color={theme.isDark ? '#FF9B9B' : '#B42318'} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{draft.form ? traduire('Quitter') : traduire('Abandonner')}</Ink>
-          </Pressable>
+          </BoutonMorph>
         </View>
       </Sheet>
     </View>

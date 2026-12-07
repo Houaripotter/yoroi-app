@@ -34,7 +34,8 @@ import {
   type FenetreRequest,
 } from './api';
 import { traduire } from '@/lib/i18n/tr';
-import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { BoutonPrincipal, MorphRond, VERT_REUSSI } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { DUREE_MORPH_MS } from '@/components/yoroi/v2/ui/BoutonMorph';
 
 const VEIL = 'rgba(29,32,41,0.38)';
 const IN_MS = 160;
@@ -179,12 +180,38 @@ function Fenetre({ req }: { req: FenetreRequest }) {
     }
   };
 
+  // 7 décembre 2026 (Houari : « Abandonner, Continuer... comme le bouton valider, ça fait premium ») : le bouton
+  // touché se resserre en rond avec la coche, puis la fenêtre se ferme et l'action part
+  const [choisi, setChoisi] = useState<number | null>(null);
+  const minuteurChoix = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (minuteurChoix.current) clearTimeout(minuteurChoix.current); }, []);
+  const choisir = (b: AppAlertButton, i: number) => {
+    if (closing.current || choisi !== null) return;
+    setChoisi(i);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    minuteurChoix.current = setTimeout(() => finish(b), DUREE_MORPH_MS);
+  };
+  const couleurRond = (tone: Tone) => (tone === 'danger' ? c.danger : tone === 'main' ? VERT_REUSSI : c.accent);
+  const tailles = useRef<Record<number, { l: number; h: number }>>({});
+
   const renderButton = ({ b, tone }: { b: AppAlertButton; tone: Tone }, i: number) =>
+    choisi === i && tone !== 'main' ? (
+      <MorphRond
+        key={`${i}-${b.text ?? 'OK'}-rond`}
+        style={[!stacked && styles.buttonRow, { minHeight: tailles.current[i]?.h ?? 50 }]}
+        largeur={tailles.current[i]?.l ?? 200}
+        hauteur={tailles.current[i]?.h ?? 50}
+        rayon={16}
+        libelle={b.text ?? 'OK'}
+        couleur={couleurRond(tone)}
+      />
+    ) :
     // 28 octobre 2026 : le bouton principal de la fenetre prend le bouton partage (degrade bleu nuit, texte blanc)
     tone === 'main' ? (
       <BoutonPrincipal
         key={`${i}-${b.text ?? 'OK'}`}
-        onPress={() => finish(b)}
+        onPress={() => choisir(b, i)}
+        reussi={choisi === i ? (b.text ?? 'OK') : false}
         haptique="none"
         accessibilityLabel={b.text ?? 'OK'}
         label={b.text ?? 'OK'}
@@ -196,7 +223,8 @@ function Fenetre({ req }: { req: FenetreRequest }) {
     ) : (
     <Pressable
       key={`${i}-${b.text ?? 'OK'}`}
-      onPress={() => finish(b)}
+      onPress={() => choisir(b, i)}
+      onLayout={(e) => { tailles.current[i] = { l: Math.round(e.nativeEvent.layout.width), h: Math.round(e.nativeEvent.layout.height) }; }}
       accessibilityRole="button"
       accessibilityLabel={b.text ?? 'OK'}
       style={({ pressed }) => {

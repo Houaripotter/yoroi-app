@@ -377,10 +377,18 @@ function CocheReussi({ children }: { children: React.ReactNode }) {
   );
 }
 
-const VERT_REUSSI = '#3FAF74';
+export const VERT_REUSSI = '#3FAF74';
 
 /** Le bouton qui se resserre en rond vert, puis la coche qui saute dedans */
-function MorphReussi({ style, largeur, hauteur, rayon, libelle }: { style?: StyleProp<ViewStyle>; largeur: number; hauteur: number; rayon: number; libelle: string }) {
+function MorphReussi(p: { style?: StyleProp<ViewStyle>; largeur: number; hauteur: number; rayon: number; libelle: string }) {
+  return <MorphRond {...p} />;
+}
+
+/**
+ * 7 décembre 2026 (Houari : « fais pareil pour les touches quand tu abandonnes, quand tu continues, ça fait plus
+ * premium ») : le resserrement en rond, partagé. couleur : vert par défaut, rouge pour abandonner, etc.
+ */
+export function MorphRond({ style, largeur, hauteur, rayon, libelle, couleur = VERT_REUSSI }: { style?: StyleProp<ViewStyle>; largeur: number; hauteur: number; rayon: number; libelle: string; couleur?: string }) {
   const depart = largeur > 0 ? largeur : 260;
   const w = React.useRef(new Animated.Value(depart)).current;
   const r = React.useRef(new Animated.Value(rayon)).current;
@@ -396,7 +404,7 @@ function MorphReussi({ style, largeur, hauteur, rayon, libelle }: { style?: Styl
   }, [w, r, coche, hauteur]);
   return (
     <View style={[style, { alignItems: 'center', justifyContent: 'center', minHeight: hauteur }]} accessible accessibilityLabel={libelle} accessibilityLiveRegion="polite">
-      <Animated.View style={{ width: w, height: hauteur, borderRadius: r, backgroundColor: VERT_REUSSI, alignItems: 'center', justifyContent: 'center', shadowColor: VERT_REUSSI, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 5 }}>
+      <Animated.View style={{ width: w, height: hauteur, borderRadius: r, backgroundColor: couleur, alignItems: 'center', justifyContent: 'center', shadowColor: couleur, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 5 }}>
         <Animated.View style={{ opacity: coche, transform: [{ scale: coche.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }) }] }}>
           <Svg width={hauteur * 0.46} height={hauteur * 0.46} viewBox="0 0 24 24" fill="none">
             <Path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
