@@ -96,7 +96,7 @@ import { EXPLICATION_PRISE, PRISES, avecPrise, sansPrise } from '@/lib/v2/seance
 import type { Prise } from '@/lib/v2/seance/prise';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
-import { BoutonMorph } from '@/components/yoroi/v2/ui/BoutonMorph';
+import { BoutonMorph, DUREE_MORPH_MS } from '@/components/yoroi/v2/ui/BoutonMorph';
 import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoroi/v2/seance/SeriePrevue';
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
@@ -3111,8 +3111,19 @@ function BarreAction({ bottom, etape, aSuivre, onValider, onSuivant, onApercu, v
   const c = theme.colors;
   // 7 décembre 2026 (Houari) : comme partout depuis la vidéo « app premium », valider une série resserre le bouton
   // en rond vert avec la coche, un court instant, puis il revient pour la série suivante
-  const [serieOk, marquerSerieOk] = useReussi(850);
-  const validerAvecRond = () => { marquerSerieOk(); onValider(); };
+  // 7 décembre 2026 (Houari : « quand je valide, l'animation qu'on avait discutée ») : la série ne part qu'une fois
+  // le rond vert affiché (DUREE_MORPH_MS) ; avant, le repos s'ouvrait aussitôt par dessus et cachait l'animation
+  const [serieOk, marquerSerieOk] = useReussi(DUREE_MORPH_MS + 450);
+  const enCours = React.useRef(false);
+  const validerAvecRond = () => {
+    if (enCours.current) return;
+    enCours.current = true;
+    marquerSerieOk();
+    setTimeout(() => {
+      enCours.current = false;
+      onValider();
+    }, DUREE_MORPH_MS);
+  };
   const principal =
     etape.quoi === 'valider'
       ? { label: traduire('Valider la série {0} sur {1}', etape.serie, etape.total), sous: etape.detail, icon: 'check' as const, onPress: validerAvecRond, fond: c.primary, texte: c.onPrimary, actif: etape.possible }
@@ -3146,11 +3157,30 @@ function BarreAction({ bottom, etape, aSuivre, onValider, onSuivant, onApercu, v
           disabled={!principal.actif}
           reussi={serieOk ? traduire('Série validée') : false}
           accessibilityLabel={principal.sous ? `${principal.label}, ${principal.sous}` : principal.label}
-          hauteur={64}
-          rayon={22}
+          hauteur={etape.quoi === 'valider' ? 72 : 64}
+          rayon={etape.quoi === 'valider' ? 26 : 22}
           styleBouton={{ justifyContent: 'flex-start', gap: 12, paddingHorizontal: 16 }}
         >
-          {(col) => (
+          {(col) => etape.quoi === 'valider' ? (
+            // 7 décembre 2026 (Houari : « le bouton valider, plus beau ») : la coche dans un rond blanc, la série en
+            // petit, la charge en grand, et les points des séries à droite
+            <>
+              <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: principal.actif ? '#FFFFFF' : blancA(0.7), alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: principal.actif ? 0.18 : 0, shadowRadius: 6, shadowOffset: { width: 0, height: 3 } }}>
+                <Icon name="check" size={24} color={principal.actif ? c.primary : c.textMuted} strokeWidth={3.4} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Ink size={11.5} weight="black" color={col} style={{ letterSpacing: 1, opacity: 0.85 }} numberOfLines={1}>{traduire('VALIDER LA SÉRIE {0} SUR {1}', etape.serie, etape.total)}</Ink>
+                <Ink size={21} weight="black" color={col} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontVariant: ['tabular-nums'] }}>{etape.detail || traduire('Valider la série')}</Ink>
+              </View>
+              {etape.total > 1 && etape.total <= 8 ? (
+                <View style={{ flexDirection: 'row', gap: 4, alignItems: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                  {Array.from({ length: etape.total }, (_, i) => (
+                    <View key={i} style={{ width: i === etape.serie - 1 ? 16 : 7, height: 7, borderRadius: 4, backgroundColor: col, opacity: i < etape.serie - 1 ? 0.95 : i === etape.serie - 1 ? 1 : 0.3 }} />
+                  ))}
+                </View>
+              ) : null}
+            </>
+          ) : (
             <>
               <View style={{ width: 38, height: 38, borderRadius: 14, backgroundColor: principal.actif ? 'rgba(255,255,255,0.18)' : blancA(0.7), alignItems: 'center', justifyContent: 'center' }}>
                 <Icon name={principal.icon} size={22} color={col} strokeWidth={3} />
