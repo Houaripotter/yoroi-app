@@ -117,7 +117,12 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
   const nbRecords = s.records.length;
   const nbSeries = s.exercices.reduce((n, e) => n + e.series, 0);
   // le volume, ou les séries quand les charges sont cachées
-  const vol = cacher ? { v: String(nbSeries), l: traduire('Séries') } : { v: `${milliers(s.volumeKg)} kg`, l: traduire('Volume') };
+  // 7 décembre 2026 (Houari, sur une séance de foot : « 0 kg, 0 records ») : sans charge, ni « 0 kg » ni « 0 record ».
+  // Le volume devient tes jours d'entraînement sur 7 jours, et le record le nom du sport.
+  const sansCharge = s.volumeKg <= 0;
+  const joursActifs = s.jours.filter((j) => j.fait).length;
+  const vol = cacher && !sansCharge ? { v: String(nbSeries), l: traduire('Séries') } : sansCharge ? { v: `${joursActifs}/7`, l: traduire('Jours actifs') } : { v: `${milliers(s.volumeKg)} kg`, l: traduire('Volume') };
+  const rec = sansCharge && nbRecords === 0 ? { v: s.titre, l: traduire('Sport'), record: false } : { v: String(nbRecords), l: traduire('Records'), record: true };
 
   const Pied = () => (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto' }}>
@@ -145,7 +150,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
     <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
       <Stat v={dureeTexte(s.dureeMin)} l={traduire('Durée')} centre />
       <Stat v={vol.v} l={vol.l} centre />
-      <Stat v={String(nbRecords)} l={traduire('Records')} record centre />
+      <Stat v={rec.v} l={rec.l} record={rec.record} centre />
     </View>
   );
   const Corps = ({ h }: { h: number }) => (
@@ -193,7 +198,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
         <View style={{ flexDirection: 'row', gap: 26 * k }}>
           <Stat v={dureeTexte(s.dureeMin)} l={traduire('Durée')} />
           <Stat v={vol.v} l={vol.l} />
-          <Stat v={String(nbRecords)} l={traduire('Records')} record />
+          <Stat v={rec.v} l={rec.l} record={rec.record} />
         </View>
         <Liste max={5} />
       </View>
@@ -203,7 +208,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
       <View style={{ flex: 1, justifyContent: 'center', gap: 16 * k }}>
         <Stat v={dureeTexte(s.dureeMin)} l={traduire('Durée')} grand centre />
         <Stat v={vol.v} l={vol.l} grand centre />
-        <Stat v={String(nbRecords)} l={traduire('Records')} record grand centre />
+        <Stat v={rec.v} l={rec.l} record={rec.record} grand centre />
       </View>
     );
   } else if (carte === 'radar') {
@@ -257,7 +262,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
     const n = s.jours.filter((j) => j.fait).length;
     corps = (
       <View style={{ flex: 1, gap: 12 * k }}>
-        <Corps h={130} />
+        {s.zones.length ? <Corps h={130} /> : <Text numberOfLines={1} style={T(26, 'extraBold')}>{s.titre}</Text>}
         <View style={{ flexDirection: 'row', justifyContent: 'space-around', paddingHorizontal: 10 * k }}>
           {s.jours.map((j, i) => <Text key={i} style={T(14, 'bold', ENCRE, { width: 30 * k, textAlign: 'center' })}>{j.lettre}</Text>)}
         </View>
@@ -309,8 +314,8 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
         <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
           <Case v={dureeTexte(s.dureeMin)} l={traduire('Durée')} />
           <Case v={vol.v} l={vol.l} />
-          <Case v={String(s.exercices.length)} l={traduire('Exercices')} />
-          <Case v={String(nbRecords)} l={traduire('Records')} record />
+          {s.exercices.length ? <Case v={String(s.exercices.length)} l={traduire('Exercices')} /> : null}
+          {rec.record ? <Case v={rec.v} l={rec.l} record /> : null}
         </View>
       </View>
     );

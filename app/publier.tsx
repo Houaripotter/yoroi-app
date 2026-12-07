@@ -64,6 +64,10 @@ export default function PublierScreen() {
   const fondCarte: FondClassique = params.fond && (ORDRE_FONDS as string[]).includes(params.fond) && (params.fond !== 'photo' || params.photo) ? (params.fond as FondClassique) : 'nuit';
   const photoFond = fondCarte === 'photo' ? params.photo ?? null : null;
   const cacherCarte = params.cacher === '1';
+  // 7 décembre 2026 (Houari : « je mets une photo, normalement elle va avec la carte ») : une photo choisie ici passe
+  // derrière la carte, comme le fond « Ta photo » de l'écran Partager. Sans carte, la photo part seule.
+  const fondVu: FondClassique = photo ? 'photo' : fondCarte;
+  const photoVue = photo ?? photoFond;
   const cartes = seanceCarte ? cartesDisponibles(seanceCarte, cacherCarte) : [];
   const pseudoCarte = (ident.name || '').replace(/\s+/g, '').toLowerCase();
   const [erreur, setErreur] = useState<string | null>(null);
@@ -128,7 +132,6 @@ export default function PublierScreen() {
       if (r.canceled || !r.assets?.[0]) return;
       const a = r.assets[0];
       setPhoto(await preparerPhoto(a.uri, a.width));
-      setCarte(null);
     } catch (e) {
       logger.warn('[fil] photo', e);
       setErreur(traduire('Cette photo ne s’ouvre pas. Essaie une autre.'));
@@ -225,11 +228,13 @@ export default function PublierScreen() {
               <Carte style={{ gap: 12 }}>
                 <View>
                   <Ink size={15.5} weight="black">{traduire('Choisis ta carte')}</Ink>
-                  <Ink size={12.5} weight="medium" color={c.textSecondary}>{traduire('La carte de ta dernière séance part sur le fil, en grand.')}</Ink>
+                  <Ink size={12.5} weight="medium" color={c.textSecondary}>{traduire('La carte de ta dernière séance enregistrée part sur le fil, en grand.')}</Ink>
+                  {/* 7 décembre 2026 : la séance d'où viennent les cartes, pour ne pas se tromper (une séance en cours n'y est pas encore) */}
+                  <Ink size={12.5} weight="extraBold" color={c.accentText}>{traduire('Séance : {0}', seanceCarte.titre)}</Ink>
                 </View>
                 {carte ? (
                   <View ref={vueCarte} collapsable={false} style={{ alignSelf: 'center', borderRadius: 28, overflow: 'hidden' }}>
-                    <CarteClassiqueVue s={seanceCarte} carte={carte} taille={tailleCarte} pseudo={pseudoCarte} fond={fondCarte} photo={photoFond} cacher={cacherCarte} />
+                    <CarteClassiqueVue s={seanceCarte} carte={carte} taille={tailleCarte} pseudo={pseudoCarte} fond={fondVu} photo={photoVue} cacher={cacherCarte} />
                   </View>
                 ) : null}
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingVertical: 2 }}>
@@ -244,14 +249,14 @@ export default function PublierScreen() {
                   {cartes.map((k) => (
                     <Pressable
                       key={k}
-                      onPress={() => { setCarte(k); setPhoto(null); }}
+                      onPress={() => setCarte(k)}
                       accessibilityRole="button"
                       accessibilityState={{ selected: carte === k }}
                       accessibilityLabel={traduire('Choisir cette carte')}
                       style={{ borderRadius: 18, borderWidth: 2.5, borderColor: carte === k ? c.accent : 'transparent', overflow: 'hidden' }}
                     >
                       <View pointerEvents="none" style={{ width: 91, height: 91, overflow: 'hidden' }}>
-                        <CarteClassiqueVue s={seanceCarte} carte={k} taille={91} pseudo={pseudoCarte} fond={fondCarte} photo={photoFond} cacher={cacherCarte} />
+                        <CarteClassiqueVue s={seanceCarte} carte={k} taille={91} pseudo={pseudoCarte} fond={fondVu} photo={photoVue} cacher={cacherCarte} />
                       </View>
                     </Pressable>
                   ))}
@@ -260,7 +265,13 @@ export default function PublierScreen() {
             ) : null}
 
             <Carte style={{ gap: 10 }}>
-              {photo ? (
+              {photo && carte ? (
+                <View style={{ gap: 4, alignItems: 'center' }}>
+                  <Ink size={14} weight="extraBold" color={c.ink}>{traduire('Ta photo est derrière ta carte')}</Ink>
+                  <Ink size={12.5} color={c.textSecondary} style={{ textAlign: 'center' }}>{traduire('Choisis « Sans carte » pour publier la photo seule.')}</Ink>
+                  <BoutonTexte label={traduire('Retirer la photo')} danger onPress={() => setPhoto(null)} />
+                </View>
+              ) : photo ? (
                 <View style={{ gap: 8 }}>
                   <View style={{ borderRadius: 20, overflow: 'hidden', aspectRatio: 4 / 5, backgroundColor: c.fillSoft }}>
                     <Image source={{ uri: photo }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={traduire('Ta photo')} />
