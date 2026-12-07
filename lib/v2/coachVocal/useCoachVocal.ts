@@ -23,7 +23,7 @@ import { chargeVaMonter, evenementsEntre, prochaineEstDerniere } from './brouill
 import { decider, etatInitial, objectifDuProfil, REPERE_REPOS_S, type EvenementCoach, type NiveauCoach, type ObjectifCoach } from './moteur';
 import { useNiveauCoach } from './reglages';
 import { dire, direSuite, taire } from './lecteur';
-import { clipLenteur, clipsEntre } from './voixHouari';
+import { clipLenteur, clipPendantSerie, clipsEntre } from './voixHouari';
 import { comparerSerie } from '@/lib/v2/seance/direct';
 
 type Seances = Parameters<typeof seancesDeLExo>[0];
@@ -32,10 +32,12 @@ type Seances = Parameters<typeof seancesDeLExo>[0];
 const DEBUT_MAX_MS = 2 * 60_000;
 /** un repère du repos arrivé avec plus de retard que ça (app endormie) est oublié */
 const RETARD_MAX_MS = 3000;
+/** 7 décembre 2026 : ce temps après la fin du repos, tu es en pleine série : une phrase pour te pousser (motivant) */
+const PENDANT_SERIE_MS = 12_000;
 /** repos fini depuis ce temps sans série validée, app ouverte : « concentre toi » (motivant, une fois) */
 const DISTRACTION_MS = 90_000;
 
-export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances): void {
+export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances, femme = false): void {
   const [niveau] = useNiveauCoach();
   // Premium plus tard : const { isPremium } = usePremium(); et actif seulement si isPremium
   const actif = !!draft && !draft.form && !draft.editId && niveau !== 'off';
@@ -52,6 +54,10 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances)
   reglages.current = { niveau: effectif, objectif };
   const distraction = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lenteurDite = useRef(false);
+  const compteurPendant = useRef(0);
+  const pendant = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const femmeRef = useRef(femme);
+  femmeRef.current = femme;
 
   const emettre = useCallback((evs: EvenementCoach[], muet = false) => {
     try {
@@ -73,6 +79,8 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances)
   const annulerDistraction = useCallback(() => {
     if (distraction.current) clearTimeout(distraction.current);
     distraction.current = null;
+    if (pendant.current) clearTimeout(pendant.current);
+    pendant.current = null;
   }, []);
 
   // 7 novembre 2026 : claquettes des 10 s allumées, elles remplacent la phrase des 10 s (pas de voix par dessus)
@@ -138,6 +146,17 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances)
         if (!d || d.restEndsAt !== fin || Date.now() - fin > RETARD_MAX_MS) return;
         emettre([{ type: 'restEnd', derniereSerie: prochaineEstDerniere(d) }]);
         annulerDistraction();
+        // en pleine série : « allez, ne lâche pas », « focus, champion » (championne si ton profil le dit)
+        // (minuteur à part : la fin du repos relance cet effet et viderait « minuteurs »)
+        if (pendant.current) clearTimeout(pendant.current);
+        pendant.current = setTimeout(() => {
+          pendant.current = null;
+          const now = brouillon.current;
+          if (!now || (now.restEndsAt && now.restEndsAt !== fin) || AppState.currentState !== 'active' || reglages.current.niveau !== 'motivant') return;
+          if (now.derniereSerie && now.derniereSerie > fin) return; // série déjà validée
+          compteurPendant.current += 1;
+          void dire(clipPendantSerie(compteurPendant.current - 1, femmeRef.current));
+        }, PENDANT_SERIE_MS);
         distraction.current = setTimeout(() => {
           distraction.current = null;
           const now = brouillon.current;

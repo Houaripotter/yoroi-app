@@ -1,4 +1,4 @@
-import { clipLenteur, clipsEntre, clipsSerieValidee } from '@/lib/v2/coachVocal/voixHouari';
+import { clipLenteur, clipPendantSerie, clipsEntre, clipsSerieValidee } from '@/lib/v2/coachVocal/voixHouari';
 import { fichierPhrase } from '@/lib/v2/coachVocal/sons';
 import { comparerSerie, phraseApresSerie } from '@/lib/v2/seance/direct';
 
@@ -40,6 +40,16 @@ describe('voix de Houari après une série', () => {
     const ech = { exercises: [{ sets: [s('e', false, { type: 'warmup' }), s('a', false)] }] };
     const ech2 = { exercises: [{ sets: [s('e', true, { type: 'warmup' }), s('a', false)] }] };
     expect(clipsEntre(ech, ech2, comparerSerie)).toEqual([]);
+  });
+
+  it('pendant la série : champion ou championne', () => {
+    const homme = [0, 1, 2, 3, 4, 5].map((n) => clipPendantSerie(n, false));
+    const femme = [0, 1, 2, 3, 4, 5].map((n) => clipPendantSerie(n, true));
+    expect(homme).toContain('hv_fr_pendant_focus_m');
+    expect(homme).not.toContain('hv_fr_pendant_focus_f');
+    expect(femme).toContain('hv_fr_pendant_termine_f');
+    expect(femme).not.toContain('hv_fr_pendant_termine_m');
+    for (const id of [...homme, ...femme]) expect(fichierPhrase(id)).not.toBeNull();
   });
 
   it('comparerSerie', () => {

@@ -108,6 +108,14 @@ export const SONS_COACH: Readonly<Record<string, number>> = {
   hv_fr_reste_1: require('../../../assets/sounds/coach/hv_fr_reste_1.mp3'),
   hv_fr_reste_2: require('../../../assets/sounds/coach/hv_fr_reste_2.mp3'),
   hv_fr_reste_3: require('../../../assets/sounds/coach/hv_fr_reste_3.mp3'),
+  hv_fr_pendant_lache_pas: require('../../../assets/sounds/coach/hv_fr_pendant_lache_pas.mp3'),
+  hv_fr_pendant_encore_une: require('../../../assets/sounds/coach/hv_fr_pendant_encore_une.mp3'),
+  hv_fr_pendant_pousse: require('../../../assets/sounds/coach/hv_fr_pendant_pousse.mp3'),
+  hv_fr_pendant_respire: require('../../../assets/sounds/coach/hv_fr_pendant_respire.mp3'),
+  hv_fr_pendant_focus_m: require('../../../assets/sounds/coach/hv_fr_pendant_focus_m.mp3'),
+  hv_fr_pendant_focus_f: require('../../../assets/sounds/coach/hv_fr_pendant_focus_f.mp3'),
+  hv_fr_pendant_termine_m: require('../../../assets/sounds/coach/hv_fr_pendant_termine_m.mp3'),
+  hv_fr_pendant_termine_f: require('../../../assets/sounds/coach/hv_fr_pendant_termine_f.mp3'),
 };
 
 export function fichierPhrase(id: string): number | null {

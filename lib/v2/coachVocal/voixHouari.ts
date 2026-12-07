@@ -25,6 +25,16 @@ export function clipsSerieValidee(o: { n: number; record?: boolean; derniereExo?
   return out;
 }
 
+/**
+ * 7 décembre 2026 (Houari : « durant l'exercice, un audio qui encourage : allez ne lâche pas, focus champion ou
+ * championne selon son sexe ») : pendant la série, une phrase courte. Quatre pour tout le monde, deux accordées.
+ */
+const PENDANT = ['hv_fr_pendant_lache_pas', 'hv_fr_pendant_encore_une', 'hv_fr_pendant_pousse', 'hv_fr_pendant_respire'];
+export function clipPendantSerie(n: number, femme: boolean): string {
+  const l = [...PENDANT, femme ? 'hv_fr_pendant_focus_f' : 'hv_fr_pendant_focus_m', femme ? 'hv_fr_pendant_termine_f' : 'hv_fr_pendant_termine_m'];
+  return l[Math.abs(n) % l.length];
+}
+
 /** tu traînes après le repos : la même phrase que la carte (phraseLenteur) */
 export function clipLenteur(n: number): string {
   return LENTEUR[Math.abs(n) % LENTEUR.length];
@@ -52,7 +62,8 @@ export function clipsEntre(avant: BrouillonLu, apres: BrouillonLu, comparer: (po
   if (nouvelles !== 1 || !trouve) return [];
   const { ex, x } = trouve;
   const travail = ex.sets.filter((s) => s.type !== 'warmup');
-  const n = apres.exercises.reduce((m, e) => m + e.sets.filter((s) => s.done && s.type !== 'warmup').length, 0);
+  // le même n que la carte du repos (séries faites de l'exercice) : la voix dit la phrase écrite
+  const n = travail.filter((s) => s.done).length;
   // en plaques : on compare les plaques, jamais les kilos d'un autre jour
   const comparaison = typeof x.plaques === 'number'
     ? (typeof x.prevPlaques === 'number' ? comparer(x.plaques, x.reps, x.prevPlaques, x.prevReps) : null)

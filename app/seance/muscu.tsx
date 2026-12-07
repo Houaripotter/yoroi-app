@@ -102,6 +102,8 @@ import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoro
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
 import { BoutonCoachVocal, useCoachVocal } from '@/components/yoroi/v2/seance/CoachVocal';
+import { direSuite, peutDire, taire } from '@/lib/v2/coachVocal/lecteur';
+import { clipsSerieValidee } from '@/lib/v2/coachVocal/voixHouari';
 import { BoutonEcranAllume } from '@/components/yoroi/v2/seance/EcranAllume';
 import { PeseeSeanceRapide } from '@/components/yoroi/v2/corps/PeseeSeance';
 import { completerExercice } from '@/lib/v2/seances/exerciceEnregistre';
@@ -134,7 +136,7 @@ import { familleCombat, type FamilleCombat } from '@/lib/v2/coach/coachCombat';
 import { lirePratiques } from '@/lib/v2/profil/pratiques';
 import { CarteEchauffement, CarteEtirements } from '@/components/yoroi/v2/seance/EtapesSeance';
 import { CarteCoachDirect, ChoixRessenti, ListeSeries, MonteeEchauffement, SuiteSeance, type ExoSuite } from '@/components/yoroi/v2/seance/direct/SeanceDirect';
-import { appliquerForme, appliquerRessenti, bilanSerie, enRetard, pasDeCharge, phraseApresSerie, phraseLenteur, reporterAvecProgression, type Forme, type Ressenti } from '@/lib/v2/seance/direct';
+import { appliquerForme, appliquerRessenti, bilanSerie, comparerSerie, enRetard, pasDeCharge, phraseApresSerie, phraseLenteur, reporterAvecProgression, type Forme, type Ressenti } from '@/lib/v2/seance/direct';
 import { echauffementDesExos, etirementsDesExos } from '@/lib/v2/programmes/etapesSeance';
 import { chargerUnitesMachines, enregistrerUniteMachine, uniteDe, type UnitesMachines } from '@/lib/v2/seances/uniteMachine';
 import { cranAvant, indexReperes, libelleCharge, recordBattu, recordPlaquesBattuEnSeance, reperesDe, serieDerniereFois } from '@/lib/v2/seances/reperesExo';
@@ -1717,7 +1719,7 @@ export default function SeanceMuscu() {
   // 5 décembre 2026 (assistant) : « Pourquoi ? » sous la ligne du coach, la raison sur tes vrais chiffres (pourquoiCoach.ts)
   const [pourquoiCoach, setPourquoiCoach] = useState<RaisonCoach | null>(null);
   // 28 octobre 2026 : coach vocal, une voix dans les écouteurs (lib/v2/coachVocal)
-  useCoachVocal(draft, toutesSeances);
+  useCoachVocal(draft, toutesSeances, femme);
   // 2 novembre 2026 : record, max de la derniere fois et cran en haut de l'exercice (lib/v2/seances/reperesExo.ts)
   const indexRep = useMemo(() => indexReperes(toutesSeances as unknown as Parameters<typeof indexReperes>[0]), [toutesSeances]);
   const grandEcran = useGrandEcran();
@@ -2885,6 +2887,28 @@ export default function SeanceMuscu() {
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                   <StickerSinon nom="coach" taille={30} />
                   <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{phraseApresSerie(faitesR.length, { derniere: !prochaine, record: !!derniere?.x.record })}</Ink>
+                  {/* 7 décembre 2026 (Houari : « ce serait génial de pouvoir réécouter l'audio ») : le coach redit ses phrases */}
+                  {(() => {
+                    if (!derniere) return null;
+                    const x = derniere.x;
+                    const comparaison = typeof x.plaques === 'number'
+                      ? (typeof x.prevPlaques === 'number' ? comparerSerie(x.plaques, x.reps, x.prevPlaques, x.prevReps) : null)
+                      : comparerSerie(x.weight, x.reps, x.prevWeight, x.prevReps);
+                    const clips = clipsSerieValidee({ n: faitesR.length, record: !!x.record, derniereExo: !prochaine, comparaison, restantes: travailR.filter((y) => !y.done).length });
+                    if (!peutDire(clips[0])) return null;
+                    return (
+                      <Pressable
+                        onPress={() => { selectionAsync().catch(() => {}); taire(); setTimeout(() => { void direSuite(clips); }, 120); }}
+                        accessibilityRole="button"
+                        accessibilityLabel={traduire('Réécouter le coach')}
+                        hitSlop={8}
+                        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 11, height: 36, borderRadius: 18, backgroundColor: pressed ? 'rgba(255,255,255,0.6)' : '#FFFFFF' })}
+                      >
+                        <Ink size={14}>🔊</Ink>
+                        <Ink size={12.5} weight="extraBold" color={encre}>{traduire('Réécouter')}</Ink>
+                      </Pressable>
+                    );
+                  })()}
                 </View>
                 {/* 7 décembre 2026 (Houari : « que le coach me dise un peu plus de choses ») : ta série face à la dernière
                     fois, ce qui reste, et un conseil de technique pour la série qui vient */}
