@@ -92,8 +92,13 @@ export function texteDisques(nom: string, kg: number, unite: Unite, materiel?: M
   const total = Math.round(saisieDepuisKg(kg, unite) * 100) / 100;
   // 7 décembre 2026 : ta barre et tes disques s'ils sont réglés (lib/v2/seance/maBarre.ts)
   const d = materiel ? disquesParCote(total, unite, materiel.barre, materiel.disques) : disquesParCote(total, unite);
-  if (!d || !d.cote.length) return null;
-  return traduire('De chaque côté : {0}', d.cote.map((x) => fmtNum(x)).join(' + '));
+  if (!d || (!d.cote.length && !(d.reste > 0))) return null;
+  // 7 décembre 2026 (relecture) : comme AideBarre, ce qui manque quand tes disques ne tombent pas juste
+  const u = unite === 'lb' ? 'lb' : 'kg';
+  const manque = Math.round((d.reste / 2) * 100) / 100;
+  if (!d.cote.length) return traduire('Il manque {0} {1} de chaque côté', fmtNum(manque), u);
+  const base = traduire('De chaque côté : {0}', d.cote.map((x) => fmtNum(x)).join(' + '));
+  return manque > 0 ? `${base}, ${traduire('il manque {0} {1} de chaque côté', fmtNum(manque), u)}` : base;
 }
 
 /**
