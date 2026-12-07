@@ -212,12 +212,16 @@ export async function publier(p: { texte?: string; resume?: ResumePublication | 
  * Partage aussi la publication dans le fil d'INRO (table publications d'INRO, type « sport »), visible par tes
  * amis INRO. La photo est recopiée dans l'espace « fil » d'INRO, dans ton dossier. N'est proposé qu'avec un profil
  * INRO (lireProfilInro). Une erreur ici ne défait jamais la publication YOROI : elle est seulement notée.
+ * 7 décembre 2026 : se partage aussi directement depuis la fin de séance (PartagerInro), sans publier dans YOROI.
  */
-export async function partagerDansInro(p: { texte?: string; resume?: ResumePublication | null; photoUri?: string | null }): Promise<boolean> {
+export async function partagerDansInro(p: { texte?: string; resume?: ResumePublication | null; photoUri?: string | null }): Promise<number | null> {
+  // 7 décembre 2026 (Houari) : passe par la fonction publier_seance_yoroi du serveur, qui range la carte
+  // dans le fil INRO ET donne les points sport de la ligue INRO (20 points, une fois par jour).
+  // Renvoie les points gagnés (0 si déjà comptés aujourd'hui), ou null si le partage a échoué.
   try {
     const c = await client();
     const uid = await idConnecte();
-    if (!uid) return false;
+    if (!uid) return null;
     const texte = (p.texte ?? '').trim();
     const r = p.resume ?? null;
     const sport = r?.sport ? getSportName(r.sport) : '';
@@ -235,26 +239,21 @@ export async function partagerDansInro(p: { texte?: string; resume?: ResumePubli
       if (!envoi.error) photo = chemin;
       else logger.warn('[fil] photo vers INRO', envoi.error.message);
     }
-    const { error } = await c.from('publications').insert({
-      auteur: uid,
-      type: 'sport',
-      sous_type: 'yoroi',
-      titre,
-      detail: morceaux.join(', ').slice(0, 140),
-      legende: sport ? texte.slice(0, 200) : texte.split('\n').slice(1).join(' ').slice(0, 200),
-      photo,
-      story: false,
-      expire_le: null,
+    const { data, error } = await c.rpc('publier_seance_yoroi', {
+      p_titre: titre,
+      p_detail: morceaux.join(', ').slice(0, 140),
+      p_legende: sport ? texte.slice(0, 200) : texte.split('\n').slice(1).join(' ').slice(0, 200),
+      p_photo: photo,
     });
     if (error) {
       if (photo) await c.storage.from('fil').remove([photo]).catch(() => {});
       logger.warn('[fil] partage vers INRO', error.message);
-      return false;
+      return null;
     }
-    return true;
+    return Number((data as { points?: number } | null)?.points ?? 0);
   } catch (e) {
     logger.warn('[fil] partage vers INRO', e);
-    return false;
+    return null;
   }
 }
 

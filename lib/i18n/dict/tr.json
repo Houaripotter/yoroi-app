@@ -23416,5 +23416,12 @@
 "{0} semaines d’affilée sans en rater une. La régularité, c’est ce qui fait le résultat.": "{0} hafta üst üste, tek birini bile kaçırmadan. Sonucu getiren düzenliliktir.",
 "Conseil : {0} à {1} répétitions pour gagner en force": "İpucu: güç kazanmak için {0} ila {1} tekrar",
 "Conseil : {0} à {1} répétitions pour l’endurance et la perte de poids": "İpucu: dayanıklılık ve kilo kaybı için {0} ila {1} tekrar",
-"Conseil : {0} à {1} répétitions pour prendre du muscle": "İpucu: kas yapmak için {0} ila {1} tekrar"
+"Conseil : {0} à {1} répétitions pour prendre du muscle": "İpucu: kas yapmak için {0} ila {1} tekrar",
+"Partager dans INRO": "INRO'da paylaş",
+"Partagée dans INRO": "INRO'da paylaşıldı",
+"Le partage n’a pas marché": "Paylaşım başarısız oldu",
+"+{0} points dans ta ligue INRO": "INRO liginde +{0} puan",
+"Tes points du jour sont déjà comptés": "Bugünkü puanların zaten sayıldı",
+"Vérifie ta connexion et réessaie.": "Bağlantını kontrol et ve tekrar dene.",
+"Tes amis INRO la voient, et tu gagnes 20 points dans ta ligue.": "INRO arkadaşların görür ve liginde 20 puan kazanırsın."
 }

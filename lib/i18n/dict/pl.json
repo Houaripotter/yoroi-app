@@ -24078,5 +24078,12 @@
 "Autant que {0} rhinocéros soulevés aujourd’hui.§many": "Tyle co {0} nosorożców podniesionych dziś.",
 "Autant que {0} éléphants soulevés aujourd’hui.§many": "Tyle co {0} słoni podniesionych dziś.",
 "Autant que {0} bus soulevés aujourd’hui.§many": "Tyle co {0} autobusów podniesionych dziś.",
-"Autant que {0} avions de ligne soulevés aujourd’hui.§many": "Tyle co {0} samolotów pasażerskich podniesionych dziś."
+"Autant que {0} avions de ligne soulevés aujourd’hui.§many": "Tyle co {0} samolotów pasażerskich podniesionych dziś.",
+"Partager dans INRO": "Udostępnij w INRO",
+"Partagée dans INRO": "Udostępniono w INRO",
+"Le partage n’a pas marché": "Nie udało się udostępnić",
+"+{0} points dans ta ligue INRO": "+{0} pkt w twojej lidze INRO",
+"Tes points du jour sont déjà comptés": "Dzisiejsze punkty są już policzone",
+"Vérifie ta connexion et réessaie.": "Sprawdź połączenie i spróbuj ponownie.",
+"Tes amis INRO la voient, et tu gagnes 20 points dans ta ligue.": "Twoi znajomi z INRO ją zobaczą, a ty zdobędziesz 20 pkt w lidze."
 }

@@ -23416,5 +23416,12 @@
 "{0} semaines d’affilée sans en rater une. La régularité, c’est ce qui fait le résultat.": "{0} viikkoa putkeen ilman yhtäkään väliin jäänyttä. Säännöllisyys tuottaa tuloksia.",
 "Conseil : {0} à {1} répétitions pour gagner en force": "Vinkki: {0} toistosta {1} toistoon voiman kasvattamiseen",
 "Conseil : {0} à {1} répétitions pour l’endurance et la perte de poids": "Vinkki: {0} toistosta {1} toistoon kestävyyteen ja painonpudotukseen",
-"Conseil : {0} à {1} répétitions pour prendre du muscle": "Vinkki: {0} toistosta {1} toistoon lihasmassan kasvattamiseen"
+"Conseil : {0} à {1} répétitions pour prendre du muscle": "Vinkki: {0} toistosta {1} toistoon lihasmassan kasvattamiseen",
+"Partager dans INRO": "Jaa INROssa",
+"Partagée dans INRO": "Jaettu INROssa",
+"Le partage n’a pas marché": "Jakaminen epäonnistui",
+"+{0} points dans ta ligue INRO": "+{0} pistettä INRO-liigassasi",
+"Tes points du jour sont déjà comptés": "Päivän pisteet on jo laskettu",
+"Vérifie ta connexion et réessaie.": "Tarkista yhteys ja yritä uudelleen.",
+"Tes amis INRO la voient, et tu gagnes 20 points dans ta ligue.": "INRO-ystäväsi näkevät sen, ja saat 20 pistettä liigassa."
 }

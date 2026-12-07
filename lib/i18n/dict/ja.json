@@ -23597,5 +23597,12 @@
 "Dans ton Drive": "あなたのドライブに",
 "Séances et pesées": "ワークアウトと体重",
 "Se refait seule": "自動で更新",
-"Encore {0} exercices sur {1}": "あと{0}種目（全{1}種目）"
+"Encore {0} exercices sur {1}": "あと{0}種目（全{1}種目）",
+"Partager dans INRO": "INROでシェア",
+"Partagée dans INRO": "INROでシェアしました",
+"Le partage n’a pas marché": "シェアできませんでした",
+"+{0} points dans ta ligue INRO": "INROリーグで+{0}ポイント",
+"Tes points du jour sont déjà comptés": "今日のポイントはすでに加算済みです",
+"Vérifie ta connexion et réessaie.": "接続を確認して、もう一度お試しください。",
+"Tes amis INRO la voient, et tu gagnes 20 points dans ta ligue.": "INROの友達が見られて、リーグで20ポイント獲得できます。"
 }

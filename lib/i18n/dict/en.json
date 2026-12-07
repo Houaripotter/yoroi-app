@@ -23597,5 +23597,12 @@
 "Dans ton Drive": "In your Drive",
 "Séances et pesées": "Workouts and weigh ins",
 "Se refait seule": "Updates itself",
-"Encore {0} exercices sur {1}": "{0} exercises left out of {1}"
+"Encore {0} exercices sur {1}": "{0} exercises left out of {1}",
+"Partager dans INRO": "Share in INRO",
+"Partagée dans INRO": "Shared in INRO",
+"Le partage n’a pas marché": "Sharing didn't work",
+"+{0} points dans ta ligue INRO": "+{0} points in your INRO league",
+"Tes points du jour sont déjà comptés": "Today's points are already counted",
+"Vérifie ta connexion et réessaie.": "Check your connection and try again.",
+"Tes amis INRO la voient, et tu gagnes 20 points dans ta ligue.": "Your INRO friends see it, and you earn 20 points in your league."
 }
