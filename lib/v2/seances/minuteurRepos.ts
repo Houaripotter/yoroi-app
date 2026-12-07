@@ -5,9 +5,12 @@
  * repos de la seance (restEndsAt), qui reste vide.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DeviceEventEmitter } from 'react-native';
 import { signalerASynchroniser } from '@/lib/v2/synchro/cles';
 
 export const CLE_MINUTEUR_REPOS = 'yoroi_minuteur_repos_v1';
+/** 7 décembre 2026 : le réglage se change aussi depuis Réglages, Séances ; la séance ouverte l'écoute */
+export const MINUTEUR_REPOS_EVENT = 'YOROI_MINUTEUR_REPOS_CHANGED';
 
 /** Active sauf si tu l'as coupe */
 export async function chargerMinuteurRepos(): Promise<boolean> {
@@ -19,6 +22,7 @@ export async function chargerMinuteurRepos(): Promise<boolean> {
 }
 
 export async function enregistrerMinuteurRepos(actif: boolean): Promise<void> {
+  DeviceEventEmitter.emit(MINUTEUR_REPOS_EVENT, actif);
   try {
     await AsyncStorage.setItem(CLE_MINUTEUR_REPOS, actif ? '1' : '0');
     signalerASynchroniser();

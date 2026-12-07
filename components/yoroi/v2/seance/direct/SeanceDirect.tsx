@@ -22,7 +22,8 @@ import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { selectionAsync } from '@/lib/v2/vibrations';
 import { fmtNum } from '@/lib/v2/seance/format';
 import { kgDepuisSaisie, saisieDepuisKg } from '@/lib/v2/unitePoids';
-import { disquesParCote } from '@/lib/v2/seance/disques';
+import { disquesParCote, type MonMateriel } from '@/lib/v2/seance/disques';
+import { useMaBarre } from '@/lib/v2/seance/maBarre';
 import { barreOlympique } from '@/lib/v2/programmes/materiel';
 import type { Forme, Ressenti } from '@/lib/v2/seance/direct';
 import type { LiveSet } from '@/lib/v2/seance/model';
@@ -84,10 +85,11 @@ export function CarteCoachDirect({ objectif, message, forme, onForme, record, al
 }
 
 /** les disques de chaque côté, pour une barre olympique */
-export function texteDisques(nom: string, kg: number, unite: Unite): string | null {
+export function texteDisques(nom: string, kg: number, unite: Unite, materiel?: MonMateriel): string | null {
   if (!barreOlympique(nom) || !(kg > 0)) return null;
   const total = Math.round(saisieDepuisKg(kg, unite) * 100) / 100;
-  const d = disquesParCote(total, unite);
+  // 7 décembre 2026 : ta barre et tes disques s'ils sont réglés (lib/v2/seance/maBarre.ts)
+  const d = materiel ? disquesParCote(total, unite, materiel.barre, materiel.disques) : disquesParCote(total, unite);
   if (!d || !d.cote.length) return null;
   return traduire('De chaque côté : {0}', d.cote.map((x) => fmtNum(x)).join(' + '));
 }
@@ -168,6 +170,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
   const c = theme.colors;
   const travail = sets.map((s, i) => ({ s, i })).filter((x) => x.s.type !== 'warmup');
   const lb = unite === 'lb';
+  const materiel = useMaBarre(unite);
   const vertFond = theme.isDark ? 'rgba(143,224,180,0.14)' : '#E6F4EC';
   const vertCoche = theme.isDark ? '#3FAF74' : '#2E9E5B';
   // un cran de charge : 2,5 kg, ou 5 lb
@@ -198,7 +201,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
       {travail.map(({ s, i }, k) => {
         const enCours = i === activeIndex;
         const enPlaques = typeof s.plaques === 'number';
-        const disques = enCours ? texteDisques(nom, s.weight, unite) : null;
+        const disques = enCours ? texteDisques(nom, s.weight, unite, materiel) : null;
         const fond = s.done ? (s.record ? OR.fond : vertFond) : enCours ? c.accentTint : 'transparent';
         const precedent = typeof s.prevWeight === 'number' && typeof s.prevReps === 'number'
           ? (s.prevWeight > 0 ? traduire('{0} × {1}', charge(s.prevWeight, unite), s.prevReps) : traduire('{0} rép.', s.prevReps))

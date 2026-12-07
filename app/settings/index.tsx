@@ -282,6 +282,8 @@ export default function Reglages() {
         <Card>
           <ValueRow first tint={TUILE.mousse} icon="target" sticker="objectifs" label={traduire('Ce que tu suis')} sub={traduire('Essentiel, Sportif ou Athlète')} value={libelleNiveau(niveauSuivi.niveau)} onPress={() => go('/niveau-suivi')} />
           <ValueRow tint={TUILE.indigo} icon="dumbbell" sticker="coach" label={traduire("Coach vocal")} sub={remarqueCoach() ?? detailNiveauCoach(coachVocal)} value={libelleNiveauCoach(coachVocal)} valueColor={coachVocal !== 'off' ? c.successText : undefined} onPress={() => setCoachVocal(niveauSuivant(coachVocal))} />
+          {/* 7 décembre 2026 (Houari, d'après Hevy) : minuteur, sonnerie, écran allumé, coach, sons et ta barre (app/settings/seance.tsx) */}
+          <ValueRow tint={TUILE.or} icon="dumbbell" sticker="sablier" label={traduire('Séances')} sub={traduire('Minuteur, sons, écran allumé, ta barre et tes disques')} onPress={() => go('/settings/seance')} />
           <ValueRow tint={TUILE.ardoise} icon="dumbbell" sticker="refresh" label={traduire('Exercices écartés')} value={nbEcartes ? String(nbEcartes) : traduire('Aucun')} onPress={() => go('/settings/exercices-ecartes')} />
           <ValueRow tint={TUILE.bleu} icon="pulse" sticker="bilan" label={traduire("Bilan après chaque mesure")} sub={traduire("Pesée, composition, mensurations et séances")} value={bilanAuto ? traduire('Activé') : traduire('Coupé')} valueColor={bilanAuto ? c.successText : undefined} onPress={() => { const n = !bilanAuto; setBilanAuto(n); ecrireBilanAuto(n).catch(() => {}); }} />
         </Card>

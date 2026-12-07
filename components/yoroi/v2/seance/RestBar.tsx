@@ -15,7 +15,9 @@ import { AppState, Image, Pressable, Vibration, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { Ink } from '@/components/yoroi/v2/Ink';
-import { playClapSound, playWizzSound } from '@/lib/soundManager';
+import { playClapSound } from '@/lib/soundManager';
+// 7 décembre 2026 : le son et le volume de fin de repos choisis dans les réglages (lib/v2/sons/reglagesSeance.ts)
+import { jouerFinRepos } from '@/lib/v2/sons/jouerSeance';
 import { decisionFinRepos } from '@/lib/v2/seances/finRepos';
 import { fmtClock } from '@/lib/v2/seance/format';
 import { PHASE_COLORS, loadClapEnabled } from '@/lib/v2/carnet/chrono';
@@ -92,7 +94,7 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
       if (d === 'son' && !silence.current) {
         Vibration.vibrate([0, 400, 150, 400]);
         notificationAsync(NotificationFeedbackType.Success).catch(() => {});
-        playWizzSound().catch(() => {});
+        jouerFinRepos().catch(() => {});
       }
       onFinish(d === 'discret');
     }

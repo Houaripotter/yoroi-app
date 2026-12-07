@@ -9,6 +9,8 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { tap } from '@/components/yoroi/v2/seances/ui';
 import { disquesParCote, echauffement } from '@/lib/v2/seance/disques';
+// 7 décembre 2026 : ta barre et les disques de ta salle (Réglages de la séance, Ma barre et mes disques)
+import { useMaBarre } from '@/lib/v2/seance/maBarre';
 import { barreOlympique } from '@/lib/v2/programmes/materiel';
 import { saisieDepuisKg } from '@/lib/v2/unitePoids';
 import { fmtNum } from '@/lib/v2/seance/format';
@@ -18,10 +20,11 @@ export function AideBarre({ nom, chargeKg, debut, unite }: { nom: string; charge
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const [ouvert, setOuvert] = useState(false);
+  const materiel = useMaBarre(unite);
   if (!barreOlympique(nom) || !chargeKg || !(chargeKg > 0)) return null;
   const charge = Math.round(saisieDepuisKg(chargeKg, unite) * 100) / 100;
-  const d = disquesParCote(charge, unite);
-  const echauf = debut ? echauffement(charge, unite) : [];
+  const d = disquesParCote(charge, unite, materiel.barre, materiel.disques);
+  const echauf = debut ? echauffement(charge, unite, materiel) : [];
   if (!d && !echauf.length) return null;
   const u = unite === 'lb' ? 'lb' : 'kg';
   return (

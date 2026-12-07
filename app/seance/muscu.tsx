@@ -13,7 +13,7 @@ import { seFaitAvec } from '@/lib/v2/seance/materielBiblio';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { accordSouleve, formatTonnage, tonnageOfSets } from '@/lib/v2/trainingWeek';
-import { Modal, AppState, Image, Pressable, ScrollView, TextInput, Vibration, View, useWindowDimensions } from 'react-native';
+import { Modal, AppState, DeviceEventEmitter, Image, Pressable, ScrollView, TextInput, Vibration, View, useWindowDimensions } from 'react-native';
 // 6 décembre 2026 (règle 2 de la vidéo « app premium » : le mouvement) : la série en cours arrive en glissant,
 // une série validée se pose en fondu, la liste se resserre en douceur. « Réduire les animations » est respecté.
 import Reanimated, { FadeIn, FadeInDown, LinearTransition, ZoomIn } from 'react-native-reanimated';
@@ -125,9 +125,13 @@ import { FeuilleDebut, PastilleDebut } from '@/components/yoroi/v2/seance/DebutS
 import { AVANT_SEANCE_MS, RECUL_MAX_MS, avecDebut, entrainementsPourCardio, idsDejaPris, issueRecherche, kcalDesCardiosMontre, messageAucun, phraseBanniere, remplirCardio, suggestionsDebut } from '@/lib/v2/seance/montreCardio';
 import type { EntrainementMontre } from '@/lib/v2/seance/montreCardio';
 import { lireEntrainementsMontre, santeLisible, surIphone } from '@/lib/v2/seance/lectureMontre';
-import { playWizzSound } from '@/lib/soundManager';
+// 7 décembre 2026 (Hevy) : son de fin de repos, son de série cochée et record en direct, selon tes réglages
+import { jouerApresSerie, jouerFinRepos, jouerRecordDirect } from '@/lib/v2/sons/jouerSeance';
+import { useSonsSeance } from '@/lib/v2/sons/reglagesSeance';
+import { useMaBarre } from '@/lib/v2/seance/maBarre';
+import { LigneReglage, MaBarreDisques, ReglagesSons, RetourReglages, resumeBarre, resumeSons } from '@/components/yoroi/v2/seance/reglages/ReglagesSeanceSons';
 import { encouragement, etatSerie, nouvelleSerie, remettreSerie, reporterSerie, sansSerie, seriesAFaire } from '@/lib/v2/seances/seriesSaisie';
-import { chargerMinuteurRepos, enregistrerMinuteurRepos, reposApresSerie } from '@/lib/v2/seances/minuteurRepos';
+import { chargerMinuteurRepos, enregistrerMinuteurRepos, MINUTEUR_REPOS_EVENT, reposApresSerie } from '@/lib/v2/seances/minuteurRepos';
 import { objectifExo, seriesVisees, texteReps, texteSerie } from '@/lib/v2/seances/objectifExo';
 import { chargerReglages, enregistrerCran, typeReglage, CRAN_MAX } from '@/lib/v2/seances/reglagesMachine';
 import { chargerPasPile, enregistrerPasPile, pasDe, surLaPile, PAS_PILE, type PasPile } from '@/lib/v2/seances/pasPile';
@@ -691,6 +695,9 @@ export default function SeanceMuscu() {
   const [minuteurOn, setMinuteurOn] = useState<boolean | null>(null);
   useEffect(() => {
     chargerMinuteurRepos().then(setMinuteurOn, () => setMinuteurOn(true));
+    // 7 décembre 2026 : le minuteur se coupe aussi depuis Réglages, Séances
+    const sub = DeviceEventEmitter.addListener(MINUTEUR_REPOS_EVENT, (on: boolean) => setMinuteurOn(!!on));
+    return () => sub.remove();
   }, []);
   const sansReposVoulu = minuteurOn === null ? null : !minuteurOn;
   useEffect(() => {
@@ -767,6 +774,13 @@ export default function SeanceMuscu() {
     return () => { vivant = false; };
   }, []);
   const [reglagesSeanceOuverts, setReglagesSeanceOuverts] = useState(false);
+  // 7 décembre 2026 : la feuille des réglages s'ouvre sur sa liste, « Sons » et « Ma barre et mes disques » s'y ouvrent dedans
+  const [pageReglages, setPageReglages] = useState<'liste' | 'sons' | 'barre'>('liste');
+  useEffect(() => {
+    if (!reglagesSeanceOuverts) setPageReglages('liste');
+  }, [reglagesSeanceOuverts]);
+  const [sonsSeanceR] = useSonsSeance();
+  const maBarreR = useMaBarre(unite === 'lb' ? 'lb' : 'kg');
   const [reglageOuvert, setReglageOuvert] = useState<string[]>([]);
   useEffect(() => {
     chargerReglages().then(setCransAvant, () => {});
@@ -1082,7 +1096,7 @@ export default function SeanceMuscu() {
       if (d === 'attendre' || d === 'rien') continue;
       if (d === 'son') {
         Vibration.vibrate([0, 400, 150, 400]);
-        playWizzSound().catch(() => {});
+        jouerFinRepos().catch(() => {});
       } else {
         setCardioFiniVu(true);
         impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
@@ -1294,6 +1308,8 @@ export default function SeanceMuscu() {
     } else {
       impactAsync(ImpactFeedbackStyle.Medium).catch(() => {});
     }
+    // 7 décembre 2026 (Hevy) : le son du record en direct, ou le petit son de série s'il est activé
+    jouerApresSerie(record).catch(() => {});
     // 3 novembre 2026 : la derniere serie prevue validee, le sticker « validé » arrive avec un rebond
     if (etatExo({ ...ex, sets }).etat === 'valide' && etatExo(ex).etat !== 'valide') setValidePop(ex.id);
   };
@@ -1318,6 +1334,7 @@ export default function SeanceMuscu() {
     if ((essai.record || recP) && !avant.record) {
       setFreshRecord(setId);
       notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      jouerRecordDirect().catch(() => {});
     } else {
       impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
     }
@@ -3047,6 +3064,17 @@ export default function SeanceMuscu() {
       <FeuilleChoixCardio visible={!!exoChoixCardio} depart={departCardio} onValider={validerChoixCardio} onPasser={passerCardio} onFermer={() => setChoixCardioFor(null)} />
 
       <Sheet visible={reglagesSeanceOuverts} onClose={() => setReglagesSeanceOuverts(false)} title={traduire('Réglages de la séance')}>
+        {pageReglages === 'sons' ? (
+          <View style={{ gap: 12 }}>
+            <RetourReglages titre={traduire('Sons')} onRetour={() => setPageReglages('liste')} />
+            <ReglagesSons />
+          </View>
+        ) : pageReglages === 'barre' ? (
+          <View style={{ gap: 12 }}>
+            <RetourReglages titre={traduire('Ma barre et mes disques')} onRetour={() => setPageReglages('liste')} />
+            <MaBarreDisques unite={unite === 'lb' ? 'lb' : 'kg'} />
+          </View>
+        ) : (
         <View style={{ gap: 12 }}>
           {/* 1er novembre 2026 (AT) : pesee avant et apres seance, perte d'eau (components/yoroi/v2/corps/PeseeSeance.tsx) */}
           {!draft.form ? <PeseeSeanceRapide debut={hhmm(new Date(draft.startedAt))} /> : null}
@@ -3071,6 +3099,23 @@ export default function SeanceMuscu() {
               <Icon name="plus" size={16} strokeWidth={2.8} />
             </Pressable>
           </View> : null}
+          {/* 7 décembre 2026 (Houari, d'après Hevy) : les sons de la séance et ta barre, dans la même feuille */}
+          {!draft.form ? (
+            <LigneReglage
+              titre={traduire('Sons')}
+              valeur={resumeSons(sonsSeanceR)}
+              onPress={() => setPageReglages('sons')}
+              icone={illus.stickers ? <Image source={illus.img('haut_parleur')} style={{ width: 30, height: 30, marginVertical: -4 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : <Icon name="play" size={20} color={c.textSecondary} />}
+            />
+          ) : null}
+          {!draft.form ? (
+            <LigneReglage
+              titre={traduire('Ma barre et mes disques')}
+              valeur={resumeBarre(maBarreR.barre, unite === 'lb' ? 'lb' : 'kg')}
+              onPress={() => setPageReglages('barre')}
+              icone={illus.stickers ? <Image source={illus.img('barre')} style={{ width: 30, height: 30, marginVertical: -4 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : <Icon name="bolt" size={20} color={c.textSecondary} />}
+            />
+          ) : null}
           <TextInput
             value={draft.notes}
             onChangeText={(t) => update((d) => ({ ...d, notes: t }))}
@@ -3081,6 +3126,7 @@ export default function SeanceMuscu() {
             style={[fontStyle('medium'), { minHeight: 44, fontSize: 15, color: c.ink, paddingVertical: 8 }]}
           />
         </View>
+        )}
       </Sheet>
 
       {/* 30 novembre 2026 : le pas de la pile de la machine, garde pour cet exercice (lib/v2/seances/pasPile.ts) */}

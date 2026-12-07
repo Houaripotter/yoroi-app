@@ -4,8 +4,7 @@
  * Le choix est gardé pour les séances suivantes. L'écran redevient normal dès que tu quittes la séance.
  */
 import React, { useEffect, useState } from 'react';
-import { Pressable } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DeviceEventEmitter, Pressable } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { selectionAsync } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -13,8 +12,8 @@ import { carteBlanche } from '@/components/yoroi/v2/seance/pastel';
 import { keepAwakeOff, keepAwakeOn } from '@/lib/keepAwakeSafe';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { traduire } from '@/lib/i18n/tr';
-
-const CLE = 'yoroi.seance.ecranAllume';
+// 7 décembre 2026 : le réglage est rangé dans lib/v2/seance/ecranAllume.ts (aussi dans Réglages, Séances)
+import { chargerEcranAllume, ECRAN_ALLUME_EVENT, enregistrerEcranAllume } from '@/lib/v2/seance/ecranAllume';
 const TAG = 'yoroi-seance-ecran';
 
 function Soleil({ size, color, plein }: { size: number; color: string; plein: boolean }) {
@@ -33,7 +32,9 @@ export function BoutonEcranAllume() {
   const [allume, setAllume] = useState(false);
 
   useEffect(() => {
-    AsyncStorage.getItem(CLE).then((v) => setAllume(v === '1')).catch(() => undefined);
+    chargerEcranAllume().then(setAllume).catch(() => undefined);
+    const sub = DeviceEventEmitter.addListener(ECRAN_ALLUME_EVENT, (v: boolean) => setAllume(!!v));
+    return () => sub.remove();
   }, []);
 
   useEffect(() => {
@@ -46,7 +47,7 @@ export function BoutonEcranAllume() {
     selectionAsync().catch(() => {});
     const v = !allume;
     setAllume(v);
-    AsyncStorage.setItem(CLE, v ? '1' : '0').catch(() => undefined);
+    void enregistrerEcranAllume(v);
     montrerToast(v ? traduire('Écran toujours allumé pendant ta séance') : traduire('L’écran s’éteint de nouveau tout seul'));
   };
 
