@@ -2720,9 +2720,19 @@ export default function SeanceMuscu() {
             return (
               <View style={{ gap: 12 }}>
                 {/* 7 décembre 2026 (Houari : « pendant mon repos, aucun texte du coach pour m'encourager ») : la phrase du coach */}
+                {/* 7 décembre 2026 (Houari : « les records sont d'actualité ou pas ? ») : un record battu se voit en grand pendant le repos */}
+                {derniere?.x.record ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: '#FFF3C4', borderWidth: 1.5, borderColor: '#F2C14E' }} accessibilityLiveRegion="polite">
+                    <Ink size={24}>🏆</Ink>
+                    <View style={{ flex: 1 }}>
+                      <Ink size={12} weight="black" color="#8A5A00" style={{ letterSpacing: 1 }}>{traduire('NOUVEAU RECORD')}</Ink>
+                      <Ink size={16} weight="black" color="#5C3B00">{setLabel(derniere.x, unite)}</Ink>
+                    </View>
+                  </View>
+                ) : null}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                   <StickerSinon nom="coach" taille={30} />
-                  <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{phraseApresSerie(faitesR.length, { derniere: !prochaine })}</Ink>
+                  <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{phraseApresSerie(faitesR.length, { derniere: !prochaine, record: !!derniere?.x.record })}</Ink>
                 </View>
                 {prochaine ? (
                   // 7 décembre 2026 (Houari : « c'est chiant de naviguer pendant mon repos pour ajouter du poids ») : la série
