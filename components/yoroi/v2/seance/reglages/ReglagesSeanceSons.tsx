@@ -243,7 +243,7 @@ export function MaBarreDisques({ unite }: { unite: Unite }) {
   }, [m.barre]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const valider = () => {
-    const b = barreValide(texte);
+    const b = barreValide(texte, unite);
     if (b !== null) void enregistrerMaBarre(unite, { ...m, barre: b });
     else setTexte(autre ? fmtNum(m.barre) : '');
   };

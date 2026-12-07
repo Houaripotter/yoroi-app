@@ -34,6 +34,14 @@ describe('barreValide', () => {
     expect(barreValide('0')).toBeNull();
     expect(barreValide('abc')).toBeNull();
   });
+  it('une limite par unité : 60 kg, 135 lb', () => {
+    expect(barreValide(61)).toBeNull();
+    expect(barreValide(61, 'kg')).toBeNull();
+    expect(barreValide(75, 'lb')).toBe(75);
+    expect(barreValide(135, 'lb')).toBe(135);
+    expect(barreValide(136, 'lb')).toBeNull();
+    expect(lireMaBarre(JSON.stringify({ lb: { barre: 100 } })).lb.barre).toBe(100);
+  });
 });
 
 describe('basculerDisque', () => {

@@ -10,7 +10,9 @@
  *    (lib/sounds.ts) : un bip de chrono ne baisse jamais ta musique.
  * Une phrase à la fois : si une phrase est déjà en cours, la nouvelle est ignorée. direSuite enchaîne plusieurs
  * phrases (la voix de Houari après une série) ; coupée en route, la suite est oubliée.
- * Voix en français seulement pour l'instant : dans une autre langue, le coach se tait.
+ * Voix en français et en anglais (7 décembre 2026 : voix anglaise Melissa, VoiceStudio) : les écrans donnent
+ * l'id français (cv_fr_..., hv_fr_...), idLangue le change en _en_ quand l'app est en anglais.
+ * Dans une autre langue, le coach se tait.
  * Tout est protégé : une erreur audio ne casse jamais la séance.
  * 17 novembre 2026 (Houari : « les séances me coupent la musique ») : quand la phrase était coupée par le garde fou
  * des 9 s ou par taire() sans finir d'elle même, le lecteur était libéré sans pause : la session iOS restait active
@@ -43,9 +45,19 @@ function annulerEnchainement(): void {
   }
 }
 
+/** Les langues où le coach a une voix */
+function langueParlee(): boolean {
+  return LANG === 'fr' || LANG === 'en';
+}
+
+/** L'id de la phrase dans la langue de l'app : en anglais, cv_fr_x devient cv_en_x */
+export function idLangue(id: string): string {
+  return LANG === 'en' ? id.replace('_fr_', '_en_') : id;
+}
+
 /** La voix existe pour cette phrase, dans la langue de l'app */
 export function peutDire(id: string): boolean {
-  return LANG === 'fr' && fichierPhrase(id) !== null;
+  return langueParlee() && fichierPhrase(idLangue(id)) !== null;
 }
 
 export function parle(): boolean {
@@ -73,11 +85,11 @@ function finir(p: AudioPlayer | null): void {
   setAudioModeAsync(MODE_NORMAL).catch(() => undefined);
 }
 
-/** Dit la phrase. Sans fichier (ou hors français) : rien, en silence */
+/** Dit la phrase. Sans fichier (ou hors français et anglais) : rien, en silence */
 export async function dire(id: string | null | undefined): Promise<void> {
   if (!id || enCours) return;
-  if (LANG !== 'fr') return;
-  const fichier = fichierPhrase(id);
+  if (!langueParlee()) return;
+  const fichier = fichierPhrase(idLangue(id));
   // pas de voix du téléphone en secours : expo-speech n'est pas installé dans l'app
   if (fichier === null) return;
   let p: AudioPlayer | null = null;
@@ -106,8 +118,8 @@ export async function dire(id: string | null | undefined): Promise<void> {
 /** Dit plusieurs phrases à la suite. Si une phrase est déjà en cours, rien. Une phrase sans fichier est sautée */
 export async function direSuite(ids: readonly string[]): Promise<void> {
   annulerEnchainement();
-  if (enCours || LANG !== 'fr') return;
-  const dispo = ids.filter((id) => fichierPhrase(id) !== null);
+  if (enCours || !langueParlee()) return;
+  const dispo = ids.map(idLangue).filter((id) => fichierPhrase(id) !== null);
   if (!dispo.length) return;
   await dire(dispo[0]);
   // dire() a lancé la phrase : la suite attend qu'elle finisse d'elle même (coupée, la suite est oubliée)

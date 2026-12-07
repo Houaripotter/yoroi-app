@@ -30,16 +30,22 @@ export const MA_BARRE_DEFAUT: MaBarre = {
   lb: { barre: BARRE.lb, disques: DISQUES.lb },
 };
 
-/** Une barre plausible : plus de 0 et au plus 60 (kg ou lb), sinon null */
-export function barreValide(v: unknown): number | null {
+/**
+ * Le poids maximum d'une barre, par unite (7 decembre 2026, relecture : 60 valait aussi en lb, ce qui refusait
+ * une barre de 75 lb ; 135 lb est environ 60 kg).
+ */
+export const BARRE_MAX: Record<Unite, number> = { kg: 60, lb: 135 };
+
+/** Une barre plausible : plus de 0 et au plus BARRE_MAX de l'unite, sinon null */
+export function barreValide(v: unknown, u: Unite = 'kg'): number | null {
   const n = typeof v === 'string' ? Number(v.replace(',', '.')) : typeof v === 'number' ? v : NaN;
-  if (!Number.isFinite(n) || n <= 0 || n > 60) return null;
+  if (!Number.isFinite(n) || n <= 0 || n > BARRE_MAX[u]) return null;
   return Math.round(n * 100) / 100;
 }
 
 function lireUnite(v: unknown, u: Unite): MonMateriel {
   const o = (v && typeof v === 'object' ? v : {}) as { barre?: unknown; disques?: unknown };
-  const barre = barreValide(o.barre) ?? MA_BARRE_DEFAUT[u].barre;
+  const barre = barreValide(o.barre, u) ?? MA_BARRE_DEFAUT[u].barre;
   // seulement des disques proposes ; une liste vide reste vide (barre seule), une liste absente reprend la liste habituelle
   const disques = Array.isArray(o.disques)
     ? DISQUES_PROPOSES[u].filter((d) => (o.disques as unknown[]).some((x) => typeof x === 'number' && Math.abs(x - d) < 1e-6))
