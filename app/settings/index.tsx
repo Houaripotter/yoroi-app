@@ -44,7 +44,6 @@ import { Embleme } from '@/components/yoroi/v2/accueil/Ornements';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import { Groupe, TUILE } from '@/components/yoroi/v2/reglages/kit';
 import { EntreePersonnaliser } from '@/components/yoroi/v2/reglages/EntreePersonnaliser';
-import { EntreeSynchro } from '@/components/yoroi/v2/reglages/EntreeSynchro';
 import { resumePersonnaliser, ROUTES_PERSONNALISER } from '@/lib/v2/personnaliser/acces';
 import { usePrefsCourbes } from '@/lib/v2/courbes/prefs';
 import { useEspace } from '@/lib/v2/espace/useEspace';
@@ -70,8 +69,7 @@ import { libelleNiveau } from '@/components/yoroi/v2/corps/libelles';
 import { aDesAppareilsAppaires, isPeerSyncAvailable, onSyncStatusChange } from '@/lib/peerSyncService';
 import { FeuilleLangue, langueEnCours } from '@/components/yoroi/v2/langue/ChoixLangue';
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
-import { largeurColonne } from '@/lib/v2/nav/grandEcran';
-import { Colonne, LargeurPage, Rangee } from '@/components/yoroi/v2/PageLarge';
+import { LargeurPage } from '@/components/yoroi/v2/PageLarge';
 import { chargerEcartes } from '@/lib/v2/seances/exercicesEcartes';
 
 
@@ -224,7 +222,6 @@ export default function Reglages() {
   const niveauSuivi = useNiveauSuivi();
   // 30 octobre 2026 : en grand ecran (Mac, iPad en grande fenetre), la page centree, sans barre laterale ici
   const page = usePageLarge(false);
-  const demi = largeurColonne(page.largeur, 2);
   const rankIndex = armure?.rank.index ?? 0;
   const genre: 'h' | 'f' = espace.personnage === 'guerrier_f' ? 'f' : espace.personnage === 'guerrier_h' ? 'h' : profile?.avatar_gender === 'femme' ? 'f' : 'h';
   // avec la scene qui change, la ligne montre ton choix a toi
@@ -259,10 +256,12 @@ export default function Reglages() {
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + 8, paddingHorizontal: page.grand ? page.marge : 22, paddingBottom: insets.bottom + 40, gap: 10 }} showsVerticalScrollIndicator={false}>
         <EspaceHeader title={traduire("Réglages")} />
 
-        {/* 1er novembre 2026 : la synchro entre tes appareils, en premiere ligne et seule */}
-        <EntreeSynchro grand={page.grand} nbAppareils={synchroNb} appaire={synchroAppaire === true} relie={synchroRelie} onPress={() => go('/sync-devices')} />
+        {/* 7 décembre 2026 (Houari : « réorganise tous les réglages, bien intuitif, bien lisible ») : ton profil et ton
+            style en haut, puis cinq groupes courts, rangés par ce que tu viens faire. Rien n'a été retiré. */}
+        <View style={{ marginTop: 4 }}>
+          <ProfileHeader profile={profile} espace={espace} rankIndex={rankIndex} onPress={() => go('/profile')} onEditPhoto={() => go(ROUTES_PERSONNALISER.photo)} />
+        </View>
 
-        {/* 16 octobre : Personnaliser, tout en haut et bien visible */}
         <EntreePersonnaliser
           scene={scene.image}
           personnage={aUnPersonnage(vu.personnage) ? personnageImage(vu.personnage, rankIndex, genre) : undefined}
@@ -271,55 +270,43 @@ export default function Reglages() {
           onPress={() => go(ROUTES_PERSONNALISER.personnaliser)}
         />
 
-        <View style={{ marginTop: 4 }}>
-          <ProfileHeader profile={profile} espace={espace} rankIndex={rankIndex} onPress={() => go('/profile')} onEditPhoto={() => go(ROUTES_PERSONNALISER.photo)} />
-        </View>
-
-        {/* 7 décembre 2026 (Houari : « les rappels, faciles à trouver ») : une ligne à part, tout en haut */}
+        <Groupe title={traduire("Au quotidien")} />
         <Card>
           <ValueRow first tint={TUILE.or} icon="bell" sticker="rappels" label={traduire("Rappels")} sub={traduire("Ta pesée, tes séances, l’eau")} value={remValue} onPress={() => go('/notifications')} />
+          <ValueRow tint={TUILE.mousse} icon="target" sticker="objectif_semaine" label={traduire("Objectif de la semaine")} sub={espace.joursSemaine?.length ? joursTexte(espace.joursSemaine).replace(/^./, (x) => x.toUpperCase()) : undefined} value={obj ? traduirePluriel(obj, obj > 1, "{0} séance", "{0} séances", obj) : traduire('À choisir')} valueColor={obj ? undefined : c.accent} onPress={() => setObjectifOpen(true)} />
+          <ValueRow tint={TUILE.indigo} icon="dumbbell" sticker="mes_sports" label={traduire("Mes sports")} value={nbSports ? traduirePluriel(nbSports, nbSports > 1, "{0} sport", "{0} sports", nbSports) : traduire('À choisir')} valueColor={nbSports ? undefined : c.accent} onPress={() => go('/espace/sports')} />
+          <ValueRow tint={TUILE.bleu} icon="calendar" sticker="calendrier" label={traduire("Calendrier et clubs")} onPress={() => go('/planning?tab=mois')} />
         </Card>
 
-        {/* 30 octobre 2026 : en grand ecran, Ton entrainement et Tes reglages cote a cote */}
-        <Rangee actif={page.grand}>
-        <Colonne actif={page.grand} largeur={demi} espace={10}>
         <Groupe title={traduire("Ton entraînement")} />
         <Card>
-          <ValueRow first tint={TUILE.indigo} icon="dumbbell" sticker="mes_sports" label={traduire("Mes sports")} value={nbSports ? traduirePluriel(nbSports, nbSports > 1, "{0} sport", "{0} sports", nbSports) : traduire('À choisir')} valueColor={nbSports ? undefined : c.accent} onPress={() => go('/espace/sports')} />
-          <ValueRow tint={TUILE.bleu} icon="calendar" sticker="calendrier" label={traduire("Calendrier et clubs")} onPress={() => go('/planning?tab=mois')} />
-          <ValueRow tint={TUILE.mousse} icon="target" sticker="objectif_semaine" label={traduire("Objectif de la semaine")} sub={espace.joursSemaine?.length ? joursTexte(espace.joursSemaine).replace(/^./, (x) => x.toUpperCase()) : undefined} value={obj ? traduirePluriel(obj, obj > 1, "{0} séance", "{0} séances", obj) : traduire('À choisir')} valueColor={obj ? undefined : c.accent} onPress={() => setObjectifOpen(true)} />
-          {/* 30 octobre 2026 : exercices écartés en séance (lib/v2/seances/exercicesEcartes.ts) */}
+          <ValueRow first tint={TUILE.mousse} icon="target" sticker="objectifs" label={traduire('Ce que tu suis')} sub={traduire('Essentiel, Sportif ou Athlète')} value={libelleNiveau(niveauSuivi.niveau)} onPress={() => go('/niveau-suivi')} />
+          <ValueRow tint={TUILE.indigo} icon="dumbbell" sticker="coach" label={traduire("Coach vocal")} sub={remarqueCoach() ?? detailNiveauCoach(coachVocal)} value={libelleNiveauCoach(coachVocal)} valueColor={coachVocal !== 'off' ? c.successText : undefined} onPress={() => setCoachVocal(niveauSuivant(coachVocal))} />
           <ValueRow tint={TUILE.ardoise} icon="dumbbell" sticker="refresh" label={traduire('Exercices écartés')} value={nbEcartes ? String(nbEcartes) : traduire('Aucun')} onPress={() => go('/settings/exercices-ecartes')} />
           <ValueRow tint={TUILE.bleu} icon="pulse" sticker="bilan" label={traduire("Bilan après chaque mesure")} sub={traduire("Pesée, composition, mensurations et séances")} value={bilanAuto ? traduire('Activé') : traduire('Coupé')} valueColor={bilanAuto ? c.successText : undefined} onPress={() => { const n = !bilanAuto; setBilanAuto(n); ecrireBilanAuto(n).catch(() => {}); }} />
-          {/* 1er novembre 2026 (AU) : niveau d'affichage du corps */}
-          <ValueRow tint={TUILE.mousse} icon="target" sticker="objectifs" label={traduire('Ce que tu suis')} sub={traduire('Essentiel, Sportif ou Athlète')} value={libelleNiveau(niveauSuivi.niveau)} onPress={() => go('/niveau-suivi')} />
         </Card>
 
-        </Colonne>
-        <Colonne actif={page.grand} largeur={demi} espace={10}>
-        {/* 13 octobre, soir : style, appareils et donnees ranges en trois sous-pages, pour une page plus courte.
-            Rien n'a ete retire : chaque ligne d'avant est dans sa sous-page. Le bouton Sauvegarder reste ici. */}
-        <Groupe title={traduire("Tes réglages")} />
+        <Groupe title={traduire("L’app")} />
         <Card>
-          <ValueRow first tint={TUILE.mousse} icon="heart" sticker="sante_appareils" label={traduire("Santé et appareils")} sub={Platform.OS === 'android' ? traduire('Health Connect, montre, balance') : traduire('Apple Santé, montre, balance')} value={santeValue} valueColor={sante?.mode === 'live' ? c.successText : undefined} onPress={() => go('/settings/appareils')} />
-          <ValueRow tint={TUILE.ardoise} icon="save" sticker="donnees" label={traduire("Données et sauvegardes")} sub={backupSub} valueColor={backupLate ? c.accent : undefined} onPress={() => go('/settings/sauvegardes')} action={<MiniAction label={traduire("Sauvegarder")} onPress={backupNow} busy={backingUp} />} />
-          <ValueRow tint={TUILE.bleu} icon="globe" sticker="langue" label={traduire('Langue')} value={langueEnCours()} onPress={() => setLangueOpen(true)} />
+          <ValueRow first tint={TUILE.bleu} icon="globe" sticker="langue" label={traduire('Langue')} value={langueEnCours()} onPress={() => setLangueOpen(true)} />
           <ValueRow tint={TUILE.or} icon="bell" sticker="gong" label={traduire("Sons de l’app")} sub={traduire("Badges, rangs, records et chronos")} value={sonsOn ? traduire('Activés') : traduire('Coupés')} valueColor={sonsOn ? c.successText : undefined} onPress={() => { const n = !sonsOn; setSonsOn(n); ecrireSonsActifs(n).catch(() => {}); }} />
           <ValueRow tint={TUILE.or} icon="bell" sticker="telephone" label={traduire('Vibrations')} sub={traduire('Le petit retour dans la main à chaque appui')} value={vibrationsOn ? traduire('Activées') : traduire('Coupées')} valueColor={vibrationsOn ? c.successText : undefined} onPress={() => { const n = !vibrationsOn; setVibrationsOn(n); changerVibrations(n).catch(() => {}); }} />
-          <ValueRow tint={TUILE.indigo} icon="dumbbell" sticker="coach" label={traduire("Coach vocal")} sub={remarqueCoach() ?? detailNiveauCoach(coachVocal)} value={libelleNiveauCoach(coachVocal)} valueColor={coachVocal !== 'off' ? c.successText : undefined} onPress={() => setCoachVocal(niveauSuivant(coachVocal))} />
         </Card>
 
-        </Colonne>
-        </Rangee>
+        <Groupe title={traduire("Tes données")} />
+        <Card>
+          <ValueRow first tint={TUILE.bleu} icon="sync" sticker="trois_apps" label={traduire("Tes appareils")} sub={traduire("iPhone, iPad et Mac synchronisés")} value={synchroNb > 0 ? String(synchroNb) : undefined} onPress={() => go('/sync-devices')} />
+          <ValueRow tint={TUILE.mousse} icon="heart" sticker="sante_appareils" label={traduire("Santé et appareils")} sub={Platform.OS === 'android' ? traduire('Health Connect, montre, balance') : traduire('Apple Santé, montre, balance')} value={santeValue} valueColor={sante?.mode === 'live' ? c.successText : undefined} onPress={() => go('/settings/appareils')} />
+          <ValueRow tint={TUILE.ardoise} icon="save" sticker="donnees" label={traduire("Données et sauvegardes")} sub={backupSub} valueColor={backupLate ? c.accent : undefined} onPress={() => go('/settings/sauvegardes')} action={<MiniAction label={traduire("Sauvegarder")} onPress={backupNow} busy={backingUp} />} />
+          <ValueRow tint={TUILE.ardoise} icon="info" sticker="info" label={traduire('Mes infos')} sub={traduire('Ton identifiant et ta version, à copier')} onPress={() => go('/settings/mes-infos')} />
+        </Card>
 
-        <Groupe title="YOROI" />
+        <Groupe title={"YOROI"} />
         <Card>
           <ValueRow first tint={TUILE.or} icon="crown" sticker="abonnement" label={traduire("Abonnement")} value={subValue} valueColor={isPremium && !simulateFreeUser ? c.goldDeep : undefined} onPress={isPremium && hasActiveSubscription ? manageSub : () => ouvrirPaywall('reglages')} />
-          <ValueRow tint={TUILE.bleu} icon="info" sticker="aide" label={traduire("Aide et questions")} onPress={() => go('/settings/aide')} />
-          {/* 5 décembre 2026 : Mes infos (identifiant, abonnement, version...), à copier pour l'équipe */}
-          <ValueRow tint={TUILE.ardoise} icon="info" sticker="info" label={traduire('Mes infos')} sub={traduire('Ton identifiant et ta version, à copier')} onPress={() => go('/settings/mes-infos')} />
           <ValueRow tint={TUILE.or} icon="spark" sticker="etincelles" label={traduire(TEXTES_QUOI_DE_NEUF.reglage)} sub={traduire(TEXTES_QUOI_DE_NEUF.reglageSous, VERSION_NOUVEAUTES)} onPress={() => setQuoiDeNeuf(true)} />
           <ValueRow tint={TUILE.indigo} icon="spark" sticker="presentation" label={traduire("Revoir la présentation")} sub={traduire("Personnage, Santé, scène et visite guidée")} onPress={() => go('/nouveautes?revoir=1')} />
+          <ValueRow tint={TUILE.bleu} icon="info" sticker="aide" label={traduire("Aide et questions")} onPress={() => go('/settings/aide')} />
           <ValueRow tint={TUILE.or} icon="star" sticker="noter" label={traduire("Noter l’app")} onPress={rate} />
           <ValueRow tint={TUILE.ardoise} icon="doc" sticker="conditions" label={traduire("Conditions et confidentialité")} onPress={() => go('/settings/legal')} />
         </Card>
