@@ -19,6 +19,7 @@ import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { traduire } from '@/lib/i18n/tr';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { IconeOuSticker } from '@/components/yoroi/v2/ui/StickerIcone';
+import { JeuKabu } from '@/components/yoroi/v2/social/JeuKabu';
 
 interface Props {
   children: ReactNode;
@@ -61,6 +62,9 @@ function ErrorScreen({ error, onRetry, onHome }: { error: Error | null; onRetry:
             {error.message.slice(0, 200)}
           </Ink>
         ) : null}
+
+        {/* 7 décembre 2026 (Houari : « quand un écran plante, mets le petit jeu ») : Kabu saute les kettlebells en attendant */}
+        <JeuKabu />
 
         <View style={{ gap: 10, marginTop: 10 }}>
           <Pressable
