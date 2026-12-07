@@ -13,7 +13,7 @@ import { Sheet } from '@/components/yoroi/v2/seance/Sheet';
 import { Puce, Puces } from '@/components/yoroi/v2/seance/reglages/ReglagesSeanceSons';
 import { useNow } from '@/lib/v2/seance/useNow';
 import {
-  CHRONO_ZERO, chronoEcoule, chronoLancer, chronoPause, fmtHorloge, MINUTEUR_DEPART, MINUTEUR_PAS, minuteurAjuster, minuteurLancer, minuteurPause,
+  CHRONO_ZERO, chronoEcoule, chronoLancer, chronoPause, fmtHorloge, MINUTEUR_DEPART, MINUTEUR_PAS, minuteurAjuster, minuteurFini, minuteurLancer, minuteurPause,
   minuteurReste, minuteurTourne, type Chronometre, type Minuteur,
 } from '@/lib/v2/seance/horloge';
 import { jouerFinRepos } from '@/lib/v2/sons/jouerSeance';
@@ -63,7 +63,8 @@ export function useFinMinuteur(etat: EtatHorloge, setEtat: (f: (e: EtatHorloge) 
     sonne.current = true;
     void jouerFinRepos();
     notificationAsync(NotificationFeedbackType.Success).catch(() => {});
-    setEtat((e) => ({ ...e, minuteur: { finA: null, resteSec: 0 } }));
+    // 7 décembre 2026 (relecture) : retour sur la dernière durée réglée, pour que « Lancer » reparte dessus
+    setEtat((e) => ({ ...e, minuteur: minuteurFini(e.minuteur) }));
   }, [maintenant, tourne]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 

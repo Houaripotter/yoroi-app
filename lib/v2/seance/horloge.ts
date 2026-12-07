@@ -66,10 +66,17 @@ export function dureeNotee(ecouleSec: number): number {
 export const MINUTEUR_MAX = 99 * 60;
 export const MINUTEUR_PAS = 15;
 
-/** finA : l'heure de fin quand il tourne ; resteSec : le temps restant quand il est arrêté */
-export type Minuteur = { finA: number | null; resteSec: number };
+/**
+ * finA : l'heure de fin quand il tourne ; resteSec : le temps restant quand il est arrêté.
+ * regleSec (7 décembre 2026, relecture) : la dernière durée réglée, gardée à part. Après la sonnerie, le minuteur
+ * revient sur elle, et « Lancer » repart dessus (avant, il restait à 0 et Lancer ne faisait plus rien).
+ */
+export type Minuteur = { finA: number | null; resteSec: number; regleSec?: number };
 
 export const MINUTEUR_DEPART: Minuteur = { finA: null, resteSec: 60 };
+
+/** La durée réglée gardée telle quelle (absente si rien n'a encore été réglé) */
+const avecRegle = (regleSec: number | undefined) => (typeof regleSec === 'number' && regleSec > 0 ? { regleSec } : {});
 
 export function minuteurReste(m: Minuteur, maintenant: number): number {
   if (m.finA === null) return Math.max(0, m.resteSec);
@@ -80,21 +87,36 @@ export function minuteurTourne(m: Minuteur, maintenant: number): boolean {
   return m.finA !== null && m.finA > maintenant;
 }
 
+/** Lance (ou reprend) ; à zéro, repart sur la dernière durée réglée s'il y en a une */
 export function minuteurLancer(m: Minuteur, maintenant: number): Minuteur {
-  const r = minuteurReste(m, maintenant);
-  if (r <= 0) return m;
-  return { finA: maintenant + r * 1000, resteSec: r };
+  let r = minuteurReste(m, maintenant);
+  if (r <= 0) {
+    if (!(typeof m.regleSec === 'number' && m.regleSec > 0)) return m;
+    r = m.regleSec;
+  }
+  // au premier lancement, la durée affichée devient la durée réglée ; une reprise après pause la garde
+  return { finA: maintenant + r * 1000, resteSec: r, ...avecRegle(m.regleSec ?? r) };
 }
 
 export function minuteurPause(m: Minuteur, maintenant: number): Minuteur {
-  return { finA: null, resteSec: minuteurReste(m, maintenant) };
+  return { finA: null, resteSec: minuteurReste(m, maintenant), ...avecRegle(m.regleSec) };
 }
 
-/** Moins ou plus 15 s, en marche comme à l'arrêt, sans passer sous zéro */
+/** À la sonnerie : arrêté, de retour sur la dernière durée réglée (la minute de départ si rien n'a été réglé) */
+export function minuteurFini(m: Minuteur): Minuteur {
+  const r = typeof m.regleSec === 'number' && m.regleSec > 0 ? m.regleSec : MINUTEUR_DEPART.resteSec;
+  return { finA: null, resteSec: r, regleSec: r };
+}
+
+/**
+ * Moins ou plus 15 s, en marche comme à l'arrêt, sans passer sous zéro. À l'arrêt, la nouvelle durée devient la
+ * durée réglée ; en marche, la durée réglée ne change pas (on ajuste ce tour seulement).
+ */
 export function minuteurAjuster(m: Minuteur, deltaSec: number, maintenant: number): Minuteur {
   const r = Math.min(MINUTEUR_MAX, Math.max(0, minuteurReste(m, maintenant) + deltaSec));
-  if (m.finA === null || r === 0) return { finA: null, resteSec: r };
-  return { finA: maintenant + r * 1000, resteSec: r };
+  if (m.finA === null) return { finA: null, resteSec: r, ...avecRegle(r > 0 ? r : m.regleSec) };
+  if (r === 0) return { finA: null, resteSec: 0, ...avecRegle(m.regleSec) };
+  return { finA: maintenant + r * 1000, resteSec: r, ...avecRegle(m.regleSec) };
 }
 
 // ─── Chronomètre libre ───

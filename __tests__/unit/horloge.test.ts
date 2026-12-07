@@ -3,7 +3,7 @@
  * tenue, minuteur et chronomètre de l'Horloge.
  */
 import {
-  chronoEcoule, chronoLancer, chronoPause, CHRONO_ZERO, cibleAtteinte, dureeCibleSerie, dureeNotee, fmtHorloge, minuteurAjuster, minuteurLancer,
+  chronoEcoule, chronoLancer, chronoPause, CHRONO_ZERO, cibleAtteinte, dureeCibleSerie, dureeNotee, fmtHorloge, minuteurAjuster, minuteurFini, minuteurLancer,
   minuteurPause, minuteurReste, minuteurTourne, phaseChronoSerie, serieEnDuree,
 } from '../../lib/v2/seance/horloge';
 
@@ -57,22 +57,42 @@ describe('minuteur libre', () => {
     expect(minuteurTourne(m, t)).toBe(true);
     expect(minuteurReste(m, t + 10_000)).toBe(50);
     m = minuteurPause(m, t + 10_000);
-    expect(m).toEqual({ finA: null, resteSec: 50 });
+    expect(m).toEqual({ finA: null, resteSec: 50, regleSec: 60 });
     expect(minuteurReste(m, t + 99_000)).toBe(50);
     m = minuteurLancer(m, t + 20_000);
     expect(minuteurReste(m, t + 70_000)).toBe(0);
     expect(minuteurTourne(m, t + 70_000)).toBe(false);
   });
   it('moins et plus 15 s, en marche comme à l arrêt, jamais sous zéro', () => {
-    expect(minuteurAjuster({ finA: null, resteSec: 60 }, 15, t)).toEqual({ finA: null, resteSec: 75 });
+    expect(minuteurAjuster({ finA: null, resteSec: 60 }, 15, t)).toEqual({ finA: null, resteSec: 75, regleSec: 75 });
     expect(minuteurAjuster({ finA: null, resteSec: 10 }, -15, t)).toEqual({ finA: null, resteSec: 0 });
     const enMarche = minuteurAjuster({ finA: t + 30_000, resteSec: 30 }, 15, t);
     expect(minuteurReste(enMarche, t)).toBe(45);
     expect(minuteurAjuster({ finA: t + 10_000, resteSec: 10 }, -15, t)).toEqual({ finA: null, resteSec: 0 });
   });
-  it('à zéro, lancer ne fait rien', () => {
+  it('à zéro sans durée réglée, lancer ne fait rien', () => {
     const m = { finA: null, resteSec: 0 };
     expect(minuteurLancer(m, t)).toBe(m);
+  });
+  it('après la sonnerie, le minuteur revient sur la durée réglée et Lancer repart dessus (relecture)', () => {
+    // réglé à 1 min 30 à l'arrêt, lancé, mis en pause, repris, puis fini
+    let m = minuteurAjuster({ finA: null, resteSec: 75 }, 15, t);
+    m = minuteurLancer(m, t);
+    m = minuteurPause(m, t + 20_000);
+    expect(m.resteSec).toBe(70);
+    m = minuteurLancer(m, t + 30_000);
+    // plus 15 s en marche : ce tour seulement
+    m = minuteurAjuster(m, 15, t + 30_000);
+    expect(m.regleSec).toBe(90);
+    m = minuteurFini(m);
+    expect(m).toEqual({ finA: null, resteSec: 90, regleSec: 90 });
+    const relance = minuteurLancer(m, t + 200_000);
+    expect(minuteurTourne(relance, t + 200_000)).toBe(true);
+    expect(minuteurReste(relance, t + 200_000)).toBe(90);
+    // même un état à 0 (ancienne fin) repart sur la durée réglée
+    expect(minuteurReste(minuteurLancer({ finA: null, resteSec: 0, regleSec: 45 }, t), t)).toBe(45);
+    // rien de réglé : la minute de départ
+    expect(minuteurFini({ finA: t, resteSec: 0 }).resteSec).toBe(60);
   });
 });
 
