@@ -47,14 +47,36 @@ const MAX_NOTIFICATIONS = 100;
  * data.__i18n (voir sourceNotif() dans lib/notificationLangue.ts) permet de la réafficher plus tard
  * dans une autre langue ; il est rangé dans src et retiré de data.
  */
-export async function saveNotification(
+/**
+ * 7 décembre 2026 (Houari : « les notifications sont en double des fois ») : la même notification arrivait jusqu'à
+ * trois fois dans la cloche (reçue app ouverte, touchée, puis relue au retour dans l'app). Maintenant : une entrée
+ * par notification (son identifiant, __nativeId), et la même phrase dans la même minute n'est pas recopiée.
+ * Les enregistrements passent l'un après l'autre (deux à la fois se marchaient dessus).
+ */
+const MEME_PHRASE_MS = 90_000;
+let fileCloche: Promise<void> = Promise.resolve();
+
+export function estDoublon(existantes: readonly Pick<NotificationHistoryItem, 'title' | 'body' | 'type' | 'timestamp' | 'data'>[], n: { title: string; body: string; type: string; data?: Record<string, any> }, maintenant = Date.now()): boolean {
+  const natif = n.data?.__nativeId;
+  if (natif && existantes.some((e) => (e.data as any)?.__nativeId === natif)) return true;
+  return existantes.some((e) => e.title === n.title && e.body === n.body && e.type === n.type && Math.abs(maintenant - e.timestamp) < MEME_PHRASE_MS);
+}
+
+export function saveNotification(
   title: string,
   body: string,
   type: string = 'general',
   data?: Record<string, any>,
 ): Promise<void> {
+  const tache = fileCloche.then(() => enregistrer(title, body, type, data));
+  fileCloche = tache.catch(() => undefined);
+  return tache;
+}
+
+async function enregistrer(title: string, body: string, type: string, data?: Record<string, any>): Promise<void> {
   try {
     const notifications = await getNotifications();
+    if (estDoublon(notifications, { title, body, type, data })) return;
     const langue = preparerEntree(title, body, data);
 
     const item: NotificationHistoryItem = {

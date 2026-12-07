@@ -19,7 +19,7 @@ import type { NotificationHistoryItem } from '@/lib/notificationHistoryService';
 import { localiserNotification } from '@/lib/notificationLangue';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { cheminDirect } from '@/lib/v2/nav/direct';
-import { cibleDeNotification, deposerCible } from '@/lib/v2/notifications/toucher';
+import { ROUTE_CLOCHE, cibleDeNotification, deposerCible, donneesSures } from '@/lib/v2/notifications/toucher';
 import { traduire, traduirePluriel, LANG, LOCALE } from '@/lib/i18n/tr';
 
 const NB = ' ';
@@ -172,13 +172,13 @@ export default function CentreNotifications() {
       DeviceEventEmitter.emit('YOROI_NOTIF_READ');
     }
     // 18 octobre 2026 : une fin de séance ouvre la carte de CETTE séance (ou tes séances si elle n'existe plus)
-    const workoutId = String(item.data?.workoutId ?? '');
-    if (/^workouts?_complete(d)?$/.test(item.type) || /^workouts?_complete(d)?$/.test(String(item.data?.type ?? ''))) {
-      const cible = cibleDeNotification(item.data, /^[a-zA-Z0-9_-]{1,64}$/.test(workoutId) ? { workoutId } : {});
-      if (cible) {
-        deposerCible(cible, '');
-        return;
-      }
+    // 7 décembre 2026 : la même destination que quand tu touches la notification sur l'écran verrouillé
+    // (lib/v2/notifications/toucher.ts) ; les anciennes entrées gardent leur table d'avant en secours
+    const donnees = { ...(item.data ?? {}), type: String(item.data?.type ?? item.type) };
+    const cible = cibleDeNotification(donnees, donneesSures(donnees));
+    if (cible && !(cible.type === 'route' && cible.href === ROUTE_CLOCHE)) {
+      deposerCible(cible, '');
+      return;
     }
     const r = routeFor(item);
     if (r) router.push(r as any);

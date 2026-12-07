@@ -312,16 +312,27 @@ function RootLayoutContent() {
   // Vague 27 : rappel doux de la pesee habituelle (jamais de demande d'autorisation ici),
   // reprogramme au lancement, au retour dans l'app et apres chaque pesee
   useEffect(() => {
+    // 7 décembre 2026 (Houari : notifications en double) : chaque reprogrammation annule puis reprogramme. Lancées
+    // ensemble (démarrage et retour dans l'app au même moment), elles annulaient chacune avant que l'autre ait fini
+    // et les rappels arrivaient en double. Une seule à la fois ; un appel pendant ce temps la relance une fois après.
+    let enCours = false;
+    let encore = false;
+    const faire = async () => {
+      const { planifierRappelPesee } = await import('@/lib/v2/pesee/rappelHabitude');
+      await planifierRappelPesee();
+      // 14 octobre 2026 : rappels de seance dates, sans les jours deja faits (lib/v2/notifications/discipline.ts)
+      const { notificationService } = await import('@/lib/notificationService');
+      await notificationService.replanifierSeances();
+    };
     const replan = () => {
       // 18 octobre 2026 : pas pendant la visite guidee avec l'exemple (les rappels suivent tes donnees, refaits a la fin)
       if (vitrineActive()) return;
-      import('@/lib/v2/pesee/rappelHabitude')
-        .then(({ planifierRappelPesee }) => planifierRappelPesee())
-        .catch(() => {});
-      // 14 octobre 2026 : rappels de seance dates, sans les jours deja faits (lib/v2/notifications/discipline.ts)
-      import('@/lib/notificationService')
-        .then(({ notificationService }) => notificationService.replanifierSeances())
-        .catch(() => {});
+      if (enCours) { encore = true; return; }
+      enCours = true;
+      void faire().catch(() => {}).finally(() => {
+        enCours = false;
+        if (encore) { encore = false; replan(); }
+      });
     };
     replan();
     const app = AppState.addEventListener('change', (state) => {
@@ -362,7 +373,7 @@ function RootLayoutContent() {
       const { title, body, data } = notification.request.content;
       if (title) {
         const type = (data?.type as string) ?? 'general';
-        saveNotification(title, body ?? '', type, data as Record<string, any> | undefined).catch(() => {});
+        saveNotification(title, body ?? '', type, { ...(data as Record<string, any> | undefined), __nativeId: notification.request.identifier }).catch(() => {});
       }
     });
 
@@ -373,7 +384,7 @@ function RootLayoutContent() {
 
       if (title) {
         const type = (data?.type as string) ?? 'general';
-        saveNotification(title, body ?? '', type, data as Record<string, any> | undefined).catch(() => {});
+        saveNotification(title, body ?? '', type, { ...(data as Record<string, any> | undefined), __nativeId: response.notification.request.identifier }).catch(() => {});
       }
 
       // 18 octobre 2026 : la cible attend que la navigation soit prete (demarrage a froid compris) et

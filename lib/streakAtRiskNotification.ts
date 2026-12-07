@@ -62,7 +62,20 @@ const computeCurrentStreak = (dates: string[]): number => {
  *  - à chaque foreground si > 20h et < 23h
  *  - programmé quotidiennement à 20h via notification planifiée
  */
+let verificationEnCours = false;
+
 export async function checkAndNotifyStreakAtRisk(): Promise<void> {
+  // 7 décembre 2026 : démarrage et retour dans l'app au même moment envoyaient deux fois la notification
+  if (verificationEnCours) return;
+  verificationEnCours = true;
+  try {
+    await verifier();
+  } finally {
+    verificationEnCours = false;
+  }
+}
+
+async function verifier(): Promise<void> {
   try {
     // 1. Vérifier que la feature est activée
     const enabled = await AsyncStorage.getItem(ENABLED_KEY);
@@ -119,6 +132,10 @@ export async function checkAndNotifyStreakAtRisk(): Promise<void> {
     // Pas de demande d'autorisation surprise : on n'envoie que si déjà autorisé
     const { status } = await Notifications.getPermissionsAsync();
     if (status !== 'granted') return;
+    // 7 décembre 2026 : « Protège ta série » est programmé chaque jour : il prévient déjà, pas une deuxième fois
+    const prevu = await Notifications.getAllScheduledNotificationsAsync().catch(() => []);
+    if (prevu.some((n) => (n.content?.data as Record<string, unknown> | undefined)?.type === 'streak')) return;
+    await AsyncStorage.setItem(LAST_SENT_KEY, todayStr);
 
     await Notifications.scheduleNotificationAsync({
       content: {

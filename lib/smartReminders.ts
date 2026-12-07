@@ -10,7 +10,6 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { getAllMeasurements, getAllWorkouts, Measurement } from './storage';
 import logger from '@/lib/security/logger';
-import { saveNotification } from '@/lib/notificationHistoryService';
 import { contenuSansSante } from '@/lib/v2/notifications/texte';
 
 // ============================================
@@ -542,8 +541,8 @@ export const scheduleSmartNotification = async (
       },
     });
 
-    // Sauvegarder dans la cloche de notifications
-    saveNotification(propre.title, propre.body, message.type, { identifier }).catch(() => {});
+    // 7 décembre 2026 : la cloche le reçoit quand il arrive (app/_layout.tsx), plus à la programmation : il y
+    // apparaissait des heures avant, puis une deuxième fois à l'arrivée
 
     return identifier;
   } catch (error) {

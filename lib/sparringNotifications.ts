@@ -148,7 +148,7 @@ export const scheduleSparringReminders = async (
             title: traduire('Objectif en attente'),
             body: traduire("Ton objectif contre {0} : \"{1}\", ça fait {2} jours sans sparring", name, goal, days),
             // de quoi réafficher l'historique dans une autre langue
-            data: sourceNotif(src('Objectif en attente'), src("Ton objectif contre {0} : \"{1}\", ça fait {2} jours sans sparring", name, goal, days)),
+            data: { type: 'sparring', ...sourceNotif(src('Objectif en attente'), src("Ton objectif contre {0} : \"{1}\", ça fait {2} jours sans sparring", name, goal, days)) },
           },
           {
             seconds: 5,
@@ -165,7 +165,7 @@ export const scheduleSparringReminders = async (
           {
             title: traduire("Sparring avec {0} ?", name),
             body: traduire("Objectif en cours : {0}", goal),
-            data: sourceNotif(src("Sparring avec {0} ?", name), src("Objectif en cours : {0}", goal)),
+            data: { type: 'sparring', ...sourceNotif(src("Sparring avec {0} ?", name), src("Objectif en cours : {0}", goal)) },
           },
           tomorrowAt9am(),
         );

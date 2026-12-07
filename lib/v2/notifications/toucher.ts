@@ -42,7 +42,23 @@ const ROUTES_PAR_TYPE: Record<string, string> = {
   programme_du_jour: '/programmes',
   // 5 décembre 2026 : le rappel de séance du coach ouvre aussi tes programmes, la séance du jour en haut
   rappel_coach: '/programmes',
+  // 7 décembre 2026 (Houari : « quand je clique, je veux que ça m'emmène quelque part ») : celles qui n'ouvraient rien
+  trial_reminder: '/settings',
+  cloud_sync_available: '/settings/sauvegardes',
+  health_tip: '/ideas',
+  sparring: '/sparring-partners',
+  training: '/seance',
+  streak: '/seance',
 };
+
+/** Les rappels malins : l'écran de ce qu'ils rappellent */
+const ROUTES_RAPPEL_MALIN: Record<string, string> = { weight: '/pesee', training: '/seance', streak: '/seance', hydration: '/hydration', measurements: '/measurements' };
+
+/** Traitées ailleurs (Yoroi Chat, fil, amis : lib/messenger/push.ts) ou sur place (fin de minuteur) : pas de repli */
+const SANS_REPLI = new Set(['timer_finished', 'yoroi_social', 'messenger', 'appel', 'appel_groupe', 'fil', 'messenger_connexion', 'smart_check']);
+
+/** Une notification sans écran précis ouvre la cloche, où tu la retrouves en entier */
+export const ROUTE_CLOCHE = '/notification-center';
 
 /** Écrans de données qui ne sont pas des routes : le Dojo est un onglet */
 const ECRANS_ONGLETS: Record<string, string> = { home: '/(tabs)', dojo: '/(tabs)/dojo' };
@@ -62,13 +78,29 @@ export function cibleDeNotification(
   if (valide.workoutId) return { type: 'seance', ref: valide.workoutId };
   // fin de séance sans identifiant (anciennes notifications Health Connect) : tes séances
   if (TYPES_SEANCE.has(type)) return { type: 'seances' };
+  if (type === 'smart_reminder') {
+    const kind = typeof data?.kind === 'string' ? data.kind : '';
+    return { type: 'route', href: ROUTES_RAPPEL_MALIN[kind] ?? '/seance' };
+  }
   if (ROUTES_PAR_TYPE[type]) return { type: 'route', href: ROUTES_PAR_TYPE[type] };
   if (valide.screen) {
     const base = ECRANS_ONGLETS[valide.screen] ?? `/${valide.screen}`;
     const href = valide.id ? `${base}?id=${valide.id}` : base;
     return { type: 'route', href: cheminDirect(href) };
   }
-  return null;
+  if (SANS_REPLI.has(type)) return null;
+  return { type: 'route', href: ROUTE_CLOCHE };
+}
+
+/** La lecture sûre des données d'une notification : seuls ces champs servent à construire une route */
+export function donneesSures(data: Record<string, unknown> | null | undefined): { workoutId?: string; screen?: string; id?: string } {
+  const r: { workoutId?: string; screen?: string; id?: string } = {};
+  if (!data) return r;
+  if (typeof data.workoutId === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(data.workoutId)) r.workoutId = data.workoutId;
+  if (typeof data.screen === 'string' && /^[a-zA-Z0-9_/-]{1,99}$/.test(data.screen)) r.screen = data.screen;
+  const id = typeof data.id === 'number' ? String(data.id) : data.id;
+  if (typeof id === 'string' && /^\d{1,12}$/.test(id)) r.id = id;
+  return r;
 }
 
 /** La même réponse (même notification, même bouton) n'ouvre qu'un écran : listener et lecture au démarrage peuvent la donner tous les deux */
