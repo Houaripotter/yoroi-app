@@ -23611,5 +23611,7 @@
 "Abonnements": "Following",
 "Amis": "Friends",
 "Suivre": "Follow",
-"Suivre {0}": "Follow {0}"
+"Suivre {0}": "Follow {0}",
+"+{0} points dans ton classement INRO": "+{0} points in your INRO ranking",
+"Tes amis INRO la voient, et tu gagnes 20 points dans ton classement.": "Your INRO friends see it, and you earn 20 points in your ranking."
 }

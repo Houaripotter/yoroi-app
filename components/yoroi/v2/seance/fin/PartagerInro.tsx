@@ -56,8 +56,8 @@ export function PartagerInro() {
     ? traduire('Partagée dans INRO')
     : etat === 'erreur' ? traduire('Le partage n’a pas marché') : traduire('Partager dans INRO');
   const sous = etat === 'fait'
-    ? (points > 0 ? traduire('+{0} points dans ta ligue INRO', points) : traduire('Tes points du jour sont déjà comptés'))
-    : etat === 'erreur' ? traduire('Vérifie ta connexion et réessaie.') : traduire('Tes amis INRO la voient, et tu gagnes 20 points dans ta ligue.');
+    ? (points > 0 ? traduire('+{0} points dans ton classement INRO', points) : traduire('Tes points du jour sont déjà comptés'))
+    : etat === 'erreur' ? traduire('Vérifie ta connexion et réessaie.') : traduire('Tes amis INRO la voient, et tu gagnes 20 points dans ton classement.');
 
   return (
     <Pressable
