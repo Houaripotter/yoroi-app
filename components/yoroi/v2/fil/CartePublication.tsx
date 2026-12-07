@@ -7,7 +7,7 @@ import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useEffect, useRef, useState } from 'react';
 import { ActionSheetIOS, Animated, Platform, Pressable, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Heart, MessageCircle } from 'lucide-react-native';
+import { Heart, MessageCircle, Plus } from 'lucide-react-native';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { Image } from 'expo-image';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
@@ -63,8 +63,11 @@ export function CartePublication({
   onOuvrir,
   onSignaler,
   onRetiree,
+  onSuivre,
 }: {
   p: Publication;
+  /** 7 décembre 2026 : « + Suivre » sur la publication de quelqu'un qu'on ne suit pas encore, comme INRO */
+  onSuivre?: () => void;
   onOuvrir?: () => void;
   onSignaler: (p: Publication) => void;
   /** la publication sort du fil (masquée, supprimée, auteur bloqué) */
@@ -170,12 +173,24 @@ export function CartePublication({
             {ilYA(p.created_at)}
           </Ink>
         </View>
+        {onSuivre && !p.is_mine && !p.is_friend && !p.followed_by_me ? (
+          <Pressable onPress={() => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); onSuivre(); }} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Suivre {0}', p.pseudo)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 36, paddingHorizontal: 8, opacity: pressed ? 0.6 : 1 })}>
+            <Plus size={16} color={c.accentText} strokeWidth={2.6} />
+            <Ink size={14.5} weight="extraBold" color={c.accentText}>{traduire('Suivre')}</Ink>
+          </Pressable>
+        ) : null}
         <Pressable onPress={menu} hitSlop={10} accessibilityRole="button" accessibilityLabel={traduire('Plus d’actions')} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
           <Ink size={22} weight="black" color={c.textSecondary}>
             ···
           </Ink>
         </Pressable>
       </View>
+
+      {p.body ? (
+        <Ink size={15} weight="medium" style={{ lineHeight: 21, paddingHorizontal: 2 }}>
+          {p.body}
+        </Ink>
+      ) : null}
 
       <Pressable onPress={toucher} accessibilityHint={traduire('Touche deux fois pour aimer')} style={{ gap: 10 }}>
         {resume ? (
@@ -213,12 +228,6 @@ export function CartePublication({
           <Heart size={96} color="#FFFFFF" fill="#FFFFFF" />
         </Animated.View>
       </Pressable>
-
-      {p.body ? (
-        <Ink size={15} weight="medium" style={{ lineHeight: 21, paddingHorizontal: 2 }}>
-          {p.body}
-        </Ink>
-      ) : null}
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: 2 }}>
         <Pressable

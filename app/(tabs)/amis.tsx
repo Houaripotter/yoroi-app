@@ -34,7 +34,8 @@ import { useDefilementBarre } from '@/lib/v2/nav/barreDefilement';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
-import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
+import { FIL_CHANGED_EVENT, lireFilSource, suivre } from '@/lib/v2/social/fil';
+import type { SourceFil } from '@/lib/v2/social/fil';
 import { codeErreur } from '@/lib/v2/social/compte';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import type { Publication } from '@/lib/v2/social/fil';
@@ -250,6 +251,8 @@ export default function AmisScreen() {
   const { nonLus, demandes } = useBadgeMessenger();
   const [onglet, setOnglet] = useState<Onglet>('fil');
   const [pubs, setPubs] = useState<Publication[] | null>(null);
+  // 7 décembre 2026 (Houari : « pareil qu'INRO ») : Découvrir, Abonnements, Amis
+  const [source, setSource] = useState<SourceFil>('decouvrir');
   // 6 décembre 2026 : sans réseau, on le dit, au lieu d'afficher un fil vide
   const [horsLigne, setHorsLigne] = useState(false);
   const [signalement, setSignalement] = useState<SignalementOuvert>(null);
@@ -280,15 +283,15 @@ export default function AmisScreen() {
 
   const chargerFil = useCallback(async () => {
     try {
-      const r = await lireFil(null);
-      setPubs(r.slice(0, 10));
+      const r = await lireFilSource(source, null);
+      setPubs(r.slice(0, 20));
       setHorsLigne(false);
     } catch (e) {
       logger.warn('[amis] fil', e);
       setHorsLigne(codeErreur(e) !== 'non_connecte');
       setPubs((p) => p ?? []);
     }
-  }, []);
+  }, [source]);
 
   useEffect(() => {
     if (!pret) return;
@@ -340,6 +343,19 @@ export default function AmisScreen() {
     <>
       {blocDemandes}
       {entrees.length ? <RondsAmis entrees={entrees} onToi={publier} onAmi={() => setOnglet('classement')} /> : null}
+      {/* 7 décembre 2026 : la barre pour partager, puis d'où vient le fil, comme INRO */}
+      <Pressable onPress={() => { tapLeger(); publier(); }} accessibilityRole="button" accessibilityLabel={traduire('Partager un moment')} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, paddingRight: 14, borderRadius: 22, borderWidth: 1, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : c.surface })}>
+        <Avatar cle={entrees.find((e) => e.moi)?.avatar ?? 'kabuto'} taille={40} />
+        <Ink size={15} weight="bold" color={c.textSecondary} style={{ flex: 1 }} numberOfLines={1}>{traduire('Partage ta séance ou un moment')}</Ink>
+        <Plus size={22} color={c.accentText} strokeWidth={2.6} />
+      </Pressable>
+      <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderBottomWidth: 1, borderColor: c.divider }}>
+        {([['decouvrir', traduire('Découvrir')], ['abonnements', traduire('Abonnements')], ['amis', traduire('Amis')]] as const).map(([id, label]) => (
+          <Pressable key={id} onPress={() => { tapLeger(); setPubs(null); setSource(id); }} accessibilityRole="tab" accessibilityState={{ selected: source === id }} style={{ flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: source === id ? c.accent : 'transparent' }}>
+            <Ink size={15} weight="black" color={source === id ? c.ink : c.textSecondary}>{label}</Ink>
+          </Pressable>
+        ))}
+      </View>
       {pubs && pubs.length ? (
         pubs.map((p) => (
           <CartePublication
@@ -348,6 +364,10 @@ export default function AmisScreen() {
             onOuvrir={() => router.push({ pathname: '/publication/[id]', params: { id: p.id } })}
             onSignaler={(x) => setSignalement({ cible: { type: 'post', id: x.id }, auteurId: x.author, pseudo: x.pseudo })}
             onRetiree={(id, auteur) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur)))}
+            onSuivre={() => {
+              setPubs((l) => (l ?? []).map((x) => (x.author === p.author ? { ...x, followed_by_me: true } : x)));
+              void suivre(p.author).catch((e) => logger.warn('[amis] suivre', e));
+            }}
           />
         ))
       ) : pubs && horsLigne ? (
@@ -358,7 +378,7 @@ export default function AmisScreen() {
           <BoutonPrincipal label={traduire('Publier')} onPress={publier} />
         </Carte>
       ) : null}
-      {pubs && pubs.length >= 10 ? (
+      {pubs && pubs.length >= 20 ? (
         <Pressable onPress={() => router.push('/fil')} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Voir tout le fil')}</Ink>
         </Pressable>

@@ -53,7 +53,13 @@ export interface Publication {
   comments: number;
   liked_by_me: boolean;
   is_mine: boolean;
+  /** 7 décembre 2026 (feed_v2) : l'auteur est mon ami, ou je le suis déjà (ou demande en attente) */
+  is_friend?: boolean;
+  followed_by_me?: boolean;
 }
+
+/** 7 décembre 2026 (Houari : « pareil qu'INRO ») : d'où vient le fil */
+export type SourceFil = 'decouvrir' | 'abonnements' | 'amis';
 
 export interface Commentaire {
   id: string;
@@ -131,6 +137,12 @@ async function rpc<T>(nom: string, params?: Record<string, unknown>): Promise<T>
 /** Le fil : mes publications, celles de mes amis et des gens que je suis. auteur : la page d'une seule personne. */
 export async function lireFil(avant?: string | null, auteur?: string | null): Promise<Publication[]> {
   const r = await rpc<Publication[]>('feed', { p_before: avant ?? null, p_limit: 20, p_author: auteur ?? null });
+  return r ?? [];
+}
+
+/** Le fil selon la source : Découvrir (tout ce que je peux voir), Abonnements, Amis */
+export async function lireFilSource(source: SourceFil, avant?: string | null): Promise<Publication[]> {
+  const r = await rpc<Publication[]>('feed_v2', { p_source: source, p_before: avant ?? null, p_limit: 20 });
   return r ?? [];
 }
 
