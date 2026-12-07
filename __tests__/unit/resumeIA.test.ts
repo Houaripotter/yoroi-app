@@ -123,3 +123,20 @@ describe('ouvrir Claude ou ChatGPT', () => {
     }
   });
 });
+
+describe('libellés en toutes lettres pour l’outil des langues (relecture du 7 décembre 2026)', () => {
+  const { libelleDemande } = require('@/lib/v2/ia/resumeIA');
+  it('chaque demande a son libellé traduit, le même texte qu’avant', () => {
+    for (const d of DEMANDES) expect(libelleDemande(d.id)).toBe(d.libelle);
+  });
+  it('plus aucun libellé de liste passé en variable à traduire', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const racine = path.join(__dirname, '..', '..');
+    for (const f of ['app/demander-ia.tsx', 'lib/v2/ia/resumeIA.ts', 'components/yoroi/v2/seance/CreerExercice.tsx']) {
+      const src: string = fs.readFileSync(path.join(racine, f), 'utf8');
+      expect(src).not.toMatch(/traduire\((k|d|e|t)\.(libelle|sous|exemple)\)/);
+      expect(src).not.toMatch(/traduire\(JOURS\[/);
+    }
+  });
+});

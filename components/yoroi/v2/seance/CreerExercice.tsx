@@ -34,28 +34,31 @@ export const STICKER_MUSCLE: Record<string, NomSticker> = {
   DOS: 'zones_corps', 'ÉPAULES': 'muscle', JAMBES: 'force', ISCHIOS: 'force', MOLLETS: 'chaussure', COU: 'cou',
 };
 
-const EQUIPEMENTS: { id: EquipementPerso; libelle: string }[] = [
-  { id: 'machine', libelle: 'Machine' },
-  { id: 'haltere', libelle: 'Haltères' },
-  { id: 'barre', libelle: 'Barre' },
-  { id: 'poulie', libelle: 'Poulie' },
-  { id: 'disque', libelle: 'Disque' },
-  { id: 'kettlebell', libelle: 'Kettlebell' },
-  { id: 'elastique', libelle: 'Élastique' },
-  { id: 'sangles', libelle: 'Sangles' },
-  { id: 'aucun', libelle: 'Poids du corps' },
-  { id: 'autre', libelle: 'Autre' },
+// 7 décembre 2026 (relecture) : chaque libellé est écrit en toutes lettres dans son appel à traduire, la seule forme
+// que l'outil des langues (scripts/i18n/langues.py) sait trouver ; un libellé passé en variable n'était jamais
+// proposé à la traduction.
+const EQUIPEMENTS: { id: EquipementPerso; libelle: () => string }[] = [
+  { id: 'machine', libelle: () => traduire('Machine') },
+  { id: 'haltere', libelle: () => traduire('Haltères') },
+  { id: 'barre', libelle: () => traduire('Barre') },
+  { id: 'poulie', libelle: () => traduire('Poulie') },
+  { id: 'disque', libelle: () => traduire('Disque') },
+  { id: 'kettlebell', libelle: () => traduire('Kettlebell') },
+  { id: 'elastique', libelle: () => traduire('Élastique') },
+  { id: 'sangles', libelle: () => traduire('Sangles') },
+  { id: 'aucun', libelle: () => traduire('Poids du corps') },
+  { id: 'autre', libelle: () => traduire('Autre') },
 ];
 
-const TYPES: { id: TypePerso; libelle: string; exemple: string }[] = [
-  { id: 'poids_reps', libelle: 'Charge et répétitions', exemple: 'Développé couché, curl' },
-  { id: 'pdc_reps', libelle: 'Répétitions au poids du corps', exemple: 'Tractions, pompes, burpees' },
-  { id: 'leste', libelle: 'Poids du corps lesté', exemple: 'Tractions lestées, dips lestés' },
-  { id: 'assiste', libelle: 'Poids du corps assisté', exemple: 'Tractions assistées à la machine' },
-  { id: 'duree', libelle: 'Durée', exemple: 'Gainage, étirements' },
-  { id: 'duree_poids', libelle: 'Durée et charge', exemple: 'Gainage lesté, chaise contre le mur' },
-  { id: 'distance_duree', libelle: 'Distance et durée', exemple: 'Course, vélo, rameur' },
-  { id: 'poids_distance', libelle: 'Charge et distance', exemple: 'Marche du fermier, traîneau' },
+const TYPES: { id: TypePerso; libelle: () => string; exemple: () => string }[] = [
+  { id: 'poids_reps', libelle: () => traduire('Charge et répétitions'), exemple: () => traduire('Développé couché, curl') },
+  { id: 'pdc_reps', libelle: () => traduire('Répétitions au poids du corps'), exemple: () => traduire('Tractions, pompes, burpees') },
+  { id: 'leste', libelle: () => traduire('Poids du corps lesté'), exemple: () => traduire('Tractions lestées, dips lestés') },
+  { id: 'assiste', libelle: () => traduire('Poids du corps assisté'), exemple: () => traduire('Tractions assistées à la machine') },
+  { id: 'duree', libelle: () => traduire('Durée'), exemple: () => traduire('Gainage, étirements') },
+  { id: 'duree_poids', libelle: () => traduire('Durée et charge'), exemple: () => traduire('Gainage lesté, chaise contre le mur') },
+  { id: 'distance_duree', libelle: () => traduire('Distance et durée'), exemple: () => traduire('Course, vélo, rameur') },
+  { id: 'poids_distance', libelle: () => traduire('Charge et distance'), exemple: () => traduire('Marche du fermier, traîneau') },
 ];
 
 /** Le type le plus probable selon le matériel : l'utilisateur peut toujours le changer */
@@ -222,7 +225,7 @@ export function CreerExercice({ visible, onClose, nomDepart, muscleDepart, libel
           <View style={{ gap: 10 }}>
             {titreSection(traduire('Le matériel'))}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {EQUIPEMENTS.map((e) => puce(e.id, traduire(e.libelle), equipement === e.id, () => setEquipement(equipement === e.id ? null : e.id)))}
+              {EQUIPEMENTS.map((e) => puce(e.id, e.libelle(), equipement === e.id, () => setEquipement(equipement === e.id ? null : e.id)))}
             </View>
           </View>
 
@@ -262,8 +265,8 @@ export function CreerExercice({ visible, onClose, nomDepart, muscleDepart, libel
                       {on ? <View style={{ width: 11, height: 11, borderRadius: 6, backgroundColor: c.accentText }} /> : null}
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Ink size={14.5} weight="extraBold">{traduire(t.libelle)}</Ink>
-                      <Ink size={12} color={c.textSecondary}>{traduire('Par exemple : {0}', traduire(t.exemple))}</Ink>
+                      <Ink size={14.5} weight="extraBold">{t.libelle()}</Ink>
+                      <Ink size={12} color={c.textSecondary}>{traduire('Par exemple : {0}', t.exemple())}</Ink>
                     </View>
                   </Pressable>
                 );

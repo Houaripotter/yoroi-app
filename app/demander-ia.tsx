@@ -30,7 +30,7 @@ import { chargerProgrammesPerso } from '@/lib/v2/programmes/monProgramme';
 import { chargerProgrammeActif, libelleSemaine } from '@/lib/v2/programmes/suivi';
 import { programmeParId } from '@/lib/v2/programmes/catalogue';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
-import { CHOIX_PAR_DEFAUT, DEMANDES, LIENS_IA, fabriquerResume, texteAEnvoyer } from '@/lib/v2/ia/resumeIA';
+import { CHOIX_PAR_DEFAUT, DEMANDES, LIENS_IA, fabriquerResume, libelleDemande, texteAEnvoyer } from '@/lib/v2/ia/resumeIA';
 import type { ChoixResume, IdDemande, IdIA, PeseeResume, ProfilResume, ProgrammeResume } from '@/lib/v2/ia/resumeIA';
 import { safeOpenURL } from '@/lib/security/validators';
 import { selectionAsync, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
@@ -77,13 +77,16 @@ async function chargerDonnees(): Promise<Donnees> {
   return { trainings, profil, programme, pesees: pesees.map((w) => ({ date: w.date, weight: w.weight, fat_percent: w.fat_percent ?? null })) };
 }
 
-const CASES: { cle: keyof Omit<ChoixResume, 'semaines'>; libelle: string; sous: string; sante?: boolean }[] = [
-  { cle: 'profil', libelle: 'Mon profil', sous: 'Objectif, expérience, sports, jours' },
-  { cle: 'seances', libelle: 'Mes séances', sous: 'Exercices, charges et répétitions' },
-  { cle: 'records', libelle: 'Mes records', sous: 'Ta meilleure série par exercice' },
-  { cle: 'programme', libelle: 'Mon programme', sous: 'Celui que tu suis en ce moment' },
-  { cle: 'pesees', libelle: 'Mes pesées', sous: 'Poids et masse grasse', sante: true },
-  { cle: 'cardio', libelle: 'Cœur et calories', sous: 'Fréquence cardiaque et calories des séances', sante: true },
+// 7 décembre 2026 (relecture) : chaque libellé est écrit en toutes lettres dans son appel à traduire, la seule forme
+// que l'outil des langues (scripts/i18n/langues.py) sait trouver ; un libellé passé en variable n'était jamais
+// proposé à la traduction.
+const CASES: { cle: keyof Omit<ChoixResume, 'semaines'>; libelle: () => string; sous: () => string; sante?: boolean }[] = [
+  { cle: 'profil', libelle: () => traduire('Mon profil'), sous: () => traduire('Objectif, expérience, sports, jours') },
+  { cle: 'seances', libelle: () => traduire('Mes séances'), sous: () => traduire('Exercices, charges et répétitions') },
+  { cle: 'records', libelle: () => traduire('Mes records'), sous: () => traduire('Ta meilleure série par exercice') },
+  { cle: 'programme', libelle: () => traduire('Mon programme'), sous: () => traduire('Celui que tu suis en ce moment') },
+  { cle: 'pesees', libelle: () => traduire('Mes pesées'), sous: () => traduire('Poids et masse grasse'), sante: true },
+  { cle: 'cardio', libelle: () => traduire('Cœur et calories'), sous: () => traduire('Fréquence cardiaque et calories des séances'), sante: true },
 ];
 
 export default function DemanderIAScreen() {
@@ -205,7 +208,7 @@ export default function DemanderIAScreen() {
 
         {titre(traduire('Ta demande'))}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {DEMANDES.map((d) => puce(d.id, d.id === 'analyse' ? traduire('Analyse mes {0} dernières semaines', choix.semaines) : traduire(d.libelle), demande === d.id, () => setDemande(d.id)))}
+          {DEMANDES.map((d) => puce(d.id, d.id === 'analyse' ? traduire('Analyse mes {0} dernières semaines', choix.semaines) : libelleDemande(d.id), demande === d.id, () => setDemande(d.id)))}
         </View>
 
         {titre(traduire('Sur combien de temps'))}
@@ -223,15 +226,15 @@ export default function DemanderIAScreen() {
                 onPress={() => basculer(k.cle)}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
-                accessibilityLabel={traduire(k.libelle)}
+                accessibilityLabel={k.libelle()}
                 style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderColor: c.border, opacity: pressed ? 0.75 : 1 })}
               >
                 <View style={{ width: 26, height: 26, borderRadius: 8, borderWidth: 2, borderColor: on ? c.accentText : c.border, backgroundColor: on ? c.primary : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
                   {on ? <Icon name="check" size={15} color={c.onPrimary} strokeWidth={3} /> : null}
                 </View>
                 <View style={{ flex: 1, gap: 1 }}>
-                  <Ink size={15} weight="extraBold" color={c.ink}>{traduire(k.libelle)}</Ink>
-                  <Ink size={12.5} weight="bold" color={c.textMuted}>{traduire(k.sous)}</Ink>
+                  <Ink size={15} weight="extraBold" color={c.ink}>{k.libelle()}</Ink>
+                  <Ink size={12.5} weight="bold" color={c.textMuted}>{k.sous()}</Ink>
                 </View>
                 {k.sante ? (
                   <View style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, backgroundColor: ton('peche').fond }}>

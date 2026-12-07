@@ -74,7 +74,11 @@ export const MAX_SEANCES_RESUME = 60;
 export const MAX_RECORDS_RESUME = 15;
 export const MAX_PESEES_RESUME = 12;
 
-const JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+// 7 décembre 2026 (relecture) : chaque libellé est écrit en toutes lettres dans son appel à traduire, la seule forme
+// que l'outil des langues (scripts/i18n/langues.py) sait trouver ; un libellé passé en variable n'était jamais
+// proposé à la traduction.
+/** Les jours, 0 = lundi, dans la langue de l'app */
+const nomsJours = () => [traduire('lundi'), traduire('mardi'), traduire('mercredi'), traduire('jeudi'), traduire('vendredi'), traduire('samedi'), traduire('dimanche')];
 
 const p2 = (n: number) => String(n).padStart(2, '0');
 
@@ -207,7 +211,8 @@ export function fabriquerResume(d: DonneesResume, choix: ChoixResume): string {
     if (p.experience) l.push(traduire('Expérience : {0}', p.experience));
     if (p.sports.length) l.push(traduire('Sports pratiqués : {0}', p.sports.join(', ')));
     const jours = (p.jours ?? []).filter((j) => j >= 0 && j <= 6);
-    if (jours.length) l.push(traduire('Jours d’entraînement : {0}', jours.map((j) => traduire(JOURS[j])).join(', ')));
+    const noms = nomsJours();
+    if (jours.length) l.push(traduire('Jours d’entraînement : {0}', jours.map((j) => noms[j]).join(', ')));
     if (p.tempsSeance) l.push(traduire('Temps par séance : {0} min', p.tempsSeance));
     if (l.length) blocs.push([traduire('MON PROFIL'), ...l].join('\n'));
   }
@@ -292,6 +297,16 @@ export const DEMANDES: { id: IdDemande; libelle: string }[] = [
   { id: 'stagne', libelle: 'Pourquoi je stagne au développé couché' },
   { id: 'aucune', libelle: 'Juste mes données' },
 ];
+
+/** Le libellé affiché d'une demande, traduit (appels littéraux : voir nomsJours) */
+export function libelleDemande(id: IdDemande): string {
+  switch (id) {
+    case 'analyse': return traduire('Analyse mes dernières semaines');
+    case 'programme': return traduire('Crée moi un programme de 8 semaines');
+    case 'stagne': return traduire('Pourquoi je stagne au développé couché');
+    default: return traduire('Juste mes données');
+  }
+}
 
 /** Version du format d'import : le bloc que l'IA renvoie porte « yoroi_programme »: 1 */
 export const VERSION_FORMAT_IA = 1;
