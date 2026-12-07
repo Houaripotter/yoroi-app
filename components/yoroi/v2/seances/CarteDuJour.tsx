@@ -89,6 +89,8 @@ import { dureeEstimee } from '@/lib/v2/programmes/express';
 import { avecVersion } from '@/lib/v2/programmes/alternance';
 import { LeTempsQueJai } from '@/components/yoroi/v2/coach/LeTempsQueJai';
 import type { ImageSourcePropType } from 'react-native';
+import { idVideoExo } from '@/lib/v2/programmes/videosExo';
+import { vignetteVideo } from '@/lib/v2/programmes/vignettesArt';
 
 const NOMS_JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 
@@ -447,11 +449,11 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
             que j'ai » (une séance courte garde ta série) ; puis le conseil du coach, les exercices et l'échauffement. */}
         <Commencer label={traduire('Commencer la séance')} onPress={commencer} />
         {muscu && message.seanceDuJour ? (
-          <LeTempsQueJai exos={jour.exos} onLancer={(m) => commencerJour(undefined, m ?? undefined)} style={{ marginTop: 12, marginRight: marge }} />
+          <LeTempsQueJai exos={jour.exos} onLancer={(m) => commencerJour(undefined, m ?? undefined)} style={{ marginTop: 14 }} />
         ) : null}
-        {!message.seanceDuJour && message.texte ? <Ink size={13} weight="bold" color={c.textSecondary} style={{ marginTop: 10, marginRight: marge }}>{message.texte}</Ink> : null}
+        {!message.seanceDuJour && message.texte ? <Ink size={13} weight="bold" color={c.textSecondary} style={{ marginTop: 10 }}>{message.texte}</Ink> : null}
         {avis && avis.niveau !== 'normale' ? (
-          <View style={{ marginTop: 12, marginRight: marge, borderRadius: 22, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.78)', padding: 14, gap: 6 }}>
+          <View style={{ marginTop: 12, borderRadius: 22, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.78)', padding: 14, gap: 6 }}>
             <Ink size={14} weight="black" color={c.ink}>{traduire(avis.titre)}</Ink>
             {avis.phrases.map((x) => <Ink key={x} size={13} weight="bold" color={c.textSecondary}>{traduire(x)}</Ink>)}
             <LienPourquoi onPress={() => setPourquoiForme(pourquoiAvisDuJour(avis))} />
@@ -487,11 +489,26 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
           // 30 novembre 2026 (coach) : 5 minutes d'échauffement avant la séance (echauffementGeneral.ts, fradkin2010)
           const ech = muscu ? echauffementDuJour(jour) : null;
           return ech ? (
-            <View style={{ marginTop: 12, marginRight: marge, borderRadius: 22, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.72)', padding: 14, gap: 4 }}>
+            <View style={{ marginTop: 12, borderRadius: 22, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.72)', padding: 14, gap: 8 }}>
               <Ink size={14} weight="black" color={c.ink}>{traduire('Échauffement, {0} minutes', ech.minutes)}</Ink>
-              {ech.mouvements.map((m) => (
-                <Ink key={m.nom} size={13} weight="bold" color={c.textSecondary}>{traduire('{0} : {1}', traduire(m.nom), traduire(m.dose))}</Ink>
-              ))}
+              {/* 7 décembre 2026 : la vignette Gym visual de chaque mouvement, comme dans la séance */}
+              {ech.mouvements.map((m) => {
+                const id = m.exo ? idVideoExo(m.exo) : null;
+                const v = id ? vignetteVideo(id) : null;
+                return (
+                  <View key={m.nom} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    {v ? (
+                      <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: '#FFFFFF', overflow: 'hidden' }}>
+                        <Image source={v} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
+                      </View>
+                    ) : null}
+                    <View style={{ flex: 1 }}>
+                      <Ink size={13.5} weight="extraBold" color={c.ink}>{traduire(m.nom)}</Ink>
+                      <Ink size={12} weight="bold" color={c.textSecondary}>{traduire(m.dose)}</Ink>
+                    </View>
+                  </View>
+                );
+              })}
               <Ink size={12} color={c.textMuted}>{traduire('Puis tes séries de montée en charge sur le premier exercice.')}</Ink>
             </View>
           ) : null;

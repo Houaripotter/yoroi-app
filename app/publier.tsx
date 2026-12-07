@@ -152,7 +152,9 @@ export default function PublierScreen() {
       await publier({ texte, resume: joindre ? resume : null, photoUri: image });
       if (aInro && aussiInro) await partagerDansInro({ texte, resume: joindre ? resume : null, photoUri: image });
       await AsyncStorage.removeItem(CLE_BROUILLON).catch(() => undefined);
-      router.back();
+      // 7 décembre 2026 (Houari : « quand j'appuie sur Publier, pas la belle animation ») : on laisse le rond vert
+      // « C'est publié » se dessiner avant de quitter l'écran
+      setTimeout(() => router.back(), 1100);
       return true;
     } catch (e) {
       const code = codeErreur(e);

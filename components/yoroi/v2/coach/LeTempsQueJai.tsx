@@ -51,28 +51,33 @@ export function LeTempsQueJai({ exos, onLancer, style }: { exos: readonly ExoPro
   const possibles = useMemo(() => tempsPossibles(exos), [exos]);
   if (!possibles.length) return null;
   const complet = dureeSeanceMin(exos);
-  const puce = (label: string, onPress: () => void, fort?: boolean) => (
+  // 7 décembre 2026 (Houari : « 45, 20 minutes, ce n'est pas beau ») : une vraie carte, le titre à gauche, et quatre
+  // tuiles de même taille sur une ligne, le chiffre en grand. Complet est la tuile foncée, les durées courtes en pêche.
+  const tuile = (cle: string, chiffre: number, sous: string, onPress: () => void, fort?: boolean) => (
     <Pressable
-      key={label}
+      key={cle}
       onPress={() => { tap(); onPress(); }}
       accessibilityRole="button"
-      accessibilityLabel={label}
-      style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: 22, justifyContent: 'center', backgroundColor: pressed ? c.border : fort ? c.surface : peche.fond, borderWidth: fort ? 1 : 0, borderColor: c.divider })}
+      accessibilityLabel={fort ? traduire('Séance complète, {0} minutes', chiffre) : traduire('Séance en {0} minutes', chiffre)}
+      style={({ pressed }) => ({ flex: 1, minHeight: 66, borderRadius: 18, alignItems: 'center', justifyContent: 'center', gap: 0, backgroundColor: fort ? c.ink : peche.fond, opacity: pressed ? 0.8 : 1, transform: [{ scale: pressed ? 0.97 : 1 }] })}
     >
-      <Ink size={14} weight="black" color={fort ? c.ink : peche.texte}>{label}</Ink>
+      <Ink size={22} weight="black" tight color={fort ? c.background : peche.texte} style={{ fontVariant: ['tabular-nums'] }}>{String(chiffre)}</Ink>
+      <Ink size={11.5} weight="extraBold" color={fort ? c.background : peche.texte} style={{ opacity: 0.85 }}>{sous}</Ink>
     </Pressable>
   );
   return (
-    <View style={[{ alignItems: 'center', gap: 10 }, style]}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <CarreSticker nom="sablier" teinte="peche" taille={32} />
-        <Ink size={14} weight="black" color={c.ink}>{traduire('Pas beaucoup de temps ?')}</Ink>
+    <View style={[{ gap: 12, borderRadius: 22, padding: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.divider }, style]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <CarreSticker nom="sablier" teinte="peche" taille={38} />
+        <View style={{ flex: 1 }}>
+          <Ink size={15} weight="black" color={c.ink}>{traduire('Pas beaucoup de temps ?')}</Ink>
+          {/* 6 décembre 2026 (Lyesse : « tu ne casses pas ta chaîne ») : la raison de choisir une séance courte */}
+          <Ink size={12.5} weight="bold" color={c.textSecondary}>{traduire('Une séance courte compte pour ta série : tu ne casses pas ta chaîne.')}</Ink>
+        </View>
       </View>
-      {/* 6 décembre 2026 (Lyesse : « tu ne casses pas ta chaîne ») : la raison de choisir une séance courte */}
-      <Ink size={12.5} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', marginTop: -4 }}>{traduire('Une séance courte compte pour ta série : tu ne casses pas ta chaîne.')}</Ink>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
-        {puce(traduire('Complet, {0} min', complet), () => onLancer(null), true)}
-        {possibles.map((m) => puce(traduire('{0} min', m), () => setChoisi(m)))}
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        {tuile('complet', complet, traduire('min, complet'), () => onLancer(null), true)}
+        {possibles.slice(0, 3).map((m) => tuile(String(m), m, traduire('min'), () => setChoisi(m)))}
       </View>
       <FeuilleTemps exos={exos} minutes={choisi} onClose={() => setChoisi(null)} onCommencer={(m) => { setChoisi(null); onLancer(m); }} />
     </View>
