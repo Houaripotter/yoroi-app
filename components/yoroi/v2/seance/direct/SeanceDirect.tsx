@@ -11,7 +11,7 @@
 import React from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 import { fontFamilies } from '@/components/yoroi/fonts';
-import Reanimated, { FadeIn } from 'react-native-reanimated';
+import Reanimated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Icon } from '@/components/yoroi/v2/seance/Icon';
@@ -183,7 +183,14 @@ export function ListeSeries({ nom, sets, activeIndex, unite, onModifier, onAjout
                 hitSlop={4}
                 style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: s.done ? (s.record ? OR.vif : vertCoche) : pressed ? c.border : c.fillSoft, transform: [{ scale: pressed ? 0.94 : 1 }] })}
               >
-                <Icon name="check" size={18} color={s.done ? '#FFFFFF' : c.textMuted} strokeWidth={3} />
+                {/* 7 décembre 2026 (Houari : « l'animation quand je valide ») : la coche arrive en rebondissant */}
+                {s.done ? (
+                  <Reanimated.View key="fait" entering={ZoomIn.springify().damping(9).stiffness(220)}>
+                    <Icon name="check" size={20} color="#FFFFFF" strokeWidth={3.2} />
+                  </Reanimated.View>
+                ) : (
+                  <Icon name="check" size={18} color={c.textMuted} strokeWidth={3} />
+                )}
               </Pressable>
             </View>
             {s.done && s.record ? <Ink size={11.5} weight="black" color={OR.encre} style={{ paddingLeft: 8, paddingTop: 3 }}>{traduire('🏆 Record battu')}</Ink> : null}

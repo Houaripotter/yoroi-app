@@ -1958,7 +1958,13 @@ export default function SeanceMuscu() {
                       unite={unite}
                       onModifier={(id, patch) => setValue(e.id, id, patch)}
                       onAjouter={() => addSet(e)}
-                      onCocher={(i) => { update((d) => allerAExercice(d, e.id)); validate(e, i); }}
+                      onCocher={(i) => {
+                        update((d) => allerAExercice(d, e.id));
+                        validate(e, i);
+                        // 7 décembre 2026 (Houari : « il valide sans faire exprès ») : une validation se rattrape d'un toucher
+                        const idSerie = e.sets[i]?.id;
+                        if (idSerie) montrerToast(traduire('Série validée'), 'ok', { libelle: traduire('Annuler'), faire: () => { setValue(e.id, idSerie, { done: false, record: false }); update((d) => ({ ...d, restEndsAt: null })); } });
+                      }}
                       onDecocher={(id) => { setValue(e.id, id, { done: false, record: false }); update((d) => ({ ...d, restEndsAt: null })); }}
                     />
                   )}
