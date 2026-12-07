@@ -99,6 +99,9 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances,
     if (niveau === 'off') taire();
   }, [niveau]);
 
+  // relecture du 7 décembre : séance quittée, le coach se tait (et les phrases enchaînées ne partent plus)
+  useEffect(() => () => taire(), []);
+
   // début de séance (une fois, seulement une séance qui vient de commencer)
   useEffect(() => {
     if (!actif || !draft || etat.current.debutFait) return;

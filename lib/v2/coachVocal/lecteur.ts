@@ -34,6 +34,14 @@ let suite: string[] = [];
 /** le petit silence entre deux phrases enchaînées */
 const PAUSE_ENTRE_MS = 350;
 let garde: ReturnType<typeof setTimeout> | null = null;
+/** relecture du 7 décembre : la pause avant la phrase suivante, annulée par taire() et par une nouvelle phrase */
+let enchainement: ReturnType<typeof setTimeout> | null = null;
+function annulerEnchainement(): void {
+  if (enchainement) {
+    clearTimeout(enchainement);
+    enchainement = null;
+  }
+}
 
 /** La voix existe pour cette phrase, dans la langue de l'app */
 export function peutDire(id: string): boolean {
@@ -82,7 +90,10 @@ export async function dire(id: string | null | undefined): Promise<void> {
       if (!st.didJustFinish) return;
       const reste = suite;
       finir(lecteur);
-      if (reste.length) setTimeout(() => { void direSuite(reste); }, PAUSE_ENTRE_MS);
+      if (reste.length) {
+        annulerEnchainement();
+        enchainement = setTimeout(() => { enchainement = null; void direSuite(reste); }, PAUSE_ENTRE_MS);
+      }
     });
     garde = setTimeout(() => finir(lecteur), DUREE_MAX_MS);
     lecteur.volume = 1;
@@ -94,6 +105,7 @@ export async function dire(id: string | null | undefined): Promise<void> {
 
 /** Dit plusieurs phrases à la suite. Si une phrase est déjà en cours, rien. Une phrase sans fichier est sautée */
 export async function direSuite(ids: readonly string[]): Promise<void> {
+  annulerEnchainement();
   if (enCours || LANG !== 'fr') return;
   const dispo = ids.filter((id) => fichierPhrase(id) !== null);
   if (!dispo.length) return;
@@ -105,6 +117,7 @@ export async function direSuite(ids: readonly string[]): Promise<void> {
 /** Coupe la phrase en cours (séance fermée, coach coupé) */
 export function taire(): void {
   suite = [];
+  annulerEnchainement();
   if (!enCours) return;
   const p = enCours;
   try {
