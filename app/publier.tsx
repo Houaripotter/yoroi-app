@@ -28,8 +28,8 @@ import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { LONGUEUR_TEXTE, partagerDansInro, preparerPhoto, publier, resumeDeSeance } from '@/lib/v2/social/fil';
 import { lireProfilInro } from '@/lib/v2/social/photoProfil';
 import type { ResumePublication } from '@/lib/v2/social/fil';
-import { CarteClassiqueVue, cartesDisponibles } from '@/components/yoroi/v2/partage/CartesClassiques';
-import type { CarteClassique } from '@/components/yoroi/v2/partage/CartesClassiques';
+import { CarteClassiqueVue, cartesDisponibles, ORDRE_FONDS } from '@/components/yoroi/v2/partage/CartesClassiques';
+import type { CarteClassique, FondClassique } from '@/components/yoroi/v2/partage/CartesClassiques';
 import { chargerSeanceClassique } from '@/lib/v2/partage/seanceClassique';
 import type { SeanceClassique } from '@/lib/v2/partage/seanceClassique';
 import { useCardIdentity } from '@/lib/v2/partage/identity';
@@ -46,7 +46,7 @@ export default function PublierScreen() {
   const c = theme.colors;
   const menthe = useTeinte('menthe');
   const social = usePretSocial();
-  const params = useLocalSearchParams<{ seance?: string }>();
+  const params = useLocalSearchParams<{ seance?: string; id?: string; carte?: string; fond?: string; cacher?: string; photo?: string }>();
   const [texte, setTexte] = useState('');
   const [photo, setPhoto] = useState<string | null>(null);
   const [resume, setResume] = useState<ResumePublication | null>(null);
@@ -60,7 +60,11 @@ export default function PublierScreen() {
   const [carte, setCarte] = useState<CarteClassique | null>(null);
   const vueCarte = useRef<View>(null);
   const tailleCarte = Math.min(largeurEcran - 64, 420);
-  const cartes = seanceCarte ? cartesDisponibles(seanceCarte) : [];
+  // 7 décembre 2026 : depuis l'écran Partager, la carte arrive avec son fond, sa photo et « Cacher mes charges »
+  const fondCarte: FondClassique = params.fond && (ORDRE_FONDS as string[]).includes(params.fond) && (params.fond !== 'photo' || params.photo) ? (params.fond as FondClassique) : 'nuit';
+  const photoFond = fondCarte === 'photo' ? params.photo ?? null : null;
+  const cacherCarte = params.cacher === '1';
+  const cartes = seanceCarte ? cartesDisponibles(seanceCarte, cacherCarte) : [];
   const pseudoCarte = (ident.name || '').replace(/\s+/g, '').toLowerCase();
   const [erreur, setErreur] = useState<string | null>(null);
   // 6 décembre 2026 (compte commun) : partager aussi dans le fil d'INRO, seulement si tu as un profil INRO
@@ -99,12 +103,15 @@ export default function PublierScreen() {
     getTrainings(7, 1)
       .then((t) => {
         setResume(t?.[0] ? resumeDeSeance(t[0] as Parameters<typeof resumeDeSeance>[0]) : null);
-        const id = Number((t?.[0] as { id?: number } | undefined)?.id);
+        const id = Number(params.id) > 0 ? Number(params.id) : Number((t?.[0] as { id?: number } | undefined)?.id);
         if (id > 0) {
           void chargerSeanceClassique(id).then((x) => {
             setSeanceCarte(x);
             // depuis la fin de séance : la première carte est déjà choisie
-            if (x && params.seance === '1') setCarte(cartesDisponibles(x)[0] ?? null);
+            if (x && params.seance === '1') {
+              const dispo = cartesDisponibles(x, cacherCarte);
+              setCarte(dispo.find((k) => k === params.carte) ?? dispo[0] ?? null);
+            }
           }).catch((e) => logger.warn('[fil] cartes', e));
         }
       })
@@ -222,7 +229,7 @@ export default function PublierScreen() {
                 </View>
                 {carte ? (
                   <View ref={vueCarte} collapsable={false} style={{ alignSelf: 'center', borderRadius: 28, overflow: 'hidden' }}>
-                    <CarteClassiqueVue s={seanceCarte} carte={carte} taille={tailleCarte} pseudo={pseudoCarte} fond="nuit" />
+                    <CarteClassiqueVue s={seanceCarte} carte={carte} taille={tailleCarte} pseudo={pseudoCarte} fond={fondCarte} photo={photoFond} cacher={cacherCarte} />
                   </View>
                 ) : null}
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingVertical: 2 }}>
@@ -244,7 +251,7 @@ export default function PublierScreen() {
                       style={{ borderRadius: 18, borderWidth: 2.5, borderColor: carte === k ? c.accent : 'transparent', overflow: 'hidden' }}
                     >
                       <View pointerEvents="none" style={{ width: 91, height: 91, overflow: 'hidden' }}>
-                        <CarteClassiqueVue s={seanceCarte} carte={k} taille={91} pseudo={pseudoCarte} fond="nuit" />
+                        <CarteClassiqueVue s={seanceCarte} carte={k} taille={91} pseudo={pseudoCarte} fond={fondCarte} photo={photoFond} cacher={cacherCarte} />
                       </View>
                     </Pressable>
                   ))}

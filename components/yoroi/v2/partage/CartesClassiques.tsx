@@ -6,6 +6,7 @@
  */
 import React from 'react';
 import { Image, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import type { ImageSourcePropType, TextStyle } from 'react-native';
 import Svg, { Circle, Line, Polygon, Text as SvgText } from 'react-native-svg';
 import { fontFamilies } from '@/components/yoroi/fonts';
@@ -16,11 +17,30 @@ import { dureeTexte, GROUPES_RADAR, milliers } from '@/lib/v2/partage/seanceClas
 import type { SeanceClassique } from '@/lib/v2/partage/seanceClassique';
 import type { ZoneId } from '@/lib/v2/programmes/zones';
 
-export type FondClassique = 'nuit' | 'noir' | 'transparent';
-const FONDS: Record<FondClassique, string> = { nuit: '#020A1C', noir: '#000000', transparent: 'transparent' };
+// 7 décembre 2026 (maquette « Partager ta séance, comme Hevy en mieux ») : six fonds. Clair écrit en encre
+// foncée ; Ta photo pose la carte sur une photo choisie, avec un voile en bas pour que le texte se lise.
+export type FondClassique = 'nuit' | 'noir' | 'clair' | 'couleur' | 'transparent' | 'photo';
+export const ORDRE_FONDS: FondClassique[] = ['photo', 'transparent', 'clair', 'nuit', 'noir', 'couleur'];
+export const NOMS_FONDS: Record<FondClassique, string> = {
+  photo: traduire('Ta photo'),
+  transparent: traduire('Transparent'),
+  clair: traduire('Clair'),
+  nuit: traduire('Nuit'),
+  noir: traduire('Noir'),
+  couleur: traduire('Couleur'),
+};
+export type Palette = { fond: string; degrade?: [string, string]; encre: string; douce: string; trait: string; bordure: boolean; ombre: boolean };
+export function paletteDe(f: FondClassique): Palette {
+  const blanc = { encre: '#FFFFFF', douce: 'rgba(255,255,255,0.62)', trait: 'rgba(255,255,255,0.18)' };
+  if (f === 'clair') return { fond: '#FFFFFF', encre: '#0E1430', douce: 'rgba(14,20,48,0.6)', trait: 'rgba(14,20,48,0.14)', bordure: true, ombre: false };
+  if (f === 'noir') return { fond: '#000000', ...blanc, bordure: true, ombre: false };
+  if (f === 'couleur') return { fond: '#B4532A', degrade: ['#B4532A', '#F28C1B'], ...blanc, douce: 'rgba(255,255,255,0.82)', bordure: false, ombre: false };
+  if (f === 'transparent') return { fond: 'transparent', ...blanc, douce: 'rgba(255,255,255,0.85)', bordure: false, ombre: true };
+  if (f === 'photo') return { fond: '#20263F', ...blanc, douce: 'rgba(255,255,255,0.85)', bordure: false, ombre: true };
+  return { fond: '#020A1C', ...blanc, bordure: true, ombre: false };
+}
 const BLEU = '#3B8BF6';
 const OR = '#F5C518';
-const GRIS = 'rgba(255,255,255,0.62)';
 const LOGO = require('@/assets/logo d\'app/yoroi-logo-detoure.png');
 
 const CORPS: Record<'face' | 'dos', ImageSourcePropType> = {
@@ -56,9 +76,10 @@ const EMOJI: Record<ObjetPoids, string> = { gorille: '🦍', moto: '🏍️', ch
 export const CARTES_CLASSIQUES = ['muscles', 'liste', 'chiffres', 'radar', 'complete', 'semaine', 'equivalent', 'record', 'grille'] as const;
 export type CarteClassique = (typeof CARTES_CLASSIQUES)[number];
 
-/** Les cartes qui ont de quoi s'afficher pour cette séance */
-export function cartesDisponibles(s: SeanceClassique): CarteClassique[] {
+/** Les cartes qui ont de quoi s'afficher pour cette séance (sans l'équivalent quand les charges sont cachées) */
+export function cartesDisponibles(s: SeanceClassique, cacher = false): CarteClassique[] {
   return CARTES_CLASSIQUES.filter((k) => {
+    if (cacher && k === 'equivalent') return false;
     if (k === 'muscles' || k === 'radar') return s.zones.length > 0;
     if (k === 'liste' || k === 'complete') return s.exercices.length > 0;
     if (k === 'equivalent') return equivalentPoids(s.volumeKg) != null;
@@ -67,18 +88,42 @@ export function cartesDisponibles(s: SeanceClassique): CarteClassique[] {
   });
 }
 
-type P = { s: SeanceClassique; carte: CarteClassique; taille: number; pseudo: string; fond: FondClassique };
+/** Noms courts des cartes, pour la rangée de vignettes */
+export const NOMS_CARTES: Record<CarteClassique, string> = {
+  muscles: traduire('Muscles'),
+  liste: traduire('Exercices'),
+  chiffres: traduire('Chiffres'),
+  radar: traduire('Radar'),
+  complete: traduire('Complète'),
+  semaine: traduire('Semaine'),
+  equivalent: traduire('Équivalent'),
+  record: traduire('Record'),
+  grille: traduire('Grille'),
+};
 
-export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
+/**
+ * fond : un des six fonds ; photo : l'image derrière la carte quand le fond est « Ta photo ».
+ * cacher : « Cacher mes charges », le volume devient le nombre de séries et le record ne montre plus le poids.
+ */
+type P = { s: SeanceClassique; carte: CarteClassique; taille: number; pseudo: string; fond: FondClassique; photo?: string | null; cacher?: boolean };
+
+export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cacher }: P) {
   const k = taille / 360;
-  const T = (px: number, poids: keyof typeof fontFamilies = 'bold', couleur = '#fff', extra?: TextStyle): TextStyle => ({ fontFamily: fontFamilies[poids], fontSize: px * k, color: couleur, ...extra });
+  const pal = paletteDe(fond);
+  const ENCRE = pal.encre;
+  const GRIS = pal.douce;
+  const ombre: TextStyle = pal.ombre ? { textShadowColor: 'rgba(0,0,0,0.45)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 } : {};
+  const T = (px: number, poids: keyof typeof fontFamilies = 'bold', couleur = ENCRE, extra?: TextStyle): TextStyle => ({ fontFamily: fontFamilies[poids], fontSize: px * k, color: couleur, ...ombre, ...extra });
   const nbRecords = s.records.length;
+  const nbSeries = s.exercices.reduce((n, e) => n + e.series, 0);
+  // le volume, ou les séries quand les charges sont cachées
+  const vol = cacher ? { v: String(nbSeries), l: traduire('Séries') } : { v: `${milliers(s.volumeKg)} kg`, l: traduire('Volume') };
 
   const Pied = () => (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 * k }}>
         <Image source={LOGO} style={{ width: 22 * k, height: 22 * k }} resizeMode="contain" />
-        <Text style={T(19, 'black', '#fff', { letterSpacing: 1.5 * k })}>YOROI</Text>
+        <Text style={T(19, 'black', ENCRE, { letterSpacing: 1.5 * k })}>YOROI</Text>
       </View>
       {pseudo ? <Text style={T(15, 'medium')}>@{pseudo}</Text> : null}
     </View>
@@ -88,7 +133,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
   );
   const Stat = ({ v, l, record, grand, centre }: { v: string; l: string; record?: boolean; grand?: boolean; centre?: boolean }) => (
     <View style={{ alignItems: centre ? 'center' : 'flex-start' }}>
-      {!grand ? <Text style={T(12, 'medium', '#fff')}>{l}</Text> : null}
+      {!grand ? <Text style={T(12, 'medium', ENCRE)}>{l}</Text> : null}
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Text style={T(grand ? 30 : 17, 'extraBold')}>{v}</Text>
         {record ? <Medaille t={grand ? 22 : 15} /> : null}
@@ -99,7 +144,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
   const Trois = () => (
     <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
       <Stat v={dureeTexte(s.dureeMin)} l={traduire('Durée')} centre />
-      <Stat v={`${milliers(s.volumeKg)} kg`} l={traduire('Volume')} centre />
+      <Stat v={vol.v} l={vol.l} centre />
       <Stat v={String(nbRecords)} l={traduire('Records')} record centre />
     </View>
   );
@@ -136,7 +181,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
   if (carte === 'muscles') {
     corps = (
       <View style={{ flex: 1, gap: 12 * k }}>
-        <Text numberOfLines={1} style={T(22, 'extraBold', '#fff', { textAlign: 'center' })}>{s.titre}</Text>
+        <Text numberOfLines={1} style={T(22, 'extraBold', ENCRE, { textAlign: 'center' })}>{s.titre}</Text>
         <Corps h={150} />
         <Trois />
       </View>
@@ -147,7 +192,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
         <Text numberOfLines={1} style={T(24, 'extraBold')}>{s.titre}</Text>
         <View style={{ flexDirection: 'row', gap: 26 * k }}>
           <Stat v={dureeTexte(s.dureeMin)} l={traduire('Durée')} />
-          <Stat v={`${milliers(s.volumeKg)} kg`} l={traduire('Volume')} />
+          <Stat v={vol.v} l={vol.l} />
           <Stat v={String(nbRecords)} l={traduire('Records')} record />
         </View>
         <Liste max={5} />
@@ -157,7 +202,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
     corps = (
       <View style={{ flex: 1, justifyContent: 'center', gap: 16 * k }}>
         <Stat v={dureeTexte(s.dureeMin)} l={traduire('Durée')} grand centre />
-        <Stat v={`${milliers(s.volumeKg)} kg`} l={traduire('Volume')} grand centre />
+        <Stat v={vol.v} l={vol.l} grand centre />
         <Stat v={String(nbRecords)} l={traduire('Records')} record grand centre />
       </View>
     );
@@ -178,7 +223,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
             const [lx, ly] = pt(i, R + 16);
             return (
               <React.Fragment key={g}>
-                <Line x1={130} y1={115} x2={x} y2={y} stroke="rgba(255,255,255,0.18)" strokeWidth={1} />
+                <Line x1={130} y1={115} x2={x} y2={y} stroke={pal.trait} strokeWidth={1} />
                 <SvgText x={lx} y={ly + 4} fill={GRIS} fontSize={11} fontFamily={fontFamilies.medium} textAnchor="middle">{noms[g]}</SvgText>
               </React.Fragment>
             );
@@ -214,11 +259,11 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
       <View style={{ flex: 1, gap: 12 * k }}>
         <Corps h={130} />
         <View style={{ flexDirection: 'row', justifyContent: 'space-around', paddingHorizontal: 10 * k }}>
-          {s.jours.map((j, i) => <Text key={i} style={T(14, 'bold', '#fff', { width: 30 * k, textAlign: 'center' })}>{j.lettre}</Text>)}
+          {s.jours.map((j, i) => <Text key={i} style={T(14, 'bold', ENCRE, { width: 30 * k, textAlign: 'center' })}>{j.lettre}</Text>)}
         </View>
         <View style={{ flexDirection: 'row', justifyContent: 'space-around', backgroundColor: 'rgba(59,139,246,0.14)', borderRadius: 30 * k, paddingVertical: 7 * k, paddingHorizontal: 10 * k }}>
           {s.jours.map((j, i) => (
-            <View key={i} style={{ width: 30 * k, height: 30 * k, borderRadius: 15 * k, backgroundColor: j.fait ? BLEU : 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center', transform: [{ scale: j.fait ? 1 : 0.45 }] }}>
+            <View key={i} style={{ width: 30 * k, height: 30 * k, borderRadius: 15 * k, backgroundColor: j.fait ? BLEU : pal.trait, alignItems: 'center', justifyContent: 'center', transform: [{ scale: j.fait ? 1 : 0.45 }] }}>
               {j.fait ? <Text style={T(15, 'black')}>✓</Text> : null}
             </View>
           ))}
@@ -232,7 +277,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
       <View style={{ flex: 1, alignItems: 'center', gap: 4 * k }}>
         <Text style={T(17, 'bold')}>{traduire('Tu as soulevé un total de')}</Text>
         <Text style={T(46, 'black')}>{milliers(s.volumeKg)} kg</Text>
-        {e ? <Text style={T(14, 'medium', '#fff', { textAlign: 'center' })}>{phraseEquivalent(e)}</Text> : null}
+        {e ? <Text style={T(14, 'medium', ENCRE, { textAlign: 'center' })}>{phraseEquivalent(e)}</Text> : null}
         {e ? <Text style={{ fontSize: 110 * k, marginTop: 6 * k }}>{EMOJI[e.objet]}</Text> : null}
       </View>
     );
@@ -243,9 +288,9 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
         <View style={{ width: 56 * k, height: 56 * k, borderRadius: 28 * k, backgroundColor: OR, alignItems: 'center', justifyContent: 'center', marginBottom: 6 * k }}>
           <Text style={T(17, 'black', '#1A1300')}>PR</Text>
         </View>
-        <Text style={T(46, 'black')}>{r.valeur} {r.unite}</Text>
+        {cacher ? <Text style={T(40, 'black')}>{traduire('Record')}</Text> : <Text style={T(46, 'black')}>{r.valeur} {r.unite}</Text>}
         <Text numberOfLines={2} style={T(20, 'extraBold')}>{r.exercice}</Text>
-        <Text style={T(14, 'medium', GRIS)}>{traduire('Charge la plus lourde')}</Text>
+        <Text style={T(14, 'medium', GRIS)}>{cacher ? traduire('Nouvelle charge la plus lourde') : traduire('Charge la plus lourde')}</Text>
       </View>
     ) : null;
   } else {
@@ -263,7 +308,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
         <Text numberOfLines={1} style={T(24, 'extraBold')}>{s.titre}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
           <Case v={dureeTexte(s.dureeMin)} l={traduire('Durée')} />
-          <Case v={`${milliers(s.volumeKg)} kg`} l={traduire('Volume')} />
+          <Case v={vol.v} l={vol.l} />
           <Case v={String(s.exercices.length)} l={traduire('Exercices')} />
           <Case v={String(nbRecords)} l={traduire('Records')} record />
         </View>
@@ -272,7 +317,14 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond }: P) {
   }
 
   return (
-    <View style={{ width: taille, height: taille, borderRadius: 34 * k, backgroundColor: FONDS[fond], padding: 26 * k, overflow: 'hidden', borderWidth: fond === 'transparent' ? 0 : 1, borderColor: 'rgba(255,255,255,0.08)' }}>
+    <View style={{ width: taille, height: taille, borderRadius: 34 * k, backgroundColor: pal.fond, padding: 26 * k, overflow: 'hidden', borderWidth: pal.bordure ? 1 : 0, borderColor: fond === 'clair' ? 'rgba(14,20,48,0.08)' : 'rgba(255,255,255,0.08)' }}>
+      {pal.degrade ? <LinearGradient colors={pal.degrade} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} /> : null}
+      {fond === 'photo' && photo ? (
+        <>
+          <Image source={{ uri: photo }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} resizeMode="cover" />
+          <LinearGradient colors={['rgba(0,0,0,0.25)', 'rgba(0,0,0,0.05)', 'rgba(0,0,0,0.6)']} locations={[0, 0.4, 1]} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
+        </>
+      ) : null}
       {corps}
       <Pied />
     </View>

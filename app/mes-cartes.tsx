@@ -238,7 +238,20 @@ export default function MesCartes() {
         ) : !biblio ? (
           <View style={{ paddingVertical: 40, alignItems: 'center' }}><ChargementPetit /></View>
         ) : (
-          <View style={{ marginTop: 6 }}>
+          <View style={{ marginTop: 6, gap: 10 }}>
+            {/* 7 décembre 2026 : l'écran Partager, avec ses fonds et sa photo, en tête de la bibliothèque */}
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              {[
+                { cle: 'seance', titre: traduire('Ma dernière séance'), sous: traduire('9 cartes'), lien: '/partage-seance', sticker: 'musculation' as const },
+                { cle: 'mois', titre: traduire('Mon mois'), sous: traduire('à poser sur ta photo'), lien: '/partage-seance?onglet=mois', sticker: 'calendrier' as const },
+              ].map((x) => (
+                <Pressable key={x.cle} onPress={() => router.push(x.lien as never)} accessibilityRole="button" accessibilityLabel={x.titre} style={[carteA, { flex: 1, padding: 14, gap: 8 }]}>
+                  <CarreSticker nom={x.sticker} teinte="bleu" taille={40} />
+                  <Ink size={15} weight="extraBold">{x.titre}</Ink>
+                  <Ink size={12.5} color={c.textSecondary}>{x.sous}</Ink>
+                </Pressable>
+              ))}
+            </View>
             <Bibliotheque
               rubriques={rubriquesDe(biblio, avantApresOuExemple(avantApres, exempleAA))}
               base={k.options}

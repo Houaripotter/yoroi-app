@@ -725,6 +725,19 @@ export default function Progres() {
                   <WeekTiles week={semaineChiffres} onOpenCharge={() => router.push('/charge' as any)} />
                 </View>
               ) : null}
+              {/* 7 décembre 2026 (maquette « Mes cartes, dans Progrès ») : tes cartes à partager, en un toucher */}
+              {trainings.length ? (
+                <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
+                  <FeatureList
+                    title={traduire('À partager')}
+                    items={[
+                      { label: traduire('Ma dernière séance'), sub: traduire('9 cartes, sur le fond ou la photo de ton choix'), href: '/partage-seance' },
+                      { label: traduire('Mon mois'), sub: traduire('calendrier, chiffres, records, à poser sur ta photo'), href: '/partage-seance?onglet=mois' },
+                      { label: traduire('Toutes mes cartes'), sub: traduire('records, objectifs, semaine, année'), href: '/mes-cartes' },
+                    ]}
+                  />
+                </View>
+              ) : null}
               <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
                 <FeatureList
                   title={traduire('Le détail')}
