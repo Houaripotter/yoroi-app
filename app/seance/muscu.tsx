@@ -101,6 +101,7 @@ import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoro
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
 import { BoutonCoachVocal, useCoachVocal } from '@/components/yoroi/v2/seance/CoachVocal';
+import { BoutonEcranAllume } from '@/components/yoroi/v2/seance/EcranAllume';
 import { PeseeSeanceRapide } from '@/components/yoroi/v2/corps/PeseeSeance';
 import { completerExercice } from '@/lib/v2/seances/exerciceEnregistre';
 import { DUREE_MESSAGE_MS, decisionFinRepos, retirerReposFini } from '@/lib/v2/seances/finRepos';
@@ -1797,6 +1798,8 @@ export default function SeanceMuscu() {
             <Ink size={15} weight="extraBold" color={c.textSecondary} numberOfLines={2}>{traduire(title)}</Ink>
           </View>
         )}
+        {/* 7 décembre 2026 : l'écran qui ne s'éteint pas, à côté du coach vocal */}
+        {!draft.form ? <BoutonEcranAllume /> : null}
         {!draft.form ? <BoutonCoachVocal /> : null}
         <BoutonPrincipal onPress={() => setFinishOpen(true)} hauteur={46} rayon={16} compact tailleTexte={15} lignes={1} label={draft.form ? traduire('Enregistrer') : traduire('Terminer')} />
       </View>

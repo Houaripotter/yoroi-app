@@ -7,8 +7,10 @@
  * la fin est discrete (lib/v2/seances/finRepos.ts).
  * 7 novembre 2026 : silencieux quand ton Apple Watch sonne ce repos (lib/v2/seance/sonneurRepos.ts) : ni son, ni
  * claquettes, « Sonne sur ta montre ». Avec le coach vocal, les claquettes jouent et le coach laisse sa phrase des 10 s.
+ * 7 décembre 2026 (Houari : « une fois que je note les choses, un bouton qui réduit l'écran ») : le grand repos se
+ * réduit en barre d'un toucher (flèche en haut à droite), et se rouvre de la même façon. Il revient en grand au repos suivant.
  */
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AppState, Image, Pressable, Vibration, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { impactAsync, ImpactFeedbackStyle, notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
@@ -46,11 +48,17 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
   // 30 octobre 2026 (Houari : des stickers partout) : le sablier du repos, rien en Encre japonaise comme avant
   const illus = useIllustrations();
   const fired = useRef(false);
+  const [reduit, setReduit] = useState(false);
 
   useEffect(() => {
     fired.current = false;
     clapFait.current = false;
   }, [endsAt]);
+  // un nouveau repos (pas +15 s) revient en grand
+  const debut = Math.round((endsAt - total * 1000) / 1000);
+  useEffect(() => {
+    setReduit(false);
+  }, [debut]);
 
   // 3 novembre 2026 : clac clac clac à 10 s de la fin du repos, app sous les yeux (réglage commun des chronos).
   // 7 novembre 2026 : avec le coach vocal aussi, c'est lui qui laisse sa phrase des 10 s (lib/v2/coachVocal/useCoachVocal.ts).
@@ -109,7 +117,21 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
     </Pressable>
   );
 
-  if (grand) {
+  const fleche = (haut: boolean) => (
+    <Pressable
+      onPress={() => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); setReduit(!haut); }}
+      accessibilityRole="button"
+      accessibilityLabel={haut ? traduire('Agrandir le repos') : traduire('Réduire le repos')}
+      hitSlop={6}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? blancA(0.75) : blancA(0.92) })}
+    >
+      <Svg width={18} height={18} viewBox="0 0 24 24">
+        <Path d={haut ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} stroke={INK} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </Svg>
+    </Pressable>
+  );
+
+  if (grand && !reduit) {
     const R = 50;
     const tour = 2 * Math.PI * R;
     return (
@@ -131,6 +153,7 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               {illus.stickers ? <Image source={illus.img('sablier')} style={{ width: 28, height: 28 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
               <Ink size={16} weight="black" color={pc.deep} numberOfLines={1} style={{ flex: 1 }}>{silencieux ? traduire('Sonne sur ta montre') : final ? traduire('Ça repart') : traduire('Repos')}</Ink>
+              {fleche(false)}
             </View>
             <View style={{ flexDirection: 'row', gap: 6 }}>
               {btn('15 s', traduire('Enlever 15 secondes de repos'), () => onAdd(-15), 'minus')}
@@ -159,6 +182,7 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
         {btn('15 s', traduire('Enlever 15 secondes de repos'), () => onAdd(-15), 'minus')}
         {btn('15 s', traduire('Ajouter 15 secondes de repos'), () => onAdd(15), 'plus')}
         {btn(traduire('Passer'), traduire('Passer le repos'), onSkip)}
+        {grand ? fleche(true) : null}
       </View>
       {/* le temps qui reste, en barre sur toute la largeur */}
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 5, backgroundColor: 'rgba(29,32,41,0.06)' }}>
