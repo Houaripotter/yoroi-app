@@ -29,6 +29,12 @@ describe('détails d’un exercice créé', () => {
     expect(detailsPropres({ equipement: 'fusee', type: 'vol', photo: '../../secret' })).toEqual({});
   });
 
+  it('la photo : seulement un nom de fichier .jpg simple (relecture)', () => {
+    for (const p of ['..', '.', '...jpg', '../a.jpg', 'a/b.jpg', 'a.png', 'a-b.jpg', 'photo', '']) expect(detailsPropres({ photo: p }).photo).toBeUndefined();
+    expect(detailsPropres({ photo: 'PRESSE_1.JPG' }).photo).toBe('PRESSE_1.JPG');
+    expect(detailsPropres({ photo: `${'a'.repeat(81)}.jpg` }).photo).toBeUndefined();
+  });
+
   it('une machine d’avant, sans détails, reste valable', () => {
     expect(nettoyerMachines([{ nom: 'Presse', muscle: 'JAMBES', le: '2026-11-01' }])).toEqual([{ nom: 'Presse', muscle: 'JAMBES', le: '2026-11-01' }]);
   });
@@ -68,5 +74,9 @@ describe('nom de la photo', () => {
     const n = nomPhotoExo('Développé épaules (machine) !', 1700000000000);
     expect(n).toBe('developpe_epaules_machine_1700000000000.jpg');
     expect(detailsPropres({ photo: n }).photo).toBe(n);
+    // le nom le plus long possible et un nom sans lettre restent acceptés
+    const long = nomPhotoExo('x'.repeat(200), 1700000000000);
+    expect(detailsPropres({ photo: long }).photo).toBe(long);
+    expect(detailsPropres({ photo: nomPhotoExo('!!!', 1) }).photo).toBe('exercice_1.jpg');
   });
 });

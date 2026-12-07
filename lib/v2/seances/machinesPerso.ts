@@ -42,8 +42,9 @@ export function detailsPropres(m: Record<string, unknown>): DetailsPerso {
     const sec = m.secondaires.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map((x) => x.trim().slice(0, 30)).slice(0, 6);
     if (sec.length) d.secondaires = [...new Set(sec)];
   }
-  // un nom de fichier seul, jamais un chemin
-  if (typeof m.photo === 'string' && /^[a-z0-9_.-]{1,80}$/i.test(m.photo)) d.photo = m.photo;
+  // un nom de fichier seul, jamais un chemin : le format de nomPhotoExo (lib/v2/seances/photoExoPerso.ts), lettres,
+  // chiffres et soulignés puis « .jpg » (7 décembre 2026, relecture : « .. » passait)
+  if (typeof m.photo === 'string' && /^[a-z0-9_]{1,80}\.jpg$/i.test(m.photo)) d.photo = m.photo;
   return d;
 }
 
