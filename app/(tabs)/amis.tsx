@@ -78,7 +78,7 @@ function PremiereFois({ onCommencer }: { onCommencer: () => void }) {
     { cle: 'oni', t: 44, h: 20, place: 2 },
   ];
   const promesses = [
-    traduire('Tes amis ne voient que tes séances et tes jours.'),
+    traduire('Tes amis ne voient que tes séances, leurs jours et leurs heures.'),
     traduire('Jamais ton poids ni tes données santé.'),
     traduire('Tu peux tout éteindre quand tu veux.'),
   ];
