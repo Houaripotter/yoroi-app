@@ -1987,6 +1987,7 @@ export default function SeanceMuscu() {
                       sets={e.sets}
                       activeIndex={actifE}
                       unite={unite}
+                      pas={pasDeCharge(unite)}
                       onModifier={(id, patch) => setValue(e.id, id, patch)}
                       onAjouter={() => addSet(e)}
                       onCocher={(i) => {
@@ -2186,6 +2187,7 @@ export default function SeanceMuscu() {
                   sets={current.sets}
                   activeIndex={activeIndex}
                   unite={unite}
+                  pas={pasDeCharge(unite)}
                   onModifier={(id, patch) => setValue(current.id, id, patch)}
                   onAjouter={() => addSet(current)}
                   onCocher={(i) => validate(current, i)}

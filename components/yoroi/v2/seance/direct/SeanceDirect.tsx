@@ -120,7 +120,37 @@ function CaseNombre({ valeur, onValeur, label, actif, fait }: { valeur: number; 
   );
 }
 
-export function ListeSeries({ nom, sets, activeIndex, unite, onModifier, onAjouter, onCocher, onDecocher }: {
+/**
+ * 7 décembre 2026 (Houari : « c'est compliqué à noter, il faut leur faciliter avec plus et moins ») : sous la série
+ * en cours, deux gros réglages − / + (charge et répétitions). Le clavier reste possible en touchant la case.
+ */
+function Reglage({ libelle, valeur, onMoins, onPlus, nomA11y }: { libelle: string; valeur: string; onMoins: () => void; onPlus: () => void; nomA11y: string }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const bouton = (icone: 'minus' | 'plus', faire: () => void, a11y: string) => (
+    <Pressable
+      onPress={() => { selectionAsync().catch(() => {}); faire(); }}
+      accessibilityRole="button"
+      accessibilityLabel={a11y}
+      hitSlop={6}
+      style={({ pressed }) => ({ width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.accent : c.surface, transform: [{ scale: pressed ? 0.92 : 1 }] })}
+    >
+      {({ pressed }) => <Icon name={icone} size={20} color={pressed ? '#FFFFFF' : c.accentText} strokeWidth={3} />}
+    </Pressable>
+  );
+  return (
+    <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+      {bouton('minus', onMoins, traduire('Moins : {0}', nomA11y))}
+      <View style={{ flex: 1, alignItems: 'center' }}>
+        <Ink size={17} weight="black" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{valeur}</Ink>
+        <Ink size={10.5} weight="extraBold" color={c.textSecondary}>{libelle}</Ink>
+      </View>
+      {bouton('plus', onPlus, traduire('Plus : {0}', nomA11y))}
+    </View>
+  );
+}
+
+export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher }: {
   nom: string;
   sets: readonly LiveSet[];
   activeIndex: number;
@@ -140,6 +170,19 @@ export function ListeSeries({ nom, sets, activeIndex, unite, onModifier, onAjout
   const lb = unite === 'lb';
   const vertFond = theme.isDark ? 'rgba(143,224,180,0.14)' : '#E6F4EC';
   const vertCoche = theme.isDark ? '#3FAF74' : '#2E9E5B';
+  // un cran de charge : 2,5 kg, ou 5 lb
+  const cran = pas && pas > 0 ? pas : lb ? kgDepuisSaisie(5, unite) : 2.5;
+  /**
+   * Changer la série en cours change aussi les séries suivantes pas faites qui avaient la même valeur :
+   * tu montes à 62,5 kg sur la série 1, les séries 2 et 3 suivent. Une série déjà réglée autrement ne bouge pas.
+   */
+  const regler = (depuis: number, cle: 'weight' | 'reps' | 'plaques', avant: number, apres: number) => {
+    for (const { s, i } of travail) {
+      if (i < depuis || s.done) continue;
+      const v = cle === 'plaques' ? s.plaques : s[cle];
+      if (i === depuis || v === avant) onModifier(s.id, { [cle]: apres } as Partial<LiveSet>);
+    }
+  };
   const enTete = (t: string, flex: number, centre = true) => (
     <Ink size={10.5} weight="black" color={c.textSecondary} style={{ flex, letterSpacing: 0.8, textAlign: centre ? 'center' : 'left' }}>{t}</Ink>
   );
@@ -193,6 +236,34 @@ export function ListeSeries({ nom, sets, activeIndex, unite, onModifier, onAjout
                 )}
               </Pressable>
             </View>
+            {enCours && !s.done ? (
+              <Reanimated.View entering={FadeIn.duration(180)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 8, paddingBottom: 2, paddingHorizontal: 2 }}>
+                {enPlaques ? (
+                  <Reglage
+                    libelle={traduire('plaques')}
+                    nomA11y={traduire('plaques')}
+                    valeur={String(s.plaques ?? 0)}
+                    onMoins={() => regler(i, 'plaques', s.plaques ?? 0, Math.max(0, (s.plaques ?? 0) - 1))}
+                    onPlus={() => regler(i, 'plaques', s.plaques ?? 0, (s.plaques ?? 0) + 1)}
+                  />
+                ) : (
+                  <Reglage
+                    libelle={lb ? 'lb' : 'kg'}
+                    nomA11y={traduire('charge')}
+                    valeur={fmtNum(lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight)}
+                    onMoins={() => regler(i, 'weight', s.weight, Math.max(0, Math.round((s.weight - cran) * 1000) / 1000))}
+                    onPlus={() => regler(i, 'weight', s.weight, Math.round((s.weight + cran) * 1000) / 1000)}
+                  />
+                )}
+                <Reglage
+                  libelle={traduire('rép.')}
+                  nomA11y={traduire('répétitions')}
+                  valeur={String(s.reps)}
+                  onMoins={() => regler(i, 'reps', s.reps, Math.max(0, s.reps - 1))}
+                  onPlus={() => regler(i, 'reps', s.reps, Math.min(200, s.reps + 1))}
+                />
+              </Reanimated.View>
+            ) : null}
             {s.done && s.record ? <Ink size={11.5} weight="black" color={OR.encre} style={{ paddingLeft: 8, paddingTop: 3 }}>{traduire('🏆 Record battu')}</Ink> : null}
             {disques ? <Ink size={12} weight="bold" color={c.textSecondary} style={{ paddingLeft: 8, paddingTop: 3 }}>{disques}</Ink> : null}
           </View>
