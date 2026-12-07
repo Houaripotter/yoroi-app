@@ -174,19 +174,65 @@ struct SeanceGuideeVue: View {
   @State private var synchro = Synchro.shared
   @Environment(\.isLuminanceReduced) private var veille
 
+  /// 7 décembre 2026 (maquette « Musculation, pendant la séance ») : la couronne règle la charge ou les répétitions
+  /// de la série en cours ; toucher l'un des deux chiffres choisit ce que la couronne règle.
+  private enum Reglage { case charge, reps }
+  @State private var reglage: Reglage = .charge
+  @State private var kgRegle: Double = 0
+  @State private var repsReglees: Double = 0
+  /// le rond vert « Série validée », montré un court instant après l'appui
+  @State private var montrerOk = false
+  @FocusState private var couronne: Bool
+
   private var livres: Bool { synchro.unitesEnLivres }
+  /// un cran de couronne : 2,5 kg, ou 5 lb en livres
+  private var pasKg: Double { livres ? 5 * 0.45359237 : 2.5 }
+  /// la série affichée : quand elle change (série faite, autre exercice), les réglages reprennent ses valeurs
+  private var cleSerie: String {
+    guard let e = guidee.seance?.exoCourant else { return "" }
+    return "\(e.id)-\(e.faites)-\(e.kg)-\(e.reps)"
+  }
 
   var body: some View {
-    Group {
-      if let s = guidee.seance {
-        TimelineView(.periodic(from: .now, by: veille ? 1 : 0.25)) { ctx in
-          contenu(s, ctx.date)
+    ZStack {
+      Group {
+        if let s = guidee.seance {
+          TimelineView(.periodic(from: .now, by: veille ? 1 : 0.25)) { ctx in
+            contenu(s, ctx.date)
+          }
+        } else {
+          EcranVide(icone: "dumbbell", texte: NSLocalizedString("Lance ta séance dans Yoroi sur ton iPhone", comment: ""))
         }
-      } else {
-        EcranVide(icone: "dumbbell", texte: NSLocalizedString("Lance ta séance dans Yoroi sur ton iPhone", comment: ""))
+      }
+      if montrerOk {
+        RondValide()
+          .transition(.opacity)
       }
     }
     .navigationTitle("")
+    .onAppear { reprendreValeurs(); couronne = true }
+    .onChange(of: cleSerie) { _, _ in reprendreValeurs() }
+  }
+
+  private func reprendreValeurs() {
+    guard let e = guidee.seance?.exoCourant else { return }
+    kgRegle = e.kg
+    repsReglees = Double(e.reps)
+  }
+
+  /// ce que la couronne fait tourner
+  private var valeurCouronne: Binding<Double> {
+    reglage == .charge ? $kgRegle : $repsReglees
+  }
+
+  private func validerSerie() {
+    let kg = kgRegle > 0 ? kgRegle : nil
+    let reps = repsReglees >= 1 ? Int(repsReglees.rounded()) : nil
+    withAnimation(.easeOut(duration: 0.15)) { montrerOk = true }
+    guidee.serieFaite(kg: kg, reps: reps)
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
+      withAnimation(.easeIn(duration: 0.2)) { montrerOk = false }
+    }
   }
 
   @ViewBuilder private func contenu(_ s: SeanceCtx, _ maintenant: Date) -> some View {
@@ -231,10 +277,10 @@ struct SeanceGuideeVue: View {
         } else {
           Capitales(texte: s.titre, couleur: Teinte.peche, taille: 10)
             .padding(.top, 4)
-          carte(s, caps: NSLocalizedString("En cours", comment: ""))
+          carte(s, caps: NSLocalizedString("En cours", comment: ""), reglable: true)
           Spacer(minLength: 0)
           if !veille {
-            bouton(NSLocalizedString("Série faite", comment: ""), icone: "checkmark", fond: Teinte.menthe, texte: Teinte.mentheTexte, hauteur: 50) { guidee.serieFaite() }
+            bouton(NSLocalizedString("Valider", comment: ""), icone: "checkmark", fond: Teinte.menthe, texte: Teinte.mentheTexte, hauteur: 50) { validerSerie() }
           }
         }
       }
@@ -242,10 +288,21 @@ struct SeanceGuideeVue: View {
       .padding(.top, 2)
       .padding(.bottom, 4)
     }
+    .focusable(!enRepos && !s.bouclee)
+    .focused($couronne)
+    .digitalCrownRotation(
+      valeurCouronne,
+      from: 0,
+      through: reglage == .charge ? 500 : 100,
+      by: reglage == .charge ? pasKg : 1,
+      sensitivity: .low,
+      isContinuous: false,
+      isHapticFeedbackEnabled: true
+    )
   }
 
   /// L'exercice en cours : son nom, la serie, la charge et les repetitions.
-  @ViewBuilder private func carte(_ s: SeanceCtx, caps: String) -> some View {
+  @ViewBuilder private func carte(_ s: SeanceCtx, caps: String, reglable: Bool = false) -> some View {
     if let e = s.exoCourant {
       VStack(alignment: .leading, spacing: 3) {
         Capitales(texte: caps, couleur: Teinte.texteDoux, taille: 9)
@@ -262,7 +319,35 @@ struct SeanceGuideeVue: View {
             .fixedSize()
           Segments(total: e.total, faits: e.faites, enCours: Teinte.bleu, couleurFaits: Teinte.menthe, hauteur: 4, ecart: 3)
         }
-        if e.kg > 0 || e.reps > 0 {
+        if reglable {
+          // 7 décembre 2026 : charge et répétitions réglables, celle choisie est soulignée
+          HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Button { reglage = .charge; couronne = true } label: {
+              Text(kgRegle > 0 ? "\(Format.poidsCourt(kgRegle, livres: livres)) \(Format.symbole(livres: livres))" : NSLocalizedString("Poids du corps", comment: ""))
+                .font(.chiffre(kgRegle > 0 ? 21 : 13, .heavy))
+                .foregroundStyle(reglage == .charge ? Teinte.peche : Teinte.texteDoux)
+                .padding(.bottom, 2)
+                .overlay(alignment: .bottom) {
+                  if reglage == .charge { Capsule().fill(Teinte.peche).frame(height: 2) }
+                }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(NSLocalizedString("Régler la charge avec la couronne", comment: ""))
+            Button { reglage = .reps; couronne = true } label: {
+              Text("× \(Int(repsReglees.rounded()))")
+                .font(.chiffre(15, .heavy))
+                .foregroundStyle(reglage == .reps ? Teinte.peche : Teinte.texteDoux)
+                .padding(.bottom, 2)
+                .overlay(alignment: .bottom) {
+                  if reglage == .reps { Capsule().fill(Teinte.peche).frame(height: 2) }
+                }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(NSLocalizedString("Régler les répétitions avec la couronne", comment: ""))
+          }
+          .lineLimit(1)
+          .minimumScaleFactor(0.6)
+        } else if e.kg > 0 || e.reps > 0 {
           HStack(alignment: .firstTextBaseline, spacing: 4) {
             if e.kg > 0 {
               Text("\(Format.poidsCourt(e.kg, livres: livres)) \(Format.symbole(livres: livres))")
@@ -300,5 +385,40 @@ struct SeanceGuideeVue: View {
       .contentShape(Capsule())
     }
     .buttonStyle(StyleAppui())
+  }
+}
+
+
+/// 7 décembre 2026 (Houari : « un bouton qui devient un rond avec le valider ») : après Valider, un rond vert
+/// avec la coche arrive avec un petit rebond, comme dans l'app iPhone, puis laisse place au repos.
+private struct RondValide: View {
+  @State private var echelle: CGFloat = 0.5
+  @State private var coche: CGFloat = 0
+
+  var body: some View {
+    ZStack {
+      Color.black.opacity(0.88).ignoresSafeArea()
+      VStack(spacing: 8) {
+        ZStack {
+          Circle()
+            .fill(Teinte.menthe)
+            .frame(width: 92, height: 92)
+            .shadow(color: Teinte.menthe.opacity(0.45), radius: 14)
+          Image(systemName: "checkmark")
+            .font(.system(size: 40, weight: .heavy))
+            .foregroundStyle(Teinte.mentheTexte)
+            .scaleEffect(coche)
+        }
+        .scaleEffect(echelle)
+        Text("Série validée")
+          .font(.system(size: 16, weight: .heavy, design: .rounded))
+          .foregroundStyle(Color.white)
+      }
+    }
+    .accessibilityElement(children: .combine)
+    .onAppear {
+      withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { echelle = 1 }
+      withAnimation(.spring(response: 0.35, dampingFraction: 0.5).delay(0.1)) { coche = 1 }
+    }
   }
 }

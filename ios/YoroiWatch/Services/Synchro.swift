@@ -120,7 +120,7 @@ final class Synchro: NSObject, WCSessionDelegate {
   /// 7 novembre 2026 : aussi « repos » (minuteur de la montre pendant la seance, secondes et fin), « passer »
   /// (Passer, ou Arreter sur la sonnerie du repos, fin du repos coupe) et « arme » (la montre sonne la fin `fin`,
   /// l'iPhone se tait : une seule sonnerie).
-  func envoyerAppuiSeance(type: String, exo: String?, secondes: Int? = nil, fin: Double? = nil) {
+  func envoyerAppuiSeance(type: String, exo: String?, secondes: Int? = nil, fin: Double? = nil, kg: Double? = nil, reps: Int? = nil) {
     var o: [String: Any] = [
       "id": UUID().uuidString.lowercased(),
       "type": type,
@@ -129,6 +129,9 @@ final class Synchro: NSObject, WCSessionDelegate {
     if let exo { o["exo"] = exo }
     if let secondes { o["secondes"] = secondes }
     if let fin, fin.isFinite { o["fin"] = fin.rounded() }
+    // 7 décembre 2026 : charge (en kilos) et répétitions réglées à la couronne (lib/v2/seance/actionsIle.ts)
+    if let kg, kg.isFinite, kg > 0 { o["kg"] = (kg * 100).rounded() / 100 }
+    if let reps, reps > 0 { o["reps"] = reps }
     guard let s = session, s.activationState == .activated,
           JSONSerialization.isValidJSONObject(o),
           let data = try? JSONSerialization.data(withJSONObject: o, options: []),
@@ -407,12 +410,16 @@ final class SeanceGuidee {
 
   // MARK: Appuis
 
-  func serieFaite() {
+  /// kg et reps : les valeurs réglées à la couronne (nil : celles de l'iPhone)
+  func serieFaite(kg: Double? = nil, reps: Int? = nil) {
     guard var s = seance, !s.exos.isEmpty else { return }
     let i = min(max(0, s.cur), s.exos.count - 1)
     guard !s.exos[i].fini else { return }
     let exo = s.exos[i]
     s.exos[i].faites += 1
+    // la série suivante reprend ces valeurs, comme sur l'iPhone
+    if let kg, kg > 0 { s.exos[i].kg = kg }
+    if let reps, reps > 0 { s.exos[i].reps = reps }
     let repos = max(15, exo.repos)
     if s.exos[i].fini, let j = s.prochain(apres: i) { s.cur = j }
     let maintenant = Date()
@@ -427,7 +434,7 @@ final class SeanceGuidee {
     noterFinLocale(s)
     garderLocale(s)
     Haptique.validation()
-    Synchro.shared.envoyerAppuiSeance(type: "serie", exo: exo.id)
+    Synchro.shared.envoyerAppuiSeance(type: "serie", exo: exo.id, kg: kg, reps: reps)
     armerRepos()
   }
 

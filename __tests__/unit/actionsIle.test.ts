@@ -126,3 +126,18 @@ describe('7 novembre 2026 : repos, passer et arme envoyés par l Apple Watch', (
     expect(ens.reposSurMontre).toEqual({ fin: 185000, debut: 5000 });
   });
 });
+
+describe('7 décembre 2026 : charge et répétitions réglées à la couronne de la montre', () => {
+  it('lecture : kg et reps gardés pour une série, valeurs folles ignorées', () => {
+    expect(lireActionIle({ id: 'm', type: 'serie', exo: 'a', at: 1, kg: 82.5, reps: 6 })).toMatchObject({ kg: 82.5, reps: 6 });
+    const fou = lireActionIle({ id: 'm', type: 'serie', exo: 'a', at: 1, kg: 5000, reps: 0 });
+    expect(fou?.kg).toBeUndefined();
+    expect(fou?.reps).toBeUndefined();
+  });
+
+  it('la série validée prend la charge et les répétitions de la montre, la suivante les reprend', () => {
+    const d = appliquerActionsIle(brouillon(), [{ id: 'm', type: 'serie', exo: 'a', at: 5000, kg: 85, reps: 6 }]);
+    expect(d.exercises[0].sets[0]).toMatchObject({ weight: 85, reps: 6, done: true });
+    expect(d.exercises[0].sets[1]).toMatchObject({ weight: 85, reps: 6, done: false });
+  });
+});

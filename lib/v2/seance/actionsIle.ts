@@ -74,7 +74,11 @@ export function planIle(d: MuscuDraft, t: TextesIle, nomDe: (e: LiveExercise) =>
  * « arme » : la montre a armé sa sonnerie pour la fin `fin`, le téléphone se tait (lib/v2/seance/sonneurRepos.ts).
  */
 export type TypeActionIle = 'serie' | 'repos15' | 'repos' | 'passer' | 'arme';
-export type ActionIle = { id: string; type: TypeActionIle; exo?: string; at: number; secondes?: number; fin?: number };
+/**
+ * 7 décembre 2026 : « serie » venue de l'Apple Watch peut porter la charge (kg, toujours en kilos) et les répétitions
+ * réglées à la couronne. Absentes : la série garde ses valeurs (Dynamic Island, anciennes montres).
+ */
+export type ActionIle = { id: string; type: TypeActionIle; exo?: string; at: number; secondes?: number; fin?: number; kg?: number; reps?: number };
 
 const TYPES: readonly string[] = ['serie', 'repos15', 'repos', 'passer', 'arme'];
 
@@ -104,6 +108,13 @@ export function lireActionIle(x: unknown): ActionIle | null {
   const a: ActionIle = { id, type, exo, at };
   if (secondes !== undefined && type === 'repos') a.secondes = Math.round(secondes);
   if (fin !== undefined && type !== 'serie' && type !== 'repos15') a.fin = fin;
+  if (type === 'serie') {
+    const kg = nombre(x.kg);
+    const reps = nombre(x.reps);
+    // valeurs folles ignorées : la série garde alors ce qu'elle avait
+    if (kg !== undefined && kg >= 0 && kg <= 1000) a.kg = Math.round(kg * 100) / 100;
+    if (reps !== undefined && reps >= 1 && reps <= 999) a.reps = Math.round(reps);
+  }
   return a;
 }
 
@@ -160,9 +171,11 @@ export function appliquerActionsIle(d: MuscuDraft, actions: ActionIle[]): MuscuD
     const k = ex.sets.findIndex((s) => !s.done);
     if (k < 0) continue;
     const s = ex.sets[k];
-    const reps = s.reps > 0 ? s.reps : ex.cible?.repsMin ?? s.prevReps ?? 10;
+    const reps = a.reps ?? (s.reps > 0 ? s.reps : ex.cible?.repsMin ?? s.prevReps ?? 10);
+    // 7 décembre 2026 : la charge réglée à la couronne de la montre (pas pour une charge comptée en plaques)
+    const weight = a.kg !== undefined && s.plaques === undefined ? a.kg : s.weight;
     // 17 novembre 2026 : les séries suivantes reprennent les valeurs de celle-ci, même règle que l'écran (seriesSaisie.ts)
-    const sets = reporterSerie(ex.sets.map((x, j) => (j === k ? { ...x, reps, done: true } : x)), k);
+    const sets = reporterSerie(ex.sets.map((x, j) => (j === k ? { ...x, weight, reps, done: true } : x)), k);
     const exercises = r.exercises.map((e, j) => (j === i ? { ...e, sets } : e));
     const fait = sets.every((x) => x.done);
     const apres = fait ? suivant(exercises, i) : null;
