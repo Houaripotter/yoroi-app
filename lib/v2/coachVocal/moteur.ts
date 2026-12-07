@@ -64,7 +64,8 @@ export type EtatCoach = {
 };
 
 export const COOLDOWN_MS = 20_000;
-export const MAX_ENCOURAGEMENTS = 6;
+// 7 décembre 2026 (Houari : « le coach doit m'encourager dans les écouteurs, je ne l'entends pas ») : 12 au lieu de 6
+export const MAX_ENCOURAGEMENTS = 12;
 /** secondes restantes du repos pour le repère « dix secondes » */
 export const REPERE_REPOS_S = 10;
 
@@ -95,8 +96,8 @@ export function momentPour(ev: EvenementCoach, r: ReglagesCoach): Choix | null {
     case 'exerciseStart':
       return motivant ? { moment: 'debut_exo' } : null;
     case 'setDone':
-      // il reste une seule série sur l'exercice
-      return motivant && ev.total >= 2 && ev.total - ev.index - 1 === 1 ? { moment: 'encouragement', encouragement: true } : null;
+      // 7 décembre 2026 : en motivant, un encouragement après chaque série (garde fous : 20 s entre deux phrases, 12 par séance)
+      return motivant ? { moment: 'encouragement', encouragement: true } : null;
     case 'restTick':
       return ev.remaining === REPERE_REPOS_S ? { moment: 'fin_repos_10s', prioritaire: true } : null;
     case 'restEnd':

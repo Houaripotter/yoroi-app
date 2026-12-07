@@ -1947,6 +1947,36 @@ export default function SeanceMuscu() {
                       <Icon name="more" size={18} color={c.textSecondary} />
                     </Pressable>
                   </View>
+                  {/* 7 décembre 2026 (Houari : « lourd avec 8, ou je me concentre sur les répétitions ? Les utilisateurs aussi, il
+                      faut les guider ») : l'objectif de répétitions, et comment choisir sa charge, à un toucher */}
+                  {!e.cardio && e.cible && e.cible.repsMax > 0 ? (
+                    <Pressable
+                      onPress={() => {
+                        const { repsMin: mn, repsMax: mx } = e.cible!;
+                        const but = mx <= 6 ? traduire('Ici, on vise la force : lourd, peu de répétitions.') : mx <= 12 ? traduire('Ici, on vise le muscle : une charge moyenne à lourde.') : traduire('Ici, on vise l’endurance du muscle : plus léger, plus de répétitions.');
+                        appAlert(
+                          traduire('Comment choisir ta charge'),
+                          [
+                            but,
+                            traduire('Prends une charge qui te permet {0} à {1} répétitions propres.', mn, mx),
+                            traduire('À la fin de la série, il doit t’en rester 1 ou 2 : c’est dur, mais tu ne vas pas jusqu’à l’échec.'),
+                            traduire('Tu dépasses {0} ? C’est trop léger : monte la charge à la série suivante.', mx),
+                            traduire('Tu n’arrives pas à {0} ? C’est trop lourd : baisse un peu.', mn),
+                            traduire('Le coach ajuste tout seul après chaque série, selon ton ressenti.'),
+                          ].join('\n\n'),
+                        );
+                      }}
+                      accessibilityRole="button"
+                      accessibilityLabel={traduire('Comment choisir ta charge')}
+                      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 9, backgroundColor: pressed ? c.border : ton('creme').fond })}
+                    >
+                      <Ink size={15}>🎯</Ink>
+                      <View style={{ flex: 1 }}>
+                        <Ink size={13.5} weight="black" color={ton('creme').encre}>{traduire('Objectif : {0} à {1} répétitions', e.cible.repsMin, e.cible.repsMax)}</Ink>
+                        <Ink size={12} weight="bold" color={ton('creme').encre} style={{ opacity: 0.85 }}>{traduire('Une charge où il t’en reste 1 ou 2 à la fin. Touche pour en savoir plus.')}</Ink>
+                      </View>
+                    </Pressable>
+                  ) : null}
                   {e.notes ? <Ink size={13} color={c.textSecondary} numberOfLines={2} style={{ paddingHorizontal: 4 }}>{e.notes}</Ink> : null}
                   {e.cardio ? (
                     <BoutonPrincipal label={traduire('Ouvrir le cardio')} hauteur={50} rayon={16} tailleTexte={15} onPress={() => { update((d) => allerAExercice(d, e.id)); setVueListe(false); }} />

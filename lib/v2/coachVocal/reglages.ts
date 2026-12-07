@@ -25,7 +25,9 @@ export function estNiveau(v: unknown): v is NiveauCoach {
 /** Valeur par défaut (pure) : null = ne rien enregistrer, garder off pour l'instant */
 export function niveauParDefaut(fichiers: number, dejaDesSeances: boolean): { niveau: NiveauCoach; enregistrer: boolean } {
   if (fichiers <= 0) return { niveau: 'off', enregistrer: false };
-  return { niveau: dejaDesSeances ? 'off' : 'discret', enregistrer: true };
+  // 7 décembre 2026 (Houari : « le coach doit m'encourager ») : motivant par défaut, pour tout le monde
+  void dejaDesSeances;
+  return { niveau: 'motivant', enregistrer: true };
 }
 
 /** Niveau suivant, pour une ligne qui change à chaque appui */
