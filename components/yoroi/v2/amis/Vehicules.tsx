@@ -21,14 +21,14 @@ import type { Vehicule } from '@/lib/v2/social/course';
 
 /** Les images PNG des véhicules, quand elles existent (décommenter la ligne quand le fichier est ajouté) */
 export const IMAGES_VEHICULES: Partial<Record<Vehicule, ImageSourcePropType>> = {
-  // voiture: require('@/assets/avatars/app/stickers/vehicule_voiture.png'),
-  // moto: require('@/assets/avatars/app/stickers/vehicule_moto.png'),
-  // trottinette: require('@/assets/avatars/app/stickers/vehicule_trottinette.png'),
-  // velo: require('@/assets/avatars/app/stickers/vehicule_velo.png'),
-  // skate: require('@/assets/avatars/app/stickers/vehicule_skate.png'),
-  // kart: require('@/assets/avatars/app/stickers/vehicule_kart.png'),
-  // cheval: require('@/assets/avatars/app/stickers/vehicule_cheval.png'),
-  // fusee: require('@/assets/avatars/app/stickers/vehicule_fusee.png'),
+  voiture: require('@/assets/avatars/app/stickers/vehicule_voiture.png'),
+  moto: require('@/assets/avatars/app/stickers/vehicule_moto.png'),
+  trottinette: require('@/assets/avatars/app/stickers/vehicule_trottinette.png'),
+  velo: require('@/assets/avatars/app/stickers/vehicule_velo.png'),
+  skate: require('@/assets/avatars/app/stickers/vehicule_skate.png'),
+  kart: require('@/assets/avatars/app/stickers/vehicule_kart.png'),
+  cheval: require('@/assets/avatars/app/stickers/vehicule_cheval.png'),
+  fusee: require('@/assets/avatars/app/stickers/vehicule_fusee.png'),
 };
 
 /** Le nom affiché de chaque véhicule */
@@ -63,6 +63,18 @@ export const ANCRES: Record<Vehicule, { x: number; y: number }> = {
   kart: { x: 28, y: 14 },
   cheval: { x: 26, y: 3 },
   fusee: { x: 33, y: 21 },
+};
+
+/** 7 décembre 2026 : la tête du pilote sur les images (générées avec Gemini, 512 x 320, même cadre 64 x 40) */
+export const ANCRES_IMAGES: Record<Vehicule, { x: number; y: number }> = {
+  voiture: { x: 27, y: 7 },
+  moto: { x: 22, y: 5 },
+  trottinette: { x: 30, y: 1 },
+  velo: { x: 26, y: 2 },
+  skate: { x: 32, y: 8 },
+  kart: { x: 24, y: 12 },
+  cheval: { x: 29, y: 10 },
+  fusee: { x: 43, y: 19 },
 };
 
 const ENCRE = '#1D2033';
@@ -218,7 +230,8 @@ export const MARGE_TETE = 12;
  */
 export function Pilote({ v, avatar, largeur, tailleAvatar, anneau }: { v: Vehicule; avatar: string; largeur: number; tailleAvatar: number; anneau: string }) {
   const s = largeur / 64;
-  const a = ANCRES[v];
+  const illus = useIllustrations();
+  const a = illus.stickers && IMAGES_VEHICULES[v] ? ANCRES_IMAGES[v] : ANCRES[v];
   // en droite à gauche, « left » devient « right » tout seul : la tête suit le véhicule retourné
   const ax = a.x * s;
   return (
