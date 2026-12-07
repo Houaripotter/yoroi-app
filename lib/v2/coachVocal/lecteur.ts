@@ -8,7 +8,8 @@
  *  - à la fin, expo-audio rend la main lui même (iOS : session désactivée avec notifyOthersOnDeactivation ;
  *    Android : focus audio rendu), et le mode revient à mixWithOthers, celui des autres sons de l'app
  *    (lib/sounds.ts) : un bip de chrono ne baisse jamais ta musique.
- * Une phrase à la fois : si une phrase est déjà en cours, la nouvelle est ignorée.
+ * Une phrase à la fois : si une phrase est déjà en cours, la nouvelle est ignorée. direSuite enchaîne plusieurs
+ * phrases (la voix de Houari après une série) ; coupée en route, la suite est oubliée.
  * Voix en français seulement pour l'instant : dans une autre langue, le coach se tait.
  * Tout est protégé : une erreur audio ne casse jamais la séance.
  * 17 novembre 2026 (Houari : « les séances me coupent la musique ») : quand la phrase était coupée par le garde fou
@@ -28,6 +29,10 @@ const MODE_NORMAL = MODE_SON_LONG;
 const DUREE_MAX_MS = 9000;
 
 let enCours: AudioPlayer | null = null;
+/** 7 décembre 2026 : les phrases qui suivent celle en cours (direSuite), dites seulement si elle va au bout */
+let suite: string[] = [];
+/** le petit silence entre deux phrases enchaînées */
+const PAUSE_ENTRE_MS = 350;
 let garde: ReturnType<typeof setTimeout> | null = null;
 
 /** La voix existe pour cette phrase, dans la langue de l'app */
@@ -40,6 +45,7 @@ export function parle(): boolean {
 }
 
 function finir(p: AudioPlayer | null): void {
+  suite = [];
   if (garde) {
     clearTimeout(garde);
     garde = null;
@@ -73,7 +79,10 @@ export async function dire(id: string | null | undefined): Promise<void> {
     enCours = p;
     const lecteur = p;
     lecteur.addListener('playbackStatusUpdate', (st) => {
-      if (st.didJustFinish) finir(lecteur);
+      if (!st.didJustFinish) return;
+      const reste = suite;
+      finir(lecteur);
+      if (reste.length) setTimeout(() => { void direSuite(reste); }, PAUSE_ENTRE_MS);
     });
     garde = setTimeout(() => finir(lecteur), DUREE_MAX_MS);
     lecteur.volume = 1;
@@ -83,8 +92,19 @@ export async function dire(id: string | null | undefined): Promise<void> {
   }
 }
 
+/** Dit plusieurs phrases à la suite. Si une phrase est déjà en cours, rien. Une phrase sans fichier est sautée */
+export async function direSuite(ids: readonly string[]): Promise<void> {
+  if (enCours || LANG !== 'fr') return;
+  const dispo = ids.filter((id) => fichierPhrase(id) !== null);
+  if (!dispo.length) return;
+  await dire(dispo[0]);
+  // dire() a lancé la phrase : la suite attend qu'elle finisse d'elle même (coupée, la suite est oubliée)
+  if (enCours) suite = dispo.slice(1);
+}
+
 /** Coupe la phrase en cours (séance fermée, coach coupé) */
 export function taire(): void {
+  suite = [];
   if (!enCours) return;
   const p = enCours;
   try {

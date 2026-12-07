@@ -64,8 +64,8 @@ describe('moteur', () => {
   it('motivant : encouragements, objectif, concentration', () => {
     const e = etatInitial();
     expect(moment(decider(e, { type: 'exerciseStart' }, MOTIVANT, 0).phrase)).toBe('debut_exo');
-    expect(moment(decider(e, { type: 'setDone', index: 1, total: 3 }, MOTIVANT, 0).phrase)).toBe('encouragement');
-    expect(moment(decider(e, { type: 'setDone', index: 0, total: 3 }, MOTIVANT, 0).phrase)).toBe('encouragement');
+    // après une série, c'est la voix de Houari (voixHouari.ts) : le moteur se tait
+    expect(decider(e, { type: 'setDone', index: 1, total: 3 }, MOTIVANT, 0).phrase).toBeNull();
     expect(moment(decider(e, { type: 'sessionHalf' }, MOTIVANT, 0).phrase)).toBe('rappel_objectif_combat');
     expect(moment(decider(e, { type: 'sessionHalf' }, { niveau: 'motivant' }, 0).phrase)).toBe('mi_seance');
     expect(moment(decider(e, { type: 'sessionHalf' }, { niveau: 'motivant', objectif: 'forme' }, 0).phrase)).toBe('rappel_objectif_forme');
@@ -100,7 +100,7 @@ describe('moteur', () => {
     let e = etatInitial();
     let dits = 0;
     for (let i = 0; i < 20; i++) {
-      const d = decider(e, { type: 'setDone', index: 1, total: 3 }, MOTIVANT, i * COOLDOWN_MS);
+      const d = decider(e, { type: 'lastReps' }, MOTIVANT, i * COOLDOWN_MS);
       if (d.phrase) dits++;
       e = d.etat;
     }

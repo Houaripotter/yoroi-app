@@ -22,7 +22,9 @@ import { claquettesAuLieuDuCoach, montreSonne } from '@/lib/v2/seance/sonneurRep
 import { chargeVaMonter, evenementsEntre, prochaineEstDerniere } from './brouillon';
 import { decider, etatInitial, objectifDuProfil, REPERE_REPOS_S, type EvenementCoach, type NiveauCoach, type ObjectifCoach } from './moteur';
 import { useNiveauCoach } from './reglages';
-import { dire, taire } from './lecteur';
+import { dire, direSuite, taire } from './lecteur';
+import { clipLenteur, clipsEntre } from './voixHouari';
+import { comparerSerie } from '@/lib/v2/seance/direct';
 
 type Seances = Parameters<typeof seancesDeLExo>[0];
 
@@ -49,8 +51,9 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances)
   const reglages = useRef({ niveau: effectif, objectif });
   reglages.current = { niveau: effectif, objectif };
   const distraction = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lenteurDite = useRef(false);
 
-  const emettre = useCallback((evs: EvenementCoach[]) => {
+  const emettre = useCallback((evs: EvenementCoach[], muet = false) => {
     try {
       const r = reglages.current;
       if (r.niveau === 'off') return;
@@ -58,7 +61,7 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances)
         const d = decider(etat.current, ev, r, Date.now());
         etat.current = d.etat;
         if (d.phrase) {
-          void dire(d.phrase);
+          if (!muet) void dire(d.phrase);
           return;
         }
       }
@@ -103,7 +106,13 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances)
     if (!draft || !prec || !actif) return;
     const evs = evenementsEntre(prec, draft, (ex) => chargeVaMonter(ex, seancesDeLExo(seances.current ?? [], ex.name, 2)));
     if (evs.some((e) => e.type === 'setDone')) annulerDistraction();
-    if (evs.length) emettre(evs);
+    // 7 décembre 2026 : en motivant, une série cochée, c'est la voix de Houari qui parle (voixHouari.ts).
+    // Le moteur tourne quand même pour tenir ses comptes (record, moitié, garde fous), mais se tait cette fois.
+    const clips = reglages.current.niveau === 'motivant' && evs.some((e) => e.type === 'setDone') ? clipsEntre(prec, draft, comparerSerie) : [];
+    if (clips.length) {
+      emettre(evs, true);
+      void direSuite(clips);
+    } else if (evs.length) emettre(evs);
   }, [draft, actif, emettre, annulerDistraction]);
 
   // repos : dix secondes avant la fin, puis la reprise (ou la dernière série)
@@ -133,6 +142,13 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances)
           distraction.current = null;
           const now = brouillon.current;
           if (!now || now.restEndsAt || AppState.currentState !== 'active') return;
+          // 7 décembre 2026 : en motivant, « ne relâche pas » avec la voix de Houari, comme sur la carte (une fois par séance)
+          if (reglages.current.niveau === 'motivant' && !lenteurDite.current) {
+            lenteurDite.current = true;
+            const faites = now.exercises.reduce((m, e) => m + e.sets.filter((x) => x.done && x.type !== 'warmup').length, 0);
+            void dire(clipLenteur(faites));
+            return;
+          }
           emettre([{ type: 'distraction' }]);
         }, DISTRACTION_MS);
       }, tf));

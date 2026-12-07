@@ -135,6 +135,16 @@ export function enRetard(derniereSerie: number | null | undefined, reposSec: num
   return maintenant - derniereSerie > (Math.max(0, reposSec) + 120) * 1000;
 }
 
+/** ta série face à la dernière fois : mieux (plus lourd, ou autant avec plus de répétitions), pareil, ou moins */
+export type Comparaison = 'mieux' | 'pareil' | 'moins';
+export function comparerSerie(poids: number, reps: number, avantPoids?: number, avantReps?: number): Comparaison | null {
+  if (typeof avantPoids !== 'number' || typeof avantReps !== 'number' || !(avantPoids > 0 || avantReps > 0)) return null;
+  if (poids > avantPoids + 0.001 || (Math.abs(poids - avantPoids) < 0.001 && reps > avantReps)) return 'mieux';
+  if (Math.abs(poids - avantPoids) < 0.001 && reps === avantReps) return 'pareil';
+  return 'moins';
+}
+
+
 /**
  * 7 décembre 2026 (Houari : « je veux que le coach me dise un peu plus de choses, c'est super important ») :
  * ce que le coach te dit pendant le repos, en plus de sa phrase : ta série face à la dernière fois, et ce qui reste.
@@ -150,10 +160,11 @@ export function bilanSerie(o: {
 }): string[] {
   const out: string[] = [];
   const { poids, reps, avantPoids, avantReps, charge } = o;
-  if (typeof avantPoids === 'number' && typeof avantReps === 'number' && (avantPoids > 0 || avantReps > 0)) {
-    const avant = avantPoids > 0 ? `${charge(avantPoids)} × ${avantReps}` : traduire('{0} répétitions', avantReps);
-    if (poids > avantPoids + 0.001 || (Math.abs(poids - avantPoids) < 0.001 && reps > avantReps)) out.push(traduire('Mieux que la dernière fois ({0}). Tu progresses.', avant));
-    else if (Math.abs(poids - avantPoids) < 0.001 && reps === avantReps) out.push(traduire('Comme la dernière fois ({0}). La prochaine, vise une répétition de plus.', avant));
+  const comp = comparerSerie(poids, reps, avantPoids, avantReps);
+  if (comp) {
+    const avant = (avantPoids ?? 0) > 0 ? `${charge(avantPoids ?? 0)} × ${avantReps}` : traduire('{0} répétitions', avantReps ?? 0);
+    if (comp === 'mieux') out.push(traduire('Mieux que la dernière fois ({0}). Tu progresses.', avant));
+    else if (comp === 'pareil') out.push(traduire('Comme la dernière fois ({0}). La prochaine, vise une répétition de plus.', avant));
     else out.push(traduire('Un peu sous la dernière fois ({0}). Ça arrive, garde une technique propre.', avant));
   }
   if (o.restantes === 1) out.push(traduire('Encore une série sur cet exercice : donne tout, proprement.'));

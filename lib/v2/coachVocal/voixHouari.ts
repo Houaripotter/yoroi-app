@@ -1,0 +1,67 @@
+/**
+ * 7 décembre 2026 (Houari : « j'ai mis ma voix sur VoiceStudio, rajoute ma voix sur les voix qui manquent ») :
+ * les phrases écrites du repos (lib/v2/seance/direct.ts) dites avec la voix de Houari, clonée dans VoiceStudio.
+ * La voix d'Antonin (cv_fr_*) reste pour tout le reste : début, repos, reprise, fin.
+ *
+ * Après une série validée, jusqu'à trois clips à la suite :
+ *  1. la phrase de la carte (phraseApresSerie) : record, dernière série de l'exercice, ou une des cinq ;
+ *  2. ta série face à la dernière fois (sans les chiffres : ils changent à chaque fois) ;
+ *  3. ce qui reste sur l'exercice (une, deux ou trois séries ; au delà, rien).
+ * Les textes suivent mot pour mot ceux de direct.ts : si une phrase change là bas, le clip doit être refait.
+ */
+import type { Comparaison } from '@/lib/v2/seance/direct';
+
+const APRES_SERIE = ['hv_fr_apres_serie_1', 'hv_fr_apres_serie_2', 'hv_fr_apres_serie_3', 'hv_fr_apres_serie_4', 'hv_fr_apres_serie_5'];
+const LENTEUR = ['hv_fr_lenteur_1', 'hv_fr_lenteur_2', 'hv_fr_lenteur_3'];
+const BILAN: Record<Comparaison, string> = { mieux: 'hv_fr_bilan_mieux', pareil: 'hv_fr_bilan_pareil', moins: 'hv_fr_bilan_moins' };
+const RESTE: Record<number, string> = { 1: 'hv_fr_reste_1', 2: 'hv_fr_reste_2', 3: 'hv_fr_reste_3' };
+
+/** n : le nombre de séries faites dans la séance, le même que pour la phrase écrite (elles varient ensemble) */
+export function clipsSerieValidee(o: { n: number; record?: boolean; derniereExo?: boolean; comparaison?: Comparaison | null; restantes: number }): string[] {
+  const out: string[] = [];
+  out.push(o.record ? 'hv_fr_record' : o.derniereExo ? 'hv_fr_derniere_exo' : APRES_SERIE[Math.abs(o.n) % APRES_SERIE.length]);
+  if (o.comparaison) out.push(BILAN[o.comparaison]);
+  if (!o.derniereExo && RESTE[o.restantes]) out.push(RESTE[o.restantes]);
+  return out;
+}
+
+/** tu traînes après le repos : la même phrase que la carte (phraseLenteur) */
+export function clipLenteur(n: number): string {
+  return LENTEUR[Math.abs(n) % LENTEUR.length];
+}
+
+type SerieLue = { id: string; done: boolean; type?: string; weight: number; reps: number; record?: boolean; prevWeight?: number; prevReps?: number; plaques?: number; prevPlaques?: number };
+type BrouillonLu = { exercises: { sets: SerieLue[] }[] };
+
+/**
+ * Les clips à dire entre deux états du brouillon : la série de travail qui vient d'être cochée, ou rien
+ * (série décochée, échauffement, plusieurs séries cochées d'un coup comme une reprise de brouillon).
+ */
+export function clipsEntre(avant: BrouillonLu, apres: BrouillonLu, comparer: (poids: number, reps: number, avantPoids?: number, avantReps?: number) => Comparaison | null): string[] {
+  const dejaFaites = new Set<string>();
+  for (const e of avant.exercises) for (const x of e.sets) if (x.done) dejaFaites.add(x.id);
+  let trouve: { ex: { sets: SerieLue[] }; x: SerieLue } | null = null;
+  let nouvelles = 0;
+  for (const ex of apres.exercises) {
+    for (const x of ex.sets) {
+      if (!x.done || dejaFaites.has(x.id)) continue;
+      nouvelles++;
+      if (x.type !== 'warmup') trouve = { ex, x };
+    }
+  }
+  if (nouvelles !== 1 || !trouve) return [];
+  const { ex, x } = trouve;
+  const travail = ex.sets.filter((s) => s.type !== 'warmup');
+  const n = apres.exercises.reduce((m, e) => m + e.sets.filter((s) => s.done && s.type !== 'warmup').length, 0);
+  // en plaques : on compare les plaques, jamais les kilos d'un autre jour
+  const comparaison = typeof x.plaques === 'number'
+    ? (typeof x.prevPlaques === 'number' ? comparer(x.plaques, x.reps, x.prevPlaques, x.prevReps) : null)
+    : comparer(x.weight, x.reps, x.prevWeight, x.prevReps);
+  return clipsSerieValidee({
+    n,
+    record: !!x.record,
+    derniereExo: ex.sets.length > 0 && ex.sets.every((s) => s.done),
+    comparaison,
+    restantes: travail.filter((s) => !s.done).length,
+  });
+}

@@ -96,8 +96,9 @@ export function momentPour(ev: EvenementCoach, r: ReglagesCoach): Choix | null {
     case 'exerciseStart':
       return motivant ? { moment: 'debut_exo' } : null;
     case 'setDone':
-      // 7 décembre 2026 : en motivant, un encouragement après chaque série (garde fous : 20 s entre deux phrases, 12 par séance)
-      return motivant ? { moment: 'encouragement', encouragement: true } : null;
+      // 7 décembre 2026 : après une série, c'est la voix de Houari qui parle (voixHouari.ts, branchée dans useCoachVocal) :
+      // le moteur se tait ici pour ne pas couper sa phrase ni user le plafond d'encouragements
+      return null;
     case 'restTick':
       return ev.remaining === REPERE_REPOS_S ? { moment: 'fin_repos_10s', prioritaire: true } : null;
     case 'restEnd':

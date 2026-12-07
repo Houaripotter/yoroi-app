@@ -91,7 +91,23 @@ export const SONS_COACH: Readonly<Record<string, number>> = {
   cv_fr_dernier_sprint_3: require('../../../assets/sounds/coach/cv_fr_dernier_sprint_3.mp3'),
   cv_fr_fin_intervalles_1: require('../../../assets/sounds/coach/cv_fr_fin_intervalles_1.mp3'),
   cv_fr_fin_intervalles_2: require('../../../assets/sounds/coach/cv_fr_fin_intervalles_2.mp3'),
-  cv_fr_fin_intervalles_3: require('../../../assets/sounds/coach/cv_fr_fin_intervalles_3.mp3'),
+  cv_fr_fin_intervalles_3: require('../../../assets/sounds/coach/cv_fr_fin_intervalles_3.mp3'),  // 7 décembre 2026 : la voix de Houari (VoiceStudio, voix clonée), les phrases du repos (voixHouari.ts)
+  hv_fr_apres_serie_1: require('../../../assets/sounds/coach/hv_fr_apres_serie_1.mp3'),
+  hv_fr_apres_serie_2: require('../../../assets/sounds/coach/hv_fr_apres_serie_2.mp3'),
+  hv_fr_apres_serie_3: require('../../../assets/sounds/coach/hv_fr_apres_serie_3.mp3'),
+  hv_fr_apres_serie_4: require('../../../assets/sounds/coach/hv_fr_apres_serie_4.mp3'),
+  hv_fr_apres_serie_5: require('../../../assets/sounds/coach/hv_fr_apres_serie_5.mp3'),
+  hv_fr_record: require('../../../assets/sounds/coach/hv_fr_record.mp3'),
+  hv_fr_derniere_exo: require('../../../assets/sounds/coach/hv_fr_derniere_exo.mp3'),
+  hv_fr_lenteur_1: require('../../../assets/sounds/coach/hv_fr_lenteur_1.mp3'),
+  hv_fr_lenteur_2: require('../../../assets/sounds/coach/hv_fr_lenteur_2.mp3'),
+  hv_fr_lenteur_3: require('../../../assets/sounds/coach/hv_fr_lenteur_3.mp3'),
+  hv_fr_bilan_mieux: require('../../../assets/sounds/coach/hv_fr_bilan_mieux.mp3'),
+  hv_fr_bilan_pareil: require('../../../assets/sounds/coach/hv_fr_bilan_pareil.mp3'),
+  hv_fr_bilan_moins: require('../../../assets/sounds/coach/hv_fr_bilan_moins.mp3'),
+  hv_fr_reste_1: require('../../../assets/sounds/coach/hv_fr_reste_1.mp3'),
+  hv_fr_reste_2: require('../../../assets/sounds/coach/hv_fr_reste_2.mp3'),
+  hv_fr_reste_3: require('../../../assets/sounds/coach/hv_fr_reste_3.mp3'),
 };
 
 export function fichierPhrase(id: string): number | null {
