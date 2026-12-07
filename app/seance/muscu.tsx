@@ -2051,7 +2051,21 @@ export default function SeanceMuscu() {
                 })()}
 
                 {/* 7 décembre 2026 : tes séries de travail conseillées, modifiables, jamais mélangées à l'échauffement */}
-                <ListeSeries nom={sansPrise(current.name).base} sets={current.sets} activeIndex={activeIndex} unite={unite} pas={pasDeCharge(unite)} onModifier={(id, patch) => setValue(current.id, id, patch)} onAjouter={() => addSet(current)} />
+                <ListeSeries
+                  nom={sansPrise(current.name).base}
+                  sets={current.sets}
+                  activeIndex={activeIndex}
+                  unite={unite}
+                  onModifier={(id, patch) => setValue(current.id, id, patch)}
+                  onAjouter={() => addSet(current)}
+                  onCocher={(i) => validate(current, i)}
+                  // 7 décembre 2026 (Houari : « j'ai validé sans faire exprès, je ne peux pas revenir en arrière ») :
+                  // la coche se retire, la série redevient à faire, et le repos lancé par erreur s'arrête
+                  onDecocher={(id) => {
+                    setValue(current.id, id, { done: false, record: false });
+                    update((d) => ({ ...d, restEndsAt: null }));
+                  }}
+                />
 
                 {/* 7 décembre 2026 : la suite de ta séance ; un toucher ouvre l'aperçu, ton exercice en cours ne change pas */}
                 <SuiteSeance exos={suiteExos} onVoir={voirExo} />

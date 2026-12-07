@@ -1,15 +1,16 @@
 /**
  * 7 décembre 2026 (maquette validée par Houari : « Voilà magnifique ») : les morceaux de la séance en direct.
  * CarteCoachDirect : le coach en crème, l'objectif du jour, ta forme (faible, normal, en forme) et sa phrase.
- * ListeSeries : tes séries de travail, la charge et les répétitions conseillées, modifiables, « +2,5 kg » quand
- * la charge monte, le record en or, les disques de chaque côté pour la barre.
+ * ListeSeries : tes séries de travail en tableau (série, précédent, charge, répétitions, coche), modifiables
+ * directement, la coche qui se retire, le record en or, les disques de chaque côté pour la barre.
  * SuiteSeance : la suite de ta séance en vignettes ; un toucher ouvre l'aperçu, l'exercice en cours ne change pas.
  * MonteeEchauffement : tes séries de montée en charge, cochées une à une, dans l'étape d'échauffement.
  * ChoixRessenti : facile, correct, dur, après une série, pendant le repos.
  * La logique est dans lib/v2/seance/direct.ts.
  */
 import React from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { fontFamilies } from '@/components/yoroi/fonts';
 import Reanimated, { FadeIn } from 'react-native-reanimated';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -20,10 +21,10 @@ import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { selectionAsync } from '@/lib/v2/vibrations';
 import { fmtNum } from '@/lib/v2/seance/format';
-import { saisieDepuisKg } from '@/lib/v2/unitePoids';
+import { kgDepuisSaisie, saisieDepuisKg } from '@/lib/v2/unitePoids';
 import { disquesParCote } from '@/lib/v2/seance/disques';
 import { barreOlympique } from '@/lib/v2/programmes/materiel';
-import { ecartAvecPrecedente, type Forme, type Ressenti } from '@/lib/v2/seance/direct';
+import type { Forme, Ressenti } from '@/lib/v2/seance/direct';
 import type { LiveSet } from '@/lib/v2/seance/model';
 import { traduire } from '@/lib/i18n/tr';
 
@@ -82,16 +83,6 @@ export function CarteCoachDirect({ objectif, message, forme, onForme, record, al
   );
 }
 
-function Rond({ icone, label, onPress }: { icone: 'minus' | 'plus'; label: string; onPress: () => void }) {
-  const { theme } = useYoroiTheme();
-  const c = theme.colors;
-  return (
-    <Pressable onPress={() => { tic(); onPress(); }} accessibilityRole="button" accessibilityLabel={label} hitSlop={4} style={({ pressed }) => ({ width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.border : c.fillSoft })}>
-      <Icon name={icone} size={13} strokeWidth={2.8} />
-    </Pressable>
-  );
-}
-
 /** les disques de chaque côté, pour une barre olympique */
 export function texteDisques(nom: string, kg: number, unite: Unite): string | null {
   if (!barreOlympique(nom) || !(kg > 0)) return null;
@@ -102,70 +93,105 @@ export function texteDisques(nom: string, kg: number, unite: Unite): string | nu
 }
 
 /**
- * Tes séries de travail : faites (cochées, le record en or), en cours (surlignée, réglée au-dessus),
- * à venir (charge et répétitions modifiables). Les séries d'échauffement n'y sont jamais.
+ * Tes séries de travail, en tableau comme Hevy (7 décembre 2026, Houari : « j'ai validé sans faire exprès, je ne
+ * peux pas revenir en arrière ; Hevy le fait bien, je préfère voir comme ça »).
+ * Une ligne par série : le numéro, ce que tu as fait la dernière fois, la charge et les répétitions qu'on tape
+ * directement, et la coche. Toucher une coche verte la retire : la série redevient à faire et se corrige.
+ * Les séries d'échauffement n'y sont jamais (elles ont leur étape).
  */
-export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter }: {
+function CaseNombre({ valeur, onValeur, label, actif, fait }: { valeur: number; onValeur: (v: number) => void; label: string; actif: boolean; fait: boolean }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const texte = fmtNum(valeur);
+  return (
+    <TextInput
+      key={texte}
+      defaultValue={texte}
+      keyboardType="decimal-pad"
+      selectTextOnFocus
+      returnKeyType="done"
+      accessibilityLabel={label}
+      onEndEditing={(e) => {
+        const v = Number(String(e.nativeEvent.text).replace(',', '.'));
+        if (Number.isFinite(v) && v >= 0 && v !== valeur) onValeur(v);
+      }}
+      style={{ flex: 1, minHeight: 40, borderRadius: 12, textAlign: 'center', fontFamily: fontFamilies.black, fontSize: 16, color: fait ? c.ink : c.ink, backgroundColor: fait ? 'transparent' : actif ? c.surface : c.fillSoft, borderWidth: actif && !fait ? 1.5 : 0, borderColor: c.accent, paddingVertical: 0 }}
+    />
+  );
+}
+
+export function ListeSeries({ nom, sets, activeIndex, unite, onModifier, onAjouter, onCocher, onDecocher }: {
   nom: string;
   sets: readonly LiveSet[];
   activeIndex: number;
   unite: Unite;
-  /** le pas de charge en kilos */
-  pas: number;
+  /** le pas de charge en kilos (gardé pour les appels existants) */
+  pas?: number;
   onModifier: (setId: string, patch: Partial<LiveSet>) => void;
   onAjouter: () => void;
+  /** valider la série à cet index */
+  onCocher: (index: number) => void;
+  /** retirer la validation d'une série faite par erreur */
+  onDecocher: (setId: string) => void;
 }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const travail = sets.map((s, i) => ({ s, i })).filter((x) => x.s.type !== 'warmup');
+  const lb = unite === 'lb';
+  const vertFond = theme.isDark ? 'rgba(143,224,180,0.14)' : '#E6F4EC';
+  const vertCoche = theme.isDark ? '#3FAF74' : '#2E9E5B';
+  const enTete = (t: string, flex: number, centre = true) => (
+    <Ink size={10.5} weight="black" color={c.textSecondary} style={{ flex, letterSpacing: 0.8, textAlign: centre ? 'center' : 'left' }}>{t}</Ink>
+  );
   return (
-    <View style={{ borderRadius: 22, backgroundColor: c.surface, paddingVertical: 6, paddingHorizontal: 8 }}>
-      <Ink size={11.5} weight="black" color={c.textSecondary} style={{ letterSpacing: 0.8, paddingHorizontal: 8, paddingTop: 6, paddingBottom: 4 }}>{traduire('TES SÉRIES, CONSEILLÉES PAR LE COACH')}</Ink>
+    <View style={{ borderRadius: 22, backgroundColor: c.surface, paddingVertical: 8, paddingHorizontal: 8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 4, paddingBottom: 6 }}>
+        {enTete(traduire('SÉRIE'), 0.55)}
+        {enTete(traduire('PRÉCÉDENT'), 1.5)}
+        {enTete(lb ? 'LB' : 'KG', 1)}
+        {enTete(traduire('RÉPS'), 1)}
+        <View style={{ width: 40, alignItems: 'center' }}><Icon name="check" size={13} color={c.textSecondary} strokeWidth={2.6} /></View>
+      </View>
       {travail.map(({ s, i }, k) => {
         const enCours = i === activeIndex;
-        const avenir = !s.done && !enCours;
-        const ecart = ecartAvecPrecedente(sets, i);
         const enPlaques = typeof s.plaques === 'number';
         const disques = enCours ? texteDisques(nom, s.weight, unite) : null;
-        const fond = s.record && s.done ? OR.fond : enCours ? c.accentTint : 'transparent';
+        const fond = s.done ? (s.record ? OR.fond : vertFond) : enCours ? c.accentTint : 'transparent';
+        const precedent = typeof s.prevWeight === 'number' && typeof s.prevReps === 'number'
+          ? (s.prevWeight > 0 ? traduire('{0} × {1}', charge(s.prevWeight, unite), s.prevReps) : traduire('{0} rép.', s.prevReps))
+          : '—';
         return (
-          <View key={s.id} style={{ borderRadius: 14, backgroundColor: fond, paddingHorizontal: 8, paddingVertical: 6, gap: 2 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 34 }}>
-              <View style={{ width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: s.done ? (s.record ? OR.vif : theme.isDark ? '#8FE0B4' : VERT) : enCours ? c.accent : c.fillSoft }}>
-                {s.done ? <Icon name="check" size={12} color="#FFFFFF" strokeWidth={3} /> : <Ink size={11} weight="black" color={enCours ? '#FFFFFF' : c.textSecondary}>{String(k + 1)}</Ink>}
-              </View>
-              <View style={{ flex: 1, minWidth: 0 }}>
-                <Ink size={14} weight={enCours ? 'black' : 'extraBold'} color={s.done && !s.record ? c.textMuted : c.ink} numberOfLines={1}>
-                  {enPlaques ? traduire('{0} plaques × {1}', s.plaques ?? 0, s.reps) : s.weight > 0 ? traduire('{0} × {1}', charge(s.weight, unite), s.reps) : traduire('{0} répétitions', s.reps)}
-                </Ink>
-                {s.done && s.record ? <Ink size={11.5} weight="black" color={OR.encre}>{traduire('Record battu')}</Ink> : null}
-                {enCours ? <Ink size={11.5} weight="extraBold" color={c.accent}>{traduire('En cours, réglée au-dessus')}</Ink> : null}
-              </View>
-              {ecart > 0 && !s.done ? (
-                <View style={{ paddingHorizontal: 7, paddingVertical: 3, borderRadius: 8, backgroundColor: ton('menthe').fond }}>
-                  <Ink size={11.5} weight="black" color={ton('menthe').encre}>{traduire('+{0}', charge(ecart, unite))}</Ink>
+          <View key={s.id} style={{ borderRadius: 14, backgroundColor: fond, paddingHorizontal: 4, paddingVertical: 5, marginBottom: 2 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <View style={{ flex: 0.55, alignItems: 'center' }}>
+                <View style={{ width: 26, height: 26, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: enCours ? c.accent : c.fillSoft }}>
+                  <Ink size={12} weight="black" color={enCours ? '#FFFFFF' : c.textSecondary}>{String(k + 1)}</Ink>
                 </View>
-              ) : null}
-              {avenir && !enPlaques && s.weight > 0 ? (
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                  <Rond icone="minus" label={traduire('Moins de charge')} onPress={() => onModifier(s.id, { weight: Math.max(0, Math.round((s.weight - pas) * 1000) / 1000) })} />
-                  <Rond icone="plus" label={traduire('Plus de charge')} onPress={() => onModifier(s.id, { weight: Math.round((s.weight + pas) * 1000) / 1000 })} />
-                </View>
-              ) : null}
+              </View>
+              <Ink size={12.5} weight="bold" color={c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ flex: 1.5, textAlign: 'center' }}>{precedent}</Ink>
+              {enPlaques ? (
+                <Ink size={15} weight="black" style={{ flex: 1, textAlign: 'center' }}>{traduire('{0} plq', s.plaques ?? 0)}</Ink>
+              ) : (
+                <CaseNombre valeur={lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight} label={traduire('Charge de la série {0}', k + 1)} actif={enCours} fait={s.done} onValeur={(v) => onModifier(s.id, { weight: lb ? kgDepuisSaisie(v, unite) : v })} />
+              )}
+              <CaseNombre valeur={s.reps} label={traduire('Répétitions de la série {0}', k + 1)} actif={enCours} fait={s.done} onValeur={(v) => onModifier(s.id, { reps: Math.max(0, Math.min(200, Math.round(v))) })} />
+              <Pressable
+                onPress={() => { selectionAsync().catch(() => {}); if (s.done) onDecocher(s.id); else onCocher(i); }}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: s.done }}
+                accessibilityLabel={s.done ? traduire('Retirer la validation de la série {0}', k + 1) : traduire('Valider la série {0}', k + 1)}
+                hitSlop={4}
+                style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: s.done ? (s.record ? OR.vif : vertCoche) : pressed ? c.border : c.fillSoft, transform: [{ scale: pressed ? 0.94 : 1 }] })}
+              >
+                <Icon name="check" size={18} color={s.done ? '#FFFFFF' : c.textMuted} strokeWidth={3} />
+              </Pressable>
             </View>
-            {avenir ? (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 32 }}>
-                <Ink size={12} weight="bold" color={c.textSecondary} style={{ flex: 1 }}>{traduire('Répétitions')}</Ink>
-                <Rond icone="minus" label={traduire('Moins de répétitions')} onPress={() => onModifier(s.id, { reps: Math.max(1, s.reps - 1) })} />
-                <Ink size={13} weight="black" style={{ minWidth: 22, textAlign: 'center' }}>{String(s.reps)}</Ink>
-                <Rond icone="plus" label={traduire('Plus de répétitions')} onPress={() => onModifier(s.id, { reps: Math.min(200, s.reps + 1) })} />
-              </View>
-            ) : null}
-            {disques ? <Ink size={12} weight="bold" color={c.textSecondary} style={{ paddingLeft: 32 }}>{disques}</Ink> : null}
+            {s.done && s.record ? <Ink size={11.5} weight="black" color={OR.encre} style={{ paddingLeft: 8, paddingTop: 3 }}>{traduire('🏆 Record battu')}</Ink> : null}
+            {disques ? <Ink size={12} weight="bold" color={c.textSecondary} style={{ paddingLeft: 8, paddingTop: 3 }}>{disques}</Ink> : null}
           </View>
         );
       })}
-      <Pressable onPress={onAjouter} accessibilityRole="button" accessibilityLabel={traduire('Ajouter une série')} hitSlop={4} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 40, marginTop: 2, borderRadius: 12, backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
+      <Pressable onPress={onAjouter} accessibilityRole="button" accessibilityLabel={traduire('Ajouter une série')} hitSlop={4} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 42, marginTop: 4, borderRadius: 12, backgroundColor: pressed ? c.border : c.fillSoft })}>
         <Icon name="plus" size={15} color={c.accentText} strokeWidth={2.6} />
         <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Ajouter une série')}</Ink>
       </Pressable>
