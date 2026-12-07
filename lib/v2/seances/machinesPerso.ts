@@ -180,6 +180,8 @@ export function ajouterMachinesPerso(nouvelles: readonly { nom: string; muscle: 
       await AsyncStorage.setItem(CLE_MACHINES_PERSO, JSON.stringify(r.liste));
       memoire = r.liste;
       signalerASynchroniser();
+      // 7 décembre 2026 (relecture) : comme un ajout seul, les listes d'exercices ouvertes se mettent à jour
+      DeviceEventEmitter.emit(EXOS_PERSO_CHANGES);
     }
     return r;
   });

@@ -18,7 +18,7 @@ jest.mock('expo-file-system', () => ({ Directory: jest.fn(), File: jest.fn(), Pa
 jest.mock('expo-image-manipulator', () => ({ manipulateAsync: jest.fn(), SaveFormat: { JPEG: 'jpeg' } }));
 
 import { DeviceEventEmitter } from 'react-native';
-import { ajouterMachinePerso, avecMachine, chargerMachinesPerso, detailsPropres, EXOS_PERSO_CHANGES, nettoyerMachines } from '@/lib/v2/seances/machinesPerso';
+import { ajouterMachinePerso, ajouterMachinesPerso, avecMachine, chargerMachinesPerso, detailsPropres, EXOS_PERSO_CHANGES, nettoyerMachines } from '@/lib/v2/seances/machinesPerso';
 import { nomPhotoExo } from '@/lib/v2/seances/photoExoPerso';
 
 describe('détails d’un exercice créé', () => {
@@ -46,6 +46,20 @@ describe('détails d’un exercice créé', () => {
     expect(ecoute).toHaveBeenCalled();
     const l = await chargerMachinesPerso();
     expect(l.find((m) => m.nom === 'Hack squat Panatta')).toMatchObject({ type: 'poids_reps', photo: 'hack_1.jpg', le: '2026-12-07' });
+  });
+});
+
+describe('plusieurs exercices d’un coup (relecture du 7 décembre 2026)', () => {
+  it('prévient les autres écrans quand au moins un exercice est ajouté, pas sinon', async () => {
+    const ecoute = jest.fn();
+    const sub = DeviceEventEmitter.addListener(EXOS_PERSO_CHANGES, ecoute);
+    const r = await ajouterMachinesPerso([{ nom: 'Rowing T bar', muscle: 'DOS' }, { nom: 'Sans muscle', muscle: null }], new Date('2026-12-07T10:00:00Z'));
+    expect(r.ajoutees).toEqual(['Rowing T bar']);
+    expect(ecoute).toHaveBeenCalledTimes(1);
+    // déjà là : rien d'écrit, rien d'annoncé
+    await ajouterMachinesPerso([{ nom: 'rowing t bar', muscle: 'DOS' }]);
+    expect(ecoute).toHaveBeenCalledTimes(1);
+    sub.remove();
   });
 });
 
