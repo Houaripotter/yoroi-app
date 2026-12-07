@@ -10,6 +10,8 @@ const V: Record<string, ImageSourcePropType> = {
   '000212': require('../../../assets/exercices/vignettes/gv_000212.jpg'),
   '002512': require('../../../assets/exercices/vignettes/gv_002512.jpg'),
   '002712': require('../../../assets/exercices/vignettes/gv_002712.jpg'),
+  '024612': require('../../../assets/exercices/vignettes/gv_024612.jpg'),
+  '389912': require('../../../assets/exercices/vignettes/gv_389912.jpg'),
   '003012': require('../../../assets/exercices/vignettes/gv_003012.jpg'),
   '003112': require('../../../assets/exercices/vignettes/gv_003112.jpg'),
   '003212': require('../../../assets/exercices/vignettes/gv_003212.jpg'),

@@ -128,6 +128,11 @@ const EXO: Record<string, string> = {
   'stiff_leg_deadlift': '154312',
   'sdt_jambes_tendues': '154312',
   'one_arm_push_up': '072512',
+  // 7 décembre 2026 (audit) : deux vidéos déjà achetées qui n'étaient reliées à aucun exercice
+  'rowing_debout_poulie': '024612',
+  'rowing_penche_elastique': '389912',
+  'developpe_debout_disque': '122512',
+  // « Rowing Penché (Haltère) » (deux mains) n'a pas de vidéo : 029212 est le rowing un bras sur banc, déjà relié
   // 1er décembre 2026 : la marche inclinée (cardio de fin de séance), vidéo en ligne
   'marche_inclinee_sur_tapis': '366612',
   'marche_inclinee_matrix': '366612',
