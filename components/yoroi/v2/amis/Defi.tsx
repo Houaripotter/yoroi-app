@@ -13,6 +13,11 @@ import { useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { Avatar, tapLeger } from '@/components/yoroi/v2/classements/kit';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import type { EntreeClassement } from '@/lib/v2/social/classement';
+import { dureeTrajet, INTERVALLE_COURSE_MS, placerCoureurs, vehiculeParDefaut } from '@/lib/v2/social/course';
+import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
+import { CoureurAnime } from './CoureurAnime';
+import { nomVehicule, Pilote, solPilote } from './Vehicules';
+import { useMonVehicule, useVehiculesCourse } from './useVehicules';
 
 export const ANNEAUX = ['#E3C47B', '#C9CEDB', '#D9A27A'];
 const ENCRE = '#1D2033';
@@ -171,60 +176,87 @@ function LigneDamier({ hauteur }: { hauteur: number }) {
 
 /**
  * La piste : tous les amis courent du départ à l'arrivée, placés selon leurs séances. Le premier est près du
- * drapeau. Quand deux photos se touchent, l'une monte et l'autre descend un peu. Toi devant les autres.
+ * drapeau. Quand deux coureurs se touchent, l'un monte et l'autre descend un peu. Toi devant les autres.
+ * 7 décembre 2026 (Houari) : chacun roule sur son véhicule (voiture, moto, trottinette...), son avatar posé
+ * dessus. Toutes les 5 secondes la course se rejoue depuis le départ, celui qui mène passe la ligne en premier.
+ * Le minuteur ne tourne que quand l'écran est visible (useFocusEffect, autorisé pour un minuteur), et jamais
+ * si le téléphone demande de réduire les animations. Un appui sur ton véhicule ouvre « Choisis ton véhicule ».
  */
 export function Piste({ entrees, legende }: { entrees: EntreeClassement[]; legende?: string }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const creme = useTeinte('creme');
   const [largeur, setLargeur] = useState(0);
-  const DEBUT = 10;
-  const FIN = 40;
-  const HAUT = 76;
-  const MILIEU = HAUT / 2;
-  const max = Math.max(1, ...entrees.map((e) => e.seances));
+  const [tour, setTour] = useState(0);
+  const [choix, setChoix] = useState(false);
+  // la feuille de choix n'est chargée qu'au premier appui (elle tire tout le kit des feuilles)
+  const [feuilleChargee, setFeuilleChargee] = useState(false);
+  const reduit = useMouvementReduit();
+  const vehicules = useVehiculesCourse(entrees);
+  const { choisir } = useMonVehicule();
+  const DEBUT = 30;
+  const FIN = 48;
+  const HAUT = 96;
+  const MILIEU = 60;
   const moi = entrees.find((e) => e.moi);
-  const places = useMemo(() => {
-    if (!largeur) return [];
-    const utile = largeur - DEBUT - FIN;
-    const tries = [...entrees].sort((a, b) => a.seances - b.seances || (a.moi ? 1 : -1));
-    const res: { e: EntreeClassement; x: number; dy: number }[] = [];
-    let precedent = -999;
-    let sens = 1;
-    let dyPrecedent = 0;
-    for (const e of tries) {
-      const x = DEBUT + (e.seances / max) * utile;
-      let dy = 0;
-      if (x - precedent < 24) {
-        dy = dyPrecedent === 0 ? -16 * sens : dyPrecedent === -16 ? 16 : 0;
-        sens = -sens;
-      }
-      res.push({ e, x, dy });
-      precedent = x;
-      dyPrecedent = dy;
-    }
-    // toi dessiné en dernier, au dessus des autres
-    return [...res.filter((p) => !p.e.moi), ...res.filter((p) => p.e.moi)];
-  }, [entrees, largeur, max]);
-  const xMoi = moi && largeur ? DEBUT + (moi.seances / max) * (largeur - DEBUT - FIN) : 0;
+  const places = useMemo(() => placerCoureurs(entrees, largeur, DEBUT, FIN), [entrees, largeur]);
+  const xMoi = moi && largeur ? places.find((p) => p.e.moi)?.x ?? 0 : 0;
+
+  // la course repart du départ toutes les 5 secondes, seulement quand l'écran est visible
+  const anime = reduit === false;
+  useFocusEffect(
+    useCallback(() => {
+      if (!anime) return undefined;
+      setTour((t) => t + 1);
+      const t = setInterval(() => setTour((n) => n + 1), INTERVALLE_COURSE_MS);
+      return () => clearInterval(t);
+    }, [anime]),
+  );
+
   return (
     <View style={{ gap: 4 }}>
-      <View onLayout={(ev) => setLargeur(ev.nativeEvent.layout.width)} style={{ height: HAUT }} accessible accessibilityLabel={traduire('La piste de la semaine : {0}', entrees.map((e) => `${nomDe(e)} ${e.seances}`).join(', '))}>
+      <View onLayout={(ev) => setLargeur(ev.nativeEvent.layout.width)} style={{ height: HAUT }} accessible={false}>
+        <View accessible accessibilityLabel={traduire('La piste de la semaine : {0}', entrees.map((e) => `${nomDe(e)} ${e.seances}, ${nomVehicule(vehicules[e.id] ?? vehiculeParDefaut(e.id))}`).join(', '))} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
         <View style={{ position: 'absolute', left: 0, top: MILIEU - 20, width: 5, height: 40, borderRadius: 3, backgroundColor: theme.isDark ? '#FFFFFF' : ENCRE }} />
-        <View style={{ position: 'absolute', left: 8, right: FIN - 14, top: MILIEU - 5, height: 10, borderRadius: 5, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.12)' : 'rgba(138,101,20,0.15)' }} />
+        <View style={{ position: 'absolute', left: 8, right: FIN - 22, top: MILIEU - 5, height: 10, borderRadius: 5, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.12)' : 'rgba(138,101,20,0.15)' }} />
         {xMoi > 8 ? <View style={{ position: 'absolute', left: 8, width: xMoi - 8, top: MILIEU - 5, height: 10, borderRadius: 5, backgroundColor: c.gold }} /> : null}
-        <View style={{ position: 'absolute', right: FIN - 22, top: MILIEU - 20 }}>
+        <View style={{ position: 'absolute', right: FIN - 30, top: MILIEU - 20 }}>
           <LigneDamier hauteur={40} />
         </View>
         <View style={{ position: 'absolute', right: 0, top: MILIEU - 40 }}>
           <Drapeau />
         </View>
-        {places.map(({ e, x, dy }) => {
-          const t = e.moi ? 34 : 28;
+        {places.map(({ e, x, dy, fraction }) => {
+          const l = e.moi ? 66 : 58;
+          const v = vehicules[e.id] ?? vehiculeParDefaut(e.id);
+          const pilote = <Pilote v={v} avatar={e.avatar} largeur={l} tailleAvatar={e.moi ? 26 : 22} anneau={e.moi ? c.gold : '#FFFFFF'} />;
           return (
-            <View key={e.id} style={{ position: 'absolute', left: x - t / 2 - 2, top: MILIEU - t / 2 - 2 + dy, borderRadius: t, borderWidth: 2, borderColor: e.moi ? c.gold : '#FFFFFF', backgroundColor: '#FFFFFF', shadowColor: '#1B2A44', shadowOpacity: 0.18, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 2 }}>
-              <Avatar cle={e.avatar} taille={t} />
-            </View>
+            <CoureurAnime
+              key={e.id}
+              distance={x - DEBUT}
+              duree={dureeTrajet(fraction)}
+              tour={tour}
+              reduit={!anime}
+              style={{ position: 'absolute', left: x - l / 2, top: MILIEU + 5 - solPilote(l) + dy }}
+            >
+              {e.moi ? (
+                <Pressable
+                  onPress={() => {
+                    tapLeger();
+                    setFeuilleChargee(true);
+                    setChoix(true);
+                  }}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel={traduire('Ton véhicule : {0}. Changer de véhicule', nomVehicule(v))}
+                  style={{ minWidth: 44, minHeight: 44 }}
+                >
+                  {pilote}
+                </Pressable>
+              ) : (
+                <View pointerEvents="none">{pilote}</View>
+              )}
+            </CoureurAnime>
           );
         })}
       </View>
@@ -241,8 +273,15 @@ export function Piste({ entrees, legende }: { entrees: EntreeClassement[]; legen
           {traduire('ARRIVÉE')}
         </Ink>
       </View>
+      {moi && feuilleChargee ? <FeuilleVehiculeDifferee visible={choix} onClose={() => setChoix(false)} vehicule={vehicules[moi.id] ?? vehiculeParDefaut(moi.id)} avatar={moi.avatar} onChoisir={choisir} /> : null}
     </View>
   );
+}
+
+/** La feuille « Choisis ton véhicule », chargée seulement quand on l'ouvre */
+function FeuilleVehiculeDifferee(props: React.ComponentProps<typeof import('./FeuilleVehicule').FeuilleVehicule>) {
+  const { FeuilleVehicule } = require('./FeuilleVehicule') as typeof import('./FeuilleVehicule');
+  return <FeuilleVehicule {...props} />;
 }
 
 /** Ce qu'il te faut pour passer devant celui juste devant toi, ou pour garder ta place */

@@ -2,6 +2,7 @@
  * Classements entre amis : les réglages.
  *  - « Partager ma variation de poids » : consentement exprès, à part (donnée de santé, CNIL), éteint par défaut ;
  *  - « Afficher mes kilos à mes amis » : éteint par défaut, seulement avec le premier ;
+ *  - « Mon véhicule de course » (7 décembre 2026) : le véhicule qui roule pour toi sur la piste de la semaine ;
  *  - modifier son profil, éteindre les classements, « Supprimer mon compte » (tout effacé côté serveur, après confirmation).
  */
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
@@ -14,7 +15,44 @@ import { Petites } from '@/components/yoroi/v2/seances/kitA';
 import { traduire } from '@/lib/i18n/tr';
 import { codeErreur, consentirPoids, messageErreur, partagerKilos, supprimerMonCompte, terminerLocalement } from '@/lib/v2/social/compte';
 import type { MonProfil } from '@/lib/v2/social/compte';
-import { BoutonTexte, Carte, Message } from './kit';
+import { vehiculeParDefaut } from '@/lib/v2/social/course';
+import { FeuilleVehicule } from '@/components/yoroi/v2/amis/FeuilleVehicule';
+import { nomVehicule, VehiculeSeul } from '@/components/yoroi/v2/amis/Vehicules';
+import { useMonVehicule } from '@/components/yoroi/v2/amis/useVehicules';
+import { BoutonTexte, Carte, Message, tapLeger } from './kit';
+
+/** La ligne « Mon véhicule de course » : le dessin, son nom, et toute la ligne ouvre la feuille de choix */
+function LigneVehicule({ moi }: { moi: MonProfil }) {
+  const { theme } = useYoroiTheme();
+  const { vehicule, choisir } = useMonVehicule();
+  const [ouvert, setOuvert] = useState(false);
+  const v = vehicule ?? vehiculeParDefaut(moi.id);
+  return (
+    <>
+      <Pressable
+        onPress={() => {
+          tapLeger();
+          setOuvert(true);
+        }}
+        accessibilityRole="button"
+        accessibilityLabel={traduire('Mon véhicule de course : {0}', nomVehicule(v))}
+        accessibilityHint={traduire('Change le véhicule qui roule pour toi sur la piste de la semaine.')}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, opacity: pressed ? 0.7 : 1 })}
+      >
+        <View style={{ flex: 1, gap: 2 }}>
+          <Ink size={15.5} weight="extraBold">
+            {traduire('Mon véhicule de course')}
+          </Ink>
+          <Ink size={13} weight="medium" color={theme.colors.textSecondary} style={{ lineHeight: 18 }}>
+            {nomVehicule(v)}
+          </Ink>
+        </View>
+        <VehiculeSeul v={v} largeur={52} />
+      </Pressable>
+      <FeuilleVehicule visible={ouvert} onClose={() => setOuvert(false)} vehicule={v} avatar={moi.avatar_key} onChoisir={choisir} />
+    </>
+  );
+}
 
 /** Une ligne avec son interrupteur : toute la ligne porte le toucher */
 function LigneInterrupteur({ titre, texte, on, actif = true, onChange }: { titre: string; texte: string; on: boolean; actif?: boolean; onChange: (v: boolean) => void }) {
@@ -146,6 +184,10 @@ export function Reglages({ moi, onModifierProfil, onFini }: { moi: MonProfil; on
         actif={poids}
         onChange={(v) => void changerKilos(v)}
       />
+
+      <View style={{ height: 1, backgroundColor: c.divider }} />
+
+      <LigneVehicule moi={moi} />
 
       <View style={{ height: 1, backgroundColor: c.divider }} />
 
