@@ -43,16 +43,19 @@ export function echauffementDesExos(muscles: readonly (string | null | undefined
   return echauffementDuJour({ muscles: m, exos: m.map(() => ({}) as never) });
 }
 
+// 7 décembre 2026 : exo = le nom de l'exercice de la bibliothèque qui a la vidéo Gym visual du même mouvement
+// (Étirement Triceps…). La technique suit ce que montre la vidéo. Sans vidéo : le nom anglais, à demander
+// (lib/v2/programmes/videosManquantes.ts).
 const E = {
-  pectoraux: { nom: 'Pectoraux contre un mur', technique: 'Avant bras contre le cadre d’une porte, coude à hauteur d’épaule, avance doucement le buste jusqu’à sentir la poitrine s’ouvrir.', dose: '30 secondes de chaque côté', exo: 'Chest Stretch', zone: 'pectoraux' },
+  pectoraux: { nom: 'Pectoraux contre un mur', technique: 'Avant bras contre le cadre d’une porte, coude à hauteur d’épaule, avance doucement le buste jusqu’à sentir la poitrine s’ouvrir.', dose: '30 secondes de chaque côté', exo: 'Étirement Pectoral au Mur', zone: 'pectoraux' },
   dos: { nom: 'Posture de l’enfant', technique: 'À genoux, fesses sur les talons, allonge les bras loin devant toi et laisse le dos s’étirer en respirant lentement.', dose: '30 secondes', exo: 'Child Pose', zone: 'dos' },
-  epaules: { nom: 'Bras croisé devant la poitrine', technique: 'Tends un bras devant toi, tire le coude vers l’épaule opposée avec l’autre main, épaules basses.', dose: '30 secondes de chaque côté', exo: 'Cross Body Shoulder Stretch', zone: 'epaules' },
-  triceps: { nom: 'Triceps derrière la tête', technique: 'Main dans le dos derrière la tête, l’autre main pousse doucement le coude vers le bas.', dose: '30 secondes de chaque côté', exo: 'Overhead Triceps Stretch', zone: 'triceps' },
+  epaules: { nom: 'Bras croisé devant la poitrine', technique: 'Tends un bras devant toi, tire le coude vers l’épaule opposée avec l’autre main, épaules basses.', dose: '30 secondes de chaque côté', exo: 'Étirement Épaule Bras Croisé', zone: 'epaules' },
+  triceps: { nom: 'Triceps derrière la tête', technique: 'Main dans le dos derrière la tête, l’autre main pousse doucement le coude vers le bas.', dose: '30 secondes de chaque côté', exo: 'Étirement Triceps', zone: 'triceps' },
   biceps: { nom: 'Biceps contre un mur', technique: 'Paume à plat sur le mur derrière toi, bras tendu à hauteur d’épaule, tourne doucement le buste vers l’extérieur.', dose: '30 secondes de chaque côté', exo: 'Biceps Wall Stretch', zone: 'biceps' },
-  quadriceps: { nom: 'Quadriceps debout', technique: 'Tiens ta cheville, talon vers la fesse, genoux serrés, bassin un peu en avant. Une main au mur pour l’équilibre.', dose: '30 secondes de chaque côté', exo: 'Standing Quad Stretch', zone: 'jambes' },
-  ischios: { nom: 'Ischios, jambe tendue', technique: 'Talon posé sur un banc bas, jambe tendue, penche le buste en avant dos droit jusqu’à sentir l’arrière de la cuisse.', dose: '30 secondes de chaque côté', exo: 'Hamstring Stretch', zone: 'jambes' },
-  fessiers: { nom: 'Fessiers en quatre', technique: 'Allongé sur le dos, cheville posée sur le genou opposé, tire la cuisse vers toi.', dose: '30 secondes de chaque côté', exo: 'Figure Four Stretch', zone: 'fessiers' },
-  mollets: { nom: 'Mollets contre un mur', technique: 'Mains au mur, une jambe tendue derrière, talon au sol, plie la jambe avant.', dose: '30 secondes de chaque côté', exo: 'Calf Stretch', zone: 'mollets' },
+  quadriceps: { nom: 'Quadriceps debout', technique: 'Tiens ta cheville, talon vers la fesse, genoux serrés, bassin un peu en avant. Une main au mur pour l’équilibre.', dose: '30 secondes de chaque côté', exo: 'Étirement Quadriceps Debout', zone: 'jambes' },
+  ischios: { nom: 'Ischios, jambe tendue', technique: 'Assis au sol, une jambe tendue, l’autre pliée, penche le buste en avant dos droit vers le pied jusqu’à sentir l’arrière de la cuisse.', dose: '30 secondes de chaque côté', exo: 'Étirement Ischios Assis', zone: 'jambes' },
+  fessiers: { nom: 'Fessiers en quatre', technique: 'Allongé sur le dos, cheville posée sur le genou opposé, tire la cuisse vers toi.', dose: '30 secondes de chaque côté', exo: 'Étirement Fessier Allongé', zone: 'fessiers' },
+  mollets: { nom: 'Mollets, pied sur un banc', technique: 'Talon posé sur un banc, jambe tendue, attrape la pointe du pied et tire la doucement vers toi.', dose: '30 secondes de chaque côté', exo: 'Étirement Mollet au Mur', zone: 'mollets' },
 } satisfies Record<string, Etirement>;
 
 /** Les étirements de fin : un par muscle travaillé, 5 au plus, les grands muscles d'abord */

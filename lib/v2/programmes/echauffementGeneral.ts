@@ -37,3 +37,8 @@ export function echauffementDuJour(jour: Pick<JourProgramme, 'muscles' | 'exos'>
       : [M.bras, M.jambe, M.fente, M.inchworm, M.squat];
   return { minutes: 5, mouvements, sources: ['fradkin2010'] };
 }
+
+/** Tous les mouvements possibles de l'échauffement (pour vérifier que chacun a sa vidéo) */
+export function mouvementsEchauffement(): MouvementEchauffement[] {
+  return Object.values(M);
+}
