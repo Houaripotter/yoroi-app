@@ -277,6 +277,7 @@ export default function MesDonnees() {
         <Card>
           <ValueRow first sticker="coffre_ouvert" icon="restore" label={traduire("Restaurer une sauvegarde")} onPress={handleImport} />
           <ValueRow sticker="partager" icon="download" label={traduire("Exporter")} sub={traduire("Tableur, fichier complet, texte")} onPress={() => go('/export-data')} />
+          <ValueRow sticker="scan_ia" icon="doc" label={traduire("Demander à Claude ou ChatGPT")} sub={traduire("Ton entraînement en texte, à coller dans l’IA")} onPress={() => go('/demander-ia')} />
           <ValueRow sticker="bilan" icon="doc" label={traduire("Bilan en PDF")} sub={traduire("Pour ton coach ou ton médecin")} value={isPremium ? undefined : traduire('Premium')} valueColor={c.goldDeep} onPress={handlePDF} />
         </Card>
 

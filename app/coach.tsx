@@ -241,6 +241,22 @@ export default function CoachScreen() {
           <Icon name="chevron" size={16} color={pa.texte3} />
         </Pressable>
 
+        {/* 7 décembre 2026 (d'après Hevy) : ton entraînement en texte pour Claude ou ChatGPT, et le retour d'un programme
+            (app/demander-ia.tsx). Rien ne sort du téléphone sans ton geste. */}
+        <Pressable
+          onPress={() => { tap(); router.push('/demander-ia' as any); }}
+          accessibilityRole="button"
+          accessibilityLabel={`${traduire('Demander à Claude ou ChatGPT')}, ${traduire('Ton entraînement en texte, à coller dans l’IA')}`}
+          style={({ pressed }) => [{ marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 24, backgroundColor: pa.carte, transform: [{ scale: pressed ? 0.98 : 1 }] }, ombrePastel(pa.ombre)]}
+        >
+          <CarreSticker nom="scan_ia" teinte="bleu" taille={52} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Ink size={16} weight="black" color={pa.texte}>{traduire('Demander à Claude ou ChatGPT')}</Ink>
+            <Ink size={13} weight="bold" color={pa.texte2}>{traduire('Ton entraînement en texte, à coller dans l’IA')}</Ink>
+          </View>
+          <Icon name="chevron" size={16} color={pa.texte3} />
+        </Pressable>
+
         {/* 3. EXPLORER PAR MUSCLE : la carte musculaire, face et dos ; toucher un muscle le montre et donne sa séance */}
         <Animated.View entering={FadeInDown.duration(380).delay(180)}>
         <View style={{ marginTop: 22, marginBottom: 8, marginHorizontal: 2 }}><Capitales texte={traduire('Explorer par muscle')} couleur={pa.menthe.titre} /></View>
