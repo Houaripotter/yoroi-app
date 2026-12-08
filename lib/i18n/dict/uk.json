@@ -26151,5 +26151,7 @@
 "Discussion, {0} messages non lus§many": "Обговорення, {0} непрочитаних повідомлень",
 "Vue par {0} personnes§many": "Переглядів: {0}",
 "{0} nouveaux messages§many": "{0} нових повідомлень",
-"{0} demandes d’ajout à valider§many": "Запитів на додавання до підтвердження: {0}"
+"{0} demandes d’ajout à valider§many": "Запитів на додавання до підтвердження: {0}",
+"Visible par les membres du groupe {0} seulement.": "Бачать лише учасники групи {0}.",
+"Visible par les membres du groupe seulement.": "Бачать лише учасники групи."
 }
