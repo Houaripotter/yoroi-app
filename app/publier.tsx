@@ -153,8 +153,9 @@ export default function PublierScreen() {
         const brut = await captureRef(vueCarte.current, { format: 'jpg', quality: 0.92, result: 'tmpfile' });
         image = await preparerPhoto(brut, Math.round(tailleCarte * PixelRatio.get()));
       }
-      await publier({ texte, resume: joindre ? resume : null, photoUri: image });
-      if (aInro && aussiInro) await partagerDansInro({ texte, resume: joindre ? resume : null, photoUri: image });
+      const idYoroi = await publier({ texte, resume: joindre ? resume : null, photoUri: image });
+      // 8 décembre 2026 : la copie INRO est reliée, elle part quand la publication YOROI est effacée
+      if (aInro && aussiInro) await partagerDansInro({ texte, resume: joindre ? resume : null, photoUri: image, postYoroi: idYoroi });
       await AsyncStorage.removeItem(CLE_BROUILLON).catch(() => undefined);
       // 7 décembre 2026 (Houari : « quand j'appuie sur Publier, pas la belle animation ») : on laisse le rond vert
       // « C'est publié » se dessiner avant de quitter l'écran

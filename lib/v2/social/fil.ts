@@ -248,7 +248,9 @@ export async function publier(p: { texte?: string; resume?: ResumePublication | 
  * INRO (lireProfilInro). Une erreur ici ne défait jamais la publication YOROI : elle est seulement notée.
  * 7 décembre 2026 : se partage aussi directement depuis la fin de séance (PartagerInro), sans publier dans YOROI.
  */
-export async function partagerDansInro(p: { texte?: string; resume?: ResumePublication | null; photoUri?: string | null }): Promise<number | null> {
+// 8 décembre 2026 (Houari : « je l'ai effacé dans YOROI et je le voyais toujours dans INRO ») : postYoroi relie la copie
+// INRO à la publication YOROI. Le serveur efface la copie (et sa photo) quand la publication YOROI est effacée.
+export async function partagerDansInro(p: { texte?: string; resume?: ResumePublication | null; photoUri?: string | null; postYoroi?: string | null }): Promise<number | null> {
   // 7 décembre 2026 (Houari) : passe par la fonction publier_seance_yoroi du serveur, qui range la carte
   // dans le fil INRO ET donne les points sport de la ligue INRO (20 points, une fois par jour).
   // Renvoie les points gagnés (0 si déjà comptés aujourd'hui), ou null si le partage a échoué.
@@ -278,6 +280,7 @@ export async function partagerDansInro(p: { texte?: string; resume?: ResumePubli
       p_detail: morceaux.join(', ').slice(0, 140),
       p_legende: sport ? texte.slice(0, 200) : texte.split('\n').slice(1).join(' ').slice(0, 200),
       p_photo: photo,
+      ...(p.postYoroi ? { p_post_yoroi: p.postYoroi } : {}),
     });
     if (error) {
       if (photo) await c.storage.from('fil').remove([photo]).catch(() => {});
