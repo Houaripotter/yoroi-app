@@ -9,6 +9,7 @@
  *  - Ne plus suivre, si je suis la personne ;
  *  - Bloquer, avec une confirmation qui dit ce que ça change ;
  *  - pour ce qui est à moi : Supprimer, avec confirmation.
+ * 8 décembre 2026 : aussi pour la story d'un autre (Signaler, Ne plus suivre, Bloquer).
  * Rien de nouveau côté serveur. Les lignes à montrer sont calculées dans lib/v2/social/optionsCalcul.ts.
  *
  * Ce qui retire le contenu de l'écran (masquer, bloquer, supprimer) est rendu à l'écran APRÈS la fermeture :
@@ -31,7 +32,7 @@ import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { bloquer, codeErreur, messageErreur, signaler } from '@/lib/v2/social/compte';
 import type { RaisonSignalement } from '@/lib/v2/social/compte';
 import { masquerPublication, nePlusSuivre } from '@/lib/v2/social/fil';
-import { actionsOptions, raisonsOptions, typeSignalement } from '@/lib/v2/social/optionsCalcul';
+import { actionsOptions, cibleSignalement, raisonsOptions } from '@/lib/v2/social/optionsCalcul';
 import type { ActionOptions, CibleOptions } from '@/lib/v2/social/optionsCalcul';
 
 export type { CibleOptions } from '@/lib/v2/social/optionsCalcul';
@@ -63,6 +64,7 @@ function libelleRaison(r: RaisonSignalement): string {
 function titreSignaler(c: CibleOptions): string {
   if (c.genre === 'commentaire') return traduire('Signaler ce commentaire');
   if (c.genre === 'profil') return traduire('Signaler {0}', c.pseudo);
+  if (c.genre === 'story') return traduire('Signaler cette story');
   return traduire('Signaler cette publication');
 }
 
@@ -153,7 +155,11 @@ export function FeuilleOptions({
 
   const envoyerSignalement = (r: RaisonSignalement) =>
     agir(
-      () => signaler({ type: typeSignalement(cible.genre), id: cible.id }, r),
+      () => {
+        // 8 décembre 2026 : une story se signale comme son auteur, l'identifiant de la story dans les détails
+        const x = cibleSignalement(cible);
+        return x.details ? signaler({ type: x.type, id: x.id }, r, x.details) : signaler({ type: x.type, id: x.id }, r);
+      },
       () => {
         notificationAsync(NotificationFeedbackType.Success).catch(() => {});
         setEtape('merci');
@@ -244,7 +250,7 @@ export function FeuilleOptions({
           <>
             {cible.aMoi
               ? tete('corbeille', cible.genre === 'commentaire' ? traduire('Ton commentaire') : traduire('Ta publication'))
-              : tete('alerte', traduire('Quelque chose ne va pas ?'), traduire('Tu peux le signaler, le masquer ou bloquer {0}. {0} n’est jamais prévenu.', cible.pseudo))}
+              : tete('alerte', traduire('Quelque chose ne va pas ?'), cible.genre === 'story' ? traduire('Tu peux la signaler ou bloquer {0}. {0} n’est jamais prévenu.', cible.pseudo) : traduire('Tu peux le signaler, le masquer ou bloquer {0}. {0} n’est jamais prévenu.', cible.pseudo))}
             {actions.map((a) => ligne(a, libelles[a][0], libelles[a][1], () => choisir(a), libelles[a][2]))}
           </>
         ) : null}

@@ -10,6 +10,8 @@
  * sur le fil. Fil : les ronds se terminent par « Ajouter », les demandes d'ami en bandeau, toucher une photo
  * l'ouvre en grand (Lui écrire), toucher le nombre de j'aime montre qui a aimé. Classement : bannière, palier de
  * la semaine, la course, puis « Comment ça marche » replié.
+ * 8 décembre 2026 (Houari : « une story comme dans Insta », comme INRO) : les stories. Le « + » de ta photo crée
+ * une story (écran app/story.tsx), toucher un rond avec un anneau de couleur ouvre ses stories en plein écran.
  * Données chargées au montage, rechargées sur événement (règle du projet : pas de useFocusEffect pour charger).
  */
 import { CarteMessenger } from '@/components/messenger/CarteMessenger';
@@ -57,7 +59,13 @@ import { ApercuProfil } from '@/components/yoroi/v2/amis/ApercuProfil';
 import type { ProfilVu } from '@/components/yoroi/v2/amis/ApercuProfil';
 import { FeuilleQuiAime } from '@/components/yoroi/v2/amis/FeuilleQuiAime';
 import { CartePalier, CommentCaMarche } from '@/components/yoroi/v2/amis/PalierSemaine';
-import { trierRonds } from '@/lib/v2/social/profilSocialCalcul';
+import { ANNEAU_STORY, useStories } from '@/components/yoroi/v2/stories/useStories';
+import { LecteurStories } from '@/components/yoroi/v2/stories/LecteurStories';
+import { indiceGroupe, ordonnerRonds, premiereNonVue } from '@/lib/v2/social/storiesCalcul';
+import type { GroupeStories, Rond, Story } from '@/lib/v2/social/storiesCalcul';
+import { estEvenementStories } from '@/lib/v2/social/stories';
+import { FeuilleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
+import type { CibleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
 import { SqueletteFil } from '@/components/yoroi/v2/fil/Squelettes';
 import { Apparition, StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
 
@@ -217,43 +225,60 @@ function Ligne({ icone, titre, sous, onPress }: { icone: LucideIcon; titre: stri
 }
 
 /**
- * Tes amis en ronds, comme des stories : toi d'abord (le « + » pour publier), puis chacun avec un anneau de couleur
- * s'il s'est entraîné cette semaine, et son nombre de séances.
+ * Tes amis en ronds, comme des stories : toi d'abord, puis chacun avec son nombre de séances.
+ * 8 décembre 2026 (Houari : « une story comme dans Insta », comme INRO) : le rond porte maintenant les stories.
+ * Anneau de couleur : une story pas encore vue ; anneau gris : tout est vu ; sans story, un simple contour.
+ * Toi : toucher ta photo montre ta story (ou en crée une), le « + » en ajoute une, l'appui long aussi.
+ * Les personnes suivies qui ne sont pas dans la course ont leur rond quand elles ont une story.
  */
-function RondsAmis({ entrees, onToi, onAmi, onAjouter }: { entrees: EntreeClassement[]; onToi: () => void; onAmi: (e: EntreeClassement) => void; onAjouter: () => void }) {
+function RondsAmis({ ronds, nbMiennes, onToi, onAjouterStory, onRond, onAjouter }: { ronds: Rond[]; nbMiennes: number; onToi: () => void; onAjouterStory: () => void; onRond: (r: Rond) => void; onAjouter: () => void }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
-  const tries = trierRonds(entrees);
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 2, paddingVertical: 4 }} style={{ marginHorizontal: -2 }}>
-      {tries.map((e) => {
-        const actif = e.seances > 0;
+      {ronds.map((e) => {
+        const couleur = e.moi ? nbMiennes > 0 : e.story === 'non_vue';
+        const label = e.moi
+          ? nbMiennes > 0 ? traduire('Voir ma story') : traduire('Ajouter une story')
+          : e.story === 'non_vue'
+            ? traduire('{0}, nouvelle story', e.pseudo)
+            : e.story === 'vue'
+              ? traduire('{0}, story déjà vue', e.pseudo)
+              : e.seances === null ? e.pseudo : traduirePluriel(e.seances, e.seances > 1, '{0}, {1} séance cette semaine', '{0}, {1} séances cette semaine', e.pseudo, e.seances);
         return (
-          <Pressable key={e.id} onPress={() => { tapLeger(); if (e.moi) onToi(); else onAmi(e); }} accessibilityRole="button" accessibilityLabel={e.moi ? traduire('Publier') : traduirePluriel(e.seances, e.seances > 1, '{0}, {1} séance cette semaine', '{0}, {1} séances cette semaine', e.pseudo, e.seances)} style={{ width: 72, alignItems: 'center', gap: 5 }}>
-            <View>
-              {actif ? (
-                <LinearGradient colors={['#F7B733', '#F2643A', '#D9468E']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 3, borderRadius: 40 }}>
+          <View key={e.id} style={{ width: 72, alignItems: 'center', gap: 5 }}>
+            <Pressable
+              onPress={() => { tapLeger(); if (e.moi) onToi(); else onRond(e); }}
+              onLongPress={e.moi ? () => { tapLeger(); onAjouterStory(); } : undefined}
+              accessibilityRole="button"
+              accessibilityLabel={label}
+              accessibilityHint={e.moi && nbMiennes > 0 ? traduire('Appui long pour ajouter une story') : undefined}
+            >
+              {couleur ? (
+                <LinearGradient colors={ANNEAU_STORY} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 3, borderRadius: 40 }}>
                   <View style={{ padding: 2, borderRadius: 36, backgroundColor: c.background }}>
                     <Avatar cle={e.avatar} taille={58} />
                   </View>
                 </LinearGradient>
               ) : (
-                <View style={{ padding: 3, borderRadius: 40, borderWidth: 2, borderColor: c.divider }}>
+                <View style={{ padding: 3, borderRadius: 40, borderWidth: 2, borderColor: e.story === 'vue' ? c.textMuted : c.divider }}>
                   <Avatar cle={e.avatar} taille={58} />
                 </View>
               )}
-              {e.moi ? (
-                <View style={{ position: 'absolute', right: -2, bottom: -2, width: 26, height: 26, borderRadius: 13, backgroundColor: c.accent, borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
-                  <Plus size={15} color="#FFFFFF" strokeWidth={3} />
-                </View>
-              ) : actif ? (
-                <View style={{ position: 'absolute', right: -4, bottom: -2, minWidth: 24, height: 24, paddingHorizontal: 5, borderRadius: 12, backgroundColor: '#1D2033', borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
-                  <Ink size={11} weight="black" color="#FFFFFF">{String(e.seances)}</Ink>
-                </View>
-              ) : null}
-            </View>
-            <Ink size={12} weight="bold" numberOfLines={1} style={{ maxWidth: 72 }}>{e.moi ? traduire('Toi') : e.pseudo}</Ink>
-          </Pressable>
+            </Pressable>
+            {e.moi ? (
+              <Pressable onPress={() => { tapLeger(); onAjouterStory(); }} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Ajouter une story')} style={{ position: 'absolute', right: -2, top: 44, width: 26, height: 26, borderRadius: 13, backgroundColor: c.accent, borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
+                <Plus size={15} color="#FFFFFF" strokeWidth={3} />
+              </Pressable>
+            ) : e.seances ? (
+              <View pointerEvents="none" style={{ position: 'absolute', right: -4, top: 44, minWidth: 24, height: 24, paddingHorizontal: 5, borderRadius: 12, backgroundColor: '#1D2033', borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
+                <Ink size={11} weight="black" color="#FFFFFF">{String(e.seances)}</Ink>
+              </View>
+            ) : null}
+            <Ink size={12} weight="bold" numberOfLines={1} style={{ maxWidth: 72 }}>
+              {e.moi ? (nbMiennes > 1 ? traduire('{0} stories', nbMiennes) : nbMiennes === 1 ? traduire('Ta story') : traduire('Toi')) : e.pseudo}
+            </Ink>
+          </View>
         );
       })}
       {/* 8 décembre 2026 (comme INRO) : ajouter un ami en un toucher, au bout des ronds */}
@@ -357,16 +382,54 @@ export default function AmisScreen() {
     const sub = DeviceEventEmitter.addListener(FIL_CHANGED_EVENT, (ev?: unknown) => {
       // un j'aime : on corrige seulement sa carte, sans tout relire
       if (estEvenementJaime(ev)) setPubs((l) => (l ? appliquerJaime(l, ev.id, ev.aime) : l));
-      else void chargerFil();
+      // une story publiée ou supprimée : seules les stories se relisent (useStories)
+      else if (!estEvenementStories(ev)) void chargerFil();
     });
     return () => sub.remove();
   }, [pret, chargerFil]);
 
-  const { refreshControl, enCours: actualisation } = useTirerPourActualiser({ relire: async () => { await recharger(); if (pret) await chargerFil(); } });
+  // 8 décembre 2026 : les stories (comme INRO), lues au montage et quand une story change
+  const stories = useStories(pret);
+  const [lecture, setLecture] = useState<{ groupes: GroupeStories[]; depart: { groupe: number; index: number } } | null>(null);
+  const [optionsStory, setOptionsStory] = useState<CibleOptions | null>(null);
+  const ronds = useMemo(() => ordonnerRonds(entrees, stories.groupes), [entrees, stories.groupes]);
+  const mesStories = stories.groupes.find((g) => g.mien) ?? null;
+
+  const { refreshControl, enCours: actualisation } = useTirerPourActualiser({ relire: async () => { await recharger(); if (pret) await Promise.all([chargerFil(), stories.recharger()]); } });
 
   // 7 décembre 2026 : un seul écran simple pour ajouter (recherche, suggestions, lien, QR) ; sans pseudo, on le choisit d'abord
   const ajouterAmi = () => router.push(pret ? ('/ajouter-ami' as never) : '/classements');
   const publier = () => router.push('/publier');
+  // 8 décembre 2026 : le « + » de ta photo crée une story. Sans les stories sur le serveur, la publication normale.
+  const nouvelleStory = () => {
+    if (stories.disponible === false) {
+      montrerToast(traduire('Les stories arrivent bientôt. En attendant, publie dans le fil.'));
+      publier();
+      return;
+    }
+    router.push('/story' as never);
+  };
+  // la lecture part des groupes du moment, figés : une story vue ne change pas l'ordre pendant qu'on lit
+  const ouvrirStories = (auteur: string) => {
+    const groupes = stories.groupes;
+    const g = indiceGroupe(groupes, auteur);
+    if (g < 0) return false;
+    setLecture({ groupes, depart: { groupe: g, index: premiereNonVue(groupes[g]) } });
+    return true;
+  };
+  const toucherToi = () => {
+    if (!mesStories || !ouvrirStories(mesStories.auteur)) nouvelleStory();
+  };
+  const toucherRond = (r: Rond) => {
+    if (r.story !== 'aucune' && ouvrirStories(r.id)) return;
+    const e = r.entree !== null ? entrees[r.entree] : null;
+    if (e) voirProfil(e);
+    else setProfilVu({ id: r.id, pseudo: r.pseudo, avatar: r.avatar, moi: r.moi, seances: null });
+  };
+  const optionsDeStory = (s: Story) => {
+    setLecture(null);
+    setOptionsStory({ genre: 'story', id: s.id, auteurId: s.author, pseudo: s.pseudo });
+  };
 
   // pas encore de compte : la page de découverte (sauf Messages, qui a sa propre connexion)
   const decouverte =
@@ -434,7 +497,7 @@ export default function AmisScreen() {
   // ---- FIL ----
   const partieFil = (
     <>
-      {entrees.length ? <RondsAmis entrees={entrees} onToi={publier} onAmi={voirProfil} onAjouter={ajouterAmi} /> : null}
+      {entrees.length ? <RondsAmis ronds={ronds} nbMiennes={mesStories?.stories.length ?? 0} onToi={toucherToi} onAjouterStory={nouvelleStory} onRond={toucherRond} onAjouter={ajouterAmi} /> : null}
       {bandeauDemandes}
       {/* 7 décembre 2026 : la barre pour partager, puis d'où vient le fil, comme INRO */}
       <Pressable onPress={() => { tapLeger(); publier(); }} accessibilityRole="button" accessibilityLabel={traduire('Partager un moment')} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingHorizontal: 12, borderRadius: 22, borderWidth: 1, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : c.surface })}>
@@ -604,6 +667,26 @@ export default function AmisScreen() {
         {/* 8 décembre 2026 (passe premium) : chaque partie arrive en fondu court, sans saut */}
         <Apparition cle={onglet}>{contenu}</Apparition>
       </ScrollView>
+      {lecture ? (
+        <LecteurStories
+          groupes={lecture.groupes}
+          depart={lecture.depart}
+          onFermer={() => setLecture(null)}
+          onVue={stories.vue}
+          onSupprimee={stories.retirer}
+          onAjouter={nouvelleStory}
+          onOptions={optionsDeStory}
+        />
+      ) : null}
+      <FeuilleOptions
+        cible={optionsStory}
+        onFermer={() => setOptionsStory(null)}
+        onRetire={(quoi, x) => {
+          if (quoi !== 'bloque') return;
+          stories.retirerAuteur(x.auteurId);
+          setPubs((l) => (l ? l.filter((y) => y.author !== x.auteurId) : l));
+        }}
+      />
       <ApercuProfil profil={profilVu} onFermer={() => setProfilVu(null)} onRetire={(quoi, x) => { if (quoi === 'bloque') setPubs((l) => (l ? l.filter((y) => y.author !== x.auteurId) : l)); }} />
       <FeuilleQuiAime publication={quiAime?.id ?? null} total={quiAime?.total ?? 0} onFermer={() => setQuiAime(null)} onProfil={(a) => { const e = entrees.find((x) => x.id === a.id); setProfilVu({ id: a.id, pseudo: a.pseudo, avatar: a.avatar_key, moi: e?.moi, seances: e ? e.seances : null }); }} />
     </View>
