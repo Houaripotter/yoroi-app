@@ -25383,5 +25383,16 @@
 "TON PLAN": "あなたのプラン",
 "Avec YOROI": "YOROIあり",
 "Sans YOROI": "YOROIなし",
-"Ton chemin, estimé d’après tes réponses.": "あなたの回答をもとにした見込みの道のりです。"
+"Ton chemin, estimé d’après tes réponses.": "あなたの回答をもとにした見込みの道のりです。",
+"Tes parcours": "あなたのルート",
+"Course, marche, vélo": "ラン、ウォーク、バイク",
+"Cacher le début et la fin de mes parcours": "ルートの開始と終了を隠す",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "ルートの地図では、軌跡の最初と最後の数メートルを除くので、誰にも自宅の場所は分かりません。",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "背景地図や地名は一切載りません。公開されるのは地図の画像だけで、GPSの点は公開されません。",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "YOROIで地図を公開するには、フレンドのアカウントを作成してください",
+"Mettre en story YOROI": "YOROIストーリーに追加",
+"Ton tracé, sans carte ni lieu": "地図も場所もない、あなたの軌跡",
+"{0} et {1} autre aujourd’hui": "{0}ほか{1}人、今日",
+"{0} et {1} autres aujourd’hui": "{0}ほか{1}人、今日",
+"Allure moyenne": "平均ペース"
 }
