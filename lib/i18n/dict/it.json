@@ -25383,5 +25383,16 @@
 "TON PLAN": "IL TUO PIANO",
 "Avec YOROI": "Con YOROI",
 "Sans YOROI": "Senza YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Il tuo percorso, stimato in base alle tue risposte."
+"Ton chemin, estimé d’après tes réponses.": "Il tuo percorso, stimato in base alle tue risposte.",
+"Tes parcours": "I tuoi percorsi",
+"Course, marche, vélo": "Corsa, camminata, bici",
+"Cacher le début et la fin de mes parcours": "Nascondi l'inizio e la fine dei miei percorsi",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Sulla mappa del tuo percorso vengono tolti i primi e gli ultimi metri del tracciato, così nessuno vede dove abiti.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Mai una mappa di sfondo né un nome di luogo. Si pubblica solo l'immagine della mappa, mai i tuoi punti GPS.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Crea il tuo account Amici per pubblicare la tua mappa in YOROI",
+"Mettre en story YOROI": "Metti nella storia YOROI",
+"Ton tracé, sans carte ni lieu": "Il tuo tracciato, senza mappa né luogo",
+"{0} et {1} autre aujourd’hui": "{0} e {1} altro oggi",
+"{0} et {1} autres aujourd’hui": "{0} e {1} altri oggi",
+"Allure moyenne": "Passo medio"
 }
