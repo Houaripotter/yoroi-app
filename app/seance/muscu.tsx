@@ -3407,6 +3407,11 @@ export default function SeanceMuscu() {
       <Sheet visible={!!menuEx} onClose={() => setMenuFor(null)} title={traduire(menuEx?.name)}>
         {menuEx ? (
           <View style={{ gap: 8 }}>
+            {/* 8 décembre 2026 (Houari : « je n'ai plus l'option pour changer d'exercice s'il n'est pas dispo ») : la séance
+                en liste n'avait plus le lien « Changer » de la vue d'avant ; il est remis ici, en premier */}
+            {!draft.form ? (
+              <MenuRow icon="swap" label={traduire('Remplacer l’exercice')} onPress={() => { setMenuFor(null); ouvrirRemplacer(menuEx); }} />
+            ) : null}
             <MenuRow icon="up" label={traduire("Monter dans la séance")} onPress={() => moveExercise(menuEx.id, -1)} disabled={draft.exercises[0]?.id === menuEx.id} />
             <MenuRow icon="down" label={traduire("Descendre dans la séance")} onPress={() => moveExercise(menuEx.id, 1)} disabled={draft.exercises[draft.exercises.length - 1]?.id === menuEx.id} />
             <MenuRow icon="pencil" label={menuEx.notes ? traduire('Modifier la note') : traduire('Ajouter une note')} onPress={() => { setMenuFor(null); setNoteFor(menuEx.id); }} />
