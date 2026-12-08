@@ -25774,5 +25774,17 @@
 "TON PLAN": "PLANUL TĂU",
 "Avec YOROI": "Cu YOROI",
 "Sans YOROI": "Fără YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Drumul tău, estimat pe baza răspunsurilor tale."
+"Ton chemin, estimé d’après tes réponses.": "Drumul tău, estimat pe baza răspunsurilor tale.",
+"Tes parcours": "Traseele tale",
+"Course, marche, vélo": "Alergare, mers, bicicletă",
+"Cacher le début et la fin de mes parcours": "Ascunde începutul și sfârșitul traseelor mele",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Pe harta traseului tău, primii și ultimii metri ai traseului sunt eliminați, ca nimeni să nu vadă unde locuiești.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Niciodată o hartă de fundal sau un nume de loc. Se publică doar imaginea hărții, niciodată punctele tale GPS.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Creează-ți contul Prieteni pentru a publica harta în YOROI",
+"Mettre en story YOROI": "Pune în povestea YOROI",
+"Ton tracé, sans carte ni lieu": "Traseul tău, fără hartă sau loc",
+"{0} et {1} autre aujourd’hui": "{0} și încă {1} persoană azi",
+"{0} et {1} autres aujourd’hui": "{0} și încă {1} de persoane azi",
+"Allure moyenne": "Ritm mediu",
+"{0} et {1} autres aujourd’hui§few": "{0} și încă {1} persoane azi"
 }
