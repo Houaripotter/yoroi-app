@@ -1458,6 +1458,13 @@ export default function Conversation() {
                       <AppText style={st.chiffreTxt}>Messages chiffrés de bout en bout. YOROI ne peut pas les lire.</AppText>
                     </View>
                   ) : null}
+                  {/* 8 décembre 2026 (groupes, étape 4) : chiffrée, la discussion d'un groupe ne montre pas ce qui a été écrit avant ton arrivée */}
+                  {chiffree && conv?.groupeApp ? (
+                    <View style={st.chiffreLigne}>
+                      <Ionicons name="time-outline" size={13} color={M.pale} />
+                      <AppText style={st.chiffreTxt}>Tu ne vois pas les messages d’avant ton arrivée.</AppText>
+                    </View>
+                  ) : null}
                   <View style={st.secu}>
                     <Ionicons name="lock-closed" size={14} color="#F2C14E" />
                     <AppText style={st.secuTxt}>{'Ne donne jamais le nom d’un patient dans une conversation.'}</AppText>

@@ -355,7 +355,51 @@ export async function rejoindreGroupe(code: string): Promise<string> {
 export async function quitterConversation(conv: string): Promise<void> {
   const id = await monId();
   if (!id) return;
+  // 8 décembre 2026 (groupes, étape 4) : la conversation d'un groupe se quitte en quittant le groupe (groupe_quitter)
+  const lien = (await conversationsDeGroupes()).find((l) => l.conversation_id === conv);
+  if (lien) {
+    const { error } = await sb().rpc('groupe_quitter', { p_groupe: lien.groupe_id });
+    if (error) throw error;
+    return;
+  }
   await sb().from('membres').delete().eq('conversation_id', conv).eq('membre', id);
+}
+
+/**
+ * 8 décembre 2026 (groupes, étape 4) : mes conversations liées à un groupe de YOROI ou d'INRO, avec l'app d'origine
+ * (petit logo dans la liste). Vide tant que la migration 20261208170000_groupes_etape4.sql n'est pas passée.
+ */
+export async function conversationsDeGroupes(): Promise<{ conversation_id: string; groupe_id: string; app: 'yoroi' | 'inro' }[]> {
+  try {
+    const { data, error } = await sb().rpc('mes_conversations_groupes');
+    if (error) return [];
+    return ((data as { conversation_id: string; groupe_id: string; app: string }[] | null) ?? [])
+      .filter((l) => l.app === 'yoroi' || l.app === 'inro') as { conversation_id: string; groupe_id: string; app: 'yoroi' | 'inro' }[];
+  } catch {
+    return [];
+  }
+}
+
+/** 8 décembre 2026 (groupes, étape 4) : les non lus d'une seule conversation (badge du bouton Discussion d'un groupe) */
+export async function nonLusConversation(conv: string): Promise<number> {
+  const id = await monId();
+  if (!id) return 0;
+  const moi = (await mesLignesMembres(id)).find((m) => m.conversation_id === conv);
+  if (!moi) return 0;
+  const { count } = await sb()
+    .from('messages')
+    .select('id', { count: 'exact', head: true })
+    .eq('conversation_id', conv)
+    .neq('auteur', id)
+    .gt('cree_le', moi.lu_jusqua ?? new Date(0).toISOString());
+  let n = count ?? 0;
+  try {
+    if (await Chiffre.convChiffree(conv)) {
+      await Chiffre.recevoir(conv, dureeLocale);
+      n += (await Chiffre.resume(conv, moi.lu_jusqua ?? new Date(0).toISOString(), dureeLocale)).nonLus;
+    }
+  } catch { /* on garde ce que le serveur a donné */ }
+  return n;
 }
 
 /* 8 décembre 2026 (sécurité) : les autres membres ne montrent plus jusqu'où ils ont lu ni leurs réglages */
@@ -386,7 +430,7 @@ export async function mesConversations(): Promise<ConvListe[]> {
     ? mesLignes.find((x) => x.conversation_id === m.conversation_id) ?? m
     : m));
   const autres = Array.from(new Set(tousMembres.filter((m) => m.membre !== id).map((m) => m.membre)));
-  const lesProfils = await profils(autres);
+  const [lesProfils, liensGroupes] = await Promise.all([profils(autres), conversationsDeGroupes()]);
   const res: ConvListe[] = [];
   for (const c of (convs as ConvListe[]) ?? []) {
     const ms = tousMembres.filter((m) => m.conversation_id === c.id);
@@ -411,7 +455,9 @@ export async function mesConversations(): Promise<ConvListe[]> {
         nonLus += r.nonLus;
       }
     } catch { /* on garde ce que le serveur a donné */ }
-    res.push({ ...c, membres: ms, autre, dernier, nonLus, moi });
+    // 8 décembre 2026 (groupes, étape 4) : la conversation d'un groupe porte son app d'origine et son groupe
+    const lien = liensGroupes.find((l) => l.conversation_id === c.id);
+    res.push({ ...c, membres: ms, autre, dernier, nonLus, moi, groupeApp: lien?.app ?? null, groupeId: lien?.groupe_id ?? null });
   }
   // 18 novembre 2026 : les conversations épinglées d'abord
   return res.sort((a, b) => Number(!!b.moi?.epinglee) - Number(!!a.moi?.epinglee) || (b.dernier?.cree_le ?? '').localeCompare(a.dernier?.cree_le ?? ''));
@@ -707,6 +753,8 @@ export function raisonErreur(e: unknown): string {
   if (m.includes('code_inconnu')) return 'Ce code ne correspond à personne.';
   if (m.includes('refuse')) return "Cette personne n'accepte pas de nouvelles demandes.";
   if (m.includes('pas_contact')) return "Ajoute d'abord cette personne à tes contacts.";
+  if (m.includes('nommer_admin')) return 'Tu es le seul admin de ce groupe : nomme d’abord un autre admin depuis la page du groupe.';
+  if (m.includes('groupe_lie')) return 'Ce groupe s’ouvre depuis sa page de groupe, avec son code de groupe.';
   if (m.toLowerCase().includes('token') || m.toLowerCase().includes('otp')) return 'Code incorrect ou expiré.';
   if (m.toLowerCase().includes('network')) return 'Pas de réseau. Réessaie dans un instant.';
   return 'Ça n’a pas marché. Réessaie dans un instant.';

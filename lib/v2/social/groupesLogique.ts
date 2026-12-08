@@ -122,13 +122,19 @@ export type ErreurGroupe =
   | 'non_connecte' | 'chat_requis' | 'profil_requis' | 'donnees_invalides' | 'nom_reserve' | 'description_reserve'
   | 'ressemble_patient' | 'acces_bientot' | 'trop_de_creations' | 'trop_de_groupes_admin' | 'trop_de_groupes'
   | 'code_inconnu' | 'code_expire' | 'interdit' | 'groupe_complet' | 'trop_d_essais' | 'nommer_admin'
-  | 'pas_membre' | 'pas_admin' | 'action_impossible' | 'indisponible' | 'reseau' | 'inconnu';
+  | 'pas_membre' | 'pas_admin' | 'action_impossible'
+  // étapes 4 et 5 : la discussion et le fil du groupe
+  | 'groupe_lie' | 'moderation_requise' | 'contenu_refuse' | 'filtre_indisponible' | 'trop_de_publications'
+  | 'publication_inconnue' | 'photo_absente' | 'photo_trop_lourde' | 'deja_publie'
+  | 'indisponible' | 'reseau' | 'inconnu';
 
 const ERREURS: readonly ErreurGroupe[] = [
   'non_connecte', 'chat_requis', 'profil_requis', 'donnees_invalides', 'nom_reserve', 'description_reserve',
   'ressemble_patient', 'acces_bientot', 'trop_de_creations', 'trop_de_groupes_admin', 'trop_de_groupes',
   'code_inconnu', 'code_expire', 'interdit', 'groupe_complet', 'trop_d_essais', 'nommer_admin',
   'pas_membre', 'pas_admin', 'action_impossible',
+  'groupe_lie', 'moderation_requise', 'contenu_refuse', 'filtre_indisponible', 'trop_de_publications',
+  'publication_inconnue', 'photo_absente', 'photo_trop_lourde', 'deja_publie',
 ];
 
 /** Le mot d'erreur d'une réponse du serveur (message de raise exception), ou indisponible, reseau, inconnu */
@@ -138,4 +144,23 @@ export function erreurGroupe(e: unknown): ErreurGroupe {
   if ((ERREURS as readonly string[]).includes(m)) return m as ErreurGroupe;
   if (/network|fetch|timeout|internet|réseau/i.test(m)) return 'reseau';
   return 'inconnu';
+}
+
+// ---------------------------------------------------------------------------------------------
+// Étape 4 (8 décembre 2026) : la discussion du groupe (supabase/migrations/20261208170000_groupes_etape4.sql)
+// ---------------------------------------------------------------------------------------------
+
+/** Le texte du badge des non lus : rien à 0, « 99+ » au delà de 99 */
+export function texteBadge(n: number): string {
+  if (!Number.isFinite(n) || n <= 0) return '';
+  return n > 99 ? '99+' : String(Math.floor(n));
+}
+
+/** L'app d'où vient une conversation du Chat liée à un groupe, ou null pour une conversation ordinaire */
+export function appDeConversation(
+  liens: readonly { conversation_id: string; app: string }[],
+  conversation: string,
+): AppGroupes | null {
+  const l = liens.find((x) => x.conversation_id === conversation);
+  return l && (l.app === 'yoroi' || l.app === 'inro') ? l.app : null;
 }

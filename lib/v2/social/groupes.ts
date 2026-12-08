@@ -1,5 +1,6 @@
 /**
- * Groupes, étape 3 (8 décembre 2026) : les appels au serveur commun (Chat et YOROI).
+ * Groupes, étapes 3 et 4 (8 décembre 2026) : les appels au serveur commun (Chat et YOROI).
+ * Étape 4 (20261208170000_groupes_etape4.sql) : la discussion du groupe (conversation du Chat, non lus).
  * Fonctions de supabase/migrations/20261208160000_groupes_etape3.sql : groupe_creer, groupe_apercu, groupe_rejoindre,
  * mes_groupes, groupe_detail, groupe_membres_liste, groupe_quitter, groupe_retirer, groupe_nommer_admin,
  * groupe_modifier, groupe_nouveau_code, groupe_desactiver_code, groupe_supprimer.
@@ -56,6 +57,8 @@ export interface DetailGroupe {
   createur: boolean;
   code: string | null;
   code_expire_le: string | null;
+  /** étape 4 : la conversation du Chat du groupe (bouton « Discussion ») ; absente avant la migration */
+  conversation_id?: string | null;
 }
 
 export interface MembreGroupe {
@@ -231,4 +234,19 @@ export async function retirerPhotoGroupe(chemin: string): Promise<void> {
   cache.delete(chemin);
   const { error } = await c.storage.from(ESPACE).remove([chemin]);
   if (error) throw error;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Étape 4 : la discussion du groupe
+// ---------------------------------------------------------------------------------------------
+
+/** Les messages non lus de la discussion du groupe (0 si le Chat ne répond pas) */
+export async function nonLusDiscussion(conversation: string | null | undefined): Promise<number> {
+  if (!conversation) return 0;
+  try {
+    const { nonLusConversation } = await import('@/lib/messenger/api');
+    return await nonLusConversation(conversation);
+  } catch {
+    return 0;
+  }
 }

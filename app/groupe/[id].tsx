@@ -1,11 +1,11 @@
 /**
- * Groupes, étape 3 (8 décembre 2026) : la page d'un groupe.
- * En haut la photo, le nom, le nombre de membres. Deux pilules :
+ * Groupes, étapes 3 et 4 (8 décembre 2026) : la page d'un groupe.
+ * En haut la photo, le nom, le nombre de membres, puis le bouton « Discussion » (étape 4) : la conversation du groupe
+ * dans le Chat, avec le nombre de messages non lus. Deux pilules :
  *  - Membres : pseudo, avatar, rôle, admins d'abord, « Ajouter en ami ». Jamais le profil privé.
  *  - À propos : description, code, QR code, Quitter, Signaler le groupe.
  * Pour un admin : modifier nom, photo, description ; nouveau code (24 h, 7 jours, 30 jours) ou le désactiver ;
  * retirer un membre, le retirer et l'interdire ; nommer admin. Le créateur peut supprimer le groupe.
- * Le bouton Discussion et le fil du groupe viendront aux étapes suivantes.
  * Le lien yoroi://groupe/CODE arrive aussi ici : un code (et non un identifiant) part vers l'aperçu.
  */
 import React, { useCallback, useEffect, useState } from 'react';
@@ -24,6 +24,7 @@ import { QrCode } from '@/components/yoroi/v2/classements/QrCode';
 import { useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { PhotoGroupe } from '@/components/yoroi/v2/groupes/PhotoGroupe';
 import { CarteGroupesBientot } from '@/components/yoroi/v2/groupes/PartieGroupes';
+import { BoutonDiscussion } from '@/components/yoroi/v2/groupes/BoutonDiscussion';
 import { messageGroupe, nomGenre, texteMembres } from '@/components/yoroi/v2/groupes/textesGroupes';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { traduire } from '@/lib/i18n/tr';
@@ -403,6 +404,7 @@ function PageGroupe({ id }: { id: string }) {
           <Ink size={24} weight="black" style={{ textAlign: 'center' }} accessibilityRole="header">{g.nom}</Ink>
           <Ink size={14} weight="bold" color={c.textSecondary}>{`${nomGenre(g.genre)} · ${texteMembres(g.membres)}`}</Ink>
         </View>
+        <BoutonDiscussion conversation={g.conversation_id} />
         <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderRadius: 999, borderWidth: 1, borderColor: c.divider, backgroundColor: c.surface, padding: 4 }}>
           {([['membres', traduire('Membres')], ['apropos', traduire('À propos')]] as const).map(([cle, label]) => {
             const on = pilule === cle;

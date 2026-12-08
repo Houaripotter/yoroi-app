@@ -537,7 +537,12 @@ function Liste() {
   };
   const LigneGroupe = ({ g }: { g: ConvListe }) => (
     <PressableDoux onPress={() => aller(`/messenger/conversation/${g.id}`)} onLongPress={() => menuGroupe(g)} delayLongPress={350} style={({ pressed }) => [s.ct, convActive === g.id && s.ctActif, pressed && { backgroundColor: M.teinte }]}>
-      <Ionicons name="people" size={20} color="#4F86C9" />
+      {/* 8 décembre 2026 (groupes, étape 4) : la conversation d'un groupe porte le petit logo de son app d'origine */}
+      {g.groupeApp ? (
+        <Image source={g.groupeApp === 'yoroi' ? LOGO_YOROI : LOGO_INRO} style={s.logoGroupe} accessibilityLabel={g.groupeApp === 'yoroi' ? tOutsideReact('Groupe YOROI') : tOutsideReact('Groupe INRO')} />
+      ) : (
+        <Ionicons name="people" size={20} color="#4F86C9" />
+      )}
       <AppText noTranslate style={s.ctLigne} numberOfLines={1}>
         <AppText noTranslate style={s.ctNom}>{g.titre}</AppText>
         <AppText style={s.ctSt}> ({g.membres.filter((x) => m.presence[x.membre]).length}/{g.membres.length})</AppText>
@@ -1068,7 +1073,12 @@ function Liste() {
   );
 }
 
+/** 8 décembre 2026 (groupes, étape 4) : les logos des apps d'où viennent les groupes */
+const LOGO_YOROI = require('@/assets/logo d\'app/yoroi-logo2.png');
+const LOGO_INRO = require('@/assets/stickers/inro.webp');
+
 const s = vivants(() => ({
+  logoGroupe: { width: 20, height: 20, borderRadius: 6 },
   ecoute: { ...P(), fontSize: 14.5, color: '#3A7BD5', flexShrink: 1 },
   ctEcoute: { ...P(), fontSize: 14, color: '#3A7BD5' },
   sociaux: { gap: 10, alignSelf: 'stretch' },

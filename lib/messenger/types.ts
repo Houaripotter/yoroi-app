@@ -57,7 +57,8 @@ export type Conversation = {
   id: string;
   type: 'direct' | 'groupe';
   titre: string | null;
-  genre_groupe: 'promo' | 'service' | 'autre' | null;
+  /** 8 décembre 2026 (groupes, étape 4) : aussi les types des groupes de YOROI et d'INRO */
+  genre_groupe: 'promo' | 'service' | 'autre' | 'club' | 'salle' | 'equipe' | 'garde' | null;
   code_invitation: string | null;
   /** 15 novembre 2026 : le fond partagé, vu par les deux */
   fond?: string | null;
@@ -76,6 +77,9 @@ export type InvitationGroupe = { id: string; conversation_id: string; de: string
 /** Une conversation telle que la liste l'affiche */
 export type ConvListe = Conversation & {
   membres: Membre[];
+  /** 8 décembre 2026 (groupes, étape 4) : la conversation d'un groupe de YOROI ou d'INRO, son app d'origine et son groupe */
+  groupeApp?: 'yoroi' | 'inro' | null;
+  groupeId?: string | null;
   /** pour une conversation à deux : l'autre personne */
   autre?: Profil;
   dernier?: Message;

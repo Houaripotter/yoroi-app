@@ -4,6 +4,7 @@
 import {
   codeGroupeDepuisTexte, codeLisible, descriptionValide, doitNommerAvantDePartir, erreurGroupe, estCodeGroupe, estIdGroupe,
   estIndisponible, genreValide, joursRestants, lienGroupe, nomNet, nomValide, trierMembres,
+  appDeConversation, texteBadge,
 } from '@/lib/v2/social/groupesLogique';
 
 describe('groupes : codes et liens', () => {
@@ -105,5 +106,23 @@ describe('groupes : erreurs du serveur', () => {
   it('réseau ou inconnu sinon', () => {
     expect(erreurGroupe(new Error('Network request failed'))).toBe('reseau');
     expect(erreurGroupe({ message: 'quelque chose' })).toBe('inconnu');
+  });
+});
+
+describe('groupes : la discussion (étape 4)', () => {
+  it('badge des non lus', () => {
+    expect(texteBadge(0)).toBe('');
+    expect(texteBadge(-2)).toBe('');
+    expect(texteBadge(7)).toBe('7');
+    expect(texteBadge(150)).toBe('99+');
+  });
+  it('le logo d’une conversation du Chat : l’app du groupe, ou rien', () => {
+    const liens = [{ conversation_id: 'c1', app: 'yoroi' }, { conversation_id: 'c2', app: 'inro' }];
+    expect(appDeConversation(liens, 'c1')).toBe('yoroi');
+    expect(appDeConversation(liens, 'c2')).toBe('inro');
+    expect(appDeConversation(liens, 'c3')).toBeNull();
+  });
+  it('les nouveaux mots du serveur', () => {
+    expect(erreurGroupe({ message: 'groupe_lie' })).toBe('groupe_lie');
   });
 });

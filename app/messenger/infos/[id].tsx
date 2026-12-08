@@ -59,7 +59,11 @@ export default function Infos() {
   const quitter = () => {
     dialogue(tOutsideReact('Quitter ce groupe ?'), '', [
       { text: tOutsideReact('Annuler'), style: 'cancel' },
-      { text: tOutsideReact('Quitter'), style: 'destructive', onPress: async () => { await api.quitterConversation(conv.id); await m.rafraichir(); router.replace('/messenger'); } },
+      { text: tOutsideReact('Quitter'), style: 'destructive', onPress: async () => {
+        // 8 décembre 2026 (groupes, étape 4) : quitter un groupe peut être refusé (seul admin), on le dit
+        try { await api.quitterConversation(conv.id); } catch (e) { dialogue(tOutsideReact('Oups'), api.raisonErreur(e)); return; }
+        await m.rafraichir(); router.replace('/messenger');
+      } },
     ]);
   };
 
@@ -67,7 +71,17 @@ export default function Infos() {
     <Ecran>
       <Entete titre={groupe ? conv.titre ?? '' : conv.autre?.pseudo ?? ''} sousTitre={groupe ? `${membres.length} membres` : undefined} />
       <ScrollView contentContainerStyle={{ ...COLONNE_LECTURE, padding: 16, gap: 14, paddingBottom: 48 }}>
-        {groupe ? (
+        {/* 8 décembre 2026 (groupes, étape 4) : la discussion d'un groupe de YOROI ou d'INRO se gère depuis la page du groupe */}
+        {groupe && conv.groupeApp ? (
+          <Carte style={{ gap: 8 }}>
+            <AppText style={s.h}>{conv.groupeApp === 'yoroi' ? 'Discussion d’un groupe YOROI' : 'Discussion d’un groupe INRO'}</AppText>
+            <AppText style={s.aide}>On y entre avec le code du groupe. Ses membres, son code et ses réglages sont sur la page du groupe.</AppText>
+            {conv.groupeApp === 'yoroi' && conv.groupeId ? (
+              <Bouton label="Ouvrir la page du groupe" icone="people-outline" onPress={() => router.push(`/groupe/${conv.groupeId}`)} />
+            ) : null}
+          </Carte>
+        ) : null}
+        {groupe && !conv.groupeApp ? (
           <Carte style={{ alignItems: 'center', gap: 8 }}>
             <AppText style={s.h}>Code d'invitation</AppText>
             <AppText noTranslate style={s.code}>{conv.code_invitation}</AppText>

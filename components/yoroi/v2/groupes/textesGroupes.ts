@@ -1,5 +1,5 @@
 /**
- * Groupes, étape 3 (8 décembre 2026) : les textes des groupes (types, erreurs), traduits.
+ * Groupes, étapes 3 et 4 (8 décembre 2026) : les textes des groupes (types, erreurs), traduits.
  */
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import type { ErreurGroupe, GenreGroupe } from '@/lib/v2/social/groupesLogique';
@@ -67,6 +67,9 @@ export function messageGroupe(mot: ErreurGroupe | string): string {
       return traduire('Seul un admin du groupe peut faire ça.');
     case 'donnees_invalides':
       return traduire('Quelque chose ne va pas dans ce que tu as écrit. Vérifie et réessaie.');
+    // étape 4 : la discussion du groupe
+    case 'groupe_lie':
+      return traduire('Ce groupe s’ouvre depuis sa page de groupe, avec son code de groupe.');
     case 'indisponible':
       return traduire('Les groupes arrivent bientôt.');
     case 'reseau':
