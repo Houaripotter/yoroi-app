@@ -12,7 +12,8 @@
  * phrases (la voix de Houari après une série) ; coupée en route, la suite est oubliée.
  * Voix en français et en anglais (7 décembre 2026 : voix anglaise Melissa, VoiceStudio) : les écrans donnent
  * l'id français (cv_fr_..., hv_fr_...), idLangue le change en _en_ quand l'app est en anglais.
- * Dans une autre langue, le coach se tait.
+ * 8 décembre 2026 : espagnol, italien, allemand et japonais prévus (LANGUES_COACH), même règle d'id. Dans une autre langue, ou
+ * sans fichier pour la phrase, le coach se tait.
  * Tout est protégé : une erreur audio ne casse jamais la séance.
  * 17 novembre 2026 (Houari : « les séances me coupent la musique ») : quand la phrase était coupée par le garde fou
  * des 9 s ou par taire() sans finir d'elle même, le lecteur était libéré sans pause : la session iOS restait active
@@ -45,14 +46,19 @@ function annulerEnchainement(): void {
   }
 }
 
-/** Les langues où le coach a une voix */
+/**
+ * Les langues où le coach peut avoir une voix (8 décembre 2026, Houari : voix VoiceStudio en espagnol, italien,
+ * allemand, japonais). Une phrase n'est dite que si son fichier existe dans la langue de l'app (peutDire) :
+ * tant qu'une langue n'a pas ses fichiers, le coach s'y tait, comme avant.
+ */
+export const LANGUES_COACH = ['fr', 'en', 'es', 'it', 'de', 'ja'] as const;
 function langueParlee(): boolean {
-  return LANG === 'fr' || LANG === 'en';
+  return (LANGUES_COACH as readonly string[]).includes(LANG);
 }
 
-/** L'id de la phrase dans la langue de l'app : en anglais, cv_fr_x devient cv_en_x */
+/** L'id de la phrase dans la langue de l'app : cv_fr_x devient cv_en_x en anglais, cv_es_x en espagnol, etc. */
 export function idLangue(id: string): string {
-  return LANG === 'en' ? id.replace('_fr_', '_en_') : id;
+  return LANG === 'fr' ? id : id.replace('_fr_', `_${LANG}_`);
 }
 
 /** La voix existe pour cette phrase, dans la langue de l'app */
