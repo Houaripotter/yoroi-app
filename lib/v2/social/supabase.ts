@@ -268,6 +268,33 @@ export async function idConnecte(): Promise<string | null> {
   }
 }
 
+/**
+ * 8 décembre 2026 (Houari : « on ne peut pas se déconnecter facilement ») : le client du compte, sans regarder
+ * les interrupteurs, pour la déconnexion (lib/v2/social/deconnexion.ts). null si aucun serveur n'est branché.
+ */
+export function clientDuCompte(): SupabaseClient | null {
+  if (!serveurConfigure()) return null;
+  return creerClient();
+}
+
+/**
+ * Vrai si une session est ouverte sur ce téléphone (Amis, sauvegarde en ligne ou Yoroi Chat : même compte).
+ * Ne charge rien si aucun serveur n'est branché, ni, sur l'ancien serveur, si tout est éteint.
+ */
+export async function sessionOuverte(): Promise<boolean> {
+  if (!serveurConfigure()) return false;
+  try {
+    if (!client && !serveurCommun() && !(await lireInterrupteur()) && !(await lireInterrupteurSauvegarde())) return false;
+    const c = creerClient();
+    if (!c) return false;
+    const { data } = await c.auth.getSession();
+    return !!data.session?.user?.id;
+  } catch (e) {
+    logger.warn('[compte] session illisible', e);
+    return false;
+  }
+}
+
 /** Déconnexion locale (le compte reste sur le serveur), puis oubli du client */
 export async function deconnecterLocal(): Promise<void> {
   const c = client;

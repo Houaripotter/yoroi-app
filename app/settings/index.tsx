@@ -53,6 +53,7 @@ import { Embleme } from '@/components/yoroi/v2/accueil/Ornements';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import { Groupe, TUILE } from '@/components/yoroi/v2/reglages/kit';
 import { EntreePersonnaliser } from '@/components/yoroi/v2/reglages/EntreePersonnaliser';
+import { LigneSeDeconnecter } from '@/components/yoroi/v2/reglages/LigneSeDeconnecter';
 import { resumePersonnaliser, ROUTES_PERSONNALISER } from '@/lib/v2/personnaliser/acces';
 import { usePrefsCourbes } from '@/lib/v2/courbes/prefs';
 import { useEspace } from '@/lib/v2/espace/useEspace';
@@ -292,6 +293,8 @@ export default function Reglages() {
           <ValueRow tint={TUILE.bleu} icon="share" sticker="trois_apps" label={traduire("Compte social")} sub={traduire("Ton pseudo, tes amis, tes classements")} onPress={() => go('/classements')} />
           <ValueRow tint={TUILE.or} icon="crown" sticker="abonnement" label={traduire("Abonnement")} value={subValue} valueColor={isPremium && !simulateFreeUser ? c.goldDeep : undefined} onPress={isPremium && hasActiveSubscription ? manageSub : () => ouvrirPaywall('reglages')} />
           <ValueRow tint={TUILE.or} icon="bell" sticker="rappels" label={traduire("Notifications")} sub={traduire("Ta pesée, tes séances, l’eau, ton rapport mensuel")} value={remValue} onPress={() => go('/notifications')} />
+          {/* 8 décembre 2026 (Houari : « on ne peut pas se déconnecter facilement ») : visible seulement quand tu es connecté */}
+          <LigneSeDeconnecter />
         </Card>
 
         <Groupe title={traduire("Au quotidien")} />

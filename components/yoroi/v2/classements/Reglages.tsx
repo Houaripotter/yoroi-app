@@ -23,6 +23,7 @@ import { useMonVehicule } from '@/components/yoroi/v2/amis/useVehicules';
 import { ChoixMaxi, ChoixPeriode } from '@/components/yoroi/v2/amis/Defi';
 import { useMaxiPiste, usePeriodeCourse } from '@/lib/v2/social/reglagesCourse';
 import { BoutonTexte, Carte, Message, tapLeger } from './kit';
+import { LigneSeDeconnecter } from '@/components/yoroi/v2/reglages/LigneSeDeconnecter';
 
 /** La ligne « Mon véhicule de course » : le dessin, son nom, et toute la ligne ouvre la feuille de choix */
 function LigneVehicule({ moi }: { moi: MonProfil }) {
@@ -111,7 +112,7 @@ function LigneInterrupteur({ titre, texte, on, actif = true, onChange }: { titre
   );
 }
 
-export function Reglages({ moi, onModifierProfil, onFini }: { moi: MonProfil; onModifierProfil: () => void; onFini: () => void }) {
+export function Reglages({ moi, onModifierProfil, onFini, onDeconnecte }: { moi: MonProfil; onModifierProfil: () => void; onFini: () => void; onDeconnecte?: () => void }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const [poids, setPoids] = useState(!!moi.share_weight_pct);
@@ -224,6 +225,10 @@ export function Reglages({ moi, onModifierProfil, onFini }: { moi: MonProfil; on
       <View style={{ height: 1, backgroundColor: c.divider }} />
 
       <BoutonTexte label={traduire('Modifier mon pseudo ou mon avatar')} onPress={onModifierProfil} />
+      {/* 8 décembre 2026 : se déconnecter sans rien éteindre ni supprimer ; la reconnexion retrouve tout */}
+      <View style={{ marginHorizontal: -14 }}>
+        <LigneSeDeconnecter bordure={false} apres={onDeconnecte ?? onFini} />
+      </View>
       <BoutonTexte label={traduire('Éteindre les classements')} onPress={eteindre} disabled={occupe} />
       <BoutonTexte label={traduire('Supprimer mon compte')} danger onPress={supprimer} disabled={occupe} />
       <Message texte={erreur} erreur />

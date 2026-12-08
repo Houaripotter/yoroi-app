@@ -176,6 +176,11 @@ export async function lirePublication(id: string): Promise<Publication | null> {
 /** 8 décembre 2026 : les liens signés déjà demandés, gardés 50 minutes (une carte qui revient ne redemande rien) */
 const LIENS: CacheLiens = new Map();
 
+/** 8 décembre 2026 : à la déconnexion, les liens des photos du fil sont oubliés */
+export function viderCacheFil(): void {
+  LIENS.clear();
+}
+
 /** Le lien signé (1 heure) d'une photo du fil */
 export async function lienPhoto(chemin: string): Promise<string | null> {
   const deja = lienEnCache(LIENS, chemin, Date.now());

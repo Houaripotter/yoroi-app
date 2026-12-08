@@ -20,7 +20,12 @@ export function useNotifsAmis(actif: boolean): { nonLues: number; demandesRecues
   }, [actif]);
 
   useEffect(() => {
-    if (!actif) return;
+    // 8 décembre 2026 : après « Se déconnecter », les pastilles repartent à zéro
+    if (!actif) {
+      setNonLues(0);
+      setDemandesRecues(0);
+      return;
+    }
     relire();
     const a = DeviceEventEmitter.addListener(NOTIFS_AMIS_CHANGED_EVENT, relire);
     const b = DeviceEventEmitter.addListener(CLASSEMENTS_CHANGED_EVENT, relire);

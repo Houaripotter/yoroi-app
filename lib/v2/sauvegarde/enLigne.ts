@@ -655,6 +655,8 @@ export async function sauvegardeAutoSiBesoin(maintenant: number = Date.now()): P
   try {
     if (!serveurConfigure() || !(await lireInterrupteurSauvegarde())) return 'rien';
     if (!(await lireSecrets())) return 'rien';
+    // 8 décembre 2026 : déconnecté (bouton « Se déconnecter ») : rien ne part, aucune erreur ; reprend à la reconnexion
+    if (!(await idConnecteSauvegarde())) return 'rien';
     const e = await lireEtatLocal();
     if (!autoDue(maintenant, e.derniere, e.dernierEchec)) return 'rien';
     const wifi = await enWifi();
@@ -698,6 +700,8 @@ export async function sauvegardeApresChangement(maintenant: number = Date.now())
   try {
     if (!serveurConfigure() || !(await lireInterrupteurSauvegarde())) return 'rien';
     if (!(await lireSecrets())) return 'rien';
+    // 8 décembre 2026 : déconnecté (bouton « Se déconnecter ») : rien ne part, aucune erreur ; reprend à la reconnexion
+    if (!(await idConnecteSauvegarde())) return 'rien';
     const e = await lireEtatLocal();
     const ch = await AsyncStorage.getItem(CLE_DERNIER_CHANGEMENT).catch(() => null);
     if (!apresChangementDue(maintenant, e.derniere, e.dernierEchec, ch)) return 'rien';

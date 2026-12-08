@@ -215,6 +215,11 @@ export async function signalerGroupe(id: string, raison: 'insulte' | 'contenu_ch
 
 const cache = new Map<string, { url: string | null; fin: number }>();
 
+/** 8 décembre 2026 : à la déconnexion, les liens des photos des groupes sont oubliés */
+export function viderCacheGroupes(): void {
+  cache.clear();
+}
+
 /** L'adresse temporaire de la photo (1 h), ou null si elle n'est pas visible */
 export async function urlPhotoGroupe(chemin: string | null | undefined): Promise<string | null> {
   if (!chemin) return null;

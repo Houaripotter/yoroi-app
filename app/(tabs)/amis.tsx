@@ -368,6 +368,15 @@ export default function AmisScreen() {
     }
   };
 
+  // 8 décembre 2026 : après « Se déconnecter », le fil, les demandes et les fenêtres ouvertes du compte sont oubliés
+  useEffect(() => {
+    if (etat.etape !== 'pas_pret') return;
+    setPubs(null);
+    setDemandesAmis([]);
+    setProfilVu(null);
+    setQuiAime(null);
+  }, [etat.etape]);
+
   const chargerFil = useCallback(async () => {
     try {
       const r = await lireFilSource(source, null);

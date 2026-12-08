@@ -5,13 +5,14 @@
  *  - ilYA : « il y a 5 min », « hier », « 3 déc. ».
  */
 import React, { useEffect, useState } from 'react';
+import { DeviceEventEmitter } from 'react-native';
 import { useRouter } from 'expo-router';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { Carte, TeteCarte } from '@/components/yoroi/v2/classements/kit';
 import { jourMois, traduire } from '@/lib/i18n/tr';
 import { lireMonProfil } from '@/lib/v2/social/compte';
 import type { MonProfil } from '@/lib/v2/social/compte';
-import { idConnecte, reprendreCompteExistant, serveurConfigure } from '@/lib/v2/social/supabase';
+import { CLASSEMENTS_CHANGED_EVENT, idConnecte, reprendreCompteExistant, serveurConfigure } from '@/lib/v2/social/supabase';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { accepterRegles, reglesAcceptees } from '@/lib/v2/social/fil';
@@ -36,8 +37,15 @@ export function usePretSocial(): EtatSocial {
         if (vivant) setEtat({ etape: 'hors_ligne', reessayer: () => setEssai((n) => n + 1) });
       }
     })();
+    // 8 décembre 2026 : « Se déconnecter » : l'écran repasse tout de suite à « non connecté » (lecture locale, sans réseau)
+    const sub = DeviceEventEmitter.addListener(CLASSEMENTS_CHANGED_EVENT, () => {
+      void idConnecte().then((id) => {
+        if (vivant && !id) setEtat({ etape: 'pas_pret' });
+      }).catch(() => undefined);
+    });
     return () => {
       vivant = false;
+      sub.remove();
     };
   }, [essai]);
   return etat;

@@ -50,7 +50,11 @@ export function useStories(actif: boolean): {
   }, []);
 
   useEffect(() => {
-    if (!actif) return;
+    // 8 décembre 2026 : après « Se déconnecter », plus aucune story du compte en mémoire
+    if (!actif) {
+      setStories([]);
+      return;
+    }
     void recharger();
     const sub = DeviceEventEmitter.addListener(STORIES_EVENT, (ev?: unknown) => {
       if (estEvenementStories(ev)) void recharger();

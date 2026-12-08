@@ -31,6 +31,7 @@ import { coteCase } from '@/lib/v2/social/profilSocialCalcul';
 import { BlocGris, SqueletteGrille, SqueletteProfil } from '@/components/yoroi/v2/fil/Squelettes';
 import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
 import { texteRecords } from '@/components/yoroi/v2/fil/EnTeteSeancePub';
+import { LigneSeDeconnecter } from '@/components/yoroi/v2/reglages/LigneSeDeconnecter';
 
 const DEGRADE_SEANCE: [string, string] = ['#B4532A', '#F28C1B'];
 
@@ -188,6 +189,11 @@ export default function ProfilSocialScreen() {
                 ))}
               </View>
             )}
+
+            {/* 8 décembre 2026 (Houari : « on ne peut pas se déconnecter facilement ») : en bas de ton profil */}
+            <View style={[carte, { padding: 0, overflow: 'hidden', marginTop: 6 }]}>
+              <LigneSeDeconnecter bordure={false} apres={() => router.replace('/(tabs)/amis' as never)} />
+            </View>
           </>
         )}
       </ScrollView>

@@ -240,6 +240,12 @@ export default function ClassementsScreen() {
             setMoi(null);
             setEtape('presentation');
           }}
+          // 8 décembre 2026 : après « Se déconnecter », l'écran de connexion habituel (les classements restent allumés)
+          onDeconnecte={() => {
+            setMoi(null);
+            setEtape('chargement');
+            void charger();
+          }}
         />
       </View>
     );

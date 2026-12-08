@@ -91,10 +91,22 @@ export async function verifierCode(mail: string, code: string): Promise<void> {
   void track('msn_connexion');
 }
 
+/**
+ * 8 décembre 2026 : un seul compte pour le Chat, Amis et la sauvegarde en ligne. Se déconnecter ici fait la même
+ * déconnexion complète que le bouton des Réglages et de l'onglet Amis (lib/v2/social/deconnexion.ts) : notifications
+ * oubliées par le serveur, temps réel coupé, session fermée, caches du compte vidés. Les données du suivi restent.
+ */
 export async function deconnexion(): Promise<void> {
+  try {
+    const { seDeconnecterDuCompte } = await import('@/lib/v2/social/deconnexion');
+    const r = await seDeconnecterDuCompte();
+    if (r.ok) return;
+  } catch {
+    // on finit par l'ancienne déconnexion, juste en dessous
+  }
   await oublierAppareil();
   await Chiffre.fermer().catch(() => undefined);
-  await sb().auth.signOut();
+  await sb().auth.signOut({ scope: 'local' });
 }
 
 export async function monId(): Promise<string | null> {

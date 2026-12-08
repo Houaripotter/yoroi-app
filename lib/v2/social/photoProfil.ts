@@ -57,6 +57,11 @@ export function clePhoto(uid: string, version: number): string {
 
 const cache = new Map<string, { url: string | null; fin: number }>();
 
+/** 8 décembre 2026 : à la déconnexion, les adresses de photos déjà lues sont oubliées */
+export function viderCachePhotos(): void {
+  cache.clear();
+}
+
 /** l'adresse temporaire de la photo (1 h), ou null si tu n'as pas le droit de la voir */
 export async function urlPhotoProfil(cle: string): Promise<string | null> {
   const deja = cache.get(cle);

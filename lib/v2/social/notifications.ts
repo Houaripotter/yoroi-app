@@ -14,7 +14,7 @@ import { router } from 'expo-router';
 import { LANG, traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { lireMonProfil, rpc } from './compte';
-import { idConnecte, lireInterrupteur, serveurConfigure } from './supabase';
+import { clientDuCompte, idConnecte, lireInterrupteur, serveurConfigure } from './supabase';
 
 export const NOTIFS_AMIS_CHANGED_EVENT = 'YOROI_NOTIFS_AMIS_CHANGED';
 
@@ -130,6 +130,28 @@ export async function enregistrerTelephoneAmis(): Promise<void> {
     dejaEnregistre = uid;
   } catch (e) {
     logger.warn('[amis] notifications du téléphone', e);
+  }
+}
+
+/**
+ * 8 décembre 2026 : à la déconnexion, ce téléphone ne reçoit plus les notifications Amis de ce compte.
+ * Appelé AVANT la fermeture de la session (le serveur doit savoir qui demande). Silencieux en cas d'échec.
+ */
+export async function oublierTelephoneAmis(): Promise<void> {
+  dejaEnregistre = null;
+  if (Platform.OS !== 'ios' && Platform.OS !== 'android') return;
+  try {
+    const c = clientDuCompte();
+    if (!c) return;
+    const perm = await Notifications.getPermissionsAsync();
+    if (!perm.granted) return;
+    const projectId = (Constants.expoConfig?.extra as { eas?: { projectId?: string } } | undefined)?.eas?.projectId;
+    const { data: jeton } = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined);
+    if (!jeton) return;
+    const { error } = await c.rpc('yoroi_oublier_appareil', { p_jeton: jeton });
+    if (error) logger.warn('[amis] oubli du téléphone', error.message);
+  } catch (e) {
+    logger.warn('[amis] oubli du téléphone', e);
   }
 }
 
