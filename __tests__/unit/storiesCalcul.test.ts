@@ -73,8 +73,8 @@ test('fonction absente sur le serveur : repli propre', () => {
   expect(estFonctionAbsente(null)).toBe(false);
 });
 
-test('signaler une story : son auteur, la story dans les détails ; pas de masquer', () => {
-  expect(cibleSignalement({ genre: 'story', id: 's1', auteurId: 'u1' })).toEqual({ type: 'profile', id: 'u1', details: 'story s1' });
+test('signaler une story : la story elle-même, pas son auteur ; pas de masquer', () => {
+  expect(cibleSignalement({ genre: 'story', id: 's1', auteurId: 'u1' })).toEqual({ type: 'story', id: 's1' });
   expect(cibleSignalement({ genre: 'publication', id: 'p1', auteurId: 'u1' })).toEqual({ type: 'post', id: 'p1' });
   expect(actionsOptions({ genre: 'story', id: 's1', auteurId: 'u1', pseudo: 'x' })).toEqual(['signaler', 'bloquer']);
 });

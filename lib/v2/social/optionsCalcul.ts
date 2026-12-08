@@ -9,8 +9,8 @@
  *  - ne plus suivre : unfollow_user ;
  *  - bloquer : block_user ;
  *  - supprimer : delete_post, delete_comment.
- * 8 décembre 2026 (stories) : report_content n'a pas de cible « story ». La story d'un autre se signale donc comme
- * son auteur (cible profile, id de l'auteur), avec l'identifiant de la story dans les détails.
+ * 8 décembre 2026 (stories) : report_content accepte la cible « story » (migration du 8 décembre). Une story se
+ * signale toute seule : le profil de son auteur n'est plus visé.
  */
 import type { RaisonSignalement } from './compte';
 
@@ -44,14 +44,13 @@ export function actionsOptions(c: CibleOptions): ActionOptions[] {
   return l;
 }
 
-/** Le type de cible attendu par report_content (une story : son auteur) */
-export function typeSignalement(g: GenreOptions): 'post' | 'comment' | 'profile' {
-  return g === 'publication' ? 'post' : g === 'commentaire' ? 'comment' : 'profile';
+/** Le type de cible attendu par report_content */
+export function typeSignalement(g: GenreOptions): 'post' | 'comment' | 'profile' | 'story' {
+  return g === 'publication' ? 'post' : g === 'commentaire' ? 'comment' : g === 'story' ? 'story' : 'profile';
 }
 
-/** Ce qu'on envoie à report_content : la cible, et pour une story son identifiant dans les détails */
-export function cibleSignalement(c: Pick<CibleOptions, 'genre' | 'id' | 'auteurId'>): { type: 'post' | 'comment' | 'profile'; id: string; details?: string } {
-  if (c.genre === 'story') return { type: 'profile', id: c.auteurId, details: `story ${c.id}` };
+/** Ce qu'on envoie à report_content : la cible et son identifiant */
+export function cibleSignalement(c: Pick<CibleOptions, 'genre' | 'id' | 'auteurId'>): { type: 'post' | 'comment' | 'profile' | 'story'; id: string; details?: string } {
   return { type: typeSignalement(c.genre), id: c.id };
 }
 

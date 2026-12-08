@@ -286,7 +286,7 @@ export async function supprimerMonCompte(): Promise<void> {
 // ---------------------------------------------------------------------------------------------
 
 export type RaisonSignalement = 'triche' | 'insulte' | 'contenu_choquant' | 'spam' | 'usurpation' | 'mineur' | 'autre';
-export type CibleSignalement = { type: 'profile' | 'ranking' | 'post' | 'comment'; id: string };
+export type CibleSignalement = { type: 'profile' | 'ranking' | 'post' | 'comment' | 'story'; id: string };
 
 /** Envoie un signalement. Il n'est lisible que par l'équipe YOROI, jamais par la personne signalée. */
 export async function signaler(cible: CibleSignalement, raison: RaisonSignalement, details?: string): Promise<void> {
