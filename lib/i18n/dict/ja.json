@@ -25358,5 +25358,18 @@
 "Pas grave, on s’adapte. Chaque répétition compte.": "気にしないで、調整しましょう。1回1回が大切です。",
 "Rien de perdu. Respire, on repart de là.": "何も失っていません。深呼吸して、ここからやり直しましょう。",
 "Pas de souci. Garde une technique propre, la suivante arrive.": "問題ありません。フォームをきれいに保てば、次が来ます。",
-"Encore un record ! Tu repousses ta limite du jour.": "また記録更新！今日の限界を押し広げています。"
+"Encore un record ! Tu repousses ta limite du jour.": "また記録更新！今日の限界を押し広げています。",
+"Elle disparaît du groupe.": "グループから消えます。",
+"Elle disparaît du groupe pour tout le monde.": "グループからみんなに対して消えます。",
+"Publication supprimée": "投稿を削除しました",
+"Publier dans le groupe": "グループに投稿",
+"Seuls les membres du groupe voient ces publications. Elles ne vont pas dans ton fil.": "グループのメンバーだけがこれらの投稿を見られます。フィードには出ません。",
+"Le fil ne s’ouvre pas": "フィードを開けません",
+"Rien encore dans le groupe": "グループにはまだ何もありません",
+"Partage ta séance ou un moment : seuls les membres le verront.": "トレーニングや出来事を共有しましょう。見られるのはメンバーだけです。",
+"Supprimer la publication": "投稿を削除",
+"Tes groupes": "あなたのグループ",
+"{0}, du nouveau": "{0}、新着あり",
+"Visible par les membres du groupe {0} seulement.": "グループ「{0}」のメンバーだけに表示されます。",
+"Visible par les membres du groupe seulement.": "グループのメンバーだけに表示されます。"
 }
