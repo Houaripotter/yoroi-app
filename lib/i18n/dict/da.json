@@ -25383,5 +25383,16 @@
 "TON PLAN": "DIN PLAN",
 "Avec YOROI": "Med YOROI",
 "Sans YOROI": "Uden YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Din vej, anslået ud fra dine svar."
+"Ton chemin, estimé d’après tes réponses.": "Din vej, anslået ud fra dine svar.",
+"Tes parcours": "Dine ruter",
+"Course, marche, vélo": "Løb, gang, cykling",
+"Cacher le début et la fin de mes parcours": "Skjul start og slut på mine ruter",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "På kortet over din rute fjernes de første og sidste meter af sporet, så ingen kan se, hvor du bor.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Aldrig et baggrundskort eller et stednavn. Kun kortbilledet offentliggøres, aldrig dine GPS-punkter.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Opret din Venner-konto for at udgive dit kort i YOROI",
+"Mettre en story YOROI": "Tilføj til YOROI story",
+"Ton tracé, sans carte ni lieu": "Dit spor, uden kort eller sted",
+"{0} et {1} autre aujourd’hui": "{0} og {1} til i dag",
+"{0} et {1} autres aujourd’hui": "{0} og {1} flere i dag",
+"Allure moyenne": "Gennemsnitligt tempo"
 }
