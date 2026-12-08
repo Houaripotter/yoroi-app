@@ -25383,5 +25383,16 @@
 "TON PLAN": "แผนของคุณ",
 "Avec YOROI": "กับ YOROI",
 "Sans YOROI": "ไม่มี YOROI",
-"Ton chemin, estimé d’après tes réponses.": "เส้นทางของคุณ ประเมินจากคำตอบของคุณ"
+"Ton chemin, estimé d’après tes réponses.": "เส้นทางของคุณ ประเมินจากคำตอบของคุณ",
+"Tes parcours": "เส้นทางของคุณ",
+"Course, marche, vélo": "วิ่ง เดิน ปั่นจักรยาน",
+"Cacher le début et la fin de mes parcours": "ซ่อนจุดเริ่มและจุดสิ้นสุดของเส้นทางฉัน",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "บนแผนที่เส้นทางของคุณ จะตัดระยะแรกและระยะสุดท้ายของเส้นทางออก เพื่อไม่ให้ใครเห็นว่าคุณอยู่ที่ไหน",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "ไม่มีแผนที่พื้นหลังหรือชื่อสถานที่เลย เผยแพร่เฉพาะภาพแผนที่ ไม่เผยแพร่จุด GPS ของคุณ",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "สร้างบัญชีเพื่อนของคุณเพื่อเผยแพร่แผนที่ใน YOROI",
+"Mettre en story YOROI": "เพิ่มลงสตอรี่ YOROI",
+"Ton tracé, sans carte ni lieu": "เส้นทางของคุณ โดยไม่มีแผนที่และสถานที่",
+"{0} et {1} autre aujourd’hui": "{0} และอีก {1} คนวันนี้",
+"{0} et {1} autres aujourd’hui": "{0} และอีก {1} คนวันนี้",
+"Allure moyenne": "เพซเฉลี่ย"
 }
