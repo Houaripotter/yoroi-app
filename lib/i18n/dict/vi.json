@@ -25383,5 +25383,16 @@
 "TON PLAN": "KẾ HOẠCH CỦA BẠN",
 "Avec YOROI": "Có YOROI",
 "Sans YOROI": "Không có YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Hành trình của bạn, ước tính từ câu trả lời của bạn."
+"Ton chemin, estimé d’après tes réponses.": "Hành trình của bạn, ước tính từ câu trả lời của bạn.",
+"Tes parcours": "Lộ trình của bạn",
+"Course, marche, vélo": "Chạy, đi bộ, đạp xe",
+"Cacher le début et la fin de mes parcours": "Ẩn điểm đầu và điểm cuối lộ trình của tôi",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Trên bản đồ lộ trình của bạn, những mét đầu và cuối của đường đi được cắt bỏ, để không ai thấy bạn sống ở đâu.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Không bao giờ có bản đồ nền hay tên địa điểm. Chỉ ảnh bản đồ được đăng, không bao giờ là các điểm GPS của bạn.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Tạo tài khoản Bạn bè để đăng bản đồ của bạn trong YOROI",
+"Mettre en story YOROI": "Đăng lên story YOROI",
+"Ton tracé, sans carte ni lieu": "Đường đi của bạn, không có bản đồ hay địa điểm",
+"{0} et {1} autre aujourd’hui": "{0} và {1} người khác hôm nay",
+"{0} et {1} autres aujourd’hui": "{0} và {1} người khác hôm nay",
+"Allure moyenne": "Tốc độ trung bình"
 }
