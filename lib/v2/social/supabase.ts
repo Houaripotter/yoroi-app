@@ -228,6 +228,33 @@ export async function obtenirClient(): Promise<SupabaseClient | null> {
   return creerClient();
 }
 
+/**
+ * 8 décembre 2026 (Houari : « Crée ton compte Amis » sur sa carte alors qu'il a un compte) : l'interrupteur des
+ * classements est un réglage du téléphone, pas le compte. Une session ouverte par la sauvegarde en ligne ou par
+ * Yoroi Chat (même serveur, même compte) le laissait sans valeur : l'app croyait qu'il n'y avait pas de compte.
+ * Quand l'interrupteur n'a jamais été choisi, qu'une session est ouverte et que ton profil YOROI existe, il est
+ * rallumé. Éteint exprès (« 0 », Tout éteindre), il reste éteint. Vrai si les classements sont allumés au retour.
+ */
+export async function reprendreCompteExistant(): Promise<boolean> {
+  if (!serveurConfigure()) return false;
+  if (await lireInterrupteur()) return true;
+  try {
+    if ((await AsyncStorage.getItem(CLE_INTERRUPTEUR)) === '0') return false;
+    const c = creerClient();
+    if (!c) return false;
+    const { data } = await c.auth.getSession();
+    const id = data.session?.user?.id;
+    if (!id) return false;
+    const { data: profil, error } = await c.from('yoroi_profils').select('id').eq('id', id).maybeSingle();
+    if (error || !profil) return false;
+    await ecrireInterrupteur(true);
+    return true;
+  } catch (e) {
+    logger.warn('[classements] reprise du compte', e);
+    return false;
+  }
+}
+
 /** L'identifiant du compte connecté, ou null */
 export async function idConnecte(): Promise<string | null> {
   const c = await obtenirClient();

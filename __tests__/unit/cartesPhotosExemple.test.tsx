@@ -148,7 +148,7 @@ describe('jamais d’exemple dans un export', () => {
     };
   }
 
-  test('Partager en story, Enregistrer, Partager : la capture ne voit jamais l’exemple, qui revient ensuite', async () => {
+  test('Enregistrer, Partager : la capture ne voit jamais l’exemple, qui revient ensuite', async () => {
     const vu = { exemple: [] as boolean[] };
     let r: ReturnType<typeof render> | null = null;
     const k = fauxK({ compo: 'A' }, vu, () => r);
@@ -156,14 +156,15 @@ describe('jamais d’exemple dans un export', () => {
     // avant : l'apercu montre l'exemple et son bandeau
     expect(r.getByTestId('carte-avec-exemple')).toBeTruthy();
     expect(r.getByTestId('bandeau-exemple')).toBeTruthy();
-    for (const lib of ['Partager en story', 'Enregistrer dans la pellicule', 'Partager la carte']) {
+    for (const lib of ['Enregistrer dans la pellicule', 'Partager la carte']) {
       await act(async () => {
         fireEvent.press(r!.getByLabelText(lib));
       });
       await waitFor(() => expect(r!.queryByTestId('carte-avec-exemple')).toBeTruthy());
     }
-    expect(k.partagerEnStory).toHaveBeenCalled();
-    expect(vu.exemple).toEqual([false, false, false]);
+    // 8 décembre 2026 : plus de grand bouton « Partager en story » (Publier et Story YOROI, puis Enregistrer et Partager)
+    expect(k.partager).toHaveBeenCalled();
+    expect(vu.exemple).toEqual([false, false]);
     r.unmount();
   });
 
@@ -179,7 +180,7 @@ describe('jamais d’exemple dans un export', () => {
   test('les ecrans qui capturent passent par visuelsSansExemple ou n’ont pas d’exemple', () => {
     const studio = fs.readFileSync(path.join(racine, 'components/yoroi/v2/cartes/moteur/StudioMoteur.tsx'), 'utf8');
     // chaque export du studio passe par sansExemple
-    for (const f of ['partagerEnStory', 'enregistrer', 'partager', 'copierAutocollantSeul', 'enregistrerAutocollantSeul']) {
+    for (const f of ['enregistrer', 'partager', 'copierAutocollantSeul', 'enregistrerAutocollantSeul']) {
       expect(studio).toMatch(new RegExp(`sansExemple\\(\\(\\) => k\\.${f}\\(\\)\\)`));
       expect(studio).not.toMatch(new RegExp(`void k\\.${f}\\(\\)`));
     }

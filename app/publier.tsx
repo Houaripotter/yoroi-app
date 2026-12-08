@@ -38,6 +38,7 @@ import type { CarteClassique, FondClassique } from '@/components/yoroi/v2/partag
 import { chargerSeanceClassique } from '@/lib/v2/partage/seanceClassique';
 import type { SeanceClassique } from '@/lib/v2/partage/seanceClassique';
 import { useCardIdentity } from '@/lib/v2/partage/identity';
+import { borneRatioEntier } from '@/lib/v2/social/filCache';
 
 const CLE_BROUILLON = 'yoroi.fil.brouillon';
 
@@ -57,6 +58,8 @@ export default function PublierScreen() {
   const cleBrouillon = groupe ? `${CLE_BROUILLON}.groupe.${groupe}` : CLE_BROUILLON;
   const [texte, setTexte] = useState('');
   const [photo, setPhoto] = useState<string | null>(null);
+  // proportions de la photo choisie (une carte en Story est haute) : l'aperçu la montre en entier
+  const [ratioPhoto, setRatioPhoto] = useState(4 / 5);
   const [resume, setResume] = useState<ResumePublication | null>(null);
   const [joindre, setJoindre] = useState(params.seance === '1' || params.joindre === '1');
   const [occupe, setOccupe] = useState(false);
@@ -302,8 +305,18 @@ export default function PublierScreen() {
                 </View>
               ) : photo ? (
                 <View style={{ gap: 8 }}>
-                  <View style={{ borderRadius: 20, overflow: 'hidden', aspectRatio: 4 / 5, backgroundColor: c.fillSoft }}>
-                    <Image source={{ uri: photo }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={traduire('Ta photo')} />
+                  {/* 8 décembre 2026, soir : la photo (ou ta carte) en entier, à ses vraies proportions, jamais recadrée */}
+                  <View style={{ borderRadius: 20, overflow: 'hidden', aspectRatio: ratioPhoto, backgroundColor: c.fillSoft }}>
+                    <Image
+                      source={{ uri: photo }}
+                      style={{ flex: 1 }}
+                      contentFit="contain"
+                      accessibilityLabel={traduire('Ta photo')}
+                      onLoad={(e) => {
+                        const r = borneRatioEntier(e.source?.width ?? 0, e.source?.height ?? 0);
+                        if (r && Math.abs(r - ratioPhoto) > 0.01) setRatioPhoto(r);
+                      }}
+                    />
                   </View>
                   <BoutonTexte label={traduire('Retirer la photo')} danger onPress={() => setPhoto(null)} />
                 </View>

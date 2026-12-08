@@ -36,3 +36,12 @@ export function borneRatio(largeur: number, hauteur: number): number | null {
   if (!(largeur > 0) || !(hauteur > 0)) return null;
   return Math.max(0.6, Math.min(1.6, largeur / hauteur));
 }
+
+/**
+ * 8 décembre 2026, soir : les proportions d'une photo montrée en entier (jamais recadrée), de 0,5 à 1,6.
+ * Une carte en Story (9:16, 0,5625) garde son cadre exact : sa barre du bas n'est plus coupée.
+ */
+export function borneRatioEntier(largeur: number, hauteur: number): number | null {
+  if (!(largeur > 0) || !(hauteur > 0)) return null;
+  return Math.max(0.5, Math.min(1.6, largeur / hauteur));
+}

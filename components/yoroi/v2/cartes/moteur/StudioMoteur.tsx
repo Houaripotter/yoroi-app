@@ -591,9 +591,9 @@ export function StudioMoteur({ data, k, onRetour, sectionPhotos, optionsEnPlus, 
 
   const boutons = estAuto ? boutonsAuto : (
     <View style={{ gap: 10 }}>
-      {/* 8 décembre 2026 : publier la carte dans le fil YOROI ou en story YOROI (avec un compte Amis) */}
+      {/* 8 décembre 2026, soir (Houari : « comme Instagram ») : Publier et Story côte à côte, puis Enregistrer et Partager
+          (vers les autres apps, Instagram compris) en dessous. Plus de grand bouton « Partager en story ». */}
       <BoutonsSocial k={k} lancerCapture={(f) => garde(() => sansExemple(f))} seance={data.moment === 'seance'} />
-      <BoutonPrincipal onPress={() => garde(() => sansExemple(() => k.partagerEnStory()))} haptique="none" disabled={!!k.busy} accessibilityLabel={traduire('Partager en story')} accessibilityHint={traduire('Ouvre le partage de ton téléphone : choisis Instagram, puis Story')} label={k.busy === 'story' ? traduire('Un instant') : traduire('Partager en story')} tailleTexte={16} lignes={1} hauteur={58} rayon={29} icone={(col) => rond(<Icon name="share" size={22} color={col} />)} />
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <Pressable onPress={() => garde(() => sansExemple(() => k.enregistrer()))} disabled={!!k.busy} accessibilityRole="button" accessibilityLabel={traduire('Enregistrer dans la pellicule')} style={secondaire(tEnr, true)}>
           <Icon name={k.saved ? 'check' : 'download'} size={24} color={tEnr.texte} />

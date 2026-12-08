@@ -5,6 +5,10 @@
  *  - « Mettre en story YOROI » : la carte, au format Story, part dans l'écran de story YOROI, en photo.
  * Le format change le temps de la capture, puis revient comme tu l'avais choisi. Sans compte Amis, un petit texte
  * mène à l'onglet Amis. La carte capturée passe à l'écran suivant par un paramètre de route (image).
+ * 8 décembre 2026, soir (Houari : « Crée ton compte Amis » alors qu'il a un compte) : les deux actions sont toujours
+ * là, côte à côte comme sur Instagram, « Publier » et « Story » (plus le mot fil). Le petit texte disparaît : il
+ * s'affichait aussi quand le profil n'avait pas pu être lu (réseau lent, session qui se renouvelle), et l'état ne se
+ * relisait jamais. Publier et Story disent eux-mêmes ce qui manque, avec Réessayer quand le réseau manque.
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -13,7 +17,6 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Icon } from '@/components/yoroi/v2/espace/ui';
 import { useTeinte } from '@/components/yoroi/v2/seances/kitA';
-import { usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { capturerHD } from '@/lib/v2/cartes/export';
 import { logger } from '@/lib/security/logger';
 import { traduire } from '@/lib/i18n/tr';
@@ -36,7 +39,6 @@ export function BoutonsSocial({ k, lancerCapture, seance }: Props) {
   const router = useRouter();
   const { theme } = useYoroiTheme();
   const c = theme.colors;
-  const social = usePretSocial();
   const tFil = useTeinte('creme');
   const tStory = useTeinte('lilas');
   const [occupe, setOccupe] = useState<Cible | null>(null);
@@ -91,15 +93,6 @@ export function BoutonsSocial({ k, lancerCapture, seance }: Props) {
     setAttente(cible);
   };
 
-  if (social.etape === 'chargement') return null;
-  if (social.etape !== 'pret') {
-    return (
-      <Pressable testID="carte-social-compte" onPress={() => router.push('/(tabs)/amis' as never)} accessibilityRole="button" accessibilityLabel={traduire('Crée ton compte Amis pour publier ta carte dans YOROI')} style={{ minHeight: 44, justifyContent: 'center' }}>
-        <Ink size={13} weight="bold" color={c.textSecondary} style={{ textAlign: 'center' }}>{traduire('Crée ton compte Amis pour publier ta carte dans YOROI')}</Ink>
-      </Pressable>
-    );
-  }
-
   const bouton = (cible: Cible, t: { fond: string; texte: string }, libelle: string, icone: 'upload' | 'image', id: string) => (
     <Pressable
       testID={id}
@@ -116,8 +109,8 @@ export function BoutonsSocial({ k, lancerCapture, seance }: Props) {
 
   return (
     <View testID="carte-social" style={{ flexDirection: 'row', gap: 10 }}>
-      {bouton('fil', tFil, traduire('Publier dans le fil'), 'upload', 'carte-publier-fil')}
-      {bouton('story', tStory, traduire('Mettre en story YOROI'), 'image', 'carte-story-yoroi')}
+      {bouton('fil', tFil, traduire('Publier'), 'upload', 'carte-publier-fil')}
+      {bouton('story', tStory, traduire('Story'), 'image', 'carte-story-yoroi')}
     </View>
   );
 }

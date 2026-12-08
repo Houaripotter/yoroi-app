@@ -11,7 +11,7 @@ import type { MonProfil } from '@/lib/v2/social/compte';
 import type { EntreeClassement } from '@/lib/v2/social/classement';
 import { envoyerALOuverture } from '@/lib/v2/social/envoi';
 import { dateLocale, lundiDe } from '@/lib/v2/social/resumeSemaine';
-import { CLASSEMENTS_CHANGED_EVENT, idConnecte, lireInterrupteur, serveurConfigure } from '@/lib/v2/social/supabase';
+import { CLASSEMENTS_CHANGED_EVENT, idConnecte, reprendreCompteExistant, serveurConfigure } from '@/lib/v2/social/supabase';
 
 export type EtatDefi =
   | { etape: 'chargement' }
@@ -33,7 +33,7 @@ export function useDefi(): { etat: EtatDefi; recharger: () => Promise<void> } {
       if (vivant.current) setEtat(e);
     };
     try {
-      if (!(await lireInterrupteur()) || !serveurConfigure() || !(await idConnecte())) return poser({ etape: 'pas_pret' });
+      if (!serveurConfigure() || !(await reprendreCompteExistant()) || !(await idConnecte())) return poser({ etape: 'pas_pret' });
       const moi = await lireMonProfil();
       if (!moi) return poser({ etape: 'pas_pret' });
       await envoyerALOuverture().catch((e) => logger.warn('[amis] envoi de la semaine', e));

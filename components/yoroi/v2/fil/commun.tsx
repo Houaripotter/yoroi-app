@@ -11,7 +11,7 @@ import { Carte, TeteCarte } from '@/components/yoroi/v2/classements/kit';
 import { jourMois, traduire } from '@/lib/i18n/tr';
 import { lireMonProfil } from '@/lib/v2/social/compte';
 import type { MonProfil } from '@/lib/v2/social/compte';
-import { idConnecte, lireInterrupteur, serveurConfigure } from '@/lib/v2/social/supabase';
+import { idConnecte, reprendreCompteExistant, serveurConfigure } from '@/lib/v2/social/supabase';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { accepterRegles, reglesAcceptees } from '@/lib/v2/social/fil';
@@ -26,7 +26,7 @@ export function usePretSocial(): EtatSocial {
     let vivant = true;
     (async () => {
       try {
-        if (!serveurConfigure() || !(await lireInterrupteur()) || !(await idConnecte())) {
+        if (!serveurConfigure() || !(await reprendreCompteExistant()) || !(await idConnecte())) {
           if (vivant) setEtat({ etape: 'pas_pret' });
           return;
         }
