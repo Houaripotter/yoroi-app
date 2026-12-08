@@ -25383,5 +25383,16 @@
 "TON PLAN": "JOUW PLAN",
 "Avec YOROI": "Met YOROI",
 "Sans YOROI": "Zonder YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Je route, geschat op basis van je antwoorden."
+"Ton chemin, estimé d’après tes réponses.": "Je route, geschat op basis van je antwoorden.",
+"Tes parcours": "Je routes",
+"Course, marche, vélo": "Hardlopen, wandelen, fietsen",
+"Cacher le début et la fin de mes parcours": "Begin en einde van mijn routes verbergen",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Op de kaart van je route worden de eerste en laatste meters van het traject verwijderd, zodat niemand ziet waar je woont.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Nooit een basiskaart of plaatsnaam. Alleen het kaartbeeld wordt gepubliceerd, nooit je GPS-punten.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Maak je Vrienden-account aan om je kaart in YOROI te publiceren",
+"Mettre en story YOROI": "Op YOROI story zetten",
+"Ton tracé, sans carte ni lieu": "Je route, zonder kaart of plaats",
+"{0} et {1} autre aujourd’hui": "{0} en {1} ander vandaag",
+"{0} et {1} autres aujourd’hui": "{0} en {1} anderen vandaag",
+"Allure moyenne": "Gemiddeld tempo"
 }
