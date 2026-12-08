@@ -38,6 +38,7 @@
 "Chrono" = "Cronometru";
 "Chrono combat" = "Cronometru de luptă";
 "Chrono terminé" = "Cronometru încheiat";
+"Claquettes à 10 s" = "Bătăi la 10 s";
 "Combat" = "Meci";
 "Combat dans" = "Meci peste";
 "Combat passé" = "Meci trecut";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Cântărește";
 "Poids" = "Greutate";
+"Poids du corps" = "Greutatea corpului";
 "Prochain combat" = "Următorul meci";
 "Préparation" = "Pregătire";
 "Rang %@ sur %@" = "Rangul %@ din %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Recente";
 "Réglages" = "Setări";
+"Régler la charge avec la couronne" = "Reglează sarcina cu coroana";
+"Régler les répétitions avec la couronne" = "Reglează repetările cu coroana";
 "Répéter" = "Repetă";
 "Scènes illustrées" = "Scene ilustrate";
 "Semaine" = "Săptămână";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Antrenament încheiat";
 "Série %@ sur %@" = "Setul %@ din %@";
 "Série faite" = "Set făcut";
+"Série validée" = "Serie validată";
 "Série {0} sur {1}" = "Setul {0} din {1}";
 "Ta semaine" = "Săptămâna ta";
+"Ta séance" = "Antrenamentul tău";
 "Temps écoulé" = "Timp scurs";
 "Terminer" = "Încheie";
 "Terminé" = "Gata";
@@ -212,5 +218,3 @@
 "Écouter" = "Ascultă";
 "Épinglés" = "Fixate";
 "à %@" = "la %@";
-"Ta séance" = "Antrenamentul tău";
-"Claquettes à 10 s" = "Bătăi la 10 s";
