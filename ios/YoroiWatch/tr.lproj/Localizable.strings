@@ -38,6 +38,7 @@
 "Chrono" = "Kronometre";
 "Chrono combat" = "Dövüş kronometresi";
 "Chrono terminé" = "Kronometre bitti";
+"Claquettes à 10 s" = "10 sn'de tahta sesi";
 "Combat" = "Maç";
 "Combat dans" = "Maça kalan";
 "Combat passé" = "Maç geçti";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Tartıl";
 "Poids" = "Kilo";
+"Poids du corps" = "Vücut ağırlığı";
 "Prochain combat" = "Sıradaki maç";
 "Préparation" = "Hazırlık";
 "Rang %@ sur %@" = "Rütbe %@ / %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Son kullanılanlar";
 "Réglages" = "Ayarlar";
+"Régler la charge avec la couronne" = "Yükü kronla ayarla";
+"Régler les répétitions avec la couronne" = "Tekrarları kronla ayarla";
 "Répéter" = "Tekrarla";
 "Scènes illustrées" = "Resimli sahneler";
 "Semaine" = "Hafta";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Antrenman bitti";
 "Série %@ sur %@" = "Set %@ / %@";
 "Série faite" = "Set tamam";
+"Série validée" = "Set onaylandı";
 "Série {0} sur {1}" = "Set {0} / {1}";
 "Ta semaine" = "Haftan";
+"Ta séance" = "Antrenmanın";
 "Temps écoulé" = "Süre doldu";
 "Terminer" = "Bitir";
 "Terminé" = "Bitti";
@@ -212,5 +218,3 @@
 "Écouter" = "Dinle";
 "Épinglés" = "Sabitlenenler";
 "à %@" = "saat %@";
-"Ta séance" = "Antrenmanın";
-"Claquettes à 10 s" = "10 sn'de tahta sesi";
