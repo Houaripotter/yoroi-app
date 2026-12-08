@@ -38,6 +38,7 @@
 "Chrono" = "Секундомір";
 "Chrono combat" = "Таймер бою";
 "Chrono terminé" = "Секундомір завершено";
+"Claquettes à 10 s" = "Плескіт за 10 с";
 "Combat" = "Бій";
 "Combat dans" = "Бій через";
 "Combat passé" = "Бій минув";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Зважитися";
 "Poids" = "Вага";
+"Poids du corps" = "Власна вага";
 "Prochain combat" = "Наступний бій";
 "Préparation" = "Підготовка";
 "Rang %@ sur %@" = "Звання %@ з %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Нещодавні";
 "Réglages" = "Налаштування";
+"Régler la charge avec la couronne" = "Налаштувати навантаження колесом Digital Crown";
+"Régler les répétitions avec la couronne" = "Налаштувати повторення колесом Digital Crown";
 "Répéter" = "Повторити";
 "Scènes illustrées" = "Ілюстровані сцени";
 "Semaine" = "Тиждень";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Тренування завершено";
 "Série %@ sur %@" = "Підхід %@ з %@";
 "Série faite" = "Підхід виконано";
+"Série validée" = "Підхід підтверджено";
 "Série {0} sur {1}" = "Підхід {0} з {1}";
 "Ta semaine" = "Твій тиждень";
+"Ta séance" = "Твоє тренування";
 "Temps écoulé" = "Час вийшов";
 "Terminer" = "Завершити";
 "Terminé" = "Готово";
@@ -212,5 +218,3 @@
 "Écouter" = "Прослухати";
 "Épinglés" = "Закріплені";
 "à %@" = "о %@";
-"Ta séance" = "Твоє тренування";
-"Claquettes à 10 s" = "Плескіт за 10 с";
