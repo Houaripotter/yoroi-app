@@ -26947,5 +26947,20 @@
 "TON PLAN": "خطتك",
 "Avec YOROI": "مع YOROI",
 "Sans YOROI": "بدون YOROI",
-"Ton chemin, estimé d’après tes réponses.": "طريقك، مقدَّر بناءً على إجاباتك."
+"Ton chemin, estimé d’après tes réponses.": "طريقك، مقدَّر بناءً على إجاباتك.",
+"Tes parcours": "مساراتك",
+"Course, marche, vélo": "جري، مشي، دراجة",
+"Cacher le début et la fin de mes parcours": "إخفاء بداية ونهاية مساراتي",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "على خريطة مسارك تُزال الأمتار الأولى والأخيرة من المسار، كي لا يرى أحد أين تسكن.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "لا خريطة خلفية ولا اسم مكان أبدًا. تُنشر صورة الخريطة فقط، وليس نقاط GPS الخاصة بك.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "أنشئ حساب الأصدقاء لنشر خريطتك في YOROI",
+"Mettre en story YOROI": "أضِف إلى قصة YOROI",
+"Ton tracé, sans carte ni lieu": "مسارك، دون خريطة أو مكان",
+"{0} et {1} autre aujourd’hui": "{0} و{1} آخر اليوم",
+"{0} et {1} autres aujourd’hui": "{0} و{1} آخرين اليوم",
+"Allure moyenne": "متوسط الوتيرة",
+"{0} et {1} autres aujourd’hui§few": "{0} و{1} آخرين اليوم",
+"{0} et {1} autres aujourd’hui§many": "{0} و{1} آخرًا اليوم",
+"{0} et {1} autres aujourd’hui§two": "{0} و{1} آخران اليوم",
+"{0} et {1} autres aujourd’hui§zero": "{0} و{1} آخر اليوم"
 }
