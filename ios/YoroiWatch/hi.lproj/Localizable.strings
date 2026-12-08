@@ -38,6 +38,7 @@
 "Chrono" = "स्टॉपवॉच";
 "Chrono combat" = "फ़ाइट स्टॉपवॉच";
 "Chrono terminé" = "स्टॉपवॉच खत्म";
+"Claquettes à 10 s" = "10 सेकंड पर ताली";
 "Combat" = "मुकाबला";
 "Combat dans" = "मुकाबले में";
 "Combat passé" = "मुकाबला हो चुका";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "वज़न दर्ज करें";
 "Poids" = "वज़न";
+"Poids du corps" = "बॉडीवेट";
 "Prochain combat" = "अगला मुकाबला";
 "Préparation" = "तैयारी";
 "Rang %@ sur %@" = "रैंक %@ / %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "हाल के";
 "Réglages" = "सेटिंग्स";
+"Régler la charge avec la couronne" = "क्राउन से लोड सेट करो";
+"Régler les répétitions avec la couronne" = "क्राउन से रेप सेट करो";
 "Répéter" = "दोहराएं";
 "Scènes illustrées" = "चित्रित सीन";
 "Semaine" = "हफ़्ता";
@@ -149,8 +153,10 @@
 "Séance terminée" = "सेशन पूरा हुआ";
 "Série %@ sur %@" = "सेट %@ / %@";
 "Série faite" = "सेट पूरा";
+"Série validée" = "सेट पूरा";
 "Série {0} sur {1}" = "सेट {0} / {1}";
 "Ta semaine" = "आपका हफ़्ता";
+"Ta séance" = "तुम्हारा सेशन";
 "Temps écoulé" = "समय पूरा";
 "Terminer" = "खत्म करें";
 "Terminé" = "हो गया";
@@ -212,5 +218,3 @@
 "Écouter" = "सुनें";
 "Épinglés" = "पिन किए गए";
 "à %@" = "%@ बजे";
-"Ta séance" = "तुम्हारा सेशन";
-"Claquettes à 10 s" = "10 सेकंड पर ताली";
