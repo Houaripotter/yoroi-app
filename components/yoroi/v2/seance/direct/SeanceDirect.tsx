@@ -9,9 +9,11 @@
  * La logique est dans lib/v2/seance/direct.ts.
  */
 import React from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { AppState, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import { fontFamilies } from '@/components/yoroi/fonts';
-import Reanimated, { FadeIn, ZoomIn } from 'react-native-reanimated';
+import Reanimated, { Easing, FadeIn, ZoomIn, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Icon } from '@/components/yoroi/v2/seance/Icon';
@@ -197,8 +199,68 @@ function Reglage({ libelle, valeur, onMoins, onPlus, nomA11y }: { libelle: strin
   );
 }
 
-export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher, enDuree, choisie: choisieProp, onChoisir }: {
+/**
+ * 8 décembre 2026 (Houari : « il faut qu'on voie que c'est CE bouton là qu'il doit valider ») : la coche de la série
+ * en cours, la seule à valider maintenant. Couleur d'accent de l'app (le vert reste aux séries faites), coche blanche,
+ * un peu plus grande, ombre douce, et une pulsation discrète (environ 4 %, un cycle toutes les 1,6 s). La pulsation
+ * s'arrête avec « Réduire les animations », quand l'écran n'est plus affiché et quand l'app passe en arrière plan.
+ */
+function CocheAValider({ numero, onPress }: { numero: number; onPress: () => void }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const mouvementReduit = useMouvementReduit();
+  const [ecranVu, setEcranVu] = React.useState(true);
+  const [appActive, setAppActive] = React.useState(AppState.currentState === 'active');
+  // l'écran affiché ou non : seulement pour démarrer et arrêter l'animation
+  useFocusEffect(
+    React.useCallback(() => {
+      setEcranVu(true);
+      return () => setEcranVu(false);
+    }, []),
+  );
+  React.useEffect(() => {
+    const sub = AppState.addEventListener('change', (st) => setAppActive(st === 'active'));
+    return () => sub.remove();
+  }, []);
+  const echelle = useSharedValue(1);
+  const pulse = mouvementReduit === false && ecranVu && appActive;
+  React.useEffect(() => {
+    if (!pulse) {
+      cancelAnimation(echelle);
+      echelle.value = 1;
+      return;
+    }
+    const doux = Easing.inOut(Easing.sin);
+    echelle.value = withRepeat(withSequence(withTiming(1.04, { duration: 800, easing: doux }), withTiming(1, { duration: 800, easing: doux })), -1, false);
+    return () => {
+      cancelAnimation(echelle);
+      echelle.value = 1;
+    };
+  }, [pulse, echelle]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: echelle.value }] }));
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: false }}
+      accessibilityLabel={traduire('Valider la série {0}', numero)}
+      hitSlop={4}
+      style={({ pressed }) => ({ width: 44, height: 44, marginHorizontal: -2, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.85 : 1, transform: [{ scale: pressed ? 0.94 : 1 }] })}
+    >
+      <Reanimated.View style={[{ width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent, shadowColor: c.accent, shadowOpacity: 0.32, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 }, style]}>
+        <Icon name="check" size={22} color="#FFFFFF" strokeWidth={3.4} />
+      </Reanimated.View>
+    </Pressable>
+  );
+}
+
+export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher, enDuree, choisie: choisieProp, onChoisir, aValider = true }: {
   nom: string;
+  /**
+   * 8 décembre 2026 : la coche de la série en cours ressort (CocheAValider). En liste, seulement dans la carte
+   * « EN COURS » : les autres exercices gardent leurs coches grises. Vrai par défaut.
+   */
+  aValider?: boolean;
   /**
    * 7 décembre 2026 (Hevy) : la série se note en secondes (gainage, chaise...). La colonne des répétitions devient
    * celle des secondes, et la série en cours a son chronomètre (ChronoSerie). `cible` : l'objectif du programme.
@@ -325,6 +387,18 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
                 onFinSaisie={() => setSaisie(null)}
                 onValeur={(v) => regler(s.id, 'reps', Math.max(0, Math.min(maxReps, Math.round(v))))}
               />
+              {enCours && !s.done && aValider ? (
+                <CocheAValider
+                  numero={k + 1}
+                  onPress={() => {
+                    selectionAsync().catch(() => {});
+                    // cocher rend la rangée − / + à la série en cours
+                    setSaisie(null);
+                    if (choisie) choisir(null);
+                    onCocher(i);
+                  }}
+                />
+              ) : (
               <Pressable
                 onPress={() => {
                   selectionAsync().catch(() => {});
@@ -348,6 +422,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
                   <Icon name="check" size={18} color={c.textMuted} strokeWidth={3} />
                 )}
               </Pressable>
+              )}
             </View>
             {avecReglage ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 8, paddingBottom: 2, paddingHorizontal: 2 }}>

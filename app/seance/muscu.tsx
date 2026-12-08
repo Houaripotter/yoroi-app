@@ -29,6 +29,7 @@ import { Hanko } from '@/components/yoroi/v2/seance/Hanko';
 import { Icon } from '@/components/yoroi/v2/seance/Icon';
 import { RestBar } from '@/components/yoroi/v2/seance/RestBar';
 import { cibleDefilement } from '@/lib/v2/seances/defilementExo';
+import { cibleRetourExo, exerciceEnCoursListe, reposVientDeFinir } from '@/lib/v2/seances/retourExoEnCours';
 import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
 import { SessionDetailsForm, SportRibbon, dayLabel } from '@/components/yoroi/v2/seance/Details';
 import { ChoiceRow, Sheet } from '@/components/yoroi/v2/seance/Sheet';
@@ -683,6 +684,30 @@ export default function SeanceMuscu() {
       if (cible !== null) scrollRef.current?.scrollTo({ y: cible, animated: mouvementReduit !== true });
     }, 420);
   };
+  /**
+   * 8 décembre 2026 (Houari : « je réduis le repos, je descends la page, je mets Passer, et ça reste en bas ») : en
+   * liste, dès que le repos se termine (Passer, fin du temps, repos annulé), la carte de l'exercice en cours revient
+   * en haut de l'écran, sous l'en-tête (lib/v2/seances/retourExoEnCours.ts). Rien si elle est déjà bien visible.
+   * Le grand repos est une fenêtre par dessus la page et la marge du bas ne change pas en liste : la page ne saute
+   * pas, on attend juste que la fenêtre soit partie. Défilement doux du système, immédiat avec « Réduire les animations ».
+   */
+  const contenuH = useRef(0);
+  const reposActif = !!draft?.restEndsAt;
+  const reposAvant = useRef(reposActif);
+  useEffect(() => {
+    const avant = reposAvant.current;
+    reposAvant.current = reposActif;
+    if (!reposVientDeFinir(avant, reposActif) || !draft || draft.form || !vueListe) return;
+    const exId = exerciceEnCoursListe(draft.exercises, draft.currentId);
+    if (!exId) return;
+    if (minuteurDefile.current) clearTimeout(minuteurDefile.current);
+    minuteurDefile.current = setTimeout(() => {
+      const carte = cartesListe.current[exId];
+      if (!carte) return;
+      const cible = cibleRetourExo({ scrollY: scrollY.current, vueH: vueH.current, basMasque: basMasque.current, carteY: listeY.current + carte.y, carteH: carte.h, contenuH: contenuH.current });
+      if (cible !== null) scrollRef.current?.scrollTo({ y: cible, animated: mouvementReduit !== true });
+    }, 80);
+  }, [reposActif]); // eslint-disable-line react-hooks/exhaustive-deps
   // 31 octobre 2026 : la derniere serie ajoutee, pour la pastille « Serie 5 ajoutee » et l'animation d'entree
   const [serieAjoutee, setSerieAjoutee] = useState<string | null>(null);
   const [validePop, setValidePop] = useState<string | null>(null);
@@ -2013,7 +2038,7 @@ export default function SeanceMuscu() {
         </View>
       ) : null}
 
-      <ScrollView ref={scrollRef} onScroll={(e) => { scrollY.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={32} onLayout={(e) => { vueH.current = e.nativeEvent.layout.height; }} contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: bottomSpace, gap: 12 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="interactive" showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} onScroll={(e) => { scrollY.current = e.nativeEvent.contentOffset.y; }} onContentSizeChange={(_w, h) => { contenuH.current = h; }} scrollEventThrottle={32} onLayout={(e) => { vueH.current = e.nativeEvent.layout.height; }} contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: bottomSpace, gap: 12 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="interactive" showsVerticalScrollIndicator={false}>
         {!draft.form && !vueListe && current ? (
           <Pressable onPress={() => setVueListe(true)} accessibilityRole="button" accessibilityLabel={traduire('Tous les exercices')} hitSlop={6} style={({ pressed }) => ({ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: pressed ? c.border : c.accentTint })}>
             <Icon name="back" size={14} color={c.accentText} strokeWidth={2.6} />
@@ -2049,8 +2074,8 @@ export default function SeanceMuscu() {
             {draft.exercises.map((e, _k, tous) => {
               // 7 décembre 2026 (Houari : « l'exercice en cours, agrandis le pour qu'on voie où on en est ») : l'exercice en
               // cours (celui ouvert s'il n'est pas fini, sinon le premier pas fini) a une carte plus grande et encadrée
-              const finiDe = (x: LiveExercise) => !x.cardio && x.sets.some((y) => y.type !== 'warmup') && x.sets.every((y) => y.type === 'warmup' || y.done);
-              const idEnCours = current && !finiDe(current) ? current.id : tous.find((x) => !finiDe(x))?.id;
+              // (la même règle vise la carte au retour du repos : lib/v2/seances/retourExoEnCours.ts)
+              const idEnCours = exerciceEnCoursListe(tous, current?.id ?? null);
               const enCoursE = e.id === idEnCours;
               const travailE = e.sets.filter((x) => x.type !== 'warmup');
               const faitesE = travailE.filter((x) => x.done).length;
@@ -2118,6 +2143,7 @@ export default function SeanceMuscu() {
                       enDuree={!e.cardio && serieEnDuree(sansPrise(e.name).base, e.cible) ? { cible: e.cible } : null}
                       sets={e.sets}
                       activeIndex={actifE}
+                      aValider={enCoursE}
                       unite={unite}
                       pas={pasDeCharge(unite)}
                       onModifier={(id, patch) => modifierSerie(e.id, id, patch)}
