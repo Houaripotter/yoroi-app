@@ -25383,5 +25383,16 @@
 "TON PLAN": "PLANIN",
 "Avec YOROI": "YOROI ile",
 "Sans YOROI": "YOROI olmadan",
-"Ton chemin, estimé d’après tes réponses.": "Yolun, cevaplarına göre tahmin edildi."
+"Ton chemin, estimé d’après tes réponses.": "Yolun, cevaplarına göre tahmin edildi.",
+"Tes parcours": "Rotaların",
+"Course, marche, vélo": "Koşu, yürüyüş, bisiklet",
+"Cacher le début et la fin de mes parcours": "Rotalarımın başını ve sonunu gizle",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Rota haritanda izin ilk ve son metreleri kaldırılır, böylece kimse nerede oturduğunu göremez.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Asla altlık harita ya da yer adı olmaz. Yalnızca harita görseli yayınlanır, GPS noktaların asla.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Haritanı YOROI'da yayınlamak için Arkadaşlar hesabını oluştur",
+"Mettre en story YOROI": "YOROI hikayesine ekle",
+"Ton tracé, sans carte ni lieu": "Rotan, haritasız ve yersiz",
+"{0} et {1} autre aujourd’hui": "{0} ve {1} kişi daha bugün",
+"{0} et {1} autres aujourd’hui": "{0} ve {1} kişi daha bugün",
+"Allure moyenne": "Ortalama tempo"
 }
