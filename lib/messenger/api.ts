@@ -207,10 +207,25 @@ export async function majStatut(s: StatutId): Promise<void> {
 export async function profils(ids: string[]): Promise<Profil[]> {
   if (ids.length === 0) return [];
   const { data } = await sb().from('profiles').select(COLONNES_PROFIL).in('id', ids);
+  // 8 décembre 2026 (sécurité) : dans un groupe, un membre qui n'est pas mon contact ne me montre
+  // que son pseudo et son image (fonction profils_resumes du serveur). Ni statut, ni dernière visite,
+  // ni message perso, ni musique.
+  const complets = ((data as unknown as Profil[]) ?? []).slice();
+  const vus = new Set(complets.map((p) => p.id));
+  const manquants = ids.filter((x) => !vus.has(x));
+  if (manquants.length) {
+    const { data: resumes } = await sb().rpc('profils_resumes', { ids: manquants });
+    for (const r of (resumes as { id: string; pseudo: string; image_perso: string; qui_peut_ajouter: Profil['qui_peut_ajouter'] }[] | null) ?? []) {
+      complets.push({
+        id: r.id, pseudo: r.pseudo, image_perso: r.image_perso, qui_peut_ajouter: r.qui_peut_ajouter,
+        message_perso: '', ecoute: '', statut: 'hors_ligne', qui_peut_wizzer: 'personne', vu_le: '', scene: null,
+      });
+    }
+  }
   // 16 novembre 2026 : le nom et le message du robot s'affichent dans la langue de chacun
   // et ceux de l'équipe YOROI aussi
   const equipe = await compteEquipe();
-  const l = ((data as unknown as Profil[]) ?? []).map((p) => (p.id === ID_ROBOT
+  const l = complets.map((p) => (p.id === ID_ROBOT
     ? { ...p, pseudo: tOutsideReact('Le BG des robots'), message_perso: tOutsideReact('Le plus beau des robots. Écris-moi, je réponds à tout !') }
     : equipe && p.id === equipe
       ? { ...p, pseudo: tOutsideReact('Équipe YOROI'), message_perso: tOutsideReact('Une question, une idée, un bug ? Écris-nous, on te répond.') }

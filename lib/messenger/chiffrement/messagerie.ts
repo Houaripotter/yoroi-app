@@ -230,16 +230,42 @@ function versMessage(m: MessageLocal, duree: string | undefined): Message {
   };
 }
 
-/** Applique les messages de contrôle reçus (suppression pour tout le monde) */
-async function appliquerControles(depot: Depot, recus: MessageLocal[]): Promise<MessageLocal[]> {
+/**
+ * 8 décembre 2026 (sécurité) : est-ce que cette personne est admin de la conversation ?
+ * Le rôle se lit sur le serveur, dans la table membres (un membre ne peut pas changer son rôle),
+ * jamais dans le message reçu. En cas de doute (hors ligne, erreur), la réponse est non.
+ */
+async function estAdmin(conv: string, qui: string): Promise<boolean> {
+  if (!conv || !qui) return false;
+  try {
+    const { data, error } = await sb().from('membres').select('role').eq('conversation_id', conv).eq('membre', qui).maybeSingle();
+    if (error || !data) return false;
+    return (data as { role?: string }).role === 'admin';
+  } catch { return false; }
+}
+
+/** Le pseudo d'un membre : profil complet si je peux le voir, sinon pseudo seul (membre d'un groupe) */
+async function pseudoDe(qui: string): Promise<string> {
+  const { data } = await sb().from('profiles').select('pseudo').eq('id', qui).maybeSingle();
+  const pseudo = (data as { pseudo?: string } | null)?.pseudo;
+  if (pseudo) return pseudo;
+  const { data: r } = await sb().rpc('profils_resumes', { ids: [qui] });
+  return ((r as { pseudo?: string }[] | null) ?? [])[0]?.pseudo ?? '?';
+}
+
+/** Applique les messages de contrôle reçus (suppression pour tout le monde). Exportée pour les tests. */
+export async function appliquerControles(depot: Depot, recus: MessageLocal[]): Promise<MessageLocal[]> {
   const visibles: MessageLocal[] = [];
   for (const m of recus) {
     const c = m.contenu as { type?: string; action?: string; cible?: string; corps?: unknown };
     if (c.type !== 'controle') { visibles.push(m); continue; }
     if (c.action === 'supprimer' && c.cible) {
       const cible = await depot.message(c.cible);
-      // Seul l'auteur d'un message peut le supprimer chez les autres
-      if (cible && cible.auteur === m.auteur) await depot.supprimer(c.cible);
+      // L'auteur d'un message peut le supprimer chez les autres.
+      // 8 décembre 2026 : un admin de la conversation aussi (rôle vérifié sur le serveur, pas dans le message).
+      // Dans les deux cas, l'ordre doit venir de la même conversation que le message visé.
+      if (cible && cible.conversation === m.conversation
+        && (cible.auteur === m.auteur || await estAdmin(m.conversation, m.auteur))) await depot.supprimer(c.cible);
     }
     // 18 novembre 2026 : correction d'un message texte, par son auteur seulement, dans les 15 minutes
     if (c.action === 'modifier' && c.cible && typeof c.corps === 'string' && c.corps.trim() && c.corps.length <= 2000) {
@@ -309,8 +335,7 @@ export async function envoyer(conv: string, type: TypeMessage, corps: string, do
     const r = await o.service.envoyer(conv, { type, corps, donnees, repond_a: repondA ?? null }, aNotifier);
     // Écrit par ce téléphone, pas par le serveur : un membre ajouté en douce se voit
     for (const qui of r.nouveaux) {
-      const { data } = await sb().from('profiles').select('pseudo').eq('id', qui).maybeSingle();
-      const pseudo = (data as { pseudo?: string } | null)?.pseudo ?? '?';
+      const pseudo = await pseudoDe(qui);
       await o.depot.enregistrerEnvoi(conv, (await o.depot.chaineEnvoi(conv))!, {
         id: `local-${r.message.id}-${qui}`, conversation: conv, auteur: '', appareil: '', versionCle: 0, compteur: 0,
         creeLe: new Date(Date.parse(r.message.creeLe) - 1).toISOString(),
@@ -321,14 +346,16 @@ export async function envoyer(conv: string, type: TypeMessage, corps: string, do
   });
 }
 
-/** Supprimer un message : chez moi tout de suite, chez les autres si c'est le mien */
+/** Supprimer un message : chez moi tout de suite, chez les autres si c'est le mien ou si je suis admin (8 décembre 2026) */
 export async function supprimer(id: string): Promise<void> {
   await enFile(async () => {
     const o = await pret();
     if (!o) return;
     const m = await o.depot.message(id);
     if (!m) return;
-    if (m.auteur === o.compte) {
+    // Un message local (« Tes messages sont maintenant aussi chiffrés... ») n'a pas d'auteur : seulement chez moi
+    const pourTous = m.auteur === o.compte || (!!m.auteur && !id.startsWith('local-') && await estAdmin(m.conversation, o.compte));
+    if (pourTous) {
       await o.service.envoyer(m.conversation, { type: 'controle', action: 'supprimer', cible: id }, false).catch(() => undefined);
       await sb().from('messages_fermes').delete().eq('id', id);
     }
