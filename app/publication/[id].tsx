@@ -132,6 +132,13 @@ export default function PublicationScreen() {
                   else setSignalement({ cible: { type: 'comment', id: cm.id }, auteurId: cm.author, pseudo: cm.pseudo });
                 }}
                 accessibilityHint={cm.can_delete ? traduire('Appui long pour supprimer') : traduire('Appui long pour signaler')}
+                // 8 décembre 2026 (accessibilité) : supprimer ou signaler aussi depuis le menu du lecteur d'écran
+                accessibilityActions={envoi ? undefined : [{ name: 'longpress', label: cm.can_delete ? traduire('Supprimer') : traduire('Signaler') }]}
+                onAccessibilityAction={(ev) => {
+                  if (ev.nativeEvent.actionName !== 'longpress') return;
+                  if (cm.can_delete) supprimer(cm);
+                  else setSignalement({ cible: { type: 'comment', id: cm.id }, auteurId: cm.author, pseudo: cm.pseudo });
+                }}
                 accessibilityLabel={`${cm.pseudo}, ${cm.body}`}
                 style={{ flexDirection: 'row', gap: 10, padding: 12, borderRadius: 18, opacity: envoi ? 0.55 : 1, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.04)' : c.background }}
               >

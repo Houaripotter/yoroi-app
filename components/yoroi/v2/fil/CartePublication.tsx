@@ -226,7 +226,7 @@ export const CartePublication = memo(function CartePublication({
   return (
     <View style={[carte, { padding: 14, gap: 12 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <Pressable onPress={onProfil ? () => onProfil(p) : undefined} disabled={!onProfil} accessibilityRole={onProfil ? 'button' : undefined} accessibilityLabel={onProfil ? traduire('Profil de {0}', p.pseudo) : undefined} style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Pressable onPress={onProfil ? () => onProfil(p) : undefined} disabled={!onProfil} accessibilityRole={onProfil ? 'button' : undefined} accessibilityLabel={onProfil ? traduire('Profil de {0}, {1}', p.pseudo, ilYA(p.created_at)) : undefined} style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Avatar cle={p.avatar_key} taille={44} />
           <View style={{ flex: 1, minWidth: 0 }}>
             <Ink size={15.5} weight="black" numberOfLines={1}>
@@ -238,7 +238,7 @@ export const CartePublication = memo(function CartePublication({
           </View>
         </Pressable>
         {onSuivre && !p.is_mine && !p.is_friend && !p.followed_by_me ? (
-          <Pressable onPress={() => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); onSuivre(p); }} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Suivre {0}', p.pseudo)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 36, paddingHorizontal: 8, opacity: pressed ? 0.6 : 1 })}>
+          <Pressable onPress={() => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); onSuivre(p); }} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Suivre {0}', p.pseudo)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 44, paddingHorizontal: 8, opacity: pressed ? 0.6 : 1 })}>
             <Plus size={16} color={c.accentText} strokeWidth={2.6} />
             <Ink size={14.5} weight="extraBold" color={c.accentText}>{traduire('Suivre')}</Ink>
           </Pressable>
@@ -306,7 +306,7 @@ export const CartePublication = memo(function CartePublication({
             hitSlop={6}
             accessibilityRole="button"
             accessibilityLabel={traduirePluriel(p.comments, p.comments > 1, '{0} commentaire', '{0} commentaires', p.comments)}
-            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, opacity: pressed ? 0.6 : 1 })}
+            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, minWidth: 44, opacity: pressed ? 0.6 : 1 })}
           >
             <MessageCircle size={24} color={c.ink} strokeWidth={2.2} />
             {p.comments > 0 ? <Ink size={15} weight="extraBold">{String(p.comments)}</Ink> : null}
@@ -315,7 +315,7 @@ export const CartePublication = memo(function CartePublication({
       </View>
       {bulle && reac ? <BulleReactions actuelle={reac.moi ?? (aime ? 'jaime' : null)} onChoisir={(t) => void choisirReaction(t)} onFermer={() => setBulle(false)} /> : null}
       {onOuvrir && p.comments > 0 ? (
-        <Pressable onPress={() => onOuvrir(p)} accessibilityRole="button" style={{ paddingHorizontal: 2, marginTop: -6, minHeight: 32, justifyContent: 'center' }}>
+        <Pressable onPress={() => onOuvrir(p)} accessibilityRole="button" style={{ paddingHorizontal: 2, marginTop: -8, minHeight: 44, justifyContent: 'center' }}>
           <Ink size={14} weight="bold" color={c.textMuted}>
             {p.comments > 1 ? traduire('Voir les {0} commentaires', p.comments) : traduire('Voir le commentaire')}
           </Ink>

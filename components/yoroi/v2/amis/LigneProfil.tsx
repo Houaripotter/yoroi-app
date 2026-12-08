@@ -1,6 +1,7 @@
 /**
  * 7 décembre 2026 : une personne dans une liste (recherche, suggestions, demandes, notifications) :
  * son avatar, son pseudo, une petite phrase, et à droite ses boutons.
+ * 8 décembre 2026 (passe premium, accessibilité) : boutons de 44 px de haut, état « occupé » dit au lecteur d'écran.
  */
 import React from 'react';
 import { ActivityIndicator, Pressable, View } from 'react-native';
@@ -21,8 +22,9 @@ export function PetitBouton({ label, icone, onPress, genre = 'plein', occupe, ac
       disabled={!onPress || occupe}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ disabled: !onPress || !!occupe, busy: !!occupe }}
       hitSlop={4}
-      style={({ pressed }) => ({ minHeight: 38, minWidth: 44, paddingHorizontal: 14, borderRadius: 19, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, backgroundColor: fond, borderWidth: genre === 'neutre' ? 1 : 0, borderColor: c.divider, opacity: pressed ? 0.8 : 1 })}
+      style={({ pressed }) => ({ minHeight: 44, minWidth: 44, paddingHorizontal: 14, borderRadius: 22, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, backgroundColor: fond, borderWidth: genre === 'neutre' ? 1 : 0, borderColor: c.divider, opacity: pressed ? 0.8 : 1 })}
     >
       {occupe ? <ActivityIndicator size="small" color={encre} /> : Icone ? <Icone size={16} color={encre} strokeWidth={2.6} /> : null}
       {label ? <Ink size={13.5} weight="black" color={encre} numberOfLines={1}>{label}</Ink> : null}

@@ -8,6 +8,7 @@ import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { KeyboardAvoidingView, PixelRatio, Platform, Pressable, ScrollView, Switch, View, useWindowDimensions } from 'react-native';
+import { Globe, Lock } from 'lucide-react-native';
 import { captureRef } from 'react-native-view-shot';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Image } from 'expo-image';
@@ -313,13 +314,20 @@ export default function PublierScreen() {
               </Carte>
             ) : null}
 
-            <Ink size={13} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 19 }}>
-              {social.moi.private_account === false
-                ? traduire('Ton compte est public : tous les membres YOROI pourront voir cette publication.')
-                : traduire('Visible par tes amis et les abonnés que tu as acceptés.')}
-            </Ink>
             <Message texte={erreur} erreur />
             <BoutonPrincipal label={traduire('Publier')} confirmer={traduire('C’est publié')} onPress={envoyer} loading={occupe} disabled={occupe || vide} />
+            {/* 8 décembre 2026 (passe premium, confiance) : qui verra la publication, juste sous le bouton, discret et vrai */}
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: -2 }} accessible accessibilityRole="text">
+              {social.moi.private_account === false ? <Globe size={14} color={c.textSecondary} strokeWidth={2.4} /> : <Lock size={14} color={c.textSecondary} strokeWidth={2.4} />}
+              <Ink size={13} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 19, flexShrink: 1 }}>
+                {social.moi.private_account === false
+                  ? traduire('Compte public : visible par tous les membres YOROI.')
+                  : traduire('Visible par tes amis et les abonnés que tu as acceptés seulement.')}
+              </Ink>
+            </View>
+            <Ink size={12} weight="medium" color={c.textMuted} style={{ textAlign: 'center', lineHeight: 17 }}>
+              {traduire('Jamais ton poids ni tes données santé.')}
+            </Ink>
           </>
         ) : null}
       </ScrollView>

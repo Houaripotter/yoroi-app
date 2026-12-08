@@ -167,7 +167,9 @@ function Segments({ onglet, onChange, pointMessages, pointAmis }: { onglet: Ongl
             onPress={() => { tapLeger(); onChange(it.id); }}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
-            style={{ flex: 1, minHeight: 42, borderRadius: 999, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 5, paddingHorizontal: 2, backgroundColor: on ? bleu.fond : 'transparent' }}
+            // 8 décembre 2026 (accessibilité) : le point rouge est dit au lecteur d'écran
+            accessibilityLabel={it.id === 'messages' && pointMessages ? traduire('{0}, nouveaux messages', it.label) : it.id === 'amis' && pointAmis ? traduire('{0}, demandes d’ami à valider', it.label) : it.label}
+            style={{ flex: 1, minHeight: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 5, paddingHorizontal: 2, backgroundColor: on ? bleu.fond : 'transparent' }}
           >
             <Ink size={13.5} weight={on ? 'black' : 'extraBold'} color={on ? bleu.texte : c.textSecondary} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
               {it.label}
@@ -389,7 +391,7 @@ export default function AmisScreen() {
           droite={
             <>
               <PetitBouton label="" icone={X} genre="neutre" occupe={reponse === d.id} onPress={() => void repondre(d, false)} accessibilityLabel={traduire('Refuser la demande de {0}', d.pseudo)} />
-              <PetitBouton label={traduire('Accepter')} icone={Check} occupe={reponse === d.id} onPress={() => void repondre(d, true)} />
+              <PetitBouton label={traduire('Accepter')} icone={Check} occupe={reponse === d.id} onPress={() => void repondre(d, true)} accessibilityLabel={traduire('Accepter la demande de {0}', d.pseudo)} />
             </>
           }
         />
@@ -541,7 +543,7 @@ export default function AmisScreen() {
       {amis.length ? (
         <View style={{ borderRadius: 22, borderWidth: 1, borderColor: c.divider, backgroundColor: c.surface, overflow: 'hidden' }}>
           {amis.map((a, i) => (
-            <Pressable key={a.id} onPress={() => { tapLeger(); voirProfil(a); }} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderTopWidth: i ? 1 : 0, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
+            <Pressable key={a.id} onPress={() => { tapLeger(); voirProfil(a); }} accessibilityRole="button" accessibilityLabel={`${a.pseudo}, ${a.seances > 0 ? traduirePluriel(a.seances, a.seances > 1, '{0} séance cette semaine', '{0} séances cette semaine', a.seances) : traduire('Pas encore de séance cette semaine')}, ${traduire('rang {0}', a.rang)}`} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderTopWidth: i ? 1 : 0, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
               <Avatar cle={a.avatar} taille={44} />
               <View style={{ flex: 1 }}>
                 <Ink size={15} weight="black" numberOfLines={1}>{a.pseudo}</Ink>
