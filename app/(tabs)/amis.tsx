@@ -5,6 +5,11 @@
  * Fil : tes amis en ronds façon stories (anneau s'ils se sont entraînés cette semaine), puis les publications.
  * En haut le défi de la semaine (compte à rebours, podium ou duel, « Plus qu'1 séance », la piste de tout le monde),
  * puis le fil, le classement complet et le public. La première fois, une page simple avec un seul bouton.
+ * 8 décembre 2026 (Houari : « le fil, le classement, le profil, ce n'est pas pareil qu'INRO ») : reprise de
+ * l'organisation d'INRO. En haut à droite ta photo avec sa roue (Mon profil et réglages), la cloche, et le « + »
+ * sur le fil. Fil : les ronds se terminent par « Ajouter », les demandes d'ami en bandeau, toucher une photo
+ * l'ouvre en grand (Lui écrire), toucher le nombre de j'aime montre qui a aimé. Classement : bannière, palier de
+ * la semaine, la course, puis « Comment ça marche » replié.
  * Données chargées au montage, rechargées sur événement (règle du projet : pas de useFocusEffect pour charger).
  */
 import { CarteMessenger } from '@/components/messenger/CarteMessenger';
@@ -14,7 +19,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 // 6 décembre 2026 (règle 4 de la vidéo « app premium ») : une seule famille d'icônes, Lucide
-import { Bell, Check, ChevronRight, CircleCheck, Crown, Globe, ListOrdered, Plus, ScanQrCode, UserPlus, X, type LucideIcon } from 'lucide-react-native';
+import { Bell, Check, ChevronRight, CircleCheck, Crown, Globe, ImagePlus, ListOrdered, Plus, ScanQrCode, Settings, UserPlus, X, type LucideIcon } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { INK_TAB_BAR_SPACE } from '@/components/yoroi/v2/InkTabBar';
@@ -45,6 +50,11 @@ import { lireDemandes, repondreAmi } from '@/lib/v2/social/amis';
 import type { DemandeAmi } from '@/lib/v2/social/amis';
 import { useNotifsAmis } from '@/lib/v2/social/useNotifsAmis';
 import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
+import { ApercuProfil } from '@/components/yoroi/v2/amis/ApercuProfil';
+import type { ProfilVu } from '@/components/yoroi/v2/amis/ApercuProfil';
+import { FeuilleQuiAime } from '@/components/yoroi/v2/amis/FeuilleQuiAime';
+import { CartePalier, CommentCaMarche } from '@/components/yoroi/v2/amis/PalierSemaine';
+import { trierRonds } from '@/lib/v2/social/profilSocialCalcul';
 
 function BoutonRond({ icone, label, onPress, pastille = 0 }: { icone: LucideIcon; label: string; onPress: () => void; pastille?: number }) {
   const { theme } = useYoroiTheme();
@@ -203,16 +213,16 @@ function Ligne({ icone, titre, sous, onPress }: { icone: LucideIcon; titre: stri
  * Tes amis en ronds, comme des stories : toi d'abord (le « + » pour publier), puis chacun avec un anneau de couleur
  * s'il s'est entraîné cette semaine, et son nombre de séances.
  */
-function RondsAmis({ entrees, onToi, onAmi }: { entrees: EntreeClassement[]; onToi: () => void; onAmi: () => void }) {
+function RondsAmis({ entrees, onToi, onAmi, onAjouter }: { entrees: EntreeClassement[]; onToi: () => void; onAmi: (e: EntreeClassement) => void; onAjouter: () => void }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
-  const tries = [...entrees].sort((a, b) => (a.moi ? -1 : b.moi ? 1 : b.seances - a.seances));
+  const tries = trierRonds(entrees);
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 14, paddingHorizontal: 2, paddingVertical: 4 }} style={{ marginHorizontal: -2 }}>
       {tries.map((e) => {
         const actif = e.seances > 0;
         return (
-          <Pressable key={e.id} onPress={() => { tapLeger(); (e.moi ? onToi : onAmi)(); }} accessibilityRole="button" accessibilityLabel={e.moi ? traduire('Publier') : traduirePluriel(e.seances, e.seances > 1, '{0}, {1} séance cette semaine', '{0}, {1} séances cette semaine', e.pseudo, e.seances)} style={{ width: 72, alignItems: 'center', gap: 5 }}>
+          <Pressable key={e.id} onPress={() => { tapLeger(); if (e.moi) onToi(); else onAmi(e); }} accessibilityRole="button" accessibilityLabel={e.moi ? traduire('Publier') : traduirePluriel(e.seances, e.seances > 1, '{0}, {1} séance cette semaine', '{0}, {1} séances cette semaine', e.pseudo, e.seances)} style={{ width: 72, alignItems: 'center', gap: 5 }}>
             <View>
               {actif ? (
                 <LinearGradient colors={['#F7B733', '#F2643A', '#D9468E']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 3, borderRadius: 40 }}>
@@ -239,6 +249,13 @@ function RondsAmis({ entrees, onToi, onAmi }: { entrees: EntreeClassement[]; onT
           </Pressable>
         );
       })}
+      {/* 8 décembre 2026 (comme INRO) : ajouter un ami en un toucher, au bout des ronds */}
+      <Pressable onPress={() => { tapLeger(); onAjouter(); }} accessibilityRole="button" accessibilityLabel={traduire('Ajouter des amis')} style={{ width: 72, alignItems: 'center', gap: 5 }}>
+        <View style={{ width: 68, height: 68, borderRadius: 34, borderWidth: 2, borderStyle: 'dashed', borderColor: c.accent, backgroundColor: c.fillSubtle, alignItems: 'center', justifyContent: 'center' }}>
+          <UserPlus size={26} color={c.accentText} strokeWidth={2.4} />
+        </View>
+        <Ink size={12} weight="bold" numberOfLines={1} style={{ maxWidth: 72 }}>{traduire('Ajouter')}</Ink>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -259,10 +276,19 @@ export default function AmisScreen() {
   // 6 décembre 2026 : sans réseau, on le dit, au lieu d'afficher un fil vide
   const [horsLigne, setHorsLigne] = useState(false);
   const [signalement, setSignalement] = useState<SignalementOuvert>(null);
+  // 8 décembre 2026 (comme INRO) : la photo d'un ami en grand, et qui a aimé une publication
+  const [profilVu, setProfilVu] = useState<ProfilVu | null>(null);
+  const [quiAime, setQuiAime] = useState<{ id: string; total: number } | null>(null);
   const defilement = useDefilementBarre();
   const pret = etat.etape === 'pret' || etat.etape === 'sans_ami';
   const entrees = etat.etape === 'pret' ? etat.entrees : [];
   const amis = entrees.filter((e) => !e.moi);
+  const moiEntree = entrees.find((e) => e.moi) ?? null;
+  const voirProfil = (e: EntreeClassement) => setProfilVu({ id: e.id, pseudo: e.pseudo, avatar: e.avatar, moi: e.moi, seances: e.seances });
+  const voirAuteur = (p: Publication) => {
+    const e = entrees.find((x) => x.id === p.author);
+    setProfilVu({ id: p.author, pseudo: p.pseudo, avatar: p.avatar_key, moi: p.is_mine, seances: e ? e.seances : null });
+  };
   // 7 décembre 2026 : demandes d'amis à valider et notifications (j'aime, commentaires, abonnés)
   const { nonLues: notifsNonLues, demandesRecues: nbDemandes } = useNotifsAmis(pret);
   const [demandesAmis, setDemandesAmis] = useState<DemandeAmi[]>([]);
@@ -341,16 +367,29 @@ export default function AmisScreen() {
     </ListeProfils>
   ) : null;
 
+  // 8 décembre 2026 (comme INRO) : dans le fil, les demandes reçues en un bandeau qui ouvre Mes amis
+  const bandeauDemandes = demandesAmis.length ? (
+    <Pressable onPress={() => { tapLeger(); setOnglet('amis'); }} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 14, borderRadius: 16, backgroundColor: c.accent, opacity: pressed ? 0.88 : 1 })}>
+      <UserPlus size={20} color="#FFFFFF" strokeWidth={2.4} />
+      <Ink size={15} weight="extraBold" color="#FFFFFF" style={{ flex: 1 }} numberOfLines={1}>
+        {traduirePluriel(demandesAmis.length, demandesAmis.length > 1, 'Une demande d’ami à valider', '{0} demandes d’ami à valider', demandesAmis.length)}
+      </Ink>
+      <ChevronRight size={20} color="#FFFFFF" strokeWidth={2.4} />
+    </Pressable>
+  ) : null;
+
   // ---- FIL ----
   const partieFil = (
     <>
-      {blocDemandes}
-      {entrees.length ? <RondsAmis entrees={entrees} onToi={publier} onAmi={() => setOnglet('classement')} /> : null}
+      {entrees.length ? <RondsAmis entrees={entrees} onToi={publier} onAmi={voirProfil} onAjouter={ajouterAmi} /> : null}
+      {bandeauDemandes}
       {/* 7 décembre 2026 : la barre pour partager, puis d'où vient le fil, comme INRO */}
-      <Pressable onPress={() => { tapLeger(); publier(); }} accessibilityRole="button" accessibilityLabel={traduire('Partager un moment')} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, paddingRight: 14, borderRadius: 22, borderWidth: 1, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : c.surface })}>
-        <Avatar cle={entrees.find((e) => e.moi)?.avatar ?? 'kabuto'} taille={40} />
+      <Pressable onPress={() => { tapLeger(); publier(); }} accessibilityRole="button" accessibilityLabel={traduire('Partager un moment')} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingHorizontal: 12, borderRadius: 22, borderWidth: 1, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : c.surface })}>
+        <Avatar cle={moiEntree?.avatar ?? 'kabuto'} taille={40} />
         <Ink size={15} weight="bold" color={c.textSecondary} style={{ flex: 1 }} numberOfLines={1}>{traduire('Partage ta séance ou un moment')}</Ink>
-        <Plus size={22} color={c.accentText} strokeWidth={2.6} />
+        <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: c.fillSubtle, alignItems: 'center', justifyContent: 'center' }}>
+          <ImagePlus size={19} color={c.accentText} strokeWidth={2.4} />
+        </View>
       </Pressable>
       <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderBottomWidth: 1, borderColor: c.divider }}>
         {([['decouvrir', traduire('Découvrir')], ['abonnements', traduire('Abonnements')], ['amis', traduire('Amis')]] as const).map(([id, label]) => (
@@ -365,6 +404,8 @@ export default function AmisScreen() {
             key={p.id}
             p={p}
             onOuvrir={() => router.push({ pathname: '/publication/[id]', params: { id: p.id } })}
+            onProfil={() => voirAuteur(p)}
+            onQuiAime={() => setQuiAime({ id: p.id, total: p.likes })}
             onSignaler={(x) => setSignalement({ cible: { type: 'post', id: x.id }, auteurId: x.author, pseudo: x.pseudo })}
             onRetiree={(id, auteur) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur)))}
             onSuivre={() => {
@@ -378,7 +419,14 @@ export default function AmisScreen() {
       ) : pubs ? (
         <Carte>
           <TeteCarte sticker="partager" teinte="bleu" titre={traduire('Le fil est encore vide')} texte={traduire('Publie ta prochaine séance : tes amis la verront ici.')} />
-          <BoutonPrincipal label={traduire('Publier')} onPress={publier} />
+          {/* 8 décembre 2026 (comme INRO) : des idées de première publication, en pastilles */}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
+            {([[traduire('Ma séance'), '/publier?seance=1'], [traduire('Une photo'), '/publier']] as const).map(([label, href]) => (
+              <Pressable key={label} onPress={() => { tapLeger(); router.push(href as never); }} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 42, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1.5, borderColor: c.divider, justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.background })}>
+                <Ink size={14} weight="extraBold">{label}</Ink>
+              </Pressable>
+            ))}
+          </View>
         </Carte>
       ) : null}
       {pubs && pubs.length >= 20 ? (
@@ -401,9 +449,12 @@ export default function AmisScreen() {
         enBas={<CompteARebours />}
         onPress={() => router.push('/classements')}
       />
+      {/* 8 décembre 2026 (comme la ligue d'INRO) : ton palier de la période, avant la course */}
+      {moiEntree ? <CartePalier seances={moiEntree.seances} jour={periode === 'jour'} /> : null}
       {entrees.length >= 2 ? <CarteDefi entrees={entrees} onOuvrir={() => router.push('/classements')} /> : sansAmi}
       <Ligne icone={ListOrdered} titre={traduire('Classement complet')} sous={traduire('Séances, minutes, jours, poids')} onPress={() => router.push('/classements')} />
       <Ligne icone={Globe} titre={traduire('Classement public')} sous={traduire('Tout YOROI, si tu le veux')} onPress={() => router.push('/classements')} />
+      <CommentCaMarche />
     </>
   );
 
@@ -432,7 +483,7 @@ export default function AmisScreen() {
       {amis.length ? (
         <View style={{ borderRadius: 22, borderWidth: 1, borderColor: c.divider, backgroundColor: c.surface, overflow: 'hidden' }}>
           {amis.map((a, i) => (
-            <Pressable key={a.id} onPress={() => { tapLeger(); router.push('/classements'); }} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderTopWidth: i ? 1 : 0, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
+            <Pressable key={a.id} onPress={() => { tapLeger(); voirProfil(a); }} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderTopWidth: i ? 1 : 0, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
               <Avatar cle={a.avatar} taille={44} />
               <View style={{ flex: 1 }}>
                 <Ink size={15} weight="black" numberOfLines={1}>{a.pseudo}</Ink>
@@ -471,13 +522,20 @@ export default function AmisScreen() {
             <Ink size={30} weight="black" tight accessibilityRole="header">{traduire('Amis')}</Ink>
             <Ink size={14} weight="bold" color={c.textSecondary} numberOfLines={1}>{traduire('Tes amis, ta course, tes messages')}</Ink>
           </View>
-          {pret ? <BoutonRond icone={Bell} label={notifsNonLues ? traduirePluriel(notifsNonLues, notifsNonLues > 1, '{0} notification', '{0} notifications', notifsNonLues) : traduire('Notifications')} onPress={() => router.push('/notifications-amis' as never)} pastille={notifsNonLues} /> : null}
+          {/* 8 décembre 2026 (comme INRO) : le « + » sur le fil, la cloche, puis ta photo qui ouvre ton profil */}
           {pret && onglet === 'fil' ? (
-            <Pressable onPress={() => { tapLeger(); publier(); }} accessibilityRole="button" accessibilityLabel={traduire('Publier')} style={({ pressed }) => ({ width: 46, height: 46, borderRadius: 23, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.85 : 1 })}>
+            <Pressable onPress={() => { tapLeger(); publier(); }} accessibilityRole="button" accessibilityLabel={traduire('Publier')} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.85 : 1 })}>
               <Plus size={26} color="#FFFFFF" strokeWidth={2.6} />
             </Pressable>
-          ) : pret && onglet !== 'messages' ? (
-            <BoutonRond icone={UserPlus} label={traduire('Ajouter un ami')} onPress={ajouterAmi} />
+          ) : null}
+          {pret ? <BoutonRond icone={Bell} label={notifsNonLues ? traduirePluriel(notifsNonLues, notifsNonLues > 1, '{0} notification', '{0} notifications', notifsNonLues) : traduire('Notifications')} onPress={() => router.push('/notifications-amis' as never)} pastille={notifsNonLues} /> : null}
+          {pret ? (
+            <Pressable onPress={() => { tapLeger(); router.push('/profil-social' as never); }} accessibilityRole="button" accessibilityLabel={traduire('Mon profil et réglages')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
+              <Avatar cle={moiEntree?.avatar ?? 'kabuto'} taille={44} />
+              <View style={{ position: 'absolute', right: -1, bottom: -1, width: 20, height: 20, borderRadius: 10, backgroundColor: c.accent, borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
+                <Settings size={11} color="#FFFFFF" strokeWidth={2.6} />
+              </View>
+            </Pressable>
           ) : null}
         </View>
 
@@ -486,6 +544,8 @@ export default function AmisScreen() {
         {contenu}
       </ScrollView>
       <FeuilleSignaler ouvert={signalement} onClose={() => setSignalement(null)} onBloque={() => void chargerFil()} />
+      <ApercuProfil profil={profilVu} onFermer={() => setProfilVu(null)} />
+      <FeuilleQuiAime publication={quiAime?.id ?? null} total={quiAime?.total ?? 0} onFermer={() => setQuiAime(null)} onProfil={(a) => { const e = entrees.find((x) => x.id === a.id); setProfilVu({ id: a.id, pseudo: a.pseudo, avatar: a.avatar_key, moi: e?.moi, seances: e ? e.seances : null }); }} />
     </View>
   );
 }

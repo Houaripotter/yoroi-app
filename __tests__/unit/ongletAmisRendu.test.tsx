@@ -15,6 +15,7 @@ jest.mock('@/lib/v2/social/useNotifsAmis', () => ({ useNotifsAmis: () => ({ nonL
 jest.mock('@/lib/v2/nav/barreDefilement', () => ({ useDefilementBarre: () => undefined }));
 jest.mock('@/lib/v2/actualiser/useTirerPourActualiser', () => ({ useTirerPourActualiser: () => ({ refreshControl: undefined }) }));
 jest.mock('@/components/yoroi/v2/classements/FeuilleSignaler', () => ({ FeuilleSignaler: () => null }));
+jest.mock('@/components/yoroi/v2/amis/FeuilleQuiAime', () => ({ FeuilleQuiAime: () => null }));
 jest.mock('@/components/yoroi/v2/fil/CartePublication', () => ({ CartePublication: () => null }));
 jest.mock('@/components/yoroi/v2/social/CarteHorsLigne', () => ({ CarteHorsLigne: () => null }));
 jest.mock('@/components/yoroi/v2/InkTabBar', () => ({ INK_TAB_BAR_SPACE: 100 }));
@@ -29,4 +30,16 @@ test('classement', async () => {
   fireEvent.press(r.getByText('Mes amis'));
   await act(async () => { await new Promise((x) => setTimeout(x, 10)); });
   expect(r.toJSON()).toBeTruthy();
+});
+
+/** 8 décembre 2026 (reprise d'INRO) : ronds terminés par « Ajouter », palier et « Comment ça marche » au classement */
+test('organisation INRO', async () => {
+  const r = render(<AmisScreen />);
+  await act(async () => { await new Promise((x) => setTimeout(x, 10)); });
+  expect(r.getByLabelText('Ajouter des amis')).toBeTruthy();
+  expect(r.getByLabelText('Mon profil et réglages')).toBeTruthy();
+  fireEvent.press(r.getByText('Classement'));
+  await act(async () => { await new Promise((x) => setTimeout(x, 10)); });
+  expect(r.getByText('Palier Diamant, 7 séances')).toBeTruthy();
+  expect(r.getByText('Comment ça marche')).toBeTruthy();
 });
