@@ -67,6 +67,7 @@ import { estEvenementStories } from '@/lib/v2/social/stories';
 import { FeuilleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
 import type { CibleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
 import { SqueletteFil } from '@/components/yoroi/v2/fil/Squelettes';
+import { PartieGroupes } from '@/components/yoroi/v2/groupes/PartieGroupes';
 import { Apparition, StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
 
 function BoutonRond({ icone, label, onPress, pastille = 0 }: { icone: LucideIcon; label: string; onPress: () => void; pastille?: number }) {
@@ -144,7 +145,7 @@ function PremiereFois({ onCommencer }: { onCommencer: () => void }) {
   );
 }
 
-type Onglet = 'fil' | 'classement' | 'messages' | 'amis';
+type Onglet = 'fil' | 'classement' | 'messages' | 'groupes' | 'amis';
 
 /** Le grand sticker de l'en-tête, comme dans INRO */
 function GrandSticker({ nom, taille }: { nom: NomSticker; taille: number }) {
@@ -152,7 +153,7 @@ function GrandSticker({ nom, taille }: { nom: NomSticker; taille: number }) {
   return <Image source={illus.img(nom)} style={{ width: taille, height: taille }} resizeMode="contain" accessibilityIgnoresInvertColors />;
 }
 
-/** Les quatre parties de l'onglet, en pilule : Fil, Classement, Messages, Amis */
+/** Les parties de l'onglet, en pilule : Fil, Classement, Messages, Groupes (8 décembre 2026, plan des groupes, étape 3), Amis */
 function Segments({ onglet, onChange, pointMessages, pointAmis }: { onglet: Onglet; onChange: (o: Onglet) => void; pointMessages: boolean; pointAmis: boolean }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
@@ -161,6 +162,7 @@ function Segments({ onglet, onChange, pointMessages, pointAmis }: { onglet: Ongl
     { id: 'fil', label: traduire('Fil') },
     { id: 'classement', label: traduire('Classement') },
     { id: 'messages', label: traduire('Messages') },
+    { id: 'groupes', label: traduire('Groupes') },
     { id: 'amis', label: traduire('Mes amis') },
   ];
   return (
@@ -584,6 +586,10 @@ export default function AmisScreen() {
   // 8 décembre 2026 (Houari : « les deux apps pareilles ») : la liste des conversations, comme la partie Messages d'INRO
   const partieMessages = <ApercuMessages />;
 
+  // ---- GROUPES ----
+  // 8 décembre 2026 (plan des groupes, étape 3) : créer, rejoindre, tes groupes. Sans compte Chat, l'écran qui l'explique.
+  const partieGroupes = <PartieGroupes />;
+
   // ---- MES AMIS ----
   const partieAmis = (
     <>
@@ -627,7 +633,8 @@ export default function AmisScreen() {
       : decouverte ? decouverte
         : onglet === 'fil' ? partieFil
           : onglet === 'classement' ? partieClassement
-            : partieAmis;
+            : onglet === 'groupes' ? partieGroupes
+              : partieAmis;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
