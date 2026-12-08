@@ -12,6 +12,7 @@
  * {app} sont déjà dans YOROI » (le nom de l'app seulement s'il a ete reconnu). Rien ne change a l'achat ni aux prix.
  */
 
+import * as Notifications from 'expo-notifications';
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -157,6 +158,15 @@ export function Rappel({ essaiJours, onNext, onBack }: { essaiJours: number; onN
   const insets = useSafeAreaInsets();
   const entree = useEntree();
   const jour = jourDuRappel(essaiJours);
+  const demanderPuisSuivre = async () => {
+    try {
+      const etat = await Notifications.getPermissionsAsync();
+      if (!etat.granted && etat.canAskAgain) await Notifications.requestPermissionsAsync();
+    } catch {
+      // rien de bloquant : sans notifications, le paywall continue
+    }
+    onNext();
+  };
   const etapes: { quand: string; titre: string; sous: string; icone: keyof typeof Ionicons.glyphMap }[] = [
     { quand: traduire('Aujourd’hui'), titre: traduire('Accès complet'), sous: traduire('Rien à payer aujourd’hui.'), icone: 'lock-open-outline' },
     ...(jour ? [{ quand: traduire('Jour {0}', jour), titre: traduire('Rappel'), sous: traduire('On te prévient que ton essai se termine bientôt.'), icone: 'notifications-outline' as const }] : []),
@@ -187,7 +197,8 @@ export function Rappel({ essaiJours, onNext, onBack }: { essaiJours: number; onN
           ))}
         </View>
         <View style={{ flex: 1 }} />
-        <Bouton label={traduire('Continuer')} onPress={onNext} chevron />
+        {/* 8 decembre 2026 (Houari) : la demande des notifications ici, pour pouvoir envoyer le rappel de fin d'essai */}
+        <Bouton label={traduire('Continuer')} onPress={() => void demanderPuisSuivre()} chevron />
       </Animated.View>
     </View>
   );
