@@ -38,6 +38,7 @@
 "Chrono" = "Χρονόμετρο";
 "Chrono combat" = "Χρονόμετρο μάχης";
 "Chrono terminé" = "Το χρονόμετρο τελείωσε";
+"Claquettes à 10 s" = "Παλαμάκια στα 10 δ";
 "Combat" = "Αγώνας";
 "Combat dans" = "Αγώνας σε";
 "Combat passé" = "Ο αγώνας πέρασε";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Ζύγιση";
 "Poids" = "Βάρος";
+"Poids du corps" = "Βάρος σώματος";
 "Prochain combat" = "Επόμενος αγώνας";
 "Préparation" = "Προετοιμασία";
 "Rang %@ sur %@" = "Βαθμίδα %@ από %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Πρόσφατα";
 "Réglages" = "Ρυθμίσεις";
+"Régler la charge avec la couronne" = "Ρύθμιση φορτίου με το στεφάνι";
+"Régler les répétitions avec la couronne" = "Ρύθμιση επαναλήψεων με το στεφάνι";
 "Répéter" = "Επανάληψη";
 "Scènes illustrées" = "Εικονογραφημένες σκηνές";
 "Semaine" = "Εβδομάδα";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Η προπόνηση τελείωσε";
 "Série %@ sur %@" = "Σετ %@ από %@";
 "Série faite" = "Το σετ έγινε";
+"Série validée" = "Το σετ επικυρώθηκε";
 "Série {0} sur {1}" = "Σετ {0} από {1}";
 "Ta semaine" = "Η εβδομάδα σου";
+"Ta séance" = "Η προπόνησή σου";
 "Temps écoulé" = "Ο χρόνος τελείωσε";
 "Terminer" = "Ολοκλήρωση";
 "Terminé" = "Ολοκληρώθηκε";
@@ -212,5 +218,3 @@
 "Écouter" = "Ακρόαση";
 "Épinglés" = "Καρφιτσωμένα";
 "à %@" = "στις %@";
-"Ta séance" = "Η προπόνησή σου";
-"Claquettes à 10 s" = "Παλαμάκια στα 10 δ";
