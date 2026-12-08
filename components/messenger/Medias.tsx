@@ -6,7 +6,7 @@
  */
 import { PressableDoux } from '@/components/ui/PressableDoux';
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Image, Linking, Modal, Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, Pressable, ScrollView, View } from 'react-native';
 import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, useAudioRecorder } from 'expo-audio';
 import * as Sharing from 'expo-sharing';
 import { Ionicons } from '@/components/IoniconsRTL';
@@ -14,6 +14,7 @@ import { AppText } from '@/components/AppText';
 import { lienMediaOuvert, type Media } from '@/lib/messenger/medias';
 import { raisonTranscription, transcrire, transcriptionPossible } from '@/lib/messenger/transcription';
 import { M, P, vivants } from './habillage';
+import { VisionneusePhoto } from '@/components/yoroi/v2/fil/VisionneusePhoto';
 
 // 17 novembre 2026 : un fichier fermé (conversation chiffrée) est ouvert sur le téléphone avant d'être montré
 function useLien(media: Media) {
@@ -32,11 +33,8 @@ export function PhotoVue({ media, largeur = 220 }: { media: Media; largeur?: num
       <PressableDoux onPress={() => url && setGrand(true)} style={[s.cadre, { width: largeur + 8 }]}>
         {url ? <Image source={{ uri: url }} style={{ width: largeur, height: h, borderRadius: 4 }} resizeMode="cover" /> : <View style={{ width: largeur, height: h, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={M.accent} /></View>}
       </PressableDoux>
-      <Modal visible={grand} transparent animationType="none" onRequestClose={() => setGrand(false)}>
-        <PressableDoux style={s.voile} onPress={() => setGrand(false)}>
-          {url ? <Image source={{ uri: url }} style={{ width: '100%', height: '80%' }} resizeMode="contain" /> : null}
-        </PressableDoux>
-      </Modal>
+      {/* 8 décembre 2026 : plein écran avec zoom (pincer, double toucher) et glisser vers le bas pour fermer */}
+      <VisionneusePhoto photos={url ? [{ uri: url }] : []} debut={grand && url ? 0 : null} onFermer={() => setGrand(false)} />
     </>
   );
 }

@@ -14,6 +14,7 @@ import { Ink } from '@/components/yoroi/v2/Ink';
 import { Avatar, BoutonTexte, Carte, TeteCarte, tapLeger } from '@/components/yoroi/v2/classements/kit';
 import { ilYA } from '@/components/yoroi/v2/fil/commun';
 import { PhotoFil } from '@/components/yoroi/v2/fil/PhotoFil';
+import { VisionneuseChemins } from '@/components/yoroi/v2/fil/VisionneusePhoto';
 import { EnTeteSeancePub } from '@/components/yoroi/v2/fil/EnTeteSeancePub';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { traduire } from '@/lib/i18n/tr';
@@ -30,6 +31,8 @@ export function FilGroupe({ groupe, nom }: { groupe: string; nom: string }) {
   const c = theme.colors;
   const [etat, setEtat] = useState<Etat>({ etape: 'chargement' });
   const [occupe, setOccupe] = useState<string | null>(null);
+  // 8 décembre 2026 : toucher une photo l'ouvre en plein écran
+  const [photoVue, setPhotoVue] = useState<{ chemin: string; label: string } | null>(null);
 
   const charger = useCallback(async () => {
     try {
@@ -115,10 +118,15 @@ export function FilGroupe({ groupe, nom }: { groupe: string; nom: string }) {
             </View>
             {p.resume ? <EnTeteSeancePub resume={p.resume as ResumePublication} /> : null}
             {p.texte ? <Ink size={15} weight="medium" style={{ lineHeight: 21 }}>{p.texte}</Ink> : null}
-            {p.photo ? <PhotoFil chemin={p.photo} label={traduire('Photo de {0}', p.pseudo)} /> : null}
+            {p.photo ? (
+              <Pressable onPress={() => setPhotoVue({ chemin: p.photo as string, label: traduire('Photo de {0}', p.pseudo) })} accessibilityRole="imagebutton" accessibilityLabel={traduire('Voir la photo en grand')}>
+                <PhotoFil chemin={p.photo} label={traduire('Photo de {0}', p.pseudo)} />
+              </Pressable>
+            ) : null}
           </View>
         ))
       ) : null}
+      <VisionneuseChemins chemins={photoVue ? [photoVue.chemin] : []} label={photoVue?.label} debut={photoVue ? 0 : null} onFermer={() => setPhotoVue(null)} />
     </>
   );
 }

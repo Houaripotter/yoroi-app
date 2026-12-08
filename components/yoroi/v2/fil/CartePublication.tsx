@@ -24,6 +24,7 @@ import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { BasculeJaime, etatJaime } from '@/lib/v2/social/filOptimiste';
 import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
 import { PhotoFil } from './PhotoFil';
+import { VisionneuseChemins } from './VisionneusePhoto';
 import { BulleReactions, IconeReaction, libelleReaction } from './BulleReactions';
 import { reagir } from '@/lib/v2/social/reactions';
 import { appliquerReaction, reactionsTriees } from '@/lib/v2/social/reactionsCalcul';
@@ -175,6 +176,22 @@ export const CartePublication = memo(function CartePublication({
   };
 
   const resume = p.summary && Object.keys(p.summary).length ? p.summary : null;
+  // 8 décembre 2026 : un toucher sur la photo l'ouvre en plein écran ; un double toucher aime (on attend 300 ms pour les distinguer)
+  const [photoOuverte, setPhotoOuverte] = useState<number | null>(null);
+  const attentePhoto = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (attentePhoto.current) clearTimeout(attentePhoto.current); }, []);
+  const toucherPhoto = () => {
+    toucher();
+    if (attentePhoto.current) {
+      clearTimeout(attentePhoto.current);
+      attentePhoto.current = null;
+    } else {
+      attentePhoto.current = setTimeout(() => {
+        attentePhoto.current = null;
+        setPhotoOuverte(0);
+      }, 300);
+    }
+  };
   const toucher = () => {
     const t = Date.now();
     if (t - dernierToucher.current < 300) {
@@ -237,13 +254,19 @@ export const CartePublication = memo(function CartePublication({
       <Pressable onPress={toucher} accessibilityHint={traduire('Touche deux fois pour aimer')} style={{ gap: 10 }}>
         {resume ? <EnTeteSeancePub resume={resume} /> : null}
 
-        {p.photo_path ? <PhotoFil chemin={p.photo_path} label={traduire('Photo de {0}', p.pseudo)} /> : null}
+        {p.photo_path ? (
+          <Pressable onPress={toucherPhoto} accessibilityRole="imagebutton" accessibilityLabel={traduire('Voir la photo en grand')}>
+            <PhotoFil chemin={p.photo_path} label={traduire('Photo de {0}', p.pseudo)} />
+          </Pressable>
+        ) : null}
         <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center', opacity: coeur, transform: [{ scale: reduit === false ? coeur.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1.15] }) : 1 }] }}>
           <StickerSinon nom="coeur" taille={120}>
             <Heart size={96} color="#FFFFFF" fill="#FFFFFF" />
           </StickerSinon>
         </Animated.View>
       </Pressable>
+
+      {p.photo_path ? <VisionneuseChemins chemins={[p.photo_path]} label={traduire('Photo de {0}', p.pseudo)} debut={photoOuverte} onFermer={() => setPhotoOuverte(null)} /> : null}
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: 2 }}>
         <Pressable
