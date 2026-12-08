@@ -38,6 +38,7 @@
 "Chrono" = "Ajanotto";
 "Chrono combat" = "Otteluajanotto";
 "Chrono terminé" = "Ajanotto päättyi";
+"Claquettes à 10 s" = "Läpsyt 10 s kohdalla";
 "Combat" = "Ottelu";
 "Combat dans" = "Otteluun";
 "Combat passé" = "Ottelu ohi";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Punnitse";
 "Poids" = "Paino";
+"Poids du corps" = "Kehonpaino";
 "Prochain combat" = "Seuraava ottelu";
 "Préparation" = "Valmistautuminen";
 "Rang %@ sur %@" = "Arvo %@/%@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Viimeisimmät";
 "Réglages" = "Asetukset";
+"Régler la charge avec la couronne" = "Säädä paino kruunulla";
+"Régler les répétitions avec la couronne" = "Säädä toistot kruunulla";
 "Répéter" = "Toista";
 "Scènes illustrées" = "Kuvitetut kohtaukset";
 "Semaine" = "Viikko";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Treeni valmis";
 "Série %@ sur %@" = "Sarja %@/%@";
 "Série faite" = "Sarja tehty";
+"Série validée" = "Sarja hyväksytty";
 "Série {0} sur {1}" = "Sarja {0}/{1}";
 "Ta semaine" = "Viikkosi";
+"Ta séance" = "Treenisi";
 "Temps écoulé" = "Aika loppui";
 "Terminer" = "Lopeta";
 "Terminé" = "Valmis";
@@ -212,5 +218,3 @@
 "Écouter" = "Kuuntele";
 "Épinglés" = "Kiinnitetyt";
 "à %@" = "klo %@";
-"Ta séance" = "Treenisi";
-"Claquettes à 10 s" = "Läpsyt 10 s kohdalla";
