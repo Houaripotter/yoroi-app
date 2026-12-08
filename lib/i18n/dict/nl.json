@@ -25355,5 +25355,21 @@
 "Pas grave, on s’adapte. Chaque répétition compte.": "Geen probleem, we passen ons aan. Elke herhaling telt.",
 "Rien de perdu. Respire, on repart de là.": "Er is niets verloren. Adem, we beginnen hier opnieuw.",
 "Pas de souci. Garde une technique propre, la suivante arrive.": "Geen zorgen. Houd je techniek netjes, de volgende komt eraan.",
-"Encore un record ! Tu repousses ta limite du jour.": "Alweer een record! Je verlegt je grens van vandaag."
+"Encore un record ! Tu repousses ta limite du jour.": "Alweer een record! Je verlegt je grens van vandaag.",
+"Discussion": "Gesprek",
+"Discussion, {0} message non lu": "Gesprek, {0} ongelezen bericht",
+"Discussion, {0} messages non lus": "Gesprek, {0} ongelezen berichten",
+"Elle disparaît du groupe.": "Het verdwijnt uit de groep.",
+"Elle disparaît du groupe pour tout le monde.": "Het verdwijnt voor iedereen uit de groep.",
+"Publication supprimée": "Bericht verwijderd",
+"Publier dans le groupe": "In de groep posten",
+"Seuls les membres du groupe voient ces publications. Elles ne vont pas dans ton fil.": "Alleen de leden van de groep zien deze berichten. Ze komen niet in je feed.",
+"Le fil ne s’ouvre pas": "De feed gaat niet open",
+"Rien encore dans le groupe": "Nog niets in de groep",
+"Partage ta séance ou un moment : seuls les membres le verront.": "Deel je training of een moment: alleen de leden zien het.",
+"Supprimer la publication": "Het bericht verwijderen",
+"Tes groupes": "Je groepen",
+"{0}, du nouveau": "{0}, nieuws",
+"Visible par les membres du groupe {0} seulement.": "Alleen zichtbaar voor de leden van de groep {0}.",
+"Visible par les membres du groupe seulement.": "Alleen zichtbaar voor de leden van de groep."
 }
