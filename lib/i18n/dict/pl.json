@@ -26165,5 +26165,18 @@
 "TON PLAN": "TWÓJ PLAN",
 "Avec YOROI": "Z YOROI",
 "Sans YOROI": "Bez YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Twoja droga, oszacowana na podstawie Twoich odpowiedzi."
+"Ton chemin, estimé d’après tes réponses.": "Twoja droga, oszacowana na podstawie Twoich odpowiedzi.",
+"Tes parcours": "Twoje trasy",
+"Course, marche, vélo": "Bieg, spacer, rower",
+"Cacher le début et la fin de mes parcours": "Ukryj początek i koniec moich tras",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Na mapie twojej trasy pierwsze i ostatnie metry śladu są usuwane, żeby nikt nie widział, gdzie mieszkasz.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Nigdy mapy podkładowej ani nazwy miejsca. Publikowany jest tylko obraz mapy, nigdy twoje punkty GPS.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Utwórz konto Znajomych, aby opublikować mapę w YOROI",
+"Mettre en story YOROI": "Dodaj do relacji YOROI",
+"Ton tracé, sans carte ni lieu": "Twój ślad, bez mapy i miejsca",
+"{0} et {1} autre aujourd’hui": "{0} i {1} inna osoba dzisiaj",
+"{0} et {1} autres aujourd’hui": "{0} i {1} innych osób dzisiaj",
+"Allure moyenne": "Średnie tempo",
+"{0} et {1} autres aujourd’hui§few": "{0} i {1} inne osoby dzisiaj",
+"{0} et {1} autres aujourd’hui§many": "{0} i {1} innych osób dzisiaj"
 }
