@@ -38,6 +38,7 @@
 "Chrono" = "タイマー";
 "Chrono combat" = "試合タイマー";
 "Chrono terminé" = "タイマー終了";
+"Claquettes à 10 s" = "残り10秒の拍子木";
 "Combat" = "試合";
 "Combat dans" = "試合まで";
 "Combat passé" = "試合終了";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "計量";
 "Poids" = "体重";
+"Poids du corps" = "自重";
 "Prochain combat" = "次の試合";
 "Préparation" = "準備";
 "Rang %@ sur %@" = "ランク %@/%@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "最近";
 "Réglages" = "設定";
+"Régler la charge avec la couronne" = "クラウンで重量を調整";
+"Régler les répétitions avec la couronne" = "クラウンでレップ数を調整";
 "Répéter" = "繰り返す";
 "Scènes illustrées" = "イラストのシーン";
 "Semaine" = "週";
@@ -149,8 +153,10 @@
 "Séance terminée" = "セッション完了";
 "Série %@ sur %@" = "セット %@/%@";
 "Série faite" = "セット完了";
+"Série validée" = "セット完了";
 "Série {0} sur {1}" = "セット {0}/{1}";
 "Ta semaine" = "今週";
+"Ta séance" = "あなたのセッション";
 "Temps écoulé" = "時間切れ";
 "Terminer" = "終了";
 "Terminé" = "完了";
@@ -212,5 +218,3 @@
 "Écouter" = "試聴";
 "Épinglés" = "ピン留め";
 "à %@" = "%@";
-"Ta séance" = "あなたのセッション";
-"Claquettes à 10 s" = "残り10秒の拍子木";
