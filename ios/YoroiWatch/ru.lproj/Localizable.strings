@@ -38,6 +38,7 @@
 "Chrono" = "Секундомер";
 "Chrono combat" = "Секундомер боя";
 "Chrono terminé" = "Секундомер завершён";
+"Claquettes à 10 s" = "Хлопки за 10 с";
 "Combat" = "Бой";
 "Combat dans" = "Бой через";
 "Combat passé" = "Прошедший бой";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Взвеситься";
 "Poids" = "Вес";
+"Poids du corps" = "Собственный вес";
 "Prochain combat" = "Следующий бой";
 "Préparation" = "Подготовка";
 "Rang %@ sur %@" = "Ранг %@ из %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Недавние";
 "Réglages" = "Настройки";
+"Régler la charge avec la couronne" = "Настроить нагрузку колёсиком Digital Crown";
+"Régler les répétitions avec la couronne" = "Настроить повторения колёсиком Digital Crown";
 "Répéter" = "Повторить";
 "Scènes illustrées" = "Иллюстрированные сцены";
 "Semaine" = "Неделя";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Тренировка завершена";
 "Série %@ sur %@" = "Подход %@ из %@";
 "Série faite" = "Подход выполнен";
+"Série validée" = "Подход подтверждён";
 "Série {0} sur {1}" = "Подход {0} из {1}";
 "Ta semaine" = "Твоя неделя";
+"Ta séance" = "Твоя тренировка";
 "Temps écoulé" = "Время вышло";
 "Terminer" = "Завершить";
 "Terminé" = "Готово";
@@ -212,5 +218,3 @@
 "Écouter" = "Прослушать";
 "Épinglés" = "Закреплённые";
 "à %@" = "в %@";
-"Ta séance" = "Твоя тренировка";
-"Claquettes à 10 s" = "Хлопки за 10 с";
