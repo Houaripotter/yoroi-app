@@ -18,6 +18,7 @@ import { ecrireBrouillon, loadDraft } from './model';
 import type { MuscuDraft } from './model';
 import { retirerRappelsRepos } from './rappelRepos';
 import { chargerReglageFinRepos, montreSonne, noterFinSurMontre } from './sonneurRepos';
+import { chargerChangementPoids } from '@/lib/v2/sons/reglagesSeance';
 
 /** Faut il retirer le rappel de fin de repos du téléphone après ces appuis (écran fermé) ? */
 export function rappelARetirer(avant: MuscuDraft, apres: MuscuDraft, actions: ActionIle[], reglage: 'montre' | 'iphone'): boolean {
@@ -38,7 +39,9 @@ export async function appliquerActionsIleApp(actions: ActionIle[]): Promise<void
   // l'écran a fini de charger pendant la lecture : il les prend, le brouillon n'est pas réécrit par dessus lui
   if (transmettreActionsIle(actions)) return;
   if (!d || d.kind !== 'muscu' || d.form || d.editId) return;
-  const apres = appliquerActionsIle(d, actions);
+  // 8 décembre 2026 : le temps pour changer les poids suit ton réglage (« Toujours ajouter »), comme dans l'écran
+  const reglageChgt = await chargerChangementPoids().catch(() => undefined);
+  const apres = appliquerActionsIle(d, actions, reglageChgt);
   await ecrireBrouillon(apres);
   const reglage = await chargerReglageFinRepos();
   if (rappelARetirer(d, apres, actions, reglage)) {

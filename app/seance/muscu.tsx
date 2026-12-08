@@ -141,7 +141,7 @@ import type { EntrainementMontre } from '@/lib/v2/seance/montreCardio';
 import { lireEntrainementsMontre, santeLisible, surIphone } from '@/lib/v2/seance/lectureMontre';
 // 7 décembre 2026 (Hevy) : son de fin de repos, son de série cochée et record en direct, selon tes réglages
 import { jouerApresSerie, jouerFinRepos, jouerRecordDirect } from '@/lib/v2/sons/jouerSeance';
-import { useChangementPoids, useSonsSeance } from '@/lib/v2/sons/reglagesSeance';
+import { changementPoidsReglage, useChangementPoids, useSonsSeance } from '@/lib/v2/sons/reglagesSeance';
 // 8 décembre 2026 : le temps pour changer les poids au changement d'exercice
 import { ajouterChangementPoids, changementApresSerie, changementEnCours, proposerChangementPoids } from '@/lib/v2/seance/changementPoids';
 import { useMaBarre } from '@/lib/v2/seance/maBarre';
@@ -1745,7 +1745,8 @@ export default function SeanceMuscu() {
         const d = draftIle.current;
         // séance pas encore chargée ou saisie après coup : les appuis vont au brouillon enregistré
         if (!d || d.form || d.editId) return false;
-        update((x) => appliquerActionsIle(x, actions));
+        // 8 décembre 2026 : même règle que Valider dans l'écran pour le temps de changer les poids
+        update((x) => appliquerActionsIle(x, actions, changementPoidsReglage()));
         return true;
       }),
     [update],
@@ -1756,7 +1757,7 @@ export default function SeanceMuscu() {
     if (!draft || draft.form || draft.editId || rattrape.current) return;
     rattrape.current = true;
     const l = prendreActionsHorsEcran(draft.startedAt);
-    if (l.length) update((x) => appliquerActionsIle(x, l));
+    if (l.length) update((x) => appliquerActionsIle(x, l, changementPoidsReglage()));
   }, [!!draft]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const autoMuscles = useMemo(

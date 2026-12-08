@@ -15,6 +15,11 @@ import type { LiveExercise, MuscuDraft } from './model';
 import { reposApresSerie } from '@/lib/v2/seances/minuteurRepos';
 import { TOLERANCE_FIN_MS, accuseValable } from './sonneurRepos';
 import { reporterSerie } from '@/lib/v2/seances/seriesSaisie';
+import { changementApresSerie, proposerChangementPoids } from './changementPoids';
+
+/** Le réglage du temps pour changer les poids (lib/v2/sons/reglagesSeance.ts), passé par l'appelant : ici tout reste pur */
+export type ReglageChgtIle = { secondes: number; toujours: boolean };
+const CHGT_DEFAUT: ReglageChgtIle = { secondes: 0, toujours: false };
 
 /** Un exercice tel que le natif le voit */
 export type ExoIle = { id: string; nom: string; faites: number; total: number; repos: number };
@@ -133,7 +138,7 @@ function suivant(exos: LiveExercise[], i: number): LiveExercise | null {
  * de la fourchette du programme, sinon les répétitions de la dernière fois, sinon 10.
  * Les records ne sont pas tamponnés ici : la validation dans l'écran garde ce rôle.
  */
-export function appliquerActionsIle(d: MuscuDraft, actions: ActionIle[]): MuscuDraft {
+export function appliquerActionsIle(d: MuscuDraft, actions: ActionIle[], reglageChgt: ReglageChgtIle = CHGT_DEFAUT): MuscuDraft {
   let r = d;
   for (const a of [...actions].sort((x, y) => x.at - y.at)) {
     // chaque appui une seule fois, même si la file n'a pas pu être vidée
@@ -183,7 +188,17 @@ export function appliquerActionsIle(d: MuscuDraft, actions: ActionIle[]): MuscuD
     // repos : même valeur que l'île (15 s minimum) ; séance bouclée, plus de repos (comme l'île)
     const repos = Math.max(15, Math.round(reposDe(r, ex)));
     const boucle = fait && !apres;
-    const reposIle = reposApresSerie({ sansRepos: r.sansRepos, pasDeRepos: boucle || !!ex.cardio, secondes: repos, maintenant: a.at });
+    const reposBase = reposApresSerie({ sansRepos: r.sansRepos, pasDeRepos: boucle || !!ex.cardio, secondes: repos, maintenant: a.at });
+    // 8 décembre 2026 : dernière série de l'exercice validée depuis l'île ou la montre, même règle que dans l'écran
+    // (app/seance/muscu.tsx) : le repos propose le temps pour changer les poids, ou l'ajoute tout seul avec
+    // « Toujours ajouter » (lib/v2/seance/changementPoids.ts). Avant, ce chemin l'oubliait : ni temps, ni bouton.
+    const chgt = changementApresSerie({
+      propose: !r.form && proposerChangementPoids(exercises, ex.id, fait && apres ? apres.id : null),
+      setId: s.id,
+      reglage: reglageChgt,
+      ...reposBase,
+    });
+    const reposIle = { restEndsAt: chgt.restEndsAt, restTotal: chgt.restTotal };
     r = {
       ...r,
       exercises,
@@ -191,6 +206,7 @@ export function appliquerActionsIle(d: MuscuDraft, actions: ActionIle[]): MuscuD
       // 30 octobre 2026 : minuteur de repos coupe, pas de repos (lib/v2/seances/minuteurRepos.ts)
       // un exercice cardio n'a pas de repos apres
       ...reposIle,
+      changementPoids: chgt.changementPoids,
       // 8 décembre 2026 : la série validée depuis l'île est la dernière validée (lib/v2/seance/correctionRepos.ts)
       derniereValidee: { id: s.id, repos: reposIle.restEndsAt !== null },
     };

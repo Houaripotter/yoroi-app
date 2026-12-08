@@ -131,3 +131,45 @@ describe('réglage', () => {
     expect(lireChangementPoids('{')).toEqual(CHANGEMENT_POIDS_DEFAUT);
   });
 });
+
+// 8 décembre 2026 : la série validée depuis la Dynamic Island ou la montre suit la même règle que dans l'écran
+describe('série validée depuis la Dynamic Island ou la montre', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { appliquerActionsIle } = require('@/lib/v2/seance/actionsIle') as typeof import('@/lib/v2/seance/actionsIle');
+  const seance = (): MuscuDraft => ({
+    kind: 'muscu',
+    sport: 'musculation',
+    startedAt: 1000,
+    currentId: 'a',
+    notes: '',
+    restSec: 90,
+    restEndsAt: null,
+    restTotal: 0,
+    exercises: [
+      exo('a', 'Squat', [serie('a1', 80, true), serie('a2', 80, false)]),
+      exo('b', 'Curl haltères', [serie('b1', 12, false)]),
+    ],
+  });
+  const appui = (id: string, exoId: string) => ({ id, type: 'serie' as const, exo: exoId, at: 50_000 });
+
+  it('dernière série de l’exercice : le bouton est proposé, sans temps ajouté', () => {
+    const d = appliquerActionsIle(seance(), [appui('i1', 'a')]);
+    expect(d.restEndsAt).toBe(140_000);
+    expect(changementEnCours(d)).toEqual({ setId: 'a2', secondes: 30, ajoute: false });
+  });
+
+  it('« Toujours ajouter » : le temps s’ajoute tout seul, comme dans l’écran', () => {
+    const d = appliquerActionsIle(seance(), [appui('i1', 'a')], { secondes: 45, toujours: true });
+    expect(d.restEndsAt).toBe(185_000);
+    expect(d.restTotal).toBe(135);
+    expect(changementEnCours(d)).toEqual({ setId: 'a2', secondes: 45, ajoute: true, auto: true });
+  });
+
+  it('pas la dernière série : rien de proposé', () => {
+    const s = seance();
+    s.exercises[0].sets.push(serie('a3', 80, false));
+    const d = appliquerActionsIle(s, [appui('i1', 'a')], { secondes: 30, toujours: true });
+    expect(d.restEndsAt).toBe(140_000);
+    expect(changementEnCours(d)).toBeNull();
+  });
+});
