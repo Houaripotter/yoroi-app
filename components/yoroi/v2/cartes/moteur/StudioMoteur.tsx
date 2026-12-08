@@ -47,6 +47,7 @@ import { Ink } from '@/components/yoroi/v2/Ink';
 import { Icon, RoundButton } from '@/components/yoroi/v2/espace/ui';
 import type { IconName } from '@/components/yoroi/v2/espace/ui';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { BoutonsSocial } from './BoutonsSocial';
 import { CarreSticker, useCarteA, useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import type { TeinteA } from '@/components/yoroi/v2/seances/kitA';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
@@ -590,6 +591,8 @@ export function StudioMoteur({ data, k, onRetour, sectionPhotos, optionsEnPlus, 
 
   const boutons = estAuto ? boutonsAuto : (
     <View style={{ gap: 10 }}>
+      {/* 8 décembre 2026 : publier la carte dans le fil YOROI ou en story YOROI (avec un compte Amis) */}
+      <BoutonsSocial k={k} lancerCapture={(f) => garde(() => sansExemple(f))} seance={data.moment === 'seance'} />
       <BoutonPrincipal onPress={() => garde(() => sansExemple(() => k.partagerEnStory()))} haptique="none" disabled={!!k.busy} accessibilityLabel={traduire('Partager en story')} accessibilityHint={traduire('Ouvre le partage de ton téléphone : choisis Instagram, puis Story')} label={k.busy === 'story' ? traduire('Un instant') : traduire('Partager en story')} tailleTexte={16} lignes={1} hauteur={58} rayon={29} icone={(col) => rond(<Icon name="share" size={22} color={col} />)} />
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <Pressable onPress={() => garde(() => sansExemple(() => k.enregistrer()))} disabled={!!k.busy} accessibilityRole="button" accessibilityLabel={traduire('Enregistrer dans la pellicule')} style={secondaire(tEnr, true)}>

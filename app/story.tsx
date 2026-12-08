@@ -14,7 +14,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { launchImageLibraryAsync, requestMediaLibraryPermissionsAsync } from 'expo-image-picker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArrowRight, Globe, Images, Lock, Trash2, X } from 'lucide-react-native';
@@ -33,6 +33,9 @@ import { LONGUEUR_STORY, publierStory, storiesAbsentes } from '@/lib/v2/social/s
 
 export default function StoryScreen() {
   const router = useRouter();
+  // 8 décembre 2026 : depuis « Ta carte », la carte arrive déjà en photo (paramètre image)
+  const params = useLocalSearchParams<{ image?: string }>();
+  const imageRecue = typeof params.image === 'string' && params.image ? params.image : null;
   const insets = useSafeAreaInsets();
   const { theme } = useYoroiTheme();
   const c = theme.colors;
@@ -59,8 +62,21 @@ export default function StoryScreen() {
     }
   };
 
+  // la carte reçue devient la photo de la story, recompressée comme les autres ; la galerie ne s'ouvre pas
+  const galerieOuverte = useRef(!!imageRecue);
+  useEffect(() => {
+    if (!imageRecue) return;
+    preparerPhoto(imageRecue, 1080)
+      .then((p) => setPhoto(p))
+      .catch((e) => {
+        logger.warn('[story] carte reçue', e);
+        galerieOuverte.current = false;
+        montrerToast(traduire('Cette photo ne s’ouvre pas. Essaie une autre.'), 'erreur');
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Une story, c'est d'abord une photo : la galerie s'ouvre toute seule une fois (comme dans INRO)
-  const galerieOuverte = useRef(false);
   useEffect(() => {
     if (social.etape !== 'pret' || photo || galerieOuverte.current) return;
     galerieOuverte.current = true;

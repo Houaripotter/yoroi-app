@@ -50,7 +50,7 @@ export default function PublierScreen() {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const social = usePretSocial();
-  const params = useLocalSearchParams<{ seance?: string; id?: string; carte?: string; fond?: string; cacher?: string; photo?: string; groupe?: string; nomGroupe?: string }>();
+  const params = useLocalSearchParams<{ seance?: string; id?: string; carte?: string; fond?: string; cacher?: string; photo?: string; groupe?: string; nomGroupe?: string; image?: string; joindre?: string }>();
   // 8 décembre 2026 (groupes, étape 5) : publier dans un groupe
   const groupe = typeof params.groupe === 'string' && estIdGroupe(params.groupe) ? params.groupe : null;
   const nomGroupe = typeof params.nomGroupe === 'string' ? params.nomGroupe.slice(0, 40) : '';
@@ -58,7 +58,7 @@ export default function PublierScreen() {
   const [texte, setTexte] = useState('');
   const [photo, setPhoto] = useState<string | null>(null);
   const [resume, setResume] = useState<ResumePublication | null>(null);
-  const [joindre, setJoindre] = useState(params.seance === '1');
+  const [joindre, setJoindre] = useState(params.seance === '1' || params.joindre === '1');
   const [occupe, setOccupe] = useState(false);
   // 7 décembre 2026 (Houari : « que je puisse partager une carte que je choisis, au lieu d'un truc léger ») :
   // les cartes de « Partager ma séance », la carte choisie part en image sur le fil (et dans INRO)
@@ -132,6 +132,20 @@ export default function PublierScreen() {
         }
       })
       .catch((e) => logger.warn('[fil] dernière séance', e));
+  }, []);
+
+  // 8 décembre 2026 (Houari : « je ne peux pas la partager dans le fil d'actualité ») : depuis « Ta carte », la carte
+  // arrive déjà en image (paramètre image) : elle devient la photo de la publication, recompressée comme les autres.
+  const imageLue = useRef(false);
+  useEffect(() => {
+    if (imageLue.current || typeof params.image !== 'string' || !params.image) return;
+    imageLue.current = true;
+    preparerPhoto(params.image, 1080)
+      .then((p) => setPhoto(p))
+      .catch((e) => {
+        logger.warn('[fil] carte reçue', e);
+        setErreur(traduire('Cette photo ne s’ouvre pas. Essaie une autre.'));
+      });
   }, []);
 
   const choisirPhoto = async (camera: boolean) => {
