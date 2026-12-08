@@ -38,6 +38,7 @@
 "Chrono" = "ตัวจับเวลา";
 "Chrono combat" = "ตัวจับเวลาไฟต์";
 "Chrono terminé" = "ตัวจับเวลาจบแล้ว";
+"Claquettes à 10 s" = "เสียงเคาะที่ 10 วิ";
 "Combat" = "ไฟต์";
 "Combat dans" = "ไฟต์ในอีก";
 "Combat passé" = "ไฟต์ผ่านไปแล้ว";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "ชั่งน้ำหนัก";
 "Poids" = "น้ำหนัก";
+"Poids du corps" = "น้ำหนักตัว";
 "Prochain combat" = "ไฟต์ถัดไป";
 "Préparation" = "เตรียมตัว";
 "Rang %@ sur %@" = "ยศ %@ จาก %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "ล่าสุด";
 "Réglages" = "การตั้งค่า";
+"Régler la charge avec la couronne" = "ปรับน้ำหนักด้วยปุ่มหมุน";
+"Régler les répétitions avec la couronne" = "ปรับจำนวนครั้งด้วยปุ่มหมุน";
 "Répéter" = "ทำซ้ำ";
 "Scènes illustrées" = "ฉากภาพวาด";
 "Semaine" = "สัปดาห์";
@@ -149,8 +153,10 @@
 "Séance terminée" = "จบเซสชันแล้ว";
 "Série %@ sur %@" = "เซ็ต %@ จาก %@";
 "Série faite" = "เสร็จเซ็ตแล้ว";
+"Série validée" = "ยืนยันเซตแล้ว";
 "Série {0} sur {1}" = "เซ็ต {0} จาก {1}";
 "Ta semaine" = "สัปดาห์นี้";
+"Ta séance" = "เซสชันของคุณ";
 "Temps écoulé" = "หมดเวลา";
 "Terminer" = "จบ";
 "Terminé" = "เสร็จแล้ว";
@@ -212,5 +218,3 @@
 "Écouter" = "ฟัง";
 "Épinglés" = "ปักหมุด";
 "à %@" = "เวลา %@";
-"Ta séance" = "เซสชันของคุณ";
-"Claquettes à 10 s" = "เสียงเคาะที่ 10 วิ";
