@@ -25355,5 +25355,21 @@
 "Pas grave, on s’adapte. Chaque répétition compte.": "Nessun problema, ci adattiamo. Ogni ripetizione conta.",
 "Rien de perdu. Respire, on repart de là.": "Niente è perso. Respira, ripartiamo da qui.",
 "Pas de souci. Garde une technique propre, la suivante arrive.": "Tranquillo. Mantieni una tecnica pulita, la prossima arriva.",
-"Encore un record ! Tu repousses ta limite du jour.": "Ancora un record! Stai spingendo il tuo limite del giorno."
+"Encore un record ! Tu repousses ta limite du jour.": "Ancora un record! Stai spingendo il tuo limite del giorno.",
+"Discussion": "Discussione",
+"Discussion, {0} message non lu": "Discussione, {0} messaggio non letto",
+"Discussion, {0} messages non lus": "Discussione, {0} messaggi non letti",
+"Elle disparaît du groupe.": "Sparisce dal gruppo.",
+"Elle disparaît du groupe pour tout le monde.": "Sparisce dal gruppo per tutti.",
+"Publication supprimée": "Post eliminato",
+"Publier dans le groupe": "Pubblica nel gruppo",
+"Seuls les membres du groupe voient ces publications. Elles ne vont pas dans ton fil.": "Solo i membri del gruppo vedono questi post. Non finiscono nel tuo feed.",
+"Le fil ne s’ouvre pas": "Il feed non si apre",
+"Rien encore dans le groupe": "Ancora niente nel gruppo",
+"Partage ta séance ou un moment : seuls les membres le verront.": "Condividi il tuo allenamento o un momento: lo vedranno solo i membri.",
+"Supprimer la publication": "Elimina il post",
+"Tes groupes": "I tuoi gruppi",
+"{0}, du nouveau": "{0}, novità",
+"Visible par les membres du groupe {0} seulement.": "Visibile solo ai membri del gruppo {0}.",
+"Visible par les membres du groupe seulement.": "Visibile solo ai membri del gruppo."
 }
