@@ -39,7 +39,8 @@ Deno.serve(async (req) => {
   if (lignes.length === 0) return Response.json({ effaces: 0 });
 
   // 5 decembre 2026 : trois espaces, la sauvegarde, ses fichiers (photos) et les photos du fil social
-  for (const espace of ['sauvegardes', 'sauvegardes_photos', 'post_photos']) {
+  // 8 decembre 2026 : plus l'espace « fil » d'INRO (photo de la copie INRO d'une publication YOROI effacee)
+  for (const espace of ['sauvegardes', 'sauvegardes_photos', 'post_photos', 'fil']) {
     const chemins = lignes.filter((l) => (l.bucket_id ?? 'sauvegardes') === espace).map((l) => l.object_path);
     for (let i = 0; i < chemins.length; i += 100) {
       const { error: e2 } = await admin.storage.from(espace).remove(chemins.slice(i, i + 100));
