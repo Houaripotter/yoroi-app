@@ -38,6 +38,7 @@
 "Chrono" = "Bấm giờ";
 "Chrono combat" = "Bấm giờ đối kháng";
 "Chrono terminé" = "Hết giờ bấm";
+"Claquettes à 10 s" = "Tiếng gõ ở 10 giây";
 "Combat" = "Trận đấu";
 "Combat dans" = "Trận đấu sau";
 "Combat passé" = "Trận đấu đã qua";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Cân";
 "Poids" = "Cân nặng";
+"Poids du corps" = "Trọng lượng cơ thể";
 "Prochain combat" = "Trận đấu tiếp theo";
 "Préparation" = "Chuẩn bị";
 "Rang %@ sur %@" = "Cấp bậc %@ trên %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Gần đây";
 "Réglages" = "Cài đặt";
+"Régler la charge avec la couronne" = "Chỉnh mức tạ bằng núm xoay";
+"Régler les répétitions avec la couronne" = "Chỉnh số lần lặp bằng núm xoay";
 "Répéter" = "Lặp lại";
 "Scènes illustrées" = "Khung cảnh minh họa";
 "Semaine" = "Tuần";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Đã xong buổi tập";
 "Série %@ sur %@" = "Hiệp %@ trên %@";
 "Série faite" = "Xong hiệp";
+"Série validée" = "Đã xác nhận hiệp";
 "Série {0} sur {1}" = "Hiệp {0} trên {1}";
 "Ta semaine" = "Tuần của bạn";
+"Ta séance" = "Buổi tập của bạn";
 "Temps écoulé" = "Hết giờ";
 "Terminer" = "Kết thúc";
 "Terminé" = "Đã xong";
@@ -212,5 +218,3 @@
 "Écouter" = "Nghe";
 "Épinglés" = "Đã ghim";
 "à %@" = "lúc %@";
-"Ta séance" = "Buổi tập của bạn";
-"Claquettes à 10 s" = "Tiếng gõ ở 10 giây";
