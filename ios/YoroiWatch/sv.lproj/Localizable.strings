@@ -38,6 +38,7 @@
 "Chrono" = "Tidtagarur";
 "Chrono combat" = "Kamptimer";
 "Chrono terminé" = "Tidtagaruret är klart";
+"Claquettes à 10 s" = "Klapp vid 10 s";
 "Combat" = "Match";
 "Combat dans" = "Match om";
 "Combat passé" = "Tidigare match";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Väg dig";
 "Poids" = "Vikt";
+"Poids du corps" = "Kroppsvikt";
 "Prochain combat" = "Nästa match";
 "Préparation" = "Förberedelse";
 "Rang %@ sur %@" = "Rang %@ av %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Senaste";
 "Réglages" = "Inställningar";
+"Régler la charge avec la couronne" = "Ställ in vikten med kronan";
+"Régler les répétitions avec la couronne" = "Ställ in repetitionerna med kronan";
 "Répéter" = "Upprepa";
 "Scènes illustrées" = "Illustrerade scener";
 "Semaine" = "Vecka";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Passet är klart";
 "Série %@ sur %@" = "Set %@ av %@";
 "Série faite" = "Set klart";
+"Série validée" = "Set godkänt";
 "Série {0} sur {1}" = "Set {0} av {1}";
 "Ta semaine" = "Din vecka";
+"Ta séance" = "Ditt pass";
 "Temps écoulé" = "Tiden är ute";
 "Terminer" = "Avsluta";
 "Terminé" = "Klart";
@@ -212,5 +218,3 @@
 "Écouter" = "Lyssna";
 "Épinglés" = "Fästa";
 "à %@" = "kl. %@";
-"Ta séance" = "Ditt pass";
-"Claquettes à 10 s" = "Klapp vid 10 s";
