@@ -52,7 +52,8 @@ const JOUR = 86400000;
 const JOURS_RAPPEL = 2;
 
 /** Les photos du bandeau, dans l'ordre (elles tournent en fondu) */
-const BANDEAU: CleePhoto[] = ['photo_10', 'photo_11', 'photo_12', 'photo_13', 'photo_14'];
+// 8 decembre 2026 (Houari) : des photos avec des personnes, bien cadrees dans le bandeau
+const BANDEAU: CleePhoto[] = ['photo_08', 'photo_11', 'photo_04', 'photo_02', 'photo_06'];
 
 /** L'icone de chaque ligne de PREMIUM_ROWS */
 const ICONES: Record<string, keyof typeof Ionicons.glyphMap> = {

@@ -76,8 +76,8 @@ function examplePackage(kind: 'annual' | 'monthly'): PremiumPackage {
   const annual = kind === 'annual';
   // PRIX D'EXEMPLE, jamais montres en vrai : seulement dans un apercu du Studio (paywall ouvert avec preview=1,
   // achat bloque) quand le store ne renvoie aucune offre, sous le bandeau « Aperçu, prix d'exemple » du paywall
-  // memes montants que la grille du store (49,99 € par an, 9,99 € par mois, octobre 2026)
-  const priceString = annual ? '49,99 €' : '9,99 €';
+  // 8 decembre 2026 (Houari) : les montants du store en ligne (24,99 € par an, 3,99 € par mois)
+  const priceString = annual ? '24,99 €' : '3,99 €';
   return {
     identifier: annual ? '$apercu_annuel' : '$apercu_mensuel',
     productId: annual ? 'apercu.annuel' : 'apercu.mensuel',
@@ -86,7 +86,7 @@ function examplePackage(kind: 'annual' | 'monthly'): PremiumPackage {
     raw: {
       identifier: annual ? '$apercu_annuel' : '$apercu_mensuel',
       packageType: annual ? 'ANNUAL' : 'MONTHLY',
-      product: { identifier: annual ? 'apercu.annuel' : 'apercu.mensuel', price: annual ? 49.99 : 9.99, priceString, currencyCode: 'EUR', subscriptionPeriod: annual ? 'P1Y' : 'P1M' },
+      product: { identifier: annual ? 'apercu.annuel' : 'apercu.mensuel', price: annual ? 24.99 : 3.99, priceString, currencyCode: 'EUR', subscriptionPeriod: annual ? 'P1Y' : 'P1M' },
     },
   };
 }
