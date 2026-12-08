@@ -18,6 +18,8 @@ import { codeErreur } from './compte';
 import { idConnecte, obtenirClient } from './supabase';
 import { getSportName } from '@/lib/sports';
 import { traduire } from '@/lib/i18n/tr';
+import { garderLien, lienEnCache } from './filCache';
+import type { CacheLiens } from './filCache';
 
 /** Émis quand une publication, un j'aime, un commentaire ou un abonnement change */
 export const FIL_CHANGED_EVENT = 'YOROI_FIL_CHANGED';
@@ -167,13 +169,20 @@ export async function lirePublication(id: string): Promise<Publication | null> {
   return page.find((x) => x.id === id) ?? null;
 }
 
+/** 8 décembre 2026 : les liens signés déjà demandés, gardés 50 minutes (une carte qui revient ne redemande rien) */
+const LIENS: CacheLiens = new Map();
+
 /** Le lien signé (1 heure) d'une photo du fil */
 export async function lienPhoto(chemin: string): Promise<string | null> {
+  const deja = lienEnCache(LIENS, chemin, Date.now());
+  if (deja) return deja;
   try {
     const c = await client();
     const { data, error } = await c.storage.from(ESPACE_PHOTOS).createSignedUrl(chemin, 3600);
     if (error) return null;
-    return data?.signedUrl ?? null;
+    const url = data?.signedUrl ?? null;
+    if (url) garderLien(LIENS, chemin, url, Date.now());
+    return url;
   } catch {
     return null;
   }

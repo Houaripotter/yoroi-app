@@ -55,6 +55,8 @@ import type { ProfilVu } from '@/components/yoroi/v2/amis/ApercuProfil';
 import { FeuilleQuiAime } from '@/components/yoroi/v2/amis/FeuilleQuiAime';
 import { CartePalier, CommentCaMarche } from '@/components/yoroi/v2/amis/PalierSemaine';
 import { trierRonds } from '@/lib/v2/social/profilSocialCalcul';
+import { SqueletteFil } from '@/components/yoroi/v2/fil/Squelettes';
+import { Apparition, StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
 
 function BoutonRond({ icone, label, onPress, pastille = 0 }: { icone: LucideIcon; label: string; onPress: () => void; pastille?: number }) {
   const { theme } = useYoroiTheme();
@@ -329,7 +331,7 @@ export default function AmisScreen() {
     return () => sub.remove();
   }, [pret, chargerFil]);
 
-  const { refreshControl } = useTirerPourActualiser({ relire: async () => { await recharger(); if (pret) await chargerFil(); } });
+  const { refreshControl, enCours: actualisation } = useTirerPourActualiser({ relire: async () => { await recharger(); if (pret) await chargerFil(); } });
 
   // 7 décembre 2026 : un seul écran simple pour ajouter (recherche, suggestions, lien, QR) ; sans pseudo, on le choisit d'abord
   const ajouterAmi = () => router.push(pret ? ('/ajouter-ami' as never) : '/classements');
@@ -337,7 +339,7 @@ export default function AmisScreen() {
 
   // pas encore de compte : la page de découverte (sauf Messages, qui a sa propre connexion)
   const decouverte =
-    etat.etape === 'chargement' ? null : etat.etape === 'hors_ligne' ? <CarteHorsLigne onReessayer={recharger} /> : !pret ? <PremiereFois onCommencer={ajouterAmi} /> : null;
+    etat.etape === 'chargement' ? (onglet === 'fil' ? <SqueletteFil /> : null) : etat.etape === 'hors_ligne' ? <CarteHorsLigne onReessayer={recharger} /> : !pret ? <PremiereFois onCommencer={ajouterAmi} /> : null;
 
   const sansAmi = (
     <Carte>
@@ -428,7 +430,10 @@ export default function AmisScreen() {
             ))}
           </View>
         </Carte>
-      ) : null}
+      ) : (
+        // 8 décembre 2026 (passe premium) : la forme des publications pendant le chargement, pas un écran vide
+        <SqueletteFil />
+      )}
       {pubs && pubs.length >= 20 ? (
         <Pressable onPress={() => router.push('/fil')} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Voir tout le fil')}</Ink>
@@ -541,7 +546,9 @@ export default function AmisScreen() {
 
         <Segments onglet={onglet} onChange={setOnglet} pointMessages={nonLus + demandes > 0} pointAmis={demandesAmis.length > 0} />
 
-        {contenu}
+        <StickerActualise actif={!!actualisation} />
+        {/* 8 décembre 2026 (passe premium) : chaque partie arrive en fondu court, sans saut */}
+        <Apparition cle={onglet}>{contenu}</Apparition>
       </ScrollView>
       <FeuilleSignaler ouvert={signalement} onClose={() => setSignalement(null)} onBloque={() => void chargerFil()} />
       <ApercuProfil profil={profilVu} onFermer={() => setProfilVu(null)} />

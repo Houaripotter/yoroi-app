@@ -7,7 +7,7 @@
  * Données chargées au montage, rechargées sur événement (règle du projet : pas de useFocusEffect pour charger).
  */
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, DeviceEventEmitter, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { DeviceEventEmitter, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
@@ -28,6 +28,8 @@ import { CLASSEMENTS_CHANGED_EVENT } from '@/lib/v2/social/supabase';
 import { lireChiffresProfil, lireMesPublications } from '@/lib/v2/social/profilSocial';
 import type { ChiffresProfil } from '@/lib/v2/social/profilSocial';
 import { coteCase } from '@/lib/v2/social/profilSocialCalcul';
+import { BlocGris, SqueletteGrille, SqueletteProfil } from '@/components/yoroi/v2/fil/Squelettes';
+import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
 
 const DEGRADE_SEANCE: [string, string] = ['#B4532A', '#F28C1B'];
 
@@ -36,6 +38,8 @@ function CaseProfil({ p, cote, onPress }: { p: Publication; cote: number; onPres
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const [photo, setPhoto] = useState<string | null>(null);
+  const [chargee, setChargee] = useState(false);
+  const reduit = useMouvementReduit();
   useEffect(() => {
     let vivant = true;
     if (p.photo_path) void lienPhoto(p.photo_path).then((u) => vivant && setPhoto(u));
@@ -46,8 +50,14 @@ function CaseProfil({ p, cote, onPress }: { p: Publication; cote: number; onPres
   const titre = p.summary?.titre ?? (p.summary ? traduire('Séance du jour') : p.body ?? '');
   return (
     <Pressable onPress={() => { tapLeger(); onPress(); }} accessibilityRole="button" accessibilityLabel={titre || traduire('Publication')} style={({ pressed }) => ({ width: cote, height: cote, borderRadius: 14, overflow: 'hidden', opacity: pressed ? 0.85 : 1, backgroundColor: c.fillSoft })}>
-      {photo ? (
-        <Image source={{ uri: photo }} style={{ width: '100%', height: '100%' }} contentFit="cover" transition={120} />
+      {p.photo_path ? (
+        // 8 décembre 2026 (passe premium) : gris qui respire, puis la photo en fondu ; cache lié au chemin de la photo
+        <>
+          {!chargee ? <BlocGris rayon={0} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} /> : null}
+          {photo ? (
+            <Image source={{ uri: photo, cacheKey: `post_${p.photo_path}` }} recyclingKey={p.photo_path} cachePolicy="memory-disk" style={{ width: '100%', height: '100%' }} contentFit="cover" transition={reduit === false ? 200 : 0} onLoad={() => setChargee(true)} />
+          ) : null}
+        </>
       ) : p.summary ? (
         <LinearGradient colors={DEGRADE_SEANCE} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1, padding: 8, justifyContent: 'space-between' }}>
           <StickerSinon nom="force_eclair" taille={34} />
@@ -117,7 +127,11 @@ export default function ProfilSocialScreen() {
         <EnTete titre={traduire('Mon profil')} repli="/(tabs)/amis" zoneSure="insets" droite={moi ? roue : undefined} />
 
         {etat.etape === 'chargement' ? (
-          <ActivityIndicator style={{ marginTop: 30 }} color={c.textSecondary} />
+          // 8 décembre 2026 (passe premium) : la forme du profil et de la grille pendant le chargement
+          <>
+            <SqueletteProfil />
+            <SqueletteGrille cote={cote} />
+          </>
         ) : !moi ? (
           <SocialPasPret etat={etat} />
         ) : (
@@ -157,7 +171,7 @@ export default function ProfilSocialScreen() {
             <Ink size={12} weight="black" color={c.textSecondary} style={{ letterSpacing: 1, marginTop: 4 }}>{traduire('MES PUBLICATIONS')}</Ink>
 
             {pubs === null ? (
-              <ActivityIndicator style={{ marginTop: 16 }} color={c.textSecondary} />
+              <SqueletteGrille cote={cote} />
             ) : pubs.length === 0 ? (
               <Carte>
                 <TeteCarte sticker="appareil_photo" teinte="bleu" titre={traduire('Rien pour l’instant')} texte={traduire('Ta première publication apparaîtra ici.')} />

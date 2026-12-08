@@ -20,8 +20,12 @@ import { traduire } from '@/lib/i18n/tr';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { logger } from '@/lib/security/logger';
+import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
+import { SqueletteFil } from '@/components/yoroi/v2/fil/Squelettes';
+import { StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
+import { TEINTE_ACTUALISER } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import type { Publication } from '@/lib/v2/social/fil';
 
 export default function FilScreen() {
@@ -83,6 +87,7 @@ export default function FilScreen() {
 
   const tirer = async () => {
     setTire(true);
+    impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
     await charger();
     setTire(false);
   };
@@ -97,6 +102,7 @@ export default function FilScreen() {
           <Message texte={erreur} erreur />
         </View>
       ) : null}
+      <StickerActualise actif={tire} />
     </View>
   );
 
@@ -138,14 +144,13 @@ export default function FilScreen() {
               />
             </Carte>
           ) : (
-            <Ink size={14} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', paddingVertical: 30 }}>
-              {traduire('Chargement')}
-            </Ink>
+            // 8 décembre 2026 (passe premium) : la forme des publications pendant le chargement
+            <SqueletteFil />
           )
         }
         onEndReached={() => void suite()}
         onEndReachedThreshold={0.5}
-        refreshControl={<RefreshControl refreshing={tire} onRefresh={() => void tirer()} />}
+        refreshControl={<RefreshControl refreshing={tire} onRefresh={() => void tirer()} tintColor={TEINTE_ACTUALISER} colors={[TEINTE_ACTUALISER]} />}
       />
       <FeuilleSignaler ouvert={signalement} onClose={() => setSignalement(null)} onBloque={() => void charger()} />
     </View>

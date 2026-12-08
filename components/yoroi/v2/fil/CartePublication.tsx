@@ -9,7 +9,6 @@ import { ActionSheetIOS, Animated, Platform, Pressable, View } from 'react-nativ
 import { LinearGradient } from 'expo-linear-gradient';
 import { Heart, MessageCircle, Plus } from 'lucide-react-native';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
-import { Image } from 'expo-image';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -18,9 +17,10 @@ import { Avatar } from '@/components/yoroi/v2/classements/kit';
 import { getSportName } from '@/lib/sports';
 import { DECIMAL, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { bloquer, codeErreur, messageErreur } from '@/lib/v2/social/compte';
-import { basculerJaime, lienPhoto, masquerPublication, supprimerPublication } from '@/lib/v2/social/fil';
+import { basculerJaime, masquerPublication, supprimerPublication } from '@/lib/v2/social/fil';
 import type { Publication, ResumePublication } from '@/lib/v2/social/fil';
 import { ilYA } from './commun';
+import { PhotoFil } from './PhotoFil';
 
 /**
  * 7 décembre 2026 (Houari : « les deux apps doivent avoir le même bel affichage ») : la séance en grande carte
@@ -82,9 +82,6 @@ export function CartePublication({
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const carte = useCarteA();
-  const [photo, setPhoto] = useState<string | null>(null);
-  // la photo (ou la carte de séance choisie) garde ses proportions : rien n'est coupé
-  const [ratio, setRatio] = useState(4 / 5);
   // double toucher sur la carte ou la photo pour aimer, avec un cœur qui apparaît (comme INRO)
   const dernierToucher = useRef(0);
   const coeur = useRef(new Animated.Value(0)).current;
@@ -95,14 +92,6 @@ export function CartePublication({
     setAime(p.liked_by_me);
     setNb(p.likes);
   }, [p.liked_by_me, p.likes]);
-
-  useEffect(() => {
-    let vivant = true;
-    if (p.photo_path) void lienPhoto(p.photo_path).then((u) => vivant && setPhoto(u));
-    return () => {
-      vivant = false;
-    };
-  }, [p.photo_path]);
 
   const jaime = async () => {
     impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
@@ -214,24 +203,7 @@ export function CartePublication({
           </LinearGradient>
         ) : null}
 
-        {p.photo_path ? (
-          <View style={{ borderRadius: 18, overflow: 'hidden', backgroundColor: c.fillSoft, aspectRatio: ratio }}>
-            {photo ? (
-              <Image
-                source={{ uri: photo }}
-                style={{ flex: 1 }}
-                contentFit="cover"
-                accessibilityLabel={traduire('Photo de {0}', p.pseudo)}
-                transition={150}
-                onLoad={(e) => {
-                  const w = e.source?.width ?? 0;
-                  const h = e.source?.height ?? 0;
-                  if (w > 0 && h > 0) setRatio(Math.max(0.6, Math.min(1.6, w / h)));
-                }}
-              />
-            ) : null}
-          </View>
-        ) : null}
+        {p.photo_path ? <PhotoFil chemin={p.photo_path} label={traduire('Photo de {0}', p.pseudo)} /> : null}
         <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center', opacity: coeur, transform: [{ scale: coeur.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1.15] }) }] }}>
           <Heart size={96} color="#FFFFFF" fill="#FFFFFF" />
         </Animated.View>
