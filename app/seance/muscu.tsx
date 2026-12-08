@@ -114,6 +114,8 @@ import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos'
 import { BoutonCoachVocal, useCoachVocal } from '@/components/yoroi/v2/seance/CoachVocal';
 import { direSuite, peutDire, taire } from '@/lib/v2/coachVocal/lecteur';
 import { clipsSerieValidee } from '@/lib/v2/coachVocal/voixHouari';
+import { useNiveauCoach } from '@/lib/v2/coachVocal/reglages';
+import { a11yReps, badgeObjectif, coacherApresSerie, phraseVerdict, viseeDe } from '@/lib/v2/seance/objectifCoach';
 import { BoutonEcranAllume } from '@/components/yoroi/v2/seance/EcranAllume';
 import { PeseeSeanceRapide } from '@/components/yoroi/v2/corps/PeseeSeance';
 import { completerExercice } from '@/lib/v2/seances/exerciceEnregistre';
@@ -667,6 +669,8 @@ export default function SeanceMuscu() {
   const listeY = useRef(0);
   const cartesListe = useRef<Record<string, { y: number; h: number }>>({});
   const mouvementReduit = useMouvementReduit();
+  // 8 décembre 2026 : le réglage du coach (Off, Discret, Motivant) ; coupé, la série suivante n'a pas d'objectif du coach
+  const [niveauCoach] = useNiveauCoach();
   const minuteurDefile = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (minuteurDefile.current) clearTimeout(minuteurDefile.current); }, []);
   /**
@@ -1405,7 +1409,20 @@ export default function SeanceMuscu() {
     // reprennent les valeurs de celle-ci, qu'il y ait une derniere fois ou non (lib/v2/seances/seriesSaisie.ts)
     // 7 décembre 2026 : une progression prévue par le coach (forme du jour, ressenti) se garde (lib/v2/seance/direct.ts)
     const marquees = ex.sets.map((s, i) => (i === index ? { ...s, done: true, record } : s));
-    const sets = reporterAvecProgression(marquees, index, pasDeCharge(unite)) ?? reporterSerie(marquees, index);
+    const recopiees = reporterAvecProgression(marquees, index, pasDeCharge(unite)) ?? reporterSerie(marquees, index);
+    // 8 décembre 2026 (Houari : « le coach me dit rajoute 1 de plus, mais mon tableau affiche 10 comme la
+    // précédente ») : le coach et le tableau disent la même chose. Coach actif (pas Off, séance en direct) :
+    // son verdict sur la série (plus, pile, moins) et ce qu'il annonce pour la suivante, préremplie avec cette
+    // valeur (lib/v2/seance/objectifCoach.ts). Ça passe avant le préremplissage choisi dans les réglages (« comme
+    // la dernière fois ») : ce réglage décide des valeurs au lancement, le coach ajuste pendant la séance.
+    // Coach sur Off : la recopie habituelle, rien de plus.
+    const coachActif = niveauCoach !== 'off' && !draft.form && !draft.editId;
+    const comparaison = typeof set.plaques === 'number'
+      ? (typeof set.prevPlaques === 'number' ? comparerSerie(set.plaques, set.reps, set.prevPlaques, set.prevReps) : null)
+      : comparerSerie(set.weight, set.reps, set.prevWeight, set.prevReps);
+    const sets = coachActif
+      ? coacherApresSerie(recopiees, index, { comparaison, vise: viseeDe(ex.sets, index), secondes: serieEnDuree(sansPrise(ex.name).base, ex.cible) }).sets
+      : recopiees;
     update((d) => {
       const exercises = d.exercises.map((e) => (e.id === ex.id ? { ...e, sets } : e));
       // 31 octobre 2026 : superset, A puis B sans repos, le repos apres le dernier puis retour au premier (superset.ts)
@@ -2161,9 +2178,9 @@ export default function SeanceMuscu() {
                         }
                         // 7 décembre 2026 (Houari : « il valide sans faire exprès ») : une validation se rattrape d'un toucher
                         const idSerie = e.sets[i]?.id;
-                        if (idSerie) montrerToast(traduire('Série validée'), 'ok', { libelle: traduire('Annuler'), faire: () => { setValue(e.id, idSerie, { done: false, record: false }); update((d) => ({ ...d, restEndsAt: null })); } });
+                        if (idSerie) montrerToast(traduire('Série validée'), 'ok', { libelle: traduire('Annuler'), faire: () => { setValue(e.id, idSerie, { done: false, record: false, verdictCoach: undefined }); update((d) => ({ ...d, restEndsAt: null })); } });
                       }}
-                      onDecocher={(id) => { setValue(e.id, id, { done: false, record: false }); update((d) => ({ ...d, restEndsAt: null })); }}
+                      onDecocher={(id) => { setValue(e.id, id, { done: false, record: false, verdictCoach: undefined }); update((d) => ({ ...d, restEndsAt: null })); }}
                     />
                   )}
                 </View>
@@ -2361,7 +2378,7 @@ export default function SeanceMuscu() {
                   // 7 décembre 2026 (Houari : « j'ai validé sans faire exprès, je ne peux pas revenir en arrière ») :
                   // la coche se retire, la série redevient à faire, et le repos lancé par erreur s'arrête
                   onDecocher={(id) => {
-                    setValue(current.id, id, { done: false, record: false });
+                    setValue(current.id, id, { done: false, record: false, verdictCoach: undefined });
                     update((d) => ({ ...d, restEndsAt: null }));
                   }}
                 />
@@ -3039,7 +3056,12 @@ export default function SeanceMuscu() {
               ? traduire('ENSUITE · SÉRIE {0} SUR {1}, {2}', travailR.indexOf(prochaine) + 1, travailR.length, setLabel(prochaine, unite))
               : nextEx ? traduire('ENSUITE · {0}', sansTiret(traduire(nomFr(sansPrise(nextEx.name).base)))) : null;
             const monte = prochaine && derniere && prochaine.weight > derniere.x.weight + 0.001;
-            const pourquoi = !prochaine || !derniere ? null : monte ? traduire('Le coach monte la charge : tu as tenu la précédente.') : prochaine.weight < derniere.x.weight - 0.001 ? traduire('Le coach baisse un peu pour garder une technique propre.') : traduire('Même charge : vise les mêmes répétitions, ou une de plus.');
+            // 8 décembre 2026 : avec un objectif du coach, la ligne « Objectif du coach » le dit déjà ; « vise les
+            // mêmes répétitions » le contredisait quand il venait d'annoncer une répétition de plus
+            const objProchaine = prochaine?.objectifCoach && !prochaine.done ? prochaine.objectifCoach : null;
+            const pourquoi = !prochaine || !derniere ? null : monte ? traduire('Le coach monte la charge : tu as tenu la précédente.') : prochaine.weight < derniere.x.weight - 0.001 ? traduire('Le coach baisse un peu pour garder une technique propre.') : objProchaine ? null : traduire('Même charge : vise les mêmes répétitions, ou une de plus.');
+            // la phrase du coach : record, dernière série de l'exercice, sinon son verdict (félicite, valide, encourage)
+            const verdictR = derniere?.x.verdictCoach && !derniere.x.record && prochaine ? derniere.x.verdictCoach : null;
             const suiteR = draft.exercises
               .filter((e) => e.id !== current.id && !(e.sets.length > 0 && e.sets.every((x) => x.done)))
               .map((e) => ({ id: e.id, nom: sansPrise(e.name).base, titre: sansTiret(traduire(nomFr(sansPrise(e.name).base))), muscle: e.muscle, cardio: !!e.cardio }));
@@ -3058,7 +3080,7 @@ export default function SeanceMuscu() {
                 ) : null}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                   <StickerSinon nom="coach" taille={30} />
-                  <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{phraseApresSerie(faitesR.length, { derniere: !prochaine, record: !!derniere?.x.record })}</Ink>
+                  <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{verdictR ? phraseVerdict(verdictR, faitesR.length) : phraseApresSerie(faitesR.length, { derniere: !prochaine, record: !!derniere?.x.record })}</Ink>
                   {/* 7 décembre 2026 (Houari : « ce serait génial de pouvoir réécouter l'audio ») : le coach redit ses phrases */}
                   {(() => {
                     if (!derniere) return null;
@@ -3066,7 +3088,7 @@ export default function SeanceMuscu() {
                     const comparaison = typeof x.plaques === 'number'
                       ? (typeof x.prevPlaques === 'number' ? comparerSerie(x.plaques, x.reps, x.prevPlaques, x.prevReps) : null)
                       : comparerSerie(x.weight, x.reps, x.prevWeight, x.prevReps);
-                    const clips = clipsSerieValidee({ n: faitesR.length, record: !!x.record, derniereExo: !prochaine, comparaison, restantes: travailR.filter((y) => !y.done).length });
+                    const clips = clipsSerieValidee({ n: faitesR.length, record: !!x.record, derniereExo: !prochaine, comparaison, restantes: travailR.filter((y) => !y.done).length, verdict: x.verdictCoach ?? null, dispo: peutDire });
                     if (!peutDire(clips[0])) return null;
                     return (
                       <Pressable
@@ -3107,12 +3129,13 @@ export default function SeanceMuscu() {
                 {prochaine ? (
                   // 7 décembre 2026 (Houari : « c'est chiant de naviguer pendant mon repos pour ajouter du poids ») : la série
                   // qui vient se règle ici, sans quitter le repos : charge et répétitions avec moins et plus
+                  // 8 décembre 2026 (Houari : « de 1 en 1, comme avant, pas 2,5 ») : 1 kg ou 1 lb par appui
                   <View style={{ borderRadius: 18, backgroundColor: blancA(0.85), padding: 12, gap: 8 }}>
                     <Ink size={12} weight="black" color={encre} style={{ letterSpacing: 0.8 }} numberOfLines={1}>{traduire('ENSUITE · SÉRIE {0} SUR {1}', travailR.indexOf(prochaine) + 1, travailR.length)}</Ink>
                     <View style={{ flexDirection: 'row', gap: 10 }}>
                       {([
                         ...(prochaine.weight > 0 || derniere?.x.weight
-                          ? [{ cle: 'kg', valeur: fmtNum(saisieDepuisKg(prochaine.weight, unite)), unite: unite === 'lb' ? 'lb' : 'kg', moins: () => setValue(current.id, prochaine.id, { weight: Math.max(0, prochaine.weight - pasDeCharge(unite)) }), plus: () => setValue(current.id, prochaine.id, { weight: prochaine.weight + pasDeCharge(unite) }) }]
+                          ? [{ cle: 'kg', valeur: fmtNum(saisieDepuisKg(prochaine.weight, unite)), unite: unite === 'lb' ? 'lb' : 'kg', moins: () => setValue(current.id, prochaine.id, { weight: Math.max(0, kgDepuisSaisie(Math.round(saisieDepuisKg(prochaine.weight, unite) * 10) / 10 - 1, unite)) }), plus: () => setValue(current.id, prochaine.id, { weight: kgDepuisSaisie(Math.round(saisieDepuisKg(prochaine.weight, unite) * 10) / 10 + 1, unite) }) }]
                           : []),
                         { cle: 'reps', valeur: String(prochaine.reps), unite: traduire('rép.'), moins: () => setValue(current.id, prochaine.id, { reps: Math.max(1, prochaine.reps - 1) }), plus: () => setValue(current.id, prochaine.id, { reps: prochaine.reps + 1 }) },
                       ] as const).map((r) => (
@@ -3120,16 +3143,31 @@ export default function SeanceMuscu() {
                           <Pressable onPress={() => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); r.moins(); }} accessibilityRole="button" accessibilityLabel={r.cle === 'kg' ? traduire('Baisser la charge') : traduire('Une répétition de moins')} hitSlop={4} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? 'rgba(29,32,41,0.12)' : 'rgba(29,32,41,0.06)' })}>
                             <Ink size={20} weight="black" color={encre}>−</Ink>
                           </Pressable>
-                          <View style={{ alignItems: 'center' }}>
-                            <Ink size={20} weight="black" color={encre} style={{ fontVariant: ['tabular-nums'] }}>{r.valeur}</Ink>
-                            <Ink size={10.5} weight="extraBold" color={encre} style={{ opacity: 0.6 }}>{r.unite}</Ink>
-                          </View>
+                          {(() => {
+                            // 8 décembre 2026 : les répétitions annoncées par le coach ressortent (couleur d'accent, badge « +1 »)
+                            const obj = r.cle === 'reps' && objProchaine ? objProchaine : null;
+                            const badge = obj ? badgeObjectif(prochaine) : null;
+                            return (
+                              <View style={{ alignItems: 'center' }} accessible accessibilityLabel={r.cle === 'reps' ? a11yReps(prochaine) : `${r.valeur} ${r.unite}`}>
+                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                                  <Ink size={20} weight="black" color={obj ? c.accentText : encre} style={{ fontVariant: ['tabular-nums'] }}>{r.valeur}</Ink>
+                                  {badge ? (
+                                    <Reanimated.View entering={mouvementReduit === false ? ZoomIn.springify().damping(12) : undefined} style={{ paddingHorizontal: 6, paddingVertical: 1, borderRadius: 8, backgroundColor: c.accent }}>
+                                      <Ink size={11} weight="black" color="#FFFFFF">{badge}</Ink>
+                                    </Reanimated.View>
+                                  ) : null}
+                                </View>
+                                <Ink size={10.5} weight="extraBold" color={encre} style={{ opacity: 0.6 }}>{r.unite}</Ink>
+                              </View>
+                            );
+                          })()}
                           <Pressable onPress={() => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); r.plus(); }} accessibilityRole="button" accessibilityLabel={r.cle === 'kg' ? traduire('Monter la charge') : traduire('Une répétition de plus')} hitSlop={4} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? 'rgba(29,32,41,0.12)' : 'rgba(29,32,41,0.06)' })}>
                             <Ink size={20} weight="black" color={encre}>+</Ink>
                           </Pressable>
                         </View>
                       ))}
                     </View>
+                    {objProchaine ? <Ink size={12.5} weight="black" color={c.accentText}>{traduire('Objectif du coach : {0}', objProchaine.reps)}</Ink> : null}
                     {pourquoi ? <Ink size={12.5} weight="bold" color={encre} style={{ opacity: 0.75 }}>{pourquoi}</Ink> : null}
                   </View>
                 ) : ensuite ? (

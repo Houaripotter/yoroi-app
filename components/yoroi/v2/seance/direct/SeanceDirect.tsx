@@ -21,7 +21,9 @@ import { ton } from '@/components/yoroi/v2/seance/pastel';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
-import { selectionAsync } from '@/lib/v2/vibrations';
+import { impactAsync, ImpactFeedbackStyle, selectionAsync } from '@/lib/v2/vibrations';
+import { appuiReglage, etiquettePas, grosPasMaintenu, pasDuReglage, type CleReglage } from '@/lib/v2/seance/pasReglage';
+import { delaiRepetition, heureAppui, RAFALE_VIDE, REPETITION_GROS_MS, REPETITION_MS, valeurSuivante, type Rafale } from '@/lib/v2/seances/pasRapide';
 import { fmtNum } from '@/lib/v2/seance/format';
 import { kgDepuisSaisie, saisieDepuisKg } from '@/lib/v2/unitePoids';
 import { disquesParCote, type MonMateriel } from '@/lib/v2/seance/disques';
@@ -33,6 +35,7 @@ import { traduire } from '@/lib/i18n/tr';
 import { dureeCibleSerie } from '@/lib/v2/seance/horloge';
 import { ChronoSerie } from '@/components/yoroi/v2/seance/horloge/ChronoSerie';
 import { changementsReglage, serieCiblee, toucherCase, type CleSerie } from '@/lib/v2/seance/selectionSerie';
+import { a11yReps, badgeObjectif } from '@/lib/v2/seance/objectifCoach';
 
 const OR = { fond: '#FFF1C9', encre: '#8A6200', vif: '#D9A21B' };
 const VERT = '#1C6B45';
@@ -111,8 +114,14 @@ export function texteDisques(nom: string, kg: number, unite: Unite, materiel?: M
  * directement, et la coche. Toucher une coche verte la retire : la série redevient à faire et se corrige.
  * Les séries d'échauffement n'y sont jamais (elles ont leur étape).
  */
-function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onToucher, onFinSaisie, entier }: {
+function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onToucher, onFinSaisie, entier, objectif }: {
   valeur: number;
+  /**
+   * 8 décembre 2026 (Houari : « mets le +1, avec une couleur, encourage ») : la valeur annoncée par le coach.
+   * La case passe à la couleur d'accent (celle de la coche qui pulse), le badge « +1 » à côté du nombre, et le
+   * lecteur d'écran dit « 11 répétitions, objectif du coach ».
+   */
+  objectif?: { badge: string | null; a11y: string } | null;
   onValeur: (v: number) => void;
   label: string;
   actif: boolean;
@@ -131,7 +140,8 @@ function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onT
   const c = theme.colors;
   const texte = fmtNum(valeur);
   const fond = fait ? 'transparent' : actif || choisie ? c.surface : c.fillSoft;
-  const cadre = choisie || (actif && !fait) ? 1.5 : 0;
+  const cadre = choisie || (actif && !fait) || objectif ? 1.5 : 0;
+  const mouvementReduit = useMouvementReduit();
   // 7 décembre 2026 (Houari : « pas le clavier, les gros − / + ») : la case n'ouvre plus le clavier au premier
   // toucher. Elle choisit la série (la rangée − / + vient dessous) ; le clavier vient au deuxième toucher.
   if (saisie) {
@@ -159,12 +169,21 @@ function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onT
       delayLongPress={380}
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityValue={{ text: texte }}
+      accessibilityValue={{ text: objectif ? objectif.a11y : texte }}
       accessibilityHint={choisie ? traduire('Touche encore pour taper une valeur') : traduire('Touche pour régler avec moins et plus')}
       hitSlop={2}
       style={({ pressed }) => ({ flex: 1, minHeight: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.border : fond, borderWidth: cadre, borderColor: c.accent })}
     >
-      <Ink size={16} weight="black" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontVariant: ['tabular-nums'] }}>{entier ? traduire('{0} plq', texte) : texte}</Ink>
+      <Ink size={16} weight="black" color={objectif ? c.accentText : undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontVariant: ['tabular-nums'] }}>{entier ? traduire('{0} plq', texte) : texte}</Ink>
+      {objectif?.badge ? (
+        <Reanimated.View
+          key={objectif.badge}
+          entering={mouvementReduit === false ? ZoomIn.springify().damping(12) : undefined}
+          style={{ position: 'absolute', top: -7, right: -5, minWidth: 24, paddingHorizontal: 5, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent }}
+        >
+          <Ink size={10.5} weight="black" color="#FFFFFF">{objectif.badge}</Ink>
+        </Reanimated.View>
+      ) : null}
     </Pressable>
   );
 }
@@ -172,13 +191,75 @@ function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onT
 /**
  * 7 décembre 2026 (Houari : « c'est compliqué à noter, il faut leur faciliter avec plus et moins ») : sous la série
  * en cours, deux gros réglages − / + (charge et répétitions). Le clavier reste possible en touchant la case.
+ * 8 décembre 2026 (Houari : « ça doit monter de 1 en 1, comme avant, puis accélérer, 5, 10 ») : pas de 1, et
+ * l'accélération du Stepper (lib/v2/seance/pasReglage.ts) en appuis rapprochés comme en appui maintenu. Une
+ * vibration légère à chaque pas (réglage Vibrations respecté par lib/v2/vibrations), un choc un peu plus marqué
+ * et une bulle « +5 », « +10 » quand le pas change. `nombre` et `onValeur` : dans l'unité affichée.
  */
-function Reglage({ libelle, valeur, onMoins, onPlus, nomA11y }: { libelle: string; valeur: string; onMoins: () => void; onPlus: () => void; nomA11y: string }) {
+function Reglage({ libelle, nombre, format, cle, max, onValeur, nomA11y, pasBase, lb = false }: { libelle: string; nombre: number; format: (v: number) => string; cle: CleReglage; max: number; onValeur: (v: number) => void; nomA11y: string; /** un pas imposé, sans accélération (5 secondes) */ pasBase?: number; /** en livres : le saut est de 20 */ lb?: boolean }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
-  const bouton = (icone: 'minus' | 'plus', faire: () => void, a11y: string) => (
+  const valeurRef = React.useRef(nombre);
+  React.useEffect(() => { valeurRef.current = nombre; }, [nombre]);
+  // le dernier onValeur (les séries changent pendant un appui maintenu)
+  const onValeurRef = React.useRef(onValeur);
+  onValeurRef.current = onValeur;
+  const rafale = React.useRef<Rafale>(RAFALE_VIDE);
+  const heureTape = React.useRef(0);
+  const minuteur = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [bulle, setBulle] = React.useState<string | null>(null);
+  const finBulle = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const arreter = () => {
+    if (minuteur.current) clearTimeout(minuteur.current);
+    minuteur.current = null;
+  };
+  React.useEffect(() => () => { arreter(); if (finBulle.current) clearTimeout(finBulle.current); }, []);
+  const montrerBulle = (t: string | null) => {
+    if (finBulle.current) clearTimeout(finBulle.current);
+    setBulle(t);
+    if (t) finBulle.current = setTimeout(() => setBulle(null), 900);
+  };
+  /** applique une valeur ; changePas : le pas vient de changer (choc plus marqué, bulle) */
+  const poser = (v: number, dir: 1 | -1, gros: number | null, changePas: boolean) => {
+    if (v === valeurRef.current) return false;
+    valeurRef.current = v;
+    onValeurRef.current(v);
+    if (changePas) {
+      impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
+      montrerBulle(etiquettePas(dir, gros));
+    } else tic();
+    return true;
+  };
+  const appui = (dir: 1 | -1) => {
+    const avant = rafale.current;
+    const r = appuiReglage(avant, cle, dir, valeurRef.current, heureTape.current || Date.now(), max, pasBase, lb);
+    rafale.current = r.rafale;
+    const grosAvant = avant.bouton === r.rafale.bouton && r.rafale.compte > 1 ? grosPasMaintenu(cle, r.rafale.compte - 1, pasBase, lb) : null;
+    poser(r.valeur, dir, r.gros, r.gros !== grosAvant);
+  };
+  const maintenir = (dir: 1 | -1) => {
+    arreter();
+    rafale.current = RAFALE_VIDE;
+    let rang = 0;
+    let avant: number | null = null;
+    const pas = () => {
+      rang += 1;
+      const gros = grosPasMaintenu(cle, rang, pasBase, lb);
+      const v = valeurSuivante(valeurRef.current, dir, pasDuReglage(cle, pasBase).pas, gros, 0, max);
+      const change = gros !== avant;
+      avant = gros;
+      if (!poser(v, dir, gros, change)) return arreter();
+      minuteur.current = setTimeout(pas, cle === 'reps' ? delaiRepetition(rang) : gros ? REPETITION_GROS_MS : REPETITION_MS);
+    };
+    pas();
+  };
+  const bouton = (icone: 'minus' | 'plus', dir: 1 | -1, a11y: string) => (
     <Pressable
-      onPress={() => { selectionAsync().catch(() => {}); faire(); }}
+      onPressIn={(e) => { heureTape.current = heureAppui(e); }}
+      onPress={() => appui(dir)}
+      onLongPress={() => maintenir(dir)}
+      onPressOut={arreter}
+      delayLongPress={280}
       accessibilityRole="button"
       accessibilityLabel={a11y}
       hitSlop={6}
@@ -189,12 +270,17 @@ function Reglage({ libelle, valeur, onMoins, onPlus, nomA11y }: { libelle: strin
   );
   return (
     <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-      {bouton('minus', onMoins, traduire('Moins : {0}', nomA11y))}
+      {bouton('minus', -1, traduire('Moins : {0}', nomA11y))}
       <View style={{ flex: 1, alignItems: 'center' }}>
-        <Ink size={17} weight="black" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{valeur}</Ink>
+        <Ink size={17} weight="black" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{format(nombre)}</Ink>
         <Ink size={10.5} weight="extraBold" color={c.textSecondary}>{libelle}</Ink>
+        {bulle ? (
+          <View pointerEvents="none" style={{ position: 'absolute', top: -14, paddingHorizontal: 7, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent }}>
+            <Ink size={11} weight="black" color="#FFFFFF">{bulle}</Ink>
+          </View>
+        ) : null}
       </View>
-      {bouton('plus', onPlus, traduire('Plus : {0}', nomA11y))}
+      {bouton('plus', 1, traduire('Plus : {0}', nomA11y))}
     </View>
   );
 }
@@ -291,8 +377,8 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
   const materiel = useMaBarre(unite);
   const vertFond = theme.isDark ? 'rgba(143,224,180,0.14)' : '#E6F4EC';
   const vertCoche = theme.isDark ? '#3FAF74' : '#2E9E5B';
-  // un cran de charge : 2,5 kg, ou 5 lb
-  const cran = pas && pas > 0 ? pas : lb ? kgDepuisSaisie(5, unite) : 2.5;
+  // 8 décembre 2026 : `pas` n'est plus utilisé par les − / + (pas de 1 et accélération, lib/v2/seance/pasReglage.ts)
+  void pas;
   // la série choisie (lib/v2/seance/selectionSerie.ts) et la case ouverte au clavier
   const [choisieLocale, setChoisieLocale] = React.useState<string | null>(null);
   const controle = onChoisir !== undefined;
@@ -377,6 +463,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
                 />
               )}
               <CaseNombre
+                objectif={s.objectifCoach && !s.done ? { badge: badgeObjectif(s), a11y: a11yReps(s, !!enDuree) } : null}
                 valeur={s.reps}
                 label={enDuree ? traduire('Secondes de la série {0}', k + 1) : traduire('Répétitions de la série {0}', k + 1)}
                 actif={enCours}
@@ -430,27 +517,52 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
                   <Reglage
                     libelle={traduire('plaques')}
                     nomA11y={traduire('plaques')}
-                    valeur={String(s.plaques ?? 0)}
-                    onMoins={() => regler(s.id, 'plaques', Math.max(0, (s.plaques ?? 0) - 1))}
-                    onPlus={() => regler(s.id, 'plaques', (s.plaques ?? 0) + 1)}
+                    cle="plaques"
+                    max={200}
+                    nombre={s.plaques ?? 0}
+                    format={(v) => String(v)}
+                    onValeur={(v) => regler(s.id, 'plaques', v)}
                   />
                 ) : (
                   <Reglage
                     libelle={lb ? 'lb' : 'kg'}
                     nomA11y={traduire('charge')}
-                    valeur={fmtNum(lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight)}
-                    onMoins={() => regler(s.id, 'weight', Math.max(0, Math.round((s.weight - cran) * 1000) / 1000))}
-                    onPlus={() => regler(s.id, 'weight', Math.round((s.weight + cran) * 1000) / 1000)}
+                    cle="weight"
+                    lb={lb}
+                    max={lb ? 1100 : 500}
+                    nombre={lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight}
+                    format={fmtNum}
+                    onValeur={(v) => regler(s.id, 'weight', lb ? kgDepuisSaisie(v, unite) : v)}
                   />
                 )}
-                <Reglage
-                  libelle={enDuree ? traduire('s') : traduire('rép.')}
-                  nomA11y={enDuree ? traduire('secondes') : traduire('répétitions')}
-                  valeur={String(s.reps)}
-                  onMoins={() => regler(s.id, 'reps', Math.max(0, s.reps - pasReps))}
-                  onPlus={() => regler(s.id, 'reps', Math.min(maxReps, s.reps + pasReps))}
-                />
+                {enDuree ? (
+                  <Reglage
+                    libelle={traduire('s')}
+                    nomA11y={traduire('secondes')}
+                    cle="reps"
+                    max={maxReps}
+                    nombre={s.reps}
+                    format={(v) => String(v)}
+                    // en secondes, le pas de 5 reste (un pas de 1 seconde n'a pas de sens au gainage)
+                    pasBase={pasReps}
+                    onValeur={(v) => regler(s.id, 'reps', v)}
+                  />
+                ) : (
+                  <Reglage
+                    libelle={traduire('rép.')}
+                    nomA11y={traduire('répétitions')}
+                    cle="reps"
+                    max={maxReps}
+                    nombre={s.reps}
+                    format={(v) => String(v)}
+                    onValeur={(v) => regler(s.id, 'reps', v)}
+                  />
+                )}
               </View>
+            ) : null}
+            {/* 8 décembre 2026 : ce que le coach annonce pour cette série, en clair sous la ligne */}
+            {s.objectifCoach && !s.done && (enCours || avecReglage) ? (
+              <Ink size={12} weight="black" color={c.accentText} style={{ paddingLeft: 8, paddingTop: 4 }}>{traduire('Objectif du coach : {0}', s.objectifCoach.reps)}</Ink>
             ) : null}
             {/* 7 décembre 2026 (Hevy) : série tenue, le chronomètre remplit la durée (horloge/ChronoSerie.tsx) */}
             {enDuree && enCours && !s.done ? (

@@ -62,6 +62,9 @@ export type LiveSet = {
   conseil?: number;
   prevu?: number;
   ressenti?: 'facile' | 'correct' | 'dur';
+  /** 8 décembre 2026 : ce que le coach annonce pour cette série, et son verdict une fois faite (lib/v2/seance/objectifCoach.ts) */
+  objectifCoach?: import('@/lib/v2/seance/objectifCoach').ObjectifCoach;
+  verdictCoach?: import('@/lib/v2/seance/objectifCoach').Verdict;
 };
 
 export type LiveExercise = {

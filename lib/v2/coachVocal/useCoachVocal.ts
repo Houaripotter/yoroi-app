@@ -22,9 +22,11 @@ import { claquettesAuLieuDuCoach, montreSonne } from '@/lib/v2/seance/sonneurRep
 import { chargeVaMonter, evenementsEntre, prochaineEstDerniere } from './brouillon';
 import { decider, etatInitial, objectifDuProfil, REPERE_REPOS_S, type EvenementCoach, type NiveauCoach, type ObjectifCoach } from './moteur';
 import { useNiveauCoach } from './reglages';
-import { dire, direSuite, taire } from './lecteur';
-import { clipLenteur, clipPendantSerie, clipsEntre } from './voixHouari';
+import { dire, direSuite, peutDire, taire } from './lecteur';
+import { clipLenteur, clipPendantSerie, clipsEntre, idAstuce } from './voixHouari';
 import { comparerSerie } from '@/lib/v2/seance/direct';
+import { ficheDe } from '@/lib/v2/programmes/fiches';
+import { sansPrise } from '@/lib/v2/seance/prise';
 
 type Seances = Parameters<typeof seancesDeLExo>[0];
 
@@ -56,6 +58,18 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances,
   const lenteurDite = useRef(false);
   const compteurPendant = useRef(0);
   const pendant = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // 8 décembre 2026 : l'astuce technique, une fois par exercice et par séance (pas à chaque repos)
+  const astucesDites = useRef(new Set<string>());
+  const astuce = useCallback((ex: { id?: string; name?: string }, n: number): string | null => {
+    if (!ex.id || !ex.name || astucesDites.current.has(ex.id)) return null;
+    const base = sansPrise(ex.name).base;
+    const fiche = ficheDe(base);
+    if (!fiche || !fiche.consignes.length) return null;
+    const id = idAstuce(base, n % fiche.consignes.length);
+    if (!peutDire(id)) return null;
+    astucesDites.current.add(ex.id);
+    return id;
+  }, []);
   const femmeRef = useRef(femme);
   femmeRef.current = femme;
 
@@ -119,12 +133,12 @@ export function useCoachVocal(draft: MuscuDraft | null, toutesSeances?: Seances,
     if (evs.some((e) => e.type === 'setDone')) annulerDistraction();
     // 7 décembre 2026 : en motivant, une série cochée, c'est la voix de Houari qui parle (voixHouari.ts).
     // Le moteur tourne quand même pour tenir ses comptes (record, moitié, garde fous), mais se tait cette fois.
-    const clips = reglages.current.niveau === 'motivant' && evs.some((e) => e.type === 'setDone') ? clipsEntre(prec, draft, comparerSerie) : [];
+    const clips = reglages.current.niveau === 'motivant' && evs.some((e) => e.type === 'setDone') ? clipsEntre(prec, draft, comparerSerie, peutDire, astuce) : [];
     if (clips.length) {
       emettre(evs, true);
       void direSuite(clips);
     } else if (evs.length) emettre(evs);
-  }, [draft, actif, emettre, annulerDistraction]);
+  }, [draft, actif, emettre, annulerDistraction, astuce]);
 
   // repos : dix secondes avant la fin, puis la reprise (ou la dernière série)
   const finRepos = draft?.restEndsAt ?? null;
