@@ -3,7 +3,7 @@
  * Compte privé par défaut. Pas de Realtime : on tire pour recharger, et l'écran se met à jour quand
  * une publication, un j'aime ou un commentaire change (événement YOROI_FIL_CHANGED).
  */
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DeviceEventEmitter, FlatList, RefreshControl, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -23,14 +23,17 @@ import { logger } from '@/lib/security/logger';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
+import { elementsFil } from '@/lib/v2/social/aJour';
+import type { ElementFil } from '@/lib/v2/social/aJour';
+import { BoutonAnciennes, CarteAJour } from '@/components/yoroi/v2/fil/CarteAJour';
 import { appliquerJaime, estEvenementJaime, fusionnerFil } from '@/lib/v2/social/filOptimiste';
 import { SqueletteFil } from '@/components/yoroi/v2/fil/Squelettes';
 import { StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
 import { TEINTE_ACTUALISER } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import type { Publication } from '@/lib/v2/social/fil';
 
-/** La clé d'une carte : l'identifiant de la publication, stable */
-const cle = (p: Publication) => p.id;
+/** La clé d'un élément du fil : l'identifiant de la publication, ou « a_jour », « anciennes » */
+const cle = (e: ElementFil<Publication>) => e.cle;
 
 /** L'espace entre deux cartes (stable : pas recréé à chaque rendu) */
 function Separateur() {
@@ -45,6 +48,8 @@ export default function FilScreen() {
   const social = usePretSocial();
   const [pubs, setPubs] = useState<Publication[] | null>(null);
   const [fin, setFin] = useState(false);
+  // 8 décembre 2026 (passe premium, respect du temps) : les publications plus anciennes restent repliées
+  const [deplie, setDeplie] = useState(false);
   const [tire, setTire] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   // 6 décembre 2026 : une erreur de lecture n'est pas un fil vide (pas de réseau le plus souvent)
@@ -84,8 +89,12 @@ export default function FilScreen() {
     return () => sub.remove();
   }, [social.etape, charger]);
 
+  const elements = useMemo(() => (pubs ? elementsFil(pubs, { maintenant: new Date(), fin, deplie }) : []), [pubs, fin, deplie]);
+  const aJour = elements.some((e) => e.type === 'a_jour');
+
   const suite = async () => {
-    if (fin || enCours.current || !pubs?.length) return;
+    // « Tu es à jour » : on ne charge plus rien tant que les publications plus anciennes ne sont pas demandées
+    if (fin || enCours.current || !pubs?.length || (aJour && !deplie)) return;
     enCours.current = true;
     try {
       const r = await lireFil(pubs[pubs.length - 1].created_at);
@@ -110,7 +119,18 @@ export default function FilScreen() {
   const ouvrir = useCallback((p: Publication) => router.push({ pathname: '/publication/[id]', params: { id: p.id } }), [router]);
   const signaler = useCallback((p: Publication) => setSignalement({ cible: { type: 'post', id: p.id }, auteurId: p.author, pseudo: p.pseudo }), []);
   const retirer = useCallback((id: string, auteur?: string) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur))), []);
-  const rendu = useCallback(({ item }: { item: Publication }) => <CartePublication p={item} onOuvrir={ouvrir} onSignaler={signaler} onRetiree={retirer} />, [ouvrir, signaler, retirer]);
+  const deplier = useCallback(() => setDeplie(true), []);
+  const rendu = useCallback(
+    ({ item }: { item: ElementFil<Publication> }) =>
+      item.type === 'pub' ? (
+        <CartePublication p={item.p} onOuvrir={ouvrir} onSignaler={signaler} onRetiree={retirer} />
+      ) : item.type === 'a_jour' ? (
+        <CarteAJour recentes={item.recentes} />
+      ) : (
+        <BoutonAnciennes deplie={item.deplie} onPress={deplier} />
+      ),
+    [ouvrir, signaler, retirer, deplier],
+  );
 
   const entete = (
     <View style={{ gap: 16, marginBottom: 16 }}>
@@ -138,7 +158,7 @@ export default function FilScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <FlatList
-        data={pubs ?? []}
+        data={elements}
         keyExtractor={cle}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 40, maxWidth: 640, width: '100%', alignSelf: 'center' }}
         ItemSeparatorComponent={Separateur}

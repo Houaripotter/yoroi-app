@@ -13,7 +13,7 @@
  * Données chargées au montage, rechargées sur événement (règle du projet : pas de useFocusEffect pour charger).
  */
 import { CarteMessenger } from '@/components/messenger/CarteMessenger';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DeviceEventEmitter, Image, Pressable, ScrollView, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -43,6 +43,8 @@ import { logger } from '@/lib/security/logger';
 import { FIL_CHANGED_EVENT, lireFilSource, suivre } from '@/lib/v2/social/fil';
 import { appliquerJaime, estEvenementJaime, fusionnerFil, geste, marquerSuivi } from '@/lib/v2/social/filOptimiste';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
+import { elementsFil } from '@/lib/v2/social/aJour';
+import { BoutonAnciennes, CarteAJour } from '@/components/yoroi/v2/fil/CarteAJour';
 import type { SourceFil } from '@/lib/v2/social/fil';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
@@ -277,6 +279,8 @@ export default function AmisScreen() {
   const [pubs, setPubs] = useState<Publication[] | null>(null);
   // 7 décembre 2026 (Houari : « pareil qu'INRO ») : Découvrir, Abonnements, Amis
   const [source, setSource] = useState<SourceFil>('decouvrir');
+  // 8 décembre 2026 (passe premium, respect du temps) : les publications plus anciennes restent repliées
+  const [deplie, setDeplie] = useState(false);
   // 6 décembre 2026 : sans réseau, on le dit, au lieu d'afficher un fil vide
   const [horsLigne, setHorsLigne] = useState(false);
   const [signalement, setSignalement] = useState<SignalementOuvert>(null);
@@ -417,6 +421,9 @@ export default function AmisScreen() {
     });
   }, []);
 
+  // « Tu es à jour » : les publications des derniers jours, puis la carte, puis les plus anciennes sur demande
+  const elements = useMemo(() => (pubs ? elementsFil(pubs, { maintenant: new Date(), fin: pubs.length < 20, deplie }) : []), [pubs, deplie]);
+
   // ---- FIL ----
   const partieFil = (
     <>
@@ -432,24 +439,30 @@ export default function AmisScreen() {
       </Pressable>
       <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderBottomWidth: 1, borderColor: c.divider }}>
         {([['decouvrir', traduire('Découvrir')], ['abonnements', traduire('Abonnements')], ['amis', traduire('Amis')]] as const).map(([id, label]) => (
-          <Pressable key={id} onPress={() => { tapLeger(); setPubs(null); setSource(id); }} accessibilityRole="tab" accessibilityState={{ selected: source === id }} style={{ flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: source === id ? c.accent : 'transparent' }}>
+          <Pressable key={id} onPress={() => { tapLeger(); if (id === source) return; setPubs(null); setDeplie(false); setSource(id); }} accessibilityRole="tab" accessibilityState={{ selected: source === id }} style={{ flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: source === id ? c.accent : 'transparent' }}>
             <Ink size={15} weight="black" color={source === id ? c.ink : c.textSecondary}>{label}</Ink>
           </Pressable>
         ))}
       </View>
       {pubs && pubs.length ? (
-        pubs.map((p) => (
-          <CartePublication
-            key={p.id}
-            p={p}
-            onOuvrir={ouvrirPub}
-            onProfil={voirAuteur}
-            onQuiAime={quiAimePub}
-            onSignaler={signalerPub}
-            onRetiree={retirerPub}
-            onSuivre={suivrePub}
-          />
-        ))
+        elements.map((el) =>
+          el.type === 'pub' ? (
+            <CartePublication
+              key={el.cle}
+              p={el.p}
+              onOuvrir={ouvrirPub}
+              onProfil={voirAuteur}
+              onQuiAime={quiAimePub}
+              onSignaler={signalerPub}
+              onRetiree={retirerPub}
+              onSuivre={suivrePub}
+            />
+          ) : el.type === 'a_jour' ? (
+            <CarteAJour key={el.cle} recentes={el.recentes} />
+          ) : (
+            <BoutonAnciennes key={el.cle} deplie={el.deplie} onPress={() => setDeplie(true)} />
+          ),
+        )
       ) : pubs && horsLigne ? (
         <CarteHorsLigne onReessayer={chargerFil} />
       ) : pubs ? (
@@ -468,7 +481,7 @@ export default function AmisScreen() {
         // 8 décembre 2026 (passe premium) : la forme des publications pendant le chargement, pas un écran vide
         <SqueletteFil />
       )}
-      {pubs && pubs.length >= 20 ? (
+      {pubs && pubs.length >= 20 && (deplie || !elements.some((e) => e.type === 'a_jour')) ? (
         <Pressable onPress={() => router.push('/fil')} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Voir tout le fil')}</Ink>
         </Pressable>
