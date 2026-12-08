@@ -38,6 +38,7 @@
 "Chrono" = "Stopper";
 "Chrono combat" = "Küzdőstopper";
 "Chrono terminé" = "Stopper vége";
+"Claquettes à 10 s" = "Csattogó 10 mp-nél";
 "Combat" = "Meccs";
 "Combat dans" = "Meccsig hátra";
 "Combat passé" = "Lezajlott meccs";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Mérés";
 "Poids" = "Testsúly";
+"Poids du corps" = "Testsúly";
 "Prochain combat" = "Következő meccs";
 "Préparation" = "Felkészülés";
 "Rang %@ sur %@" = "Rang: %@/%@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Legutóbbiak";
 "Réglages" = "Beállítások";
+"Régler la charge avec la couronne" = "Terhelés állítása a koronával";
+"Régler les répétitions avec la couronne" = "Ismétlések állítása a koronával";
 "Répéter" = "Ismétlés";
 "Scènes illustrées" = "Illusztrált jelenetek";
 "Semaine" = "Hét";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Edzés befejezve";
 "Série %@ sur %@" = "Sorozat: %@/%@";
 "Série faite" = "Sorozat kész";
+"Série validée" = "Sorozat érvényesítve";
 "Série {0} sur {1}" = "Sorozat: {0}/{1}";
 "Ta semaine" = "A heted";
+"Ta séance" = "Az edzésed";
 "Temps écoulé" = "Eltelt idő";
 "Terminer" = "Befejezés";
 "Terminé" = "Kész";
@@ -212,5 +218,3 @@
 "Écouter" = "Meghallgatás";
 "Épinglés" = "Kitűzve";
 "à %@" = "%@ órakor";
-"Ta séance" = "Az edzésed";
-"Claquettes à 10 s" = "Csattogó 10 mp-nél";
