@@ -47,8 +47,14 @@ describe('filtres Sentry (beforeSend, beforeBreadcrumb)', () => {
     jest.isolateModules(() => {
       jest.doMock('react-native', () => ({ Platform: { OS: 'ios' }, TurboModuleRegistry: { get: () => null }, NativeModules: {} }));
       jest.doMock('expo-modules-core', () => ({ requireOptionalNativeModule: () => null }));
+      // 8 decembre 2026 : les filtres ne laissent rien passer avant init ; ici, rapports et mesure acceptes
+      const dev = (global as any).__DEV__;
+      (global as any).__DEV__ = false;
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      f = require('@/utils/telemetryTransport').__filtresSentry;
+      const t = require('@/utils/telemetryTransport');
+      void t.transport.init(true, true);
+      (global as any).__DEV__ = dev;
+      f = t.__filtresSentry;
     });
     return f as { filtrerEvenement: (e: any) => any; filtrerFilAriane: (b: any) => any };
   }

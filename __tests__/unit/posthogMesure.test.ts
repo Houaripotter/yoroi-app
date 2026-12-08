@@ -296,7 +296,8 @@ describe('PostHog : branche sur track()', () => {
     jest.dontMock('posthog-react-native');
   });
 
-  function charger(opts: { appareil: boolean; cle: string }) {
+  // 8 decembre 2026 (RGPD) : stockage : la reponse deja donnee ('@yoroi_mesure_accord') ou l'ancien interrupteur
+  function charger(opts: { appareil: boolean; cle: string; stockage?: Record<string, string> }) {
     (global as any).__DEV__ = false;
     if (opts.cle) process.env.EXPO_PUBLIC_POSTHOG_KEY = opts.cle;
     else delete process.env.EXPO_PUBLIC_POSTHOG_KEY;
@@ -306,6 +307,19 @@ describe('PostHog : branche sur track()', () => {
     jest.isolateModules(() => {
       jest.doMock('react-native', () => ({ Platform: { OS: 'ios' }, TurboModuleRegistry: { get: () => null }, NativeModules: {} }));
       jest.doMock('expo-modules-core', () => ({ requireOptionalNativeModule: (n: string) => (n === 'ExpoDevice' ? { isDevice: opts.appareil } : null) }));
+      const memoire: Record<string, string> = { '@yoroi_mesure_accord': 'oui', ...(opts.stockage ?? {}) };
+      for (const [k, v] of Object.entries(memoire)) if (v === '') delete memoire[k];
+      jest.doMock('@react-native-async-storage/async-storage', () => ({
+        __esModule: true,
+        default: {
+          getItem: (k: string) => Promise.resolve(k in memoire ? memoire[k] : null),
+          setItem: (k: string, v: string) => {
+            memoire[k] = v;
+            return Promise.resolve();
+          },
+          multiSet: () => Promise.resolve(),
+        },
+      }));
       jest.doMock('posthog-react-native', () => ({
         PostHog: class {
           constructor() {
@@ -354,13 +368,63 @@ describe('PostHog : branche sur track()', () => {
     ]);
   });
 
-  it('l interrupteur des Reglages coupe PostHog comme Firebase et Sentry', async () => {
+  it('l interrupteur des Reglages coupe PostHog comme Firebase', async () => {
     const { tel, captures, etat } = charger({ appareil: true, cle: 'phc_test' });
     await tel.initTelemetry();
     await tel.setConsentement(false);
     expect(etat.optOut).toBe(1);
     tel.track('avis_demande', { moment: 'troisieme_seance' });
     await attendre();
+    expect(captures).toHaveLength(0);
+  });
+
+  it('pas encore de reponse a la demande : rien ne part, PostHog est coupe (optOut)', async () => {
+    const { tel, captures, etat } = charger({ appareil: true, cle: 'phc_test', stockage: { '@yoroi_mesure_accord': '' } });
+    await tel.initTelemetry();
+    tel.trackBoot('icone');
+    tel.track('seance_enregistree', { famille: 'combat', methode: 'live', tranche_seances: '6_20' });
+    await attendre();
+    expect(tel.consentementActif()).toBe(false);
+    expect(await tel.lireAccordMesure()).toBe('en_attente');
+    expect(etat.optOut).toBe(1);
+    expect(etat.optIn).toBe(0);
+    expect(captures).toHaveLength(0);
+  });
+
+  it('l ancien interrupteur allume par defaut n est pas un accord : la question sera posee', async () => {
+    const { tel, captures } = charger({ appareil: true, cle: 'phc_test', stockage: { '@yoroi_mesure_accord': '', '@yoroi_mesure_consentement': 'on' } });
+    await tel.initTelemetry();
+    tel.trackBoot('icone');
+    await attendre();
+    expect(await tel.lireAccordMesure()).toBe('en_attente');
+    expect(captures).toHaveLength(0);
+  });
+
+  it('l ancien interrupteur coupe vaut un refus : on ne redemande pas', async () => {
+    const { tel } = charger({ appareil: true, cle: 'phc_test', stockage: { '@yoroi_mesure_accord': '', '@yoroi_mesure_consentement': 'off' } });
+    await tel.initTelemetry();
+    expect(await tel.lireAccordMesure()).toBe('non');
+    expect(tel.plantagesActifs()).toBe(false);
+  });
+
+  it('Accepter apres la demande : la mesure part tout de suite', async () => {
+    const { tel, captures } = charger({ appareil: true, cle: 'phc_test', stockage: { '@yoroi_mesure_accord': '' } });
+    await tel.initTelemetry();
+    await tel.setConsentement(true);
+    expect(await tel.lireAccordMesure()).toBe('oui');
+    tel.track('avis_demande', { moment: 'troisieme_seance' });
+    await attendre();
+    expect(captures).toEqual([{ nom: 'rating_prompt_shown', props: {} }]);
+  });
+
+  it('Refuser : rien ne part, et les rapports de plantage restent allumes', async () => {
+    const { tel, captures } = charger({ appareil: true, cle: 'phc_test', stockage: { '@yoroi_mesure_accord': '' } });
+    await tel.initTelemetry();
+    await tel.setConsentement(false);
+    tel.trackBoot('icone');
+    await attendre();
+    expect(await tel.lireAccordMesure()).toBe('non');
+    expect(tel.plantagesActifs()).toBe(true);
     expect(captures).toHaveLength(0);
   });
 

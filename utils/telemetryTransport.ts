@@ -22,12 +22,21 @@
  * PostHog, hebergement Europe (21 novembre 2026, build 3.0.4) : branche ici, voir utils/telemetryPostHog.ts.
  * Meme interrupteur, memes exclusions (simulateur, developpement), et seuls les evenements de sa table de
  * correspondance partent, avec une liste blanche stricte de proprietes. Sans cle ni paquet : muet.
+ *
+ * 8 decembre 2026 (RGPD) : deux interrupteurs separes.
+ *  - mesureActive : statistiques d'usage (Firebase Analytics, PostHog), seulement apres un oui (utils/telemetry.ts).
+ *  - plantagesActifs : rapports de plantage Sentry, allumes par defaut. Ils ne portent aucune donnee personnelle :
+ *    sendDefaultPii coupe, utilisateur, requete et nom d'appareil retires, nombres et chemins masques, pas de
+ *    capture d'ecran ni de hierarchie de vues, pas de traces. Les fils d'ariane de la mesure n'y entrent qu'avec
+ *    l'accord a la mesure.
  */
 import type { Transport } from './telemetryTransport.types';
 import { masquerChemins, masquerCheminsProfond } from './masquageChemins';
 import { configPostHogReelle, creerEnvoiPostHog } from './telemetryPostHog';
 
-let actifCourant = true;
+// rien ne part avant init
+let mesureActive = false;
+let plantagesActifs = false;
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 function estSimulateur(): boolean {
@@ -123,8 +132,10 @@ const masquerTexte = (s: unknown) => masquerNombres(masquerChemins(s));
 const CATEGORIES_SURES = new Set(['mesure', 'navigation', 'app.lifecycle']);
 
 function filtrerFilAriane(b: any): any | null {
-  if (!actifCourant) return null;
+  if (!plantagesActifs) return null;
   if (!b || !CATEGORIES_SURES.has(b.category)) return null;
+  // les evenements de la mesure ne suivent un plantage qu'avec l'accord a la mesure
+  if (b.category === 'mesure' && !mesureActive) return null;
   if (b.category === 'navigation' && b.data) {
     for (const k of ['from', 'to']) if (typeof b.data[k] === 'string') b.data[k] = b.data[k].replace(/\?.*$/, '');
   }
@@ -134,7 +145,7 @@ function filtrerFilAriane(b: any): any | null {
 }
 
 function filtrerEvenement(e: any): any | null {
-  if (!actifCourant) return null;
+  if (!plantagesActifs) return null;
   if (e?.contexts?.device?.simulator === true) return null;
   delete e.user;
   delete e.request;
@@ -216,21 +227,25 @@ export const transport: Transport = {
   get disponible() {
     return firebase() !== null;
   },
-  async init(actif) {
-    actifCourant = actif && !HORS_PRODUCTION;
-    posthog.init(actifCourant);
-    await collecte(actifCourant);
-    if (actifCourant) demarrerSentry();
+  async init(mesure, plantages = mesure) {
+    mesureActive = mesure && !HORS_PRODUCTION;
+    plantagesActifs = plantages && !HORS_PRODUCTION;
+    posthog.init(mesureActive);
+    await collecte(mesureActive);
+    if (plantagesActifs) demarrerSentry();
   },
-  async setActif(actif) {
-    actifCourant = actif && !HORS_PRODUCTION;
-    posthog.setActif(actifCourant);
-    await collecte(actifCourant);
-    if (actifCourant) demarrerSentry();
+  async setActif(mesure) {
+    mesureActive = mesure && !HORS_PRODUCTION;
+    posthog.setActif(mesureActive);
+    await collecte(mesureActive);
+  },
+  async setPlantages(actif) {
+    plantagesActifs = actif && !HORS_PRODUCTION;
+    if (plantagesActifs) demarrerSentry();
     else await arreterSentry();
   },
   async evenement(nom, params) {
-    if (!actifCourant) return false;
+    if (!mesureActive) return false;
     // PostHog d'abord : il ne depend pas de Firebase. Seuls les evenements de sa table partent.
     const versPostHog = posthog.envoyer(nom, params);
     const f = firebase();
@@ -248,7 +263,7 @@ export const transport: Transport = {
     }
   },
   filAriane(nom, params) {
-    if (!actifCourant || !sentryPret) return;
+    if (!mesureActive || !plantagesActifs || !sentryPret) return;
     try {
       sentry()?.addBreadcrumb({ category: 'mesure', message: nom, data: params, level: 'info' });
     } catch {
@@ -256,7 +271,7 @@ export const transport: Transport = {
     }
   },
   proprietes(p) {
-    if (!actifCourant) return;
+    if (!mesureActive) return;
     const f = firebase();
     if (!f) return;
     const propres: Record<string, string | null> = {};

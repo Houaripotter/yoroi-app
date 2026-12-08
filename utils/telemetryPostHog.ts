@@ -256,6 +256,7 @@ export function creerEnvoiPostHog(config: ConfigPostHog) {
   }
 
   function appliquer(): void {
+    // 8 decembre 2026 : sans accord, le client est cree coupe (optOut), ce qui efface aussi un ancien optIn garde
     const c = obtenir();
     if (!c) return;
     try {
@@ -271,7 +272,7 @@ export function creerEnvoiPostHog(config: ConfigPostHog) {
       actif = consentement && peutExister();
       appliquer();
     },
-    /** Interrupteur des Reglages, Confidentialite : coupe PostHog comme Firebase et Sentry */
+    /** Reponse a la demande ou interrupteur des Reglages, Confidentialite : coupe PostHog comme Firebase */
     setActif(consentement: boolean): void {
       actif = consentement && peutExister();
       appliquer();

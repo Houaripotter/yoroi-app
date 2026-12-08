@@ -106,6 +106,8 @@ import { FeuilleEau } from '@/components/yoroi/v2/accueil/EauFeuille';
 import type { BlocAccueil } from '@/lib/v2/accueil/disposition';
 import { BackupNotice } from '@/components/yoroi/v2/accueil/BackupNotice';
 import { PropositionCoach } from '@/components/yoroi/v2/onboarding/PropositionCoach';
+// 8 décembre 2026 (RGPD) : la demande d'accord pour la mesure, une seule fois, après l'onboarding et la visite
+import { DemandeMesure } from '@/components/yoroi/v2/accueil/DemandeMesure';
 import { CarteSante } from '@/components/yoroi/v2/accueil/CarteSante';
 import { CarteImportSante, useCarteImportSante } from '@/components/yoroi/v2/accueil/CarteImportSante';
 import { BANDEAU_PROGRESSION, ProgressionBas, ProgressionHaut , ProgressionDansScene } from '@/components/yoroi/v2/accueil/ProgressionScene';
@@ -553,6 +555,7 @@ export default function Accueil() {
             <FeuilleEau visible={eauOuverte} onClose={() => setEauOuverte(false)} water={data.hydration.amount} waterGoal={data.hydration.goal} />
           </Animated.ScrollView>
         </LargeurPage>
+        <DemandeMesure />
       </View>
     );
   }
@@ -747,6 +750,8 @@ export default function Accueil() {
           <OrganiserAccueil visible={organiser} onClose={() => setOrganiser(false)} />
         </View>
       </Animated.ScrollView>
+
+      <DemandeMesure />
 
       {/* 18 octobre 2026 v3 : les chauves souris, le fantome ou la neige ; 27 octobre 2026 : dans la carte de la scene (plus haut) */}
 

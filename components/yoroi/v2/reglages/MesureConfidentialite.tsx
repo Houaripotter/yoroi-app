@@ -1,20 +1,23 @@
 /**
  * Reglages, Confidentialite : interrupteur de la mesure d'audience et des rapports de plantage, et compteur local
  * des evenements notes (13 octobre 2026). Le compteur ne quitte jamais le telephone.
- * Decision de Houari : actif par defaut, coupable a tout moment, la coupure agit au niveau du SDK.
+ * 8 decembre 2026 (RGPD, accord de Houari) : deux interrupteurs. Les statistiques d'usage sont coupees tant que
+ * la personne n'a pas dit oui (demande a l'accueil, components/yoroi/v2/accueil/DemandeMesure.tsx) ; les rapports
+ * de plantage, sans donnee personnelle, restent allumes par defaut. Chacun se change a tout moment.
  */
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Card, SectionTitle, ToggleRow } from '@/components/yoroi/v2/espace/ui';
-import { consentementActif, lireCompteurLocal, mesureDisponible, setConsentement } from '@/utils/telemetry';
+import { consentementActif, lireCompteurLocal, mesureDisponible, plantagesActifs, setConsentement, setPlantages } from '@/utils/telemetry';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 
 export function MesureConfidentialite() {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const [actif, setActif] = useState(consentementActif());
+  const [plantages, setPlantagesR] = useState(plantagesActifs());
   const [total, setTotal] = useState<number | null>(null);
 
   useEffect(() => {
@@ -25,12 +28,17 @@ export function MesureConfidentialite() {
     setActif(v);
     void setConsentement(v);
   };
+  const changerPlantages = (v: boolean) => {
+    setPlantagesR(v);
+    void setPlantages(v);
+  };
 
   return (
     <>
       <SectionTitle title={traduire("Mesure de l’app")} sub={traduire("Pour savoir ce qui sert et corriger les bugs")} />
       <Card style={{ padding: 16, gap: 10 }}>
-        <ToggleRow first icon="eye" label={traduire("Statistiques d’usage et plantages")} sub={actif ? traduire('Activé') : traduire('Coupé')} value={actif} onChange={changer} />
+        <ToggleRow first icon="eye" label={traduire("Statistiques d’usage")} sub={actif ? traduire('Activé') : traduire('Coupé')} value={actif} onChange={changer} />
+        <ToggleRow icon="shield" label={traduire("Rapports de plantage")} sub={plantages ? traduire('Activé') : traduire('Coupé')} value={plantages} onChange={changerPlantages} />
         <Ink size={13} color={c.textSecondary}>
           {traduire("Ce qui part : des faits, sans valeur. Par exemple « une pesée a été saisie » ou « l’écran Progrès a été ouvert ».")}</Ink>
         <Ink size={13} color={c.textSecondary}>
@@ -38,7 +46,9 @@ export function MesureConfidentialite() {
         <Ink size={13} color={c.textSecondary}>
           {traduire("Ce qui ne part jamais : ton poids, tes mensurations, tes calories, ta fréquence cardiaque, tes séances en détail, tes données Apple Santé ou Health Connect, ce que tu écris.")}</Ink>
         <Ink size={13} color={c.textSecondary}>
-          {traduire("Couper arrête tout envoi tout de suite, rapports de plantage compris.")}</Ink>
+          {traduire("Les statistiques d’usage ne partent qu’avec ton accord. Les rapports de plantage disent seulement où l’app a planté, sans rien sur toi.")}</Ink>
+        <Ink size={13} color={c.textSecondary}>
+          {traduire("Chaque interrupteur agit tout de suite.")}</Ink>
         <View style={{ borderTopWidth: 1, borderTopColor: c.border, paddingTop: 10 }}>
           <Ink size={13} weight="bold" color={c.textMuted}>
             {total == null

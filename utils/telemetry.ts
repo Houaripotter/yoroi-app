@@ -8,8 +8,12 @@
  * Garanties techniques :
  *  1. NomEvenement est une liste fermee : TypeScript refuse tout autre nom a la compilation.
  *  2. Chaque evenement a ses parametres, chacun pris dans une liste fermee : aucune chaine libre, aucun nombre mesure.
- *  3. Le consentement (actif par defaut, decision de Houari du 13 octobre) coupe au niveau du SDK
- *     (setAnalyticsCollectionEnabled et Sentry) : evenements automatiques et maison s'arretent ensemble.
+ *  3. Le consentement coupe au niveau du SDK (setAnalyticsCollectionEnabled, optOut de PostHog).
+ *     8 decembre 2026 (RGPD, accord de Houari) : la mesure d'audience (Firebase Analytics et PostHog) est COUPEE
+ *     tant que la personne n'a pas dit oui. La question est posee une fois, a l'accueil apres l'onboarding
+ *     (components/yoroi/v2/accueil/DemandeMesure.tsx), et le choix se change dans Reglages, Confidentialite.
+ *     Les rapports de plantage (Sentry) ont leur propre interrupteur, allume par defaut : ils ne portent aucune
+ *     donnee personnelle (voir utils/telemetryTransport.ts).
  *  4. Un compteur local, lisible dans Reglages, Confidentialite, ne quitte jamais le telephone.
  *
  * track(evenement, params) fait, dans cet ordre : consentement (sort si coupe), compteur local, fil d'ariane Sentry,
@@ -313,7 +317,12 @@ export function nomEcran(segments: readonly string[]): Ecran {
 // Etat : consentement et compteur local
 // ---------------------------------------------------------------------------
 
+/** Ancien interrupteur (actif par defaut jusqu'au 8 decembre 2026) : seul un 'off' compte encore, comme un refus */
 const CLE_CONSENTEMENT = '@yoroi_mesure_consentement';
+/** 8 decembre 2026 : la reponse a la demande, 'oui' ou 'non' ; absente : pas encore demande, mesure coupee */
+export const CLE_ACCORD_MESURE = '@yoroi_mesure_accord';
+/** 8 decembre 2026 : rapports de plantage, 'off' pour les couper */
+const CLE_PLANTAGES = '@yoroi_plantages';
 const CLE_COMPTEUR = '@yoroi_mesure_compteur';
 const CLE_FIRST_OPEN = '@yoroi_mesure_first_open_envoye';
 const CLE_PREMIERE_OUVERTURE = '@yoroi_mesure_premiere_ouverture';
@@ -321,7 +330,28 @@ const CLE_DERNIERE_OUVERTURE = '@yoroi_mesure_derniere_ouverture';
 const CLE_DERNIER_RETOUR = '@yoroi_mesure_dernier_retour';
 const CLE_SERIE = '@yoroi_mesure_serie';
 
+/** Mesure d'audience autorisee ; null tant que le choix n'est pas relu */
 let consentement: boolean | null = null;
+export type AccordMesure = 'oui' | 'non' | 'en_attente';
+let accord: AccordMesure = 'en_attente';
+let plantages = true;
+
+/**
+ * La reponse a partir du stockage. Un ancien interrupteur coupe vaut un refus : on ne redemande pas.
+ * L'ancien 'on' n'etait pas un accord (valeur par defaut) : la question sera posee.
+ */
+export function accordDepuisStockage(brut: string | null, ancien: string | null): AccordMesure {
+  if (brut === 'oui' || brut === 'non') return brut;
+  if (ancien === 'off') return 'non';
+  return 'en_attente';
+}
+
+/** Rapports de plantage : allumes sauf s'ils ont ete coupes, ici ou avec l'ancien interrupteur */
+export function plantagesDepuisStockage(brut: string | null, ancien: string | null): boolean {
+  if (brut === 'on') return true;
+  if (brut === 'off') return false;
+  return ancien !== 'off';
+}
 let attente: { nom: NomEvenement; params?: Record<string, string> }[] = [];
 let compteur: { total: number; parEvenement: Record<string, number> } | null = null;
 
@@ -332,8 +362,23 @@ export function mesureDisponible(): boolean {
   return transport.disponible;
 }
 
+/** Vrai seulement si la personne a dit oui a la mesure */
 export function consentementActif(): boolean {
-  return consentement !== false;
+  return consentement === true;
+}
+
+/** La reponse a la demande de mesure, lue sur le telephone (sert a savoir s'il faut encore la poser) */
+export async function lireAccordMesure(): Promise<AccordMesure> {
+  try {
+    const [brut, ancien] = await Promise.all([AsyncStorage.getItem(CLE_ACCORD_MESURE), AsyncStorage.getItem(CLE_CONSENTEMENT)]);
+    return accordDepuisStockage(brut, ancien);
+  } catch {
+    return accord;
+  }
+}
+
+export function plantagesActifs(): boolean {
+  return plantages;
 }
 
 async function chargerCompteur(): Promise<CompteurLocal> {
@@ -367,31 +412,55 @@ export async function lireCompteurLocal(): Promise<CompteurLocal> {
 /** A appeler une fois au demarrage, le plus tot possible */
 export async function initTelemetry(): Promise<void> {
   try {
-    const v = await AsyncStorage.getItem(CLE_CONSENTEMENT);
-    consentement = v !== 'off';
+    const [brut, ancien, pl] = await Promise.all([
+      AsyncStorage.getItem(CLE_ACCORD_MESURE),
+      AsyncStorage.getItem(CLE_CONSENTEMENT),
+      AsyncStorage.getItem(CLE_PLANTAGES),
+    ]);
+    accord = accordDepuisStockage(brut, ancien);
+    plantages = plantagesDepuisStockage(pl, ancien);
   } catch {
-    consentement = true;
+    // stockage illisible : rien ne part sans accord
+    accord = 'en_attente';
+    plantages = true;
   }
-  await transport.init(consentement);
+  consentement = accord === 'oui';
+  await transport.init(consentement, plantages);
   const enAttente = attente;
   attente = [];
-  for (const e of enAttente) await envoyer(e.nom, e.params);
+  // sans accord, les evenements notes avant la lecture du choix sont jetes
+  if (consentement) for (const e of enAttente) await envoyer(e.nom, e.params);
 }
 
-/** Interrupteur de Reglages, Confidentialite : coupe ou rallume tout, au niveau du SDK */
+/**
+ * Reponse a la demande (Accepter ou Refuser) et interrupteur de Reglages, Confidentialite : la mesure d'audience
+ * s'arrete ou repart au niveau du SDK. Les rapports de plantage ne bougent pas (setPlantages).
+ */
 export async function setConsentement(actif: boolean): Promise<void> {
   consentement = actif;
+  accord = actif ? 'oui' : 'non';
   try {
-    await AsyncStorage.setItem(CLE_CONSENTEMENT, actif ? 'on' : 'off');
+    await AsyncStorage.setItem(CLE_ACCORD_MESURE, accord);
   } catch {
     // le choix reste en memoire pour la session
   }
   await transport.setActif(actif);
 }
 
+/** Interrupteur des rapports de plantage, dans Reglages, Confidentialite */
+export async function setPlantages(actif: boolean): Promise<void> {
+  plantages = actif;
+  try {
+    await AsyncStorage.setItem(CLE_PLANTAGES, actif ? 'on' : 'off');
+  } catch {
+    // le choix reste en memoire pour la session
+  }
+  await transport.setPlantages(actif);
+}
+
 async function envoyer(nom: NomEvenement, params?: Record<string, string>): Promise<boolean> {
-  // 1. consentement
-  if (consentement === false) return false;
+  // 1. consentement : rien sans un oui
+  if (consentement !== true) return false;
   // 2. compteur local
   await incrementer(nom);
   // 3. fil d'ariane Sentry : le nom et des valeurs de listes fermees, rien d'autre
@@ -416,13 +485,13 @@ export function track<N extends NomEvenement>(nom: N, ...args: Evenements[N] ext
 }
 
 export function setProprietes(p: Proprietes): void {
-  if (consentement === false) return;
+  if (consentement !== true) return;
   transport.proprietes(p as Record<string, string | undefined>);
 }
 
 /** Identifiant d'instance Firebase, pour l'attribut RevenueCat $firebaseAppInstanceId. Null tant que non installe. */
 export async function idInstanceMesure(): Promise<string | null> {
-  if (consentement === false) return null;
+  if (consentement !== true) return null;
   return transport.idInstance();
 }
 
@@ -439,7 +508,7 @@ const JOUR = 24 * 60 * 60 * 1000;
 export async function trackFirstOpen(version?: string): Promise<void> {
   try {
     if (await AsyncStorage.getItem(CLE_FIRST_OPEN)) return;
-    if (consentement === false || !transport.disponible) return;
+    if (consentement !== true || !transport.disponible) return;
     const ok = await envoyer('app_first_open');
     if (ok && version && /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(version)) setProprietes({ version_installation: version });
     if (ok) await AsyncStorage.setItem(CLE_FIRST_OPEN, '1');
