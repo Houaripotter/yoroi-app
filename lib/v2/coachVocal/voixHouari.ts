@@ -27,9 +27,20 @@ export function clipVerdict(v: Verdict, n: number): string {
   return `hv_fr_verdict_${v}_${(Math.abs(n) % NB_PHRASES[v]) + 1}`;
 }
 
+/** 8 décembre 2026 : le clip « Encore un record ! », dit seulement s'il existe */
+export const CLIP_RECORD_ENCORE = 'hv_fr_record_encore';
+
 /** n : le nombre de séries faites dans la séance, le même que pour la phrase écrite (elles varient ensemble) */
-export function clipsSerieValidee(o: { n: number; record?: boolean; derniereExo?: boolean; comparaison?: Comparaison | null; restantes: number; verdict?: Verdict | null; dispo?: (id: string) => boolean }): string[] {
+export function clipsSerieValidee(o: { n: number; record?: boolean; encore?: boolean; derniereExo?: boolean; comparaison?: Comparaison | null; restantes: number; verdict?: Verdict | null; dispo?: (id: string) => boolean }): string[] {
   const out: string[] = [];
+  // 8 décembre 2026 : un deuxième record sur l'exercice aujourd'hui, « Encore un record ! » quand sa voix existe
+  // (CLIP_RECORD_ENCORE, rangé dans sons.ts le jour où il est enregistré), sinon la phrase du record
+  if (o.record && o.encore && (o.dispo ? o.dispo(CLIP_RECORD_ENCORE) : false)) {
+    out.push(CLIP_RECORD_ENCORE);
+    if (o.comparaison) out.push(BILAN[o.comparaison]);
+    if (!o.derniereExo && RESTE[o.restantes]) out.push(RESTE[o.restantes]);
+    return out;
+  }
   const verdict = o.verdict ? clipVerdict(o.verdict, o.n) : null;
   const avecVerdict = !!verdict && (o.dispo ? o.dispo(verdict) : true);
   out.push(o.record ? 'hv_fr_record' : o.derniereExo ? 'hv_fr_derniere_exo' : avecVerdict && verdict ? verdict : APRES_SERIE[Math.abs(o.n) % APRES_SERIE.length]);
@@ -66,7 +77,7 @@ export function clipLenteur(n: number): string {
   return LENTEUR[Math.abs(n) % LENTEUR.length];
 }
 
-type SerieLue = { id: string; done: boolean; type?: string; weight: number; reps: number; record?: boolean; prevWeight?: number; prevReps?: number; plaques?: number; prevPlaques?: number; verdictCoach?: Verdict };
+type SerieLue = { id: string; done: boolean; type?: string; weight: number; reps: number; record?: boolean; prevWeight?: number; prevReps?: number; plaques?: number; prevPlaques?: number; verdictCoach?: Verdict; dejaFaite?: boolean };
 type BrouillonLu = { exercises: { id?: string; name?: string; sets: SerieLue[] }[] };
 
 /**
@@ -82,7 +93,8 @@ export function clipsEntre(
   astuce?: (ex: { id?: string; name?: string }, n: number) => string | null,
 ): string[] {
   const dejaFaites = new Set<string>();
-  for (const e of avant.exercises) for (const x of e.sets) if (x.done) dejaFaites.add(x.id);
+  // 8 décembre 2026 : une série recochée après correction (dejaFaite) n'est pas une série neuve, le coach se tait
+  for (const e of avant.exercises) for (const x of e.sets) if (x.done || x.dejaFaite) dejaFaites.add(x.id);
   let trouve: { ex: BrouillonLu["exercises"][number]; x: SerieLue } | null = null;
   let nouvelles = 0;
   for (const ex of apres.exercises) {
@@ -105,6 +117,7 @@ export function clipsEntre(
   const clips = clipsSerieValidee({
     n,
     record: !!x.record,
+    encore: !!x.record && ex.sets.some((s) => s.id !== x.id && s.done && !!s.record),
     derniereExo,
     comparaison,
     restantes: travail.filter((s) => !s.done).length,

@@ -168,7 +168,8 @@ export function appliquerActionsIle(d: MuscuDraft, actions: ActionIle[]): MuscuD
     const i = r.exercises.findIndex((e) => e.id === a.exo);
     const ex = r.exercises[i];
     if (!ex) continue;
-    const k = ex.sets.findIndex((s) => !s.done);
+    // 8 décembre 2026 : une série décochée pour être corrigée n'est pas la série en cours (correctionRepos.ts)
+    const k = ex.sets.findIndex((s) => !s.done && !s.dejaFaite);
     if (k < 0) continue;
     const s = ex.sets[k];
     const reps = a.reps ?? (s.reps > 0 ? s.reps : ex.cible?.repsMin ?? s.prevReps ?? 10);
@@ -182,13 +183,16 @@ export function appliquerActionsIle(d: MuscuDraft, actions: ActionIle[]): MuscuD
     // repos : même valeur que l'île (15 s minimum) ; séance bouclée, plus de repos (comme l'île)
     const repos = Math.max(15, Math.round(reposDe(r, ex)));
     const boucle = fait && !apres;
+    const reposIle = reposApresSerie({ sansRepos: r.sansRepos, pasDeRepos: boucle || !!ex.cardio, secondes: repos, maintenant: a.at });
     r = {
       ...r,
       exercises,
       currentId: fait && apres ? apres.id : ex.id,
       // 30 octobre 2026 : minuteur de repos coupe, pas de repos (lib/v2/seances/minuteurRepos.ts)
       // un exercice cardio n'a pas de repos apres
-      ...reposApresSerie({ sansRepos: r.sansRepos, pasDeRepos: boucle || !!ex.cardio, secondes: repos, maintenant: a.at }),
+      ...reposIle,
+      // 8 décembre 2026 : la série validée depuis l'île est la dernière validée (lib/v2/seance/correctionRepos.ts)
+      derniereValidee: { id: s.id, repos: reposIle.restEndsAt !== null },
     };
   }
   return r;

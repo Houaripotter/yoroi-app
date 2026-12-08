@@ -65,6 +65,8 @@ export type LiveSet = {
   /** 8 décembre 2026 : ce que le coach annonce pour cette série, et son verdict une fois faite (lib/v2/seance/objectifCoach.ts) */
   objectifCoach?: import('@/lib/v2/seance/objectifCoach').ObjectifCoach;
   verdictCoach?: import('@/lib/v2/seance/objectifCoach').Verdict;
+  /** 8 décembre 2026 : décochée pour être corrigée ; la recocher n'est pas une validation neuve (lib/v2/seance/correctionRepos.ts) */
+  dejaFaite?: boolean;
 };
 
 export type LiveExercise = {
@@ -163,6 +165,8 @@ export type MuscuDraft = DraftBase & {
   /** 7 décembre 2026 : ta forme du jour (faible, normal, en forme) et l'heure de ta dernière série validée */
   forme?: 'faible' | 'normal' | 'forme';
   derniereSerie?: number;
+  /** 8 décembre 2026 : la dernière série validée comme neuve, et si elle a lancé un repos (lib/v2/seance/correctionRepos.ts) */
+  derniereValidee?: { id: string; repos: boolean } | null;
 };
 
 export type RoundIntensity = 'detendu' | 'technique' | 'guerre';

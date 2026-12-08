@@ -69,7 +69,8 @@ export function evenementsEntre(avant: MuscuDraft | null, apres: MuscuDraft, pro
   let nouvelleSerie = false;
   for (const ex of apres.exercises) {
     const ancien = avant.exercises.find((e) => e.id === ex.id);
-    const dejaFaites = new Set((ancien?.sets ?? []).filter((s) => s.done).map((s) => s.id));
+    // 8 décembre 2026 : une série recochée après correction (dejaFaite) n'est pas une série neuve (correctionRepos.ts)
+    const dejaFaites = new Set((ancien?.sets ?? []).filter((s) => s.done || s.dejaFaite).map((s) => s.id));
     const nouvelles = ex.sets.filter((s) => s.done && !dejaFaites.has(s.id));
     if (!nouvelles.length) continue;
     nouvelleSerie = true;

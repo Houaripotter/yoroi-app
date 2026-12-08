@@ -340,8 +340,14 @@ function CocheAValider({ numero, onPress }: { numero: number; onPress: () => voi
   );
 }
 
-export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher, enDuree, choisie: choisieProp, onChoisir, aValider = true }: {
+export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher, enDuree, choisie: choisieProp, onChoisir, aValider = true, recordEnVue = false }: {
   nom: string;
+  /**
+   * 8 décembre 2026 (Houari : « je monte à 80 kg, ça ne me dit pas que je bats mon record une deuxième fois ») :
+   * les valeurs de la série en cours battent ton record (historique et séries déjà faites aujourd'hui),
+   * le petit signal « Nouveau record en vue » sous la série, avant de la valider (lib/v2/seance/recordsSeance.ts).
+   */
+  recordEnVue?: boolean;
   /**
    * 8 décembre 2026 : la coche de la série en cours ressort (CocheAValider). En liste, seulement dans la carte
    * « EN COURS » : les autres exercices gardent leurs coches grises. Vrai par défaut.
@@ -569,6 +575,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
               <ChronoSerie cible={dureeCibleSerie({ cible: enDuree.cible, prevu: s.reps })} onFini={(sec) => regler(s.id, 'reps', sec)} />
             ) : null}
             {s.done && s.record ? <Ink size={11.5} weight="black" color={OR.encre} style={{ paddingLeft: 8, paddingTop: 3 }}>{traduire('🏆 Record battu')}</Ink> : null}
+            {recordEnVue && enCours && !s.done ? <Ink size={11.5} weight="black" color={OR.encre} accessibilityLiveRegion="polite" style={{ paddingLeft: 8, paddingTop: 3 }}>{`🏆 ${traduire('Nouveau record en vue !')}`}</Ink> : null}
             {disques ? <Ink size={12} weight="bold" color={c.textSecondary} style={{ paddingLeft: 8, paddingTop: 3 }}>{disques}</Ink> : null}
           </View>
         );

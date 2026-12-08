@@ -105,8 +105,12 @@ export function appliquerRessenti<S extends SerieCoach>(sets: readonly S[], inde
   return out;
 }
 
-/** la phrase du coach juste après une série validée ; n : le nombre de séries faites, pour varier */
-export function phraseApresSerie(n: number, opts: { record?: boolean; derniere?: boolean } = {}): string {
+/**
+ * la phrase du coach juste après une série validée ; n : le nombre de séries faites, pour varier.
+ * 8 décembre 2026 : `encore`, un deuxième record (ou plus) sur cet exercice aujourd'hui (lib/v2/seance/recordsSeance.ts)
+ */
+export function phraseApresSerie(n: number, opts: { record?: boolean; derniere?: boolean; encore?: boolean } = {}): string {
+  if (opts.record && opts.encore) return traduire('Encore un record ! Tu repousses ta limite du jour.');
   if (opts.record) return traduire('Nouveau record. Tes efforts paient, garde ce cap.');
   if (opts.derniere) return traduire('Dernière série de l’exercice faite. Bien joué, on enchaîne.');
   const l = [

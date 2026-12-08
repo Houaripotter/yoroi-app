@@ -110,6 +110,8 @@ import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrinc
 import { BoutonMorph, DUREE_MORPH_MS } from '@/components/yoroi/v2/ui/BoutonMorph';
 import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoroi/v2/seance/SeriePrevue';
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
+import { decocherSerie, estCorrection, recocherSerie } from '@/lib/v2/seance/correctionRepos';
+import { encoreUnRecord, recalculerRecords, recordEnVue } from '@/lib/v2/seance/recordsSeance';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
 import { BoutonCoachVocal, useCoachVocal } from '@/components/yoroi/v2/seance/CoachVocal';
 import { direSuite, peutDire, taire } from '@/lib/v2/coachVocal/lecteur';
@@ -1384,8 +1386,34 @@ export default function SeanceMuscu() {
       const avant = e.sets.find((x) => x.id === setId);
       if (!avant) return e;
       const r = corrigerSerie(e.sets, setId, { weight: patch.weight ?? avant.weight, reps: patch.reps ?? avant.reps }, h);
-      return r ? { ...e, sets: r.sets } : e;
+      // 8 décembre 2026 : les badges « Record battu » restent justes, série après série (lib/v2/seance/recordsSeance.ts)
+      return r ? { ...e, sets: recalculerRecords(r.sets, h) } : e;
     });
+  };
+
+  /**
+   * 8 décembre 2026 (Houari : « j'ai corrigé ma première série, ça a repris mon repos à zéro ») : retirer une coche.
+   * La série qui vient d'être validée arrête le repos qu'elle a lancé ; une ancienne série se décoche pour être
+   * corrigée, le repos en cours ne bouge pas (lib/v2/seance/correctionRepos.ts).
+   */
+  const decocher = (exId: string, setId: string) => update((d) => decocherSerie(d, exId, setId));
+
+  /**
+   * Recocher une série décochée pour la corriger : elle redevient faite, ses records sont recomptés en silence.
+   * Ni repos, ni coach, ni son, ni recopie aux séries suivantes, ni changement d'exercice ou de page.
+   */
+  const recocher = (ex: LiveExercise, index: number) => {
+    const set = ex.sets[index];
+    if (!set || set.reps <= 0) return;
+    const h = hist.map.get(normName(ex.name));
+    const recP = typeof set.plaques === 'number'
+      ? recordPlaquesBattu(reperesDe(indexRep, ex.name).recordPlaques ?? null, ex.sets.filter((x, j) => x.done && j < index && x.type !== 'warmup'), set)
+      : undefined;
+    updateExercise(ex.id, (e) => {
+      const i = e.sets.findIndex((x) => x.id === set.id);
+      return i < 0 ? e : { ...e, sets: recocherSerie(e.sets, i, h, recP).sets };
+    });
+    impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
   };
   // 7 décembre 2026 : la série choisie d'un toucher dans la liste (la rangée − / + passe dessous), une seule pour
   // tout l'écran. Un toucher ailleurs, ou une série cochée, la rend à la série en cours.
@@ -1395,6 +1423,8 @@ export default function SeanceMuscu() {
     if (!draft) return;
     const set = ex.sets[index];
     if (!set || set.reps <= 0) return;
+    // 8 décembre 2026 : une série déjà faite, décochée pour la corriger, se recoche sans repos ni coach
+    if (estCorrection(ex.sets, index)) return recocher(ex, index);
     const h = hist.map.get(normName(ex.name));
     const earlier = ex.sets.filter((s, i) => s.done && i !== index);
     let record = false;
@@ -1427,15 +1457,18 @@ export default function SeanceMuscu() {
       const exercises = d.exercises.map((e) => (e.id === ex.id ? { ...e, sets } : e));
       // 31 octobre 2026 : superset, A puis B sans repos, le repos apres le dernier puis retour au premier (superset.ts)
       const suite = d.form ? { suivantId: null, repos: true } : apresSerie(exercises, ex.id);
+      // seance de programme : le repos prevu pour cet exercice ; drop set suivi d'un autre drop set : pas de repos
+      // 30 octobre 2026 : minuteur de repos coupe, pas de repos du tout (lib/v2/seances/minuteurRepos.ts)
+      // 17 novembre 2026 : le repos de cet exercice (reposDe, la meme regle que l'ile et la montre)
+      const repos = reposApresSerie({ sansRepos: d.sansRepos, pasDeRepos: d.form || ex.sets[index + 1]?.type === 'dropset' || !suite.repos, secondes: reposDe(d, exercises.find((e) => e.id === ex.id) ?? ex), maintenant: Date.now() });
       return {
         ...d,
         exercises,
         derniereSerie: Date.now(),
         ...(suite.suivantId ? { currentId: suite.suivantId } : {}),
-        // seance de programme : le repos prevu pour cet exercice ; drop set suivi d'un autre drop set : pas de repos
-        // 30 octobre 2026 : minuteur de repos coupe, pas de repos du tout (lib/v2/seances/minuteurRepos.ts)
-        // 17 novembre 2026 : le repos de cet exercice (reposDe, la meme regle que l'ile et la montre)
-        ...reposApresSerie({ sansRepos: d.sansRepos, pasDeRepos: d.form || ex.sets[index + 1]?.type === 'dropset' || !suite.repos, secondes: reposDe(d, exercises.find((e) => e.id === ex.id) ?? ex), maintenant: Date.now() }),
+        ...repos,
+        // 8 décembre 2026 : seule cette série, retirée tout de suite, arrête ce repos (lib/v2/seance/correctionRepos.ts)
+        derniereValidee: { id: set.id, repos: repos.restEndsAt !== null },
       };
     });
     if (record) {
@@ -1464,7 +1497,8 @@ export default function SeanceMuscu() {
     const recP = typeof plaques === 'number' ? recordPlaquesBattu(reperesDe(indexRep, ex.name).recordPlaques ?? null, ex.sets.filter((x) => x.done && x.id !== setId && x.type !== 'warmup'), { plaques, reps }) : false;
     updateExercise(ex.id, (e) => {
       const l = corrigerSerie(e.sets, setId, { weight, reps }, h)?.sets ?? e.sets;
-      return { ...e, sets: typeof plaques === 'number' ? l.map((x) => (x.id === setId ? { ...x, plaques, record: x.record || recP } : x)) : l };
+      // 8 décembre 2026 : les badges « Record battu » restent justes, série après série (lib/v2/seance/recordsSeance.ts)
+      return { ...e, sets: typeof plaques === 'number' ? l.map((x) => (x.id === setId ? { ...x, plaques, record: x.record || recP } : x)) : recalculerRecords(l, h) };
     });
     setCorrection(null);
     if ((essai.record || recP) && !avant.record) {
@@ -2161,6 +2195,7 @@ export default function SeanceMuscu() {
                       sets={e.sets}
                       activeIndex={actifE}
                       aValider={enCoursE}
+                      recordEnVue={recordEnVue(e.sets, actifE, hist.map.get(normName(e.name)))}
                       unite={unite}
                       pas={pasDeCharge(unite)}
                       onModifier={(id, patch) => modifierSerie(e.id, id, patch)}
@@ -2169,6 +2204,15 @@ export default function SeanceMuscu() {
                       onAjouter={() => addSet(e)}
                       onCocher={(i) => {
                         setSerieChoisie(null);
+                        // 8 décembre 2026 : une série déjà faite qu'on recoche après correction ne déplace ni
+                        // l'exercice en cours, ni la page, ni le repos (lib/v2/seance/correctionRepos.ts)
+                        if (estCorrection(e.sets, i)) {
+                          recocher(e, i);
+                          const idC = e.sets[i]?.id;
+                          const numC = e.sets.filter((x, j) => j <= i && x.type !== 'warmup').length;
+                          if (idC) montrerToast(traduire('Série {0} corrigée', numC), 'ok', { libelle: traduire('Annuler'), faire: () => decocher(e.id, idC) });
+                          return;
+                        }
                         update((d) => allerAExercice(d, e.id));
                         validate(e, i);
                         // l'exercice est fini : la page se pose doucement en haut du suivant (sinon elle ne bouge pas)
@@ -2178,9 +2222,9 @@ export default function SeanceMuscu() {
                         }
                         // 7 décembre 2026 (Houari : « il valide sans faire exprès ») : une validation se rattrape d'un toucher
                         const idSerie = e.sets[i]?.id;
-                        if (idSerie) montrerToast(traduire('Série validée'), 'ok', { libelle: traduire('Annuler'), faire: () => { setValue(e.id, idSerie, { done: false, record: false, verdictCoach: undefined }); update((d) => ({ ...d, restEndsAt: null })); } });
+                        if (idSerie) montrerToast(traduire('Série validée'), 'ok', { libelle: traduire('Annuler'), faire: () => decocher(e.id, idSerie) });
                       }}
-                      onDecocher={(id) => { setValue(e.id, id, { done: false, record: false, verdictCoach: undefined }); update((d) => ({ ...d, restEndsAt: null })); }}
+                      onDecocher={(id) => decocher(e.id, id)}
                     />
                   )}
                 </View>
@@ -2370,6 +2414,7 @@ export default function SeanceMuscu() {
                   enDuree={!current.cardio && serieEnDuree(sansPrise(current.name).base, current.cible) ? { cible: current.cible } : null}
                   sets={current.sets}
                   activeIndex={activeIndex}
+                  recordEnVue={recordEnVue(current.sets, activeIndex, hist.map.get(normName(current.name)))}
                   unite={unite}
                   pas={pasDeCharge(unite)}
                   onModifier={(id, patch) => modifierSerie(current.id, id, patch)}
@@ -2377,10 +2422,8 @@ export default function SeanceMuscu() {
                   onCocher={(i) => validate(current, i)}
                   // 7 décembre 2026 (Houari : « j'ai validé sans faire exprès, je ne peux pas revenir en arrière ») :
                   // la coche se retire, la série redevient à faire, et le repos lancé par erreur s'arrête
-                  onDecocher={(id) => {
-                    setValue(current.id, id, { done: false, record: false, verdictCoach: undefined });
-                    update((d) => ({ ...d, restEndsAt: null }));
-                  }}
+                  // 8 décembre 2026 : une ancienne série se décoche pour être corrigée, le repos en cours continue
+                  onDecocher={(id) => decocher(current.id, id)}
                 />
 
                 {/* 7 décembre 2026 : la suite de ta séance ; un toucher ouvre l'aperçu, ton exercice en cours ne change pas */}
@@ -3080,7 +3123,7 @@ export default function SeanceMuscu() {
                 ) : null}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                   <StickerSinon nom="coach" taille={30} />
-                  <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{verdictR ? phraseVerdict(verdictR, faitesR.length) : phraseApresSerie(faitesR.length, { derniere: !prochaine, record: !!derniere?.x.record })}</Ink>
+                  <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{verdictR ? phraseVerdict(verdictR, faitesR.length) : phraseApresSerie(faitesR.length, { derniere: !prochaine, record: !!derniere?.x.record, encore: !!derniere && encoreUnRecord(current.sets, derniere.i) })}</Ink>
                   {/* 7 décembre 2026 (Houari : « ce serait génial de pouvoir réécouter l'audio ») : le coach redit ses phrases */}
                   {(() => {
                     if (!derniere) return null;
@@ -3088,7 +3131,7 @@ export default function SeanceMuscu() {
                     const comparaison = typeof x.plaques === 'number'
                       ? (typeof x.prevPlaques === 'number' ? comparerSerie(x.plaques, x.reps, x.prevPlaques, x.prevReps) : null)
                       : comparerSerie(x.weight, x.reps, x.prevWeight, x.prevReps);
-                    const clips = clipsSerieValidee({ n: faitesR.length, record: !!x.record, derniereExo: !prochaine, comparaison, restantes: travailR.filter((y) => !y.done).length, verdict: x.verdictCoach ?? null, dispo: peutDire });
+                    const clips = clipsSerieValidee({ n: faitesR.length, record: !!x.record, encore: encoreUnRecord(current.sets, derniere.i), derniereExo: !prochaine, comparaison, restantes: travailR.filter((y) => !y.done).length, verdict: x.verdictCoach ?? null, dispo: peutDire });
                     if (!peutDire(clips[0])) return null;
                     return (
                       <Pressable
