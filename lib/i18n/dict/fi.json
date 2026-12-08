@@ -25383,5 +25383,16 @@
 "TON PLAN": "SUUNNITELMASI",
 "Avec YOROI": "YOROIn kanssa",
 "Sans YOROI": "Ilman YOROIa",
-"Ton chemin, estimé d’après tes réponses.": "Matkasi, arvioituna vastaustesi perusteella."
+"Ton chemin, estimé d’après tes réponses.": "Matkasi, arvioituna vastaustesi perusteella.",
+"Tes parcours": "Reittisi",
+"Course, marche, vélo": "Juoksu, kävely, pyöräily",
+"Cacher le début et la fin de mes parcours": "Piilota reittieni alku ja loppu",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Reittisi kartalta poistetaan jäljen ensimmäiset ja viimeiset metrit, jotta kukaan ei näe missä asut.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Ei koskaan taustakarttaa tai paikannimeä. Vain karttakuva julkaistaan, ei koskaan GPS-pisteitäsi.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Luo Kaverit-tilisi julkaistaksesi karttasi YOROIssa",
+"Mettre en story YOROI": "Lisää YOROI-tarinaan",
+"Ton tracé, sans carte ni lieu": "Jälkesi ilman karttaa tai paikkaa",
+"{0} et {1} autre aujourd’hui": "{0} ja {1} muu tänään",
+"{0} et {1} autres aujourd’hui": "{0} ja {1} muuta tänään",
+"Allure moyenne": "Keskitahti"
 }
