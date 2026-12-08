@@ -26150,5 +26150,6 @@
 "Discussion, {0} messages non lus§many": "Обсуждение, {0} непрочитанных сообщений",
 "Vue par {0} personnes§many": "Просмотров: {0}",
 "{0} nouveaux messages§many": "{0} новых сообщений",
-"{0} demandes d’ajout à valider§many": "Запросов на добавление к подтверждению: {0}"
+"{0} demandes d’ajout à valider§many": "Запросов на добавление к подтверждению: {0}",
+"Tu peux la signaler ou bloquer {0}. {0} n’est jamais prévenu.": "Ты можешь пожаловаться на пользователя {0} или заблокировать его. {0} никогда не узнает."
 }
