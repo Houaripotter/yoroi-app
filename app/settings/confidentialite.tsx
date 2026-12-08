@@ -9,6 +9,7 @@ import { router } from 'expo-router';
 import { Card, EspaceScreen } from '@/components/yoroi/v2/espace/ui';
 import { ValueRow } from '@/components/yoroi/v2/espace/reglages/parts';
 import { TUILE } from '@/components/yoroi/v2/reglages/kit';
+import { CacherParcours } from '@/components/yoroi/v2/reglages/CacherParcours';
 import { MesureConfidentialite } from '@/components/yoroi/v2/reglages/MesureConfidentialite';
 import { traduire } from '@/lib/i18n/tr';
 
@@ -16,6 +17,7 @@ export default function ReglagesConfidentialite() {
   const go = (href: string) => router.push(href as never);
   return (
     <EspaceScreen title={traduire('Confidentialité')} subtitle={traduire('Ce qui quitte ton téléphone, et ce qui n’en sort jamais.')} gap={14}>
+      <CacherParcours />
       <MesureConfidentialite />
       <Card>
         <ValueRow first tint={TUILE.ardoise} icon="shield" sticker="donnees" label={traduire('Mes données')} sub={traduire('Ce qui est gardé, et l’exporter')} onPress={() => go('/privacy-data')} />

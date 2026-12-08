@@ -17,6 +17,7 @@ import { traduire, LANG } from '@/lib/i18n/tr';
 import { COULEUR_SPORT, OR } from '@/lib/v2/cartes/moteur/familles';
 import type { ContenuCarte, IconeId, JourCarte, Palette, Stat } from '@/lib/v2/cartes/moteur/familles';
 import type { StyleMoteur } from '@/lib/v2/cartes/moteur/degrade';
+import { cadrerTrace } from '@/lib/v2/cartes/parcoursPrive';
 import { GRILLE, largeurTexte } from '@/lib/v2/cartes/moteur/grille';
 import type { Cotes, PoliceMesure } from '@/lib/v2/cartes/moteur/grille';
 import { arretsEnPart } from '@/lib/v2/cartes/moteur/degrade';
@@ -346,6 +347,45 @@ function Trace({ c, TX }: { c: ContenuCarte; TX: number }) {
       ))}
       <Circle cx={pts[0][0]} cy={pts[0][1]} r={24} fill="#22C55E" stroke={BLANC} strokeWidth={8} />
       <Tx x={480} y={850} s={30 * TX} c={BLANC} ls={4 / 30} ancre="middle" op={0.85}>{maj(c.traceExemple ? traduire('Parcours d’exemple') : traduire('Tracé GPS de ta montre'))}</Tx>
+    </G>
+  );
+}
+
+/** Mélange deux couleurs #RRGGBB, f de 0 à 1 */
+function melange(a: string, b: string, f: number): string {
+  const n = (h: string, i: number) => parseInt(h.slice(1 + 2 * i, 3 + 2 * i), 16);
+  const m = (i: number) => Math.round(n(a, i) + (n(b, i) - n(a, i)) * f).toString(16).padStart(2, '0');
+  return `#${m(0)}${m(1)}${m(2)}`;
+}
+const PARCOURS_COULEURS = ['#6EE7B7', '#FDE68A', '#FDA4AF'];
+
+/**
+ * « Ton parcours » (8 décembre 2026) : le tracé en couleur (vert, jaune, rose du départ à l'arrivée), mis à l'échelle et centré,
+ * avec un départ et une arrivée stylés. Jamais de fond de carte ni de nom de lieu. Le début et la fin réels sont déjà retirés.
+ */
+function Parcours({ c, TX }: { c: ContenuCarte; TX: number }) {
+  const tr = c.trace!;
+  const pts = cadrerTrace(tr.points, tr.ratio, { x: 130, y: 110, w: 700, h: 620 });
+  if (pts.length < 2) return null;
+  const pas = Math.max(2, Math.ceil(pts.length / 40));
+  const troncons: { d: string; col: string }[] = [];
+  for (let i = 0; i < pts.length - 1; i += pas - 1) {
+    const seg = pts.slice(i, Math.min(pts.length, i + pas));
+    if (seg.length < 2) break;
+    const f = (i + seg.length / 2) / pts.length;
+    const col = f < 0.5 ? melange(PARCOURS_COULEURS[0], PARCOURS_COULEURS[1], f * 2) : melange(PARCOURS_COULEURS[1], PARCOURS_COULEURS[2], (f - 0.5) * 2);
+    troncons.push({ d: 'M' + seg.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L'), col });
+  }
+  const a = pts[0], z = pts[pts.length - 1];
+  return (
+    <G>
+      {troncons.map((t, i) => <Path key={`o${i}`} d={t.d} fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth={34} strokeLinejoin="round" strokeLinecap="round" />)}
+      {troncons.map((t, i) => <Path key={i} d={t.d} fill="none" stroke={t.col} strokeWidth={16} strokeLinejoin="round" strokeLinecap="round" />)}
+      <Circle cx={a[0]} cy={a[1]} r={26} fill={PARCOURS_COULEURS[0]} stroke={BLANC} strokeWidth={9} />
+      <Circle cx={a[0]} cy={a[1]} r={9} fill={BLANC} />
+      <Circle cx={z[0]} cy={z[1]} r={26} fill={PARCOURS_COULEURS[2]} stroke={BLANC} strokeWidth={9} />
+      <Rect x={z[0] - 8} y={z[1] - 8} width={16} height={16} rx={3} fill={BLANC} />
+      <Tx x={480} y={850} s={30 * TX} c={BLANC} ls={4 / 30} ancre="middle" op={0.85}>{maj(c.traceExemple ? traduire('Parcours d’exemple') : traduire('Ton tracé, sans carte ni lieu'))}</Tx>
     </G>
   );
 }
@@ -871,6 +911,8 @@ function dessinDu(c: ContenuCarte, TX: number, uid: string): React.ReactNode {
   switch (c.visuel) {
     case 'trace':
       return <Trace c={c} TX={TX} />;
+    case 'parcours':
+      return <Parcours c={c} TX={TX} />;
     case 'piste':
       return <Piste />;
     case 'kimono':

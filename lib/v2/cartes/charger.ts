@@ -16,6 +16,7 @@ import { carteBilan } from '@/lib/v2/bilan/charger';
 import { familleDe, nombre } from './chiffres';
 import { cleMoment, isoJour, lundiDe, raisonPesee } from './moments';
 import { visuelsDeSeance } from './visuelsSeance';
+import { lireCacherParcoursM } from './reglageParcours';
 import { chiffresCardio } from '@/lib/v2/seances/exerciceEnregistre';
 import { bilanAnnee, bilanMois, cleExploit, exploitsPesee, exploitsSeance } from './exploits';
 import type { CarteData, Exploit, RecordCarte } from './types';
@@ -146,7 +147,8 @@ export async function chargerSeance(id: number): Promise<CarteData | null> {
     histo = [];
   }
   const prec = seancePrecedente(histo, t);
-  const seance = donneesDeSeance(t, records);
+  const cacherM = await lireCacherParcoursM();
+  const seance = donneesDeSeance(t, records, cacherM);
   // 2 novembre 2026 : FC du cardio mesuree mais zone 2 pas gardee avec lui (anciennes seances) : ta zone 2 d'aujourd'hui
   if (seance.fcCardio !== undefined && seance.enZone2 === undefined) {
     try {
@@ -166,7 +168,7 @@ export async function chargerSeance(id: number): Promise<CarteData | null> {
     club: clubDe(t),
     seance,
     serieSemaines: await serieSemaines(),
-    precedente: prec ? { date: prec.date.slice(0, 10), seance: donneesDeSeance(prec, []) } : null,
+    precedente: prec ? { date: prec.date.slice(0, 10), seance: donneesDeSeance(prec, [], cacherM) } : null,
     grille: histo.length ? grilleSemaines(histo.map((x) => x.date), t.date) : null,
     rangAnnee: rangDansAnnee(histo, t),
     dateIso: t.date.slice(0, 10),
@@ -176,7 +178,7 @@ export async function chargerSeance(id: number): Promise<CarteData | null> {
 }
 
 /** Les chiffres d'une seance enregistree (la carte, ou la seance precedente de l'Affiche de gala) */
-function donneesDeSeance(t: Training, records: RecordCarte[]): NonNullable<CarteData['seance']> {
+function donneesDeSeance(t: Training, records: RecordCarte[], cacherM: number): NonNullable<CarteData['seance']> {
   // 31 octobre 2026 : le cardio de fin de seance d'une musculation (lib/v2/seances/exerciceEnregistre.ts)
   const cardio = chiffresCardio(t.exercises);
   return {
@@ -205,7 +207,7 @@ function donneesDeSeance(t: Training, records: RecordCarte[]): NonNullable<Carte
     records,
     // 31 octobre 2026 : trace GPS, splits, denivele, series, techniques, lus dans la seance (absents sinon)
     // 2 novembre 2026 : trace, splits et denivele seulement s'ils viennent d'une montre ou de Sante
-    ...gpsSiAppareil(visuelsDeSeance(t), t),
+    ...gpsSiAppareil(visuelsDeSeance(t, cacherM), t),
   };
 }
 

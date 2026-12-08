@@ -73,7 +73,7 @@ export type Stat = { ic: IconeId; v: string; u?: string; l: string };
 export type EtatJour = 'seance' | 'repos' | 'inconnu';
 export type JourCarte = { sport: IconeId | null; minutes: number; statut: EtatJour };
 
-export type Visuel = 'trace' | 'piste' | 'kimono' | 'tapis' | 'courbe' | 'muscles' | 'semaine' | 'anneau' | 'points' | 'annee' | 'barre'
+export type Visuel = 'parcours' | 'trace' | 'piste' | 'kimono' | 'tapis' | 'courbe' | 'muscles' | 'semaine' | 'anneau' | 'points' | 'annee' | 'barre'
   /** 2 novembre 2026 (studio unique) : balance (pesee), calendrier (mois), jauge (objectif), medaille (exploit, sport) */
   | 'balance' | 'calendrier' | 'jauge' | 'medaille';
 
@@ -173,7 +173,8 @@ export function famillesPour(d: CarteData | null | undefined): FamilleMoteur[] {
       const s = d.seance;
       if (!s) return [];
       if (d.famille === 'muscu') return s.muscles?.groupes?.length ? ['muscu', 'muscles'] : ['muscu'];
-      if (d.famille === 'course') return [estMarche(d) ? 'marche' : 'course'];
+      // 8 decembre 2026 : « Ton parcours » en second choix, seulement avec un trace GPS (debut et fin deja coupes)
+      if (d.famille === 'course') return s.trace?.points?.length ? [estMarche(d) ? 'marche' : 'course', 'parcours'] : [estMarche(d) ? 'marche' : 'course'];
       if (d.famille === 'combat') return ['jjb'];
       // 2 novembre 2026 (studio unique) : les autres sports (velo, natation, sport collectif...)
       return ['sport'];
@@ -382,6 +383,23 @@ function contenuSansAutocollant(d: CarteData, famille: FamilleMoteur, u: UnitePo
       return {
         famille, pal: PALETTES.course, ic: 'course', sport: nomSport || traduire('Course à pied'), lib: km ? traduire('Distance') : traduire('Durée'),
         hero, stats, visuel: s.trace?.points?.length ? 'trace' : 'piste', corps: true, trace: s.trace ?? null, traceExemple: !!d.exemple, distanceKm: s.distanceKm,
+      };
+    }
+    case 'parcours': {
+      // 8 decembre 2026 : « Ton parcours », le trace en couleur (debut et fin coupes dans le chargement), jamais de fond de carte
+      if (!s || !s.trace?.points || s.trace.points.length < 2) return null;
+      const marche = estMarche(d);
+      const km = s.distanceKm > 0;
+      const al = km ? allure(s.dureeMin, s.distanceKm) : null;
+      const hero = km ? { v: nombre(s.distanceKm, s.distanceKm >= 100 ? 0 : 1), u: 'km' } : (() => { const x = duree(s.dureeMin); return { v: x.value, u: x.unit }; })();
+      const stats = [
+        km ? dureeStat(s.dureeMin) : null,
+        al ? { ic: 'allure' as IconeId, v: al, u: '/km', l: traduire('Allure moyenne') } : null,
+        s.deniveleM && s.deniveleM > 0 ? { ic: 'pente' as IconeId, v: nombre(s.deniveleM, 0), u: 'm', l: traduire('Dénivelé') } : null,
+      ].filter(Boolean) as Stat[];
+      return {
+        famille, pal: marche ? PALETTES.marche : PALETTES.course, ic: marche ? 'marche' : 'course', sport: nomSport || (marche ? traduire('Marche') : traduire('Course à pied')),
+        lib: km ? traduire('Distance') : traduire('Durée'), hero, stats, visuel: 'parcours', corps: true, trace: s.trace, traceExemple: !!d.exemple, distanceKm: s.distanceKm,
       };
     }
     case 'jjb': {

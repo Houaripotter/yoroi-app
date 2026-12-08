@@ -363,7 +363,9 @@ export type Masque = 'aucun' | 'ecart' | 'pourcentage';
  */
 export type FamilleMoteur = 'muscu' | 'record' | 'course' | 'jjb' | 'marche' | 'transfo' | 'muscles' | 'semaine' | 'serie' | 'annee'
   /** 2 novembre 2026 (studio unique) : les familles ajoutees, pour que le nouveau moteur dessine toutes les cartes */
-  | 'pesee' | 'mois' | 'objectif' | 'exploit' | 'sport';
+  | 'pesee' | 'mois' | 'objectif' | 'exploit' | 'sport'
+  /** 8 decembre 2026 : « Ton parcours », le trace GPS d'une course ou d'une marche (debut et fin caches), second choix de la carte */
+  | 'parcours';
 export type CompositionId = 'A' | 'Aplus' | 'B' | 'C' | 'autocollant';
 /** Les trois styles de la carte A : Color, Light, Dark */
 export type StyleCarte = 'color' | 'light' | 'dark';

@@ -9,6 +9,7 @@ import { exercisesOf, workSetsOf } from '@/lib/v2/trainingWeek';
 import type { ExerciseLike } from '@/lib/v2/trainingWeek';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { parseRounds } from '@/lib/v2/combat/rounds';
+import { CACHER_DEFAUT, couperExtremites } from './parcoursPrive';
 
 /** Ce qu'il faut d'une seance enregistree (sous-ensemble de Training) */
 export type SeanceSource = {
@@ -115,7 +116,7 @@ export function techniquesDe(theme: string | null | undefined): string[] | null 
   return l.length ? Array.from(new Set(l)) : null;
 }
 
-export function visuelsDeSeance(t: SeanceSource): VisuelsSeance {
+export function visuelsDeSeance(t: SeanceSource, cacherM: number = CACHER_DEFAUT): VisuelsSeance {
   const det = lireDetails(t.workout_details_json);
   const exos = exercisesOf(t as never);
   const sets = exos.flatMap((e) => workSetsOf(e));
@@ -125,7 +126,8 @@ export function visuelsDeSeance(t: SeanceSource): VisuelsSeance {
   const den = Number(det?.elevationAscended);
   const int = Number(t.intensity);
   return {
-    trace: traceDepuisPoints(det?.routePoints),
+    // 8 décembre 2026 : le début et la fin du parcours sont coupés AVANT de dessiner (réglage de confidentialité)
+    trace: traceDepuisPoints(couperExtremites(det?.routePoints, cacherM)),
     splits: splitsDepuisDetails(det?.splits),
     deniveleM: Number.isFinite(den) && den >= 1 ? Math.round(den) : 0,
     repetitions: reps,

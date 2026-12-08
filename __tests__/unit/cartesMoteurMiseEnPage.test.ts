@@ -57,7 +57,7 @@ describe('les 10 familles, story et 4:5, sans et avec photo', () => {
 describe('familles et compositions', () => {
   test('chaque carte des maquettes trouve sa famille', () => {
     expect(famillesPour(FAM_MUSCU)).toEqual(['muscu', 'muscles']);
-    expect(famillesPour(FAM_COURSE)).toEqual(['course']);
+    expect(famillesPour(FAM_COURSE)).toEqual(['course', 'parcours']); // 8 décembre 2026 : « Ton parcours » avec un tracé
     expect(famillesPour(FAM_RECORD)).toEqual(['record']);
     expect(famillesPour(FAM_SEMAINE)).toEqual(['semaine', 'serie']);
     expect(famillesPour(FAM_TRANSFO)).toEqual(['transfo']);

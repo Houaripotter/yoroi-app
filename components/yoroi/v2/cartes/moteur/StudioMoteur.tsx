@@ -72,7 +72,7 @@ type Couleurs = ReturnType<typeof useYoroiTheme>['theme']['colors'];
 export const NOMS_FAMILLES: Record<FamilleMoteur, string> = {
   muscu: 'Ta séance', record: 'Ton record', course: 'Ta course', jjb: 'Ton combat', marche: 'Ta marche', transfo: 'Avant et après',
   muscles: 'Tes muscles travaillés', semaine: 'Ta semaine', serie: 'Ta série', annee: 'Ton année',
-  pesee: 'Ta pesée', mois: 'Ton mois', objectif: 'Ton objectif', exploit: 'Ton exploit', sport: 'Ta séance',
+  pesee: 'Ta pesée', mois: 'Ton mois', objectif: 'Ton objectif', exploit: 'Ton exploit', sport: 'Ta séance', parcours: 'Ton parcours',
 };
 export const NOMS_COMPOS: Record<CompositionId, { nom: string; sous: string; court: string; icone: IconName }> = {
   A: { nom: 'Ta photo', sous: 'Ta photo en plein cadre, ton visage protégé', court: 'Plein cadre, visage protégé', icone: 'image' },

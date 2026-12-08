@@ -67,7 +67,7 @@ describe('le choix de l’exemple, par famille et par sport', () => {
     expect(exemplePourCarte(DEMO_SEANCE_MUSCU, 1)).toBe('muscu_femme');
     expect(exemplePourCarte(DEMO_SEANCE_COURSE)).toBe('course');
     expect(exemplePourCarte(DEMO_SEANCE_COMBAT)).toBe('jjb');
-    expect(famillesPour(MARCHE)).toEqual(['marche']);
+    expect(famillesPour(MARCHE)).toEqual(['marche', 'parcours']); // 8 décembre 2026 : « Ton parcours » avec un tracé
     expect(exemplePourCarte(MARCHE)).toBe('marche');
     expect(famillesPour(RECORD)).toEqual(['record']);
     expect(exemplePourCarte(RECORD)).toBe('record');
