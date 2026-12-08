@@ -10,8 +10,10 @@
  *
  * Fichier pur (aucune dependance) : lu par la mesure (utils/telemetryPostHog.ts) et par les tests.
  */
-// 23 novembre 2026 (Houari) : retour a l'onboarding de base ; les pages INRO voulues y sont ajoutees une par une
+// 8 decembre 2026, soir (Houari) : on garde l onboarding de base ; seul le paywall est le nouveau (PaywallEnchaine, app/paywall.tsx)
 export const ONBOARDING_NEUF_ACTIF = false;
+/** 8 decembre 2026, soir (Houari) : le nouveau paywall partout (onboarding de base et paywall de l'app) */
+export const PAYWALL_NEUF_ACTIF = true;
 
 /** Les ecrans du nouvel onboarding, dans l'ordre de la mesure : le numero d'etape PostHog suit cet ordre */
 export const ORDRE_MESURE_NEUF = [

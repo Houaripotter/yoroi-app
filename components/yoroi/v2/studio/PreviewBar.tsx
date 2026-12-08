@@ -180,8 +180,8 @@ export function PreviewBar({ enabled = true, page, onGo, onClose, children }: { 
                   </Pressable>
                 );
               })}
-              {/* 23 novembre 2026 (Houari) : les pages facon INRO, pas encore dans le parcours, visibles d'ici */}
-              {ONBOARDING_NEUF_ACTIF ? null : (
+              {/* 8 decembre 2026 (Houari) : la liste des pages facon INRO est retiree, seul le parcours de base reste */}
+              {true ? null : (
                 <>
                   <Ink size={13} weight="extraBold" color={c.textMuted} style={{ marginTop: 14, marginBottom: 2 }}>{traduire('Pages façon INRO, pas encore dans le parcours')}</Ink>
                   {ORDRE_INRO.map((etape, i) => (

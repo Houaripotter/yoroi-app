@@ -1,0 +1,93 @@
+/**
+ * onboarding-neuf/PlanPaywall.tsx : ton plan, sur le premier ecran du paywall (8 decembre 2026, demande de Houari).
+ *
+ * Les vraies donnees de l'ecran « Ton plan » de l'onboarding, avec la meme fonction de calcul
+ * (lib/v2/pesee/estimation.ts, estimerArrivee) : « Cap sur 77 kg », l'arrivee prevue (la fourchette de dates), la
+ * courbe et ses trois paliers (CheminPaliers, les memes kilos qu'a l'accueil) et le nombre de seances. Rien n'est ecrit
+ * en dur : tout vient de tes reponses.
+ * Dessous, « Avec YOROI » et « Sans YOROI » : une comparaison de ce que fait l'app, en mots. Aucun chiffre ni courbe
+ * pour « sans YOROI » (aucune donnee ne les soutient). La mention « Une estimation, pas une promesse. » reste.
+ * Sans plan (pas de poids de depart, pas de cap, ou garder son poids), le composant ne montre rien : le paywall
+ * garde son design sans plan.
+ */
+
+import React from 'react';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { CheminPaliers, couleurPalier } from '@/components/yoroi/v2/onboarding/CheminPaliers';
+import { PiedArrivee } from '@/components/yoroi/v2/premium/TonPlan';
+import { kg } from '@/components/yoroi/v2/onboarding/ui';
+import { PAS_UNE_PROMESSE } from '@/lib/v2/pesee/estimation';
+import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { Txt } from './kit';
+import { listesComparaison, type PlanVue } from './planCalcul';
+import { FONT, useNuit } from './theme';
+
+export function PlanPaywall({ plan }: { plan: PlanVue }) {
+  const T = useNuit();
+  const { width } = useWindowDimensions();
+  const largeur = Math.max(200, width - 48 - 32);
+  const { avec, sans } = listesComparaison();
+  return (
+    <View style={[st.carte, { backgroundColor: T.card, borderColor: T.line }]} accessible={false}>
+      <Txt style={[st.sur, { color: T.acc }]}>{traduire('TON PLAN')}</Txt>
+      <Txt style={[st.cap, { color: T.ink }]}>{traduire('Cap sur {0} kg', kg(plan.target))}</Txt>
+      {plan.arrivee ? <PiedArrivee arrivee={plan.arrivee} compact style={st.pied} /> : null}
+      <CheminPaliers start={plan.start} target={plan.versChemin} width={largeur} endLabel={plan.fin} />
+      <View style={st.paliers}>
+        {plan.paliers.map((p, k) => (
+          <View key={k} style={[st.palier, { borderColor: couleurPalier(k).rond, backgroundColor: T.bg }]}>
+            <Txt style={[st.palierNom, { color: couleurPalier(k).texte }]}>{traduire('PALIER {0}', k + 1)}</Txt>
+            <Txt style={[st.palierKg, { color: T.ink }]}>{`${kg(p)} kg`}</Txt>
+          </View>
+        ))}
+      </View>
+      {plan.sessions ? (
+        <Txt style={[st.seances, { color: T.sub }]}>
+          {traduirePluriel(plan.sessions, plan.sessions > 1, '{0} séance par semaine', '{0} séances par semaine', plan.sessions)}
+        </Txt>
+      ) : null}
+      <View style={st.duo}>
+        <View style={[st.col, { backgroundColor: T.bg, borderColor: T.acc }]}>
+          <Txt style={[st.colTitre, { color: T.acc }]}>{traduire('Avec YOROI')}</Txt>
+          {avec.map((l) => (
+            <View key={l} style={st.item}>
+              <Ionicons name="checkmark-circle" size={16} color={T.acc} />
+              <Txt style={[st.itemTxt, { color: T.ink }]}>{l}</Txt>
+            </View>
+          ))}
+        </View>
+        <View style={[st.col, { backgroundColor: T.bg, borderColor: T.line }]}>
+          <Txt style={[st.colTitre, { color: T.sub }]}>{traduire('Sans YOROI')}</Txt>
+          {sans.map((l) => (
+            <View key={l} style={st.item}>
+              <Ionicons name="remove-circle-outline" size={16} color={T.sub} />
+              <Txt style={[st.itemTxt, { color: T.sub }]}>{l}</Txt>
+            </View>
+          ))}
+        </View>
+      </View>
+      <Txt style={[st.mention, { color: T.sub }]}>
+        {traduire('Ton chemin, estimé d’après tes réponses.')} {PAS_UNE_PROMESSE}
+      </Txt>
+    </View>
+  );
+}
+
+const st = StyleSheet.create({
+  carte: { marginTop: 18, borderRadius: 24, borderWidth: 1, padding: 16, gap: 10 },
+  sur: { fontFamily: FONT.texteSemi, fontSize: 11.5, letterSpacing: 1.3 },
+  cap: { fontFamily: FONT.titre, fontSize: 24, lineHeight: 29, letterSpacing: -0.5 },
+  pied: { borderRadius: 16, borderWidth: 1, borderColor: '#EFE4C8', overflow: 'hidden' },
+  paliers: { flexDirection: 'row', gap: 6 },
+  palier: { flex: 1, borderRadius: 14, borderWidth: 2, paddingVertical: 7, alignItems: 'center', gap: 1 },
+  palierNom: { fontFamily: FONT.texteSemi, fontSize: 10, letterSpacing: 0.8 },
+  palierKg: { fontFamily: FONT.titreBold, fontSize: 15 },
+  seances: { fontFamily: FONT.texteSemi, fontSize: 13.5, textAlign: 'center' },
+  duo: { flexDirection: 'row', gap: 8, marginTop: 2 },
+  col: { flex: 1, borderRadius: 16, borderWidth: 1.5, padding: 10, gap: 8 },
+  colTitre: { fontFamily: FONT.titreBold, fontSize: 14.5 },
+  item: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
+  itemTxt: { flex: 1, fontFamily: FONT.texte, fontSize: 12.5, lineHeight: 16 },
+  mention: { fontFamily: FONT.texte, fontSize: 12, lineHeight: 16, textAlign: 'center', marginTop: 2 },
+});

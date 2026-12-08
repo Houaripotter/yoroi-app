@@ -145,11 +145,11 @@ export function Rattrapage({ formules, apercu, mesure, onAchat, onFermer, onCond
   const g = 8;
   const colC = Math.round(width * 0.27);
   const colM = width - 2 * colC - 2 * g;
-  // 21 novembre 2026 : un peu plus basses qu'INRO, l'encadre de l'offre tient en entier sur un iPhone de 852 points
-  const l1 = Math.round(height * 0.19);
-  const l2 = Math.round(height * 0.16) - 14;
+  // 8 decembre 2026 (Houari) : les photos comme INRO, plus grandes, et sous l'encoche
+  const l1 = Math.round(height * 0.22);
+  const l2 = Math.round(height * 0.18) - 14;
   const compact = height < 800;
-  const DESCENTE = 12;
+  const DESCENTE = Math.max(12, insets.top);
   const icone = Math.min(76, l2 - 44);
 
   return (
@@ -170,7 +170,7 @@ export function Rattrapage({ formules, apercu, mesure, onAchat, onFermer, onCond
             </View>
             <Image source={PHOTOS[MOSAIQUE_RATTRAPAGE.droite]} resizeMode="cover" style={[st.tuile, { width: colC, height: l2 }]} />
           </View>
-          <Pressable onPress={fermer} hitSlop={12} style={[st.croix, { top: insets.top + 4 - DESCENTE }]} accessibilityRole="button" accessibilityLabel={traduire('Fermer l’offre')}>
+          <Pressable onPress={fermer} hitSlop={12} style={[st.croix, { top: 8 }]} accessibilityRole="button" accessibilityLabel={traduire('Fermer l’offre')}>
             <Ionicons name="close" size={14} color="rgba(255,255,255,0.9)" />
           </Pressable>
         </View>

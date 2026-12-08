@@ -94,6 +94,19 @@ export function Apercus() {
       sub={traduire("Onboarding, paywalls, présentation, chargement, fenêtres une fois")}
       keywords={traduire("onboarding paywall abonnement premium nouveautes visite guidee tour presentation bienvenue notification essai chargement splash fenetre rearmer gratuit limites")}
     >
+      {/* 8 decembre 2026 (Houari) : le nouveau paywall, ton plan et le rattrapage, en premier dans le Studio */}
+      <Card style={{ padding: 14, gap: 10 }}>
+        <Ink size={15} weight="extraBold">{traduire("Nouveau paywall et rattrapage")}</Ink>
+        <ChipWrap>
+          <Chip label={traduire("Paywall 1 · ton plan")} onPress={() => openOnboardingNeufPreview(router, 'paywall1')} />
+          <Chip label={traduire("Paywall 2 · rappel")} onPress={() => openOnboardingNeufPreview(router, 'paywall2')} />
+          <Chip label={traduire("Paywall 3 · offre")} onPress={() => openOnboardingNeufPreview(router, 'paywall')} />
+          <Chip label={traduire("Offre de rattrapage")} onPress={() => openOnboardingNeufPreview(router, 'rattrapage')} />
+          <Chip label={traduire("Paywall de l’app")} onPress={() => { setPaywallVariant('reel'); router.push('/paywall?preview=1&neuf=1' as never); }} />
+        </ChipWrap>
+        <Note>{traduire("Ce que verront les nouveaux utilisateurs quand le nouvel onboarding sera allumé. Aucun achat possible.")}</Note>
+      </Card>
+
       <Card style={{ padding: 14, gap: 10 }}>
         <Ink size={15} weight="extraBold">{traduire("Onboarding, écran par écran")}</Ink>
         <ChipWrap>
@@ -111,16 +124,7 @@ export function Apercus() {
       <EssaiAnimations />
 
       {/* 23 novembre 2026 : les pages du parcours facon INRO restent visibles en apercu, meme avec l'onboarding de base */}
-      {ONBOARDING_NEUF_ACTIF ? null : (
-        <Card style={{ padding: 14, gap: 10 }}>
-          <Ink size={15} weight="extraBold">{traduire("Parcours façon INRO, en aperçu")}</Ink>
-          <ChipWrap>
-            {ORDRE_NEUF.map((e, i) => (
-              <Chip key={e} label={`${i + 1}. ${NOMS_ETAPES[e]}`} accessibilityLabel={traduire("Ouvrir l’écran {0}, {1}", i + 1, NOMS_ETAPES[e])} onPress={() => openOnboardingNeufPreview(router, e)} />
-            ))}
-          </ChipWrap>
-        </Card>
-      )}
+      {/* 8 decembre 2026 (Houari) : le parcours facon INRO retire du Studio, l'onboarding de base reste */}
 
       <Card style={{ padding: 14, gap: 10 }}>
         <Ink size={15} weight="extraBold">{traduire("Paywall, en aperçu sans achat")}</Ink>

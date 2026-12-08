@@ -26935,5 +26935,17 @@
 "Discussion, {0} messages non lus§zero": "نقاش، {0} رسالة غير مقروءة",
 "Vue par {0} personnes§zero": "المشاهدات: {0}",
 "{0} nouveaux messages§zero": "{0} رسالة جديدة",
-"{0} demandes d’ajout à valider§zero": "{0} طلب إضافة بانتظار التأكيد"
+"{0} demandes d’ajout à valider§zero": "{0} طلب إضافة بانتظار التأكيد",
+"Des paliers à franchir": "مراحل تصل إليها",
+"Ton suivi, jour après jour": "متابعتك، يومًا بعد يوم",
+"Des rappels pour t’y tenir": "تذكيرات تساعدك على الاستمرار",
+"Ton plan ajusté à tes pesées": "خطتك معدّلة وفق مرات وزنك",
+"Seul face au chiffre": "وحدك أمام الرقم",
+"Sans repères entre deux pesées": "لا معالم بين وزنتين",
+"Rien pour te relancer": "لا شيء يعيد إليك الحماس",
+"Un plan qui ne bouge pas": "خطة لا تتغير أبدًا",
+"TON PLAN": "خطتك",
+"Avec YOROI": "مع YOROI",
+"Sans YOROI": "بدون YOROI",
+"Ton chemin, estimé d’après tes réponses.": "طريقك، مقدَّر بناءً على إجاباتك."
 }

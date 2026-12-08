@@ -147,9 +147,10 @@ export const MUR: CleePhoto[] = [
 export const PHOTO_PAYWALL: CleePhoto = 'photo_18';
 /** L'offre de rattrapage : 3, 7, 16 en haut ; 17 a gauche et 1 a droite au milieu */
 export const MOSAIQUE_RATTRAPAGE: { haut: [CleePhoto, CleePhoto, CleePhoto]; gauche: CleePhoto; droite: CleePhoto } = {
-  haut: ['photo_03', 'photo_07', 'photo_16'],
-  gauche: 'photo_17',
-  droite: 'photo_01',
+  // 8 decembre 2026 (Houari) : plus d'hommes, la femme du milieu reste
+  haut: ['photo_02', 'photo_07', 'photo_04'],
+  gauche: 'photo_05',
+  droite: 'photo_11',
 };
 /** Le fond de l'ecran verrouille des rappels : photo 9 */
 export const PHOTO_RAPPELS: CleePhoto = 'photo_09';

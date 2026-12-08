@@ -26153,5 +26153,17 @@
 "{0} demandes d’ajout à valider§many": "Запросов на добавление к подтверждению: {0}",
 "Tu peux la signaler ou bloquer {0}. {0} n’est jamais prévenu.": "Ты можешь пожаловаться на пользователя {0} или заблокировать его. {0} никогда не узнает.",
 "Visible par les membres du groupe {0} seulement.": "Видно только участникам группы {0}.",
-"Visible par les membres du groupe seulement.": "Видно только участникам группы."
+"Visible par les membres du groupe seulement.": "Видно только участникам группы.",
+"Des paliers à franchir": "Этапы, которые нужно пройти",
+"Ton suivi, jour après jour": "Твой прогресс день за днём",
+"Des rappels pour t’y tenir": "Напоминания, чтобы ты не бросил",
+"Ton plan ajusté à tes pesées": "Твой план, подстроенный под твои взвешивания",
+"Seul face au chiffre": "Один на один с цифрой",
+"Sans repères entre deux pesées": "Нет ориентиров между двумя взвешиваниями",
+"Rien pour te relancer": "Ничего, что вернёт тебе настрой",
+"Un plan qui ne bouge pas": "План, который не меняется",
+"TON PLAN": "ТВОЙ ПЛАН",
+"Avec YOROI": "С YOROI",
+"Sans YOROI": "Без YOROI",
+"Ton chemin, estimé d’après tes réponses.": "Твой путь, оценённый по твоим ответам."
 }

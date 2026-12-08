@@ -25371,5 +25371,17 @@
 "Tes groupes": "Ryhmäsi",
 "{0}, du nouveau": "{0}, uutta",
 "Visible par les membres du groupe {0} seulement.": "Näkyy vain ryhmän {0} jäsenille.",
-"Visible par les membres du groupe seulement.": "Näkyy vain ryhmän jäsenille."
+"Visible par les membres du groupe seulement.": "Näkyy vain ryhmän jäsenille.",
+"Des paliers à franchir": "Välitavoitteita saavutettavaksi",
+"Ton suivi, jour après jour": "Seurantasi päivä päivältä",
+"Des rappels pour t’y tenir": "Muistutuksia, jotta pysyt mukana",
+"Ton plan ajusté à tes pesées": "Suunnitelmasi mukautettuna punnituksiisi",
+"Seul face au chiffre": "Yksin luvun kanssa",
+"Sans repères entre deux pesées": "Ei suuntaa kahden punnituksen välillä",
+"Rien pour te relancer": "Ei mitään, mikä saisi sinut taas liikkeelle",
+"Un plan qui ne bouge pas": "Suunnitelma, joka ei koskaan muutu",
+"TON PLAN": "SUUNNITELMASI",
+"Avec YOROI": "YOROIn kanssa",
+"Sans YOROI": "Ilman YOROIa",
+"Ton chemin, estimé d’après tes réponses.": "Matkasi, arvioituna vastaustesi perusteella."
 }

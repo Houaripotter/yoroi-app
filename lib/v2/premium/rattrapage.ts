@@ -29,7 +29,7 @@ export const CODE_OFFRE_IOS = 'YOROI30';
 /** L'identifiant de l'offre Google Play, sur le forfait de base annuel */
 export const OFFRE_ANDROID = 'rattrapage30';
 /** A passer a true une fois le code YOROI30 cree dans App Store Connect (voir plus haut) */
-export const RATTRAPAGE_IOS_CODE_CREE = false;
+export const RATTRAPAGE_IOS_CODE_CREE = true;
 
 /** Une seule fois par appareil : posee des que l'offre est vue */
 export const CLE_RATTRAPAGE_VUE = '@yoroi_offre_rattrapage_vue_v1';

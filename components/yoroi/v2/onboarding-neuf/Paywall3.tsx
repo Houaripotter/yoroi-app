@@ -22,6 +22,8 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { Bouton, ChiffresColores, ND, PhraseColoree, Txt, alpha } from './kit';
 import type { EtatFormules } from './formules';
 import { FONT, useNuit } from './theme';
+import { PlanPaywall } from './PlanPaywall';
+import type { PlanVue } from './planCalcul';
 
 function useEntree() {
   const v = useRef(new Animated.Value(0)).current;
@@ -60,13 +62,15 @@ export function ligneReprise(app: string | null): string {
 }
 
 /* ================================================================ ecran 1 */
-export function Promesse({ formules, onNext, onBack, onReessayer, reprise }: {
+export function Promesse({ formules, onNext, onBack, onReessayer, reprise, plan }: {
   formules: EtatFormules;
   onNext: () => void;
   onBack: () => void;
   onReessayer: () => void;
   /** apres une reprise depuis une autre app : le nom de l'app d'origine s'il est connu */
   reprise?: { app: string | null } | null;
+  /** ton plan de l'onboarding (planDuPaywall) : sans plan, l'ecran garde son design sans plan */
+  plan?: PlanVue | null;
 }) {
   const T = useNuit();
   const insets = useSafeAreaInsets();
@@ -96,6 +100,7 @@ export function Promesse({ formules, onNext, onBack, onReessayer, reprise }: {
             <Txt style={[st.repriseTxt, { color: T.acc }]} numberOfLines={2}>{ligneReprise(reprise.app)}</Txt>
           </View>
         ) : null}
+        {plan ? <PlanPaywall plan={plan} /> : null}
         <View style={st.coches}>
           {coches.map((c) => (
             <View key={c.titre} style={st.coche}>

@@ -85,6 +85,7 @@ import { Chargement } from './Chargement';
 import { Promesse, Rappel } from './Paywall3';
 import { PaywallOffre, type ResultatAchat } from './PaywallOffre';
 import { Rattrapage } from './Rattrapage';
+import { planDuPaywall } from './planCalcul';
 import { useFormules, usePremiumSur } from './formules';
 import { creerMesure } from './mesure';
 import { etapesChargement, reponsesChargement } from './reponses';
@@ -879,7 +880,7 @@ export function OnboardingNeufEcran({ etapeDemandee }: { etapeDemandee?: string 
           />
         );
       case 'paywall1':
-        return <Promesse formules={formules} onNext={() => suivant()} onBack={retour} onReessayer={() => void premium?.reloadOffers()} reprise={reprisePaywall} />;
+        return <Promesse formules={formules} onNext={() => suivant()} onBack={retour} onReessayer={() => void premium?.reloadOffers()} reprise={reprisePaywall} plan={planDuPaywall({ start: depart, target: cap, sessions: d.jours.length || d.sessions || null, heightCm: d.height, sens: sensDe(goals) })} />;
       case 'paywall2':
         return <Rappel essaiJours={formules.annuel?.essai?.days ?? 7} onNext={() => suivant()} onBack={retour} />;
       case 'paywall':

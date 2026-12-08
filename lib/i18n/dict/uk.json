@@ -26153,5 +26153,17 @@
 "{0} nouveaux messages§many": "{0} нових повідомлень",
 "{0} demandes d’ajout à valider§many": "Запитів на додавання до підтвердження: {0}",
 "Visible par les membres du groupe {0} seulement.": "Бачать лише учасники групи {0}.",
-"Visible par les membres du groupe seulement.": "Бачать лише учасники групи."
+"Visible par les membres du groupe seulement.": "Бачать лише учасники групи.",
+"Des paliers à franchir": "Етапи, які потрібно пройти",
+"Ton suivi, jour après jour": "Твій прогрес день за днем",
+"Des rappels pour t’y tenir": "Нагадування, щоб ти не кинув",
+"Ton plan ajusté à tes pesées": "Твій план, підлаштований під твої зважування",
+"Seul face au chiffre": "Сам на сам із цифрою",
+"Sans repères entre deux pesées": "Немає орієнтирів між двома зважуваннями",
+"Rien pour te relancer": "Нічого, що поверне тобі настрій",
+"Un plan qui ne bouge pas": "План, який не змінюється",
+"TON PLAN": "ТВІЙ ПЛАН",
+"Avec YOROI": "З YOROI",
+"Sans YOROI": "Без YOROI",
+"Ton chemin, estimé d’après tes réponses.": "Твій шлях, оцінений за твоїми відповідями."
 }

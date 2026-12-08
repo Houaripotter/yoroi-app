@@ -100,6 +100,8 @@ export function PaywallOffre({ formules, apercu, onAchat, onFermer, onAnnule, on
   };
 
   const [hBas, setHBas] = useState(300 + Math.max(insets.bottom, 12));
+  // 8 decembre 2026 (Houari) : la photo ne change plus de taille entre l'annuel et le mensuel, on garde le bas le plus haut mesure
+  const basMax = useRef(0);
   // 22 novembre 2026 : la carte se pose toujours au-dessus du bas (« Rien à payer aujourd'hui » n'est plus recouvert
   // sur un petit ecran), et jamais sous le titre « Choisis ta formule »
   const sousTitre = insets.top + 104;
@@ -272,7 +274,7 @@ export function PaywallOffre({ formules, apercu, onAchat, onFermer, onAnnule, on
         )}
       </View>
 
-      <View onLayout={(e) => setHBas(Math.round(e.nativeEvent.layout.height))} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingBottom: Math.max(insets.bottom, 12) }}>
+      <View onLayout={(e) => { basMax.current = Math.max(basMax.current, Math.round(e.nativeEvent.layout.height)); setHBas(basMax.current); }} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingBottom: Math.max(insets.bottom, 12) }}>
         {selection && essai ? (
           <>
             <Txt style={[f.essai, { color: T.ink }]} numberOfLines={1} adjustsFontSizeToFit>{traduire('Rien à payer aujourd’hui')}</Txt>

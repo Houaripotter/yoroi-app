@@ -25371,5 +25371,17 @@
 "Tes groupes": "กลุ่มของคุณ",
 "{0}, du nouveau": "{0} มีของใหม่",
 "Visible par les membres du groupe {0} seulement.": "เฉพาะสมาชิกกลุ่ม {0} เท่านั้นที่เห็น",
-"Visible par les membres du groupe seulement.": "เฉพาะสมาชิกกลุ่มเท่านั้นที่เห็น"
+"Visible par les membres du groupe seulement.": "เฉพาะสมาชิกกลุ่มเท่านั้นที่เห็น",
+"Des paliers à franchir": "เป้าหมายย่อยที่คุณจะไปถึง",
+"Ton suivi, jour après jour": "การติดตามของคุณ ทีละวัน",
+"Des rappels pour t’y tenir": "การแจ้งเตือนช่วยให้คุณไม่เลิกกลางทาง",
+"Ton plan ajusté à tes pesées": "แผนของคุณปรับตามการชั่งน้ำหนักของคุณ",
+"Seul face au chiffre": "เผชิญกับตัวเลขตามลำพัง",
+"Sans repères entre deux pesées": "ไม่มีหลักยึดระหว่างการชั่งสองครั้ง",
+"Rien pour te relancer": "ไม่มีอะไรช่วยให้คุณกลับมามีแรงอีกครั้ง",
+"Un plan qui ne bouge pas": "แผนที่ไม่เคยเปลี่ยน",
+"TON PLAN": "แผนของคุณ",
+"Avec YOROI": "กับ YOROI",
+"Sans YOROI": "ไม่มี YOROI",
+"Ton chemin, estimé d’après tes réponses.": "เส้นทางของคุณ ประเมินจากคำตอบของคุณ"
 }

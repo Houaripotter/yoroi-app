@@ -122,7 +122,7 @@ import { Comparaison } from '@/components/yoroi/v2/onboarding/Comparaison';
 import { Forge, type ChiffrePreparation, type LignePreparation } from '@/components/yoroi/v2/onboarding/Forge';
 import { estimerArrivee, fourchetteDates } from '@/lib/v2/pesee/estimation';
 import { Resultat } from '@/components/yoroi/v2/onboarding/Resultat';
-import { Premium } from '@/components/yoroi/v2/onboarding/Premium';
+import { PaywallEnchaine } from '@/components/yoroi/v2/onboarding-neuf/PaywallEnchaine';
 import type { Nav } from '@/components/yoroi/v2/onboarding/types';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
@@ -1198,27 +1198,15 @@ function AncienOnboarding() {
           />
         );
       default:
+        // 8 decembre 2026 (Houari) : l'onboarding de base, avec le nouveau paywall (ton plan, rappel, offre, rattrapage)
         return (
-          <Premium
-            nav={nav()}
-            preview={isPreview}
-            name={d.name}
+          <PaywallEnchaine
+            apercu={isPreview}
             genre={genre}
-            sessions={d.sessions ?? suggestedSessions(d.goal)}
-            target={capVu(d, d.weighIn?.weight ?? weight)}
-            goal={d.goal}
-            start={d.weighIn?.weight ?? d.weight}
-            height={d.height}
-            recompo={sensDe(goalsDe(d)) === 'recompo'}
-            univers={univers}
-            goals={goalsDe(d)}
-            sports={d.sports}
-            autre={d.gender === 'autre'}
-            scene={d.scene ?? null}
-            jours={d.jours}
+            plan={{ start: d.weighIn?.weight ?? d.weight, target: capVu(d, d.weighIn?.weight ?? weight), sessions: d.jours.length || d.sessions || null, heightCm: d.height, sens: sensDe(goalsDe(d)) }}
             onFinish={finish}
-            onOpenTerms={() => void safeOpenURL(APPLE_EULA_URL)}
             onOpenPrivacy={() => router.push('/privacy-policy' as any)}
+            onRetour={back}
           />
         );
     }
