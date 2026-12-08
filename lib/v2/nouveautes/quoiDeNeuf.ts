@@ -16,7 +16,7 @@ import type { NomSticker } from '@/components/yoroi/v2/stickers';
 /** La version dont l'utilisateur a deja vu les nouveautes */
 export const QUOI_DE_NEUF_VU_KEY = '@yoroi_quoi_de_neuf_vu_version';
 /** La version que decrit la fenetre (la liste NOUVEAUTES ci dessous) */
-export const VERSION_NOUVEAUTES = '3.0.4';
+export const VERSION_NOUVEAUTES = '3.0.5';
 
 /** Compare deux versions « 3.0.2 » : negatif si a < b */
 export function comparerVersionsApp(a: string, b: string): number {
@@ -90,8 +90,8 @@ export async function marquerQuoiDeNeufVu(p: PortsQuoiDeNeuf): Promise<void> {
   }
 }
 
-// ── Les nouveautes de la 3.0.4 (1er décembre 2026) ─────────────────────────
-// Ce qui arrive avec la 3.0.4, rien de plus. Les rubriques de la 3.0.3 restent dans l'historique git.
+// ── Les nouveautes de la 3.0.5 (8 décembre 2026) ───────────────────────────
+// Ce qui arrive avec la 3.0.5, rien de plus (pas les groupes, pas encore ouverts). Les rubriques de la 3.0.4 restent dans l'historique git.
 // plateforme : rubrique reservee a iOS ou a Android (jamais Apple, iCloud ni Apple Watch sur Android).
 // Textes en francais, passes par traduire() a l'affichage.
 
@@ -107,46 +107,61 @@ export type Nouveaute = {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
-    id: 'videos',
-    sticker: 'videos',
-    ton: 'ciel',
-    titre: 'Chaque exercice en vidéo',
-    texte: 'Plus de 500 exercices montrés en vidéo, dans ta séance et dans chaque fiche. Elle tourne sans couper ta musique.',
-  },
-  {
-    id: 'tous_les_exercices',
-    sticker: 'recherche',
-    ton: 'menthe',
-    titre: 'Tous les exercices, au même endroit',
-    texte: 'En haut de Séances : cherche par nom, filtre par muscle, touche un exercice pour voir sa fiche.',
-  },
-  {
-    id: 'guide',
-    sticker: 'carnet',
-    ton: 'creme',
-    titre: 'Comment bien le faire',
-    texte: 'Pour chaque exercice : les gestes clés en couleur, ce qu’il faut éviter et les conseils de sécurité.',
-  },
-  {
-    id: 'seance_claire',
-    sticker: 'chrono',
-    ton: 'peche',
-    titre: 'Une séance plus claire',
-    texte: 'Un grand chrono, l’exercice où tu en es, les répétitions conseillées pour ton objectif et un bravo à chaque exercice terminé.',
-  },
-  {
-    id: 'cartes_partage',
-    sticker: 'partager',
+    id: 'stories',
+    sticker: 'galerie',
     ton: 'lilas',
-    titre: 'De nouvelles cartes à partager',
-    texte: 'Neuf cartes pour ta séance : muscles travaillés, exercices, radar, ta semaine, tes records et ce que tu as soulevé.',
+    titre: 'Les stories arrivent',
+    texte: 'Touche le + sur ta photo dans Amis : une story en texte ou en photo, visible 24 h. Tu vois qui l’a vue avec « Vue par ».',
   },
   {
-    id: 'a_ta_main',
-    sticker: 'reglage_machine',
+    id: 'fil',
+    sticker: 'coeur',
+    ton: 'peche',
+    titre: 'Un fil à ta façon',
+    texte: 'Découvrir, Abonnements ou Amis : choisis d’où vient ton fil. Double toucher pour aimer, appui long sur le j’aime pour Respect, Record ou Courage. Et « Tu es à jour » quand tu as tout vu.',
+  },
+  {
+    id: 'seance_coach',
+    sticker: 'coach',
+    ton: 'creme',
+    titre: 'Un coach qui te suit série après série',
+    texte: 'Il annonce « une de plus » et le tableau le préremplit. Il te félicite ou s’adapte. Tu bats un record plusieurs fois dans la même séance : « Nouveau record en vue » t’avertit. Corriger une ancienne série ne relance plus le repos.',
+  },
+  {
+    id: 'poids_repos',
+    sticker: 'sablier',
+    ton: 'menthe',
+    titre: 'Les poids et le repos, plus simples',
+    texte: 'Les + et − montent de 1 en 1 avec accélération, et les petits pas de 0,1 sont là. Entre deux exercices : « +30 s pour changer les poids ». La pastille de repos est plus belle et tu peux la déplacer. « Remplacer l’exercice » passe en tête du menu.',
+  },
+  {
+    id: 'dynamic_island',
+    sticker: 'chrono',
     ton: 'ciel',
-    titre: 'Une séance à ta main',
-    texte: 'Un exercice que tu n’aimes pas ? Écarte le, il ne te sera plus proposé. Ta machine affiche 2,3 ou 6,8 kg ? Règle sa pile.',
+    titre: 'Un vrai minuteur dans la Dynamic Island',
+    texte: 'Le repos s’y décompte, et tout devient rouge quand il est fini.',
+    plateforme: 'ios',
+  },
+  {
+    id: 'chat',
+    sticker: 'enveloppe',
+    ton: 'ciel',
+    titre: 'Tes messages en haut d’Amis',
+    texte: 'La bulle du Chat te montre tes messages non lus d’un coup d’œil.',
+  },
+  {
+    id: 'signaler',
+    sticker: 'bouclier',
+    ton: 'menthe',
+    titre: 'Signaler, masquer, bloquer',
+    texte: 'Les trois points de chaque publication te donnent tout de suite ces choix, sans les chercher.',
+  },
+  {
+    id: 'vie_privee',
+    sticker: 'conditions',
+    ton: 'creme',
+    titre: 'Ta vie privée d’abord',
+    texte: 'La mesure d’usage ne part que si tu l’acceptes. Tu peux changer d’avis dans Réglages, Confidentialité.',
   },
 ];
 

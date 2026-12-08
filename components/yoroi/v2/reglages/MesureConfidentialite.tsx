@@ -7,6 +7,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
+import { BadgeNouveauLie, utiliserBadge } from '@/components/yoroi/v2/BadgeNouveau';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Card, SectionTitle, ToggleRow } from '@/components/yoroi/v2/espace/ui';
@@ -25,6 +26,7 @@ export function MesureConfidentialite() {
   }, []);
 
   const changer = (v: boolean) => {
+    utiliserBadge('stats_usage');
     setActif(v);
     void setConsentement(v);
   };
@@ -37,6 +39,7 @@ export function MesureConfidentialite() {
     <>
       <SectionTitle title={traduire("Mesure de l’app")} sub={traduire("Pour savoir ce qui sert et corriger les bugs")} />
       <Card style={{ padding: 16, gap: 10 }}>
+        <View style={{ alignItems: 'flex-start' }}><BadgeNouveauLie endroit="stats_usage" /></View>
         <ToggleRow first icon="eye" label={traduire("Statistiques d’usage")} sub={actif ? traduire('Activé') : traduire('Coupé')} value={actif} onChange={changer} />
         <ToggleRow icon="shield" label={traduire("Rapports de plantage")} sub={plantages ? traduire('Activé') : traduire('Coupé')} value={plantages} onChange={changerPlantages} />
         <Ink size={13} color={c.textSecondary}>

@@ -15,6 +15,7 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
+import { BadgeNouveauLie, utiliserBadge } from '@/components/yoroi/v2/BadgeNouveau';
 import { Interrupteur } from '@/components/yoroi/Interrupteur';
 import { Card, EspaceScreen } from '@/components/yoroi/v2/espace/ui';
 import { StickerOuIcone } from '@/components/yoroi/v2/profil/Rubriques';
@@ -54,6 +55,7 @@ function ChangementPoidsReglage() {
   const s = secondesProposees(r.secondes);
   return (
     <View style={{ gap: 10 }}>
+      <View style={{ alignItems: 'flex-start' }}><BadgeNouveauLie endroit="temps_poids" /></View>
       <Titre
         texte={traduire('Temps pour changer les poids entre deux exercices')}
         aide={r.secondes === 0
@@ -62,14 +64,14 @@ function ChangementPoidsReglage() {
       />
       <Puces>
         {SECONDES_CHANGEMENT.map((v) => (
-          <Puce key={v} libelle={traduire('{0} s', v)} on={r.secondes === v} faire={() => changer({ secondes: v })} />
+          <Puce key={v} libelle={traduire('{0} s', v)} on={r.secondes === v} faire={() => { utiliserBadge('temps_poids'); changer({ secondes: v }); }} />
         ))}
       </Puces>
       <LigneInterrupteur
         titre={traduire('Toujours ajouter')}
         sous={traduire('Les {0} s s’ajoutent toutes seules au repos quand tu changes d’exercice', s)}
         on={r.toujours}
-        changer={(v) => changer({ toujours: v })}
+        changer={(v) => { utiliserBadge('temps_poids'); changer({ toujours: v }); }}
         sticker="sablier"
         icone="clock"
       />

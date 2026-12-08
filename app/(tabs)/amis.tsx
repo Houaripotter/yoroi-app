@@ -68,21 +68,24 @@ import { FeuilleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
 import type { CibleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
 import { SqueletteFil } from '@/components/yoroi/v2/fil/Squelettes';
 import { PartieGroupes } from '@/components/yoroi/v2/groupes/PartieGroupes';
+import type { EndroitNouveau } from '@/lib/v2/nouveautes/badgesNouveau';
+import { BadgeNouveauLie, utiliserBadge } from '@/components/yoroi/v2/BadgeNouveau';
 import { PastillesGroupes } from '@/components/yoroi/v2/groupes/PastillesGroupes';
 import { Apparition, StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
 
-function BoutonRond({ icone, label, onPress, pastille = 0 }: { icone: LucideIcon; label: string; onPress: () => void; pastille?: number }) {
+function BoutonRond({ icone, label, onPress, pastille = 0, nouveau }: { icone: LucideIcon; label: string; onPress: () => void; pastille?: number; nouveau?: EndroitNouveau }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const Icone = icone;
   return (
     <Pressable
-      onPress={() => { tapLeger(); onPress(); }}
+      onPress={() => { tapLeger(); if (nouveau) utiliserBadge(nouveau); onPress(); }}
       accessibilityRole="button"
       accessibilityLabel={label}
       style={({ pressed }) => ({ minHeight: 44, minWidth: 44, paddingHorizontal: 12, borderRadius: 22, backgroundColor: pressed ? c.fillSoft : c.surface, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, shadowColor: '#1B2A44', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 })}
     >
       <Icone size={20} color={c.ink} strokeWidth={2.2} />
+      {nouveau ? <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: -11, alignItems: 'center' }}><BadgeNouveauLie endroit={nouveau} petit /></View> : null}
       {pastille > 0 ? (
         <View style={{ position: 'absolute', top: -3, right: -3, minWidth: 20, height: 20, paddingHorizontal: 5, borderRadius: 10, backgroundColor: '#E5484D', borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
           <Ink size={10.5} weight="black" color="#FFFFFF">{pastille > 99 ? '99+' : String(pastille)}</Ink>
@@ -251,8 +254,8 @@ function RondsAmis({ ronds, nbMiennes, onToi, onAjouterStory, onRond, onAjouter 
         return (
           <View key={e.id} style={{ width: 72, alignItems: 'center', gap: 5 }}>
             <Pressable
-              onPress={() => { tapLeger(); if (e.moi) onToi(); else onRond(e); }}
-              onLongPress={e.moi ? () => { tapLeger(); onAjouterStory(); } : undefined}
+              onPress={() => { tapLeger(); if (e.moi) { utiliserBadge('story_plus'); onToi(); } else onRond(e); }}
+              onLongPress={e.moi ? () => { tapLeger(); utiliserBadge('story_plus'); onAjouterStory(); } : undefined}
               accessibilityRole="button"
               accessibilityLabel={label}
               accessibilityHint={e.moi && nbMiennes > 0 ? traduire('Appui long pour ajouter une story') : undefined}
@@ -270,7 +273,7 @@ function RondsAmis({ ronds, nbMiennes, onToi, onAjouterStory, onRond, onAjouter 
               )}
             </Pressable>
             {e.moi ? (
-              <Pressable onPress={() => { tapLeger(); onAjouterStory(); }} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Ajouter une story')} style={{ position: 'absolute', right: -2, top: 44, width: 26, height: 26, borderRadius: 13, backgroundColor: c.accent, borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
+              <Pressable onPress={() => { tapLeger(); utiliserBadge('story_plus'); onAjouterStory(); }} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Ajouter une story')} style={{ position: 'absolute', right: -2, top: 44, width: 26, height: 26, borderRadius: 13, backgroundColor: c.accent, borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
                 <Plus size={15} color="#FFFFFF" strokeWidth={3} />
               </Pressable>
             ) : e.seances ? (
@@ -278,6 +281,7 @@ function RondsAmis({ ronds, nbMiennes, onToi, onAjouterStory, onRond, onAjouter 
                 <Ink size={11} weight="black" color="#FFFFFF">{String(e.seances)}</Ink>
               </View>
             ) : null}
+            {e.moi ? <BadgeNouveauLie endroit="story_plus" petit style={{ position: 'absolute', right: -8, top: 22 }} /> : null}
             <Ink size={12} weight="bold" numberOfLines={1} style={{ maxWidth: 72 }}>
               {e.moi ? (nbMiennes > 1 ? traduire('{0} stories', nbMiennes) : nbMiennes === 1 ? traduire('Ta story') : traduire('Toi')) : e.pseudo}
             </Ink>
@@ -514,8 +518,8 @@ export default function AmisScreen() {
       </Pressable>
       <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderBottomWidth: 1, borderColor: c.divider }}>
         {([['decouvrir', traduire('Découvrir')], ['abonnements', traduire('Abonnements')], ['amis', traduire('Amis')]] as const).map(([id, label]) => (
-          <Pressable key={id} onPress={() => { tapLeger(); if (id === source) return; setPubs(null); setDeplie(false); setSource(id); }} accessibilityRole="tab" accessibilityState={{ selected: source === id }} style={{ flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: source === id ? c.accent : 'transparent' }}>
-            <Ink size={15} weight="black" color={source === id ? c.ink : c.textSecondary}>{label}</Ink>
+          <Pressable key={id} onPress={() => { tapLeger(); utiliserBadge('fil'); if (id === source) return; setPubs(null); setDeplie(false); setSource(id); }} accessibilityRole="tab" accessibilityState={{ selected: source === id }} style={{ flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: source === id ? c.accent : 'transparent' }}>
+            <View><Ink size={15} weight="black" color={source === id ? c.ink : c.textSecondary}>{label}</Ink>{id === 'decouvrir' ? <BadgeNouveauLie endroit="fil" petit style={{ position: 'absolute', top: -13, right: -30 }} /> : null}</View>
           </Pressable>
         ))}
       </View>
@@ -662,7 +666,7 @@ export default function AmisScreen() {
             </Pressable>
           ) : null}
           {/* 8 décembre 2026 (plan des groupes, étape 1) : la bulle ouvre Yoroi Chat d'un appui, avec les messages non lus */}
-          <BoutonRond icone={MessageCircle} label={nonLus ? traduirePluriel(nonLus, nonLus > 1, 'Yoroi Chat, {0} message non lu', 'Yoroi Chat, {0} messages non lus', nonLus) : traduire('Ouvrir Yoroi Chat')} onPress={() => router.push('/messenger' as never)} pastille={nonLus} />
+          <BoutonRond icone={MessageCircle} label={nonLus ? traduirePluriel(nonLus, nonLus > 1, 'Yoroi Chat, {0} message non lu', 'Yoroi Chat, {0} messages non lus', nonLus) : traduire('Ouvrir Yoroi Chat')} onPress={() => router.push('/messenger' as never)} pastille={nonLus} nouveau="bulle_chat" />
           {pret ? <BoutonRond icone={Bell} label={notifsNonLues ? traduirePluriel(notifsNonLues, notifsNonLues > 1, '{0} notification', '{0} notifications', notifsNonLues) : traduire('Notifications')} onPress={() => router.push('/notifications-amis' as never)} pastille={notifsNonLues} /> : null}
           {pret ? (
             <Pressable onPress={() => { tapLeger(); router.push('/profil-social' as never); }} accessibilityRole="button" accessibilityLabel={traduire('Mon profil et réglages')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
