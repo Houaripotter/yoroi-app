@@ -24,24 +24,25 @@ const SANTE = 9;
 const PREMIUM = 19;
 
 describe('Ou as-tu connu YOROI apres Ton plan', () => {
-  it('ordre du Studio : Ton plan, Source, Sante, Premium a la fin', () => {
-    expect(ORDRE_ONBOARDING.slice(-4)).toEqual([RESULTAT, SOURCE, SANTE, PREMIUM]);
-    expect(positionEcran(SOURCE)).toBe(positionEcran(RESULTAT) + 1);
+  // 8 decembre 2026 (Houari) : Source apres les sports, Sante retiree, Ton plan puis Premium a la fin
+  it('ordre du Studio : Sports, Source, Poids ; Ton plan puis Premium a la fin', () => {
+    expect(ORDRE_ONBOARDING.slice(-2)).toEqual([RESULTAT, PREMIUM]);
+    expect(positionEcran(SANTE)).toBe(-1);
     expect(ecranSuivant(3)).toBe(4);
     expect(ecranPrecedent(4)).toBe(3);
-    expect(ecranSuivant(RESULTAT)).toBe(SOURCE);
-    expect(ecranSuivant(SOURCE)).toBe(SANTE);
-    expect(compteurEcran(SOURCE)).toEqual({ position: 20, total: 22 });
+    expect(ecranSuivant(8)).toBe(SOURCE);
+    expect(ecranSuivant(SOURCE)).toBe(10);
+    expect(compteurEcran(SOURCE)).toEqual({ position: 10, total: 19 });
   });
 
   it('app/onboarding.tsx suit le meme ordre, sans mode retour, et pose la reponse en quittant l ecran', () => {
     const src = lire('app/onboarding.tsx');
-    expect(src).toContain('p === SOURCE ? RESULTAT + 0.25');
-    expect(src).toContain('if (p === SOURCE) return RESULTAT;');
-    expect(src).toContain('if (p === SANTE) return retour ? RESULTAT : SOURCE;');
+    expect(src).toContain('p === SOURCE ? SPORT + 0.5');
+    expect(src).toContain('if (p === SOURCE) return SPORT;');
+    expect(src).toContain('const afterSport = () => goTo(retour ? POIDS : SOURCE);');
     expect(src).toContain('if (p === UNIVERS) return AGE;');
-    expect(src).toContain('onNext={() => goTo(UNIVERS)} />');
-    expect(src).toContain('onNext={() => (retour ? (santeOff && santeJamais ? goTo(SANTE) : versPremium()) : goTo(SOURCE))}');
+    expect(src).toContain('onNext={() => goTo(UNIVERS)}');
+    expect(src).toContain('onNext={() => versPremium()}');
     // jamais d'ecriture en apercu ni en mode createur sans ecriture
     expect(src).toContain('if (!sansEcriture) void enregistrerSourceConnu(draftRef.current.source);');
     expect(src).toContain('if (!sansEcriture) void enregistrerSourceConnu(null);');

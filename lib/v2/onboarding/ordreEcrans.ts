@@ -13,7 +13,8 @@
  * 7 novembre 2026 (audit de l'onboarding, valide par Houari) : Ou as-tu connu YOROI (22) passe juste apres Ton plan (18),
  * avant Sante (9) et Premium (19) : demandee en 5e position, c'etait un cout avant toute valeur.
  */
-export const ORDRE_ONBOARDING: readonly number[] = [0, 1, 2, 3, 4, 20, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 22, 9, 19];
+// 8 decembre 2026 (Houari) : sans Affirmation (7), Tout au meme endroit (16) ni Apple Sante (9) ; Source (22) apres les sports
+export const ORDRE_ONBOARDING: readonly number[] = [0, 1, 2, 3, 4, 20, 5, 6, 8, 22, 10, 11, 12, 13, 14, 15, 17, 18, 19];
 
 /** Ecran d'accueil du mode retour : jamais dans l'apercu du Studio */
 export const ECRAN_HORS_APERCU = 21;

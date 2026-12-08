@@ -172,7 +172,7 @@ const ACCUEIL_RETOUR = 21;
 const SOURCE = 22;
 const NUMERO_MAX = SOURCE;
 /** l'ordre reel du parcours (Ta scene apres Ton univers, Source puis Sante apres Ton plan), pour le sens de l'animation et la mesure */
-const ordreDe = (p: number) => (p === ACCUEIL_RETOUR ? -1 : p === SOURCE ? RESULTAT + 0.25 : p === SCENE ? UNIVERS + 0.5 : p === SANTE ? RESULTAT + 0.5 : p);
+const ordreDe = (p: number) => (p === ACCUEIL_RETOUR ? -1 : p === SOURCE ? SPORT + 0.5 : p === SCENE ? UNIVERS + 0.5 : p === SANTE ? RESULTAT + 0.5 : p);
 const NAMES = ['ouverture', 'prenom', 'toi', 'age', 'univers', 'objectif', 'frein', 'affirmation', 'sport', 'sante', 'poids', 'taille', 'cap', 'rythme', 'moment_pesee', 'demonstration', 'comparaison', 'preparation', 'plan', 'premium', 'scene', 'retour_accueil', 'source'];
 
 const round1 = (v: number) => Math.round(v * 10) / 10;
@@ -339,7 +339,9 @@ function AncienOnboarding() {
         // la preparation se refait : l'enregistrement final est sans doublon
         // 7 novembre 2026 : un brouillon garde sur Source vient de l'ancien ordre (apres Ta tranche d'age) : reprise a Ton univers.
         // Dans le nouvel ordre, Source suit la preparation, et le brouillon est deja efface a ce moment-la.
-        const p = saved.page === SOURCE ? UNIVERS : saved.page >= FORGE && saved.page !== SCENE && saved.page !== SANTE ? COMPARAISON : saved.page;
+        const p0 = saved.page === SOURCE ? UNIVERS : saved.page >= FORGE && saved.page !== SCENE && saved.page !== SANTE ? COMPARAISON : saved.page;
+        // 8 decembre 2026 : un brouillon garde sur un ecran retire reprend a l'ecran qui le suit
+        const p = p0 === AFFIRMATION ? SPORT : p0 === COMPARAISON || p0 === SANTE ? DEMO : p0;
         const next = { ...saved, page: p };
         draftRef.current = next;
         setD(next);
@@ -417,17 +419,20 @@ function AncienOnboarding() {
   const prevOf = (p: number): number => {
     // 27 octobre 2026 : Sante passe a la fin, juste avant Premium
     if (p === PRENOM && retour) return ACCUEIL_RETOUR;
-    if (p === POIDS) return draftRef.current.viaHevy ? PRENOM : SPORT;
+    // 8 decembre 2026 (Houari) : sans Affirmation, Tout au meme endroit ni Apple Sante ; Source apres les sports
+    if (p === POIDS) return draftRef.current.viaHevy ? PRENOM : retour ? SPORT : SOURCE;
+    if (p === SPORT) return FREIN;
+    if (p === FORGE) return DEMO;
     // 18 novembre 2026 : venu de Hevy, Premium suit la preparation, juste apres le poids
     if (p === PREMIUM && draftRef.current.viaHevy) return POIDS;
     // 7 novembre 2026 : Source juste apres Ton plan (jamais en mode retour), puis Sante
     if (p === SANTE) return retour ? RESULTAT : SOURCE;
     if (p === SCENE) return UNIVERS;
-    if (p === SOURCE) return RESULTAT;
+    if (p === SOURCE) return SPORT;
     if (p === UNIVERS) return AGE;
     if (p === OBJECTIF) return SCENE;
     if (p === RYTHME) return sensDe(objectifsDuBrouillon(draftRef.current)) === 'stable' ? TAILLE : CAP;
-    if (p === RESULTAT) return COMPARAISON;
+    if (p === RESULTAT) return DEMO;
     return p - 1;
   };
   const back = () => goTo(prevOf(page));
@@ -667,7 +672,8 @@ function AncienOnboarding() {
 
   // apres les sports : Sante (si elle existe et n'est pas reliee), puis le poids
   // 27 octobre 2026 (Houari) : Sante est demandee a la fin (apres ton plan), plus apres les sports
-  const afterSport = () => goTo(POIDS);
+  // 8 decembre 2026 (Houari) : sans Affirmation, Tout au meme endroit ni Apple Sante ; Source apres les sports
+  const afterSport = () => goTo(retour ? POIDS : SOURCE);
 
   // aucun nombre de seances choisi d'avance : l'utilisateur decide sur l'ecran Rythme
   const toRythme = () => goTo(RYTHME);
@@ -976,16 +982,16 @@ function AncienOnboarding() {
         // 7 novembre 2026 : apres Ton plan. Le profil est deja enregistre : la reponse est posee ici, en quittant l'ecran
         return (
           <Source
-            nav={{ ...nav(), progress: 1 }}
+            nav={nav()}
             value={d.source ?? null}
             onPick={(s) => answer('source', { source: s })}
             onNext={() => {
               if (!sansEcriture) void enregistrerSourceConnu(draftRef.current.source);
-              apresSource();
+              goTo(POIDS);
             }}
             onSkip={() => {
               if (!sansEcriture) void enregistrerSourceConnu(null);
-              skip({ source: null }, santeOff ? SANTE : PREMIUM);
+              skip({ source: null }, POIDS);
             }}
           />
         );
@@ -1008,7 +1014,7 @@ function AncienOnboarding() {
             nav={nav({ skip: () => skip({ freins: [] }, SPORT) })}
             value={d.freins}
             onToggle={(id) => answer('frein', { freins: toggleFrein(draftRef.current.freins, id) })}
-            onNext={() => goTo(AFFIRMATION)}
+            onNext={() => goTo(SPORT)}
           />
         );
       case AFFIRMATION:
@@ -1168,7 +1174,7 @@ function AncienOnboarding() {
             days={d.jours}
             sports={d.sports}
             genre={genre}
-            onNext={() => goTo(COMPARAISON)}
+            onNext={() => goTo(forged ? RESULTAT : FORGE)}
           />
         );
       case COMPARAISON:
@@ -1194,7 +1200,7 @@ function AncienOnboarding() {
             height={d.height}
             sports={d.sports}
             scene={d.scene ?? null}
-            onNext={() => (retour ? (santeOff && santeJamais ? goTo(SANTE) : versPremium()) : goTo(SOURCE))}
+            onNext={() => versPremium()}
           />
         );
       default:

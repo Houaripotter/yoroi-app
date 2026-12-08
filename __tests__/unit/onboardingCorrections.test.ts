@@ -22,10 +22,11 @@ const lire = (rel: string) => fs.readFileSync(path.join(__dirname, '..', '..', r
 
 describe('ordre des ecrans du Studio', () => {
   it('chaque ecran du parcours une seule fois, sauf l accueil du mode retour', () => {
-    expect(TOTAL_ECRANS).toBe(22);
+    // 8 decembre 2026 (Houari) : Affirmation (7), Tout au meme endroit (16) et Apple Sante (9) retires
+    expect(TOTAL_ECRANS).toBe(19);
     expect(new Set(ORDRE_ONBOARDING).size).toBe(TOTAL_ECRANS);
     for (let n = 0; n <= 22; n += 1) {
-      if (n === ECRAN_HORS_APERCU) expect(positionEcran(n)).toBe(-1);
+      if (n === ECRAN_HORS_APERCU || n === 7 || n === 16 || n === 9) expect(positionEcran(n)).toBe(-1);
       else expect(positionEcran(n)).toBeGreaterThanOrEqual(0);
     }
   });
@@ -37,18 +38,18 @@ describe('ordre des ecrans du Studio', () => {
       expect(position).toBeLessThanOrEqual(total);
     }
     // 7 novembre 2026 : Ou as-tu connu YOROI (22) juste apres Ton plan (18), avant Sante et Premium
-    expect(compteurEcran(22)).toEqual({ position: 20, total: 22 });
-    expect(compteurEcran(20)).toEqual({ position: 6, total: 22 });
-    expect(compteurEcran(19)).toEqual({ position: 22, total: 22 });
+    expect(compteurEcran(22)).toEqual({ position: 10, total: 19 });
+    expect(compteurEcran(20)).toEqual({ position: 6, total: 19 });
+    expect(compteurEcran(19)).toEqual({ position: 19, total: 19 });
   });
 
   it('les fleches suivent le parcours reel', () => {
     expect(ecranSuivant(3)).toBe(4);
     expect(ecranSuivant(4)).toBe(20);
     expect(ecranSuivant(20)).toBe(5);
-    expect(ecranSuivant(18)).toBe(22);
-    expect(ecranSuivant(22)).toBe(9);
-    expect(ecranPrecedent(22)).toBe(18);
+    expect(ecranSuivant(18)).toBe(19);
+    expect(ecranSuivant(22)).toBe(10);
+    expect(ecranPrecedent(22)).toBe(8);
     expect(ecranSuivant(19)).toBe(19);
     expect(ecranPrecedent(0)).toBe(0);
     expect(ecranPrecedent(5)).toBe(20);
@@ -56,7 +57,7 @@ describe('ordre des ecrans du Studio', () => {
 
   it('les puces et la page demandee ouvrent le bon ecran', () => {
     expect(ecranAPosition(4)).toBe(4);
-    expect(ecranAPosition(19)).toBe(22);
+    expect(ecranAPosition(9)).toBe(22);
     expect(ecranAPosition(TOTAL_ECRANS - 1)).toBe(19);
     expect(ecranAPosition(99)).toBe(19);
     expect(ecranApercuDemande(22)).toBe(22);

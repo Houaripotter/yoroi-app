@@ -150,7 +150,7 @@ export const MOSAIQUE_RATTRAPAGE: { haut: [CleePhoto, CleePhoto, CleePhoto]; gau
   // 8 decembre 2026 (Houari) : plus d'hommes, la femme du milieu reste
   haut: ['photo_02', 'photo_07', 'photo_04'],
   gauche: 'photo_05',
-  droite: 'photo_11',
+  droite: 'photo_13',
 };
 /** Le fond de l'ecran verrouille des rappels : photo 9 */
 export const PHOTO_RAPPELS: CleePhoto = 'photo_09';
