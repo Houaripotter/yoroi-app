@@ -38,6 +38,7 @@
 "Chrono" = "Stoper";
 "Chrono combat" = "Stoper walki";
 "Chrono terminé" = "Stoper zakończony";
+"Claquettes à 10 s" = "Klaskanie na 10 s";
 "Combat" = "Walka";
 "Combat dans" = "Walka za";
 "Combat passé" = "Walka minęła";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Zważ się";
 "Poids" = "Waga";
+"Poids du corps" = "Ciężar ciała";
 "Prochain combat" = "Następna walka";
 "Préparation" = "Przygotowanie";
 "Rang %@ sur %@" = "Ranga %@ z %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Ostatnie";
 "Réglages" = "Ustawienia";
+"Régler la charge avec la couronne" = "Ustaw obciążenie koroną";
+"Régler les répétitions avec la couronne" = "Ustaw powtórzenia koroną";
 "Répéter" = "Powtórz";
 "Scènes illustrées" = "Ilustrowane sceny";
 "Semaine" = "Tydzień";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Trening zakończony";
 "Série %@ sur %@" = "Seria %@ z %@";
 "Série faite" = "Seria zrobiona";
+"Série validée" = "Seria zatwierdzona";
 "Série {0} sur {1}" = "Seria {0} z {1}";
 "Ta semaine" = "Twój tydzień";
+"Ta séance" = "Twój trening";
 "Temps écoulé" = "Czas minął";
 "Terminer" = "Zakończ";
 "Terminé" = "Gotowe";
@@ -212,5 +218,3 @@
 "Écouter" = "Odsłuchaj";
 "Épinglés" = "Przypięte";
 "à %@" = "o %@";
-"Ta séance" = "Twój trening";
-"Claquettes à 10 s" = "Klaskanie na 10 s";
