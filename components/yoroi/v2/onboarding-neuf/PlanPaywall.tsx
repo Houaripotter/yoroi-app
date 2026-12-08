@@ -13,11 +13,10 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
 import * as Haptics from 'expo-haptics';
 import { ToriiImage } from '@/components/yoroi/v2/charts/ToriiImage';
 import { Ionicons } from '@expo/vector-icons';
-import { CheminPaliers, couleurPalier } from '@/components/yoroi/v2/onboarding/CheminPaliers';
+import { CheminPaliers, COULEUR_SANS_YOROI, couleurPalier } from '@/components/yoroi/v2/onboarding/CheminPaliers';
 import { PiedArrivee } from '@/components/yoroi/v2/premium/TonPlan';
 import { kg } from '@/components/yoroi/v2/onboarding/ui';
 import { PAS_UNE_PROMESSE } from '@/lib/v2/pesee/estimation';
@@ -36,7 +35,20 @@ export function PlanPaywall({ plan }: { plan: PlanVue }) {
       <Txt style={[st.sur, { color: T.acc }]}>{traduire('TON PLAN')}</Txt>
       <Txt style={[st.cap, { color: T.ink }]}>{traduire('Cap sur {0} kg', kg(plan.target))}</Txt>
       {plan.arrivee ? <PiedArrivee arrivee={plan.arrivee} compact style={st.pied} /> : null}
-      <CheminPaliers start={plan.start} target={plan.versChemin} width={largeur} endLabel={plan.fin} />
+      <CheminPaliers start={plan.start} target={plan.versChemin} width={largeur} endLabel={plan.fin} sansYoroi />
+      {/* 8 decembre 2026 (Houari) : les deux lignes sur le meme graphique, chacune sa couleur */}
+      <View style={st.legende}>
+        <View style={st.legendeItem}>
+          <View style={[st.trait, { flexDirection: 'row', overflow: 'hidden' }]}>
+            {[couleurPalier(0).rond, couleurPalier(1).rond, couleurPalier(2).rond, T.acc].map((col) => <View key={col} style={{ flex: 1, backgroundColor: col }} />)}
+          </View>
+          <Txt style={[st.legendeTxt, { color: T.ink }]}>{traduire('Avec YOROI')}</Txt>
+        </View>
+        <View style={st.legendeItem}>
+          <View style={[st.trait, { backgroundColor: COULEUR_SANS_YOROI }]} />
+          <Txt style={[st.legendeTxt, { color: T.sub }]}>{traduire('Sans YOROI')}</Txt>
+        </View>
+      </View>
       {/* 8 decembre 2026 (Houari) : deux paliers, puis ton objectif avec le torii (un dernier palier sous le cap ne donnait pas envie) */}
       <View style={st.paliers}>
         {plan.paliers.slice(0, 2).map((p, k) => (
@@ -58,7 +70,6 @@ export function PlanPaywall({ plan }: { plan: PlanVue }) {
           {traduirePluriel(plan.sessions, plan.sessions > 1, '{0} séance par semaine', '{0} séances par semaine', plan.sessions)}
         </Txt>
       ) : null}
-      <CourbesComparees largeur={largeur} />
       <View style={st.duo}>
         <View style={[st.col, { backgroundColor: T.bg, borderColor: T.acc }]}>
           <Txt style={[st.colTitre, { color: T.acc }]}>{traduire('Avec YOROI')}</Txt>
@@ -105,46 +116,6 @@ function LigneValidee({ rang, texte, couleur, encre }: { rang: number; texte: st
   );
 }
 
-/**
- * 8 decembre 2026 (Houari) : les deux chemins en image, sans aucun chiffre. Avec YOROI, une descente reguliere jusqu'au
- * torii ; sans YOROI, des hauts et des bas qui reviennent au depart. Une illustration, pas une mesure.
- */
-function CourbesComparees({ largeur }: { largeur: number }) {
-  const T = useNuit();
-  const h = 96;
-  const w = largeur;
-  const trace = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    Animated.timing(trace, { toValue: 1, duration: 1400, delay: 300, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
-  }, [trace]);
-  const avec = `M 8 14 C ${w * 0.35} 22, ${w * 0.55} ${h - 20}, ${w - 22} ${h - 16}`;
-  const sans = `M 8 14 C ${w * 0.12} 40, ${w * 0.2} 52, ${w * 0.3} 30 S ${w * 0.45} 10, ${w * 0.55} 40 S ${w * 0.72} 54, ${w * 0.82} 24 S ${w - 30} 18, ${w - 22} 26`;
-  return (
-    <View style={[st.courbes, { backgroundColor: T.bg, borderColor: T.line }]}>
-      <Animated.View style={{ width: trace.interpolate({ inputRange: [0, 1], outputRange: [0, w] }), height: h, overflow: 'hidden' }}>
-        <Svg width={w} height={h}>
-          <Path d={sans} stroke={T.sub} strokeWidth={3} strokeDasharray="6 6" fill="none" strokeLinecap="round" />
-          <Path d={avec} stroke={T.acc} strokeWidth={4} fill="none" strokeLinecap="round" />
-          <Circle cx={8} cy={14} r={5} fill={T.ink} />
-        </Svg>
-      </Animated.View>
-      <View style={[st.toriiFin, { left: w - 36, top: h - 44 }]}>
-        <ToriiImage width={26} />
-      </View>
-      <View style={st.legende}>
-        <View style={st.legendeItem}>
-          <View style={[st.trait, { backgroundColor: T.acc }]} />
-          <Txt style={[st.legendeTxt, { color: T.ink }]}>{traduire('Avec YOROI')}</Txt>
-        </View>
-        <View style={st.legendeItem}>
-          <View style={[st.trait, { backgroundColor: T.sub, opacity: 0.6 }]} />
-          <Txt style={[st.legendeTxt, { color: T.sub }]}>{traduire('Sans YOROI')}</Txt>
-        </View>
-      </View>
-    </View>
-  );
-}
-
 const st = StyleSheet.create({
   objectif: { borderWidth: 2.5 },
   objectifTete: { flexDirection: 'row', alignItems: 'center', gap: 3 },
@@ -152,7 +123,7 @@ const st = StyleSheet.create({
   toriiFin: { position: 'absolute' },
   legende: { flexDirection: 'row', gap: 16, alignSelf: 'center', marginTop: 4 },
   legendeItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  trait: { width: 18, height: 4, borderRadius: 2 },
+  trait: { width: 22, height: 4, borderRadius: 2 },
   legendeTxt: { fontFamily: FONT.texteSemi, fontSize: 12 },
   carte: { marginTop: 18, borderRadius: 24, borderWidth: 1, padding: 16, gap: 10 },
   sur: { fontFamily: FONT.texteSemi, fontSize: 11.5, letterSpacing: 1.3 },

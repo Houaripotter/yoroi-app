@@ -37,7 +37,9 @@ const bez = (p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt => {
   };
 };
 
-export function CheminPaliers({ start, target, width, height = 168, endLabel }: { start: number; target: number; width: number; height?: number; endLabel?: string | null }) {
+export const COULEUR_SANS_YOROI = '#E8833A';
+
+export function CheminPaliers({ start, target, width, height = 168, endLabel, sansYoroi = false }: { start: number; target: number; width: number; height?: number; endLabel?: string | null; /** 8 decembre 2026 (paywall) : la ligne « sans YOROI » sur le meme graphique, une illustration sans chiffre */ sansYoroi?: boolean }) {
   const c = useColors();
   const down = target < start;
   const padX = 14;
@@ -68,12 +70,17 @@ export function CheminPaliers({ start, target, width, height = 168, endLabel }: 
     const pts = echantillons.slice(bornes[i], Math.max(bornes[i] + 1, bornes[i + 1]) + 1);
     return { d: pts.map((q, k) => `${k ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' '), couleur: i < 3 ? couleurPalier(i).rond : c.accent };
   });
+  // 8 decembre 2026 (Houari) : sans YOROI, des hauts et des bas qui ne descendent pas vraiment (aucun chiffre)
+  const amp = (p3.y - p0.y) * 0.32;
+  const dx = (p3.x - p0.x) / 4;
+  const dSans = `M${p0.x} ${p0.y} C ${p0.x + dx * 0.5} ${p0.y + amp}, ${p0.x + dx * 0.8} ${p0.y + amp}, ${p0.x + dx} ${p0.y + amp * 0.45} S ${p0.x + dx * 1.7} ${p0.y - amp * 0.1}, ${p0.x + dx * 2} ${p0.y + amp * 0.55} S ${p0.x + dx * 2.7} ${p0.y + amp * 0.9}, ${p0.x + dx * 3} ${p0.y + amp * 0.35} S ${p0.x + dx * 3.7} ${p0.y + amp * 0.05}, ${p3.x} ${p0.y + amp * 0.4}`;
   const label = traduire('De {0} kilos aujourd’hui à {1} kilos, paliers à {2}', kg(start), kg(target), paliers.slice(0, -1).map((p) => `${kg(p.kg)} kg`).join(', '));
   return (
     <View style={{ width, height }} accessible accessibilityLabel={label}>
       <Svg width={width} height={height}>
         <Line x1={p0.x} x2={p3.x} y1={p3.y} y2={p3.y} stroke={c.accent} strokeOpacity={0.55} strokeWidth={1.6} strokeDasharray="0.1 5" strokeLinecap="round" />
         <Path d={area} fill={c.accent} fillOpacity={0.08} />
+        {sansYoroi && down ? <Path d={dSans} stroke={COULEUR_SANS_YOROI} strokeWidth={3} strokeDasharray="7 6" strokeLinecap="round" fill="none" /> : null}
         {troncons.map((t, i) => (
           <Path key={i} d={t.d} stroke={t.couleur} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
         ))}
