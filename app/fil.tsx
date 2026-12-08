@@ -26,6 +26,7 @@ import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
 import { elementsFil } from '@/lib/v2/social/aJour';
 import type { ElementFil } from '@/lib/v2/social/aJour';
 import { BoutonAnciennes, CarteAJour } from '@/components/yoroi/v2/fil/CarteAJour';
+import { useReactions } from '@/components/yoroi/v2/fil/useReactions';
 import { appliquerJaime, estEvenementJaime, fusionnerFil } from '@/lib/v2/social/filOptimiste';
 import { SqueletteFil } from '@/components/yoroi/v2/fil/Squelettes';
 import { StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
@@ -50,6 +51,9 @@ export default function FilScreen() {
   const [fin, setFin] = useState(false);
   // 8 décembre 2026 (passe premium, respect du temps) : les publications plus anciennes restent repliées
   const [deplie, setDeplie] = useState(false);
+  // 8 décembre 2026 (passe premium) : réactions sportives des publications chargées (null : simple j'aime)
+  const [versionFil, setVersionFil] = useState(0);
+  const reactions = useReactions(pubs, versionFil);
   const [tire, setTire] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   // 6 décembre 2026 : une erreur de lecture n'est pas un fil vide (pas de réseau le plus souvent)
@@ -64,6 +68,7 @@ export default function FilScreen() {
       const r = await lireFil(null);
       // 8 décembre 2026 (passe premium) : les cartes inchangées gardent leur objet, rien ne clignote ni ne saute
       setPubs((avant) => fusionnerFil(avant, r));
+      setVersionFil((v) => v + 1);
       setFin(r.length < 20);
       setErreur(null);
       setHorsLigne(false);
@@ -123,13 +128,13 @@ export default function FilScreen() {
   const rendu = useCallback(
     ({ item }: { item: ElementFil<Publication> }) =>
       item.type === 'pub' ? (
-        <CartePublication p={item.p} onOuvrir={ouvrir} onSignaler={signaler} onRetiree={retirer} />
+        <CartePublication p={item.p} onOuvrir={ouvrir} onSignaler={signaler} onRetiree={retirer} reactions={reactions?.[item.p.id]} />
       ) : item.type === 'a_jour' ? (
         <CarteAJour recentes={item.recentes} />
       ) : (
         <BoutonAnciennes deplie={item.deplie} onPress={deplier} />
       ),
-    [ouvrir, signaler, retirer, deplier],
+    [ouvrir, signaler, retirer, deplier, reactions],
   );
 
   const entete = (
@@ -159,6 +164,7 @@ export default function FilScreen() {
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <FlatList
         data={elements}
+        extraData={reactions}
         keyExtractor={cle}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 40, maxWidth: 640, width: '100%', alignSelf: 'center' }}
         ItemSeparatorComponent={Separateur}

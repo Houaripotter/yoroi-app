@@ -133,6 +133,19 @@ export class BasculeJaime {
     return true;
   }
 
+  /** Le serveur a changé le j'aime par un autre chemin (une réaction l'ajoute) : on le prend tel quel */
+  forcer(aime: boolean): boolean {
+    if (this.enCours) return false;
+    this.confirme = aime;
+    this.voulu = aime;
+    this.afficher(aime);
+    return true;
+  }
+
+  get occupe(): boolean {
+    return this.enCours;
+  }
+
   get etat(): boolean {
     return this.voulu;
   }

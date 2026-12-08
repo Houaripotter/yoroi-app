@@ -22,6 +22,10 @@ import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { BasculeJaime, etatJaime } from '@/lib/v2/social/filOptimiste';
 import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
 import { PhotoFil } from './PhotoFil';
+import { BulleReactions, IconeReaction, libelleReaction } from './BulleReactions';
+import { reagir } from '@/lib/v2/social/reactions';
+import { appliquerReaction, reactionsTriees } from '@/lib/v2/social/reactionsCalcul';
+import type { EtatReactions, TypeReaction } from '@/lib/v2/social/reactionsCalcul';
 import { EnTeteSeancePub } from './EnTeteSeancePub';
 
 // 8 décembre 2026 (passe premium) : l'en-tête de séance est dans EnTeteSeancePub (sport, chiffres, records)
@@ -34,6 +38,21 @@ function erreur(e: unknown) {
  * 8 décembre 2026 (passe premium) : la carte est mémorisée. Elle ne se redessine que si SA publication change :
  * les écrans passent des fonctions stables qui reçoivent la publication en argument.
  */
+/** Les réactions données, en petits stickers serrés (les trois plus données) */
+function PileReactions({ e }: { e: EtatReactions | null }) {
+  const l = reactionsTriees(e);
+  if (!l.length) return null;
+  return (
+    <View style={{ flexDirection: 'row' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {l.map((x, i) => (
+        <View key={x.type} style={{ marginLeft: i ? -6 : 0 }}>
+          <IconeReaction type={x.type} taille={20} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
 export const CartePublication = memo(function CartePublication({
   p,
   onOuvrir,
@@ -42,8 +61,11 @@ export const CartePublication = memo(function CartePublication({
   onSuivre,
   onProfil,
   onQuiAime,
+  reactions,
 }: {
   p: Publication;
+  /** 8 décembre 2026 : les réactions sportives de la publication ; absentes si le serveur ne les a pas (simple j'aime) */
+  reactions?: EtatReactions | null;
   /** 8 décembre 2026 (comme INRO) : toucher la photo ou le pseudo de l'auteur ouvre son aperçu */
   onProfil?: (p: Publication) => void;
   /** 8 décembre 2026 (comme INRO) : toucher le nombre de j'aime montre qui a aimé */
@@ -84,9 +106,57 @@ export const CartePublication = memo(function CartePublication({
     if (bascule.current?.recaler(p.liked_by_me)) setJ({ aime: p.liked_by_me, nb: p.likes });
   }, [p.liked_by_me, p.likes]);
 
+  // 8 décembre 2026 (passe premium) : les réactions sportives, appliquées tout de suite elles aussi
+  const [reac, setReac] = useState<EtatReactions | null>(reactions ?? null);
+  const reacEnvoi = useRef(false);
+  const [bulle, setBulle] = useState(false);
+  useEffect(() => {
+    if (!reacEnvoi.current) setReac(reactions ?? null);
+  }, [reactions]);
+
+  const ouvrirBulle = () => {
+    if (!reac || bascule.current?.occupe || reacEnvoi.current) return;
+    impactAsync(ImpactFeedbackStyle.Medium).catch(() => {});
+    setBulle(true);
+  };
+
+  const choisirReaction = async (t: TypeReaction | 'jaime') => {
+    setBulle(false);
+    if (!reac) return;
+    const nouveau = t === 'jaime' ? null : t;
+    // le simple j'aime, sans réaction à retirer : le cœur habituel
+    if (!nouveau && !reac.moi) {
+      jaime(true);
+      return;
+    }
+    if (nouveau === reac.moi) return;
+    impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
+    const avant = reac;
+    const aimait = !!bascule.current?.etat;
+    reacEnvoi.current = true;
+    setReac(appliquerReaction(reac, nouveau));
+    // réagir compte comme un j'aime : le serveur l'ajoute, l'écran aussi tout de suite
+    if (nouveau && !aimait) bascule.current?.forcer(true);
+    if (nouveau && !aimait && reduit === false) {
+      rebond.setValue(0.8);
+      Animated.spring(rebond, { toValue: 1, friction: 3, tension: 160, useNativeDriver: true }).start();
+    }
+    try {
+      await reagir(p.id, nouveau);
+    } catch (e) {
+      setReac(avant);
+      if (nouveau && !aimait) bascule.current?.forcer(false);
+      montrerToast(traduire('Ta réaction n’est pas passée. {0}', messageErreur(codeErreur(e))), 'erreur');
+    } finally {
+      reacEnvoi.current = false;
+    }
+  };
+
   const jaime = (vouloir?: boolean) => {
     const cible = vouloir ?? !bascule.current?.etat;
     if (cible === bascule.current?.etat) return;
+    // ne plus aimer retire aussi ta réaction (le serveur fait pareil)
+    if (!cible && reac?.moi) setReac((x) => (x ? appliquerReaction(x, null) : x));
     impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
     if (cible && reduit === false) {
       rebond.setValue(0.8);
@@ -200,21 +270,35 @@ export const CartePublication = memo(function CartePublication({
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: 2 }}>
         <Pressable
           onPress={() => jaime()}
+          onLongPress={reac ? ouvrirBulle : undefined}
+          delayLongPress={280}
           hitSlop={6}
           accessibilityRole="button"
           accessibilityState={{ selected: aime }}
           accessibilityLabel={aime ? traduire('Ne plus aimer') : traduire('J’aime')}
-          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, opacity: pressed ? 0.6 : 1 })}
+          accessibilityValue={reac?.moi ? { text: traduire('Ta réaction : {0}', libelleReaction(reac.moi)) } : undefined}
+          accessibilityHint={reac ? traduire('Appui long pour choisir une réaction') : undefined}
+          accessibilityActions={reac ? [{ name: 'activate' }, { name: 'longpress', label: traduire('Choisir une réaction') }] : undefined}
+          onAccessibilityAction={(ev) => {
+            if (ev.nativeEvent.actionName === 'longpress') ouvrirBulle();
+            else jaime();
+          }}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, minWidth: 44, opacity: pressed ? 0.6 : 1 })}
         >
           <Animated.View style={{ transform: [{ scale: rebond }] }}>
-            <Heart size={26} color={aime ? '#E5484D' : c.ink} fill={aime ? '#E5484D' : 'transparent'} strokeWidth={2.2} />
+            {reac?.moi ? <IconeReaction type={reac.moi} taille={28} /> : <Heart size={26} color={aime ? '#E5484D' : c.ink} fill={aime ? '#E5484D' : 'transparent'} strokeWidth={2.2} />}
           </Animated.View>
           {nb > 0 && !onQuiAime ? <Ink size={15} weight="extraBold">{String(nb)}</Ink> : null}
         </Pressable>
         {nb > 0 && onQuiAime ? (
-          <Pressable onPress={() => onQuiAime(p)} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Voir qui a aimé')} style={({ pressed }) => ({ minHeight: 40, justifyContent: 'center', marginLeft: -12, opacity: pressed ? 0.6 : 1 })}>
+          <Pressable onPress={() => onQuiAime(p)} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Voir qui a aimé')} style={({ pressed }) => ({ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, marginLeft: -12, opacity: pressed ? 0.6 : 1 })}>
+            <PileReactions e={reac} />
             <Ink size={15} weight="extraBold">{String(nb)}</Ink>
           </Pressable>
+        ) : nb > 0 ? (
+          <View style={{ marginLeft: -12 }}>
+            <PileReactions e={reac} />
+          </View>
         ) : null}
         {onOuvrir ? (
           <Pressable
@@ -229,6 +313,7 @@ export const CartePublication = memo(function CartePublication({
           </Pressable>
         ) : null}
       </View>
+      {bulle && reac ? <BulleReactions actuelle={reac.moi ?? (aime ? 'jaime' : null)} onChoisir={(t) => void choisirReaction(t)} onFermer={() => setBulle(false)} /> : null}
       {onOuvrir && p.comments > 0 ? (
         <Pressable onPress={() => onOuvrir(p)} accessibilityRole="button" style={{ paddingHorizontal: 2, marginTop: -6, minHeight: 32, justifyContent: 'center' }}>
           <Ink size={14} weight="bold" color={c.textMuted}>

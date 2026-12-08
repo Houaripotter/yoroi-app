@@ -45,6 +45,7 @@ import { appliquerJaime, estEvenementJaime, fusionnerFil, geste, marquerSuivi } 
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { elementsFil } from '@/lib/v2/social/aJour';
 import { BoutonAnciennes, CarteAJour } from '@/components/yoroi/v2/fil/CarteAJour';
+import { useReactions } from '@/components/yoroi/v2/fil/useReactions';
 import type { SourceFil } from '@/lib/v2/social/fil';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
@@ -281,6 +282,9 @@ export default function AmisScreen() {
   const [source, setSource] = useState<SourceFil>('decouvrir');
   // 8 décembre 2026 (passe premium, respect du temps) : les publications plus anciennes restent repliées
   const [deplie, setDeplie] = useState(false);
+  // 8 décembre 2026 (passe premium) : réactions sportives relues à chaque lecture du fil (null : simple j'aime)
+  const [versionFil, setVersionFil] = useState(0);
+  const reactions = useReactions(pubs, versionFil);
   // 6 décembre 2026 : sans réseau, on le dit, au lieu d'afficher un fil vide
   const [horsLigne, setHorsLigne] = useState(false);
   const [signalement, setSignalement] = useState<SignalementOuvert>(null);
@@ -335,6 +339,7 @@ export default function AmisScreen() {
       const r = await lireFilSource(source, null);
       // 8 décembre 2026 (passe premium) : les cartes inchangées gardent leur objet, rien ne clignote
       setPubs((avant) => fusionnerFil(avant, r.slice(0, 20)));
+      setVersionFil((v) => v + 1);
       setHorsLigne(false);
     } catch (e) {
       logger.warn('[amis] fil', e);
@@ -456,6 +461,7 @@ export default function AmisScreen() {
               onSignaler={signalerPub}
               onRetiree={retirerPub}
               onSuivre={suivrePub}
+              reactions={reactions?.[el.p.id]}
             />
           ) : el.type === 'a_jour' ? (
             <CarteAJour key={el.cle} recentes={el.recentes} />
