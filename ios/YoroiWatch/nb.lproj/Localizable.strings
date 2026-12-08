@@ -38,6 +38,7 @@
 "Chrono" = "Stoppeklokke";
 "Chrono combat" = "Kampklokke";
 "Chrono terminé" = "Stoppeklokken er ferdig";
+"Claquettes à 10 s" = "Klapper ved 10 s";
 "Combat" = "Kamp";
 "Combat dans" = "Kamp om";
 "Combat passé" = "Kamp ferdig";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Vei deg";
 "Poids" = "Vekt";
+"Poids du corps" = "Kroppsvekt";
 "Prochain combat" = "Neste kamp";
 "Préparation" = "Forberedelse";
 "Rang %@ sur %@" = "Rang %@ av %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Nylige";
 "Réglages" = "Innstillinger";
+"Régler la charge avec la couronne" = "Still inn vekten med kronen";
+"Régler les répétitions avec la couronne" = "Still inn repetisjonene med kronen";
 "Répéter" = "Gjenta";
 "Scènes illustrées" = "Illustrerte scener";
 "Semaine" = "Uke";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Økt fullført";
 "Série %@ sur %@" = "Sett %@ av %@";
 "Série faite" = "Sett ferdig";
+"Série validée" = "Sett godkjent";
 "Série {0} sur {1}" = "Sett {0} av {1}";
 "Ta semaine" = "Uken din";
+"Ta séance" = "Økten din";
 "Temps écoulé" = "Tiden er ute";
 "Terminer" = "Avslutt";
 "Terminé" = "Ferdig";
@@ -212,5 +218,3 @@
 "Écouter" = "Lytt";
 "Épinglés" = "Festet";
 "à %@" = "kl. %@";
-"Ta séance" = "Økten din";
-"Claquettes à 10 s" = "Klapper ved 10 s";
