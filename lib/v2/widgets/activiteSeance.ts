@@ -3,14 +3,18 @@
  * (un message, une musique), ta séance reste sous tes yeux. Même Live Activity que le chrono
  * (lib/v2/widgets/activiteChrono.ts, ios/YoroiWidgets/ActiviteChrono.swift), rien à changer côté natif :
  *  - pendant l'effort : « Hip Thrust Barre, série 2 sur 4 », et le temps de séance qui monte ;
- *  - pendant le repos : « Repos » et le compte à rebours natif, puis retour sur l'effort tout seul.
+ *  - pendant le repos : « Repos » et le compte à rebours natif ;
+ *  - 8 décembre 2026 : à zéro, minuteur rouge « À toi ! » jusqu'à la série suivante, et l'île s'ouvre un instant
+ *    (lib/v2/widgets/finReposIle.ts). Avant, l'île repassait sur le temps de séance.
  * Le compte tourne seul côté iOS : aucun envoi chaque seconde. Sans module natif (Android, Expo Go), rien.
  */
 import { useEffect, useRef } from 'react';
-import { AppState } from 'react-native';
 import { activiteChronoDisponible, arreterActiviteNatif, demarrerActiviteNatif, majActiviteNatif } from './natif';
 import type { PlanIle } from '@/lib/v2/seance/actionsIle';
 import { majSeanceMontre, seanceDepuisPlan } from '@/lib/v2/montre/seanceMontre';
+import { traduire } from '@/lib/i18n/tr';
+import { etatFinRepos, reposArriveAuBout, reposEnCours, texteAlerte } from './finReposIle';
+import type { ReposEnvoye } from './finReposIle';
 
 export type EtatSeance = {
   /** titre de la séance (« Fessiers et ventre plat, Fessiers A ») */
@@ -75,12 +79,30 @@ export function etatActivite(e: EtatSeance, maintenant: number): string {
 // etat global (hors composant) : la seance continue quand l'ecran est reduit
 let seanceEnDirect = false;
 let minuteurRepos: ReturnType<typeof setTimeout> | null = null;
+// le dernier repos envoye, et la fin de repos deja signalee par une alerte (une seule par repos)
+let dernierRepos: ReposEnvoye | null = null;
+let alerteFaite: number | null = null;
+
+/** L'état « repos fini » (rouge, « À toi ! »), avec l'alerte la première fois pour ce repos */
+function jsonFinRepos(etat: EtatSeance, repos: ReposEnvoye): string {
+  const alerte = alerteFaite !== repos.finMs ? texteAlerte(etat, traduire('Repos terminé')) : null;
+  alerteFaite = repos.finMs;
+  return etatFinRepos(etat, repos, alerte);
+}
 
 /** Vrai pendant une seance en direct : le chrono ne lance pas sa propre Live Activity (ils partagent la meme) */
 export const activiteSeanceEnCours = (): boolean => seanceEnDirect;
 
 function envoyer(etat: EtatSeance): void {
-  const json = etatActivite(etat, Date.now());
+  const maintenant = Date.now();
+  let json: string;
+  if (dernierRepos && reposArriveAuBout(dernierRepos, etat, maintenant)) {
+    // l'ecran a efface le repos arrive au bout : l'ile reste sur le rouge « À toi ! » jusqu'a la serie suivante
+    json = jsonFinRepos(etat, dernierRepos);
+  } else {
+    json = etatActivite(etat, maintenant);
+    dernierRepos = reposEnCours(etat, maintenant);
+  }
   // demarrer remplace toute Live Activity du chrono (le natif termine les precedentes) : jamais d'etat perdu
   if (!seanceEnDirect) {
     seanceEnDirect = true;
@@ -90,13 +112,15 @@ function envoyer(etat: EtatSeance): void {
   }
   if (minuteurRepos) clearTimeout(minuteurRepos);
   minuteurRepos = null;
-  // le repos fini : retour sur l'effort, meme si l'ecran de la seance est ferme (minuteur global)
-  if (etat.finReposMs != null && etat.finReposMs > Date.now()) {
+  // 8 decembre 2026 : le repos arrive au bout, l'ile passe au rouge et s'ouvre un instant (alerte), meme ecran ferme
+  // (minuteur global). L'ile passe deja seule au rouge a la fin (date de peremption) ; cet envoi ajoute l'alerte.
+  // Sans risque en arriere plan : le natif ignore cet envoi si un appui dans l'ile a change le repos depuis.
+  const repos = dernierRepos;
+  if (repos && repos.finMs > Date.now()) {
     minuteurRepos = setTimeout(() => {
       minuteurRepos = null;
-      // app en arriere plan : l'ile gere seule la fin du repos (SeanceIle.swift), rien a envoyer d'ancien
-      if (seanceEnDirect && AppState.currentState === 'active') majActiviteNatif(etatActivite({ ...etat, finReposMs: null }, Date.now()));
-    }, etat.finReposMs - Date.now() + 100);
+      if (seanceEnDirect && dernierRepos === repos) majActiviteNatif(jsonFinRepos(etat, repos));
+    }, repos.finMs - Date.now() + 100);
   }
 }
 
@@ -134,6 +158,8 @@ export function annulerMinuteurRepos(): void {
 export function terminerActiviteSeance(): void {
   if (minuteurRepos) clearTimeout(minuteurRepos);
   minuteurRepos = null;
+  dernierRepos = null;
+  alerteFaite = null;
   // la montre quitte la seance guidee
   majSeanceMontre(null);
   if (!seanceEnDirect) return;

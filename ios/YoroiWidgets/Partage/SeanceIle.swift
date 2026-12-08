@@ -73,20 +73,19 @@ struct PlanIle: Codable, Hashable {
   }
 }
 
-/// Ce que l'ile affiche : un repos fini (date passee ou activite perimee) redevient l'effort de la seance
+/// Ce que l'ile affiche. 8 decembre 2026 (Houari : « dès qu'il est à zéro, je veux qu'il se mette en rouge ») :
+/// un repos fini (date passee ou activite perimee a sa fin) devient la phase d'affichage "fini",
+/// minuteur rouge fige a 0:00 et « À toi ! », jusqu'a la serie suivante. Avant, l'ile repassait sur le temps de seance.
+/// "fini" n'existe qu'a l'affichage : l'etat garde par iOS reste "repos" (SeanceIle et le module natif le lisent).
 @available(iOS 16.1, *)
 enum AfficheIle {
   static func etat(_ s: ChronoAttributs.ContentState, perime: Bool) -> ChronoAttributs.ContentState {
-    guard s.phase == "repos", perime || s.fin <= Date(), let plan = PlanIle.lire(s.plan) else { return s }
+    guard s.phase == "repos", !s.enPause, perime || s.fin <= Date() else { return s }
     var r = s
-    let debut = Date(timeIntervalSince1970: plan.debutMs / 1000)
-    r.phase = "effort"
-    r.libelle = plan.libelleEffort
-    r.debut = debut
-    r.fin = debut.addingTimeInterval(6 * 3600)
-    r.monte = true
-    r.enPause = false
-    r.figeS = max(0, Int(Date().timeIntervalSince(debut)))
+    r.phase = "fini"
+    r.debut = s.fin
+    r.monte = false
+    r.figeS = 0
     return r
   }
 }
@@ -159,7 +158,7 @@ enum SeanceIle {
       etat.plan = plan.texte
       programmerRappel(dans: repos, titre: plan.t.reposFini, corps: libelle, plan: plan)
     }
-    // repos : perime a sa fin, l'ile repasse alors sur l'effort toute seule (AfficheIle)
+    // repos : perime a sa fin, l'ile passe alors toute seule au rouge « À toi ! » (AfficheIle)
     await activite.update(ActivityContent(state: etat, staleDate: etat.phase == "repos" ? etat.fin : nil))
   }
 

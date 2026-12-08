@@ -305,7 +305,7 @@ class YoroiWidgetsModule: NSObject {
     return (n.maj ?? 0) < (a.maj ?? 0)
   }
 
-  /// {titre, phase, libelle, round, rounds, debutMs, finMs, figeS, enPause, monte}
+  /// {titre, phase, libelle, round, rounds, debutMs, finMs, figeS, enPause, monte, plan?, alerte?}
   private struct ChronoJS {
     var titre: String
     var phase: String
@@ -318,6 +318,8 @@ class YoroiWidgetsModule: NSObject {
     var enPause: Bool
     var monte: Bool
     var plan: String?
+    /// 8 decembre 2026 : fin du repos vue par l'app, {titre, corps} deja traduits : l'ile s'ouvre un instant
+    var alerte: (titre: String, corps: String)?
 
     init?(_ texte: String) {
       guard let data = texte.data(using: .utf8),
@@ -337,7 +339,16 @@ class YoroiWidgetsModule: NSObject {
       enPause = (o["enPause"] as? Bool) ?? false
       monte = (o["monte"] as? Bool) ?? false
       plan = o["plan"] as? String
+      if let a = o["alerte"] as? [String: Any], let t = a["titre"] as? String, !t.isEmpty {
+        let corps = (a["corps"] as? String) ?? ""
+        alerte = (titre: t, corps: corps.isEmpty ? t : corps)
+      } else {
+        alerte = nil
+      }
     }
+
+    /// Un repos devient perime a sa fin : l'extension le dessine alors en rouge « À toi ! » (AfficheIle)
+    var perimeA: Date? { phase == "repos" && !enPause ? fin : nil }
 
     @available(iOS 16.1, *)
     var etat: ChronoAttributs.ContentState {
@@ -366,7 +377,7 @@ class YoroiWidgetsModule: NSObject {
       do {
         _ = try Activity<ChronoAttributs>.request(
           attributes: ChronoAttributs(titre: c.titre),
-          content: ActivityContent(state: c.etat, staleDate: nil),
+          content: ActivityContent(state: c.etat, staleDate: c.perimeA),
           pushType: nil
         )
         resolve(true)
@@ -397,8 +408,28 @@ class YoroiWidgetsModule: NSObject {
         resolve(true)
         return
       }
+      if let alerte = c.alerte {
+        // 8 decembre 2026 : fin du repos envoyee par l'app (lib/v2/widgets/activiteSeance.ts), avec une alerte
+        // qui ouvre l'ile un instant. Seulement si l'ile montre toujours CE repos : un appui « Série faite »
+        // ou « +15 s » fait dans l'ile depuis (SeanceIle.swift) a change la fin, on n'y touche pas.
+        guard let actuel = liste.first?.content.state, actuel.phase == "repos",
+              abs(actuel.fin.timeIntervalSince(c.fin)) < 2 else {
+          resolve(true)
+          return
+        }
+        let config = AlertConfiguration(
+          title: LocalizedStringResource(String.LocalizationValue(alerte.titre)),
+          body: LocalizedStringResource(String.LocalizationValue(alerte.corps)),
+          sound: .default
+        )
+        for a in liste {
+          await a.update(ActivityContent(state: c.etat, staleDate: c.perimeA), alertConfiguration: config)
+        }
+        resolve(true)
+        return
+      }
       for a in liste {
-        await a.update(ActivityContent(state: c.etat, staleDate: nil))
+        await a.update(ActivityContent(state: c.etat, staleDate: c.perimeA))
       }
       resolve(true)
     }

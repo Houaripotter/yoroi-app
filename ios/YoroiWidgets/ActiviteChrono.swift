@@ -22,6 +22,7 @@ enum ThemeIle {
     switch s.phase {
     case "repos": return "repos"
     case "prepa": return "prepa"
+    case "fini": return "fini"
     default: return s.plan != nil && s.rounds == 0 ? "muscu" : "travail"
     }
   }
@@ -30,6 +31,7 @@ enum ThemeIle {
   static func fond(_ s: ChronoAttributs.ContentState) -> [Color] {
     switch genre(s) {
     case "repos": return [Color.hexa(0xDDF7E9), Color.hexa(0xA8E8C6)]
+    case "fini": return [Color.hexa(0xFFE1DE), Color.hexa(0xFF9F96)]
     case "prepa": return [Color.hexa(0xE2F2FF), Color.hexa(0xAFD9F7)]
     case "muscu": return [Color.hexa(0xF3E8FB), Color.hexa(0xD7BCEB)]
     default: return [Color.hexa(0xFFE4DA), Color.hexa(0xFFAF96)]
@@ -40,6 +42,7 @@ enum ThemeIle {
   static func teinte(_ s: ChronoAttributs.ContentState) -> Color {
     switch genre(s) {
     case "repos": return Color.hexa(0xC2EFD7)
+    case "fini": return Color.hexa(0xFFBDB6)
     case "prepa": return Color.hexa(0xC9E6FB)
     case "muscu": return Color.hexa(0xE5D2F3)
     default: return Color.hexa(0xFFC9B7)
@@ -50,6 +53,7 @@ enum ThemeIle {
   static func vif(_ s: ChronoAttributs.ContentState) -> Color {
     switch genre(s) {
     case "repos": return Color.hexa(0x16955F)
+    case "fini": return Color.hexa(0xD70015)
     case "prepa": return Color.hexa(0x2F7FCC)
     case "muscu": return Color.hexa(0x8447C2)
     default: return Color.hexa(0xE0603A)
@@ -60,6 +64,7 @@ enum ThemeIle {
   static func ile(_ s: ChronoAttributs.ContentState) -> Color {
     switch genre(s) {
     case "repos": return Color.hexa(0x7CF0B4)
+    case "fini": return Color.hexa(0xFF453A)
     case "prepa": return Color.hexa(0x8FD3FF)
     case "muscu": return Color.hexa(0xD9A8FF)
     default: return Color.hexa(0xFF9F7E)
@@ -71,6 +76,7 @@ enum ThemeIle {
     let c: [Color]
     switch genre(s) {
     case "repos": c = [Color.hexa(0xB8FFD9), Color.hexa(0x5FE3A1)]
+    case "fini": c = [Color.hexa(0xFF8A80), Color.hexa(0xFF3B30)]
     case "prepa": c = [Color.hexa(0xCFEEFF), Color.hexa(0x6FC3FF)]
     case "muscu": c = [Color.hexa(0xF0D9FF), Color.hexa(0xC08BFF)]
     default: c = [Color.hexa(0xFFD3C2), Color.hexa(0xFF8A64)]
@@ -82,6 +88,7 @@ enum ThemeIle {
   static func surIle(_ s: ChronoAttributs.ContentState) -> Color {
     switch genre(s) {
     case "repos": return Color.hexa(0x0E3D27)
+    case "fini": return Color.white
     case "prepa": return Color.hexa(0x0D3557)
     case "muscu": return Color.hexa(0x3B1663)
     default: return Color.hexa(0x5A2412)
@@ -90,7 +97,8 @@ enum ThemeIle {
 
   static func icone(_ s: ChronoAttributs.ContentState) -> String {
     switch genre(s) {
-    case "repos": return "leaf.fill"
+    case "repos": return "hourglass"
+    case "fini": return "bell.fill"
     case "prepa": return "figure.walk"
     case "muscu": return "dumbbell.fill"
     default: return "flame.fill"
@@ -98,6 +106,12 @@ enum ThemeIle {
   }
 }
 
+// 8 decembre 2026 (Houari, en pleine seance : « je préfère que l'affichage soit un minuteur ») :
+//  - compact : a gauche une petite icone (sablier pendant le repos), a droite le minuteur lisible,
+//    largeur fixe et chiffres monospace ; il avance tout seul (Text(timerInterval:)), sans envoi de l'app ;
+//  - minimal : l'anneau du repos, sinon le minuteur ;
+//  - deplie et ecran verrouille : exercice en cours, serie x sur y, minuteur en grand, barre du repos ;
+//  - repos fini : minuteur rouge fige a 0:00 et « À toi ! » (phase d'affichage "fini", AfficheIle).
 struct ActiviteChrono: Widget {
   var body: some WidgetConfiguration {
     ActivityConfiguration(for: ChronoAttributs.self) { context in
@@ -108,61 +122,196 @@ struct ActiviteChrono: Widget {
         .widgetURL(Liens.chronoEnCours)
     } dynamicIsland: { context in
       let s = AfficheIle.etat(context.state, perime: context.isStale)
+      let nom = InfoIle.nom(titre: context.attributes.titre, etat: s)
       return DynamicIsland {
         DynamicIslandExpandedRegion(.leading) {
-          HStack(spacing: 8) {
-            AvatarIle(etat: s, taille: 50, couleur: ThemeIle.ile(s), piste: ThemeIle.ile(s).opacity(0.25))
-            VStack(alignment: .leading, spacing: 2) {
-              HStack(spacing: 4) {
-                Image(systemName: ThemeIle.icone(s))
-                  .font(.system(size: 11, weight: .heavy))
-                Text(ChronoTextes.phase(s))
-                  .font(.libelle(13, .heavy))
-              }
-              .foregroundStyle(ThemeIle.ile(s))
-              if s.rounds > 0 {
-                Text("Round \(s.round) sur \(s.rounds)")
-                  .font(.chiffre(12, .bold))
-                  .foregroundStyle(ThemeIle.degradeIle(s))
-              } else if let ensuite = ChronoTextes.ensuite(s) {
-                Text(ensuite)
-                  .font(.libelle(12, .bold))
-                  .foregroundStyle(ThemeIle.degradeIle(s))
-              }
+          VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 4) {
+              Image(systemName: ThemeIle.icone(s))
+                .font(.system(size: 11, weight: .heavy))
+              Text(ChronoTextes.phase(s))
+                .font(.libelle(13, .heavy))
             }
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
+            .foregroundStyle(ThemeIle.ile(s))
+            Text(nom)
+              .font(.libelle(16, .heavy))
+              .foregroundStyle(Color.white)
+            LigneSerie(etat: s)
+              .font(.chiffre(13, .bold))
+              .foregroundStyle(ThemeIle.degradeIle(s))
           }
-          .padding(.leading, 4)
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
+          .padding(.leading, 6)
         }
         DynamicIslandExpandedRegion(.trailing) {
           CompteChrono(etat: s)
-            .font(.chiffre(32, .heavy))
+            .font(.chiffre(34, .heavy))
             .foregroundStyle(ThemeIle.degradeIle(s))
             .multilineTextAlignment(.trailing)
-            .frame(maxWidth: 120, alignment: .trailing)
-            .padding(.trailing, 4)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .frame(width: 120, alignment: .trailing)
+            .padding(.trailing, 6)
         }
         DynamicIslandExpandedRegion(.bottom) {
           VStack(spacing: 8) {
-            SegmentsIle(etat: s, surClair: false)
+            ProgressionIle(etat: s, surClair: false)
             BoutonsSeance(etat: s, couleur: ThemeIle.ile(s), texteBouton: ThemeIle.surIle(s), fondSecond: ThemeIle.ile(s).opacity(0.22), texteSecond: ThemeIle.ile(s))
           }
-          .padding(.horizontal, 4)
+          .padding(.horizontal, 6)
         }
       } compactLeading: {
-        AvatarIle(etat: s, taille: 24, couleur: ThemeIle.ile(s), piste: ThemeIle.ile(s).opacity(0.25))
+        IconeCompacte(etat: s)
       } compactTrailing: {
-        CompteChrono(etat: s)
-          .font(.chiffre(14, .heavy))
-          .foregroundStyle(ThemeIle.ile(s))
-          .multilineTextAlignment(.trailing)
-          .frame(width: 46)
+        MinuteurCompact(etat: s)
       } minimal: {
-        AvatarIle(etat: s, taille: 22, couleur: ThemeIle.ile(s), piste: ThemeIle.ile(s).opacity(0.25))
+        MinimalIle(etat: s)
       }
       .widgetURL(Liens.chronoEnCours)
       .keylineTint(ThemeIle.ile(s))
+    }
+  }
+}
+
+/// Compact, a gauche : l'icone de la phase (sablier pendant le repos), « À toi ! » en rouge quand le repos est fini
+struct IconeCompacte: View {
+  var etat: ChronoAttributs.ContentState
+
+  var body: some View {
+    if etat.phase == "fini" {
+      Text(ChronoTextes.phase(etat))
+        .font(.libelle(13, .heavy))
+        .foregroundStyle(ThemeIle.ile(etat))
+        .lineLimit(1)
+        .minimumScaleFactor(0.5)
+        .frame(maxWidth: 72, alignment: .leading)
+    } else {
+      Image(systemName: etat.enPause ? "pause.fill" : ThemeIle.icone(etat))
+        .font(.system(size: 15, weight: .heavy))
+        .foregroundStyle(ThemeIle.ile(etat))
+        .frame(width: 24, height: 24)
+    }
+  }
+}
+
+/// Compact, a droite : le minuteur, largeur fixe pour qu'il ne saute pas ; 0:00 blanc sur rouge a la fin du repos
+struct MinuteurCompact: View {
+  var etat: ChronoAttributs.ContentState
+
+  var body: some View {
+    if etat.phase == "fini" {
+      Text(Fmt.chrono(0))
+        .font(.chiffre(15, .heavy))
+        .foregroundStyle(Color.white)
+        .lineLimit(1)
+        .padding(.horizontal, 7)
+        .padding(.vertical, 2)
+        .background(Capsule().fill(ThemeIle.ile(etat)))
+    } else {
+      CompteChrono(etat: etat)
+        .font(.chiffre(16, .heavy))
+        .foregroundStyle(ThemeIle.ile(etat))
+        .multilineTextAlignment(.trailing)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .frame(width: 54, alignment: .trailing)
+    }
+  }
+}
+
+/// Minimal (une autre app partage l'ile) : l'anneau du repos, une pastille rouge a sa fin, sinon le minuteur
+struct MinimalIle: View {
+  var etat: ChronoAttributs.ContentState
+
+  var body: some View {
+    let c = ThemeIle.ile(etat)
+    if etat.phase == "fini" {
+      ZStack {
+        Circle().fill(c)
+        Image(systemName: "bell.fill")
+          .font(.system(size: 10, weight: .heavy))
+          .foregroundStyle(Color.white)
+      }
+      .frame(width: 22, height: 22)
+    } else if etat.phase == "repos" && !etat.enPause && etat.fin > etat.debut {
+      ZStack {
+        Circle().stroke(c.opacity(0.25), lineWidth: 2.5)
+        ProgressView(timerInterval: etat.debut...etat.fin, countsDown: true) {
+          EmptyView()
+        } currentValueLabel: {
+          EmptyView()
+        }
+        .progressViewStyle(.circular)
+        .tint(c)
+        Image(systemName: "hourglass")
+          .font(.system(size: 9, weight: .heavy))
+          .foregroundStyle(c)
+      }
+      .frame(width: 22, height: 22)
+    } else {
+      CompteChrono(etat: etat)
+        .font(.chiffre(11, .heavy))
+        .foregroundStyle(c)
+        .multilineTextAlignment(.center)
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+    }
+  }
+}
+
+/// Ce que montrent le deplie et l'ecran verrouille
+enum InfoIle {
+  /// Le nom de l'exercice en cours (seance), le titre (chrono rounds), ou le libelle envoye par l'app
+  static func nom(titre: String, etat s: ChronoAttributs.ContentState) -> String {
+    if s.rounds > 0 { return titre }
+    if let plan = PlanIle.lire(s.plan), !plan.exos.isEmpty {
+      if plan.fini { return plan.t.fini }
+      return plan.exos[min(max(plan.cur, 0), plan.exos.count - 1)].nom
+    }
+    return s.libelle.isEmpty ? titre : s.libelle
+  }
+}
+
+/// « Série 3 sur 4 » (seance) ou « Round 2 sur 5 » (chrono), rien sinon
+struct LigneSerie: View {
+  var etat: ChronoAttributs.ContentState
+
+  var body: some View {
+    if etat.rounds > 0 {
+      Text("Round \(etat.round) sur \(etat.rounds)")
+    } else if let plan = PlanIle.lire(etat.plan), !plan.exos.isEmpty, !plan.fini {
+      let e = plan.exos[min(max(plan.cur, 0), plan.exos.count - 1)]
+      Text(TexteIle.remplir(NSLocalizedString("Série {0} sur {1}", comment: ""), [String(min(e.total, e.faites + 1)), String(e.total)]))
+    }
+  }
+}
+
+/// Sous le minuteur : la barre du repos et ce qui vient ensuite, sinon une case par serie (ou par round)
+struct ProgressionIle: View {
+  var etat: ChronoAttributs.ContentState
+  /// sur l'ecran verrouille (fond pastel) ou dans l'ile (fond noir)
+  var surClair: Bool
+
+  private var vif: Color { surClair ? ThemeIle.vif(etat) : ThemeIle.ile(etat) }
+  private var vide: Color { surClair ? Color.white.opacity(0.65) : ThemeIle.ile(etat).opacity(0.22) }
+  private var texte: Color { surClair ? ThemeIle.nuit : ThemeIle.ile(etat) }
+
+  var body: some View {
+    if etat.rounds == 0 && (etat.phase == "repos" || etat.phase == "fini") {
+      VStack(alignment: .leading, spacing: 5) {
+        BarreChrono(etat: etat, couleur: vif, fondBarre: vide)
+        if let ensuite = ChronoTextes.ensuite(etat) {
+          // le libelle de l'app dit deja « Ensuite : Squat, série 3 »
+          Text(ensuite)
+            .font(.libelle(12.5, .heavy))
+            .foregroundStyle(texte)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+        }
+      }
+    } else {
+      SegmentsIle(etat: etat, surClair: surClair, avecTexte: false)
     }
   }
 }
@@ -208,7 +357,7 @@ struct BoutonsSeance: View {
 enum ChronoTextes {
   /// Pendant le repos d'une seance : ce qui vient ensuite (« Ensuite : Squat, série 3 »)
   static func ensuite(_ s: ChronoAttributs.ContentState) -> String? {
-    guard s.phase == "repos", s.rounds == 0, s.plan != nil, !s.libelle.isEmpty else { return nil }
+    guard s.phase == "repos" || s.phase == "fini", s.rounds == 0, s.plan != nil, !s.libelle.isEmpty else { return nil }
     return s.libelle
   }
 
@@ -216,6 +365,7 @@ enum ChronoTextes {
   static func phase(_ s: ChronoAttributs.ContentState) -> String {
     switch s.phase {
     case "repos": return NSLocalizedString("Repos", comment: "")
+    case "fini": return NSLocalizedString("À toi !", comment: "")
     case "prepa": return NSLocalizedString("Préparation", comment: "")
     default: return s.rounds > 0 ? NSLocalizedString("Round", comment: "") : (s.libelle.isEmpty ? NSLocalizedString("Effort", comment: "") : s.libelle)
     }
@@ -227,7 +377,9 @@ struct CompteChrono: View {
   var etat: ChronoAttributs.ContentState
 
   var body: some View {
-    if etat.enPause || etat.fin <= etat.debut {
+    if etat.phase == "fini" {
+      Text(Fmt.chrono(0))
+    } else if etat.enPause || etat.fin <= etat.debut {
       Text(Fmt.chrono(etat.figeS))
     } else {
       Text(timerInterval: etat.debut...etat.fin, countsDown: !etat.monte, showsHours: false)
@@ -241,7 +393,9 @@ struct BarreChrono: View {
   var fondBarre: Color
 
   var body: some View {
-    if etat.enPause || etat.fin <= etat.debut {
+    if etat.phase == "fini" {
+      Capsule().fill(couleur).frame(height: 5)
+    } else if etat.enPause || etat.fin <= etat.debut {
       HStack(spacing: 6) {
         Image(systemName: "pause.fill").font(.system(size: 11, weight: .bold))
         Text("En pause").font(.libelle(12, .semibold))
@@ -316,6 +470,8 @@ struct SegmentsIle: View {
   var etat: ChronoAttributs.ContentState
   /// ecran verrouille (fond pastel) ou ile (fond noir)
   var surClair: Bool
+  /// « Série 2 sur 4 » devant les cases (deja ecrit au dessus dans le deplie et l'ecran verrouille)
+  var avecTexte: Bool = true
 
   private var vif: Color { surClair ? ThemeIle.vif(etat) : ThemeIle.ile(etat) }
   private var vide: Color { surClair ? Color.white.opacity(0.65) : ThemeIle.ile(etat).opacity(0.22) }
@@ -323,16 +479,18 @@ struct SegmentsIle: View {
 
   var body: some View {
     if etat.rounds > 1 {
-      let faits = max(0, etat.phase == "repos" ? etat.round : etat.round - 1)
+      let faits = max(0, etat.phase == "repos" || etat.phase == "fini" ? etat.round : etat.round - 1)
       segments(total: etat.rounds, faits: faits)
     } else if let plan = PlanIle.lire(etat.plan), !plan.exos.isEmpty {
       let e = plan.exos[min(max(plan.cur, 0), plan.exos.count - 1)]
       HStack(spacing: 10) {
-        Text(TexteIle.remplir(NSLocalizedString("Série {0} sur {1}", comment: ""), [String(min(e.total, e.faites + 1)), String(e.total)]))
-          .font(.libelle(12.5, .heavy))
-          .foregroundStyle(texte)
-          .lineLimit(1)
-          .fixedSize()
+        if avecTexte {
+          Text(TexteIle.remplir(NSLocalizedString("Série {0} sur {1}", comment: ""), [String(min(e.total, e.faites + 1)), String(e.total)]))
+            .font(.libelle(12.5, .heavy))
+            .foregroundStyle(texte)
+            .lineLimit(1)
+            .fixedSize()
+        }
         segments(total: e.total, faits: e.faites)
       }
     } else {
@@ -351,57 +509,51 @@ struct SegmentsIle: View {
   }
 }
 
+/// Ecran verrouille : le meme contenu que l'ile depliee, sur le fond pastel de la phase (rouge a la fin du repos)
 struct VueChronoVerrou: View {
   var titre: String
   var etat: ChronoAttributs.ContentState
 
   private var vif: Color { ThemeIle.vif(etat) }
 
-  /// « TABATA, REPOS », « HAUT DU CORPS, REPOS »
+  /// « TABATA, REPOS », « HAUT DU CORPS, À TOI ! »
   private var caps: String {
     "\(titre), \(ChronoTextes.phase(etat))".uppercased()
   }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
+      HStack(spacing: 4) {
+        Image(systemName: ThemeIle.icone(etat))
+          .font(.system(size: 10, weight: .heavy))
+        Text(caps)
+          .font(.system(size: 11, weight: .heavy, design: .rounded))
+          .tracking(1.2)
+      }
+      .foregroundStyle(vif)
+      .lineLimit(1)
+      .minimumScaleFactor(0.6)
       HStack(alignment: .center, spacing: 12) {
-        AvatarIle(etat: etat, taille: 60, couleur: vif, piste: Color.white.opacity(0.7))
-        VStack(alignment: .leading, spacing: 1) {
-          HStack(spacing: 4) {
-            Image(systemName: ThemeIle.icone(etat))
-              .font(.system(size: 10, weight: .heavy))
-            Text(caps)
-              .font(.system(size: 11, weight: .heavy, design: .rounded))
-              .tracking(1.2)
-          }
-          .foregroundStyle(vif)
+        VStack(alignment: .leading, spacing: 2) {
+          Text(InfoIle.nom(titre: titre, etat: etat))
+            .font(.libelle(18, .heavy))
+            .foregroundStyle(ThemeIle.nuit)
+          LigneSerie(etat: etat)
+            .font(.libelle(13.5, .heavy))
+            .foregroundStyle(ThemeIle.nuit.opacity(0.75))
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        Spacer(minLength: 4)
+        CompteChrono(etat: etat)
+          .font(.chiffre(42, .heavy))
+          .foregroundStyle(etat.phase == "fini" ? vif : ThemeIle.nuit)
+          .multilineTextAlignment(.trailing)
           .lineLimit(1)
           .minimumScaleFactor(0.6)
-          CompteChrono(etat: etat)
-            .font(.chiffre(38, .heavy))
-            .foregroundStyle(ThemeIle.nuit)
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
-          if etat.rounds > 0 {
-            Text("Round \(etat.round) sur \(etat.rounds)")
-              .font(.libelle(13, .heavy))
-              .foregroundStyle(ThemeIle.nuit.opacity(0.8))
-              .lineLimit(1)
-          }
-        }
-        Spacer(minLength: 4)
-        if let ensuite = ChronoTextes.ensuite(etat) {
-          // le libelle de l'app dit deja « Ensuite : Squat, série 3 »
-          Text(ensuite)
-            .font(.libelle(13.5, .heavy))
-            .foregroundStyle(ThemeIle.nuit)
-            .multilineTextAlignment(.trailing)
-            .lineLimit(2)
-            .minimumScaleFactor(0.7)
-            .frame(maxWidth: 150, alignment: .trailing)
-        }
+          .frame(width: 140, alignment: .trailing)
       }
-      SegmentsIle(etat: etat, surClair: true)
+      ProgressionIle(etat: etat, surClair: true)
       BoutonsSeance(etat: etat, couleur: ThemeIle.nuit, texteBouton: Color.white, fondSecond: Color.white.opacity(0.75), texteSecond: ThemeIle.nuit)
     }
     .padding(16)
