@@ -14,6 +14,8 @@
  * Toucher le fond ou la flèche la réduit en barre. Elle est par dessus l'écran : elle ne change jamais la page de la
  * séance, qui ne bouge pas quand elle s'ouvre ou se ferme. Apparition en fondu avec un léger agrandissement (220 ms),
  * immobile avec « Réduire les animations ». Sur un petit téléphone, son contenu défile à l'intérieur.
+ * 8 décembre 2026 (Houari : « quand le temps de repos est réduit, améliore son affichage dans un beau design, et je
+ * dois toujours pouvoir le déplacer ») : réduit, c'est une pastille flottante qu'on glisse où on veut (PastilleRepos.tsx).
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, AppState, Easing, Image, Pressable, ScrollView, StyleSheet, Vibration, View, useWindowDimensions } from 'react-native';
@@ -33,6 +35,7 @@ import { useAlignedNow } from '@/lib/v2/carnet/useAlignedNow';
 import { blancA } from '@/components/yoroi/livePalette';
 import { traduire } from '@/lib/i18n/tr';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
+import { PastilleRepos } from '@/components/yoroi/v2/seance/PastilleRepos';
 
 type Props = {
   endsAt: number;
@@ -210,27 +213,17 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
     );
   }
 
+  // 8 décembre 2026 : réduit, le repos est une pastille flottante qui se déplace (PastilleRepos.tsx)
   return (
-    <View
-      style={{ position: 'absolute', left: 12, right: 12, bottom, borderRadius: 26, backgroundColor: pc.soft, borderWidth: 1, borderColor: 'rgba(255,255,255,0.9)', overflow: 'hidden', shadowColor: INK, shadowOpacity: 0.16, shadowRadius: 18, shadowOffset: { width: 0, height: 10 }, elevation: 10 }}
-      accessibilityLiveRegion="polite"
-      accessibilityLabel={traduire("Repos, {0}", fmtClock(left))}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 16, paddingRight: 10, paddingTop: 10, paddingBottom: 12 }}>
-        {illus.stickers ? <Image source={illus.img('sablier')} style={{ width: 40, height: 40 }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Ink size={12} weight="extraBold" color={pc.deep} numberOfLines={1}>{silencieux ? traduire('Sonne sur ta montre') : final ? traduire('Ça repart') : traduire('Repos')}</Ink>
-          <Ink size={32} weight="black" color={final ? pc.deep : INK} style={{ fontVariant: ['tabular-nums'] }} numberOfLines={1}>{fmtClock(left)}</Ink>
-        </View>
-        {btn('15 s', traduire('Enlever 15 secondes de repos'), () => onAdd(-15), 'minus')}
-        {btn('15 s', traduire('Ajouter 15 secondes de repos'), () => onAdd(15), 'plus')}
-        {btn(traduire('Passer'), traduire('Passer le repos'), onSkip)}
-        {grand ? fleche(true) : null}
-      </View>
-      {/* le temps qui reste, en barre sur toute la largeur */}
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 5, backgroundColor: 'rgba(29,32,41,0.06)' }}>
-        <View style={{ width: `${Math.round(frac * 1000) / 10}%`, height: 5, backgroundColor: pc.main }} />
-      </View>
-    </View>
+    <PastilleRepos
+      left={left}
+      total={total}
+      bottom={bottom}
+      silencieux={silencieux}
+      onAdd={onAdd}
+      onSkip={onSkip}
+      onAgrandir={grand ? () => setReduit(false) : undefined}
+      sablier={illus.stickers ? illus.img('sablier') : null}
+    />
   );
 }
