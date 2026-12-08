@@ -26165,5 +26165,18 @@
 "TON PLAN": "ТВІЙ ПЛАН",
 "Avec YOROI": "З YOROI",
 "Sans YOROI": "Без YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Твій шлях, оцінений за твоїми відповідями."
+"Ton chemin, estimé d’après tes réponses.": "Твій шлях, оцінений за твоїми відповідями.",
+"Tes parcours": "Твої маршрути",
+"Course, marche, vélo": "Біг, ходьба, велосипед",
+"Cacher le début et la fin de mes parcours": "Приховати початок і кінець моїх маршрутів",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "На карті твого маршруту перші й останні метри треку прибираються, щоб ніхто не бачив, де ти живеш.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Ніколи не показуються підкладка карти й назви місць. Публікується лише зображення карти, а не твої GPS-точки.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Створи акаунт Друзів, щоб опублікувати карту в YOROI",
+"Mettre en story YOROI": "Додати до історії YOROI",
+"Ton tracé, sans carte ni lieu": "Твій трек, без карти й місця",
+"{0} et {1} autre aujourd’hui": "{0} та ще {1} людина сьогодні",
+"{0} et {1} autres aujourd’hui": "{0} та ще {1} людей сьогодні",
+"Allure moyenne": "Середній темп",
+"{0} et {1} autres aujourd’hui§few": "{0} та ще {1} людини сьогодні",
+"{0} et {1} autres aujourd’hui§many": "{0} та ще {1} людей сьогодні"
 }
