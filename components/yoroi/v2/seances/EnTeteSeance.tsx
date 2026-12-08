@@ -28,9 +28,11 @@ import { exercisesOf, formatDuration, tonnageParts } from '@/lib/v2/trainingWeek
 import { cardioFait, libelleCardio } from '@/lib/v2/seances/cardioJour';
 import { aideKilos, libelleKilos } from '@/lib/v2/seances/kilosSouleves';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
-import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { traduire } from '@/lib/i18n/tr';
 import { tap } from './ui';
-import { useCarteA, useTeinte } from './kitA';
+import { CarreSticker, useCarteA, useTeinte } from './kitA';
+import { stickerDuSport } from './MonthMarks';
+import type { SeancesDuJour } from '@/lib/v2/seances/carteDuJour';
 import type { TeinteA } from './kitA';
 
 const fr1 = (n: number) => (Math.round(n * 10) / 10).toString().replace('.', ',');
@@ -226,30 +228,105 @@ export function chiffresSeance(t: Training, unite: 'kg' | 'lb'): { valeur: strin
 // Bravo : la séance du jour est faite
 // ============================================================
 
-export function CarteBravo({ t, nombre, ensuite, onPartager, onVoir }: {
-  t: Training;
-  /** séances faites aujourd'hui */
-  nombre: number;
+/** Le résumé d'une séance sur sa ligne : « 1 h 05, 18 séries, 4 200 kg » ou « 30 min, 1,9 km » */
+export function resumeLigneSeance(t: Training, unite: 'kg' | 'lb'): string {
+  const f = sessionFacts(t);
+  const parts: string[] = [];
+  if (f.minutes > 0) parts.push(formatDuration(f.minutes));
+  if (f.sets > 0) parts.push(`${f.sets} ${f.sets > 1 ? traduire('séries') : traduire('série')}`);
+  if (f.tonnageKg > 0) {
+    const p = tonnageParts(f.tonnageKg, unite);
+    parts.push(`${p.value} ${p.unit}`);
+  }
+  if (f.distanceKm > 0) parts.push(`${fr1(f.distanceKm)} km`);
+  else if (f.rounds > 0 && f.tonnageKg <= 0) parts.push(`${f.rounds} ${f.rounds > 1 ? 'rounds' : 'round'}`);
+  return parts.join(', ');
+}
+
+/**
+ * 8 décembre 2026 (Houari : muscu puis marche, il ne voyait plus que la marche) : une ligne par séance du jour,
+ * avec ses chiffres, et ses deux boutons à elle (la voir, la partager). Toute la ligne ouvre la séance.
+ */
+function LigneSeanceJour({ t, teinte, onVoir, onPartager }: { t: Training; teinte: TeinteA; onVoir: () => void; onPartager: () => void }) {
+  const { theme } = useYoroiTheme();
+  const c = theme.colors;
+  const unite = useUnitePoids();
+  const illus = useIllustrations();
+  const bleu = useTeinte('bleu');
+  const titre = sansTiret(traduire(sessionTitle(t)));
+  const resume = resumeLigneSeance(t, unite);
+  const cardio = cardioFait(exercisesOf(t));
+  const pilule = { minHeight: 40, borderRadius: 20, paddingHorizontal: 14, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 6 };
+  return (
+    <Pressable
+      onPress={() => { tap(); onVoir(); }}
+      accessible={false}
+      style={({ pressed }) => ({ borderRadius: 22, backgroundColor: c.surface, padding: 12, opacity: pressed ? 0.9 : 1, borderWidth: theme.isDark ? 1 : 0, borderColor: c.divider })}
+    >
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <CarreSticker nom={stickerDuSport(t.sport, t.is_outdoor)} teinte={teinte} taille={48} />
+        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+          <Ink size={16} weight="black" tight numberOfLines={1}>{titre}</Ink>
+          {resume ? <Ink size={13} weight="bold" color={c.textSecondary} numberOfLines={2}>{resume}</Ink> : null}
+          {cardio ? <Ink size={12.5} weight="extraBold" color={c.textSecondary} numberOfLines={1}>{traduire('Puis {0}', libelleCardio(cardio.type, cardio.minutes))}</Ink> : null}
+        </View>
+      </View>
+      <View style={{ marginTop: 10, flexDirection: 'row', gap: 8 }}>
+        <Pressable
+          onPress={() => { tap(); onVoir(); }}
+          accessibilityRole="button"
+          accessibilityLabel={`${traduire('Voir la séance')}, ${titre}`}
+          style={({ pressed }) => [pilule, { flex: 1, justifyContent: 'center', backgroundColor: bleu.fond, opacity: pressed ? 0.8 : 1 }]}
+        >
+          <Ink size={13.5} weight="extraBold" color={bleu.texte}>{traduire('Voir la séance')}</Ink>
+        </Pressable>
+        <Pressable
+          onPress={() => { tap(); onPartager(); }}
+          accessibilityRole="button"
+          accessibilityLabel={`${traduire('Partager')}, ${titre}`}
+          accessibilityHint={traduire('Ouvre l’atelier des cartes avec ta séance')}
+          style={({ pressed }) => [pilule, { flex: 1, justifyContent: 'center', backgroundColor: theme.isDark ? '#9DB1FF' : '#4256C9', opacity: pressed ? 0.85 : 1 }]}
+        >
+          <Image source={illus.img('partager')} style={{ width: 20, height: 20 }} resizeMode="contain" accessibilityIgnoresInvertColors />
+          <Ink size={13.5} weight="extraBold" color={theme.isDark ? '#141A33' : '#FFFFFF'}>{traduire('Partager')}</Ink>
+        </Pressable>
+      </View>
+    </Pressable>
+  );
+}
+
+export function CarteBravo({ jour, ensuite, onPartager, onVoir }: {
+  /** les séances faites aujourd'hui (lib/v2/seances/carteDuJour.ts, seancesDuJour) */
+  jour: SeancesDuJour;
   /** « Prochaine séance : jeudi, Pull. » */
   ensuite?: string;
-  onPartager: () => void;
-  onVoir: () => void;
+  onPartager: (t: Training) => void;
+  onVoir: (t: Training) => void;
 }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const unite = useUnitePoids();
   const menthe = useTeinte('menthe');
   const illus = useIllustrations();
+  const t = jour.t;
+  const plusieurs = jour.liste.length > 1;
   const chiffres = chiffresSeance(t, unite);
   const cardio = cardioFait(exercisesOf(t));
   const teintes: TeinteA[] = ['creme', 'bleu', 'peche'];
   const sombre = theme.isDark;
+  const sousTitre = plusieurs
+    ? (jour.minutes > 0
+      ? traduire('{0} séances aujourd’hui, {1} en tout', jour.liste.length, formatDuration(jour.minutes))
+      : traduire('{0} séances aujourd’hui', jour.liste.length))
+    : sansTiret(traduire(sessionTitle(t)));
   return (
     <Pressable
-      onPress={() => { tap(); onVoir(); }}
+      // plusieurs séances : chaque ligne s'ouvre elle-même, la carte ne choisit pas à ta place
+      onPress={plusieurs ? undefined : () => { tap(); onVoir(t); }}
+      disabled={plusieurs}
       // le bouton Partager et le lien restent des boutons séparés pour VoiceOver : la carte ne les regroupe pas
       accessible={false}
-      style={({ pressed }) => ({ borderRadius: 30, shadowColor: '#1C6B45', shadowOpacity: sombre ? 0 : 0.12, shadowRadius: 28, shadowOffset: { width: 0, height: 12 }, elevation: 3, opacity: pressed ? 0.92 : 1 })}
+      style={({ pressed }) => ({ borderRadius: 30, shadowColor: '#1C6B45', shadowOpacity: sombre ? 0 : 0.12, shadowRadius: 28, shadowOffset: { width: 0, height: 12 }, elevation: 3, opacity: pressed && !plusieurs ? 0.92 : 1 })}
     >
       <LinearGradient colors={sombre ? ['#1F2B24', '#1E2538'] : ['#DFF5E8', '#E9F0FB']} locations={[0, 0.7]} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={{ borderRadius: 30, overflow: 'hidden', padding: 16 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -260,38 +337,49 @@ export function CarteBravo({ t, nombre, ensuite, onPartager, onVoir }: {
             </View>
           </View>
           <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
-            <Ink size={11} weight="extraBold" color={menthe.texte} style={{ letterSpacing: 1.4 }}>{traduire('Séance du jour faite').toLocaleUpperCase()}</Ink>
+            <Ink size={11} weight="extraBold" color={menthe.texte} style={{ letterSpacing: 1.4 }}>{(plusieurs ? traduire('Séances du jour faites') : traduire('Séance du jour faite')).toLocaleUpperCase()}</Ink>
             <Ink size={27} weight="black" tight accessibilityRole="header" style={{ letterSpacing: -0.6 }}>{traduire('Bravo !')}</Ink>
-            <Ink size={13.5} weight="bold" color={c.textSecondary} numberOfLines={2}>
-              {nombre > 1 ? traduirePluriel(nombre - 1, nombre - 1 > 1, '{0} et {1} autre aujourd’hui', '{0} et {1} autres aujourd’hui', sansTiret(traduire(sessionTitle(t))), nombre - 1) : sansTiret(traduire(sessionTitle(t)))}
-            </Ink>
+            <Ink size={13.5} weight="bold" color={c.textSecondary} numberOfLines={2}>{sousTitre}</Ink>
           </View>
         </View>
-        {/* 31 octobre 2026 : le cardio vraiment fait, son type et sa duree reelle (rien s'il a ete passe) */}
-        {cardio ? (
-          <Ink size={13.5} weight="extraBold" color={menthe.texte} style={{ marginTop: 10, paddingHorizontal: 4 }}>{traduire('Puis {0}', libelleCardio(cardio.type, cardio.minutes))}</Ink>
-        ) : null}
-        {chiffres.length ? (
-          <View style={{ marginTop: 14, flexDirection: 'row', gap: 8 }}>
-            {chiffres.map((x, i) => <TuileChiffre key={x.libelle} valeur={x.valeur} unite={x.unite} libelle={x.libelle} aide={x.aide} teinte={teintes[i % 3]} />)}
+        {plusieurs ? (
+          // la plus récente en haut, comme l'historique
+          <View style={{ marginTop: 14, gap: 10 }}>
+            {jour.liste.map((s, i) => (
+              <LigneSeanceJour key={s.id ?? `${s.date}-${i}`} t={s} teinte={teintes[i % 3]} onVoir={() => onVoir(s)} onPartager={() => onPartager(s)} />
+            ))}
           </View>
-        ) : null}
-        <BoutonPrincipal
-          label={traduire('Partager')}
-          onPress={onPartager}
-          hauteur={56}
-          rayon={28}
-          tailleTexte={16.5}
-          lignes={1}
-          style={{ marginTop: 14 }}
-          accessibilityHint={traduire('Ouvre l’atelier des cartes avec ta séance')}
-          icone={() => <Image source={illus.img('partager')} style={{ width: 26, height: 26 }} resizeMode="contain" accessibilityIgnoresInvertColors />}
-        />
+        ) : (
+          <>
+            {/* 31 octobre 2026 : le cardio vraiment fait, son type et sa duree reelle (rien s'il a ete passe) */}
+            {cardio ? (
+              <Ink size={13.5} weight="extraBold" color={menthe.texte} style={{ marginTop: 10, paddingHorizontal: 4 }}>{traduire('Puis {0}', libelleCardio(cardio.type, cardio.minutes))}</Ink>
+            ) : null}
+            {chiffres.length ? (
+              <View style={{ marginTop: 14, flexDirection: 'row', gap: 8 }}>
+                {chiffres.map((x, i) => <TuileChiffre key={x.libelle} valeur={x.valeur} unite={x.unite} libelle={x.libelle} aide={x.aide} teinte={teintes[i % 3]} />)}
+              </View>
+            ) : null}
+            <BoutonPrincipal
+              label={traduire('Partager')}
+              onPress={() => onPartager(t)}
+              hauteur={56}
+              rayon={28}
+              tailleTexte={16.5}
+              lignes={1}
+              style={{ marginTop: 14 }}
+              accessibilityHint={traduire('Ouvre l’atelier des cartes avec ta séance')}
+              icone={() => <Image source={illus.img('partager')} style={{ width: 26, height: 26 }} resizeMode="contain" accessibilityIgnoresInvertColors />}
+            />
+          </>
+        )}
         <View style={{ marginTop: 6, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, paddingHorizontal: 6 }}>
-          <Pressable onPress={() => { tap(); onVoir(); }} accessibilityRole="button" hitSlop={6} style={{ minHeight: 44, justifyContent: 'center' }}>
-            <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Voir la séance')}</Ink>
-          </Pressable>
-          {ensuite ? <Ink size={12.5} weight="bold" color={c.textSecondary} style={{ flexShrink: 1, paddingVertical: 4 }}>{sansTiret(ensuite)}</Ink> : null}
+          {plusieurs ? null : (
+            <Pressable onPress={() => { tap(); onVoir(t); }} accessibilityRole="button" hitSlop={6} style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Ink size={13.5} weight="extraBold" color={c.accentText}>{traduire('Voir la séance')}</Ink>
+            </Pressable>
+          )}
+          {ensuite ? <Ink size={12.5} weight="bold" color={c.textSecondary} style={{ flexShrink: 1, paddingVertical: plusieurs ? 8 : 4 }}>{sansTiret(ensuite)}</Ink> : null}
         </View>
       </LinearGradient>
     </Pressable>

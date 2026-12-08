@@ -72,7 +72,7 @@ import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 import { routeDuCreneau } from '@/lib/v2/programmes/agenda';
 import { saisieDirecte } from '@/lib/v2/nav/direct';
 import { localISO } from '@/lib/v2/accueil/hydration';
-import { ligneProgression, semainesDAffilee } from '@/lib/v2/seances/carteDuJour';
+import { ligneProgression, seancesDuJour, semainesDAffilee } from '@/lib/v2/seances/carteDuJour';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 import { chargeTexte } from '@/lib/v2/unitePoids';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
@@ -101,15 +101,6 @@ function quandProchaine(jours: number[]): string {
   const demain = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + 1, 12);
   if (localISO(d) === localISO(demain)) return traduire('demain');
   return traduire(NOMS_JOURS[(d.getDay() + 6) % 7]);
-}
-
-/** La séance faite aujourd'hui à montrer : celle reliée au programme, sinon la plus récente */
-function seanceDuJourFaite(trainings: Training[], aujourdhui: string, lieeId?: number): { t: Training; n: number } | null {
-  const du = trainings.filter((t) => String(t.date ?? '').slice(0, 10) === aujourdhui);
-  if (!du.length) return null;
-  const liee = lieeId != null ? du.find((t) => t.id === lieeId) : undefined;
-  const t = liee ?? [...du].sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0))[0];
-  return { t, n: du.length };
 }
 
 type Contexte = { materiel: Equipement[] | null; machines: string[] | null; regions: Region[] };
@@ -378,7 +369,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
     return { p, jour, jours, semaine, message, hero, muscu, monte, prevus, faits, index: suite.index, avis };
   }, [actif, suite, ctx, femme, trainings, formeJour, next]);
   const faitAujourdhui = useMemo(
-    () => seanceDuJourFaite(trainings, aujourdhui, actif?.faits.find((f) => f.date === aujourdhui)?.trainingId),
+    () => seancesDuJour(trainings, aujourdhui, actif?.faits.find((f) => f.date === aujourdhui)?.trainingId),
     [trainings, aujourdhui, actif],
   );
   const partager = (t: Training) => router.push(`/carte?moment=seance&id=${t.id}` as any);
@@ -411,7 +402,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
     };
     // b. la séance du jour est faite : bravo
     if (faitAujourdhui && !message.seanceDuJour) {
-      return poser(carteProgramme, <CarteBravo t={faitAujourdhui.t} nombre={faitAujourdhui.n} ensuite={message.ensuite} onPartager={() => partager(faitAujourdhui.t)} onVoir={() => voir(faitAujourdhui.t)} />);
+      return poser(carteProgramme, <CarteBravo jour={faitAujourdhui} ensuite={message.ensuite} onPartager={partager} onVoir={voir} />);
     }
     // c. jour de repos : la prochaine séance prévue
     if (message.etat === 'repos') {
@@ -520,7 +511,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
 
   // sans programme, une séance faite aujourd'hui : bravo aussi
   if (faitAujourdhui) {
-    return poser(null, <CarteBravo t={faitAujourdhui.t} nombre={faitAujourdhui.n} onPartager={() => partager(faitAujourdhui.t)} onVoir={() => voir(faitAujourdhui.t)} />);
+    return poser(null, <CarteBravo jour={faitAujourdhui} onPartager={partager} onVoir={voir} />);
   }
 
   // 2. un créneau prévu aujourd'hui dans ton planning

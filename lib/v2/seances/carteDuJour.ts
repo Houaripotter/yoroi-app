@@ -16,6 +16,8 @@ import { lundiIso, serieSemaines, trier } from '@/lib/v2/cartes/exploits';
 import { proposer, seancesDeLExo } from '@/lib/v2/programmes/progression';
 import type { ExoProgramme } from '@/lib/v2/programmes/types';
 import type { MuscleLoad } from '@/lib/v2/seances/weekSummary';
+import { trierRecentes } from '@/lib/v2/seances/historique';
+import { durationOf } from '@/lib/v2/trainingWeek';
 
 type SeanceLue = Parameters<typeof seancesDeLExo>[0][number];
 
@@ -74,4 +76,19 @@ export function musclePrincipal(loads: readonly MuscleLoad[]): MuscleLoad | null
 export function dernierRecord<T extends { date: string }>(lignes: readonly T[]): T | null {
   if (!lignes.length) return null;
   return [...lignes].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))[0];
+}
+
+/**
+ * 8 décembre 2026 (Houari : muscu puis marche, la carte « Bravo » ne montrait que la marche) : TOUTES les séances
+ * du jour, saisies ou importées d'Apple Santé. liste : la plus récente d'abord (même ordre que l'historique).
+ * t : celle mise en avant (reliée au programme, sinon la plus récente). minutes : la durée totale du jour.
+ */
+export type SeancesDuJour = { t: Training; n: number; liste: Training[]; minutes: number };
+
+export function seancesDuJour(trainings: readonly Training[], aujourdhui: string, lieeId?: number): SeancesDuJour | null {
+  const liste = trierRecentes(trainings.filter((t) => String(t.date ?? '').slice(0, 10) === aujourdhui));
+  if (!liste.length) return null;
+  const liee = lieeId != null ? liste.find((t) => t.id === lieeId) : undefined;
+  const minutes = liste.reduce((s, t) => s + (durationOf(t) || 0), 0);
+  return { t: liee ?? liste[0], n: liste.length, liste, minutes };
 }
