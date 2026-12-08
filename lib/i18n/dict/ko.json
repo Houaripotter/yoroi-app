@@ -25383,5 +25383,16 @@
 "TON PLAN": "나의 계획",
 "Avec YOROI": "YOROI와 함께",
 "Sans YOROI": "YOROI 없이",
-"Ton chemin, estimé d’après tes réponses.": "답변을 바탕으로 예상한 나의 여정입니다."
+"Ton chemin, estimé d’après tes réponses.": "답변을 바탕으로 예상한 나의 여정입니다.",
+"Tes parcours": "내 루트",
+"Course, marche, vélo": "달리기, 걷기, 자전거",
+"Cacher le début et la fin de mes parcours": "내 루트의 시작과 끝 숨기기",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "루트 지도에서 경로의 처음과 마지막 몇 미터가 제거되어 아무도 네가 사는 곳을 볼 수 없어.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "배경 지도나 장소 이름은 절대 나오지 않아. 지도 이미지만 게시되고 GPS 좌표는 절대 게시되지 않아.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "YOROI에 지도를 게시하려면 친구 계정을 만들어줘",
+"Mettre en story YOROI": "YOROI 스토리에 올리기",
+"Ton tracé, sans carte ni lieu": "지도도 장소도 없는 내 경로",
+"{0} et {1} autre aujourd’hui": "{0} 외 {1}명 오늘",
+"{0} et {1} autres aujourd’hui": "{0} 외 {1}명 오늘",
+"Allure moyenne": "평균 페이스"
 }
