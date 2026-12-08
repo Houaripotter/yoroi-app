@@ -49,6 +49,7 @@ import { CLE_DATE_INSTALLATION, restaurerDateInstallation } from '@/lib/v2/insta
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { illustrer } from '@/components/yoroi/v2/messages/illustrer';
 import { traduire, traduirePluriel, LOCALE } from '@/lib/i18n/tr';
+import { enteteImport, nomAppareil, noterRestauration, phraseRestauration } from '@/lib/v2/sauvegarde/datesSauvegarde';
 
 /**
  * Restauration : remet la date d'enregistrement d'origine sur la ligne insérée (même principe
@@ -445,6 +446,8 @@ export const construireDonneesSauvegarde = async (opts: {
     version: EXPORT_VERSION,
     exportDate: new Date().toISOString(),
     appName: 'Yoroi',
+    // 8 décembre 2026 : le nom du téléphone (« iPhone 15 »), pour dire d'où vient une sauvegarde quand on la restaure
+    appareilOrigine: nomAppareil(),
     // Profil avec photo
     profile: {
       ...profile,
@@ -874,7 +877,11 @@ export const exportDataToCSV = async (): Promise<boolean> => {
 /**
  * Importe les données depuis un fichier JSON (avec restauration des images)
  */
-export const importDataFromJSON = async (fichierDonne?: string): Promise<boolean> => {
+export const importDataFromJSON = async (
+  fichierDonne?: string,
+  /** 8 décembre 2026 : d'où vient la sauvegarde. La date du serveur prime sur celle écrite dans le fichier. */
+  origine: { source?: 'ligne' | 'fichier'; sauvegardeDu?: string | null } = {}
+): Promise<boolean> => {
   try {
     // 18 octobre 2026 : un fichier deja choisi (la sauvegarde trouvee dans le coffre iCloud), sinon le selecteur
     let uri = fichierDonne ?? null;
@@ -1053,9 +1060,11 @@ export const importDataFromJSON = async (fichierDonne?: string): Promise<boolean
         importedData.allStorage ? traduire('• Dojo, carnet, réglages et le reste de l’app') : null,
       ].filter(Boolean).join('\n');
 
+      // 8 décembre 2026 : en haut, la date (et le téléphone d'origine) de la sauvegarde
+      const entete = enteteImport(origine.sauvegardeDu ?? importedData.exportDate, importedData.appareilOrigine);
       appAlert(
         traduire('Importer cette sauvegarde ?'),
-        traduire("Elle contient :\n{0}\n\nTout est ajouté à ce qui est déjà sur ce téléphone. Rien n’est effacé, rien n’est remplacé, et ce qui est déjà là n’est pas recopié deux fois.", summary),
+        (entete ? `${entete}\n\n` : '') + traduire("Elle contient :\n{0}\n\nTout est ajouté à ce qui est déjà sur ce téléphone. Rien n’est effacé, rien n’est remplacé, et ce qui est déjà là n’est pas recopié deux fois.", summary),
         [
           { text: traduire('Annuler'), style: 'cancel', onPress: () => resolve(false) },
           { text: traduire('Importer'), onPress: () => resolve(true) },
@@ -1089,7 +1098,18 @@ export const importDataFromJSON = async (fichierDonne?: string): Promise<boolean
       rep.images > 0 ? traduire("{0} image(s) remise(s).", rep.images) : null,
       rep.failed > 0 ? traduire("{0} élément(s) n’ont pas pu être lus.", rep.failed) : null,
     ].filter(Boolean).join('\n');
-    appAlert(traduire('Import terminé'), lines);
+    // 8 décembre 2026 : « C'est fait. On a restauré ta sauvegarde du … », et la date reste dans l'écran de sauvegarde
+    const restauration = {
+      date: new Date().toISOString(),
+      origine: origine.source ?? 'fichier',
+      sauvegardeDu: origine.sauvegardeDu ?? (typeof importedData.exportDate === 'string' ? importedData.exportDate : null),
+      appareil: typeof importedData.appareilOrigine === 'string' ? importedData.appareilOrigine : null,
+      ajoutes: rep.imported,
+      dejaLa: rep.skippedDuplicates,
+    } as const;
+    await noterRestauration({ ...restauration });
+    const fait = phraseRestauration({ ...restauration });
+    appAlert(traduire('C’est fait'), fait ? `${fait}\n\n${lines}` : lines);
 
     return true;
   } catch (error) {

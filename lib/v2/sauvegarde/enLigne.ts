@@ -32,6 +32,8 @@ import { ErreurChiffrement, moteurExpo, octetsVersUtf8, ouvrirAvecCle, ouvrirAve
 import { adressesExternes, cleCache, cheminExterne, DOSSIER_PHOTOS, fichierASauvegarder, NOM_OBJET, objetsOrphelins, reecrireChemins, TAILLE_MAX_FICHIER } from './fichiersEnLigne';
 import type { FichierManifeste, Manifeste } from './fichiersEnLigne';
 import type { Secrets } from './cleEnLigne';
+import { choisirDerniereEnLigne } from './datesSauvegarde';
+import type { DerniereEnLigne } from './datesSauvegarde';
 import type { MoteurAes } from './chiffrementEnLigne';
 import { ecrireSecrets, effacerSecrets, lireSecrets, nouveauxSecrets } from './cleEnLigne';
 
@@ -183,6 +185,24 @@ export async function etapeActuelle(): Promise<Etape> {
   } catch {
     return 'hors_ligne';
   }
+}
+
+/**
+ * 8 décembre 2026 : ce que la carte « Dernière sauvegarde en ligne » montre. L'état local ne sait que ce que CE
+ * téléphone a envoyé : sur un téléphone neuf ou après une réinstallation il est vide alors que le serveur a une
+ * sauvegarde (cause du « Pas encore de sauvegarde en ligne »). On lit donc aussi le serveur, et on garde la plus récente.
+ * Sans réseau, on montre l'état local sans rien conclure.
+ */
+export async function etatAffiche(local?: EtatLocal): Promise<DerniereEnLigne | null> {
+  const l = local ?? (await lireEtatLocal());
+  let serveur: { date: string | null; taille: number | null } | null = null;
+  try {
+    const premiere = (await listerEnLigne())[0];
+    if (premiere) serveur = { date: premiere.created_at, taille: premiere.size_bytes ?? null };
+  } catch {
+    // pas de réseau : on garde ce que le téléphone sait
+  }
+  return choisirDerniereEnLigne({ derniere: l.derniere, taille: l.taille }, serveur);
 }
 
 /** Allume l'interrupteur (la connexion se fait ensuite par seConnecter('sauvegarde')) */
@@ -722,10 +742,13 @@ export async function restaurer(
   const temporaire = `${FileSystem.cacheDirectory}yoroi_restauration_en_ligne.json`;
   try {
     let nom = opts.nom;
+    // 8 décembre 2026 : la date de la sauvegarde vient du serveur, c'est elle qu'on montre avant et après
+    let sauvegardeDu: string | null = null;
     if (!nom) {
       const liste = await listerEnLigne();
       if (!liste.length) throw new ErreurEnLigne('aucune');
       nom = liste[0].object_name;
+      sauvegardeDu = liste[0].created_at ?? null;
     }
     const { uid } = await client();
     const fichier = await telecharger(BUCKET, `${uid}/${nom}`);
@@ -770,7 +793,7 @@ export async function restaurer(
     const texte = reecrireChemins(JSON.stringify(donnees), manifeste?.dossierOrigine, dossierDocuments(), Array.isArray(manifeste?.externes) ? manifeste.externes : []);
     await FileSystem.writeAsStringAsync(temporaire, texte, { encoding: FileSystem.EncodingType.UTF8 });
     const { importDataFromJSON } = charger<typeof import('@/lib/exportService')>('exportService');
-    const fait = await importDataFromJSON(temporaire);
+    const fait = await importDataFromJSON(temporaire, { source: 'ligne', sauvegardeDu });
     if (!fait) return { ok: false, erreur: 'annule' };
     // les fichiers reviennent après l'accord de l'utilisateur, à leur chemin d'origine
     const manquants = manifeste && Array.isArray(manifeste.fichiers) && manifeste.fichiers.length ? await restaurerFichiers(manifeste, cle, opts.progression) : 0;

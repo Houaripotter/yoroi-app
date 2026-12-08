@@ -27,6 +27,9 @@ import type { TeinteA } from '@/components/yoroi/v2/seances/kitA';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { traduire, LOCALE, DECIMAL } from '@/lib/i18n/tr';
+import { phraseErreur } from '@/components/yoroi/v2/sauvegarde/BlocsSauvegarde';
+import { ligneDerniereRestauration, lireRestauration, phraseDerniereEnLigne, RESTAURATION_CHANGED_EVENT } from '@/lib/v2/sauvegarde/datesSauvegarde';
+import type { DerniereEnLigne, Restauration } from '@/lib/v2/sauvegarde/datesSauvegarde';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import { logger } from '@/lib/security/logger';
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
@@ -37,6 +40,7 @@ import {
   creerCle,
   desactiverEtEffacer,
   etapeActuelle,
+  etatAffiche,
   inclurePhotos,
   lireEtatLocal,
   photosIncluses,
@@ -47,45 +51,6 @@ import {
   SAUVEGARDE_EN_LIGNE_CHANGED_EVENT,
 } from '@/lib/v2/sauvegarde/enLigne';
 import type { CodeErreurEnLigne, Etape, EtatLocal, PlaceUtilisee } from '@/lib/v2/sauvegarde/enLigne';
-
-/** Les mots d'erreur, en phrase */
-function phraseErreur(code: CodeErreurEnLigne): string {
-  switch (code) {
-    case 'non_connecte':
-      return traduire('Ta connexion a expiré. Reconnecte toi.');
-    case 'pas_de_cle':
-      return traduire('La clé de ta sauvegarde n’est pas sur ce téléphone. Entre ton code de récupération.');
-    case 'vide':
-      return traduire('Rien à sauvegarder pour l’instant : aucune pesée, aucune séance.');
-    case 'trop_gros':
-      return traduire('Ta sauvegarde dépasse 50 Mo. Elle reste sur ton téléphone.');
-    case 'aucune':
-      return traduire('Aucune sauvegarde en ligne pour ce compte.');
-    case 'mauvais_code':
-      return traduire('Ce code ne marche pas. Vérifie les 32 caractères.');
-    case 'mauvaise_cle':
-      return traduire('Cette sauvegarde a été faite avec un autre code. Entre le code qui allait avec.');
-    case 'altere':
-      return traduire('Le fichier en ligne a été modifié ou abîmé. Il est refusé pour protéger tes données.');
-    case 'version_future':
-      return traduire('Cette sauvegarde vient d’une version plus récente de YOROI. Mets l’app à jour.');
-    case 'format_inconnu':
-    case 'trop_court':
-      return traduire('Ce fichier n’est pas une sauvegarde YOROI.');
-    case 'annule':
-      return '';
-    default:
-      return traduire('Pas de réseau ou serveur indisponible. Réessaie plus tard.');
-  }
-}
-
-function quand(iso: string | null): string {
-  if (!iso) return traduire('Jamais');
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return traduire('Jamais');
-  const jour = d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' });
-  return traduire('{0} à {1} h {2}', jour, d.getHours(), String(d.getMinutes()).padStart(2, '0'));
-}
 
 function taille(o: number | null): string {
   if (!o) return '';
@@ -138,6 +103,13 @@ export default function SauvegardeEnLigneScreen() {
   const [avecPhotos, setAvecPhotos] = useState(true);
   const [place, setPlace] = useState<PlaceUtilisee | null>(null);
   const [progression, setProgression] = useState<string | null>(null);
+  // 8 décembre 2026 : la vraie dernière sauvegarde (état local ET serveur) et la dernière restauration
+  const [derniere, setDerniere] = useState<DerniereEnLigne | null>(null);
+  const [restauration, setRestauration] = useState<Restauration | null>(null);
+  const relireDates = useCallback((local?: EtatLocal) => {
+    etatAffiche(local).then(setDerniere).catch(() => {});
+    lireRestauration().then(setRestauration).catch(() => {});
+  }, []);
 
   const charger = useCallback(async () => {
     try {
@@ -153,22 +125,24 @@ export default function SauvegardeEnLigneScreen() {
       }
       setEtape(e);
       if (e === 'prete') placeUtilisee().then(setPlace).catch(() => {});
+      if (e === 'prete' || e === 'existe_ailleurs') relireDates(l);
       if (e === 'connexion' || e === 'eteinte') setFournisseur(await connexionDisponible());
     } catch (err) {
       logger.warn('[sauvegarde en ligne] état', err);
       // 6 décembre 2026 : une erreur n'éteint pas ta sauvegarde, elle attend le réseau
       setEtape('hors_ligne');
     }
-  }, []);
+  }, [relireDates]);
 
   // CLAUDE.md : chargement au montage, puis seulement quand quelque chose change
   useEffect(() => {
     void charger();
     const sub = DeviceEventEmitter.addListener(SAUVEGARDE_EN_LIGNE_CHANGED_EVENT, () => {
-      lireEtatLocal().then(setEtat).catch(() => {});
+      lireEtatLocal().then((l) => { setEtat(l); relireDates(l); }).catch(() => {});
       placeUtilisee().then(setPlace).catch(() => {});
     });
-    return () => sub.remove();
+    const sub2 = DeviceEventEmitter.addListener(RESTAURATION_CHANGED_EVENT, () => relireDates());
+    return () => { sub.remove(); sub2.remove(); };
   }, [charger]);
 
   // « Continuer avec Apple / Google » : allume et connecte d'un seul geste
@@ -386,6 +360,7 @@ export default function SauvegardeEnLigneScreen() {
           titre={traduire('Une sauvegarde t’attend')}
           texte={traduire('Ton compte a déjà une sauvegarde. Remets la sur ce téléphone en un toucher.')}
         />
+        {derniere ? <Message texte={`${traduire('Dernière sauvegarde')} : ${phraseDerniereEnLigne(derniere, taille)}`} /> : null}
         <Message texte={progression} />
         <Message texte={erreur} erreur />
         <BoutonPrincipal label={traduire('Restaurer')} onPress={restaurerAvecCle} loading={occupe === 'restaurer'} disabled={!!occupe} />
@@ -409,8 +384,10 @@ export default function SauvegardeEnLigneScreen() {
             sticker={echecRecent ? 'nuage_alerte' : 'nuage_ok'}
             teinte={echecRecent ? 'peche' : 'menthe'}
             titre={traduire('Dernière sauvegarde en ligne')}
-            texte={etat.derniere ? `${quand(etat.derniere)}${etat.taille ? ` · ${taille(etat.taille)}` : ''}` : traduire('Pas encore de sauvegarde en ligne.')}
+            texte={phraseDerniereEnLigne(derniere, taille)}
           />
+          {derniere?.autreTelephone ? <Message texte={traduire('Envoyée depuis un autre téléphone, ou avant une réinstallation de YOROI.')} /> : null}
+          {restauration ? <Message texte={`${traduire('Dernière restauration')} : ${ligneDerniereRestauration(restauration)}`} /> : null}
           {echecRecent ? <Message texte={traduire('Le dernier envoi n’a pas abouti. YOROI réessaiera.')} /> : null}
           <Message texte={info} />
           <Message texte={progression} />
