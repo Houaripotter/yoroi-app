@@ -25383,5 +25383,16 @@
 "TON PLAN": "ΤΟ ΠΛΑΝΟ ΣΟΥ",
 "Avec YOROI": "Με το YOROI",
 "Sans YOROI": "Χωρίς το YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Ο δρόμος σου, εκτιμώμενος από τις απαντήσεις σου."
+"Ton chemin, estimé d’après tes réponses.": "Ο δρόμος σου, εκτιμώμενος από τις απαντήσεις σου.",
+"Tes parcours": "Οι διαδρομές σου",
+"Course, marche, vélo": "Τρέξιμο, περπάτημα, ποδήλατο",
+"Cacher le début et la fin de mes parcours": "Απόκρυψη της αρχής και του τέλους των διαδρομών μου",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Στον χάρτη της διαδρομής σου αφαιρούνται τα πρώτα και τα τελευταία μέτρα της πορείας, ώστε κανείς να μη βλέπει πού μένεις.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Ποτέ χάρτης φόντου ή όνομα τοποθεσίας. Δημοσιεύεται μόνο η εικόνα του χάρτη, ποτέ τα σημεία GPS σου.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Δημιούργησε τον λογαριασμό Φίλων για να δημοσιεύσεις τον χάρτη σου στο YOROI",
+"Mettre en story YOROI": "Προσθήκη στο story YOROI",
+"Ton tracé, sans carte ni lieu": "Η πορεία σου, χωρίς χάρτη ή τοποθεσία",
+"{0} et {1} autre aujourd’hui": "{0} και {1} ακόμη σήμερα",
+"{0} et {1} autres aujourd’hui": "{0} και {1} ακόμη σήμερα",
+"Allure moyenne": "Μέσος ρυθμός"
 }
