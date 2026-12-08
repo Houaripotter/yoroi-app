@@ -25383,5 +25383,16 @@
 "TON PLAN": "RENCANAMU",
 "Avec YOROI": "Dengan YOROI",
 "Sans YOROI": "Tanpa YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Jalanmu, diperkirakan dari jawabanmu."
+"Ton chemin, estimé d’après tes réponses.": "Jalanmu, diperkirakan dari jawabanmu.",
+"Tes parcours": "Rutemu",
+"Course, marche, vélo": "Lari, jalan, sepeda",
+"Cacher le début et la fin de mes parcours": "Sembunyikan awal dan akhir rutemu",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Di peta rutemu, beberapa meter pertama dan terakhir jalur dihapus, supaya tidak ada yang tahu di mana kamu tinggal.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Tidak pernah ada peta dasar atau nama tempat. Hanya gambar peta yang dipublikasikan, tidak pernah titik GPS-mu.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Buat akun Teman untuk memublikasikan petamu di YOROI",
+"Mettre en story YOROI": "Jadikan story YOROI",
+"Ton tracé, sans carte ni lieu": "Jalurmu, tanpa peta dan tempat",
+"{0} et {1} autre aujourd’hui": "{0} dan {1} lainnya hari ini",
+"{0} et {1} autres aujourd’hui": "{0} dan {1} lainnya hari ini",
+"Allure moyenne": "Kecepatan rata-rata"
 }
