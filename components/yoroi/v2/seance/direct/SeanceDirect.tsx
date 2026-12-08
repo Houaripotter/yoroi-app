@@ -22,7 +22,7 @@ import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
 import { impactAsync, ImpactFeedbackStyle, selectionAsync } from '@/lib/v2/vibrations';
-import { appuiReglage, etiquettePas, grosPasMaintenu, pasDuReglage, type CleReglage } from '@/lib/v2/seance/pasReglage';
+import { appuiFin, appuiReglage, etiquettePas, grosPasMaintenu, lireSaisie, pasDuReglage, PAS_FIN, type CleReglage } from '@/lib/v2/seance/pasReglage';
 import { delaiRepetition, heureAppui, RAFALE_VIDE, REPETITION_GROS_MS, REPETITION_MS, valeurSuivante, type Rafale } from '@/lib/v2/seances/pasRapide';
 import { fmtNum } from '@/lib/v2/seance/format';
 import { kgDepuisSaisie, saisieDepuisKg } from '@/lib/v2/unitePoids';
@@ -154,8 +154,9 @@ function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onT
         returnKeyType="done"
         accessibilityLabel={label}
         onEndEditing={(e) => {
-          const v = Number(String(e.nativeEvent.text).replace(',', '.'));
-          if (Number.isFinite(v) && v >= 0 && v !== valeur) onValeur(entier ? Math.round(v) : v);
+          // 31,5 ou 31.5 : la virgule et le point décimal sont acceptés (lireSaisie, pasReglage.ts)
+          const v = lireSaisie(String(e.nativeEvent.text));
+          if (v !== null && v !== valeur) onValeur(entier ? Math.round(v) : Math.round(v * 100) / 100);
           onFinSaisie?.();
         }}
         style={{ flex: 1, minHeight: 40, borderRadius: 12, textAlign: 'center', fontFamily: fontFamilies.black, fontSize: 16, color: c.ink, backgroundColor: c.surface, borderWidth: 1.5, borderColor: c.accent, paddingVertical: 0 }}
@@ -196,7 +197,7 @@ function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onT
  * vibration légère à chaque pas (réglage Vibrations respecté par lib/v2/vibrations), un choc un peu plus marqué
  * et une bulle « +5 », « +10 » quand le pas change. `nombre` et `onValeur` : dans l'unité affichée.
  */
-function Reglage({ libelle, nombre, format, cle, max, onValeur, nomA11y, pasBase, lb = false }: { libelle: string; nombre: number; format: (v: number) => string; cle: CleReglage; max: number; onValeur: (v: number) => void; nomA11y: string; /** un pas imposé, sans accélération (5 secondes) */ pasBase?: number; /** en livres : le saut est de 20 */ lb?: boolean }) {
+function Reglage({ libelle, nombre, format, cle, max, onValeur, nomA11y, pasBase, lb = false, fin = false }: { libelle: string; nombre: number; format: (v: number) => string; cle: CleReglage; max: number; onValeur: (v: number) => void; nomA11y: string; /** un pas imposé, sans accélération (5 secondes) */ pasBase?: number; /** en livres : le saut est de 20 */ lb?: boolean; /** les petits boutons −0,1 et +0,1 sous les gros (la charge, commit 0cbf87ce0) */ fin?: boolean }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const valeurRef = React.useRef(nombre);
@@ -253,6 +254,37 @@ function Reglage({ libelle, nombre, format, cle, max, onValeur, nomA11y, pasBase
     };
     pas();
   };
+  // −0,1 / +0,1 : jamais d'accélération, l'appui maintenu répète 0,1 toutes les 150 ms (comme le Stepper)
+  const appuiPetit = (dir: 1 | -1) => {
+    rafale.current = RAFALE_VIDE;
+    poser(appuiFin(valeurRef.current, dir, max), dir, null, false);
+  };
+  const maintenirPetit = (dir: 1 | -1) => {
+    arreter();
+    rafale.current = RAFALE_VIDE;
+    const pas = () => {
+      if (!poser(appuiFin(valeurRef.current, dir, max), dir, null, false)) return arreter();
+      minuteur.current = setTimeout(pas, REPETITION_MS);
+    };
+    pas();
+  };
+  // petits boutons discrets, mais 44 points de zone de toucher (32 + 6 en haut et en bas)
+  const petit = (dir: 1 | -1) => (
+    <Pressable
+      key={`fin${dir}`}
+      onPress={() => appuiPetit(dir)}
+      onLongPress={() => maintenirPetit(dir)}
+      onPressOut={arreter}
+      delayLongPress={280}
+      accessibilityRole="button"
+      // phrases déjà traduites (celles du Stepper) : « Plus 0,1 kg »
+      accessibilityLabel={`${dir > 0 ? traduire('Plus') : traduire('Moins')} ${fmtNum(PAS_FIN)} ${libelle}`}
+      hitSlop={{ top: 6, bottom: 6 }}
+      style={({ pressed }) => ({ flex: 1, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border, backgroundColor: pressed ? c.fillSoft : 'transparent' })}
+    >
+      <Ink size={13} weight="bold" color={c.textSecondary} style={{ fontVariant: ['tabular-nums'] }}>{`${dir > 0 ? '+' : '\u2212'}${fmtNum(PAS_FIN)}`}</Ink>
+    </Pressable>
+  );
   const bouton = (icone: 'minus' | 'plus', dir: 1 | -1, a11y: string) => (
     <Pressable
       onPressIn={(e) => { heureTape.current = heureAppui(e); }}
@@ -268,8 +300,8 @@ function Reglage({ libelle, nombre, format, cle, max, onValeur, nomA11y, pasBase
       {({ pressed }) => <Icon name={icone} size={20} color={pressed ? '#FFFFFF' : c.accentText} strokeWidth={3} />}
     </Pressable>
   );
-  return (
-    <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+  const rangee = (
+    <View style={{ flex: fin ? undefined : 1, alignSelf: fin ? 'stretch' : undefined, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
       {bouton('minus', -1, traduire('Moins : {0}', nomA11y))}
       <View style={{ flex: 1, alignItems: 'center' }}>
         <Ink size={17} weight="black" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{format(nombre)}</Ink>
@@ -281,6 +313,16 @@ function Reglage({ libelle, nombre, format, cle, max, onValeur, nomA11y, pasBase
         ) : null}
       </View>
       {bouton('plus', 1, traduire('Plus : {0}', nomA11y))}
+    </View>
+  );
+  if (!fin) return rangee;
+  return (
+    <View style={{ flex: 1, gap: 6 }}>
+      {rangee}
+      <View style={{ flexDirection: 'row', gap: 6 }}>
+        {petit(-1)}
+        {petit(1)}
+      </View>
     </View>
   );
 }
@@ -518,7 +560,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
               )}
             </View>
             {avecReglage ? (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 8, paddingBottom: 2, paddingHorizontal: 2 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingTop: 8, paddingBottom: 2, paddingHorizontal: 2 }}>
                 {enPlaques ? (
                   <Reglage
                     libelle={traduire('plaques')}
@@ -535,6 +577,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
                     nomA11y={traduire('charge')}
                     cle="weight"
                     lb={lb}
+                    fin
                     max={lb ? 1100 : 500}
                     nombre={lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight}
                     format={fmtNum}

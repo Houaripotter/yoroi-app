@@ -52,3 +52,29 @@ export function etiquettePas(dir: 1 | -1, gros: number | null): string | null {
   if (!gros) return null;
   return `${dir > 0 ? '+' : '−'}${gros}`;
 }
+
+/**
+ * 8 décembre 2026 (Houari, à l'Oiseau Machine : « le 0,1 pour ajouter sur les poids a disparu aussi ») : les petits
+ * boutons −0,1 et +0,1 reviennent sous les gros − / + de la charge. Ils existaient depuis le commit 0cbf87ce0
+ * (6 décembre 2026, « petits boutons −0,1 et +0,1 sous les gros boutons de 1 kg ») : Stepper avec fine={0.1}, en kilos
+ * comme en livres. La liste façon Hevy (8ebc4371d, f995f368f) ne les avait pas repris.
+ * Même fonctionnement qu'alors : 0,1 dans l'unité affichée, jamais d'accélération (ni en appuis rapprochés, ni en appui
+ * maintenu, qui répète 0,1 toutes les 150 ms), jamais sous 0. Un appui fin coupe la rafale des gros boutons.
+ */
+export const PAS_FIN = 0.1;
+
+/** un appui sur −0,1 ou +0,1 : la nouvelle valeur, arrondie au centième, bornée entre 0 et max */
+export function appuiFin(valeur: number, dir: 1 | -1, max = Infinity): number {
+  return valeurSuivante(valeur, dir, PAS_FIN, null, 0, max);
+}
+
+/**
+ * Ce qu'on tape au clavier dans une case : « 31,5 », « 31.5 », « 31, 5 » donnent 31,5. Null si ce n'est pas un
+ * nombre positif (case vide, lettres). Les espaces (y compris insécables) sont ignorés.
+ */
+export function lireSaisie(texte: string): number | null {
+  const t = String(texte ?? '').replace(/[\s  ]/g, '').replace(/,/g, '.');
+  if (!t || (t.match(/\./g) ?? []).length > 1) return null;
+  const n = Number(t);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
