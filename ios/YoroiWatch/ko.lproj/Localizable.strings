@@ -38,6 +38,7 @@
 "Chrono" = "타이머";
 "Chrono combat" = "시합 타이머";
 "Chrono terminé" = "타이머 종료";
+"Claquettes à 10 s" = "10초 전 딱딱이";
 "Combat" = "시합";
 "Combat dans" = "시합까지";
 "Combat passé" = "시합 종료";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "체중 측정";
 "Poids" = "체중";
+"Poids du corps" = "맨몸";
 "Prochain combat" = "다음 시합";
 "Préparation" = "준비";
 "Rang %@ sur %@" = "랭크 %@ / %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "최근";
 "Réglages" = "설정";
+"Régler la charge avec la couronne" = "크라운으로 중량 조절";
+"Régler les répétitions avec la couronne" = "크라운으로 반복 횟수 조절";
 "Répéter" = "반복";
 "Scènes illustrées" = "일러스트 장면";
 "Semaine" = "주";
@@ -149,8 +153,10 @@
 "Séance terminée" = "세션 완료";
 "Série %@ sur %@" = "세트 %@ / %@";
 "Série faite" = "세트 완료";
+"Série validée" = "세트 완료";
 "Série {0} sur {1}" = "세트 {0} / {1}";
 "Ta semaine" = "이번 주";
+"Ta séance" = "내 세션";
 "Temps écoulé" = "시간 종료";
 "Terminer" = "종료";
 "Terminé" = "완료";
@@ -212,5 +218,3 @@
 "Écouter" = "듣기";
 "Épinglés" = "고정됨";
 "à %@" = "%@에";
-"Ta séance" = "내 세션";
-"Claquettes à 10 s" = "10초 전 딱딱이";
