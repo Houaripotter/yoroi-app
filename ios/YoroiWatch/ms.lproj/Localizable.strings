@@ -38,6 +38,7 @@
 "Chrono" = "Jam randik";
 "Chrono combat" = "Jam randik pertarungan";
 "Chrono terminé" = "Jam randik tamat";
+"Claquettes à 10 s" = "Tepukan pada 10 s";
 "Combat" = "Perlawanan";
 "Combat dans" = "Perlawanan dalam";
 "Combat passé" = "Perlawanan lepas";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Timbang";
 "Poids" = "Berat";
+"Poids du corps" = "Berat badan";
 "Prochain combat" = "Perlawanan seterusnya";
 "Préparation" = "Persediaan";
 "Rang %@ sur %@" = "Pangkat %@ daripada %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Terkini";
 "Réglages" = "Tetapan";
+"Régler la charge avec la couronne" = "Laraskan beban dengan mahkota";
+"Régler les répétitions avec la couronne" = "Laraskan ulangan dengan mahkota";
 "Répéter" = "Ulang";
 "Scènes illustrées" = "Babak bergambar";
 "Semaine" = "Minggu";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Sesi selesai";
 "Série %@ sur %@" = "Set %@ daripada %@";
 "Série faite" = "Set selesai";
+"Série validée" = "Set disahkan";
 "Série {0} sur {1}" = "Set {0} daripada {1}";
 "Ta semaine" = "Minggu anda";
+"Ta séance" = "Sesi kamu";
 "Temps écoulé" = "Masa tamat";
 "Terminer" = "Tamatkan";
 "Terminé" = "Selesai";
@@ -212,5 +218,3 @@
 "Écouter" = "Dengar";
 "Épinglés" = "Disemat";
 "à %@" = "pada %@";
-"Ta séance" = "Sesi kamu";
-"Claquettes à 10 s" = "Tepukan pada 10 s";
