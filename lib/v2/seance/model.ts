@@ -167,6 +167,8 @@ export type MuscuDraft = DraftBase & {
   derniereSerie?: number;
   /** 8 décembre 2026 : la dernière série validée comme neuve, et si elle a lancé un repos (lib/v2/seance/correctionRepos.ts) */
   derniereValidee?: { id: string; repos: boolean } | null;
+  /** 8 décembre 2026 : le temps pour changer les poids proposé au repos d'un changement d'exercice (lib/v2/seance/changementPoids.ts) */
+  changementPoids?: import('@/lib/v2/seance/changementPoids').ChangementPoids | null;
 };
 
 export type RoundIntensity = 'detendu' | 'technique' | 'guerre';

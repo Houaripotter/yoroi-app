@@ -10,6 +10,8 @@
  * et garde sa place pour les repos suivants de la séance (lib/v2/seance/pastilleRepos.ts).
  * Glisser ne déclenche jamais un bouton : le doigt qui bouge de plus de 8 points prend la pastille.
  * « Réduire les animations » : ni pouls, ni ressort, la pastille se pose net.
+ * 8 décembre 2026 : au repos d'un changement d'exercice, une ligne sous le minuteur propose « +30 s pour changer
+ * les poids », puis affiche la mention une fois le temps ajouté (ChangementPoids.tsx).
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Image, PanResponder, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -35,6 +37,8 @@ import {
 } from '@/lib/v2/seance/pastilleRepos';
 import type { Cadre, Point, Taille } from '@/lib/v2/seance/pastilleRepos';
 import type { ImageSourcePropType } from 'react-native';
+import { PuceChangementPoids } from '@/components/yoroi/v2/seance/ChangementPoids';
+import type { EtatChangementPoids } from '@/components/yoroi/v2/seance/ChangementPoids';
 
 type Props = {
   left: number;
@@ -48,6 +52,9 @@ type Props = {
   onAgrandir?: () => void;
   /** le sablier en sticker, si les illustrations sont actives */
   sablier?: ImageSourcePropType | null;
+  /** 8 décembre 2026 : le temps pour changer les poids au changement d'exercice */
+  changement?: EtatChangementPoids | null;
+  onChangement?: () => void;
 };
 
 const FLOU = Platform.OS === 'ios';
@@ -57,7 +64,7 @@ const TRAIT = 4;
 /** distance avant que le doigt prenne la pastille au lieu du bouton */
 const SEUIL = 8;
 
-export function PastilleRepos({ left, total, bottom, silencieux, onAdd, onSkip, onAgrandir, sablier }: Props) {
+export function PastilleRepos({ left, total, bottom, silencieux, onAdd, onSkip, onAgrandir, sablier, changement, onChangement }: Props) {
   const { isDark } = useYoroiTheme();
   const mouvementReduit = useMouvementReduit();
   const insets = useSafeAreaInsets();
@@ -266,6 +273,11 @@ export function PastilleRepos({ left, total, bottom, silencieux, onAdd, onSkip, 
           </Pressable>
         ) : null}
       </View>
+      {changement && onChangement ? (
+        <View style={styles.changement}>
+          <PuceChangementPoids etat={changement} onAjouter={onChangement} couleurs={{ texte: c.chiffres, fond: c.bouton, appui: c.boutonAppui, ok: c.profond }} />
+        </View>
+      ) : null}
     </Animated.View>
   );
 }
@@ -296,5 +308,6 @@ const styles = StyleSheet.create({
   pastille: { minWidth: 44, height: 44, paddingHorizontal: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 },
   filet: { width: StyleSheet.hairlineWidth * 2, height: 20 },
   passer: { height: 44, minWidth: 44, paddingHorizontal: 14, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  changement: { paddingHorizontal: 8, paddingBottom: 8, marginTop: -2 },
   fleche: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

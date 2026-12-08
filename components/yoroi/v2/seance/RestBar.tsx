@@ -16,6 +16,9 @@
  * immobile avec « Réduire les animations ». Sur un petit téléphone, son contenu défile à l'intérieur.
  * 8 décembre 2026 (Houari : « quand le temps de repos est réduit, améliore son affichage dans un beau design, et je
  * dois toujours pouvoir le déplacer ») : réduit, c'est une pastille flottante qu'on glisse où on veut (PastilleRepos.tsx).
+ * 8 décembre 2026 (Houari : « quand je change d'exercice, ajouter 30 secondes pour décharger et charger les poids ») :
+ * au repos d'un changement d'exercice, « +30 s pour changer les poids » et la case « Toujours ajouter »
+ * (ChangementPoids.tsx), dans la fenêtre comme dans la pastille.
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, AppState, Easing, Image, Pressable, ScrollView, StyleSheet, Vibration, View, useWindowDimensions } from 'react-native';
@@ -36,6 +39,8 @@ import { blancA } from '@/components/yoroi/livePalette';
 import { traduire } from '@/lib/i18n/tr';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import { PastilleRepos } from '@/components/yoroi/v2/seance/PastilleRepos';
+import { BlocChangementPoids } from '@/components/yoroi/v2/seance/ChangementPoids';
+import type { EtatChangementPoids } from '@/components/yoroi/v2/seance/ChangementPoids';
 
 type Props = {
   endsAt: number;
@@ -51,11 +56,15 @@ type Props = {
   /** 7 décembre 2026 (maquette validée par Houari) : le grand repos, un anneau, et dessous la suite (children) */
   grand?: boolean;
   children?: React.ReactNode;
+  /** 8 décembre 2026 : repos d'un changement d'exercice, le temps pour changer les poids (absent : rien à proposer) */
+  changement?: EtatChangementPoids | null;
+  onChangement?: () => void;
+  onToujoursChangement?: (v: boolean) => void;
 };
 
 const INK = '#1D2029';
 
-export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silencieux = false, grand = false, children }: Props) {
+export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silencieux = false, grand = false, children, changement, onChangement, onToujoursChangement }: Props) {
   const now = useAlignedNow(endsAt, true);
   // 30 octobre 2026 (Houari : des stickers partout) : le sablier du repos, rien en Encre japonaise comme avant
   const illus = useIllustrations();
@@ -204,6 +213,9 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
                   {btn('15 s', traduire('Ajouter 15 secondes de repos'), () => onAdd(15), 'plus')}
                   <View style={{ flex: 1 }}>{btn(traduire('Passer le repos'), traduire('Passer le repos'), onSkip)}</View>
                 </View>
+                {changement && onChangement ? (
+                  <BlocChangementPoids etat={changement} onAjouter={onChangement} onToujours={(v) => onToujoursChangement?.(v)} />
+                ) : null}
                 {children}
               </ScrollView>
             </View>
@@ -223,6 +235,8 @@ export function RestBar({ endsAt, total, bottom, onAdd, onSkip, onFinish, silenc
       onAdd={onAdd}
       onSkip={onSkip}
       onAgrandir={grand ? () => setReduit(false) : undefined}
+      changement={changement}
+      onChangement={onChangement}
       sablier={illus.stickers ? illus.img('sablier') : null}
     />
   );

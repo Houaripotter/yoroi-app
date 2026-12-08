@@ -160,3 +160,98 @@ export function useSonsSeance(): [ReglagesSonsSeance, (p: Partial<ReglagesSonsSe
 
 // lu dès le chargement du module, pour que le premier son respecte déjà le réglage
 void chargerSonsSeance();
+
+/*
+ * 8 décembre 2026 (Houari, en séance : « entre les exercices, quand je change, ajouter 30 secondes pour décharger et
+ * charger les poids ») : le temps pour changer les poids entre deux exercices. Stocké à part des sons (sa propre clé),
+ * modifié depuis le repos (case « Toujours ajouter ») comme depuis Réglages, Séances.
+ *  - secondes : 0, 15, 30, 45 ou 60. 0 (par défaut) : on te demande, le bouton propose 30 s ; sinon il propose cette valeur ;
+ *  - toujours : ajouté tout seul à chaque changement d'exercice.
+ * Logique de la séance : lib/v2/seance/changementPoids.ts.
+ */
+export const CLE_CHANGEMENT_POIDS = 'yoroi_changement_poids_v1';
+export const CHANGEMENT_POIDS_EVENT = 'YOROI_CHANGEMENT_POIDS_CHANGED';
+
+export type ReglageChangementPoids = { secondes: number; toujours: boolean };
+export const CHANGEMENT_POIDS_DEFAUT: ReglageChangementPoids = { secondes: 0, toujours: false };
+const DUREES_CHANGEMENT = [0, 15, 30, 45, 60];
+
+export function lireChangementPoids(raw: string | null | undefined): ReglageChangementPoids {
+  let o: Record<string, unknown> = {};
+  try {
+    const p = raw ? JSON.parse(raw) : null;
+    if (p && typeof p === 'object') o = p as Record<string, unknown>;
+  } catch {
+    o = {};
+  }
+  return {
+    secondes: typeof o.secondes === 'number' && DUREES_CHANGEMENT.includes(o.secondes) ? o.secondes : CHANGEMENT_POIDS_DEFAUT.secondes,
+    toujours: typeof o.toujours === 'boolean' ? o.toujours : CHANGEMENT_POIDS_DEFAUT.toujours,
+  };
+}
+
+let cacheChgt: ReglageChangementPoids | undefined;
+let lectureChgt: Promise<ReglageChangementPoids> | null = null;
+
+export function chargerChangementPoids(): Promise<ReglageChangementPoids> {
+  if (cacheChgt) return Promise.resolve(cacheChgt);
+  if (!lectureChgt) {
+    lectureChgt = (async () => {
+      try {
+        const raw = await AsyncStorage.getItem(CLE_CHANGEMENT_POIDS);
+        if (!cacheChgt) cacheChgt = lireChangementPoids(raw);
+      } catch (e) {
+        logger.warn('[changement poids] lecture', e);
+        if (!cacheChgt) cacheChgt = CHANGEMENT_POIDS_DEFAUT;
+      }
+      return cacheChgt as ReglageChangementPoids;
+    })();
+  }
+  return lectureChgt;
+}
+
+/** Lecture immédiate (le réglage par défaut tant qu'il n'est pas lu) */
+export function changementPoidsReglage(): ReglageChangementPoids {
+  if (!cacheChgt) void chargerChangementPoids();
+  return cacheChgt ?? CHANGEMENT_POIDS_DEFAUT;
+}
+
+export async function changerChangementPoids(patch: Partial<ReglageChangementPoids>): Promise<ReglageChangementPoids> {
+  const b = cacheChgt ?? (await chargerChangementPoids());
+  const n = lireChangementPoids(JSON.stringify({ ...b, ...patch }));
+  cacheChgt = n;
+  DeviceEventEmitter.emit(CHANGEMENT_POIDS_EVENT, n);
+  try {
+    await AsyncStorage.setItem(CLE_CHANGEMENT_POIDS, JSON.stringify(n));
+  } catch (e) {
+    logger.warn('[changement poids] écriture', e);
+  }
+  return n;
+}
+
+/** Pour les tests : oublie ce qui est en mémoire */
+export function _oublierChangementPoids(): void {
+  cacheChgt = undefined;
+  lectureChgt = null;
+}
+
+/** Le réglage, à jour dès qu'il change ailleurs (repos ou Réglages) */
+export function useChangementPoids(): [ReglageChangementPoids, (p: Partial<ReglageChangementPoids>) => void] {
+  const [r, setR] = useState<ReglageChangementPoids>(cacheChgt ?? CHANGEMENT_POIDS_DEFAUT);
+  useEffect(() => {
+    let vivant = true;
+    chargerChangementPoids().then((v) => vivant && setR(v), () => {});
+    const sub = DeviceEventEmitter.addListener(CHANGEMENT_POIDS_EVENT, (v: ReglageChangementPoids) => setR(v));
+    return () => {
+      vivant = false;
+      sub.remove();
+    };
+  }, []);
+  const changer = (p: Partial<ReglageChangementPoids>) => {
+    setR((x) => ({ ...x, ...p }));
+    void changerChangementPoids(p);
+  };
+  return [r, changer];
+}
+
+void chargerChangementPoids();

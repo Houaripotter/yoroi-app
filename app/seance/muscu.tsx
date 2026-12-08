@@ -141,7 +141,9 @@ import type { EntrainementMontre } from '@/lib/v2/seance/montreCardio';
 import { lireEntrainementsMontre, santeLisible, surIphone } from '@/lib/v2/seance/lectureMontre';
 // 7 décembre 2026 (Hevy) : son de fin de repos, son de série cochée et record en direct, selon tes réglages
 import { jouerApresSerie, jouerFinRepos, jouerRecordDirect } from '@/lib/v2/sons/jouerSeance';
-import { useSonsSeance } from '@/lib/v2/sons/reglagesSeance';
+import { useChangementPoids, useSonsSeance } from '@/lib/v2/sons/reglagesSeance';
+// 8 décembre 2026 : le temps pour changer les poids au changement d'exercice
+import { ajouterChangementPoids, changementApresSerie, changementEnCours, proposerChangementPoids } from '@/lib/v2/seance/changementPoids';
 import { useMaBarre } from '@/lib/v2/seance/maBarre';
 import { LigneReglage, MaBarreDisques, ReglagesSons, RetourReglages, resumeBarre, resumeSons } from '@/components/yoroi/v2/seance/reglages/ReglagesSeanceSons';
 import { encouragement, etatSerie, nouvelleSerie, remettreSerie, reporterSerie, sansSerie, seriesAFaire } from '@/lib/v2/seances/seriesSaisie';
@@ -884,6 +886,8 @@ export default function SeanceMuscu() {
     if (!reglagesSeanceOuverts) setPageReglages('liste');
   }, [reglagesSeanceOuverts]);
   const [sonsSeanceR] = useSonsSeance();
+  // 8 décembre 2026 : le temps pour changer les poids entre deux exercices (Réglages, Séances, ou la case du repos)
+  const [reglageChgtPoids, setReglageChgtPoids] = useChangementPoids();
   const maBarreR = useMaBarre(unite === 'lb' ? 'lb' : 'kg');
   const [reglageOuvert, setReglageOuvert] = useState<string[]>([]);
   useEffect(() => {
@@ -1460,13 +1464,19 @@ export default function SeanceMuscu() {
       // seance de programme : le repos prevu pour cet exercice ; drop set suivi d'un autre drop set : pas de repos
       // 30 octobre 2026 : minuteur de repos coupe, pas de repos du tout (lib/v2/seances/minuteurRepos.ts)
       // 17 novembre 2026 : le repos de cet exercice (reposDe, la meme regle que l'ile et la montre)
-      const repos = reposApresSerie({ sansRepos: d.sansRepos, pasDeRepos: d.form || ex.sets[index + 1]?.type === 'dropset' || !suite.repos, secondes: reposDe(d, exercises.find((e) => e.id === ex.id) ?? ex), maintenant: Date.now() });
+      const reposSerie = reposApresSerie({ sansRepos: d.sansRepos, pasDeRepos: d.form || ex.sets[index + 1]?.type === 'dropset' || !suite.repos, secondes: reposDe(d, exercises.find((e) => e.id === ex.id) ?? ex), maintenant: Date.now() });
+      // 8 décembre 2026 (Houari : « quand je change d'exercice, 30 secondes pour décharger et charger les poids ») :
+      // dernière série de l'exercice, le repos propose le temps de changer les poids, ou l'ajoute tout seul
+      // (« Toujours ajouter »). Rien après une série qui n'est pas la dernière (lib/v2/seance/changementPoids.ts).
+      const chgt = changementApresSerie({ propose: !d.form && proposerChangementPoids(exercises, ex.id, suite.suivantId), setId: set.id, reglage: reglageChgtPoids, ...reposSerie });
+      const repos = { restEndsAt: chgt.restEndsAt, restTotal: chgt.restTotal };
       return {
         ...d,
         exercises,
         derniereSerie: Date.now(),
         ...(suite.suivantId ? { currentId: suite.suivantId } : {}),
         ...repos,
+        changementPoids: chgt.changementPoids,
         // 8 décembre 2026 : seule cette série, retirée tout de suite, arrête ce repos (lib/v2/seance/correctionRepos.ts)
         derniereValidee: { id: set.id, repos: repos.restEndsAt !== null },
       };
@@ -3077,6 +3087,18 @@ export default function SeanceMuscu() {
           silencieux={reposSurMontre}
           grand={!draft.form}
           onAdd={(sec) => update((d) => ({ ...d, restEndsAt: (d.restEndsAt ?? Date.now()) + sec * 1000, restTotal: d.restTotal + sec }))}
+          // 8 décembre 2026 : « +30 s pour changer les poids », une seule fois par changement d'exercice ; la fin du
+          // repos bouge comme avec +15 s, la Dynamic Island et la montre la suivent (etatLive lit restEndsAt)
+          changement={(() => {
+            const cp = draft.form ? null : changementEnCours(draft);
+            return cp ? { secondes: cp.secondes, ajoute: cp.ajoute, auto: cp.auto, toujours: reglageChgtPoids.toujours } : null;
+          })()}
+          onChangement={() => update((d) => ajouterChangementPoids(d))}
+          onToujoursChangement={(v) => {
+            setReglageChgtPoids({ toujours: v });
+            // cocher « Toujours ajouter » ajoute aussi le temps à ce repos
+            if (v) update((d) => ajouterChangementPoids(d));
+          }}
           onSkip={() => update((d) => ({ ...d, restEndsAt: null }))}
           onFinish={(enRetard) => {
             // seul le repos qui vient de finir part : un repos relance entre temps reste (lib/v2/seances/finRepos.ts)
