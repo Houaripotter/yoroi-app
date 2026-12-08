@@ -48,7 +48,7 @@ import { proposerNotificationsApresReussite, propositionEnCours } from '@/lib/v2
 import { BoutonCarte } from '@/components/yoroi/v2/bilan/BilanVue';
 import { demanderAvisApresSeance } from '@/lib/reviewPromptService';
 import { _fenetreCurrent } from '@/components/yoroi/v2/fenetre/api';
-import { chargerBilanSeance, lienCarteBilan } from '@/lib/v2/bilan/charger';
+import { chargerBilanSeance } from '@/lib/v2/bilan/charger';
 import { lireBilanAuto } from '@/lib/v2/bilan/reglage';
 import { dateCourte, ordinal } from '@/lib/v2/bilan/texte';
 import type { BilanSeance } from '@/lib/v2/bilan/texte';
@@ -415,7 +415,8 @@ export default function SeanceFin() {
       </ScrollView>
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 22, paddingTop: 12, paddingBottom: insets.bottom + 16, backgroundColor: c.background, flexDirection: 'row', gap: 10 }}>
-        <BoutonCarte onPress={() => router.push(((result?.tonnage ?? 0) > 0 ? `/partage-seance?id=${id}` : bilan?.carte ? lienCarteBilan(`seance:${id}`) : `/carte?moment=seance&id=${id}`) as any)} />
+        {/* 8 décembre 2026, soir : toujours l'écran Partager de la séance, qui montre toutes ses cartes (séance, records, autour) */}
+        <BoutonCarte onPress={() => router.push(`/partage-seance?id=${id}` as any)} />
         <BoutonPrincipal onPress={close} label={traduire("Terminer")} hauteur={58} rayon={22} tailleTexte={17} style={{ flex: 1 }} />
       </View>
 

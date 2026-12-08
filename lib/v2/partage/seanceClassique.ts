@@ -6,7 +6,6 @@
  */
 import { getTrainingById, getTrainings } from '@/lib/database';
 import type { Training } from '@/lib/database';
-import { getSportName } from '@/lib/sports';
 import { logger } from '@/lib/security/logger';
 import { durationOf, exercisesOf, tonnage, workSetsOf } from '@/lib/v2/trainingWeek';
 import { dedupeTrainings } from '@/lib/v2/seances/dedupe';
@@ -16,6 +15,8 @@ import { jourDe } from '@/lib/v2/dateLocale';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { LANG, LANGUES_INFO, traduire } from '@/lib/i18n/tr';
 import type { ZoneId } from '@/lib/v2/programmes/zones';
+import { meilleureSerie, nomVraiSport } from './toutesCartes';
+import type { MeilleureSerie } from './toutesCartes';
 
 export type GroupeRadar = 'Pectoraux' | 'Dos' | 'Épaules' | 'Bras' | 'Jambes' | 'Abdos';
 export const GROUPES_RADAR: GroupeRadar[] = ['Dos', 'Jambes', 'Pectoraux', 'Bras', 'Abdos', 'Épaules'];
@@ -24,7 +25,8 @@ export type SeanceClassique = {
   titre: string;
   dureeMin: number;
   volumeKg: number;
-  exercices: { nom: string; series: number }[];
+  /** 8 décembre 2026 (comme Hevy) : la meilleure série de chaque exercice, et s'il y a un record dessus */
+  exercices: { nom: string; series: number; meilleure?: MeilleureSerie | null; record?: boolean }[];
   records: { valeur: string; unite: string; exercice: string }[];
   zones: ZoneId[];
   radar: Record<GroupeRadar, number>;
@@ -63,12 +65,17 @@ export async function chargerSeanceClassique(id: number): Promise<SeanceClassiqu
   if (!tous.some((x) => x.id === id)) tous = [...tous, t];
   const tries = trier(tous);
   const avant = tries.slice(0, Math.max(0, tries.findIndex((x) => x.id === id)));
-  const exercices = exercisesOf(t)
-    .map((e) => ({ nom: sansTiret(traduire(e.name ?? '')), series: workSetsOf(e).length }))
-    .filter((e) => e.nom && e.series > 0);
   const records = recordsDe(t, avant)
     .filter((r) => r.type === 'record_charge')
     .map((r) => ({ valeur: r.hero.value, unite: r.hero.unit ?? 'kg', exercice: r.accroche }));
+  const avecRecord = new Set(records.map((r) => r.exercice.trim().toLowerCase()));
+  const exercices = exercisesOf(t)
+    .map((e) => {
+      const series = workSetsOf(e);
+      const nom = sansTiret(traduire(e.name ?? ''));
+      return { nom, series: series.length, meilleure: meilleureSerie(series), record: avecRecord.has(nom.trim().toLowerCase()) || avecRecord.has(sansTiret(e.name ?? '').trim().toLowerCase()) };
+    })
+    .filter((e) => e.nom && e.series > 0);
   const m = musclesDeSeance(t);
   const radar = Object.fromEntries(GROUPES_RADAR.map((g) => [g, 0])) as Record<GroupeRadar, number>;
   for (const g of m?.groupes ?? []) if (g.nom in radar) radar[g.nom as GroupeRadar] += g.series;
@@ -80,7 +87,8 @@ export async function chargerSeanceClassique(id: number): Promise<SeanceClassiqu
     return { lettre: lettres[new Date(`${d}T12:00:00`).getDay()] ?? '', fait: faits.has(d) };
   });
   return {
-    titre: getSportName(t.sport) || traduire('Musculation'),
+    // 8 décembre 2026 : le vrai nom du sport, jamais « Autre »
+    titre: nomVraiSport(t.sport),
     dureeMin: durationOf(t),
     volumeKg: tonnage(t),
     exercices,

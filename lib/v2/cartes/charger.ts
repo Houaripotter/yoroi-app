@@ -24,6 +24,7 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { lirePratiques } from '@/lib/v2/profil/pratiques';
 import { chargerZone2 } from '@/lib/v2/seances/zone2';
+import { nomVraiSport } from '@/lib/v2/partage/toutesCartes';
 import { ceintureJjbDe, enZone2De, gpsSiAppareil, kcalPourCarte, kilosDe, musclesDeSeance, serieDe } from './donneesEnPlus';
 import { debutDesDonnees, lireDateInstallation } from '@/lib/v2/installation';
 
@@ -104,12 +105,9 @@ function clubDe(t: Training): CarteData['club'] {
   return nom ? { nom, logo: x.club_logo || null } : null;
 }
 
+/** 8 décembre 2026 : le vrai nom du sport, jamais « Autre » (lib/v2/partage/toutesCartes.ts) */
 function nomSport(sport: string): string {
-  return String(sport)
-    .split(',')
-    .map((s) => getSportName(s.trim()))
-    .filter(Boolean)
-    .join(traduire(' et '));
+  return nomVraiSport(sport);
 }
 
 /** Donnees d'une seance enregistree */

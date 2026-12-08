@@ -309,7 +309,9 @@ describe('toutes les entrees ouvrent le nouveau studio', () => {
   });
   test('Mes cartes, la feuille de partage, la fin de seance, la carte du jour, les records : /carte', () => {
     for (const x of TOUTES) if (x.d.moment !== 'avant_apres' || x.d.avantApres) expect(lienEditeur(x.d)).toMatch(/^\/carte\?/);
-    expect(lire('app/seance/fin.tsx')).toContain('/carte?moment=seance&id=');
+    // 8 décembre 2026, soir : la fin de séance ouvre l'écran Partager de la séance ; /carte?moment=seance y renvoie
+    expect(lire('app/seance/fin.tsx')).toContain('/partage-seance?id=');
+    expect(lire('app/carte.tsx')).toMatch(/p\.moment === 'seance'[^\n]*Redirect href=\{`\/partage-seance\?id=/);
     expect(lire('components/yoroi/v2/seances/CarteDuJour.tsx')).toContain('/carte?moment=seance&id=');
     expect(lire('app/workout-detail.tsx')).toContain('/carte?moment=seance&id=');
     expect(lire('app/pesee.tsx')).toContain('/carte?moment=pesee');

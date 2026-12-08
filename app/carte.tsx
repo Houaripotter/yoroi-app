@@ -47,7 +47,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -135,7 +135,18 @@ function BandeauPhoto({ c, haut, onAjouter, onFermer }: { c: Couleurs; haut: num
   );
 }
 
-export default function CarteEditeur() {
+/**
+ * 8 décembre 2026, soir (Houari : « un seul endroit de partage ») : une carte de séance s'ouvre dans l'écran Partager
+ * de la séance (app/partage-seance.tsx), qui montre toutes ses cartes : le Partager de l'onglet Séances, le détail
+ * d'une séance, les notifications et Mes cartes y arrivent. &atelier=1 (« Personnaliser cette carte ») garde ce studio.
+ */
+export default function CarteOuPartage() {
+  const p = useLocalSearchParams<{ moment?: string; id?: string; demo?: string; atelier?: string }>();
+  if (p.moment === 'seance' && p.id && p.demo !== '1' && p.atelier !== '1') return <Redirect href={`/partage-seance?id=${encodeURIComponent(String(p.id))}` as never} />;
+  return <CarteEditeur />;
+}
+
+function CarteEditeur() {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const router = useRouter();

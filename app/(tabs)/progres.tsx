@@ -734,7 +734,7 @@ export default function Progres() {
                   <FeatureList
                     title={traduire('À partager')}
                     items={[
-                      { label: traduire('Ma dernière séance'), sub: traduire('9 cartes, sur le fond ou la photo de ton choix'), href: '/partage-seance' },
+                      { label: traduire('Ma dernière séance'), sub: traduire('Toutes ses cartes : séance, records, ta semaine'), href: '/partage-seance' },
                       { label: traduire('Mon mois'), sub: traduire('calendrier, chiffres, records, à poser sur ta photo'), href: '/partage-seance?onglet=mois' },
                       { label: traduire('Toutes mes cartes'), sub: traduire('records, objectifs, semaine, année'), href: '/mes-cartes' },
                     ]}

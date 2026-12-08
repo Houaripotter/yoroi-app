@@ -14,6 +14,7 @@ import { traduire } from '@/lib/i18n/tr';
 import { equivalentPoids, phraseEquivalent } from '@/lib/v2/seance/equivalentPoids';
 import type { ObjetPoids } from '@/lib/v2/seance/equivalentPoids';
 import { dureeTexte, GROUPES_RADAR, milliers } from '@/lib/v2/partage/seanceClassique';
+import { texteSerie } from '@/lib/v2/partage/toutesCartes';
 import type { SeanceClassique } from '@/lib/v2/partage/seanceClassique';
 import type { ZoneId } from '@/lib/v2/programmes/zones';
 
@@ -72,6 +73,16 @@ const CALQUES: Record<'face' | 'dos', Partial<Record<ZoneId, ImageSourcePropType
 };
 
 const EMOJI: Record<ObjetPoids, string> = { gorille: '🦍', moto: '🏍️', cheval: '🐎', voiture: '🚗', rhinoceros: '🦏', elephant: '🐘', bus: '🚌', avion: '✈️' };
+/**
+ * 8 décembre 2026 : les illustrations de l'app quand elles existent (moto, cheval, voiture, avion) ; le gorille,
+ * le rhinocéros, l'éléphant et le bus gardent leur dessin simple en attendant une vraie illustration.
+ */
+const ILLUSTRATION: Partial<Record<ObjetPoids, ImageSourcePropType>> = {
+  moto: require('@/assets/stickers/moto.webp'),
+  cheval: require('@/assets/avatars/app/stickers/vehicule_cheval.png'),
+  voiture: require('@/assets/stickers/voiture.webp'),
+  avion: require('@/assets/stickers/avion.webp'),
+};
 
 export const CARTES_CLASSIQUES = ['muscles', 'liste', 'chiffres', 'radar', 'complete', 'semaine', 'equivalent', 'record', 'grille'] as const;
 export type CarteClassique = (typeof CARTES_CLASSIQUES)[number];
@@ -171,13 +182,18 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
     const reste = s.exercices.length - vus.length;
     return (
       <View style={{ gap: 5 * k }}>
+        {/* 8 décembre 2026 (comme Hevy) : la meilleure série de chaque exercice à droite, un point or sur un record */}
         {vus.map((e, i) => (
-          <Text key={i} numberOfLines={1} style={T(t, 'medium')}>
-            <Text style={T(t, 'extraBold', BLEU)}>{e.series}x  </Text>
-            {e.nom}
-          </Text>
+          <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 * k }}>
+            <Text numberOfLines={1} style={T(t, 'medium', ENCRE, { flex: 1 })}>
+              <Text style={T(t, 'extraBold', BLEU)}>{e.series}x  </Text>
+              {e.nom}
+            </Text>
+            {e.meilleure ? <Text style={T(t, 'extraBold')}>{texteSerie(e.meilleure, cacher)}</Text> : null}
+            {e.record ? <View accessibilityLabel={traduire('Record')} style={{ width: 9 * k, height: 9 * k, borderRadius: 5 * k, backgroundColor: OR }} /> : null}
+          </View>
         ))}
-        {reste > 0 ? <Text style={T(t, 'medium')}>{traduire('…et {0} autres exercices', String(reste))}</Text> : null}
+        {reste > 0 ? <Text style={T(t, 'medium', GRIS)}>{traduire('…et {0} autres exercices', String(reste))}</Text> : null}
       </View>
     );
   };
@@ -283,7 +299,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
         <Text style={T(17, 'bold')}>{traduire('Tu as soulevé un total de')}</Text>
         <Text style={T(46, 'black')}>{milliers(s.volumeKg)} kg</Text>
         {e ? <Text style={T(14, 'medium', ENCRE, { textAlign: 'center' })}>{phraseEquivalent(e)}</Text> : null}
-        {e ? <Text style={{ fontSize: 110 * k, marginTop: 6 * k }}>{EMOJI[e.objet]}</Text> : null}
+        {e && ILLUSTRATION[e.objet] ? <Image source={ILLUSTRATION[e.objet]!} style={{ width: 130 * k, height: 130 * k, marginTop: 4 * k }} resizeMode="contain" /> : e ? <Text style={{ fontSize: 110 * k, marginTop: 6 * k }}>{EMOJI[e.objet]}</Text> : null}
       </View>
     );
   } else if (carte === 'record') {

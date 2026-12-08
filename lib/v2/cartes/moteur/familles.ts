@@ -636,8 +636,9 @@ function contenuAjoute(d: CarteData, famille: FamilleMoteur, u: UnitePoids, masq
     case 'sport': {
       const s = d.seance;
       if (!s) return null;
-      const nom = d.sport || d.titre || traduire('Séance');
-      const ic = iconeDuSport(nom);
+      // 8 décembre 2026 (Houari : « une médaille marquée AUTRE ») : le nom lisible du sport (titre), plus l'identifiant brut
+      const nom = d.titre || d.sport || traduire('Séance');
+      const ic = iconeDuSport(d.sport || nom);
       const icS: IconeId = ic === 'musculation' ? 'cardio' : ic;
       const km = s.distanceKm > 0;
       const x = duree(s.dureeMin);
@@ -645,8 +646,8 @@ function contenuAjoute(d: CarteData, famille: FamilleMoteur, u: UnitePoids, masq
       if (!hero) return null;
       const stats = [
         km && s.dureeMin > 0 ? { ic: 'distance' as IconeId, v: nombre(s.distanceKm, s.distanceKm >= 100 ? 0 : 1), u: 'km', l: traduire('Distance') } : null,
-        s.rounds > 0 ? { ic: 'rounds' as IconeId, v: String(s.rounds), l: traduire('Rounds') } : null,
         s.fcMoy > 0 ? { ic: 'cardio' as IconeId, v: String(Math.round(s.fcMoy)), u: 'bpm', l: traduire('Cardio moyen') } : null,
+        s.rounds > 0 ? { ic: 'rounds' as IconeId, v: String(s.rounds), l: traduire('Rounds') } : null,
         s.intensite ? { ic: 'intensite' as IconeId, v: String(s.intensite), u: '/10', l: traduire('Intensité') } : null,
       ].filter(Boolean).slice(0, 3) as Stat[];
       return {

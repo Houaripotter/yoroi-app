@@ -62,6 +62,23 @@ export function FeuillePartage({ visible, onClose, cartes, nouvelles, demo = fal
               <Ink size={22} weight="black" tight accessibilityRole="header">{traduire("Partager une carte")}</Ink>
               <Ink size={14} color={c.textSecondary}>{traduire("Tes cartes du moment, prêtes à poster.")}</Ink>
             </View>
+            {/* 8 décembre 2026, soir : ta dernière séance et toutes ses cartes, en tête */}
+            {!demo ? (
+              <Pressable
+                testID="feuille-partage-seance"
+                onPress={() => aller('/partage-seance')}
+                accessibilityRole="button"
+                accessibilityLabel={traduire('Ta dernière séance, toutes ses cartes')}
+                style={({ pressed }) => ({ marginHorizontal: 20, minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, borderRadius: 18, backgroundColor: pressed ? c.fillSoft : c.surface, borderWidth: 1.5, borderColor: c.accent })}
+              >
+                <Icon name="share" size={19} color={c.accent} />
+                <View style={{ flex: 1 }}>
+                  <Ink size={15} weight="extraBold">{traduire('Ta dernière séance')}</Ink>
+                  <Ink size={12} color={c.textSecondary} numberOfLines={1}>{traduire('Toutes ses cartes : séance, records, ta semaine')}</Ink>
+                </View>
+                <Icon name="chevron" size={16} color={c.textMuted} />
+              </Pressable>
+            ) : null}
             {cartes === null ? (
               <View style={{ height: VIGNETTE * 1.78 + 30, alignItems: 'center', justifyContent: 'center' }}>
                 <ChargementPetit />
@@ -71,7 +88,9 @@ export function FeuillePartage({ visible, onClose, cartes, nouvelles, demo = fal
                 <Ink size={14} color={c.textSecondary}>{traduire("Enregistre une séance ou une pesée : ta première carte arrive ici.")}</Ink>
               </View>
             ) : (
-              <Vignettes cartes={cartes} nouvelles={nouvelles} onPress={setSel} />
+              /* 8 décembre 2026, soir (Houari : « un seul endroit, rien de caché ») : un toucher ouvre la carte avec Publier et
+                 Story (une carte de séance : l'écran Partager de la séance, toutes ses cartes) ; l'aperçu reste pour la démo */
+              <Vignettes cartes={cartes} nouvelles={nouvelles} onPress={demo ? setSel : (d) => aller(lien(d, false))} />
             )}
             <Pressable
               onPress={() => aller(demo ? '/mes-cartes?demo=1' : '/mes-cartes')}
