@@ -38,6 +38,7 @@
 "Chrono" = "Stopur";
 "Chrono combat" = "Kampstopur";
 "Chrono terminé" = "Stopur færdigt";
+"Claquettes à 10 s" = "Klapper ved 10 s";
 "Combat" = "Kamp";
 "Combat dans" = "Kamp om";
 "Combat passé" = "Kamp overstået";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Vej dig";
 "Poids" = "Vægt";
+"Poids du corps" = "Kropsvægt";
 "Prochain combat" = "Næste kamp";
 "Préparation" = "Forberedelse";
 "Rang %@ sur %@" = "Rang %@ af %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Seneste";
 "Réglages" = "Indstillinger";
+"Régler la charge avec la couronne" = "Indstil vægten med kronen";
+"Régler les répétitions avec la couronne" = "Indstil gentagelserne med kronen";
 "Répéter" = "Gentag";
 "Scènes illustrées" = "Illustrerede scener";
 "Semaine" = "Uge";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Træning færdig";
 "Série %@ sur %@" = "Sæt %@ af %@";
 "Série faite" = "Sæt klaret";
+"Série validée" = "Sæt godkendt";
 "Série {0} sur {1}" = "Sæt {0} af {1}";
 "Ta semaine" = "Din uge";
+"Ta séance" = "Din træning";
 "Temps écoulé" = "Tiden er gået";
 "Terminer" = "Afslut";
 "Terminé" = "Færdig";
@@ -212,5 +218,3 @@
 "Écouter" = "Lyt";
 "Épinglés" = "Fastgjorte";
 "à %@" = "kl. %@";
-"Ta séance" = "Din træning";
-"Claquettes à 10 s" = "Klapper ved 10 s";
