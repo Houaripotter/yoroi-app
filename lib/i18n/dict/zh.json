@@ -25383,5 +25383,16 @@
 "TON PLAN": "你的计划",
 "Avec YOROI": "使用 YOROI",
 "Sans YOROI": "不用 YOROI",
-"Ton chemin, estimé d’après tes réponses.": "你的路线，根据你的回答估算。"
+"Ton chemin, estimé d’après tes réponses.": "你的路线，根据你的回答估算。",
+"Tes parcours": "你的路线",
+"Course, marche, vélo": "跑步、步行、骑行",
+"Cacher le début et la fin de mes parcours": "隐藏我路线的起点和终点",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "在你的路线地图上，轨迹最开始和最后的几米会被去掉，这样没人能看到你住在哪里。",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "绝不显示底图或地名。只发布地图图像，绝不发布你的GPS点。",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "创建你的好友账号，以便在YOROI中发布地图",
+"Mettre en story YOROI": "加入YOROI动态",
+"Ton tracé, sans carte ni lieu": "你的轨迹，没有地图和地点",
+"{0} et {1} autre aujourd’hui": "{0}和另外{1}人，今天",
+"{0} et {1} autres aujourd’hui": "{0}和另外{1}人，今天",
+"Allure moyenne": "平均配速"
 }
