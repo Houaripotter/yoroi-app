@@ -38,6 +38,7 @@
 "Chrono" = "Stopky";
 "Chrono combat" = "Bojové stopky";
 "Chrono terminé" = "Stopky skončily";
+"Claquettes à 10 s" = "Klapky v 10 s";
 "Combat" = "Zápas";
 "Combat dans" = "Zápas za";
 "Combat passé" = "Zápas proběhl";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "Zvážit";
 "Poids" = "Hmotnost";
+"Poids du corps" = "Vlastní váha";
 "Prochain combat" = "Příští zápas";
 "Préparation" = "Příprava";
 "Rang %@ sur %@" = "Hodnost %@ z %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "Nedávné";
 "Réglages" = "Nastavení";
+"Régler la charge avec la couronne" = "Nastavit zátěž korunkou";
+"Régler les répétitions avec la couronne" = "Nastavit opakování korunkou";
 "Répéter" = "Opakovat";
 "Scènes illustrées" = "Ilustrované scény";
 "Semaine" = "Týden";
@@ -149,8 +153,10 @@
 "Séance terminée" = "Trénink dokončen";
 "Série %@ sur %@" = "Série %@ z %@";
 "Série faite" = "Série hotová";
+"Série validée" = "Série potvrzena";
 "Série {0} sur {1}" = "Série {0} z {1}";
 "Ta semaine" = "Tvůj týden";
+"Ta séance" = "Tvůj trénink";
 "Temps écoulé" = "Uplynulý čas";
 "Terminer" = "Dokončit";
 "Terminé" = "Hotovo";
@@ -212,5 +218,3 @@
 "Écouter" = "Poslechnout";
 "Épinglés" = "Připnuté";
 "à %@" = "v %@";
-"Ta séance" = "Tvůj trénink";
-"Claquettes à 10 s" = "Klapky v 10 s";
