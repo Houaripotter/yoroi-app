@@ -25383,5 +25383,16 @@
 "TON PLAN": "तुम्हारा प्लान",
 "Avec YOROI": "YOROI के साथ",
 "Sans YOROI": "YOROI के बिना",
-"Ton chemin, estimé d’après tes réponses.": "तुम्हारा रास्ता, तुम्हारे जवाबों के आधार पर अनुमानित।"
+"Ton chemin, estimé d’après tes réponses.": "तुम्हारा रास्ता, तुम्हारे जवाबों के आधार पर अनुमानित।",
+"Tes parcours": "आपके रूट",
+"Course, marche, vélo": "दौड़, पैदल, साइकिल",
+"Cacher le début et la fin de mes parcours": "मेरे रूट की शुरुआत और अंत छिपाएँ",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "आपके रूट के नक्शे पर ट्रैक के पहले और आखिरी कुछ मीटर हटा दिए जाते हैं, ताकि कोई न देख सके कि आप कहाँ रहते हैं।",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "कभी बैकग्राउंड मैप या जगह का नाम नहीं। केवल नक्शे की तस्वीर प्रकाशित होती है, आपके GPS पॉइंट कभी नहीं।",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "YOROI में अपना नक्शा प्रकाशित करने के लिए अपना दोस्त खाता बनाएँ",
+"Mettre en story YOROI": "YOROI स्टोरी में डालें",
+"Ton tracé, sans carte ni lieu": "आपका ट्रैक, बिना नक्शे और जगह के",
+"{0} et {1} autre aujourd’hui": "{0} और {1} और आज",
+"{0} et {1} autres aujourd’hui": "{0} और {1} और आज",
+"Allure moyenne": "औसत गति"
 }
