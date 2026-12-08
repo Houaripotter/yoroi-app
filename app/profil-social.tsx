@@ -30,6 +30,7 @@ import type { ChiffresProfil } from '@/lib/v2/social/profilSocial';
 import { coteCase } from '@/lib/v2/social/profilSocialCalcul';
 import { BlocGris, SqueletteGrille, SqueletteProfil } from '@/components/yoroi/v2/fil/Squelettes';
 import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
+import { texteRecords } from '@/components/yoroi/v2/fil/EnTeteSeancePub';
 
 const DEGRADE_SEANCE: [string, string] = ['#B4532A', '#F28C1B'];
 
@@ -60,8 +61,12 @@ function CaseProfil({ p, cote, onPress }: { p: Publication; cote: number; onPres
         </>
       ) : p.summary ? (
         <LinearGradient colors={DEGRADE_SEANCE} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1, padding: 8, justifyContent: 'space-between' }}>
-          <StickerSinon nom="force_eclair" taille={34} />
-          <Ink size={11.5} weight="black" color="#FFFFFF" numberOfLines={3}>{titre}</Ink>
+          <StickerSinon nom={p.summary.records ? 'trophee' : 'force_eclair'} taille={34} />
+          <View style={{ gap: 2 }}>
+            {/* 8 décembre 2026 (passe premium) : les records battus se voient aussi dans la grille */}
+            {texteRecords(p.summary.records) ? <Ink size={10} weight="black" color="rgba(255,255,255,0.95)" numberOfLines={1}>{texteRecords(p.summary.records)}</Ink> : null}
+            <Ink size={11.5} weight="black" color="#FFFFFF" numberOfLines={3}>{titre}</Ink>
+          </View>
         </LinearGradient>
       ) : (
         <View style={{ flex: 1, padding: 8, justifyContent: 'center', backgroundColor: c.surface, borderWidth: 1, borderColor: c.divider, borderRadius: 14 }}>

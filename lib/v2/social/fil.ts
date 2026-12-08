@@ -40,6 +40,9 @@ export interface ResumePublication {
   distance_km?: number;
   rounds?: number;
   date?: string;
+  /** 8 décembre 2026 : records de charge battus pendant la séance, et le premier en clair (« Squat, 120 kg ») */
+  records?: number;
+  record?: string;
 }
 
 export interface Publication {

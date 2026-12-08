@@ -16,16 +16,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
-import { Pastille, useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { BoutonTexte, Carte, Champ, Message } from '@/components/yoroi/v2/classements/kit';
 import { SocialPasPret, demanderRegles, usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { getTrainings } from '@/lib/database';
-import { getSportName } from '@/lib/sports';
 import { traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { LONGUEUR_TEXTE, partagerDansInro, preparerPhoto, publier, resumeDeSeance } from '@/lib/v2/social/fil';
+import { avecRecords } from '@/lib/v2/social/enTeteSeance';
+import { EnTeteSeancePub } from '@/components/yoroi/v2/fil/EnTeteSeancePub';
 import { lireProfilInro } from '@/lib/v2/social/photoProfil';
 import type { ResumePublication } from '@/lib/v2/social/fil';
 import { CarteClassiqueVue, cartesDisponibles, ORDRE_FONDS } from '@/components/yoroi/v2/partage/CartesClassiques';
@@ -44,7 +44,6 @@ export default function PublierScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useYoroiTheme();
   const c = theme.colors;
-  const menthe = useTeinte('menthe');
   const social = usePretSocial();
   const params = useLocalSearchParams<{ seance?: string; id?: string; carte?: string; fond?: string; cacher?: string; photo?: string }>();
   const [texte, setTexte] = useState('');
@@ -111,6 +110,10 @@ export default function PublierScreen() {
         if (id > 0) {
           void chargerSeanceClassique(id).then((x) => {
             setSeanceCarte(x);
+            // 8 décembre 2026 (passe premium) : les records battus pendant CETTE séance passent dans le résumé
+            // (badge « Record » sur la publication). Seulement si c'est bien la séance jointe en résumé.
+            const idResume = Number((t?.[0] as { id?: number } | undefined)?.id);
+            if (x?.records.length && id === idResume) setResume((r) => (r ? avecRecords(r, x.records) : r));
             // depuis la fin de séance : la première carte est déjà choisie
             if (x && params.seance === '1') {
               const dispo = cartesDisponibles(x, cacherCarte);
@@ -215,14 +218,8 @@ export default function PublierScreen() {
                   </View>
                   <Switch value={joindre} onValueChange={setJoindre} accessibilityLabel={traduire('Joindre ma dernière séance')} />
                 </View>
-                {joindre ? (
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-                    {resume.sport ? <Pastille texte={getSportName(resume.sport)} fond={menthe.fond} couleur={menthe.texte} /> : null}
-                    {resume.minutes ? <Pastille texte={traduire('{0} min', resume.minutes)} fond={menthe.fond} couleur={menthe.texte} /> : null}
-                    {resume.exercices ? <Pastille texte={traduire('{0} exercices', resume.exercices)} fond={menthe.fond} couleur={menthe.texte} /> : null}
-                    {resume.tonnage_kg ? <Pastille texte={traduire('{0} kg soulevés', resume.tonnage_kg.toLocaleString())} fond={menthe.fond} couleur={menthe.texte} /> : null}
-                  </View>
-                ) : null}
+                {/* 8 décembre 2026 (passe premium) : l'aperçu exact de ce que tes amis verront (sport, chiffres, records) */}
+                {joindre ? <EnTeteSeancePub resume={resume} /> : null}
               </Carte>
             ) : null}
 

@@ -1,12 +1,11 @@
 /**
  * Fil social (étape 3, 5 décembre 2026) : une publication.
- * Avatar, pseudo, date, texte, résumé de séance en pastilles, photo, J'aime, commentaires,
+ * Avatar, pseudo, date, texte, en-tête de la séance (EnTeteSeancePub), photo, J'aime, commentaires,
  * et le menu « ... » : Masquer, Signaler, Bloquer l'auteur, ou Supprimer si c'est la tienne.
  */
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { ActionSheetIOS, Animated, Platform, Pressable, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Heart, MessageCircle, Plus } from 'lucide-react-native';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
@@ -14,48 +13,18 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useCarteA } from '@/components/yoroi/v2/seances/kitA';
 import { Avatar } from '@/components/yoroi/v2/classements/kit';
-import { getSportName } from '@/lib/sports';
-import { DECIMAL, traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { bloquer, codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { basculerJaime, masquerPublication, supprimerPublication } from '@/lib/v2/social/fil';
-import type { Publication, ResumePublication } from '@/lib/v2/social/fil';
+import type { Publication } from '@/lib/v2/social/fil';
 import { ilYA } from './commun';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { BasculeJaime, etatJaime } from '@/lib/v2/social/filOptimiste';
 import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
 import { PhotoFil } from './PhotoFil';
+import { EnTeteSeancePub } from './EnTeteSeancePub';
 
-/**
- * 7 décembre 2026 (Houari : « les deux apps doivent avoir le même bel affichage ») : la séance en grande carte
- * orange, comme dans le fil d'INRO (components/social/CarteFil.tsx) : le titre, puis la ligne des chiffres.
- */
-const DEGRADE_SEANCE: [string, string] = ['#B4532A', '#F28C1B'];
-
-function nomSport(id: string): string {
-  try {
-    return getSportName(id);
-  } catch {
-    return id;
-  }
-}
-
-function titreResume(r: ResumePublication): string {
-  if (r.titre) return r.titre;
-  return r.sport ? traduire('Séance de {0}', nomSport(r.sport)) : traduire('Séance du jour');
-}
-
-function pastillesResume(r: ResumePublication | null): string[] {
-  if (!r) return [];
-  const p: string[] = [];
-  if (r.titre && r.sport) p.push(nomSport(r.sport));
-  if (r.minutes) p.push(traduire('{0} min', r.minutes));
-  if (r.exercices) p.push(traduirePluriel(r.exercices, r.exercices > 1, '{0} exercice', '{0} exercices', r.exercices));
-  if (r.series) p.push(traduirePluriel(r.series, r.series > 1, '{0} série', '{0} séries', r.series));
-  if (r.tonnage_kg) p.push(traduire('{0} kg soulevés', r.tonnage_kg.toLocaleString()));
-  if (r.distance_km) p.push(traduire('{0} km', String(r.distance_km).replace('.', DECIMAL)));
-  if (r.rounds) p.push(traduirePluriel(r.rounds, r.rounds > 1, '{0} round', '{0} rounds', r.rounds));
-  return p;
-}
+// 8 décembre 2026 (passe premium) : l'en-tête de séance est dans EnTeteSeancePub (sport, chiffres, records)
 
 function erreur(e: unknown) {
   appAlert(traduire('Action impossible'), messageErreur(codeErreur(e)));
@@ -157,7 +126,6 @@ export const CartePublication = memo(function CartePublication({
     }
   };
 
-  const pastilles = pastillesResume(p.summary);
   const resume = p.summary && Object.keys(p.summary).length ? p.summary : null;
   const toucher = () => {
     const t = Date.now();
@@ -219,18 +187,7 @@ export const CartePublication = memo(function CartePublication({
       ) : null}
 
       <Pressable onPress={toucher} accessibilityHint={traduire('Touche deux fois pour aimer')} style={{ gap: 10 }}>
-        {resume ? (
-          <LinearGradient colors={DEGRADE_SEANCE} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 20, padding: 18, minHeight: 124, justifyContent: 'center', overflow: 'hidden' }}>
-            <Ink size={10.5} weight="black" color="rgba(255,255,255,0.92)" style={{ letterSpacing: 1, paddingRight: 80 }}>{traduire('SÉANCE YOROI')}</Ink>
-            <Ink size={25} weight="black" tight color="#FFFFFF" numberOfLines={2} style={{ marginTop: 4, paddingRight: 76 }}>{titreResume(resume)}</Ink>
-            {pastilles.length ? (
-              <Ink size={13} weight="extraBold" color="rgba(255,255,255,0.94)" numberOfLines={2} style={{ marginTop: 4, paddingRight: 86 }}>{pastilles.join(', ')}</Ink>
-            ) : null}
-            <View pointerEvents="none" style={{ position: 'absolute', right: 6, bottom: 2 }}>
-              <StickerSinon nom="force_eclair" taille={92} />
-            </View>
-          </LinearGradient>
-        ) : null}
+        {resume ? <EnTeteSeancePub resume={resume} /> : null}
 
         {p.photo_path ? <PhotoFil chemin={p.photo_path} label={traduire('Photo de {0}', p.pseudo)} /> : null}
         <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center', opacity: coeur, transform: [{ scale: reduit === false ? coeur.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1.15] }) : 1 }] }}>
