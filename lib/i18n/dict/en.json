@@ -25383,5 +25383,16 @@
 "TON PLAN": "YOUR PLAN",
 "Avec YOROI": "With YOROI",
 "Sans YOROI": "Without YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Your path, estimated from your answers."
+"Ton chemin, estimé d’après tes réponses.": "Your path, estimated from your answers.",
+"Tes parcours": "Your routes",
+"Course, marche, vélo": "Run, walk, bike",
+"Cacher le début et la fin de mes parcours": "Hide the start and end of my routes",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "On your route map, the first and last meters of the track are removed, so nobody can see where you live.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Never a base map or a place name. Only the map image is published, never your GPS points.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Create your Friends account to publish your map in YOROI",
+"Mettre en story YOROI": "Add to YOROI story",
+"Ton tracé, sans carte ni lieu": "Your track, without map or place",
+"{0} et {1} autre aujourd’hui": "{0} and {1} other today",
+"{0} et {1} autres aujourd’hui": "{0} and {1} others today",
+"Allure moyenne": "Average pace"
 }
