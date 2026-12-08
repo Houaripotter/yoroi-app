@@ -64,8 +64,14 @@ export function CartePublication({
   onSignaler,
   onRetiree,
   onSuivre,
+  onProfil,
+  onQuiAime,
 }: {
   p: Publication;
+  /** 8 décembre 2026 (comme INRO) : toucher la photo ou le pseudo de l'auteur ouvre son aperçu */
+  onProfil?: () => void;
+  /** 8 décembre 2026 (comme INRO) : toucher le nombre de j'aime montre qui a aimé */
+  onQuiAime?: () => void;
   /** 7 décembre 2026 : « + Suivre » sur la publication de quelqu'un qu'on ne suit pas encore, comme INRO */
   onSuivre?: () => void;
   onOuvrir?: () => void;
@@ -164,15 +170,17 @@ export function CartePublication({
   return (
     <View style={[carte, { padding: 14, gap: 12 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <Avatar cle={p.avatar_key} taille={44} />
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Ink size={15.5} weight="black" numberOfLines={1}>
-            {p.pseudo}
-          </Ink>
-          <Ink size={12.5} weight="medium" color={c.textMuted}>
-            {ilYA(p.created_at)}
-          </Ink>
-        </View>
+        <Pressable onPress={onProfil} disabled={!onProfil} accessibilityRole={onProfil ? 'button' : undefined} accessibilityLabel={onProfil ? traduire('Profil de {0}', p.pseudo) : undefined} style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Avatar cle={p.avatar_key} taille={44} />
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Ink size={15.5} weight="black" numberOfLines={1}>
+              {p.pseudo}
+            </Ink>
+            <Ink size={12.5} weight="medium" color={c.textMuted}>
+              {ilYA(p.created_at)}
+            </Ink>
+          </View>
+        </Pressable>
         {onSuivre && !p.is_mine && !p.is_friend && !p.followed_by_me ? (
           <Pressable onPress={() => { impactAsync(ImpactFeedbackStyle.Light).catch(() => {}); onSuivre(); }} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Suivre {0}', p.pseudo)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 36, paddingHorizontal: 8, opacity: pressed ? 0.6 : 1 })}>
             <Plus size={16} color={c.accentText} strokeWidth={2.6} />
@@ -239,8 +247,13 @@ export function CartePublication({
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, opacity: pressed ? 0.6 : 1 })}
         >
           <Heart size={26} color={aime ? '#E5484D' : c.ink} fill={aime ? '#E5484D' : 'transparent'} strokeWidth={2.2} />
-          {nb > 0 ? <Ink size={15} weight="extraBold">{String(nb)}</Ink> : null}
+          {nb > 0 && !onQuiAime ? <Ink size={15} weight="extraBold">{String(nb)}</Ink> : null}
         </Pressable>
+        {nb > 0 && onQuiAime ? (
+          <Pressable onPress={onQuiAime} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Voir qui a aimé')} style={({ pressed }) => ({ minHeight: 40, justifyContent: 'center', marginLeft: -12, opacity: pressed ? 0.6 : 1 })}>
+            <Ink size={15} weight="extraBold">{String(nb)}</Ink>
+          </Pressable>
+        ) : null}
         {onOuvrir ? (
           <Pressable
             onPress={onOuvrir}
