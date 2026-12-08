@@ -4,7 +4,7 @@
 import {
   codeGroupeDepuisTexte, codeLisible, descriptionValide, doitNommerAvantDePartir, erreurGroupe, estCodeGroupe, estIdGroupe,
   estIndisponible, genreValide, joursRestants, lienGroupe, nomNet, nomValide, trierMembres,
-  appDeConversation, texteBadge,
+  aDuNouveau, appDeConversation, preuvePhoto, publicationGroupeValide, PUBLICATIONS_PAR_JOUR, texteBadge, trierPastilles,
 } from '@/lib/v2/social/groupesLogique';
 
 describe('groupes : codes et liens', () => {
@@ -109,12 +109,40 @@ describe('groupes : erreurs du serveur', () => {
   });
 });
 
-describe('groupes : la discussion (étape 4)', () => {
+describe('groupes : discussion et fil (étapes 4 et 5)', () => {
   it('badge des non lus', () => {
     expect(texteBadge(0)).toBe('');
     expect(texteBadge(-2)).toBe('');
     expect(texteBadge(7)).toBe('7');
     expect(texteBadge(150)).toBe('99+');
+  });
+  it('une publication de groupe : texte, photo ou résumé, longueur de chaque app', () => {
+    expect(publicationGroupeValide('yoroi', '   ', false)).toBe(false);
+    expect(publicationGroupeValide('yoroi', '', true)).toBe(true);
+    expect(publicationGroupeValide('yoroi', '', false, true)).toBe(true);
+    expect(publicationGroupeValide('yoroi', 'x'.repeat(501), false)).toBe(false);
+    expect(publicationGroupeValide('inro', 'x'.repeat(1000), false)).toBe(true);
+    expect(publicationGroupeValide('inro', 'x'.repeat(1001), true)).toBe(false);
+  });
+  it('du nouveau : une publication des autres après mon dernier passage', () => {
+    expect(aDuNouveau(null, null)).toBe(false);
+    expect(aDuNouveau('2026-12-08T10:00:00Z', null)).toBe(true);
+    expect(aDuNouveau('2026-12-08T10:00:00Z', '2026-12-08T11:00:00Z')).toBe(false);
+    expect(aDuNouveau('2026-12-08T12:00:00Z', '2026-12-08T11:00:00Z')).toBe(true);
+    expect(aDuNouveau('pas une date', null)).toBe(false);
+  });
+  it('les pastilles : du nouveau d’abord, puis le plus récent, puis le nom', () => {
+    const l = trierPastilles(
+      [
+        { id: 'a', nom: 'Boxe', dernier: '2026-12-08T09:00:00Z' },
+        { id: 'b', nom: 'Aikido', dernier: null },
+        { id: 'c', nom: 'Judo', dernier: '2026-12-08T08:00:00Z' },
+        { id: 'd', nom: 'Course', dernier: '2026-12-08T07:00:00Z' },
+      ],
+      { a: '2026-12-08T10:00:00Z' },
+    );
+    expect(l.map((g) => g.id)).toEqual(['c', 'd', 'a', 'b']);
+    expect(l.map((g) => g.nouveau)).toEqual([true, true, false, false]);
   });
   it('le logo d’une conversation du Chat : l’app du groupe, ou rien', () => {
     const liens = [{ conversation_id: 'c1', app: 'yoroi' }, { conversation_id: 'c2', app: 'inro' }];
@@ -122,7 +150,17 @@ describe('groupes : la discussion (étape 4)', () => {
     expect(appDeConversation(liens, 'c2')).toBe('inro');
     expect(appDeConversation(liens, 'c3')).toBeNull();
   });
+  it('la preuve d’une photo de groupe est son nom de fichier', () => {
+    const g = '11111111-1111-1111-1111-111111111111';
+    const p = '22222222-2222-2222-2222-222222222222';
+    expect(preuvePhoto(`${g}/${p}.jpg`)).toBe(p);
+    expect(preuvePhoto('pas/un/chemin.jpg')).toBeNull();
+    expect(preuvePhoto(null)).toBeNull();
+  });
   it('les nouveaux mots du serveur', () => {
     expect(erreurGroupe({ message: 'groupe_lie' })).toBe('groupe_lie');
+    expect(erreurGroupe({ message: 'trop_de_publications' })).toBe('trop_de_publications');
+    expect(erreurGroupe(new Error('moderation_requise'))).toBe('moderation_requise');
+    expect(PUBLICATIONS_PAR_JOUR).toBe(30);
   });
 });

@@ -3,6 +3,8 @@
  * Un texte court, ta dernière séance en résumé (facultatif) et une photo (facultative).
  * La photo est recompressée sur le téléphone avant l'envoi, ce qui retire sa position GPS.
  * Le résumé de séance ne contient aucune donnée de santé (ni fréquence cardiaque, ni calories, ni poids du corps).
+ * 8 décembre 2026 (groupes, étape 5) : avec ?groupe=<id>, la publication part dans le fil du groupe (publierDansGroupe),
+ * visible par ses membres seulement, jamais dans le fil principal ni dans INRO.
  */
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useEffect, useRef, useState } from 'react';
@@ -24,7 +26,9 @@ import { getTrainings } from '@/lib/database';
 import { traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
-import { LONGUEUR_TEXTE, partagerDansInro, preparerPhoto, publier, resumeDeSeance } from '@/lib/v2/social/fil';
+import { LONGUEUR_TEXTE, partagerDansInro, preparerPhoto, publier, publierDansGroupe, resumeDeSeance } from '@/lib/v2/social/fil';
+import { erreurGroupe, estIdGroupe } from '@/lib/v2/social/groupesLogique';
+import { messageGroupe } from '@/components/yoroi/v2/groupes/textesGroupes';
 import { avecRecords } from '@/lib/v2/social/enTeteSeance';
 import { EnTeteSeancePub } from '@/components/yoroi/v2/fil/EnTeteSeancePub';
 import { lireProfilInro } from '@/lib/v2/social/photoProfil';
@@ -46,7 +50,11 @@ export default function PublierScreen() {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const social = usePretSocial();
-  const params = useLocalSearchParams<{ seance?: string; id?: string; carte?: string; fond?: string; cacher?: string; photo?: string }>();
+  const params = useLocalSearchParams<{ seance?: string; id?: string; carte?: string; fond?: string; cacher?: string; photo?: string; groupe?: string; nomGroupe?: string }>();
+  // 8 décembre 2026 (groupes, étape 5) : publier dans un groupe
+  const groupe = typeof params.groupe === 'string' && estIdGroupe(params.groupe) ? params.groupe : null;
+  const nomGroupe = typeof params.nomGroupe === 'string' ? params.nomGroupe.slice(0, 40) : '';
+  const cleBrouillon = groupe ? `${CLE_BROUILLON}.groupe.${groupe}` : CLE_BROUILLON;
   const [texte, setTexte] = useState('');
   const [photo, setPhoto] = useState<string | null>(null);
   const [resume, setResume] = useState<ResumePublication | null>(null);
@@ -91,14 +99,14 @@ export default function PublierScreen() {
   // tu le retrouves en revenant ; il s'efface une fois publié.
   const brouillonLu = useRef(false);
   useEffect(() => {
-    AsyncStorage.getItem(CLE_BROUILLON)
+    AsyncStorage.getItem(cleBrouillon)
       .then((t) => { if (t && !brouillonLu.current) setTexte(t); })
       .catch(() => undefined)
       .finally(() => { brouillonLu.current = true; });
   }, []);
   useEffect(() => {
     if (!brouillonLu.current) return;
-    const t = setTimeout(() => { (texte.trim() ? AsyncStorage.setItem(CLE_BROUILLON, texte) : AsyncStorage.removeItem(CLE_BROUILLON)).catch(() => undefined); }, 400);
+    const t = setTimeout(() => { (texte.trim() ? AsyncStorage.setItem(cleBrouillon, texte) : AsyncStorage.removeItem(cleBrouillon)).catch(() => undefined); }, 400);
     return () => clearTimeout(t);
   }, [texte]);
 
@@ -153,17 +161,23 @@ export default function PublierScreen() {
         const brut = await captureRef(vueCarte.current, { format: 'jpg', quality: 0.92, result: 'tmpfile' });
         image = await preparerPhoto(brut, Math.round(tailleCarte * PixelRatio.get()));
       }
-      const idYoroi = await publier({ texte, resume: joindre ? resume : null, photoUri: image });
-      // 8 décembre 2026 : la copie INRO est reliée, elle part quand la publication YOROI est effacée
-      if (aInro && aussiInro) await partagerDansInro({ texte, resume: joindre ? resume : null, photoUri: image, postYoroi: idYoroi });
-      await AsyncStorage.removeItem(CLE_BROUILLON).catch(() => undefined);
+      if (groupe) {
+        // dans le groupe seulement : ni le fil principal, ni INRO
+        await publierDansGroupe({ groupe, texte, resume: joindre ? resume : null, photoUri: image });
+      } else {
+        const idYoroi = await publier({ texte, resume: joindre ? resume : null, photoUri: image });
+        // 8 décembre 2026 : la copie INRO est reliée, elle part quand la publication YOROI est effacée
+        if (aInro && aussiInro) await partagerDansInro({ texte, resume: joindre ? resume : null, photoUri: image, postYoroi: idYoroi });
+      }
+      await AsyncStorage.removeItem(cleBrouillon).catch(() => undefined);
       // 7 décembre 2026 (Houari : « quand j'appuie sur Publier, pas la belle animation ») : on laisse le rond vert
       // « C'est publié » se dessiner avant de quitter l'écran
       setTimeout(() => router.back(), 1100);
       return true;
     } catch (e) {
       const code = codeErreur(e);
-      setErreur(code === 'photo_trop_lourde' ? traduire('La photo est trop lourde. Essaie une autre.') : messageErreur(code));
+      const motGroupe = groupe ? erreurGroupe({ message: code }) : 'inconnu';
+      setErreur(code === 'photo_trop_lourde' ? traduire('La photo est trop lourde. Essaie une autre.') : motGroupe !== 'inconnu' ? messageGroupe(motGroupe) : messageErreur(code));
     } finally {
       setOccupe(false);
     }
@@ -175,7 +189,7 @@ export default function PublierScreen() {
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: c.background }}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 40, gap: 16, maxWidth: 640, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
         <EnTete
-          titre={traduire('Publier')}
+          titre={groupe ? traduire('Publier dans le groupe') : traduire('Publier')}
           onRetour={() => {
             if (vide) return router.back();
             appAlert(traduire('Abandonner la publication ?'), undefined, [
@@ -183,7 +197,7 @@ export default function PublierScreen() {
               { text: traduire('Abandonner'), style: 'destructive', onPress: () => router.back() },
             ]);
           }}
-          repli="/fil"
+          repli={groupe ? `/groupe/${groupe}` : '/fil'}
           zoneSure="insets"
           style={{ marginHorizontal: -16 }}
         />
@@ -303,7 +317,7 @@ export default function PublierScreen() {
               </Ink>
             </Carte>
 
-            {aInro ? (
+            {aInro && !groupe ? (
               <Carte style={{ gap: 10 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                   <View style={{ flex: 1 }}>
@@ -319,9 +333,13 @@ export default function PublierScreen() {
             <BoutonPrincipal label={traduire('Publier')} confirmer={traduire('C’est publié')} onPress={envoyer} loading={occupe} disabled={occupe || vide} />
             {/* 8 décembre 2026 (passe premium, confiance) : qui verra la publication, juste sous le bouton, discret et vrai */}
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: -2 }} accessible accessibilityRole="text">
-              {social.moi.private_account === false ? <Globe size={14} color={c.textSecondary} strokeWidth={2.4} /> : <Lock size={14} color={c.textSecondary} strokeWidth={2.4} />}
+              {social.moi.private_account === false && !groupe ? <Globe size={14} color={c.textSecondary} strokeWidth={2.4} /> : <Lock size={14} color={c.textSecondary} strokeWidth={2.4} />}
               <Ink size={13} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', lineHeight: 19, flexShrink: 1 }}>
-                {social.moi.private_account === false
+                {groupe
+                  ? nomGroupe
+                    ? traduire('Visible par les membres du groupe {0} seulement.', nomGroupe)
+                    : traduire('Visible par les membres du groupe seulement.')
+                  : social.moi.private_account === false
                   ? traduire('Compte public : visible par tous les membres YOROI.')
                   : traduire('Visible par tes amis et les abonnés que tu as acceptés seulement.')}
               </Ink>

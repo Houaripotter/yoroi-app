@@ -68,6 +68,7 @@ import { FeuilleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
 import type { CibleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
 import { SqueletteFil } from '@/components/yoroi/v2/fil/Squelettes';
 import { PartieGroupes } from '@/components/yoroi/v2/groupes/PartieGroupes';
+import { PastillesGroupes } from '@/components/yoroi/v2/groupes/PastillesGroupes';
 import { Apparition, StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
 
 function BoutonRond({ icone, label, onPress, pastille = 0 }: { icone: LucideIcon; label: string; onPress: () => void; pastille?: number }) {
@@ -500,6 +501,8 @@ export default function AmisScreen() {
   const partieFil = (
     <>
       {entrees.length ? <RondsAmis ronds={ronds} nbMiennes={mesStories?.stories.length ?? 0} onToi={toucherToi} onAjouterStory={nouvelleStory} onRond={toucherRond} onAjouter={ajouterAmi} /> : null}
+      {/* 8 décembre 2026 (groupes, étape 5) : tes groupes sous les stories, un point quand il y a du nouveau */}
+      <PastillesGroupes />
       {bandeauDemandes}
       {/* 7 décembre 2026 : la barre pour partager, puis d'où vient le fil, comme INRO */}
       <Pressable onPress={() => { tapLeger(); publier(); }} accessibilityRole="button" accessibilityLabel={traduire('Partager un moment')} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingHorizontal: 12, borderRadius: 22, borderWidth: 1, borderColor: c.divider, backgroundColor: pressed ? c.fillSoft : c.surface })}>

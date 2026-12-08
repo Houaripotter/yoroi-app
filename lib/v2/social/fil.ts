@@ -242,6 +242,45 @@ export async function publier(p: { texte?: string; resume?: ResumePublication | 
 }
 
 /**
+ * 8 décembre 2026 (groupes, étape 5) : publier dans un groupe. Mêmes règles que publier (photo dans ton dossier,
+ * filtre « moderer » pour le texte et la photo), mais par groupe_publier : la publication ne se voit que dans la page
+ * du groupe, par ses membres, jamais dans le fil. 30 publications de groupe par jour au plus.
+ */
+export async function publierDansGroupe(p: { groupe: string; texte?: string; resume?: ResumePublication | null; photoUri?: string | null }): Promise<string> {
+  const c = await client();
+  const uid = await idConnecte();
+  if (!uid) throw new ErreurFil('non_connecte');
+  const id = Crypto.randomUUID();
+  let chemin: string | null = null;
+  if (p.photoUri) {
+    chemin = `${uid}/${id}.jpg`;
+    const octets = depuisBase64(await FileSystem.readAsStringAsync(p.photoUri, { encoding: FileSystem.EncodingType.Base64 }));
+    if (octets.byteLength > 2 * 1024 * 1024) throw new ErreurFil('photo_trop_lourde');
+    const envoi = await c.storage.from(ESPACE_PHOTOS).upload(chemin, octets, { contentType: 'image/jpeg', upsert: false });
+    if (envoi.error) {
+      logger.warn('[fil] envoi de la photo du groupe', envoi.error.message);
+      throw new ErreurFil('photo_absente');
+    }
+  }
+  const corpsTexte = (p.texte ?? '').trim().slice(0, LONGUEUR_TEXTE);
+  try {
+    if (corpsTexte || chemin) await verifierContenu({ type: 'publication', id, texte: corpsTexte, photo: chemin });
+    await rpc<string>('groupe_publier', {
+      p_groupe: p.groupe,
+      p_id: id,
+      p_texte: corpsTexte || null,
+      p_photo: chemin,
+      p_resume: p.resume ?? null,
+    });
+  } catch (e) {
+    if (chemin) await c.storage.from(ESPACE_PHOTOS).remove([chemin]).catch(() => {});
+    throw e;
+  }
+  DeviceEventEmitter.emit('YOROI_FIL_GROUPE_CHANGED');
+  return id;
+}
+
+/**
  * 6 décembre 2026, soir (compte commun INRO + YOROI, Houari : « deux fils séparés, mais je choisis ce qui passe »).
  * Partage aussi la publication dans le fil d'INRO (table publications d'INRO, type « sport »), visible par tes
  * amis INRO. La photo est recopiée dans l'espace « fil » d'INRO, dans ton dossier. N'est proposé qu'avec un profil

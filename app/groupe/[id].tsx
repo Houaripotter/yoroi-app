@@ -1,7 +1,8 @@
 /**
- * Groupes, étapes 3 et 4 (8 décembre 2026) : la page d'un groupe.
+ * Groupes, étapes 3, 4 et 5 (8 décembre 2026) : la page d'un groupe.
  * En haut la photo, le nom, le nombre de membres, puis le bouton « Discussion » (étape 4) : la conversation du groupe
- * dans le Chat, avec le nombre de messages non lus. Deux pilules :
+ * dans le Chat, avec le nombre de messages non lus. Trois pilules :
+ *  - Fil (étape 5) : « Publier dans le groupe » et les publications des membres, jamais dans le fil principal.
  *  - Membres : pseudo, avatar, rôle, admins d'abord, « Ajouter en ami ». Jamais le profil privé.
  *  - À propos : description, code, QR code, Quitter, Signaler le groupe.
  * Pour un admin : modifier nom, photo, description ; nouveau code (24 h, 7 jours, 30 jours) ou le désactiver ;
@@ -25,6 +26,7 @@ import { useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { PhotoGroupe } from '@/components/yoroi/v2/groupes/PhotoGroupe';
 import { CarteGroupesBientot } from '@/components/yoroi/v2/groupes/PartieGroupes';
 import { BoutonDiscussion } from '@/components/yoroi/v2/groupes/BoutonDiscussion';
+import { FilGroupe } from '@/components/yoroi/v2/groupes/FilGroupe';
 import { messageGroupe, nomGenre, texteMembres } from '@/components/yoroi/v2/groupes/textesGroupes';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { traduire } from '@/lib/i18n/tr';
@@ -41,7 +43,7 @@ import {
 } from '@/lib/v2/social/groupesLogique';
 import type { DureeCode } from '@/lib/v2/social/groupesLogique';
 
-type Pilule = 'membres' | 'apropos';
+type Pilule = 'fil' | 'membres' | 'apropos';
 type Etat = { etape: 'chargement' } | { etape: 'ok'; g: DetailGroupe; membres: MembreGroupe[] } | { etape: 'erreur'; mot: string };
 
 function raisons() {
@@ -59,23 +61,24 @@ function libelleDuree(j: DureeCode): string {
 }
 
 export default function GroupeScreen() {
-  const params = useLocalSearchParams<{ id?: string }>();
+  const params = useLocalSearchParams<{ id?: string; pilule?: string }>();
   const brut = typeof params.id === 'string' ? params.id : '';
   // yoroi://groupe/CODE : c'est un code, pas un groupe ; l'aperçu s'en charge
   if (!estIdGroupe(brut) && estCodeGroupe(brut.replace(/[\s-]/g, ''))) {
     return <Redirect href={{ pathname: '/groupe/rejoindre', params: { code: brut } } as never} />;
   }
-  return <PageGroupe id={brut} />;
+  // étape 5 : les pastilles « Tes groupes » du Fil ouvrent directement la pilule Fil
+  return <PageGroupe id={brut} pilule={params.pilule === 'fil' ? 'fil' : 'membres'} />;
 }
 
-function PageGroupe({ id }: { id: string }) {
+function PageGroupe({ id, pilule: piluleDepart }: { id: string; pilule: Pilule }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const bleu = useTeinte('bleu');
   const [etat, setEtat] = useState<Etat>({ etape: 'chargement' });
-  const [pilule, setPilule] = useState<Pilule>('membres');
+  const [pilule, setPilule] = useState<Pilule>(piluleDepart);
   const [ouvert, setOuvert] = useState<string | null>(null);
   const [demandes, setDemandes] = useState<Set<string>>(new Set());
   const [occupe, setOccupe] = useState<string | null>(null);
@@ -406,7 +409,7 @@ function PageGroupe({ id }: { id: string }) {
         </View>
         <BoutonDiscussion conversation={g.conversation_id} />
         <View accessibilityRole="tablist" style={{ flexDirection: 'row', borderRadius: 999, borderWidth: 1, borderColor: c.divider, backgroundColor: c.surface, padding: 4 }}>
-          {([['membres', traduire('Membres')], ['apropos', traduire('À propos')]] as const).map(([cle, label]) => {
+          {([['fil', traduire('Fil')], ['membres', traduire('Membres')], ['apropos', traduire('À propos')]] as const).map(([cle, label]) => {
             const on = pilule === cle;
             return (
               <Pressable key={cle} onPress={() => { tapLeger(); setPilule(cle); }} accessibilityRole="tab" accessibilityState={{ selected: on }} style={{ flex: 1, minHeight: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? bleu.fond : 'transparent' }}>
@@ -415,7 +418,7 @@ function PageGroupe({ id }: { id: string }) {
             );
           })}
         </View>
-        {pilule === 'membres' ? partieMembres : partieAPropos}
+        {pilule === 'fil' ? <FilGroupe groupe={g.id} nom={g.nom} /> : pilule === 'membres' ? partieMembres : partieAPropos}
       </ScrollView>
     </View>
   );

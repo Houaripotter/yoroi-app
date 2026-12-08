@@ -147,13 +147,52 @@ export function erreurGroupe(e: unknown): ErreurGroupe {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Étape 4 (8 décembre 2026) : la discussion du groupe (supabase/migrations/20261208170000_groupes_etape4.sql)
+// Étapes 4 et 5 (8 décembre 2026) : la discussion et le fil du groupe
+// (supabase/migrations/20261208170000_groupes_etape4.sql et 20261208171000_groupes_etape5.sql)
 // ---------------------------------------------------------------------------------------------
+
+/** Longueur d'une publication de groupe : celle du fil de chaque app */
+export const PUBLICATION_MAX: Record<AppGroupes, number> = { yoroi: 500, inro: 1000 };
+/** Publications de groupe par jour et par personne, les deux apps ensemble */
+export const PUBLICATIONS_PAR_JOUR = 30;
 
 /** Le texte du badge des non lus : rien à 0, « 99+ » au delà de 99 */
 export function texteBadge(n: number): string {
   if (!Number.isFinite(n) || n <= 0) return '';
   return n > 99 ? '99+' : String(Math.floor(n));
+}
+
+/** Vrai si une publication de groupe peut partir : un texte (pas trop long), une photo ou un résumé */
+export function publicationGroupeValide(app: AppGroupes, texte: string, avecPhoto: boolean, avecResume = false): boolean {
+  const t = (texte ?? '').trim();
+  if (t.length > PUBLICATION_MAX[app]) return false;
+  return t.length > 0 || avecPhoto || avecResume;
+}
+
+/** Du nouveau dans un groupe : une publication des autres après mon dernier passage sur son fil */
+export function aDuNouveau(dernier: string | null | undefined, vu: string | null | undefined): boolean {
+  if (!dernier) return false;
+  const d = Date.parse(dernier);
+  if (!Number.isFinite(d)) return false;
+  if (!vu) return true;
+  const v = Date.parse(vu);
+  return !Number.isFinite(v) || d > v;
+}
+
+/** Les pastilles « Tes groupes » : ceux qui ont du nouveau d'abord, puis la publication la plus récente, puis le nom */
+export function trierPastilles<T extends { id: string; nom: string; dernier: string | null }>(
+  liste: readonly T[],
+  vus: Readonly<Record<string, string | null | undefined>>,
+): (T & { nouveau: boolean })[] {
+  return liste
+    .map((g) => ({ ...g, nouveau: aDuNouveau(g.dernier, vus[g.id]) }))
+    .sort((a, b) => {
+      if (a.nouveau !== b.nouveau) return a.nouveau ? -1 : 1;
+      const da = a.dernier ? Date.parse(a.dernier) : 0;
+      const db = b.dernier ? Date.parse(b.dernier) : 0;
+      if (da !== db) return db - da;
+      return a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' });
+    });
 }
 
 /** L'app d'où vient une conversation du Chat liée à un groupe, ou null pour une conversation ordinaire */
@@ -163,4 +202,10 @@ export function appDeConversation(
 ): AppGroupes | null {
   const l = liens.find((x) => x.conversation_id === conversation);
   return l && (l.app === 'yoroi' || l.app === 'inro') ? l.app : null;
+}
+
+/** Le nom de fichier d'une photo de groupe ({groupe}/{photo}.jpg), qui sert aussi de preuve pour le filtre */
+export function preuvePhoto(chemin: string | null | undefined): string | null {
+  const m = /^[0-9a-f-]{36}\/([0-9a-f-]{36})\.jpg$/.exec(chemin ?? '');
+  return m ? m[1] : null;
 }

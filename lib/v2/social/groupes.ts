@@ -1,6 +1,8 @@
 /**
- * Groupes, étapes 3 et 4 (8 décembre 2026) : les appels au serveur commun (Chat et YOROI).
+ * Groupes, étapes 3, 4 et 5 (8 décembre 2026) : les appels au serveur commun (Chat et YOROI).
  * Étape 4 (20261208170000_groupes_etape4.sql) : la discussion du groupe (conversation du Chat, non lus).
+ * Étape 5 (20261208171000_groupes_etape5.sql) : le fil du groupe (groupe_fil, groupe_supprimer_publication,
+ * mes_groupes_fil) ; publier passe par publierDansGroupe (lib/v2/social/fil.ts), qui garde le filtre du fil.
  * Fonctions de supabase/migrations/20261208160000_groupes_etape3.sql : groupe_creer, groupe_apercu, groupe_rejoindre,
  * mes_groupes, groupe_detail, groupe_membres_liste, groupe_quitter, groupe_retirer, groupe_nommer_admin,
  * groupe_modifier, groupe_nouveau_code, groupe_desactiver_code, groupe_supprimer.
@@ -10,13 +12,14 @@
  *  - tant que la migration n'est pas passée, chaque appel lève « indisponible » : l'écran dit que les groupes arrivent bientôt ;
  *  - la photo est recompressée sur le téléphone (la position GPS part avec) puis rangée dans l'espace privé groupe_photos.
  */
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 import * as FileSystem from 'expo-file-system/legacy';
 import { DeviceEventEmitter } from 'react-native';
 import { logger } from '@/lib/security/logger';
 import { depuisBase64 } from '@/lib/v2/sauvegarde/chiffrementEnLigne';
-import { obtenirClient } from './supabase';
-import { erreurGroupe } from './groupesLogique';
+import { idConnecte, obtenirClient } from './supabase';
+import { erreurGroupe, estIndisponible, preuvePhoto } from './groupesLogique';
 import type { DureeCode, ErreurGroupe, GenreGroupe, RoleGroupe } from './groupesLogique';
 
 const APP = 'yoroi' as const;
@@ -164,7 +167,22 @@ export async function nommerAdmin(id: string, membre: string): Promise<void> {
 }
 
 export async function modifierGroupe(id: string, p: { nom?: string; description?: string; photo_path?: string }): Promise<void> {
-  await appel('groupe_modifier', { p_groupe: id, p_nom: p.nom ?? null, p_description: p.description ?? null, p_photo_path: p.photo_path ?? null });
+  const params = { p_groupe: id, p_nom: p.nom ?? null, p_description: p.description ?? null, p_photo_path: p.photo_path ?? null };
+  // étape 5 : une nouvelle photo porte sa preuve (son nom de fichier), vérifiée par le filtre (voir envoyerPhotoGroupe)
+  const preuve = preuvePhoto(p.photo_path);
+  if (preuve) {
+    try {
+      await appel('groupe_modifier', { ...params, p_preuve: preuve });
+    } catch (e) {
+      // serveur sans l'étape 5 : la fonction d'avant, sans preuve
+      if (motErreur(e) !== 'indisponible') throw e;
+      await appel('groupe_modifier', params);
+    } finally {
+      void retirerCopieFiltre(preuve);
+    }
+  } else {
+    await appel('groupe_modifier', params);
+  }
   changer();
 }
 
@@ -220,13 +238,52 @@ export async function envoyerPhotoGroupe(groupe: string, uri: string): Promise<s
   const r = await M.manipulateAsync(uri, [{ resize: { width: 640 } }], { compress: 0.8, format: M.SaveFormat.JPEG });
   const octets = depuisBase64(await FileSystem.readAsStringAsync(r.uri, { encoding: FileSystem.EncodingType.Base64 }));
   if (octets.byteLength > 5 * 1024 * 1024) throw new Error('photo_trop_lourde');
-  const chemin = `${groupe}/${Crypto.randomUUID().toLowerCase()}.jpg`;
+  const preuve = Crypto.randomUUID().toLowerCase();
+  const chemin = `${groupe}/${preuve}.jpg`;
   const envoi = await c.storage.from(ESPACE).upload(chemin, octets, { contentType: 'image/jpeg', upsert: false });
   if (envoi.error) {
     logger.warn('[groupes] envoi de la photo', envoi.error.message);
     throw new Error('photo_absente');
   }
+  // étape 5 : la photo du groupe passe le filtre du fil (fonction Edge « moderer »). La même photo part dans ton
+  // dossier de post_photos sous le même nom, le filtre la vérifie, puis groupe_modifier compare les deux fichiers.
+  try {
+    await passerLeFiltre(preuve, octets);
+  } catch (e) {
+    await c.storage.from(ESPACE).remove([chemin]).catch(() => undefined);
+    throw e;
+  }
   return chemin;
+}
+
+async function passerLeFiltre(preuve: string, octets: Uint8Array): Promise<void> {
+  const c = await client();
+  const uid = await idConnecte();
+  if (!uid) throw new ErreurGroupes('non_connecte');
+  const copie = `${uid}/${preuve}.jpg`;
+  const envoi = await c.storage.from('post_photos').upload(copie, octets, { contentType: 'image/jpeg', upsert: false });
+  if (envoi.error) {
+    logger.warn('[groupes] copie pour le filtre', envoi.error.message);
+    throw new ErreurGroupes('photo_absente');
+  }
+  const { data, error } = await c.functions.invoke('moderer', { body: { type: 'publication', id: preuve, texte: '', photo: copie } });
+  const r = data as { ok?: boolean; raison?: string } | null;
+  if (error || !r?.ok) {
+    await c.storage.from('post_photos').remove([copie]).catch(() => undefined);
+    if (error) throw new ErreurGroupes('moderation_requise');
+    throw new ErreurGroupes(r?.raison === 'filtre_indisponible' ? 'filtre_indisponible' : 'contenu_refuse');
+  }
+}
+
+/** La copie vérifiée par le filtre ne sert plus (le serveur la met aussi dans la file de purge) */
+async function retirerCopieFiltre(preuve: string): Promise<void> {
+  try {
+    const c = await client();
+    const uid = await idConnecte();
+    if (uid) await c.storage.from('post_photos').remove([`${uid}/${preuve}.jpg`]);
+  } catch {
+    // déjà partie
+  }
 }
 
 export async function retirerPhotoGroupe(chemin: string): Promise<void> {
@@ -249,4 +306,77 @@ export async function nonLusDiscussion(conversation: string | null | undefined):
   } catch {
     return 0;
   }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Étape 5 : le fil du groupe
+// ---------------------------------------------------------------------------------------------
+
+/** Émis quand une publication de groupe est publiée ou supprimée */
+export const FIL_GROUPE_CHANGED_EVENT = 'YOROI_FIL_GROUPE_CHANGED';
+
+export interface PublicationGroupe {
+  id: string;
+  auteur: string;
+  pseudo: string;
+  avatar: string;
+  texte: string;
+  photo: string | null;
+  resume: Record<string, unknown> | null;
+  cree_le: string;
+  moi: boolean;
+  peut_supprimer: boolean;
+}
+
+export interface GroupeFil {
+  id: string;
+  nom: string;
+  photo_path: string | null;
+  /** la dernière publication des autres, pour le point « du nouveau » */
+  dernier: string | null;
+}
+
+export function filGroupeChange(): void {
+  DeviceEventEmitter.emit(FIL_GROUPE_CHANGED_EVENT);
+}
+
+/** Le fil d'un groupe, le plus récent d'abord (membres seulement) */
+export async function filGroupe(id: string, avant?: string | null): Promise<PublicationGroupe[]> {
+  return (await appel<PublicationGroupe[] | null>('groupe_fil', { p_groupe: id, p_avant: avant ?? null, p_limite: 30 })) ?? [];
+}
+
+/** Supprimer une publication du groupe : la sienne, ou n'importe laquelle pour un admin */
+export async function supprimerPublicationGroupe(id: string): Promise<void> {
+  await appel('groupe_supprimer_publication', { p_publication: id });
+  filGroupeChange();
+}
+
+/** Mes groupes pour les pastilles du Fil ; vide si le serveur n'a pas encore l'étape 5 ou sans compte Chat */
+export async function mesGroupesFil(): Promise<GroupeFil[]> {
+  try {
+    return (await appel<GroupeFil[] | null>('mes_groupes_fil', { p_app: APP })) ?? [];
+  } catch (e) {
+    if (!estIndisponible(e) && motErreur(e) !== 'indisponible') logger.warn('[groupes] pastilles', e);
+    return [];
+  }
+}
+
+const CLE_VUS = 'yoroi.groupes.filVu';
+
+/** Quand j'ai regardé le fil de chaque groupe pour la dernière fois (gardé sur le téléphone) */
+export async function lireFilsVus(): Promise<Record<string, string>> {
+  try {
+    const brut = await AsyncStorage.getItem(CLE_VUS);
+    const v = brut ? (JSON.parse(brut) as Record<string, string>) : {};
+    return v && typeof v === 'object' ? v : {};
+  } catch {
+    return {};
+  }
+}
+
+export async function noterFilVu(id: string): Promise<void> {
+  const vus = await lireFilsVus();
+  vus[id] = new Date().toISOString();
+  await AsyncStorage.setItem(CLE_VUS, JSON.stringify(vus)).catch(() => undefined);
+  filGroupeChange();
 }

@@ -1,5 +1,5 @@
 /**
- * Groupes, étapes 3 et 4 (8 décembre 2026) : les textes des groupes (types, erreurs), traduits.
+ * Groupes, étapes 3, 4 et 5 (8 décembre 2026) : les textes des groupes (types, erreurs), traduits.
  */
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import type { ErreurGroupe, GenreGroupe } from '@/lib/v2/social/groupesLogique';
@@ -67,9 +67,27 @@ export function messageGroupe(mot: ErreurGroupe | string): string {
       return traduire('Seul un admin du groupe peut faire ça.');
     case 'donnees_invalides':
       return traduire('Quelque chose ne va pas dans ce que tu as écrit. Vérifie et réessaie.');
-    // étape 4 : la discussion du groupe
+    // étapes 4 et 5 : la discussion et le fil du groupe
     case 'groupe_lie':
       return traduire('Ce groupe s’ouvre depuis sa page de groupe, avec son code de groupe.');
+    case 'moderation_requise':
+      return traduire('Le filtre n’a pas pu vérifier ta publication. Réessaie.');
+    case 'contenu_refuse':
+      return traduire('Le texte ou la photo ne respecte pas les règles. Change le et réessaie.');
+    case 'filtre_indisponible':
+      return traduire('Le filtre des photos ne répond pas. Réessaie dans un moment.');
+    case 'trop_de_publications':
+      return traduire('30 publications de groupe aujourd’hui, c’est le maximum. Réessaie demain.');
+    case 'publication_inconnue':
+      return traduire('Cette publication n’existe plus.');
+    case 'photo_absente':
+      return traduire('La photo n’est pas partie. Réessaie.');
+    case 'photo_trop_lourde':
+      return traduire('La photo est trop lourde. Essaie une autre.');
+    case 'deja_publie':
+      return traduire('C’est déjà publié.');
+    case 'action_impossible':
+      return traduire('Ce n’est pas possible ici.');
     case 'indisponible':
       return traduire('Les groupes arrivent bientôt.');
     case 'reseau':
