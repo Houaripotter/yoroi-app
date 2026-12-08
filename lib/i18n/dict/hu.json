@@ -25383,5 +25383,16 @@
 "TON PLAN": "A TERVED",
 "Avec YOROI": "YOROI-val",
 "Sans YOROI": "YOROI nélkül",
-"Ton chemin, estimé d’après tes réponses.": "Az utad, a válaszaid alapján becsülve."
+"Ton chemin, estimé d’après tes réponses.": "Az utad, a válaszaid alapján becsülve.",
+"Tes parcours": "Az útvonalaid",
+"Course, marche, vélo": "Futás, séta, kerékpár",
+"Cacher le début et la fin de mes parcours": "Útvonalaim elejének és végének elrejtése",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Az útvonalad térképén a nyomvonal első és utolsó méterei el vannak távolítva, hogy senki ne lássa, hol laksz.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Soha nem jelenik meg alaptérkép vagy helynév. Csak a térkép képe kerül közzétételre, soha a GPS-pontjaid.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Hozd létre a Barátok fiókodat, hogy közzétehesd a térképedet a YOROI-ban",
+"Mettre en story YOROI": "Hozzáadás a YOROI sztorihoz",
+"Ton tracé, sans carte ni lieu": "A nyomvonalad, térkép és hely nélkül",
+"{0} et {1} autre aujourd’hui": "{0} és még {1} ma",
+"{0} et {1} autres aujourd’hui": "{0} és még {1} ma",
+"Allure moyenne": "Átlagos tempó"
 }
