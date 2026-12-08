@@ -16,6 +16,11 @@ const mockToast = jest.fn();
 jest.mock('@/lib/v2/actualiser/toast', () => ({ montrerToast: (...a: unknown[]) => mockToast(...a) }));
 const mockReagir = jest.fn();
 jest.mock('@/lib/v2/social/reactions', () => ({ reagir: (...a: unknown[]) => mockReagir(...a) }));
+// 8 décembre 2026 : la feuille « Plus d'options » est remplacée par un témoin qui montre ce qu'elle reçoit
+jest.mock('@/components/yoroi/v2/fil/FeuilleOptions', () => {
+  const { Text } = require('react-native');
+  return { FeuilleOptions: ({ cible }: { cible: { genre: string; aMoi?: boolean; suivi?: boolean } }) => <Text>{`options ${cible.genre} ${cible.aMoi ? 'moi' : 'autre'} ${cible.suivi ? 'suivi' : 'libre'}`}</Text> };
+});
 import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
 
 const p = {
@@ -75,4 +80,17 @@ test('réaction refusée : retour arrière et message', async () => {
   expect(r.getByLabelText('J’aime')).toBeTruthy();
   expect(r.getByText('2')).toBeTruthy();
   expect(mockToast).toHaveBeenCalledWith(expect.stringContaining('Ta réaction n’est pas passée'), 'erreur');
+});
+
+test('« Plus d’options » (44 px) ouvre la feuille douce, avec Ne plus suivre si je suis la personne', () => {
+  const r = render(<CartePublication p={{ ...p, followed_by_me: true }} onRetiree={() => {}} />);
+  expect(r.queryByText(/^options/)).toBeNull();
+  fireEvent.press(r.getByLabelText('Plus d’options'));
+  expect(r.getByText('options publication autre suivi')).toBeTruthy();
+});
+
+test('ma publication : la feuille sait que c’est la mienne', () => {
+  const r = render(<CartePublication p={{ ...p, is_mine: true }} onRetiree={() => {}} />);
+  fireEvent.press(r.getByLabelText('Plus d’options'));
+  expect(r.getByText('options publication moi libre')).toBeTruthy();
 });

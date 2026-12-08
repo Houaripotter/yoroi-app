@@ -8,6 +8,7 @@ jest.mock('@/components/yoroi', () => ({ useYoroiTheme: () => ({ theme: mockThem
 jest.mock('@/components/yoroi/YoroiThemeProvider', () => ({ useYoroiTheme: () => ({ theme: mockTheme }) }));
 jest.mock('@/lib/v2/social/photoProfil', () => ({ estClePhoto: () => false, urlPhotoProfil: async () => null }));
 jest.mock('@/lib/v2/social/profilSocial', () => ({ ouvrirConversation: async () => null }));
+jest.mock('@/components/yoroi/v2/fil/FeuilleOptions', () => ({ FeuilleOptions: () => null }));
 import { CartePalier, CommentCaMarche } from '@/components/yoroi/v2/amis/PalierSemaine';
 import { ApercuProfil } from '@/components/yoroi/v2/amis/ApercuProfil';
 

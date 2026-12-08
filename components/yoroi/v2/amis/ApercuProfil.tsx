@@ -2,16 +2,19 @@
  * 8 décembre 2026 (Houari : reprendre INRO, components/social/ProfilApercu.tsx) : toucher la photo d'un ami pour la
  * voir en grand. Sa photo, son pseudo, ses séances de la semaine (déjà visibles dans le classement), et un bouton
  * pour lui écrire dans Yoroi Chat. Rien de plus n'est montré : ni poids, ni données santé.
+ * 8 décembre 2026 (comme INRO) : « Plus d'options » en haut à gauche, pour signaler, ne plus suivre ou bloquer.
  */
 import React, { useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { MessageCircle, X } from 'lucide-react-native';
+import { Ellipsis, MessageCircle, X } from 'lucide-react-native';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Avatar, tapLeger } from '@/components/yoroi/v2/classements/kit';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { ouvrirConversation } from '@/lib/v2/social/profilSocial';
+import { FeuilleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
+import type { CibleOptions, Retrait } from '@/components/yoroi/v2/fil/FeuilleOptions';
 
 export interface ProfilVu {
   id: string;
@@ -20,13 +23,16 @@ export interface ProfilVu {
   moi?: boolean;
   /** séances de la période, si on les connaît (classement entre amis) */
   seances?: number | null;
+  /** je suis cette personne (abonnement) : « Ne plus suivre » dans les options */
+  suivi?: boolean;
 }
 
-export function ApercuProfil({ profil, onFermer }: { profil: ProfilVu | null; onFermer: () => void }) {
+export function ApercuProfil({ profil, onFermer, onRetire }: { profil: ProfilVu | null; onFermer: () => void; onRetire?: (quoi: Retrait, c: CibleOptions) => void }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const [ouverture, setOuverture] = useState(false);
+  const [options, setOptions] = useState<CibleOptions | null>(null);
   if (!profil) return null;
   const cote = Math.round(Math.min(width - 80, height * 0.42, 360));
 
@@ -47,6 +53,21 @@ export function ApercuProfil({ profil, onFermer }: { profil: ProfilVu | null; on
         <Pressable onPress={onFermer} hitSlop={12} accessibilityRole="button" accessibilityLabel={traduire('Fermer')} style={{ position: 'absolute', right: 18, top: insets.top + 10, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
           <X size={30} color="#FFFFFF" strokeWidth={2.4} />
         </Pressable>
+        {!profil.moi ? (
+          <Pressable
+            onPress={() => {
+              tapLeger();
+              setOptions({ genre: 'profil', id: profil.id, auteurId: profil.id, pseudo: profil.pseudo, suivi: !!profil.suivi });
+            }}
+            hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel={traduire('Plus d’options')}
+            accessibilityHint={traduire('Signaler ou bloquer {0}', profil.pseudo)}
+            style={{ position: 'absolute', left: 18, top: insets.top + 10, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Ellipsis size={30} color="#FFFFFF" strokeWidth={2.4} />
+          </Pressable>
+        ) : null}
         <Pressable onPress={() => undefined} style={{ alignItems: 'center' }}>
           <View style={{ padding: 4, borderRadius: cote, backgroundColor: '#FFFFFF' }}>
             <Avatar cle={profil.avatar} taille={cote} />
@@ -80,6 +101,17 @@ export function ApercuProfil({ profil, onFermer }: { profil: ProfilVu | null; on
           ) : null}
         </Pressable>
       </Pressable>
+      {options ? (
+        <FeuilleOptions
+          cible={options}
+          onFermer={() => setOptions(null)}
+          onRetire={(quoi, c) => {
+            // bloqué : l'aperçu se ferme aussi, ses publications sortent du fil
+            if (quoi === 'bloque') onFermer();
+            onRetire?.(quoi, c);
+          }}
+        />
+      ) : null}
     </Modal>
   );
 }

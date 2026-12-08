@@ -26,8 +26,6 @@ import { INK_TAB_BAR_SPACE } from '@/components/yoroi/v2/InkTabBar';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { Avatar, Carte, TeteCarte, tapLeger } from '@/components/yoroi/v2/classements/kit';
-import { FeuilleSignaler } from '@/components/yoroi/v2/classements/FeuilleSignaler';
-import type { SignalementOuvert } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
 import { ANNEAUX, CarteDefi, CompteARebours } from '@/components/yoroi/v2/amis/Defi';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
@@ -284,12 +282,14 @@ export default function AmisScreen() {
   const [source, setSource] = useState<SourceFil>('decouvrir');
   // 8 décembre 2026 (passe premium, respect du temps) : les publications plus anciennes restent repliées
   const [deplie, setDeplie] = useState(false);
+  // 8 décembre 2026 : le serveur n'a plus rien après cette page. Gardé à part : masquer ou bloquer retire des cartes,
+  // et une page amputée ne doit pas faire croire que tu es à jour
+  const [finFil, setFinFil] = useState(false);
   // 8 décembre 2026 (passe premium) : réactions sportives relues à chaque lecture du fil (null : simple j'aime)
   const [versionFil, setVersionFil] = useState(0);
   const reactions = useReactions(pubs, versionFil);
   // 6 décembre 2026 : sans réseau, on le dit, au lieu d'afficher un fil vide
   const [horsLigne, setHorsLigne] = useState(false);
-  const [signalement, setSignalement] = useState<SignalementOuvert>(null);
   // 8 décembre 2026 (comme INRO) : la photo d'un ami en grand, et qui a aimé une publication
   const [profilVu, setProfilVu] = useState<ProfilVu | null>(null);
   const [quiAime, setQuiAime] = useState<{ id: string; total: number } | null>(null);
@@ -305,7 +305,7 @@ export default function AmisScreen() {
   entreesRef.current = entrees;
   const voirAuteur = useCallback((p: Publication) => {
     const e = entreesRef.current.find((x) => x.id === p.author);
-    setProfilVu({ id: p.author, pseudo: p.pseudo, avatar: p.avatar_key, moi: p.is_mine, seances: e ? e.seances : null });
+    setProfilVu({ id: p.author, pseudo: p.pseudo, avatar: p.avatar_key, moi: p.is_mine, seances: e ? e.seances : null, suivi: !!p.followed_by_me });
   }, []);
   // 7 décembre 2026 : demandes d'amis à valider et notifications (j'aime, commentaires, abonnés)
   const { nonLues: notifsNonLues, demandesRecues: nbDemandes } = useNotifsAmis(pret);
@@ -341,6 +341,7 @@ export default function AmisScreen() {
       const r = await lireFilSource(source, null);
       // 8 décembre 2026 (passe premium) : les cartes inchangées gardent leur objet, rien ne clignote
       setPubs((avant) => fusionnerFil(avant, r.slice(0, 20)));
+      setFinFil(r.length < 20);
       setVersionFil((v) => v + 1);
       setHorsLigne(false);
     } catch (e) {
@@ -413,7 +414,6 @@ export default function AmisScreen() {
   // les gestes des cartes, stables (CartePublication est mémorisée)
   const ouvrirPub = useCallback((p: Publication) => router.push({ pathname: '/publication/[id]', params: { id: p.id } }), [router]);
   const quiAimePub = useCallback((p: Publication) => setQuiAime({ id: p.id, total: p.likes }), []);
-  const signalerPub = useCallback((x: Publication) => setSignalement({ cible: { type: 'post', id: x.id }, auteurId: x.author, pseudo: x.pseudo }), []);
   const retirerPub = useCallback((id: string, auteur?: string) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur))), []);
   // 8 décembre 2026 (passe premium) : « Suivre » disparaît tout de suite ; si le serveur refuse, il revient
   const suivrePub = useCallback((p: Publication) => {
@@ -429,7 +429,7 @@ export default function AmisScreen() {
   }, []);
 
   // « Tu es à jour » : les publications des derniers jours, puis la carte, puis les plus anciennes sur demande
-  const elements = useMemo(() => (pubs ? elementsFil(pubs, { maintenant: new Date(), fin: pubs.length < 20, deplie }) : []), [pubs, deplie]);
+  const elements = useMemo(() => (pubs ? elementsFil(pubs, { maintenant: new Date(), fin: finFil, deplie }) : []), [pubs, finFil, deplie]);
 
   // ---- FIL ----
   const partieFil = (
@@ -460,7 +460,6 @@ export default function AmisScreen() {
               onOuvrir={ouvrirPub}
               onProfil={voirAuteur}
               onQuiAime={quiAimePub}
-              onSignaler={signalerPub}
               onRetiree={retirerPub}
               onSuivre={suivrePub}
               reactions={reactions?.[el.p.id]}
@@ -489,7 +488,7 @@ export default function AmisScreen() {
         // 8 décembre 2026 (passe premium) : la forme des publications pendant le chargement, pas un écran vide
         <SqueletteFil />
       )}
-      {pubs && pubs.length >= 20 && (deplie || !elements.some((e) => e.type === 'a_jour')) ? (
+      {pubs && pubs.length > 0 && !finFil && (deplie || !elements.some((e) => e.type === 'a_jour')) ? (
         <Pressable onPress={() => router.push('/fil')} accessibilityRole="button" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
           <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Voir tout le fil')}</Ink>
         </Pressable>
@@ -605,8 +604,7 @@ export default function AmisScreen() {
         {/* 8 décembre 2026 (passe premium) : chaque partie arrive en fondu court, sans saut */}
         <Apparition cle={onglet}>{contenu}</Apparition>
       </ScrollView>
-      <FeuilleSignaler ouvert={signalement} onClose={() => setSignalement(null)} onBloque={() => void chargerFil()} />
-      <ApercuProfil profil={profilVu} onFermer={() => setProfilVu(null)} />
+      <ApercuProfil profil={profilVu} onFermer={() => setProfilVu(null)} onRetire={(quoi, x) => { if (quoi === 'bloque') setPubs((l) => (l ? l.filter((y) => y.author !== x.auteurId) : l)); }} />
       <FeuilleQuiAime publication={quiAime?.id ?? null} total={quiAime?.total ?? 0} onFermer={() => setQuiAime(null)} onProfil={(a) => { const e = entrees.find((x) => x.id === a.id); setProfilVu({ id: a.id, pseudo: a.pseudo, avatar: a.avatar_key, moi: e?.moi, seances: e ? e.seances : null }); }} />
     </View>
   );

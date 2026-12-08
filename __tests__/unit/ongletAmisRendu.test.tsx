@@ -14,7 +14,7 @@ jest.mock('@/lib/v2/social/amis', () => ({ lireDemandes: async () => [], repondr
 jest.mock('@/lib/v2/social/useNotifsAmis', () => ({ useNotifsAmis: () => ({ nonLues: 0, demandesRecues: 0, relire: () => {} }) }));
 jest.mock('@/lib/v2/nav/barreDefilement', () => ({ useDefilementBarre: () => undefined }));
 jest.mock('@/lib/v2/actualiser/useTirerPourActualiser', () => ({ useTirerPourActualiser: () => ({ refreshControl: undefined }) }));
-jest.mock('@/components/yoroi/v2/classements/FeuilleSignaler', () => ({ FeuilleSignaler: () => null }));
+jest.mock('@/components/yoroi/v2/fil/FeuilleOptions', () => ({ FeuilleOptions: () => null }));
 jest.mock('@/components/yoroi/v2/amis/FeuilleQuiAime', () => ({ FeuilleQuiAime: () => null }));
 jest.mock('@/components/yoroi/v2/fil/CartePublication', () => ({ CartePublication: () => null }));
 jest.mock('@/components/yoroi/v2/social/CarteHorsLigne', () => ({ CarteHorsLigne: () => null }));

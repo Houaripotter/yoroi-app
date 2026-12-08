@@ -12,8 +12,6 @@ import { Ink } from '@/components/yoroi/v2/Ink';
 import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { BoutonTexte, Carte, Message, TeteCarte } from '@/components/yoroi/v2/classements/kit';
-import { FeuilleSignaler } from '@/components/yoroi/v2/classements/FeuilleSignaler';
-import type { SignalementOuvert } from '@/components/yoroi/v2/classements/FeuilleSignaler';
 import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
 import { SocialPasPret, usePretSocial } from '@/components/yoroi/v2/fil/commun';
 import { traduire } from '@/lib/i18n/tr';
@@ -58,7 +56,6 @@ export default function FilScreen() {
   const [erreur, setErreur] = useState<string | null>(null);
   // 6 décembre 2026 : une erreur de lecture n'est pas un fil vide (pas de réseau le plus souvent)
   const [horsLigne, setHorsLigne] = useState(false);
-  const [signalement, setSignalement] = useState<SignalementOuvert>(null);
   const enCours = useRef(false);
   const nbPubs = useRef(0);
   nbPubs.current = pubs?.length ?? 0;
@@ -122,19 +119,18 @@ export default function FilScreen() {
 
   // 8 décembre 2026 (passe premium) : gestes stables, la carte mémorisée ne se redessine que si sa publication change
   const ouvrir = useCallback((p: Publication) => router.push({ pathname: '/publication/[id]', params: { id: p.id } }), [router]);
-  const signaler = useCallback((p: Publication) => setSignalement({ cible: { type: 'post', id: p.id }, auteurId: p.author, pseudo: p.pseudo }), []);
   const retirer = useCallback((id: string, auteur?: string) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur))), []);
   const deplier = useCallback(() => setDeplie(true), []);
   const rendu = useCallback(
     ({ item }: { item: ElementFil<Publication> }) =>
       item.type === 'pub' ? (
-        <CartePublication p={item.p} onOuvrir={ouvrir} onSignaler={signaler} onRetiree={retirer} reactions={reactions?.[item.p.id]} />
+        <CartePublication p={item.p} onOuvrir={ouvrir} onRetiree={retirer} reactions={reactions?.[item.p.id]} />
       ) : item.type === 'a_jour' ? (
         <CarteAJour recentes={item.recentes} />
       ) : (
         <BoutonAnciennes deplie={item.deplie} onPress={deplier} />
       ),
-    [ouvrir, signaler, retirer, deplier, reactions],
+    [ouvrir, retirer, deplier, reactions],
   );
 
   const entete = (
@@ -196,7 +192,6 @@ export default function FilScreen() {
         onEndReachedThreshold={0.5}
         refreshControl={<RefreshControl refreshing={tire} onRefresh={() => void tirer()} tintColor={TEINTE_ACTUALISER} colors={[TEINTE_ACTUALISER]} />}
       />
-      <FeuilleSignaler ouvert={signalement} onClose={() => setSignalement(null)} onBloque={() => void charger()} />
     </View>
   );
 }

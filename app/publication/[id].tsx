@@ -1,8 +1,10 @@
 /**
  * Fil social (étape 3, 5 décembre 2026) : une publication et ses commentaires.
  * Chaque commentaire : Signaler (appui long), ou Supprimer (le tien, ou un commentaire sous ta publication).
+ * 8 décembre 2026 (comme INRO) : sur le commentaire d'un autre, un bouton « Plus d'options » (trois points, 44 px)
+ * et l'appui long ouvrent la même feuille douce que les publications (FeuilleOptions) : Signaler, Ne plus suivre,
+ * Supprimer s'il est sous ta publication, Bloquer avec confirmation.
  */
-import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { useCallback, useEffect, useState } from 'react';
 import { DeviceEventEmitter, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -12,8 +14,8 @@ import { Ink } from '@/components/yoroi/v2/Ink';
 import { EnTete } from '@/components/yoroi/v2/entete/EnTete';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { Avatar, Champ, Message } from '@/components/yoroi/v2/classements/kit';
-import { FeuilleSignaler } from '@/components/yoroi/v2/classements/FeuilleSignaler';
-import type { SignalementOuvert } from '@/components/yoroi/v2/classements/FeuilleSignaler';
+import { FeuilleOptions } from '@/components/yoroi/v2/fil/FeuilleOptions';
+import type { CibleOptions, Retrait } from '@/components/yoroi/v2/fil/FeuilleOptions';
 import { CartePublication } from '@/components/yoroi/v2/fil/CartePublication';
 import { ilYA, SocialPasPret, usePretSocial, demanderRegles } from '@/components/yoroi/v2/fil/commun';
 import { traduire } from '@/lib/i18n/tr';
@@ -36,7 +38,7 @@ export default function PublicationScreen() {
   const [texte, setTexte] = useState('');
   const [occupe, setOccupe] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [signalement, setSignalement] = useState<SignalementOuvert>(null);
+  const [options, setOptions] = useState<CibleOptions | null>(null);
 
   const charger = useCallback(async () => {
     if (!id) return;
@@ -96,11 +98,14 @@ export default function PublicationScreen() {
     return true;
   };
 
-  const supprimer = (cm: Commentaire) =>
-    appAlert(traduire('Supprimer ce commentaire ?'), undefined, [
-      { text: traduire('Annuler'), style: 'cancel' },
-      { text: traduire('Supprimer'), style: 'destructive', onPress: () => void supprimerCommentaire(cm.id).catch((e) => appAlert(traduire('Action impossible'), messageErreur(codeErreur(e)))) },
-    ]);
+  // la feuille « Plus d'options » d'un commentaire (le tien : seulement Supprimer)
+  const optionsDe = (cm: Commentaire) =>
+    setOptions({ genre: 'commentaire', id: cm.id, auteurId: cm.author, pseudo: cm.pseudo, aMoi: cm.is_mine, peutSupprimer: cm.can_delete });
+  // bloqué : tous ses commentaires sortent tout de suite ; supprimé : celui là seulement
+  const retirerCom = (quoi: Retrait, x: CibleOptions) => {
+    if (quoi === 'bloque') setComs((l) => l.filter((cm) => cm.author !== x.auteurId));
+    else if (quoi === 'supprime') setComs((l) => l.filter((cm) => cm.id !== x.id));
+  };
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: c.background }}>
@@ -110,7 +115,6 @@ export default function PublicationScreen() {
         {pub ? (
           <CartePublication
             p={pub}
-            onSignaler={(p) => setSignalement({ cible: { type: 'post', id: p.id }, auteurId: p.author, pseudo: p.pseudo })}
             onRetiree={() => router.back()}
           />
         ) : pub === null ? (
@@ -127,17 +131,13 @@ export default function PublicationScreen() {
               <Pressable
                 key={cm.id}
                 disabled={envoi}
-                onLongPress={() => {
-                  if (cm.can_delete) supprimer(cm);
-                  else setSignalement({ cible: { type: 'comment', id: cm.id }, auteurId: cm.author, pseudo: cm.pseudo });
-                }}
-                accessibilityHint={cm.can_delete ? traduire('Appui long pour supprimer') : traduire('Appui long pour signaler')}
+                onLongPress={() => optionsDe(cm)}
+                delayLongPress={320}
+                accessibilityHint={cm.is_mine ? traduire('Appui long pour supprimer') : traduire('Appui long pour signaler')}
                 // 8 décembre 2026 (accessibilité) : supprimer ou signaler aussi depuis le menu du lecteur d'écran
-                accessibilityActions={envoi ? undefined : [{ name: 'longpress', label: cm.can_delete ? traduire('Supprimer') : traduire('Signaler') }]}
+                accessibilityActions={envoi ? undefined : [{ name: 'longpress', label: cm.is_mine ? traduire('Supprimer') : traduire('Plus d’options') }]}
                 onAccessibilityAction={(ev) => {
-                  if (ev.nativeEvent.actionName !== 'longpress') return;
-                  if (cm.can_delete) supprimer(cm);
-                  else setSignalement({ cible: { type: 'comment', id: cm.id }, auteurId: cm.author, pseudo: cm.pseudo });
+                  if (ev.nativeEvent.actionName === 'longpress') optionsDe(cm);
                 }}
                 accessibilityLabel={`${cm.pseudo}, ${cm.body}`}
                 style={{ flexDirection: 'row', gap: 10, padding: 12, borderRadius: 18, opacity: envoi ? 0.55 : 1, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.04)' : c.background }}
@@ -152,6 +152,20 @@ export default function PublicationScreen() {
                     {cm.body}
                   </Ink>
                 </View>
+                {!cm.is_mine && !envoi ? (
+                  <Pressable
+                    onPress={() => optionsDe(cm)}
+                    hitSlop={6}
+                    accessibilityRole="button"
+                    accessibilityLabel={traduire('Plus d’options')}
+                    accessibilityHint={traduire('Signaler ou bloquer {0}', cm.pseudo)}
+                    style={({ pressed }) => ({ width: 44, height: 44, marginTop: -8, marginRight: -8, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : 'transparent' })}
+                  >
+                    <Ink size={20} weight="black" color={c.textSecondary}>
+                      ···
+                    </Ink>
+                  </Pressable>
+                ) : null}
               </Pressable>
               );
             })}
@@ -170,7 +184,7 @@ export default function PublicationScreen() {
           </View>
         ) : null}
       </ScrollView>
-      <FeuilleSignaler ouvert={signalement} onClose={() => setSignalement(null)} onBloque={() => void charger()} />
+      {options ? <FeuilleOptions cible={options} onFermer={() => setOptions(null)} onRetire={retirerCom} onSupprimer={(x) => supprimerCommentaire(x.id)} /> : null}
     </KeyboardAvoidingView>
   );
 }

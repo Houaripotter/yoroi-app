@@ -1,11 +1,13 @@
 /**
  * Fil social (étape 3, 5 décembre 2026) : une publication.
  * Avatar, pseudo, date, texte, en-tête de la séance (EnTeteSeancePub), photo, J'aime, commentaires,
- * et le menu « ... » : Masquer, Signaler, Bloquer l'auteur, ou Supprimer si c'est la tienne.
+ * et le bouton « Plus d'options » (trois points, 44 px).
+ * 8 décembre 2026 (comme INRO) : ce bouton ouvre une feuille douce (FeuilleOptions) à la place de la liste du système :
+ * Signaler (raisons simples, puis un merci), Masquer cette publication, Ne plus suivre, Bloquer avec confirmation,
+ * ou Supprimer si c'est la tienne.
  */
-import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import React, { memo, useEffect, useRef, useState } from 'react';
-import { ActionSheetIOS, Animated, Platform, Pressable, View } from 'react-native';
+import { Animated, Pressable, View } from 'react-native';
 import { Heart, MessageCircle, Plus } from 'lucide-react-native';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
@@ -14,8 +16,8 @@ import { Ink } from '@/components/yoroi/v2/Ink';
 import { useCarteA } from '@/components/yoroi/v2/seances/kitA';
 import { Avatar } from '@/components/yoroi/v2/classements/kit';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
-import { bloquer, codeErreur, messageErreur } from '@/lib/v2/social/compte';
-import { basculerJaime, masquerPublication, supprimerPublication } from '@/lib/v2/social/fil';
+import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
+import { basculerJaime, supprimerPublication } from '@/lib/v2/social/fil';
 import type { Publication } from '@/lib/v2/social/fil';
 import { ilYA } from './commun';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
@@ -27,12 +29,10 @@ import { reagir } from '@/lib/v2/social/reactions';
 import { appliquerReaction, reactionsTriees } from '@/lib/v2/social/reactionsCalcul';
 import type { EtatReactions, TypeReaction } from '@/lib/v2/social/reactionsCalcul';
 import { EnTeteSeancePub } from './EnTeteSeancePub';
+import { FeuilleOptions } from './FeuilleOptions';
+import type { CibleOptions, Retrait } from './FeuilleOptions';
 
 // 8 décembre 2026 (passe premium) : l'en-tête de séance est dans EnTeteSeancePub (sport, chiffres, records)
-
-function erreur(e: unknown) {
-  appAlert(traduire('Action impossible'), messageErreur(codeErreur(e)));
-}
 
 /**
  * 8 décembre 2026 (passe premium) : la carte est mémorisée. Elle ne se redessine que si SA publication change :
@@ -56,7 +56,6 @@ function PileReactions({ e }: { e: EtatReactions | null }) {
 export const CartePublication = memo(function CartePublication({
   p,
   onOuvrir,
-  onSignaler,
   onRetiree,
   onSuivre,
   onProfil,
@@ -73,7 +72,8 @@ export const CartePublication = memo(function CartePublication({
   /** 7 décembre 2026 : « + Suivre » sur la publication de quelqu'un qu'on ne suit pas encore, comme INRO */
   onSuivre?: (p: Publication) => void;
   onOuvrir?: (p: Publication) => void;
-  onSignaler: (p: Publication) => void;
+  /** 8 décembre 2026 : plus utilisé, la feuille « Plus d'options » signale elle même (gardé pour les anciens appels) */
+  onSignaler?: (p: Publication) => void;
   /** la publication sort du fil (masquée, supprimée, auteur bloqué) */
   onRetiree: (id: string, auteurBloque?: string) => void;
 }) {
@@ -165,35 +165,13 @@ export const CartePublication = memo(function CartePublication({
     void bascule.current?.vouloir(cible);
   };
 
-  const supprimer = () =>
-    appAlert(traduire('Supprimer cette publication ?'), traduire('Elle disparaît pour tout le monde, avec ses commentaires et sa photo.'), [
-      { text: traduire('Annuler'), style: 'cancel' },
-      { text: traduire('Supprimer'), style: 'destructive', onPress: () => void supprimerPublication(p).then(() => onRetiree(p.id)).catch(erreur) },
-    ]);
-
-  const bloquerAuteur = () =>
-    appAlert(traduire('Bloquer {0} ?', p.pseudo), traduire('Vous ne verrez plus rien l’un de l’autre. Il n’est pas prévenu.'), [
-      { text: traduire('Annuler'), style: 'cancel' },
-      { text: traduire('Bloquer'), style: 'destructive', onPress: () => void bloquer(p.author).then(() => onRetiree(p.id, p.author)).catch(erreur) },
-    ]);
-
-  const menu = () => {
-    const actions: { label: string; danger?: boolean; faire: () => void }[] = p.is_mine
-      ? [{ label: traduire('Supprimer'), danger: true, faire: supprimer }]
-      : [
-          { label: traduire('Masquer de mon fil'), faire: () => void masquerPublication(p.id).then(() => onRetiree(p.id)).catch(erreur) },
-          { label: traduire('Signaler'), faire: () => onSignaler(p) },
-          { label: traduire('Bloquer {0}', p.pseudo), danger: true, faire: bloquerAuteur },
-        ];
-    if (Platform.OS === 'ios') {
-      const options = [...actions.map((a) => a.label), traduire('Annuler')];
-      const rouges = actions.map((a, i) => (a.danger ? i : -1)).filter((i) => i >= 0);
-      ActionSheetIOS.showActionSheetWithOptions({ options, cancelButtonIndex: options.length - 1, destructiveButtonIndex: rouges }, (i) => {
-        if (i < actions.length) actions[i].faire();
-      });
-    } else {
-      appAlert(p.pseudo, undefined, [...actions.map((a) => ({ text: a.label, style: a.danger ? ('destructive' as const) : ('default' as const), onPress: a.faire })), { text: traduire('Annuler'), style: 'cancel' as const }]);
-    }
+  // 8 décembre 2026 (comme INRO) : « Plus d'options » ouvre la feuille douce ; elle rend la carte APRÈS sa fermeture
+  const [options, setOptions] = useState<CibleOptions | null>(null);
+  const menu = () =>
+    setOptions({ genre: 'publication', id: p.id, auteurId: p.author, pseudo: p.pseudo, aMoi: p.is_mine, suivi: !!p.followed_by_me });
+  const retire = (quoi: Retrait) => {
+    if (quoi === 'bloque') onRetiree(p.id, p.author);
+    else if (quoi === 'masque' || quoi === 'supprime') onRetiree(p.id);
   };
 
   const resume = p.summary && Object.keys(p.summary).length ? p.summary : null;
@@ -243,7 +221,7 @@ export const CartePublication = memo(function CartePublication({
             <Ink size={14.5} weight="extraBold" color={c.accentText}>{traduire('Suivre')}</Ink>
           </Pressable>
         ) : null}
-        <Pressable onPress={menu} hitSlop={10} accessibilityRole="button" accessibilityLabel={traduire('Plus d’actions')} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
+        <Pressable onPress={menu} hitSlop={10} accessibilityRole="button" accessibilityLabel={traduire('Plus d’options')} accessibilityHint={p.is_mine ? undefined : traduire('Signaler, masquer ou bloquer')} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : 'transparent' })}>
           <Ink size={22} weight="black" color={c.textSecondary}>
             ···
           </Ink>
@@ -313,6 +291,7 @@ export const CartePublication = memo(function CartePublication({
           </Pressable>
         ) : null}
       </View>
+      {options ? <FeuilleOptions cible={options} onFermer={() => setOptions(null)} onRetire={retire} onSupprimer={() => supprimerPublication(p)} /> : null}
       {bulle && reac ? <BulleReactions actuelle={reac.moi ?? (aime ? 'jaime' : null)} onChoisir={(t) => void choisirReaction(t)} onFermer={() => setBulle(false)} /> : null}
       {onOuvrir && p.comments > 0 ? (
         <Pressable onPress={() => onOuvrir(p)} accessibilityRole="button" style={{ paddingHorizontal: 2, marginTop: -8, minHeight: 44, justifyContent: 'center' }}>
