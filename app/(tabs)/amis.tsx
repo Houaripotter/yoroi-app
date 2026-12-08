@@ -14,14 +14,14 @@
  * une story (écran app/story.tsx), toucher un rond avec un anneau de couleur ouvre ses stories en plein écran.
  * Données chargées au montage, rechargées sur événement (règle du projet : pas de useFocusEffect pour charger).
  */
-import { CarteMessenger } from '@/components/messenger/CarteMessenger';
+import { ApercuMessages } from '@/components/yoroi/v2/amis/ApercuMessages';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DeviceEventEmitter, Image, Pressable, ScrollView, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 // 6 décembre 2026 (règle 4 de la vidéo « app premium ») : une seule famille d'icônes, Lucide
-import { Bell, Check, ChevronRight, CircleCheck, Crown, Globe, ImagePlus, ListOrdered, Plus, ScanQrCode, Settings, UserPlus, X, type LucideIcon } from 'lucide-react-native';
+import { Bell, Check, ChevronRight, CircleCheck, Crown, Globe, ImagePlus, ListOrdered, MessageCircle, Plus, ScanQrCode, Settings, UserPlus, X, type LucideIcon } from 'lucide-react-native';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { INK_TAB_BAR_SPACE } from '@/components/yoroi/v2/InkTabBar';
@@ -581,7 +581,8 @@ export default function AmisScreen() {
   );
 
   // ---- MESSAGES ----
-  const partieMessages = <CarteMessenger />;
+  // 8 décembre 2026 (Houari : « les deux apps pareilles ») : la liste des conversations, comme la partie Messages d'INRO
+  const partieMessages = <ApercuMessages />;
 
   // ---- MES AMIS ----
   const partieAmis = (
@@ -638,10 +639,10 @@ export default function AmisScreen() {
         contentContainerStyle={{ paddingTop: insets.top + 10, paddingHorizontal: 16, paddingBottom: insets.bottom + INK_TAB_BAR_SPACE, gap: 12, maxWidth: 640, width: '100%', alignSelf: 'center' }}
       >
         {/* l'en-tete : sticker, titre, sous-titre et le bouton qui va avec la partie ouverte */}
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 2 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 2 }}>
           <GrandSticker nom="groupe" taille={56} />
           <View style={{ flex: 1 }}>
-            <Ink size={30} weight="black" tight accessibilityRole="header">{traduire('Amis')}</Ink>
+            <Ink size={30} weight="black" tight accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{traduire('Amis')}</Ink>
             <Ink size={14} weight="bold" color={c.textSecondary} numberOfLines={1}>{traduire('Tes amis, ta course, tes messages')}</Ink>
           </View>
           {/* 8 décembre 2026 (comme INRO) : le « + » sur le fil, la cloche, puis ta photo qui ouvre ton profil */}
@@ -650,6 +651,8 @@ export default function AmisScreen() {
               <Plus size={26} color="#FFFFFF" strokeWidth={2.6} />
             </Pressable>
           ) : null}
+          {/* 8 décembre 2026 (plan des groupes, étape 1) : la bulle ouvre Yoroi Chat d'un appui, avec les messages non lus */}
+          <BoutonRond icone={MessageCircle} label={nonLus ? traduirePluriel(nonLus, nonLus > 1, 'Yoroi Chat, {0} message non lu', 'Yoroi Chat, {0} messages non lus', nonLus) : traduire('Ouvrir Yoroi Chat')} onPress={() => router.push('/messenger' as never)} pastille={nonLus} />
           {pret ? <BoutonRond icone={Bell} label={notifsNonLues ? traduirePluriel(notifsNonLues, notifsNonLues > 1, '{0} notification', '{0} notifications', notifsNonLues) : traduire('Notifications')} onPress={() => router.push('/notifications-amis' as never)} pastille={notifsNonLues} /> : null}
           {pret ? (
             <Pressable onPress={() => { tapLeger(); router.push('/profil-social' as never); }} accessibilityRole="button" accessibilityLabel={traduire('Mon profil et réglages')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>

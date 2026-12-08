@@ -7,7 +7,7 @@ jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({
 jest.mock('@/components/yoroi', () => ({ useYoroiTheme: () => ({ theme: mockTheme }) }));
 jest.mock('@/components/yoroi/YoroiThemeProvider', () => ({ useYoroiTheme: () => ({ theme: mockTheme }) }));
 jest.mock('@/lib/v2/social/photoProfil', () => ({ estClePhoto: () => false, urlPhotoProfil: async () => null }));
-jest.mock('@/components/messenger/CarteMessenger', () => ({ CarteMessenger: () => null }));
+jest.mock('@/components/yoroi/v2/amis/ApercuMessages', () => ({ ApercuMessages: () => null }));
 jest.mock('@/lib/messenger/useBadgeMessenger', () => ({ useBadgeMessenger: () => ({ nonLus: 0, demandes: 0 }) }));
 jest.mock('@/lib/v2/social/fil', () => ({ FIL_CHANGED_EVENT: 'x', lireFil: async () => [] }));
 jest.mock('@/lib/v2/social/amis', () => ({ lireDemandes: async () => [], repondreAmi: async () => undefined }));
@@ -42,4 +42,11 @@ test('organisation INRO', async () => {
   await act(async () => { await new Promise((x) => setTimeout(x, 10)); });
   expect(r.getByText('Palier Diamant, 7 séances')).toBeTruthy();
   expect(r.getByText('Comment ça marche')).toBeTruthy();
+});
+
+/** 8 décembre 2026 (plan des groupes, étape 1) : la bulle du Chat à côté de la cloche */
+test('bulle du Chat dans l’en-tête', async () => {
+  const r = render(<AmisScreen />);
+  await act(async () => { await new Promise((x) => setTimeout(x, 10)); });
+  expect(r.getByLabelText('Ouvrir Yoroi Chat')).toBeTruthy();
 });
