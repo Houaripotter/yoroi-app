@@ -16,6 +16,7 @@ export function TexteColore({
   taille = 14,
   couleur,
   couleurForte,
+  couleurRecord,
   graisse = 'bold',
   graisseForte = 'black',
   lignes,
@@ -27,6 +28,8 @@ export function TexteColore({
   taille?: number;
   couleur?: string;
   couleurForte?: string;
+  /** couleur des !!records!! (sinon celle des mots forts) */
+  couleurRecord?: string;
   graisse?: FontWeightKey;
   graisseForte?: FontWeightKey;
   lignes?: number;
@@ -43,7 +46,7 @@ export function TexteColore({
     <Ink size={taille} weight={graisse} color={couleur ?? c.textSecondary} numberOfLines={lignes} style={centre || interligne ? [{ ...(centre ? { textAlign: 'center' as const } : {}), ...(interligne ? { lineHeight: interligne } : {}) }, style] : style} accessibilityLabel={sansMarquage(texte)}>
       {segs.map((s, i) =>
         s.fort ? (
-          <Ink key={i} size={taille} weight={graisseForte} color={couleurForte ?? c.accentText}>
+          <Ink key={i} size={taille} weight={graisseForte} color={s.record && couleurRecord ? couleurRecord : couleurForte ?? c.accentText}>
             {s.t}
           </Ink>
         ) : (

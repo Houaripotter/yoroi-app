@@ -390,7 +390,7 @@ export default function Seances() {
         {montrer('jour') ? (
         <>
         {/* 8 décembre 2026 (retour de Houari) : le coach d'abord, tout en haut sous les pilules, dans tous les états */}
-        <CoachDuJour trainings={trainings} partie="bulle" />
+        <CoachDuJour trainings={trainings} partie="bulle" records={records} weeklyGoal={weeklyGoal} />
         {/* 28 octobre 2026 (maquette A) : la seance du jour d'abord (programme du Coach, creneau prevu, ou le Coach) */}
         <Rangee actif={grand}>
         <Colonne actif={grand} largeur={col2}>

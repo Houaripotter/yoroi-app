@@ -5,18 +5,20 @@
  * Une étoile seule, ou un marquage non fermé, reste du texte normal (rien ne disparaît).
  * Données pures, testées dans __tests__/unit/coachPartout.test.ts.
  */
-export type Segment = { t: string; fort: boolean };
+export type Segment = { t: string; fort: boolean; record?: true };
 
 export function segmentsColores(texte: string | null | undefined): Segment[] {
   const s = String(texte ?? '');
   if (!s) return [];
   const out: Segment[] = [];
-  const re = /\*\*([^*]+?)\*\*/g;
+  // 8 décembre 2026 (bulle du coach, lib/v2/coach/bulleCoach.ts) : !!mot!! pour un record, coloré en doré
+  const re = /\*\*([^*]+?)\*\*|!!([^!]+?)!!/g;
   let dernier = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     if (m.index > dernier) out.push({ t: s.slice(dernier, m.index), fort: false });
-    out.push({ t: m[1], fort: true });
+    if (m[2] !== undefined) out.push({ t: m[2], fort: true, record: true });
+    else out.push({ t: m[1], fort: true });
     dernier = m.index + m[0].length;
   }
   if (dernier < s.length) out.push({ t: s.slice(dernier), fort: false });

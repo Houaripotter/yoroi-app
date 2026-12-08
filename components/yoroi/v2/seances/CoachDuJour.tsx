@@ -8,7 +8,7 @@
  * Textes : lib/v2/coach/coachDuJour.ts. Charges : celles déjà préparées par ton programme (vueDuJour).
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { DeviceEventEmitter, Pressable, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
@@ -19,7 +19,16 @@ import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { useProgrammeAccueil } from '@/components/yoroi/v2/accueil/useProgrammeAccueil';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
-import { GESTES_RECUP, messageCoach, planDuJour, sansPointFinal } from '@/lib/v2/coach/coachDuJour';
+import { GESTES_RECUP, planDuJour, sansPointFinal } from '@/lib/v2/coach/coachDuJour';
+import { messageBulle, progressionRecente } from '@/lib/v2/coach/bulleCoach';
+import { analyserExercices } from '@/lib/v2/coach/analyseHistorique';
+import { seancesDuJour, semainesDAffilee } from '@/lib/v2/seances/carteDuJour';
+import { lundiIso } from '@/lib/v2/cartes/exploits';
+import { formatRecordValue, recordShortTitle } from '@/lib/v2/seances/records';
+import type { RecordsResult } from '@/lib/v2/seances/records';
+import { sessionTitle } from '@/lib/v2/seances/sessionData';
+import { monthLong } from '@/lib/v2/progres/format';
+import { safeComputeForme } from '@/lib/v2/accueil/forme';
 import { texteCharge } from '@/lib/v2/coach/coachPartout';
 import { seancesRestantes } from '@/lib/v2/coach/assistant';
 import { joursPrevus } from '@/lib/v2/programmes/prochainesSeances';
@@ -70,7 +79,7 @@ function Ligne({ pastille, fond, encre, children, droite, couleurDroite }: { pas
  * 8 décembre 2026 (Houari : « le coach est tout en haut, devant tout le monde ») : partie 'bulle' = la bulle seule,
  * posée sous les pilules ; partie 'reste' = tout le reste (plan, récupération, semaine, Demande au coach), plus bas.
  */
-export function CoachDuJour({ trainings, partie }: { trainings: Training[]; partie?: 'bulle' | 'reste' }) {
+export function CoachDuJour({ trainings, partie, records, weeklyGoal = 0 }: { trainings: Training[]; partie?: 'bulle' | 'reste'; records?: RecordsResult; weeklyGoal?: number }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const router = useRouter();
@@ -81,10 +90,28 @@ export function CoachDuJour({ trainings, partie }: { trainings: Training[]; part
   const bleu = useTeinte('bleu');
   const menthe = useTeinte('menthe');
   const creme = useTeinte('creme');
+  const bulle = partie !== 'reste';
 
   const [prenom, setPrenom] = useState<string | null>(null);
   const [nuitMin, setNuitMin] = useState<number | null>(null);
   const [coches, setCoches] = useState<string[]>([]);
+  const [forme, setForme] = useState<{ score: number; niveau: string } | null>(null);
+  // 8 décembre 2026 : le score de récupération de l'Accueil, pour la bulle ; relu quand une donnée change
+  useEffect(() => {
+    if (!bulle) return;
+    let vivant = true;
+    const lire = () => {
+      safeComputeForme()
+        .then((f) => vivant && setForme(f && f.score != null && f.level ? { score: Math.round(f.score), niveau: f.level.label } : null))
+        .catch(() => {});
+    };
+    lire();
+    const sub = DeviceEventEmitter.addListener('YOROI_DATA_CHANGED', lire);
+    return () => {
+      vivant = false;
+      sub.remove();
+    };
+  }, [bulle, jour]);
   useEffect(() => {
     let vivant = true;
     getProfile()
@@ -120,13 +147,65 @@ export function CoachDuJour({ trainings, partie }: { trainings: Training[]; part
     }
   }, [d]);
 
-  const message = messageCoach({
+  // 8 décembre 2026 (Houari : « le coach dit trop peu ») : la bulle parle de ta journée, de tes derniers jours,
+  // de ta récupération et de la suite, chaque phrase appuyée sur une donnée réelle (lib/v2/coach/bulleCoach.ts)
+  const nomExo = (n: string) => sansTiret(traduire(nomFr(n)));
+  const duJour = useMemo(() => seancesDuJour(trainings, jour), [trainings, jour]);
+  const recordsDuJour = useMemo(() => {
+    if (!records) return [];
+    const vus = new Set<string>();
+    const out: { nom: string; valeur: string }[] = [];
+    for (const r of records.recent) {
+      if ((r.point.date ?? '').slice(0, 10) !== jour || r.line.minor || vus.has(r.line.key)) continue;
+      vus.add(r.line.key);
+      const l = r.line;
+      // la force : la série qui a fait le record (charge × répétitions), jamais le maximum estimé
+      const valeur = l.kind === 'force' ? (l.bestSet && (l.date ?? '').slice(0, 10) === jour ? `${texteCharge(l.bestSet.weight, unite)} × ${l.bestSet.reps}` : '') : formatRecordValue(l, r.point.value, unite).main;
+      const nom = l.kind === 'force' || l.kind === 'reps' ? nomExo(recordShortTitle(l)) : sansTiret(recordShortTitle(l));
+      if (valeur && nom) out.push({ nom, valeur });
+    }
+    return out;
+  }, [records, jour, unite]);
+  const analyse = useMemo(() => {
+    if (!bulle) return { progression: null, stagnation: null };
+    try {
+      const p = progressionRecente(trainings, jour);
+      const st = analyserExercices(trainings, jour)
+        .filter((e) => e.tendance === 'stagne' && !e.poidsDuCorps)
+        .sort((a, b) => b.seancesSansProgres - a.seancesSansProgres)[0];
+      return {
+        progression: p ? { nom: nomExo(p.nom), gain: texteCharge(p.kg, unite), depuis: monthLong(p.depuis) } : null,
+        stagnation: st ? { nom: nomExo(st.nom), seances: st.seancesSansProgres } : null,
+      };
+    } catch {
+      return { progression: null, stagnation: null };
+    }
+  }, [bulle, trainings, jour, unite]);
+  const semaine = useMemo(() => {
+    if (!(weeklyGoal > 0)) return null;
+    const lundi = lundiIso(jour);
+    const faites = trainings.filter((t) => { const j = (t.date ?? '').slice(0, 10); return j >= lundi && j <= jour; }).length;
+    return { faites, objectif: weeklyGoal, serie: semainesDAffilee(trainings, jour, weeklyGoal) };
+  }, [trainings, jour, weeklyGoal]);
+  const vise = useMemo(() => {
+    if (!v || seanceAujourdhui) return null;
+    const e = v.exos.find((x) => !x.fin && !x.minutes && !x.secondes && x.kg != null && x.kg > 0);
+    return e && e.kg ? { nom: nomExo(e.nom), charge: texteCharge(e.kg, unite) } : null;
+  }, [v, seanceAujourdhui, unite]);
+
+  const message = messageBulle({
     prenom,
-    seance: seanceAujourdhui && v ? { nom: sansTiret(v.nom), minutes: v.minutes } : null,
-    faite,
-    prochaine: v && !seanceAujourdhui ? { nom: sansTiret(v.nom), quand: v.quand } : null,
-    nuitMin,
+    jour,
+    seance: seanceAujourdhui && v && !faite ? { nom: sansTiret(v.nom), minutes: v.minutes } : null,
+    aujourdhui: duJour ? { n: duJour.n, minutes: duJour.minutes, nom: duJour.n === 1 ? sessionTitle(duJour.t) : null } : null,
+    records: recordsDuJour,
+    progression: analyse.progression,
+    stagnation: analyse.stagnation,
+    semaine,
     restantes,
+    nuitMin,
+    forme,
+    prochaine: v && !seanceAujourdhui ? { nom: sansTiret(v.nom), quand: v.quand, vise } : null,
   });
 
   const plan = useMemo(() => {
@@ -167,8 +246,8 @@ export function CoachDuJour({ trainings, partie }: { trainings: Training[]; part
             <Ink size={18} weight="black" color={bleu.texte}>C</Ink>
           </StickerSinon>
         </View>
-        <View style={{ flex: 1, borderRadius: 20, borderTopLeftRadius: 6, backgroundColor: c.surface, paddingHorizontal: 14, paddingVertical: 12 }}>
-          <TexteColore texte={message} taille={15} couleur={c.ink} couleurForte={c.accent} interligne={22} />
+        <View style={{ flex: 1, borderRadius: 20, borderTopLeftRadius: 6, backgroundColor: c.surface, paddingHorizontal: 16, paddingVertical: 14 }}>
+          <TexteColore texte={message} taille={15} couleur={c.ink} couleurForte={c.accent} couleurRecord={creme.texte} interligne={23} style={{ textAlign: 'left' }} />
         </View>
       </View>
       ) : null}

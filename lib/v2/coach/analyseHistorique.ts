@@ -370,9 +370,10 @@ const BAS = new Set(['quadriceps', 'ischio_jambiers', 'fessiers', 'mollets']);
 // 1. Exercices
 // ─────────────────────────────────────────────────────────────────────────────
 
-type Passage = { date: string; series: SerieTravail[]; niveau: Niveau };
+export type Passage = { date: string; series: SerieTravail[]; niveau: Niveau };
 
-function passagesParExo(seances: readonly SeanceLue[]): Map<string, { nom: string; groupe?: string; passages: Passage[] }> {
+/** Les passages de chaque exercice, du plus ancien au plus récent (lu aussi par lib/v2/coach/bulleCoach.ts) */
+export function passagesParExo(seances: readonly SeanceLue[]): Map<string, { nom: string; groupe?: string; passages: Passage[] }> {
   const map = new Map<string, { nom: string; groupe?: string; passages: Passage[] }>();
   const triees = [...seances].filter((t) => typeof t?.date === 'string' && t.date.length >= 10).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   for (const t of triees) {
