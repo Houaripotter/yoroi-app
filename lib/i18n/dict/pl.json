@@ -26151,5 +26151,7 @@
 "{0} nouveaux messages§many": "{0} nowych wiadomości",
 "{0} demandes d’ajout à valider§many": "{0} próśb o dodanie do zatwierdzenia",
 "Tu peux la signaler ou bloquer {0}. {0} n’est jamais prévenu.": "Możesz zgłosić lub zablokować użytkownika {0}. Użytkownik {0} nigdy nie zostanie poinformowany.",
-"Une demande d’ajout à valider": "Jedna prośba o dodanie do zatwierdzenia"
+"Une demande d’ajout à valider": "Jedna prośba o dodanie do zatwierdzenia",
+"Visible par les membres du groupe {0} seulement.": "Widoczne tylko dla członków grupy {0}.",
+"Visible par les membres du groupe seulement.": "Widoczne tylko dla członków grupy."
 }
