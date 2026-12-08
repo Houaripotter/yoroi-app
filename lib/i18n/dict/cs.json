@@ -26165,5 +26165,18 @@
 "TON PLAN": "TVŮJ PLÁN",
 "Avec YOROI": "S YOROI",
 "Sans YOROI": "Bez YOROI",
-"Ton chemin, estimé d’après tes réponses.": "Tvá cesta, odhadnutá podle tvých odpovědí."
+"Ton chemin, estimé d’après tes réponses.": "Tvá cesta, odhadnutá podle tvých odpovědí.",
+"Tes parcours": "Tvé trasy",
+"Course, marche, vélo": "Běh, chůze, kolo",
+"Cacher le début et la fin de mes parcours": "Skrýt začátek a konec mých tras",
+"Sur la carte de ton parcours, les premiers et les derniers mètres du tracé sont retirés, pour que personne ne voie où tu habites.": "Na mapě tvé trasy se odstraní první a poslední metry stopy, aby nikdo neviděl, kde bydlíš.",
+"Jamais de fond de carte ni de nom de lieu. Seule l’image de la carte est publiée, jamais tes points GPS.": "Nikdy podkladová mapa ani název místa. Zveřejňuje se jen obrázek mapy, nikdy tvé GPS body.",
+"Crée ton compte Amis pour publier ta carte dans YOROI": "Vytvoř si účet Přátel, abys mohl(a) zveřejnit mapu v YOROI",
+"Mettre en story YOROI": "Přidat do příběhu YOROI",
+"Ton tracé, sans carte ni lieu": "Tvoje stopa, bez mapy a místa",
+"{0} et {1} autre aujourd’hui": "{0} a {1} další dnes",
+"{0} et {1} autres aujourd’hui": "{0} a {1} dalších dnes",
+"Allure moyenne": "Průměrné tempo",
+"{0} et {1} autres aujourd’hui§few": "{0} a {1} další dnes",
+"{0} et {1} autres aujourd’hui§many": "{0} a {1} dalších dnes"
 }
