@@ -389,6 +389,8 @@ export default function Seances() {
           <>
         {montrer('jour') ? (
         <>
+        {/* 8 décembre 2026 (retour de Houari) : le coach d'abord, tout en haut sous les pilules, dans tous les états */}
+        <CoachDuJour trainings={trainings} partie="bulle" />
         {/* 28 octobre 2026 (maquette A) : la seance du jour d'abord (programme du Coach, creneau prevu, ou le Coach) */}
         <Rangee actif={grand}>
         <Colonne actif={grand} largeur={col2}>
@@ -399,8 +401,8 @@ export default function Seances() {
         </Rangee>
 
         {/* 6 décembre 2026 (retour de Lyesse) : ta séance et son bouton Commencer d'abord, visibles sans défiler ;
-            le coach du jour (ce qu'il te dit, ton plan ou ta récupération) juste en dessous */}
-        <CoachDuJour trainings={trainings} />
+            le plan du coach (plan, récupération, semaine) juste en dessous ; sa bulle, elle, est tout en haut */}
+        <CoachDuJour trainings={trainings} partie="reste" />
 
         {/* 5 décembre 2026 : deux gros carrés, séance libre et refaire la dernière, puis trouver une idée */}
         <ActionsRapides last={trainings[0]} />

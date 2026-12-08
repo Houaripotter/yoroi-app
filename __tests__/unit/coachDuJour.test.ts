@@ -29,4 +29,9 @@ describe('Le coach du jour (21A et 21B)', () => {
     });
     expect(p.map((l) => l.texte)).toEqual(['Échauffement', 'A : **52.5 kg × 10**', 'B : **12** répétitions', 'C : **14 kg × 12**', 'Puis 2 autres exercices', '20 min de marche inclinée']);
   });
+  it('une date abrégée qui finit par un point ne double pas le point final', () => {
+    const m = messageCoach({ prenom: 'Wary', seance: null, faite: true, prochaine: { nom: 'Upper A', quand: 'jeu. 10 déc.' }, nuitMin: null, restantes: 1 });
+    expect(m).toContain('jeu. 10 déc.');
+    expect(m).not.toContain('..');
+  });
 });

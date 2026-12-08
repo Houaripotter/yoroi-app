@@ -28,7 +28,7 @@ import { exercisesOf, formatDuration, tonnageParts } from '@/lib/v2/trainingWeek
 import { cardioFait, libelleCardio } from '@/lib/v2/seances/cardioJour';
 import { aideKilos, libelleKilos } from '@/lib/v2/seances/kilosSouleves';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
-import { traduire } from '@/lib/i18n/tr';
+import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { tap } from './ui';
 import { useCarteA, useTeinte } from './kitA';
 import type { TeinteA } from './kitA';
@@ -263,7 +263,7 @@ export function CarteBravo({ t, nombre, ensuite, onPartager, onVoir }: {
             <Ink size={11} weight="extraBold" color={menthe.texte} style={{ letterSpacing: 1.4 }}>{traduire('Séance du jour faite').toLocaleUpperCase()}</Ink>
             <Ink size={27} weight="black" tight accessibilityRole="header" style={{ letterSpacing: -0.6 }}>{traduire('Bravo !')}</Ink>
             <Ink size={13.5} weight="bold" color={c.textSecondary} numberOfLines={2}>
-              {nombre > 1 ? traduire('{0}, et {1} autres aujourd’hui', sansTiret(traduire(sessionTitle(t))), nombre - 1) : sansTiret(traduire(sessionTitle(t)))}
+              {nombre > 1 ? traduirePluriel(nombre - 1, nombre - 1 > 1, '{0} et {1} autre aujourd’hui', '{0} et {1} autres aujourd’hui', sansTiret(traduire(sessionTitle(t))), nombre - 1) : sansTiret(traduire(sessionTitle(t)))}
             </Ink>
           </View>
         </View>

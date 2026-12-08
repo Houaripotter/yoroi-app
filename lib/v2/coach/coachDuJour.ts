@@ -34,6 +34,9 @@ const heures = (min: number) => {
   return m ? traduire('{0} h {1}', h, String(m).padStart(2, '0')) : traduire('{0} h', h);
 };
 
+/** 8 décembre 2026 : « jeu. 10 déc. » finit déjà par un point, la phrase ne doit pas en ajouter un second */
+export const sansPointFinal = (t: string) => t.replace(/[.\s]+$/, '');
+
 /** Ce que le coach te dit ce matin, avec **mots** à colorer */
 export function messageCoach(e: EntreeCoachJour): string {
   const salut = e.prenom ? traduire('Bonjour {0}.', e.prenom) : traduire('Bonjour.');
@@ -44,7 +47,7 @@ export function messageCoach(e: EntreeCoachJour): string {
     return [salut, nuit, s, sem].filter(Boolean).join(' ');
   }
   const debut = e.faite ? traduire('Séance faite, **bravo**. Place à la récupération.') : traduire('Jour de **repos**. Ton corps progresse pendant la récupération.');
-  const suite = e.prochaine ? traduire('Prochaine séance : **{0}**, {1}.', e.prochaine.nom, e.prochaine.quand) : '';
+  const suite = e.prochaine ? traduire('Prochaine séance : **{0}**, {1}.', e.prochaine.nom, sansPointFinal(e.prochaine.quand)) : '';
   return [salut, nuit, debut, suite].filter(Boolean).join(' ');
 }
 

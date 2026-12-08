@@ -19,7 +19,7 @@ import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { useTeinte } from '@/components/yoroi/v2/seances/kitA';
 import { useProgrammeAccueil } from '@/components/yoroi/v2/accueil/useProgrammeAccueil';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
-import { GESTES_RECUP, messageCoach, planDuJour } from '@/lib/v2/coach/coachDuJour';
+import { GESTES_RECUP, messageCoach, planDuJour, sansPointFinal } from '@/lib/v2/coach/coachDuJour';
 import { texteCharge } from '@/lib/v2/coach/coachPartout';
 import { seancesRestantes } from '@/lib/v2/coach/assistant';
 import { joursPrevus } from '@/lib/v2/programmes/prochainesSeances';
@@ -66,7 +66,11 @@ function Ligne({ pastille, fond, encre, children, droite, couleurDroite }: { pas
   );
 }
 
-export function CoachDuJour({ trainings }: { trainings: Training[] }) {
+/**
+ * 8 décembre 2026 (Houari : « le coach est tout en haut, devant tout le monde ») : partie 'bulle' = la bulle seule,
+ * posée sous les pilules ; partie 'reste' = tout le reste (plan, récupération, semaine, Demande au coach), plus bas.
+ */
+export function CoachDuJour({ trainings, partie }: { trainings: Training[]; partie?: 'bulle' | 'reste' }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const router = useRouter();
@@ -156,6 +160,7 @@ export function CoachDuJour({ trainings }: { trainings: Training[] }) {
   return (
     <View style={{ gap: 12 }}>
       {/* la bulle du coach */}
+      {partie !== 'reste' ? (
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
         <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: bleu.fond, alignItems: 'center', justifyContent: 'center' }}>
           <StickerSinon nom="coach" taille={34}>
@@ -166,7 +171,10 @@ export function CoachDuJour({ trainings }: { trainings: Training[] }) {
           <TexteColore texte={message} taille={15} couleur={c.ink} couleurForte={c.accent} interligne={22} />
         </View>
       </View>
+      ) : null}
 
+      {partie === 'bulle' ? null : (
+      <>
       {enSeance && plan.length ? (
         <Carte>
           <Titre texte={traduire('Ton plan du jour')} couleur={c.accentText} />
@@ -209,7 +217,7 @@ export function CoachDuJour({ trainings }: { trainings: Training[] }) {
         <Carte fond={creme.fond}>
           <Titre texte={traduire('Ta semaine')} couleur={creme.texte} />
           <TexteColore
-            texte={restantes > 0 ? traduire('Il te reste **{0}** cette semaine. Prochaine : **{1}**, {2}.', restantes, v ? sansTiret(v.nom) : '', v?.quand ?? '') : traduire('Ta semaine est **bouclée**. Bravo.')}
+            texte={restantes > 0 ? traduire('Il te reste **{0}** cette semaine. Prochaine : **{1}**, {2}.', restantes, v ? sansTiret(v.nom) : '', sansPointFinal(v?.quand ?? '')) : traduire('Ta semaine est **bouclée**. Bravo.')}
             taille={14.5}
             couleur={c.ink}
             couleurForte={c.accent}
@@ -237,6 +245,8 @@ export function CoachDuJour({ trainings }: { trainings: Training[] }) {
         </View>
         <Ink size={18} weight="black" color={c.textMuted}>›</Ink>
       </Pressable>
+      </>
+      )}
     </View>
   );
 }
