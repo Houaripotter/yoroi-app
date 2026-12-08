@@ -38,6 +38,7 @@
 "Chrono" = "ساعة الإيقاف";
 "Chrono combat" = "مؤقت القتال";
 "Chrono terminé" = "انتهت ساعة الإيقاف";
+"Claquettes à 10 s" = "صفقات عند 10 ث";
 "Combat" = "النزال";
 "Combat dans" = "النزال بعد";
 "Combat passé" = "انتهى النزال";
@@ -119,6 +120,7 @@
 "Pause" = "Pause";
 "Peser" = "قياس الوزن";
 "Poids" = "الوزن";
+"Poids du corps" = "وزن الجسم";
 "Prochain combat" = "النزال القادم";
 "Préparation" = "التحضير";
 "Rang %@ sur %@" = "الرتبة %@ من %@";
@@ -135,6 +137,8 @@
 "Rounds" = "Rounds";
 "Récents" = "الأخيرة";
 "Réglages" = "الإعدادات";
+"Régler la charge avec la couronne" = "ضبط الحمل بالتاج";
+"Régler les répétitions avec la couronne" = "ضبط التكرارات بالتاج";
 "Répéter" = "تكرار";
 "Scènes illustrées" = "مشاهد مصورة";
 "Semaine" = "الأسبوع";
@@ -149,8 +153,10 @@
 "Séance terminée" = "انتهت الحصة";
 "Série %@ sur %@" = "المجموعة %@ من %@";
 "Série faite" = "اكتملت المجموعة";
+"Série validée" = "تم إنهاء المجموعة";
 "Série {0} sur {1}" = "المجموعة {0} من {1}";
 "Ta semaine" = "أسبوعك";
+"Ta séance" = "حصتك";
 "Temps écoulé" = "انتهى الوقت";
 "Terminer" = "إنهاء";
 "Terminé" = "تم";
@@ -212,5 +218,3 @@
 "Écouter" = "استماع";
 "Épinglés" = "المثبتة";
 "à %@" = "الساعة %@";
-"Ta séance" = "حصتك";
-"Claquettes à 10 s" = "صفقات عند 10 ث";
