@@ -13,7 +13,7 @@
  * Données chargées au montage, rechargées sur événement (règle du projet : pas de useFocusEffect pour charger).
  */
 import { CarteMessenger } from '@/components/messenger/CarteMessenger';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { DeviceEventEmitter, Image, Pressable, ScrollView, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -41,8 +41,10 @@ import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualis
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { FIL_CHANGED_EVENT, lireFilSource, suivre } from '@/lib/v2/social/fil';
+import { appliquerJaime, estEvenementJaime, fusionnerFil, geste, marquerSuivi } from '@/lib/v2/social/filOptimiste';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import type { SourceFil } from '@/lib/v2/social/fil';
-import { codeErreur } from '@/lib/v2/social/compte';
+import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { CarteHorsLigne } from '@/components/yoroi/v2/social/CarteHorsLigne';
 import type { Publication } from '@/lib/v2/social/fil';
 import { LigneProfil, ListeProfils, PetitBouton } from '@/components/yoroi/v2/amis/LigneProfil';
@@ -287,10 +289,14 @@ export default function AmisScreen() {
   const amis = entrees.filter((e) => !e.moi);
   const moiEntree = entrees.find((e) => e.moi) ?? null;
   const voirProfil = (e: EntreeClassement) => setProfilVu({ id: e.id, pseudo: e.pseudo, avatar: e.avatar, moi: e.moi, seances: e.seances });
-  const voirAuteur = (p: Publication) => {
-    const e = entrees.find((x) => x.id === p.author);
+  // 8 décembre 2026 (passe premium) : des fonctions stables pour les cartes du fil (elles ne se redessinent plus
+  // à chaque changement de l'écran) ; la liste des amis est lue au moment du toucher
+  const entreesRef = useRef(entrees);
+  entreesRef.current = entrees;
+  const voirAuteur = useCallback((p: Publication) => {
+    const e = entreesRef.current.find((x) => x.id === p.author);
     setProfilVu({ id: p.author, pseudo: p.pseudo, avatar: p.avatar_key, moi: p.is_mine, seances: e ? e.seances : null });
-  };
+  }, []);
   // 7 décembre 2026 : demandes d'amis à valider et notifications (j'aime, commentaires, abonnés)
   const { nonLues: notifsNonLues, demandesRecues: nbDemandes } = useNotifsAmis(pret);
   const [demandesAmis, setDemandesAmis] = useState<DemandeAmi[]>([]);
@@ -299,23 +305,32 @@ export default function AmisScreen() {
     if (!pret) return;
     lireDemandes().then((d) => setDemandesAmis(d.filter((x) => x.sens === 'recue'))).catch(() => undefined);
   }, [pret, nbDemandes]);
+  // 8 décembre 2026 (passe premium) : la demande quitte la liste tout de suite ; si le serveur refuse, elle revient
+  // à sa place avec un message clair
   const repondre = async (d: DemandeAmi, accepter: boolean) => {
+    if (reponse === d.id) return;
     setReponse(d.id);
-    try {
-      await repondreAmi(d.id, accepter);
-      if (accepter) void notificationAsync(NotificationFeedbackType.Success);
-      setDemandesAmis((l) => l.filter((x) => x.id !== d.id));
-    } catch (e) {
-      logger.warn('[amis] réponse à une demande', e);
-    } finally {
-      setReponse(null);
+    const place = Math.max(0, demandesAmis.findIndex((x) => x.id === d.id));
+    if (accepter) void notificationAsync(NotificationFeedbackType.Success);
+    const r = await geste({
+      appliquer: () => setDemandesAmis((l) => l.filter((x) => x.id !== d.id)),
+      serveur: () => repondreAmi(d.id, accepter),
+      annuler: () => setDemandesAmis((l) => (l.some((x) => x.id === d.id) ? l : [...l.slice(0, place), d, ...l.slice(place)])),
+    });
+    setReponse(null);
+    if (!r.ok) {
+      logger.warn('[amis] réponse à une demande', r.erreur);
+      montrerToast(accepter ? traduire('{0} n’a pas pu être accepté. {1}', d.pseudo, messageErreur(codeErreur(r.erreur))) : traduire('La demande n’a pas pu être refusée. {0}', messageErreur(codeErreur(r.erreur))), 'erreur');
+    } else if (accepter) {
+      montrerToast(traduire('{0} est ton ami', d.pseudo), 'ok');
     }
   };
 
   const chargerFil = useCallback(async () => {
     try {
       const r = await lireFilSource(source, null);
-      setPubs(r.slice(0, 20));
+      // 8 décembre 2026 (passe premium) : les cartes inchangées gardent leur objet, rien ne clignote
+      setPubs((avant) => fusionnerFil(avant, r.slice(0, 20)));
       setHorsLigne(false);
     } catch (e) {
       logger.warn('[amis] fil', e);
@@ -327,7 +342,11 @@ export default function AmisScreen() {
   useEffect(() => {
     if (!pret) return;
     void chargerFil();
-    const sub = DeviceEventEmitter.addListener(FIL_CHANGED_EVENT, () => void chargerFil());
+    const sub = DeviceEventEmitter.addListener(FIL_CHANGED_EVENT, (ev?: unknown) => {
+      // un j'aime : on corrige seulement sa carte, sans tout relire
+      if (estEvenementJaime(ev)) setPubs((l) => (l ? appliquerJaime(l, ev.id, ev.aime) : l));
+      else void chargerFil();
+    });
     return () => sub.remove();
   }, [pret, chargerFil]);
 
@@ -380,6 +399,24 @@ export default function AmisScreen() {
     </Pressable>
   ) : null;
 
+  // les gestes des cartes, stables (CartePublication est mémorisée)
+  const ouvrirPub = useCallback((p: Publication) => router.push({ pathname: '/publication/[id]', params: { id: p.id } }), [router]);
+  const quiAimePub = useCallback((p: Publication) => setQuiAime({ id: p.id, total: p.likes }), []);
+  const signalerPub = useCallback((x: Publication) => setSignalement({ cible: { type: 'post', id: x.id }, auteurId: x.author, pseudo: x.pseudo }), []);
+  const retirerPub = useCallback((id: string, auteur?: string) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur))), []);
+  // 8 décembre 2026 (passe premium) : « Suivre » disparaît tout de suite ; si le serveur refuse, il revient
+  const suivrePub = useCallback((p: Publication) => {
+    void geste({
+      appliquer: () => setPubs((l) => (l ? marquerSuivi(l, p.author, true) : l)),
+      serveur: () => suivre(p.author),
+      annuler: () => setPubs((l) => (l ? marquerSuivi(l, p.author, false) : l)),
+    }).then((r) => {
+      if (r.ok) return;
+      logger.warn('[amis] suivre', r.erreur);
+      montrerToast(traduire('Impossible de suivre {0}. {1}', p.pseudo, messageErreur(codeErreur(r.erreur))), 'erreur');
+    });
+  }, []);
+
   // ---- FIL ----
   const partieFil = (
     <>
@@ -405,15 +442,12 @@ export default function AmisScreen() {
           <CartePublication
             key={p.id}
             p={p}
-            onOuvrir={() => router.push({ pathname: '/publication/[id]', params: { id: p.id } })}
-            onProfil={() => voirAuteur(p)}
-            onQuiAime={() => setQuiAime({ id: p.id, total: p.likes })}
-            onSignaler={(x) => setSignalement({ cible: { type: 'post', id: x.id }, auteurId: x.author, pseudo: x.pseudo })}
-            onRetiree={(id, auteur) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur)))}
-            onSuivre={() => {
-              setPubs((l) => (l ?? []).map((x) => (x.author === p.author ? { ...x, followed_by_me: true } : x)));
-              void suivre(p.author).catch((e) => logger.warn('[amis] suivre', e));
-            }}
+            onOuvrir={ouvrirPub}
+            onProfil={voirAuteur}
+            onQuiAime={quiAimePub}
+            onSignaler={signalerPub}
+            onRetiree={retirerPub}
+            onSuivre={suivrePub}
           />
         ))
       ) : pubs && horsLigne ? (

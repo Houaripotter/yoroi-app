@@ -23,10 +23,19 @@ import { logger } from '@/lib/security/logger';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { FIL_CHANGED_EVENT, lireFil } from '@/lib/v2/social/fil';
+import { appliquerJaime, estEvenementJaime, fusionnerFil } from '@/lib/v2/social/filOptimiste';
 import { SqueletteFil } from '@/components/yoroi/v2/fil/Squelettes';
 import { StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
 import { TEINTE_ACTUALISER } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import type { Publication } from '@/lib/v2/social/fil';
+
+/** La clé d'une carte : l'identifiant de la publication, stable */
+const cle = (p: Publication) => p.id;
+
+/** L'espace entre deux cartes (stable : pas recréé à chaque rendu) */
+function Separateur() {
+  return <View style={{ height: 14 }} />;
+}
 
 export default function FilScreen() {
   const router = useRouter();
@@ -48,7 +57,8 @@ export default function FilScreen() {
   const charger = useCallback(async () => {
     try {
       const r = await lireFil(null);
-      setPubs(r);
+      // 8 décembre 2026 (passe premium) : les cartes inchangées gardent leur objet, rien ne clignote ni ne saute
+      setPubs((avant) => fusionnerFil(avant, r));
       setFin(r.length < 20);
       setErreur(null);
       setHorsLigne(false);
@@ -66,7 +76,11 @@ export default function FilScreen() {
   useEffect(() => {
     if (social.etape !== 'pret') return;
     void charger();
-    const sub = DeviceEventEmitter.addListener(FIL_CHANGED_EVENT, () => void charger());
+    const sub = DeviceEventEmitter.addListener(FIL_CHANGED_EVENT, (ev?: unknown) => {
+      // un j'aime : seule sa carte change, sans tout relire
+      if (estEvenementJaime(ev)) setPubs((l) => (l ? appliquerJaime(l, ev.id, ev.aime) : l));
+      else void charger();
+    });
     return () => sub.remove();
   }, [social.etape, charger]);
 
@@ -91,6 +105,12 @@ export default function FilScreen() {
     await charger();
     setTire(false);
   };
+
+  // 8 décembre 2026 (passe premium) : gestes stables, la carte mémorisée ne se redessine que si sa publication change
+  const ouvrir = useCallback((p: Publication) => router.push({ pathname: '/publication/[id]', params: { id: p.id } }), [router]);
+  const signaler = useCallback((p: Publication) => setSignalement({ cible: { type: 'post', id: p.id }, auteurId: p.author, pseudo: p.pseudo }), []);
+  const retirer = useCallback((id: string, auteur?: string) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur))), []);
+  const rendu = useCallback(({ item }: { item: Publication }) => <CartePublication p={item} onOuvrir={ouvrir} onSignaler={signaler} onRetiree={retirer} />, [ouvrir, signaler, retirer]);
 
   const entete = (
     <View style={{ gap: 16, marginBottom: 16 }}>
@@ -119,18 +139,16 @@ export default function FilScreen() {
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <FlatList
         data={pubs ?? []}
-        keyExtractor={(p) => p.id}
+        keyExtractor={cle}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 40, maxWidth: 640, width: '100%', alignSelf: 'center' }}
-        ItemSeparatorComponent={() => <View style={{ height: 14 }} />}
+        ItemSeparatorComponent={Separateur}
         ListHeaderComponent={entete}
-        renderItem={({ item }) => (
-          <CartePublication
-            p={item}
-            onOuvrir={() => router.push({ pathname: '/publication/[id]', params: { id: item.id } })}
-            onSignaler={(p) => setSignalement({ cible: { type: 'post', id: p.id }, auteurId: p.author, pseudo: p.pseudo })}
-            onRetiree={(id, auteur) => setPubs((l) => (l ?? []).filter((x) => x.id !== id && (!auteur || x.author !== auteur)))}
-          />
-        )}
+        renderItem={rendu}
+        // défilement fluide : peu de cartes rendues hors écran, rendu par petits paquets
+        initialNumToRender={4}
+        maxToRenderPerBatch={4}
+        windowSize={7}
+        updateCellsBatchingPeriod={40}
         ListEmptyComponent={
           pubs && horsLigne ? (
             <CarteHorsLigne onReessayer={charger} />

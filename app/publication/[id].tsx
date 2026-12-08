@@ -21,6 +21,8 @@ import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { commenter, FIL_CHANGED_EVENT, LONGUEUR_COMMENTAIRE, lireCommentaires, lirePublication, supprimerCommentaire } from '@/lib/v2/social/fil';
 import type { Commentaire, Publication } from '@/lib/v2/social/fil';
+import { geste } from '@/lib/v2/social/filOptimiste';
+import { SquelettePublication } from '@/components/yoroi/v2/fil/Squelettes';
 
 export default function PublicationScreen() {
   const router = useRouter();
@@ -56,20 +58,42 @@ export default function PublicationScreen() {
     return () => sub.remove();
   }, [social.etape, charger]);
 
+  // 8 décembre 2026 (passe premium) : le commentaire s'affiche tout de suite (un peu pâle, « Envoi »), le champ se vide ;
+  // le serveur vérifie puis confirme. S'il refuse, le commentaire disparaît, ton texte revient dans le champ, avec la raison.
   const envoyer = async () => {
     if (!id || !texte.trim()) return;
     if (!(await demanderRegles())) return false;
+    const moi = social.etape === 'pret' ? social.moi : null;
+    const brouillon = texte;
+    const temp: Commentaire = {
+      id: `envoi_${Date.now()}`,
+      author: moi?.id ?? '',
+      pseudo: moi?.pseudo ?? traduire('Toi'),
+      avatar_key: moi?.avatar_key ?? 'kabuto',
+      body: brouillon.trim().slice(0, LONGUEUR_COMMENTAIRE),
+      created_at: new Date().toISOString(),
+      is_mine: true,
+      can_delete: false,
+    };
     setOccupe(true);
     setErreur(null);
-    try {
-      await commenter(String(id), texte);
-      setTexte('');
-      return true;
-    } catch (e) {
-      setErreur(messageErreur(codeErreur(e)));
-    } finally {
-      setOccupe(false);
+    const r = await geste({
+      appliquer: () => {
+        setComs((l) => [...l, temp]);
+        setTexte('');
+      },
+      serveur: () => commenter(String(id), brouillon),
+      annuler: () => {
+        setComs((l) => l.filter((x) => x.id !== temp.id));
+        setTexte((t) => t || brouillon);
+      },
+    });
+    setOccupe(false);
+    if (!r.ok) {
+      setErreur(messageErreur(codeErreur(r.erreur)));
+      return false;
     }
+    return true;
   };
 
   const supprimer = (cm: Commentaire) =>
@@ -91,32 +115,39 @@ export default function PublicationScreen() {
           />
         ) : pub === null ? (
           <Message texte={erreur ?? traduire('Cette publication n’est plus disponible.')} />
+        ) : social.etape === 'pret' || social.etape === 'chargement' ? (
+          <SquelettePublication />
         ) : null}
 
         {pub ? (
           <View style={{ gap: 10 }}>
-            {coms.map((cm) => (
+            {coms.map((cm) => {
+              const envoi = cm.id.startsWith('envoi_');
+              return (
               <Pressable
                 key={cm.id}
+                disabled={envoi}
                 onLongPress={() => {
                   if (cm.can_delete) supprimer(cm);
                   else setSignalement({ cible: { type: 'comment', id: cm.id }, auteurId: cm.author, pseudo: cm.pseudo });
                 }}
                 accessibilityHint={cm.can_delete ? traduire('Appui long pour supprimer') : traduire('Appui long pour signaler')}
-                style={{ flexDirection: 'row', gap: 10, padding: 12, borderRadius: 18, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.04)' : c.background }}
+                accessibilityLabel={`${cm.pseudo}, ${cm.body}`}
+                style={{ flexDirection: 'row', gap: 10, padding: 12, borderRadius: 18, opacity: envoi ? 0.55 : 1, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.04)' : c.background }}
               >
                 <Avatar cle={cm.avatar_key} taille={36} />
                 <View style={{ flex: 1, gap: 2 }}>
                   <Ink size={13.5} weight="black">
                     {cm.pseudo}
-                    <Ink size={12} weight="medium" color={c.textMuted}>{`  ${ilYA(cm.created_at)}`}</Ink>
+                    <Ink size={12} weight="medium" color={c.textMuted}>{`  ${envoi ? traduire('Envoi') : ilYA(cm.created_at)}`}</Ink>
                   </Ink>
                   <Ink size={15} weight="medium" style={{ lineHeight: 21 }}>
                     {cm.body}
                   </Ink>
                 </View>
               </Pressable>
-            ))}
+              );
+            })}
             <Champ
               value={texte}
               onChangeText={(t) => setTexte(t.slice(0, LONGUEUR_COMMENTAIRE))}

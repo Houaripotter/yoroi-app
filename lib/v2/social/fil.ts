@@ -20,6 +20,7 @@ import { getSportName } from '@/lib/sports';
 import { traduire } from '@/lib/i18n/tr';
 import { garderLien, lienEnCache } from './filCache';
 import type { CacheLiens } from './filCache';
+import type { EvenementJaime } from './filOptimiste';
 
 /** Émis quand une publication, un j'aime, un commentaire ou un abonnement change */
 export const FIL_CHANGED_EVENT = 'YOROI_FIL_CHANGED';
@@ -294,11 +295,16 @@ export async function supprimerPublication(p: Pick<Publication, 'id' | 'photo_pa
   changer();
 }
 
-/** Aimer ou ne plus aimer. Renvoie vrai si c'est aimé après l'appui. */
+/**
+ * Aimer ou ne plus aimer. Renvoie vrai si c'est aimé après l'appui.
+ * 8 décembre 2026 (passe premium) : l'événement dit QUEL j'aime a changé ; les fils ouverts corrigent seulement
+ * cette carte au lieu de tout relire (plus de rechargement à chaque cœur, la position de lecture reste).
+ */
 export async function basculerJaime(id: string): Promise<boolean> {
-  const r = await rpc<boolean>('toggle_like', { p_post: id });
-  changer();
-  return !!r;
+  const r = !!(await rpc<boolean>('toggle_like', { p_post: id }));
+  const ev: EvenementJaime = { genre: 'jaime', id, aime: r };
+  DeviceEventEmitter.emit(FIL_CHANGED_EVENT, ev);
+  return r;
 }
 
 export async function masquerPublication(id: string): Promise<void> {
