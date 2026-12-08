@@ -358,18 +358,33 @@ export async function quitterConversation(conv: string): Promise<void> {
   await sb().from('membres').delete().eq('conversation_id', conv).eq('membre', id);
 }
 
+/* 8 décembre 2026 (sécurité) : les autres membres ne montrent plus jusqu'où ils ont lu ni leurs réglages */
+const COLONNES_MEMBRE_AUTRES = 'conversation_id, membre, role, arrive_le';
+
+/** Mes propres lignes de membres, en entier : par la fonction du serveur, sinon par l'ancienne lecture */
+export async function mesLignesMembres(id: string): Promise<Membre[]> {
+  const r = await sb().rpc('mes_lignes_membres');
+  if (!r.error) return (r.data as Membre[] | null) ?? [];
+  const { data } = await sb().from('membres').select('*').eq('membre', id);
+  return (data as Membre[] | null) ?? [];
+}
+
 /** Toutes mes conversations, avec le dernier message et le nombre de non lus */
 export async function mesConversations(): Promise<ConvListe[]> {
   const id = await monId();
   if (!id) return [];
-  const { data: mien } = await sb().from('membres').select('conversation_id').eq('membre', id);
-  const ids = ((mien as { conversation_id: string }[]) ?? []).map((m) => m.conversation_id);
+  // 8 décembre 2026 (sécurité) : mes lignes de membres en entier (lu, sourdine, épinglée, archivée),
+  // et pour les autres seulement conversation, membre et rôle. Jusqu'où ils ont lu passe par lectures().
+  const mesLignes = await mesLignesMembres(id);
+  const ids = mesLignes.map((m) => m.conversation_id);
   if (ids.length === 0) return [];
   const [{ data: convs }, { data: membres }] = await Promise.all([
     sb().from('conversations').select('*').in('id', ids),
-    sb().from('membres').select('*').in('conversation_id', ids),
+    sb().from('membres').select(COLONNES_MEMBRE_AUTRES).in('conversation_id', ids),
   ]);
-  const tousMembres = (membres as Membre[]) ?? [];
+  const tousMembres = ((membres as unknown as Membre[]) ?? []).map((m) => (m.membre === id
+    ? mesLignes.find((x) => x.conversation_id === m.conversation_id) ?? m
+    : m));
   const autres = Array.from(new Set(tousMembres.filter((m) => m.membre !== id).map((m) => m.membre)));
   const lesProfils = await profils(autres);
   const res: ConvListe[] = [];

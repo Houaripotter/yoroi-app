@@ -752,6 +752,8 @@ export default function Conversation() {
   };
 
   /* ---------------------------------------------------------------- mentions @pseudo (18 novembre 2026) */
+  // 8 décembre 2026 (sécurité du Chat) : un admin du groupe peut supprimer le message d'un autre membre
+  const moiAdmin = conv?.type === 'groupe' && !!conv.membres?.some((x) => x.membre === moi.id && x.role === 'admin');
   const idsMembres = (conv?.membres ?? []).map((x) => x.membre).join(',');
   useEffect(() => {
     if (conv?.type !== 'groupe' || !idsMembres) return;
@@ -1841,6 +1843,14 @@ export default function Conversation() {
             <MenuLigne icone="pin" label={menu?.epingle ? 'Désépingler' : 'Épingler'} onPress={async () => { const mm = menu; setMenu(null); if (mm) { try { await api.epingler(mm.id, !mm.epingle); void charger(); } catch (e) { setErreur(api.raisonErreur(e)); } } }} />
             {menu?.auteur !== moi.id ? <MenuLigne danger icone="flag" label="Signaler" onPress={() => { const mm = menu; setMenu(null); if (mm) router.push({ pathname: '/messenger/signaler', params: { message: mm.id, personne: mm.auteur ?? '', copie: mm.corps } }); }} /> : null}
             {menu?.auteur === moi.id ? <MenuLigne icone="trash" label="Supprimer" danger onPress={async () => { const mm = menu; setMenu(null); if (mm) { await api.supprimerMessage(mm.id); void charger(); } }} /> : null}
+            {/* 8 décembre 2026 : un admin supprime pour tout le monde le message d'un autre membre, après confirmation */}
+            {menu && menu.auteur && menu.auteur !== moi.id && moiAdmin && menu.type !== 'systeme' ? <MenuLigne icone="trash" label="Supprimer" danger onPress={() => {
+              const mm = menu; setMenu(null);
+              if (mm) dialogue('Supprimer', 'Il disparaît pour tout le monde.', [
+                { text: 'Annuler', style: 'cancel' },
+                { text: 'Supprimer', style: 'destructive', onPress: () => { api.supprimerMessage(mm.id).then(() => { void charger(); }, (e) => setErreur(api.raisonErreur(e))); } },
+              ], 'trash-outline');
+            }} /> : null}
           </View>
         </PressableDoux>
       </Modal>

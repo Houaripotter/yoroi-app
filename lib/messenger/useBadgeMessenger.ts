@@ -23,7 +23,8 @@ async function compter(): Promise<BadgeMessenger> {
   if (!id) return VIDE;
 
   const [{ data: mien }, { count: demandes }] = await Promise.all([
-    sb().from('membres').select('conversation_id, lu_jusqua').eq('membre', id),
+    // 8 décembre 2026 (sécurité) : mes lignes de membres par une fonction du serveur, l'ancienne lecture en secours
+    sb().rpc('mes_lignes_membres').then((r) => (r.error ? sb().from('membres').select('conversation_id, lu_jusqua').eq('membre', id) : r)),
     sb().from('demandes').select('id', { count: 'exact', head: true }).eq('pour', id).eq('etat', 'en_attente'),
   ]);
   const lignes = (mien as { conversation_id: string; lu_jusqua: string }[]) ?? [];
