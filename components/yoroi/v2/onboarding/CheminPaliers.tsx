@@ -37,7 +37,7 @@ const bez = (p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt => {
   };
 };
 
-export const COULEUR_SANS_YOROI = '#E8833A';
+export const COULEUR_SANS_YOROI = '#A3A8B8';
 
 export function CheminPaliers({ start, target, width, height = 168, endLabel, sansYoroi = false }: { start: number; target: number; width: number; height?: number; endLabel?: string | null; /** 8 decembre 2026 (paywall) : la ligne « sans YOROI » sur le meme graphique, une illustration sans chiffre */ sansYoroi?: boolean }) {
   const c = useColors();
@@ -68,7 +68,7 @@ export function CheminPaliers({ start, target, width, height = 168, endLabel, sa
   const bornes = [0, ...paliers.map((p) => indicePour(p.kg))];
   const troncons = paliers.map((_, i) => {
     const pts = echantillons.slice(bornes[i], Math.max(bornes[i] + 1, bornes[i + 1]) + 1);
-    return { d: pts.map((q, k) => `${k ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' '), couleur: i < 3 ? couleurPalier(i).rond : c.accent };
+    return { d: pts.map((q, k) => `${k ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' '), couleur: i < 3 && !sansYoroi ? couleurPalier(i).rond : c.accent };
   });
   // 8 decembre 2026 (Houari) : sans YOROI, des hauts et des bas qui ne descendent pas vraiment (aucun chiffre)
   const amp = (p3.y - p0.y) * 0.32;
@@ -89,7 +89,8 @@ export function CheminPaliers({ start, target, width, height = 168, endLabel, sa
           const q = pointPour(p.kg);
           const dernier = i === paliers.length - 1;
           if (dernier) return <Circle key={i} cx={q.x} cy={q.y} r={7.5} fill={c.ink} stroke="#FFFFFF" strokeWidth={2.5} />;
-          const col = couleurPalier(i).rond;
+          // 8 decembre 2026 (Houari) : sur le paywall, une seule couleur pour la ligne YOROI
+          const col = sansYoroi ? c.accent : couleurPalier(i).rond;
           // le prochain palier porte un anneau autour de son rond, comme a l'accueil
           return (
             <React.Fragment key={i}>
@@ -112,7 +113,7 @@ export function CheminPaliers({ start, target, width, height = 168, endLabel, sa
           </View>
         ) : (
           <View key={i} style={{ position: 'absolute', left: q.x + 8, top: down ? q.y - 26 : q.y + 10 }}>
-            <Ink size={12} weight="black" color={couleurPalier(i).texte}>{kg(p.kg)}</Ink>
+            <Ink size={12} weight="black" color={sansYoroi ? c.accent : couleurPalier(i).texte}>{kg(p.kg)}</Ink>
           </View>
         );
       })}

@@ -16,7 +16,7 @@ import { Animated, Easing, StyleSheet, View, useWindowDimensions } from 'react-n
 import * as Haptics from 'expo-haptics';
 import { ToriiImage } from '@/components/yoroi/v2/charts/ToriiImage';
 import { Ionicons } from '@expo/vector-icons';
-import { CheminPaliers, COULEUR_SANS_YOROI, couleurPalier } from '@/components/yoroi/v2/onboarding/CheminPaliers';
+import { CheminPaliers, COULEUR_SANS_YOROI } from '@/components/yoroi/v2/onboarding/CheminPaliers';
 import { PiedArrivee } from '@/components/yoroi/v2/premium/TonPlan';
 import { kg } from '@/components/yoroi/v2/onboarding/ui';
 import { PAS_UNE_PROMESSE } from '@/lib/v2/pesee/estimation';
@@ -39,9 +39,7 @@ export function PlanPaywall({ plan }: { plan: PlanVue }) {
       {/* 8 decembre 2026 (Houari) : les deux lignes sur le meme graphique, chacune sa couleur */}
       <View style={st.legende}>
         <View style={st.legendeItem}>
-          <View style={[st.trait, { flexDirection: 'row', overflow: 'hidden' }]}>
-            {[couleurPalier(0).rond, couleurPalier(1).rond, couleurPalier(2).rond, T.acc].map((col) => <View key={col} style={{ flex: 1, backgroundColor: col }} />)}
-          </View>
+          <View style={[st.trait, { backgroundColor: T.acc }]} />
           <Txt style={[st.legendeTxt, { color: T.ink }]}>{traduire('Avec YOROI')}</Txt>
         </View>
         <View style={st.legendeItem}>
@@ -52,15 +50,15 @@ export function PlanPaywall({ plan }: { plan: PlanVue }) {
       {/* 8 decembre 2026 (Houari) : deux paliers, puis ton objectif avec le torii (un dernier palier sous le cap ne donnait pas envie) */}
       <View style={st.paliers}>
         {plan.paliers.slice(0, 2).map((p, k) => (
-          <View key={k} style={[st.palier, { borderColor: couleurPalier(k).rond, backgroundColor: T.bg }]}>
-            <Txt style={[st.palierNom, { color: couleurPalier(k).texte }]}>{traduire('PALIER {0}', k + 1)}</Txt>
+          <View key={k} style={[st.palier, { borderColor: T.line, backgroundColor: T.bg }]}>
+            <Txt style={[st.palierNom, { color: T.sub }]}>{traduire('PALIER {0}', k + 1)}</Txt>
             <Txt style={[st.palierKg, { color: T.ink }]}>{`${kg(p)} kg`}</Txt>
           </View>
         ))}
-        <View style={[st.palier, st.objectif, { borderColor: '#C7362F', backgroundColor: T.bg }]}>
+        <View style={[st.palier, st.objectif, { borderColor: T.acc, backgroundColor: T.bg }]}>
           <View style={st.objectifTete}>
             <ToriiImage width={16} />
-            <Txt style={[st.palierNom, { color: '#C7362F' }]}>{traduire('OBJECTIF')}</Txt>
+            <Txt style={[st.palierNom, { color: T.acc }]}>{traduire('OBJECTIF')}</Txt>
           </View>
           <Txt style={[st.palierKg, { color: T.ink }]}>{`${kg(plan.target)} kg`}</Txt>
         </View>
