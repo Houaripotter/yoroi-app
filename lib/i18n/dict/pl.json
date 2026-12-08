@@ -26149,5 +26149,7 @@
 "Discussion, {0} messages non lus§many": "Dyskusja, {0} nieprzeczytanych wiadomości",
 "Vue par {0} personnes§many": "Wyświetlenia: {0}",
 "{0} nouveaux messages§many": "{0} nowych wiadomości",
-"{0} demandes d’ajout à valider§many": "{0} próśb o dodanie do zatwierdzenia"
+"{0} demandes d’ajout à valider§many": "{0} próśb o dodanie do zatwierdzenia",
+"Tu peux la signaler ou bloquer {0}. {0} n’est jamais prévenu.": "Możesz zgłosić lub zablokować użytkownika {0}. Użytkownik {0} nigdy nie zostanie poinformowany.",
+"Une demande d’ajout à valider": "Jedna prośba o dodanie do zatwierdzenia"
 }
