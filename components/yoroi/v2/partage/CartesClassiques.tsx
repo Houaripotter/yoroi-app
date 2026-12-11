@@ -72,15 +72,17 @@ const CALQUES: Record<'face' | 'dos', Partial<Record<ZoneId, ImageSourcePropType
   },
 };
 
-const EMOJI: Record<ObjetPoids, string> = { gorille: '🦍', moto: '🏍️', cheval: '🐎', voiture: '🚗', rhinoceros: '🦏', elephant: '🐘', bus: '🚌', avion: '✈️' };
 /**
- * 8 décembre 2026 : les illustrations de l'app quand elles existent (moto, cheval, voiture, avion) ; le gorille,
- * le rhinocéros, l'éléphant et le bus gardent leur dessin simple en attendant une vraie illustration.
+ * Les illustrations de l'app pour l'équivalent en objets, mêmes autocollants que le reste de l'app.
+ * 11 décembre 2026 (Houari : « plus aucun emoji sur une carte ») : seuls ces objets sont proposés
+ * (OBJETS_ILLUSTRES, lib/v2/seance/equivalentPoids.ts). Pour en brancher un nouveau : son image ici et son id là-bas.
  */
-const ILLUSTRATION: Partial<Record<ObjetPoids, ImageSourcePropType>> = {
+export const ILLUSTRATION: Partial<Record<ObjetPoids, ImageSourcePropType>> = {
   moto: require('@/assets/stickers/moto.webp'),
   cheval: require('@/assets/avatars/app/stickers/vehicule_cheval.png'),
   voiture: require('@/assets/stickers/voiture.webp'),
+  helicoptere: require('@/assets/stickers/helicoptere.webp'),
+  ambulance: require('@/assets/stickers/ambulance.webp'),
   avion: require('@/assets/stickers/avion.webp'),
 };
 
@@ -141,7 +143,8 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
         <Image source={LOGO} style={{ width: 22 * k, height: 22 * k }} resizeMode="contain" />
         <Text style={T(19, 'black', ENCRE, { letterSpacing: 1.5 * k })}>YOROI</Text>
       </View>
-      {pseudo ? <Text style={T(15, 'medium')}>@{pseudo}</Text> : null}
+      {/* 11 décembre 2026 : le nom choisi dans « Nom sur tes cartes », déjà prêt (@pseudo, prénom, ou rien) */}
+      {pseudo ? <Text numberOfLines={1} style={T(15, 'medium', undefined, { flexShrink: 1, marginLeft: 10 * k, textAlign: 'right' })}>{pseudo}</Text> : null}
     </View>
   );
   const Medaille = ({ t = 18 }: { t?: number }) => (
@@ -299,7 +302,7 @@ export function CarteClassiqueVue({ s, carte, taille, pseudo, fond, photo, cache
         <Text style={T(17, 'bold')}>{traduire('Tu as soulevé un total de')}</Text>
         <Text style={T(46, 'black')}>{milliers(s.volumeKg)} kg</Text>
         {e ? <Text style={T(14, 'medium', ENCRE, { textAlign: 'center' })}>{phraseEquivalent(e)}</Text> : null}
-        {e && ILLUSTRATION[e.objet] ? <Image source={ILLUSTRATION[e.objet]!} style={{ width: 130 * k, height: 130 * k, marginTop: 4 * k }} resizeMode="contain" /> : e ? <Text style={{ fontSize: 110 * k, marginTop: 6 * k }}>{EMOJI[e.objet]}</Text> : null}
+        {e && ILLUSTRATION[e.objet] ? <Image source={ILLUSTRATION[e.objet]!} style={{ width: 130 * k, height: 130 * k, marginTop: 4 * k }} resizeMode="contain" /> : null}
       </View>
     );
   } else if (carte === 'record') {
