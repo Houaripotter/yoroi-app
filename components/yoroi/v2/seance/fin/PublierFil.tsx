@@ -1,6 +1,8 @@
 /**
  * 5 decembre 2026 (maquette 5, Houari) : publier la seance dans le fil, juste a la fin, quand on est fier.
  * Un geste : ouvre l'ecran Publier avec la seance deja jointe (resume sans poids ni donnees sante).
+ * 11 decembre 2026 (Houari) : ouvre d'abord les cartes de la seance (app/partage-seance.tsx) ; on en choisit une,
+ * puis Publier (le fil) ou Story. L'ecran texte seul reste dans le fil.
  */
 import React from 'react';
 import { Pressable, View } from 'react-native';
@@ -29,7 +31,7 @@ export function PublierFil({ onPress }: { onPress: () => void }) {
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <Ink size={16} weight="black" color={creme.texte}>{traduire('Publier dans le fil')}</Ink>
-        <Ink size={12.5} weight="bold" color={theme.colors.textSecondary}>{traduire('Tes amis la voient. Jamais ton poids ni ta santé.')}</Ink>
+        <Ink size={12.5} weight="bold" color={theme.colors.textSecondary}>{traduire('Choisis ta carte, puis Publier ou Story.')}</Ink>
       </View>
       <ChevronRight size={22} color={creme.texte} strokeWidth={2.4} />
     </Pressable>

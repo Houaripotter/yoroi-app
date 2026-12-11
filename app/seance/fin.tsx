@@ -18,7 +18,7 @@
 import { usePersonnageUtilisateur } from '@/components/yoroi/v2/perso/usePersonnageUtilisateur';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Ornement } from '@/components/yoroi/v2/ornements/Ornement';
-import { AppState, BackHandler, Pressable, ScrollView, View } from 'react-native';
+import { AppState, BackHandler, DeviceEventEmitter, Pressable, ScrollView, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { notificationAsync, NotificationFeedbackType } from '@/lib/v2/vibrations';
@@ -37,6 +37,8 @@ import { createSlotFromIdea, loadSessionExtras, slotIdeaText } from '@/lib/v2/se
 import type { SessionExtras } from '@/lib/v2/seance/extras';
 import { fmtMinutes, fmtNum } from '@/lib/v2/seance/format';
 import { getSeanceResult } from '@/lib/v2/seance/save';
+import { SEANCE_MONTRE_RATTACHEE_EVENT } from '@/lib/v2/seance/lierMontre';
+import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { sportTint } from '@/lib/v2/seance/sportVisuals';
 import { accordSouleve, exercisesOf, formatTonnage, setsCount, tonnage } from '@/lib/v2/trainingWeek';
 import { cardioFait, libelleCardio } from '@/lib/v2/seances/cardioJour';
@@ -97,6 +99,23 @@ export default function SeanceFin() {
     getTrainingById(id).then((t) => setCardio(cardioFait(exercisesOf(t))), () => setCardio(null));
   }, [id]);
   const [result, setResult] = useState<SeanceResult | null>(null);
+  // 11 décembre 2026 : l'entraînement de la montre vient d'être relié à cette séance (lib/v2/seance/lierMontre.ts) :
+  // la durée réelle et la distance de la montre remplacent celles du chrono
+  useEffect(() => {
+    if (!id) return;
+    const sub = DeviceEventEmitter.addListener(SEANCE_MONTRE_RATTACHEE_EVENT, (e: { id?: number } | undefined) => {
+      if (e?.id !== id) return;
+      getTrainingById(id)
+        .then((t) => {
+          if (!t) return;
+          setResult((r) => (r ? { ...r, durationMin: t.duration_minutes ?? r.durationMin, distance: t.distance ?? r.distance } : r));
+          setCardio(cardioFait(exercisesOf(t)));
+          montrerToast(traduire('Les données de ta montre sont reliées à ta séance'), 'ok');
+        })
+        .catch(() => undefined);
+    });
+    return () => sub.remove();
+  }, [id]);
   const [reward, setReward] = useState<Reward | null>(null);
   const [extras, setExtras] = useState<SessionExtras | null>(null);
   const [slotDone, setSlotDone] = useState<'idle' | 'busy' | 'done'>('idle');
@@ -353,8 +372,9 @@ export default function SeanceFin() {
               ) : null;
             })()}
             <RecordsSeance lignes={records} anime={anime} />
-            {/* 5 décembre 2026 : publier la séance dans le fil, au moment où on est fier (maquette 5) */}
-            {result && id ? <PublierFil onPress={() => router.push('/publier?seance=1' as any)} /> : null}
+            {/* 5 décembre 2026 : publier la séance dans le fil, au moment où on est fier (maquette 5).
+                11 décembre 2026 (Houari) : d'abord les cartes de la séance (partage-seance), on choisit, puis Publier ou Story */}
+            {result && id ? <PublierFil onPress={() => router.push(`/partage-seance?id=${id}` as any)} /> : null}
             {/* 7 décembre 2026 (Houari) : la fiche dans le fil INRO, et des points dans la ligue INRO */}
             {result && id ? <PartagerInro /> : null}
             {/* 5 décembre 2026 : le mot du coach, ce qui a progressé et la prochaine fois (lib/v2/coach/coachPartout.ts) */}
