@@ -237,7 +237,7 @@ export const SessionCard = React.memo(React.forwardRef<View, SessionCardProps>(
 
     const figure = figureFor({ personnage: id.personnage, rankIndex: id.rankIndex, genre: id.genre, sport: training.sport });
     const figW = Math.round(width * 0.46);
-    const name = userName && userName !== 'Champion' ? userName : id.name;
+    const name = userName && userName !== 'Champion' ? userName : id.nomCarte;
 
     const renderCombat = (pp: CardPalette) => {
       if (!combat || !combatRounds) return null;

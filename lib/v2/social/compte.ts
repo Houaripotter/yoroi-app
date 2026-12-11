@@ -12,6 +12,7 @@ import { codeAppleFrais, oublierFournisseur } from './connexion';
 import { classer, lundisDeLaPeriode } from './classement';
 import { CLE_DERNIER_ENVOI, CLE_FILE, CLE_KILOS, CLE_POIDS, noterPartagePoids } from './envoi';
 import type { EntreeClassement, LigneServeur, Metrique, Periode, ProfilAmi } from './classement';
+import { CLE_PSEUDO_SOCIAL } from '@/lib/v2/partage/nomCarte';
 
 export interface MonProfil {
   id: string;
@@ -147,6 +148,12 @@ export async function lireMonProfil(): Promise<MonProfil | null> {
 export async function enregistrerProfil(pseudo: string, avatar: AvatarCle | string, quinzeAnsOuPlus: boolean): Promise<MonProfil> {
   const p = await rpc<MonProfil>('save_profile', { p_pseudo: pseudo.trim(), p_avatar_key: avatar, p_age_15_plus: quinzeAnsOuPlus });
   changer();
+  // 11 décembre 2026 : le pseudo gardé pour les cartes partagées (« Nom sur tes cartes »), qui suivent tout de suite
+  const garde = (p?.pseudo ?? pseudo).trim();
+  if (garde) {
+    await AsyncStorage.setItem(CLE_PSEUDO_SOCIAL, garde).catch(() => undefined);
+    DeviceEventEmitter.emit('YOROI_PROFILE_CHANGED');
+  }
   return p;
 }
 

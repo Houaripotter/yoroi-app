@@ -78,7 +78,7 @@ export const DuelCard = React.memo(
             <CardTop p={p} label={sportLabel} size={0.9} />
 
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              {side(myName || id.name || 'Moi', myBelt, 'flex-start')}
+              {side(myName || id.nomCarte || 'Moi', myBelt, 'flex-start')}
               <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: p.accent, alignItems: 'center', justifyContent: 'center' }}>
                 <Ink size={12} weight="black" color="#FFFFFF">VS</Ink>
               </View>

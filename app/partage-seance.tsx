@@ -18,7 +18,7 @@
  * Actions comme Instagram : Publier et Story côte à côte, puis Enregistrer et Partager.
  */
 import React, { createRef, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, ScrollView, Switch, View, useWindowDimensions } from 'react-native';
+import { DeviceEventEmitter, FlatList, Pressable, ScrollView, Switch, View, useWindowDimensions } from 'react-native';
 import type { View as VueRN } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -52,6 +52,8 @@ import type { MoisClassique } from '@/lib/v2/partage/moisClassique';
 import { pickCardPhoto } from '@/lib/v2/partage/capture';
 import { partagerTexte } from '@/lib/v2/partage/texte';
 import { useCardIdentity } from '@/lib/v2/partage/identity';
+import { ecrireChoixNomCarte } from '@/lib/v2/partage/nomCarte';
+import type { ChoixNomCarte } from '@/lib/v2/partage/nomCarte';
 import { getTrainings } from '@/lib/database';
 import type { Training } from '@/lib/database';
 import { dedupeTrainings } from '@/lib/v2/seances/dedupe';
@@ -197,7 +199,18 @@ export default function PartageSeance() {
 
   const bilan: MoisClassique | null = useMemo(() => (tous ? bilanDuMois(tous, mois) : null), [tous, mois]);
   const moisActifs = useMemo(() => new Set((tous ?? []).map((x) => String(x.date ?? '').slice(0, 7))), [tous]);
-  const pseudo = (ident.name || '').replace(/\s+/g, '').toLowerCase();
+  // 11 décembre 2026 (Houari) : le nom en bas des cartes suit « Nom sur tes cartes » : prénom, @pseudo ou rien
+  const pseudo = ident.nomCarte;
+  const prenom = (ident.name || '').trim();
+  const choisirNom = (ch: ChoixNomCarte) => {
+    if (ch === ident.choixNom) return;
+    void ecrireChoixNomCarte(ch).then(() => DeviceEventEmitter.emit('YOROI_PROFILE_CHANGED'));
+  };
+  const choixNoms: { ch: ChoixNomCarte; label: string }[] = [
+    ...(prenom ? [{ ch: 'prenom' as const, label: prenom }] : []),
+    ...(ident.pseudo ? [{ ch: 'pseudo' as const, label: `@${ident.pseudo.replace(/^@+/, '')}` }] : []),
+    { ch: 'rien', label: traduire('Rien') },
+  ];
 
   // les options d'une carte de Mes cartes : son dessin (B), ou posée sur ta photo (A) quand le fond est Ta photo
   const surPhoto = fond === 'photo' && !!photo;
@@ -517,6 +530,15 @@ export default function PartageSeance() {
                 </View>
                 <Switch value={cacher} onValueChange={changerCacher} accessibilityLabel={traduire('Cacher mes charges')} />
               </View>
+              {/* 11 décembre 2026 : le nom écrit sur les cartes, retenu pour les fois suivantes */}
+              {choixNoms.length > 1 ? (
+                <View style={{ gap: 10, marginTop: 8 }}>
+                  <Ink size={12} weight="black" color={c.textSecondary} style={{ letterSpacing: 1.2 }}>{traduire('NOM SUR TES CARTES')}</Ink>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                    {choixNoms.map((x) => <Pastille key={x.ch} actif={ident.choixNom === x.ch} label={x.label} onPress={() => choisirNom(x.ch)} />)}
+                  </View>
+                </View>
+              ) : null}
             </View>
             <Ink size={12.5} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', marginTop: 18 }}>{traduire('Tague @yoroi.app sur tes stories')}</Ink>
 

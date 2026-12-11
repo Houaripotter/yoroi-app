@@ -80,7 +80,8 @@ export default function PublierScreen() {
   const fondVu: FondClassique = photo ? 'photo' : fondCarte;
   const photoVue = photo ?? photoFond;
   const cartes = seanceCarte ? cartesDisponibles(seanceCarte, cacherCarte) : [];
-  const pseudoCarte = (ident.name || '').replace(/\s+/g, '').toLowerCase();
+  // 11 décembre 2026 : le nom choisi dans « Nom sur tes cartes » (prénom, @pseudo ou rien), comme l'écran Partager
+  const pseudoCarte = ident.nomCarte;
   const [erreur, setErreur] = useState<string | null>(null);
   // 6 décembre 2026 (compte commun) : partager aussi dans le fil d'INRO, seulement si tu as un profil INRO
   const [aInro, setAInro] = useState(false);

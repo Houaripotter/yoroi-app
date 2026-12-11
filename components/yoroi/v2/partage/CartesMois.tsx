@@ -60,7 +60,8 @@ export function CarteMoisVue({ m, carte, taille, pseudo, fond, photo, cacher }: 
         <Image source={LOGO} style={{ width: 22 * k, height: 22 * k }} resizeMode="contain" />
         <Text style={T(19, 'black', pal.encre, { letterSpacing: 1.5 * k })}>YOROI</Text>
       </View>
-      {pseudo ? <Text style={T(15, 'medium')}>@{pseudo}</Text> : null}
+      {/* 11 décembre 2026 : le nom choisi dans « Nom sur tes cartes », déjà prêt (@pseudo, prénom, ou rien) */}
+      {pseudo ? <Text numberOfLines={1} style={T(15, 'medium', undefined, { flexShrink: 1, marginLeft: 10 * k, textAlign: 'right' })}>{pseudo}</Text> : null}
     </View>
   );
 
