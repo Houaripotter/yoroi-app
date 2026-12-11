@@ -44,3 +44,52 @@ export function encoreUnRecord(sets: readonly SerieRec[], index: number): boolea
   const s = sets[index];
   return !!s?.record && sets.some((x, j) => j !== index && x.done && !!x.record);
 }
+
+type ExoRec<T extends SerieRec> = { id: string; name: string; sets: readonly (T & { id: string; type?: string })[] };
+
+/**
+ * 11 décembre 2026 (Houari : « les records ne s'affichent plus ») : une série validée depuis la Dynamic Island ou
+ * la montre n'était jamais comparée à ton record (lib/v2/seance/actionsIle.ts ne tamponne pas). Les séries qui
+ * viennent d'être faites (pas faites dans `avant`, faites dans `apres`) sont comparées, dans l'ordre, à ton
+ * historique et aux séries déjà faites avant elles. Les autres séries ne bougent pas. Les séries en plaques
+ * gardent leur règle à part. Renvoie les exercices et les séries devenues des records.
+ */
+export function tamponnerRecords<T extends SerieRec, E extends ExoRec<T>>(avant: readonly E[], apres: readonly E[], meilleursDe: (nom: string) => Meilleurs): { exercises: E[]; records: string[] } {
+  const records: string[] = [];
+  const exercises = apres.map((e) => {
+    const ancien = avant.find((x) => x.id === e.id);
+    const dejaFaites = new Set((ancien?.sets ?? []).filter((s) => s.done).map((s) => s.id));
+    const neuves = e.sets.filter((s) => s.done && !dejaFaites.has(s.id) && s.type !== 'warmup' && enKilos(s));
+    if (!neuves.length) return e;
+    const h = meilleursDe(e.name);
+    if (!h) return e;
+    const faites: SerieRec[] = [];
+    let change = false;
+    const sets = e.sets.map((s) => {
+      if (!s.done) return s;
+      let suite = s;
+      if (neuves.includes(s)) {
+        const rec = estRecord(s, faites, h);
+        if (rec) records.push(s.id);
+        if (rec !== !!s.record) {
+          suite = { ...s, record: rec };
+          change = true;
+        }
+      }
+      faites.push(s);
+      return suite;
+    });
+    return change ? ({ ...e, sets } as E) : e;
+  });
+  return { exercises, records };
+}
+
+/** La dernière série validée de la séance (`derniereValidee`), où qu'elle soit : son exercice et sa place */
+export function serieDerniereValidee<S extends { id: string }, E extends { id: string; sets: readonly S[] }>(exercises: readonly E[], id: string | null | undefined): { ex: E; i: number } | null {
+  if (!id) return null;
+  for (const ex of exercises) {
+    const i = ex.sets.findIndex((s) => s.id === id);
+    if (i >= 0) return { ex, i };
+  }
+  return null;
+}

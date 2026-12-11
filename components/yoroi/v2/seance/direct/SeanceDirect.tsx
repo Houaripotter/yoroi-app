@@ -36,6 +36,8 @@ import { dureeCibleSerie } from '@/lib/v2/seance/horloge';
 import { ChronoSerie } from '@/components/yoroi/v2/seance/horloge/ChronoSerie';
 import { changementsReglage, serieCiblee, toucherCase, type CleSerie } from '@/lib/v2/seance/selectionSerie';
 import { a11yReps, badgeObjectif } from '@/lib/v2/seance/objectifCoach';
+import { recordEnVue as battraitRecord } from '@/lib/v2/seance/recordsSeance';
+import type { Meilleurs } from '@/lib/v2/seances/correctionSerie';
 
 const OR = { fond: '#FFF1C9', encre: '#8A6200', vif: '#D9A21B' };
 const VERT = '#1C6B45';
@@ -114,8 +116,13 @@ export function texteDisques(nom: string, kg: number, unite: Unite, materiel?: M
  * directement, et la coche. Toucher une coche verte la retire : la série redevient à faire et se corrige.
  * Les séries d'échauffement n'y sont jamais (elles ont leur étape).
  */
-function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onToucher, onFinSaisie, entier, objectif }: {
+function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onToucher, onFinSaisie, entier, objectif, record = false }: {
   valeur: number;
+  /**
+   * 11 décembre 2026 (Houari : « quand je monte au dessus de mon record, la case doit passer en doré tout de suite ») :
+   * la valeur saisie bat ton record, la case passe en or pendant la saisie, avant même de valider.
+   */
+  record?: boolean;
   /**
    * 8 décembre 2026 (Houari : « mets le +1, avec une couleur, encourage ») : la valeur annoncée par le coach.
    * La case passe à la couleur d'accent (celle de la coche qui pulse), le badge « +1 » à côté du nombre, et le
@@ -139,8 +146,9 @@ function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onT
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const texte = fmtNum(valeur);
-  const fond = fait ? 'transparent' : actif || choisie ? c.surface : c.fillSoft;
-  const cadre = choisie || (actif && !fait) || objectif ? 1.5 : 0;
+  const fond = record ? OR.fond : fait ? 'transparent' : actif || choisie ? c.surface : c.fillSoft;
+  const cadre = record ? 2 : choisie || (actif && !fait) || objectif ? 1.5 : 0;
+  const couleurCadre = record ? OR.vif : c.accent;
   const mouvementReduit = useMouvementReduit();
   // 7 décembre 2026 (Houari : « pas le clavier, les gros − / + ») : la case n'ouvre plus le clavier au premier
   // toucher. Elle choisit la série (la rangée − / + vient dessous) ; le clavier vient au deuxième toucher.
@@ -173,9 +181,9 @@ function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onT
       accessibilityValue={{ text: objectif ? objectif.a11y : texte }}
       accessibilityHint={choisie ? traduire('Touche encore pour taper une valeur') : traduire('Touche pour régler avec moins et plus')}
       hitSlop={2}
-      style={({ pressed }) => ({ flex: 1, minHeight: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.border : fond, borderWidth: cadre, borderColor: c.accent })}
+      style={({ pressed }) => ({ flex: 1, minHeight: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.border : fond, borderWidth: cadre, borderColor: couleurCadre })}
     >
-      <Ink size={16} weight="black" color={objectif ? c.accentText : undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontVariant: ['tabular-nums'] }}>{entier ? traduire('{0} plq', texte) : texte}</Ink>
+      <Ink size={16} weight="black" color={record ? OR.encre : objectif ? c.accentText : undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontVariant: ['tabular-nums'] }}>{entier ? traduire('{0} plq', texte) : texte}</Ink>
       {objectif?.badge ? (
         <Reanimated.View
           key={objectif.badge}
@@ -183,6 +191,14 @@ function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onT
           style={{ position: 'absolute', top: -7, right: -5, minWidth: 24, paddingHorizontal: 5, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent }}
         >
           <Ink size={10.5} weight="black" color="#FFFFFF">{objectif.badge}</Ink>
+        </Reanimated.View>
+      ) : null}
+      {record ? (
+        <Reanimated.View
+          entering={mouvementReduit === false ? ZoomIn.springify().damping(12) : undefined}
+          style={{ position: 'absolute', top: -8, right: -6, width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: OR.vif }}
+        >
+          <Ink size={11}>🏆</Ink>
         </Reanimated.View>
       ) : null}
     </Pressable>
@@ -197,7 +213,7 @@ function CaseNombre({ valeur, onValeur, label, actif, fait, choisie, saisie, onT
  * vibration légère à chaque pas (réglage Vibrations respecté par lib/v2/vibrations), un choc un peu plus marqué
  * et une bulle « +5 », « +10 » quand le pas change. `nombre` et `onValeur` : dans l'unité affichée.
  */
-function Reglage({ libelle, nombre, format, cle, max, onValeur, nomA11y, pasBase, lb = false, fin = false }: { libelle: string; nombre: number; format: (v: number) => string; cle: CleReglage; max: number; onValeur: (v: number) => void; nomA11y: string; /** un pas imposé, sans accélération (5 secondes) */ pasBase?: number; /** en livres : le saut est de 20 */ lb?: boolean; /** les petits boutons −0,1 et +0,1 sous les gros (la charge, commit 0cbf87ce0) */ fin?: boolean }) {
+function Reglage({ libelle, nombre, format, cle, max, onValeur, nomA11y, pasBase, lb = false, fin = false, record = false }: { /** 11 décembre 2026 : la charge bat ton record, le nombre passe en or */ record?: boolean; libelle: string; nombre: number; format: (v: number) => string; cle: CleReglage; max: number; onValeur: (v: number) => void; nomA11y: string; /** un pas imposé, sans accélération (5 secondes) */ pasBase?: number; /** en livres : le saut est de 20 */ lb?: boolean; /** les petits boutons −0,1 et +0,1 sous les gros (la charge, commit 0cbf87ce0) */ fin?: boolean }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const valeurRef = React.useRef(nombre);
@@ -303,8 +319,8 @@ function Reglage({ libelle, nombre, format, cle, max, onValeur, nomA11y, pasBase
   const rangee = (
     <View style={{ flex: fin ? undefined : 1, alignSelf: fin ? 'stretch' : undefined, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
       {bouton('minus', -1, traduire('Moins : {0}', nomA11y))}
-      <View style={{ flex: 1, alignItems: 'center' }}>
-        <Ink size={17} weight="black" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{format(nombre)}</Ink>
+      <View style={{ flex: 1, alignItems: 'center', alignSelf: 'stretch', justifyContent: 'center', borderRadius: 12, backgroundColor: record ? OR.fond : 'transparent' }}>
+        <Ink size={17} weight="black" color={record ? OR.encre : undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{format(nombre)}</Ink>
         <Ink size={10.5} weight="extraBold" color={c.textSecondary}>{libelle}</Ink>
         {bulle ? (
           <View pointerEvents="none" style={{ position: 'absolute', top: -14, paddingHorizontal: 7, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent }}>
@@ -382,8 +398,13 @@ function CocheAValider({ numero, onPress }: { numero: number; onPress: () => voi
   );
 }
 
-export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher, enDuree, choisie: choisieProp, onChoisir, aValider = true, recordEnVue = false }: {
+export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, onAjouter, onCocher, onDecocher, enDuree, choisie: choisieProp, onChoisir, aValider = true, recordEnVue = false, meilleurs }: {
   nom: string;
+  /**
+   * 11 décembre 2026 : ton meilleur historique sur cet exercice. Donné, chaque série pas encore faite dont la charge
+   * battrait ton record (historique et séries déjà faites aujourd'hui) passe en or pendant la saisie, dès le + .
+   */
+  meilleurs?: Meilleurs;
   /**
    * 8 décembre 2026 (Houari : « je monte à 80 kg, ça ne me dit pas que je bats mon record une deuxième fois ») :
    * les valeurs de la série en cours battent ton record (historique et séries déjà faites aujourd'hui),
@@ -469,14 +490,17 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
         const choisieIci = s.id === choisie;
         const enPlaques = typeof s.plaques === 'number';
         const disques = avecReglage ? texteDisques(nom, s.weight, unite, materiel) : null;
-        const fond = s.done ? (s.record ? OR.fond : vertFond) : enCours ? c.accentTint : 'transparent';
+        // 11 décembre 2026 : la charge saisie bat ton record, la ligne et la case passent en or avant la validation
+        const enVue = !s.done && (meilleurs !== undefined ? battraitRecord(sets, i, meilleurs) : recordEnVue && enCours);
+        const fond = s.done ? (s.record ? OR.fond : vertFond) : enVue ? OR.fond : enCours ? c.accentTint : 'transparent';
         const precedent = typeof s.prevWeight === 'number' && typeof s.prevReps === 'number'
           ? (s.prevWeight > 0 ? traduire('{0} × {1}', charge(s.prevWeight, unite), s.prevReps) : enDuree ? traduire('{0} s', s.prevReps) : traduire('{0} rép.', s.prevReps))
           : '—';
         const maxReps = enDuree ? 3600 : 200;
         const pasReps = enDuree ? 5 : 1;
         return (
-          <View key={s.id} style={{ borderRadius: 14, backgroundColor: fond, paddingHorizontal: 4, paddingVertical: 5, marginBottom: 2, borderWidth: choisieIci && !enCours ? 1.5 : 0, borderColor: c.accent }}>
+          // 11 décembre 2026 (Houari : « je ne vois pas à quelle série j'en suis ») : la série en cours encadrée
+          <View key={s.id} style={{ borderRadius: 14, backgroundColor: fond, paddingHorizontal: 4, paddingVertical: 5, marginBottom: 2, borderWidth: enCours && aValider ? 2 : choisieIci && !enCours ? 1.5 : 0, borderColor: enVue ? OR.vif : c.accent }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <View style={{ flex: 0.55, alignItems: 'center' }}>
                 <View style={{ width: 26, height: 26, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: enCours ? c.accent : c.fillSoft }}>
@@ -499,6 +523,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
                 />
               ) : (
                 <CaseNombre
+                  record={enVue}
                   valeur={lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight}
                   label={traduire('Charge de la série {0}', k + 1)}
                   actif={enCours}
@@ -578,6 +603,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
                     cle="weight"
                     lb={lb}
                     fin
+                    record={enVue}
                     max={lb ? 1100 : 500}
                     nombre={lb ? Math.round(saisieDepuisKg(s.weight, unite) * 10) / 10 : s.weight}
                     format={fmtNum}
@@ -618,7 +644,7 @@ export function ListeSeries({ nom, sets, activeIndex, unite, pas, onModifier, on
               <ChronoSerie cible={dureeCibleSerie({ cible: enDuree.cible, prevu: s.reps })} onFini={(sec) => regler(s.id, 'reps', sec)} />
             ) : null}
             {s.done && s.record ? <Ink size={11.5} weight="black" color={OR.encre} style={{ paddingLeft: 8, paddingTop: 3 }}>{traduire('🏆 Record battu')}</Ink> : null}
-            {recordEnVue && enCours && !s.done ? <Ink size={11.5} weight="black" color={OR.encre} accessibilityLiveRegion="polite" style={{ paddingLeft: 8, paddingTop: 3 }}>{`🏆 ${traduire('Nouveau record en vue !')}`}</Ink> : null}
+            {enVue ? <Ink size={11.5} weight="black" color={OR.encre} accessibilityLiveRegion="polite" style={{ paddingLeft: 8, paddingTop: 3 }}>{`🏆 ${traduire('Nouveau record en vue !')}`}</Ink> : null}
             {disques ? <Ink size={12} weight="bold" color={c.textSecondary} style={{ paddingLeft: 8, paddingTop: 3 }}>{disques}</Ink> : null}
           </View>
         );

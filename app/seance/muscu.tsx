@@ -111,7 +111,9 @@ import { BoutonMorph, DUREE_MORPH_MS } from '@/components/yoroi/v2/ui/BoutonMorp
 import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoroi/v2/seance/SeriePrevue';
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
 import { decocherSerie, estCorrection, recocherSerie } from '@/lib/v2/seance/correctionRepos';
-import { encoreUnRecord, recalculerRecords, recordEnVue } from '@/lib/v2/seance/recordsSeance';
+import { encoreUnRecord, recalculerRecords, serieDerniereValidee, tamponnerRecords } from '@/lib/v2/seance/recordsSeance';
+import { avancementSeries } from '@/lib/v2/seance/avancementSeries';
+import { PastillesSeries } from '@/components/yoroi/v2/seance/PastillesSeries';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
 import { BoutonCoachVocal, useCoachVocal } from '@/components/yoroi/v2/seance/CoachVocal';
 import { direSuite, peutDire, taire } from '@/lib/v2/coachVocal/lecteur';
@@ -890,6 +892,8 @@ export default function SeanceMuscu() {
   const [reglageChgtPoids, setReglageChgtPoids] = useChangementPoids();
   const maBarreR = useMaBarre(unite === 'lb' ? 'lb' : 'kg');
   const [reglageOuvert, setReglageOuvert] = useState<string[]>([]);
+  // 11 décembre 2026 : en liste, les exercices finis sont repliés ; ceux rouverts d'un toucher (pour corriger)
+  const [finisOuverts, setFinisOuverts] = useState<string[]>([]);
   useEffect(() => {
     chargerReglages().then(setCransAvant, () => {});
   }, []);
@@ -1423,12 +1427,16 @@ export default function SeanceMuscu() {
   // tout l'écran. Un toucher ailleurs, ou une série cochée, la rend à la série en cours.
   const [serieChoisie, setSerieChoisie] = useState<{ exId: string; setId: string } | null>(null);
 
-  const validate = (ex: LiveExercise, index: number) => {
-    if (!draft) return;
+  /** valide la série ; renvoie vrai si c'est un record (11 décembre 2026 : le message du bas le dit en liste) */
+  const validate = (ex: LiveExercise, index: number): boolean => {
+    if (!draft) return false;
     const set = ex.sets[index];
-    if (!set || set.reps <= 0) return;
+    if (!set || set.reps <= 0) return false;
     // 8 décembre 2026 : une série déjà faite, décochée pour la corriger, se recoche sans repos ni coach
-    if (estCorrection(ex.sets, index)) return recocher(ex, index);
+    if (estCorrection(ex.sets, index)) {
+      recocher(ex, index);
+      return false;
+    }
     const h = hist.map.get(normName(ex.name));
     const earlier = ex.sets.filter((s, i) => s.done && i !== index);
     let record = false;
@@ -1491,6 +1499,7 @@ export default function SeanceMuscu() {
     jouerApresSerie(record).catch(() => {});
     // 3 novembre 2026 : la derniere serie prevue validee, le sticker « validé » arrive avec un rebond
     if (etatExo({ ...ex, sets }).etat === 'valide' && etatExo(ex).etat !== 'valide') setValidePop(ex.id);
+    return record;
   };
 
   /** Enregistre la correction : la serie reste validee, sans repos ni pre-remplissage, la serie en cours ne bouge pas */
@@ -1736,6 +1745,29 @@ export default function SeanceMuscu() {
     return { titre, debutMs: draft.startedAt, libelle, finReposMs: draft.restEndsAt ?? null, reposTotalS: draft.restTotal, ensuite, plan, charges };
   }, [draft, rappelIle]); // eslint-disable-line react-hooks/exhaustive-deps
   useActiviteSeance(etatLive);
+  /**
+   * 11 décembre 2026 (Houari : « les records ne s'affichent plus quand je les note ») : une série validée depuis la
+   * Dynamic Island ou la montre n'était jamais comparée à ton record. Elle l'est maintenant (recordsSeance.ts), avec
+   * la même fête qu'à l'écran : la vibration de réussite, le son du record et le message du bas.
+   */
+  const recordsFetes = useRef(new Set<string>());
+  const avecRecordsIle = (avant: MuscuDraft, apres: MuscuDraft): MuscuDraft => {
+    const t = tamponnerRecords(avant.exercises, apres.exercises, (nom) => hist.map.get(normName(nom)));
+    const neufs = t.records.filter((id) => !recordsFetes.current.has(id));
+    if (neufs.length) {
+      for (const id of neufs) recordsFetes.current.add(id);
+      setTimeout(() => {
+        setFreshRecord(neufs[neufs.length - 1]);
+        notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+        jouerRecordDirect().catch(() => {});
+        montrerToast(`🏆 ${traduire('Nouveau record !')}`, 'ok');
+      }, 0);
+    }
+    return t.records.length ? { ...apres, exercises: t.exercises } : apres;
+  };
+  // l'écouteur de l'île est posé une fois : il lit toujours la dernière version (l'historique arrive après)
+  const avecRecordsIleRef = useRef(avecRecordsIle);
+  avecRecordsIleRef.current = avecRecordsIle;
   // les appuis faits dans la Dynamic Island arrivent ici quand l'écran est ouvert (lib/v2/widgets/synchro.ts)
   const draftIle = useRef(draft);
   draftIle.current = draft;
@@ -1746,7 +1778,8 @@ export default function SeanceMuscu() {
         // séance pas encore chargée ou saisie après coup : les appuis vont au brouillon enregistré
         if (!d || d.form || d.editId) return false;
         // 8 décembre 2026 : même règle que Valider dans l'écran pour le temps de changer les poids
-        update((x) => appliquerActionsIle(x, actions, changementPoidsReglage()));
+        // 11 décembre 2026 : les séries validées depuis l'île ou la montre comptent aussi pour les records
+        update((x) => avecRecordsIleRef.current(x, appliquerActionsIle(x, actions, changementPoidsReglage())));
         return true;
       }),
     [update],
@@ -1757,7 +1790,7 @@ export default function SeanceMuscu() {
     if (!draft || draft.form || draft.editId || rattrape.current) return;
     rattrape.current = true;
     const l = prendreActionsHorsEcran(draft.startedAt);
-    if (l.length) update((x) => appliquerActionsIle(x, l, changementPoidsReglage()));
+    if (l.length) update((x) => avecRecordsIle(x, appliquerActionsIle(x, l, changementPoidsReglage())));
   }, [!!draft]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const autoMuscles = useMemo(
@@ -2144,8 +2177,14 @@ export default function SeanceMuscu() {
               const fini = travailE.length > 0 && faitesE === travailE.length;
               const actifE = e.sets.findIndex((x) => !x.done && x.type !== 'warmup');
               const titre = sansTiret(traduire(nomFr(sansPrise(e.name).base)));
+              // 11 décembre 2026 (Houari, après sa séance : « quand un exercice est fini, je suis perdu dans la liste ») :
+              // l'exercice fini se voit en vert, avec une coche, et se replie en une ligne ; un toucher le rouvre
+              const avE = avancementSeries(e.sets);
+              const replie = fini && !e.cardio && !finisOuverts.includes(e.id);
+              const vertFini = theme.isDark ? '#3FAF74' : '#2E9E5B';
+              const fondFini = theme.isDark ? 'rgba(143,224,180,0.10)' : '#F1FAF4';
               return (
-                <View key={e.id} onLayout={(ev) => { cartesListe.current[e.id] = { y: ev.nativeEvent.layout.y, h: ev.nativeEvent.layout.height }; }} style={[carteBlanche(c.surface, c.divider), { padding: enCoursE ? 14 : 12, gap: 10, borderRadius: 24 }, enCoursE ? { borderWidth: 2.5, borderColor: c.accent, shadowColor: c.accent, shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 } : fini ? { opacity: 0.72 } : null]}>
+                <View key={e.id} onLayout={(ev) => { cartesListe.current[e.id] = { y: ev.nativeEvent.layout.y, h: ev.nativeEvent.layout.height }; }} style={[carteBlanche(c.surface, c.divider), { padding: enCoursE ? 14 : 12, gap: 10, borderRadius: 24 }, enCoursE ? { borderWidth: 2.5, borderColor: c.accent, shadowColor: c.accent, shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 } : fini ? { backgroundColor: fondFini, borderWidth: 1.5, borderColor: vertFini } : null]}>
                   {enCoursE ? (
                     <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, backgroundColor: c.accent }}>
                       <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: '#FFFFFF' }} />
@@ -2154,11 +2193,18 @@ export default function SeanceMuscu() {
                   ) : null}
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                     <Pressable onPress={() => ouvrirApercu(e)} accessibilityRole="button" accessibilityLabel={traduire('Voir {0}', titre)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: enCoursE ? 12 : 10 }}>
-                      <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={enCoursE ? 84 : fini ? 42 : 50} />
+                      <View>
+                        <VignetteExo nom={sansPrise(e.name).base} muscle={e.muscle} cardio={!!e.cardio} taille={enCoursE ? 84 : fini ? 42 : 50} />
+                        {fini ? (
+                          <View style={{ position: 'absolute', right: -6, bottom: -6, width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: vertFini, borderWidth: 2, borderColor: c.surface }}>
+                            <Icon name="check" size={13} color="#FFFFFF" strokeWidth={3.4} />
+                          </View>
+                        ) : null}
+                      </View>
                       <View style={{ flex: 1 }}>
-                        <Ink size={enCoursE ? 21 : fini ? 14.5 : 16} weight="black" color={c.accentText} numberOfLines={2}>{titre}</Ink>
-                        <Ink size={12.5} weight="bold" color={fini ? ton('menthe').encre : c.textSecondary}>
-                          {e.cardio ? traduire('Cardio') : fini ? traduire('Terminé · {0} séries', faitesE) : traduire('{0} sur {1} séries · repos {2}', faitesE, travailE.length, fmtClock(reposDe(draft, e)))}
+                        <Ink size={enCoursE ? 21 : fini ? 14.5 : 16} weight="black" color={fini ? vertFini : c.accentText} numberOfLines={2}>{titre}</Ink>
+                        <Ink size={12.5} weight={fini ? 'extraBold' : 'bold'} color={fini ? vertFini : c.textSecondary}>
+                          {e.cardio ? traduire('Cardio') : fini ? `✓ ${traduire('Terminé · {0} séries', faitesE)}` : enCoursE ? traduire('Repos {0}', fmtClock(reposDe(draft, e))) : traduire('{0} sur {1} séries · repos {2}', faitesE, travailE.length, fmtClock(reposDe(draft, e)))}
                         </Ink>
                       </View>
                     </Pressable>
@@ -2166,9 +2212,63 @@ export default function SeanceMuscu() {
                       <Icon name="more" size={18} color={c.textSecondary} />
                     </Pressable>
                   </View>
+                  {/* 11 décembre 2026 (Houari : « je ne vois pas à quelle série j'en suis, ni combien je dois en faire ») :
+                      « Série 2 sur 4 » en gros et une pastille par série, sur l'exercice en cours (en plus petit sur les autres) */}
+                  {!e.cardio && !fini && avE.total > 0 ? <PastillesSeries av={avE} grand={enCoursE} /> : null}
+                  {/* exercice fini, replié : une ligne verte, un toucher montre ses séries pour corriger */}
+                  {replie ? (
+                    <Pressable
+                      onPress={() => { selectionAsync().catch(() => {}); setFinisOuverts((l) => [...l, e.id]); }}
+                      accessibilityRole="button"
+                      accessibilityLabel={traduire('Voir les séries')}
+                      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40, paddingHorizontal: 4, opacity: pressed ? 0.7 : 1 })}
+                    >
+                      <View style={{ flex: 1, flexDirection: 'row', gap: 4, flexWrap: 'wrap' }}>
+                        {avE.pastilles.map((p, k) => (
+                          <View key={k} style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: p === 'record' ? '#D9A21B' : vertFini }} />
+                        ))}
+                      </View>
+                      <Ink size={13} weight="extraBold" color={vertFini}>{traduire('Voir les séries')}</Ink>
+                      <Icon name="down" size={14} color={vertFini} strokeWidth={2.6} sticker={false} />
+                    </Pressable>
+                  ) : null}
+                  {/* 11 décembre 2026 (Houari : « les crans ont disparu ») : en liste aussi, le cran de la machine ou de la
+                      poulie, prérempli avec celui de la dernière fois (lib/v2/seances/reglagesMachine.ts) */}
+                  {!e.cardio && !replie ? (() => {
+                    const typeE = machineDe(machinesEnMemoire(), sansPrise(e.name).base) ? 'ouvert' : typeReglage(e.name);
+                    const hauteurE = libelleHauteurPoulie(e.name);
+                    const avantE = cranAvant(cransAvant, e.name);
+                    const valeurE = e.cran !== undefined ? e.cran : avantE;
+                    if (typeE === 'aucun' && valeurE == null && !hauteurE) return null;
+                    const ouvertE = typeE !== 'aucun' || valeurE != null || !!hauteurE || reglageOuvert.includes(e.id);
+                    if (!ouvertE) {
+                      return (
+                        <Pressable onPress={() => setReglageOuvert((l) => [...l, e.id])} accessibilityRole="button" hitSlop={6} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', minHeight: 40, paddingHorizontal: 4 }}>
+                          <StickerSinon nom="reglage_machine" taille={24} />
+                          <Ink size={13} weight="extraBold" color={c.textSecondary}>{traduire('Noter le réglage de la machine')}</Ink>
+                        </Pressable>
+                      );
+                    }
+                    return (
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: c.fillSoft }}>
+                        <StickerSinon nom="reglage_machine" taille={30} />
+                        <View style={{ flex: 1 }}>
+                          <Ink size={14} weight="extraBold">{traduire('Cran de la machine')}</Ink>
+                          {avantE != null ? (
+                            <Ink size={12} weight="extraBold" color={c.accentText}>{traduire('Dernière fois : cran {0}', avantE)}</Ink>
+                          ) : hauteurE ? (
+                            <Ink size={12} weight="bold" color={c.accentText} numberOfLines={2}>{traduire(hauteurE)}</Ink>
+                          ) : (
+                            <Ink size={12} weight="bold" color={c.textMuted}>{traduire('Note le, il sera là la prochaine fois')}</Ink>
+                          )}
+                        </View>
+                        <Stepper value={valeurE ?? 0} step={1} min={0} max={CRAN_MAX} unit={traduire('cran')} size={18} button={36} format={(v) => (v > 0 ? traduire('cran {0}', v) : traduire('Aucun'))} onChange={(v) => changerCran(e, v)} />
+                      </View>
+                    );
+                  })() : null}
                   {/* 7 décembre 2026 (Houari : « lourd avec 8, ou je me concentre sur les répétitions ? Les utilisateurs aussi, il
                       faut les guider ») : l'objectif de répétitions, et comment choisir sa charge, à un toucher */}
-                  {!e.cardio && e.cible && e.cible.repsMax > 0 ? (
+                  {!e.cardio && !fini && e.cible && e.cible.repsMax > 0 ? (
                     <Pressable
                       onPress={() => {
                         const { repsMin: mn, repsMax: mx } = e.cible!;
@@ -2196,8 +2296,8 @@ export default function SeanceMuscu() {
                       </View>
                     </Pressable>
                   ) : null}
-                  {e.notes ? <Ink size={13} color={c.textSecondary} numberOfLines={2} style={{ paddingHorizontal: 4 }}>{e.notes}</Ink> : null}
-                  {e.cardio ? (
+                  {e.notes && !replie ? <Ink size={13} color={c.textSecondary} numberOfLines={2} style={{ paddingHorizontal: 4 }}>{e.notes}</Ink> : null}
+                  {replie ? null : e.cardio ? (
                     <BoutonPrincipal label={traduire('Ouvrir le cardio')} hauteur={50} rayon={16} tailleTexte={15} onPress={() => { update((d) => allerAExercice(d, e.id)); setVueListe(false); }} />
                   ) : (
                     <ListeSeries
@@ -2206,7 +2306,7 @@ export default function SeanceMuscu() {
                       sets={e.sets}
                       activeIndex={actifE}
                       aValider={enCoursE}
-                      recordEnVue={recordEnVue(e.sets, actifE, hist.map.get(normName(e.name)))}
+                      meilleurs={hist.map.get(normName(e.name))}
                       unite={unite}
                       pas={pasDeCharge(unite)}
                       onModifier={(id, patch) => modifierSerie(e.id, id, patch)}
@@ -2225,7 +2325,7 @@ export default function SeanceMuscu() {
                           return;
                         }
                         update((d) => allerAExercice(d, e.id));
-                        validate(e, i);
+                        const estRecordE = validate(e, i);
                         // l'exercice est fini : la page se pose doucement en haut du suivant (sinon elle ne bouge pas)
                         if (e.sets.every((x, j) => j === i || x.type === 'warmup' || x.done)) {
                           const suivant = draft.exercises.find((x) => x.id !== e.id && !(!x.cardio && x.sets.some((y) => y.type !== 'warmup') && x.sets.every((y) => y.type === 'warmup' || y.done)));
@@ -2233,11 +2333,18 @@ export default function SeanceMuscu() {
                         }
                         // 7 décembre 2026 (Houari : « il valide sans faire exprès ») : une validation se rattrape d'un toucher
                         const idSerie = e.sets[i]?.id;
-                        if (idSerie) montrerToast(traduire('Série validée'), 'ok', { libelle: traduire('Annuler'), faire: () => decocher(e.id, idSerie) });
+                        // 11 décembre 2026 (Houari : « les records ne s'affichent plus ») : un record se dit aussi en bas
+                        if (idSerie) montrerToast(estRecordE ? `🏆 ${traduire('Nouveau record !')}` : traduire('Série validée'), 'ok', { libelle: traduire('Annuler'), faire: () => decocher(e.id, idSerie) });
                       }}
                       onDecocher={(id) => decocher(e.id, id)}
                     />
                   )}
+                  {fini && !e.cardio && !replie ? (
+                    <Pressable onPress={() => setFinisOuverts((l) => l.filter((x) => x !== e.id))} accessibilityRole="button" hitSlop={6} style={{ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36, paddingHorizontal: 12 }}>
+                      <Icon name="up" size={14} color={vertFini} strokeWidth={2.6} sticker={false} />
+                      <Ink size={13} weight="extraBold" color={vertFini}>{traduire('Replier')}</Ink>
+                    </Pressable>
+                  ) : null}
                 </View>
               );
             })}
@@ -2425,7 +2532,7 @@ export default function SeanceMuscu() {
                   enDuree={!current.cardio && serieEnDuree(sansPrise(current.name).base, current.cible) ? { cible: current.cible } : null}
                   sets={current.sets}
                   activeIndex={activeIndex}
-                  recordEnVue={recordEnVue(current.sets, activeIndex, hist.map.get(normName(current.name)))}
+                  meilleurs={hist.map.get(normName(current.name))}
                   unite={unite}
                   pas={pasDeCharge(unite)}
                   onModifier={(id, patch) => modifierSerie(current.id, id, patch)}
@@ -3117,6 +3224,14 @@ export default function SeanceMuscu() {
             const travailR = current.sets.filter((x) => x.type !== 'warmup');
             const faitesR = current.sets.map((x, i) => ({ x, i })).filter(({ x }) => x.done && x.type !== 'warmup');
             const derniere = faitesR[faitesR.length - 1];
+            // 11 décembre 2026 (Houari : « les records ne s'affichent plus ») : le record se lit sur la série qui vient
+            // d'être validée, où qu'elle soit. Avant, seulement sur l'exercice en cours : un record sur la dernière série
+            // d'un exercice (souvent la plus lourde) ne se voyait pas, l'exercice en cours étant déjà le suivant.
+            const dvR = serieDerniereValidee(draft.exercises, draft.derniereValidee?.id);
+            const xDv = dvR ? dvR.ex.sets[dvR.i] : null;
+            const recordR = dvR && xDv?.done && xDv.record
+              ? { x: xDv, encore: encoreUnRecord(dvR.ex.sets, dvR.i), autreExo: dvR.ex.id !== current.id ? sansTiret(traduire(nomFr(sansPrise(dvR.ex.name).base))) : null }
+              : derniere?.x.record ? { x: derniere.x, encore: encoreUnRecord(current.sets, derniere.i), autreExo: null as string | null } : null;
             const prochaine = activeIndex >= 0 ? current.sets[activeIndex] : null;
             const ensuite = prochaine
               ? traduire('ENSUITE · SÉRIE {0} SUR {1}, {2}', travailR.indexOf(prochaine) + 1, travailR.length, setLabel(prochaine, unite))
@@ -3127,7 +3242,7 @@ export default function SeanceMuscu() {
             const objProchaine = prochaine?.objectifCoach && !prochaine.done ? prochaine.objectifCoach : null;
             const pourquoi = !prochaine || !derniere ? null : monte ? traduire('Le coach monte la charge : tu as tenu la précédente.') : prochaine.weight < derniere.x.weight - 0.001 ? traduire('Le coach baisse un peu pour garder une technique propre.') : objProchaine ? null : traduire('Même charge : vise les mêmes répétitions, ou une de plus.');
             // la phrase du coach : record, dernière série de l'exercice, sinon son verdict (félicite, valide, encourage)
-            const verdictR = derniere?.x.verdictCoach && !derniere.x.record && prochaine ? derniere.x.verdictCoach : null;
+            const verdictR = derniere?.x.verdictCoach && !derniere.x.record && !recordR && prochaine ? derniere.x.verdictCoach : null;
             const suiteR = draft.exercises
               .filter((e) => e.id !== current.id && !(e.sets.length > 0 && e.sets.every((x) => x.done)))
               .map((e) => ({ id: e.id, nom: sansPrise(e.name).base, titre: sansTiret(traduire(nomFr(sansPrise(e.name).base))), muscle: e.muscle, cardio: !!e.cardio }));
@@ -3135,18 +3250,19 @@ export default function SeanceMuscu() {
               <View style={{ gap: 12 }}>
                 {/* 7 décembre 2026 (Houari : « pendant mon repos, aucun texte du coach pour m'encourager ») : la phrase du coach */}
                 {/* 7 décembre 2026 (Houari : « les records sont d'actualité ou pas ? ») : un record battu se voit en grand pendant le repos */}
-                {derniere?.x.record ? (
+                {recordR ? (
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: '#FFF3C4', borderWidth: 1.5, borderColor: '#F2C14E' }} accessibilityLiveRegion="polite">
                     <Ink size={24}>🏆</Ink>
                     <View style={{ flex: 1 }}>
-                      <Ink size={12} weight="black" color="#8A5A00" style={{ letterSpacing: 1 }}>{traduire('NOUVEAU RECORD')}</Ink>
-                      <Ink size={16} weight="black" color="#5C3B00">{setLabel(derniere.x, unite)}</Ink>
+                      <Ink size={12} weight="black" color="#8A5A00" style={{ letterSpacing: 1 }}>{recordR.encore ? traduire('ENCORE UN RECORD') : traduire('NOUVEAU RECORD')}</Ink>
+                      <Ink size={16} weight="black" color="#5C3B00">{setLabel(recordR.x, unite)}</Ink>
+                      {recordR.autreExo ? <Ink size={12.5} weight="bold" color="#8A5A00" numberOfLines={1}>{recordR.autreExo}</Ink> : null}
                     </View>
                   </View>
                 ) : null}
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                   <StickerSinon nom="coach" taille={30} />
-                  <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{verdictR ? phraseVerdict(verdictR, faitesR.length) : phraseApresSerie(faitesR.length, { derniere: !prochaine, record: !!derniere?.x.record, encore: !!derniere && encoreUnRecord(current.sets, derniere.i) })}</Ink>
+                  <Ink size={14} weight="extraBold" color={encre} style={{ flex: 1, lineHeight: 19 }}>{verdictR ? phraseVerdict(verdictR, faitesR.length) : phraseApresSerie(faitesR.length, { derniere: !prochaine, record: !!recordR, encore: !!recordR?.encore })}</Ink>
                   {/* 7 décembre 2026 (Houari : « ce serait génial de pouvoir réécouter l'audio ») : le coach redit ses phrases */}
                   {(() => {
                     if (!derniere) return null;
