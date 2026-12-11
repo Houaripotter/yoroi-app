@@ -6286,6 +6286,20 @@ class HealthConnectService {
     const fingerprint = `${workout.startDate}_${workout.activityType}_${workout.duration}`;
     if (importedFingerprints.has(fingerprint)) return null;
 
+    // 11 décembre 2026 : une marche (course, vélo...) lancée dans YOROI au même moment reçoit les données de la
+    // montre, au lieu d'une deuxième séance « Marche » à côté (lib/v2/seance/lierMontre.ts)
+    try {
+      const { rattacherEntrainementSante } = await import('@/lib/v2/seance/lierMontre');
+      const lien = await rattacherEntrainementSante(workout);
+      if (lien) {
+        importedFingerprints.add(fingerprint);
+        await AsyncStorage.setItem('@yoroi_imported_workouts', JSON.stringify(Array.from(importedFingerprints).slice(-5000)));
+        return { trainingId: lien.trainingId, fingerprint };
+      }
+    } catch (e) {
+      logger.warn('[WorkoutObserver] Rattachement à une séance YOROI impossible:', e);
+    }
+
     const sport = mapWorkoutType(workout.activityType);
     const trainingDate = localDateKey(new Date(workout.startDate)); // date locale (pas UTC)
     const startTime = new Date(workout.startDate).toTimeString().slice(0, 5);

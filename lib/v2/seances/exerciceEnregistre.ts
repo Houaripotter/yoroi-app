@@ -23,7 +23,8 @@ export type ResumeCardio = {
   /** la distance vient de la vitesse du tapis et du temps */
   distanceCalculee?: true;
   /** 7 novembre 2026 : repris de la montre (Apple Sante) : l'appareil et les kcal mesurees (lib/v2/seance/montreCardio.ts) */
-  montre?: { appareil: string | null; kcal?: number; kcalSource?: 'appareil' | 'sante' };
+  /** 11 décembre 2026 : `id`, l'identifiant Santé de l'entraînement (une seule séance par entraînement, lib/v2/seance/rattachementMontre.ts) */
+  montre?: { id?: string; appareil: string | null; kcal?: number; kcalSource?: 'appareil' | 'sante' };
 };
 export type ExoEnregistre = { notes?: string; duration?: number; distance?: number; cardio?: ResumeCardio };
 
@@ -50,7 +51,7 @@ export function completerExercice<T extends ExoEnregistre>(out: T, e: ExoLive, d
       if (typeof e.cardio.parler === 'boolean') r.parler = e.cardio.parler;
       if (!(e.cardio.distanceKm && e.cardio.distanceKm > 0) && b?.distanceKm) r.distanceCalculee = true;
       const m = e.cardio.montre;
-      if (m) r.montre = { appareil: m.appareil ?? null, ...(m.kcal && m.kcal > 0 && m.kcalSource ? { kcal: Math.round(m.kcal), kcalSource: m.kcalSource } : {}) };
+      if (m) r.montre = { ...(m.id ? { id: m.id } : {}), appareil: m.appareil ?? null, ...(m.kcal && m.kcal > 0 && m.kcalSource ? { kcal: Math.round(m.kcal), kcalSource: m.kcalSource } : {}) };
       out.cardio = r;
     }
   }

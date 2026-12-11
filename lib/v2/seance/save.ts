@@ -187,6 +187,11 @@ export async function saveSeance(training: Training, opts: SaveOptions): Promise
     void mesurerSeance(training.sport, opts.methode ?? 'saisie');
     // 28 octobre 2026 : le coach vocal dit la fin de séance (lib/v2/coachVocal/useCoachVocal.ts)
     if (opts.methode === 'live') DeviceEventEmitter.emit(SEANCE_LIVE_ENREGISTREE_EVENT, { sport: training.sport });
+    // 11 décembre 2026 : l'entraînement de la montre fait au même moment est relié à la séance (distance, FC, kcal,
+    // trace), maintenant ou quand la montre l'écrit dans Santé (lib/v2/seance/lierMontre.ts)
+    if (opts.methode === 'live') {
+      void import('./lierMontre').then((m) => m.rattacherApresSeance(id)).catch(() => undefined);
+    }
   }
   return result;
 }
