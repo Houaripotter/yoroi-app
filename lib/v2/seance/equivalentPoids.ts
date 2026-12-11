@@ -51,7 +51,10 @@ export const OBJETS_POIDS: { id: ObjetPoids; kg: number }[] = [
 ];
 
 /** Les objets qui ont une vraie illustration dans l'app : les seuls proposés sur les cartes et en fin de séance */
-export const OBJETS_ILLUSTRES: ObjetPoids[] = ['moto', 'cheval', 'voiture', 'helicoptere', 'ambulance', 'avion'];
+export const OBJETS_ILLUSTRES: ObjetPoids[] = [
+  'loup', 'panda', 'gorille', 'moto', 'cheval', 'voiture', 'hippopotame', 'helicoptere',
+  'rhinoceros', 'ambulance', 'elephant', 'trex', 'bus', 'baleine', 'avion',
+];
 
 export type Equivalent = { objet: ObjetPoids; nombre: number };
 

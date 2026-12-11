@@ -1,18 +1,23 @@
 import { equivalentPoids, OBJETS_ILLUSTRES, OBJETS_POIDS, phraseEquivalent } from '@/lib/v2/seance/equivalentPoids';
 
 describe('poids soulevé en objets', () => {
-  it('rien sous le plus léger objet illustré (la moto, 200 kg)', () => {
+  it('rien sous le plus léger objet illustré (le loup, 50 kg)', () => {
     expect(equivalentPoids(0)).toBeNull();
-    expect(equivalentPoids(199)).toBeNull();
+    expect(equivalentPoids(49)).toBeNull();
     expect(equivalentPoids(NaN)).toBeNull();
   });
   it('le plus gros objet illustré dépassé', () => {
+    expect(equivalentPoids(50)).toEqual({ objet: 'loup', nombre: 1 });
+    expect(equivalentPoids(120)).toEqual({ objet: 'panda', nombre: 1 });
     expect(equivalentPoids(200)).toEqual({ objet: 'moto', nombre: 1 });
-    expect(equivalentPoids(1600)).toEqual({ objet: 'voiture', nombre: 1 });
-    expect(equivalentPoids(2500)).toEqual({ objet: 'helicoptere', nombre: 1 });
-    expect(equivalentPoids(8000)).toEqual({ objet: 'ambulance', nombre: 2 });
-    expect(equivalentPoids(30000)).toEqual({ objet: 'ambulance', nombre: 8 });
+    expect(equivalentPoids(1600)).toEqual({ objet: 'hippopotame', nombre: 1 });
+    expect(equivalentPoids(2500)).toEqual({ objet: 'rhinoceros', nombre: 1 });
+    expect(equivalentPoids(8000)).toEqual({ objet: 'trex', nombre: 1 });
+    expect(equivalentPoids(30000)).toEqual({ objet: 'baleine', nombre: 1 });
     expect(equivalentPoids(90000)).toEqual({ objet: 'avion', nombre: 2 });
+  });
+  it('tout le catalogue est illustré', () => {
+    expect([...OBJETS_ILLUSTRES].sort()).toEqual(OBJETS_POIDS.map((o) => o.id).sort());
   });
   it('jamais un objet sans illustration (plus aucun emoji sur une carte)', () => {
     for (let kg = 0; kg <= 100000; kg += 250) {
@@ -21,7 +26,7 @@ describe('poids soulevé en objets', () => {
     }
   });
   it('les objets à venir se branchent en les ajoutant à la liste', () => {
-    expect(equivalentPoids(160, [...OBJETS_ILLUSTRES, 'gorille'])).toEqual({ objet: 'gorille', nombre: 1 });
+    expect(equivalentPoids(160, ['moto', 'gorille'])).toEqual({ objet: 'gorille', nombre: 1 });
     expect(equivalentPoids(5000, OBJETS_POIDS.map((o) => o.id))).toEqual({ objet: 'elephant', nombre: 1 });
     expect(equivalentPoids(1000, [])).toBeNull();
   });

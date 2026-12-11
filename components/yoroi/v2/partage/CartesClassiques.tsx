@@ -78,11 +78,20 @@ const CALQUES: Record<'face' | 'dos', Partial<Record<ZoneId, ImageSourcePropType
  * (OBJETS_ILLUSTRES, lib/v2/seance/equivalentPoids.ts). Pour en brancher un nouveau : son image ici et son id là-bas.
  */
 export const ILLUSTRATION: Partial<Record<ObjetPoids, ImageSourcePropType>> = {
+  loup: require('@/assets/stickers/loup.webp'),
+  panda: require('@/assets/stickers/panda.webp'),
+  gorille: require('@/assets/stickers/gorille.webp'),
   moto: require('@/assets/stickers/moto.webp'),
   cheval: require('@/assets/avatars/app/stickers/vehicule_cheval.png'),
   voiture: require('@/assets/stickers/voiture.webp'),
+  hippopotame: require('@/assets/stickers/hippopotame.webp'),
   helicoptere: require('@/assets/stickers/helicoptere.webp'),
+  rhinoceros: require('@/assets/stickers/rhinoceros.webp'),
   ambulance: require('@/assets/stickers/ambulance.webp'),
+  elephant: require('@/assets/stickers/elephant.webp'),
+  trex: require('@/assets/stickers/trex.webp'),
+  bus: require('@/assets/stickers/bus.webp'),
+  baleine: require('@/assets/stickers/baleine.webp'),
   avion: require('@/assets/stickers/avion.webp'),
 };
 
