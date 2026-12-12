@@ -229,6 +229,17 @@ export const CLES_ELEMENTS: readonly SpecCle[] = [
       } catch { /* relus a la prochaine ouverture */ }
     },
   },
+  // 12 décembre 2026 (Hevy 3.5.0) : l'ordre des exercices gardé pour un jour du programme (lib/v2/programmes/ordreGarde.ts)
+  {
+    cle: 'yoroi_ordre_exos_v1', type: 'programmes', forme: 'objet',
+    evenements: ['YOROI_PROGRAMME_CHANGED'],
+    apres: async () => {
+      try {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        await (require('@/lib/v2/programmes/ordreGarde') as typeof import('@/lib/v2/programmes/ordreGarde')).chargerOrdres();
+      } catch { /* relu a la prochaine ouverture */ }
+    },
+  },
 ];
 
 /**

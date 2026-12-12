@@ -41,6 +41,7 @@ import type { Exercise } from '@/lib/database';
 import { MUSCLES, getSportName } from '@/lib/sports';
 import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
 import { regrouperParPoste } from '@/lib/v2/programmes/ordrePostes';
+import { appliquerOrdreGarde, chargerOrdres, garderOrdre, ordreDuJour } from '@/lib/v2/programmes/ordreGarde';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { ficheDe } from '@/lib/v2/programmes/fiches';
 import { logger } from '@/lib/security/logger';
@@ -78,6 +79,7 @@ import { proposer, proposerLegere, proposerLibre, seancesDeLExo } from '@/lib/v2
 import { seriesEchauffement } from '@/lib/v2/programmes/echauffement';
 import { chargerMachines, chargerMateriel, chargerProgrammeActif, estAffutage, estSemaineLegere, marquerJourFait, plusJours } from '@/lib/v2/programmes/suivi';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
+import { recordExoMontre } from '@/lib/v2/montre/recordsMontre';
 import { seanceExpress } from '@/lib/v2/programmes/express';
 // 5 décembre 2026 (assistant) : « Le temps que j'ai » et « Pourquoi ? » du coach
 import { monteeCourte, seanceSelonTemps } from '@/lib/v2/coach/tempsDispo';
@@ -399,6 +401,8 @@ export default function SeanceMuscu() {
           if (jourSource) {
             // 31 octobre 2026 : les supersets gardes dans le programme (lib/v2/programmes/enchainements.ts)
             const blocsP = chargerEnchainements().catch((): Enchainements => ({}));
+            // 12 décembre 2026 (Hevy 3.5.0) : l'ordre des exercices gardé pour ce jour du programme (ordreGarde.ts)
+            const ordresP = chargerOrdres().catch(() => ({}));
             // revue du 30 octobre 2026 : tes exercices ecartes lus avant jourPourToi (app fermee, la copie en memoire est vide)
             const [trainings, h, actif, materiel, blessures, machines] = await Promise.all([trainingsP, histP, chargerProgrammeActif(), chargerMateriel(), getActiveInjuries().catch(() => []), chargerMachines(), chargerEcartes().catch(() => [])]);
             // 1er novembre 2026 : tes abdos (supersets compris) et ton cardio habituels, avant de préparer la séance
@@ -432,7 +436,8 @@ export default function SeanceMuscu() {
             const duProgHorsLegere = seancesDuCadre(horsLegere, origines, cadreProg);
             // 31 octobre 2026 : les exercices ajoutes au bloc et les liens (superset) gardes pour ce jour du programme
             // 6 décembre 2026 (Houari) : les exercices d'un même poste (banc, poulie, rack) se suivent (ordrePostes.ts)
-            const exosJour = regrouperParPoste(appliquerEnchainements(jour.exos, blocDuJour(await blocsP, prog?.id, jour.id)));
+            // 12 décembre 2026 (Hevy 3.5.0) : puis l'ordre que tu as choisi de garder pour ce jour (ordreGarde.ts), il passe en dernier
+            const exosJour = appliquerOrdreGarde(regrouperParPoste(appliquerEnchainements(jour.exos, blocDuJour(await blocsP, prog?.id, jour.id))), ordreDuJour(await ordresP, prog?.id, jour.id));
             exercises = exosJour.map((e, iExo) => {
               // 30 octobre 2026 : la brique Cardio de ta semaine (lib/v2/programmes/briques.ts) : l'exercice cardio et son chrono
               if (e.minutes && estCardioFin(e.nom)) {
@@ -1644,7 +1649,27 @@ export default function SeanceMuscu() {
   };
   const askSetAction = (ex: LiveExercise, index: number) => supprimerSerie(ex, index);
 
-  const moveExercise = (id: string, dir: -1 | 1) =>
+  /**
+   * 12 décembre 2026 (Hevy 3.5.0) : en séance de programme, monter ou descendre un exercice demande une fois
+   * « Garder ce nouvel ordre pour les prochaines séances ? ». Oui : l'ordre est gardé pour ce jour du programme, et
+   * les changements suivants de la séance aussi. Seulement aujourd'hui : plus de question pour cette séance.
+   */
+  const [ordreChoix, setOrdreChoix] = useState<null | 'question' | 'garder' | 'aujourdhui'>(null);
+  const ordreNoms = draft?.exercises.map((e) => e.name).join('\u0001') ?? '';
+  useEffect(() => {
+    if (ordreChoix !== 'garder' || !draft?.programme) return;
+    void garderOrdre(draft.programme.id, draft.programme.jourId, ordreNoms.split('\u0001'));
+  }, [ordreChoix, ordreNoms, draft?.programme?.id, draft?.programme?.jourId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const repondreOrdre = (choix: 'garder' | 'aujourdhui') => {
+    impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
+    setOrdreChoix(choix);
+  };
+
+  const moveExercise = (id: string, dir: -1 | 1) => {
+    if (draft?.programme && ordreChoix === null) setOrdreChoix('question');
+    deplacerExercice(id, dir);
+  };
+  const deplacerExercice = (id: string, dir: -1 | 1) =>
     update((d) => {
       const i = d.exercises.findIndex((e) => e.id === id);
       const j = i + dir;
@@ -1740,10 +1765,12 @@ export default function SeanceMuscu() {
     // 28 octobre 2026 : la charge et les repetitions de la prochaine serie de chaque exercice, pour l'Apple Watch
     const charges = draft.exercises.map((e) => {
       const st = e.sets.find((x) => !x.done) ?? e.sets[e.sets.length - 1];
-      return { kg: Number(st?.weight) || 0, reps: Number(st?.reps) || e.cible?.repsMin || Number(st?.prevReps) || 0 };
+      // 12 décembre 2026 : ton record sur l'exercice (historique et séries du jour), fêté sur la montre quand tu le bats
+      const record = recordExoMontre(hist.map.get(normName(e.name)), e.sets);
+      return { kg: Number(st?.weight) || 0, reps: Number(st?.reps) || e.cible?.repsMin || Number(st?.prevReps) || 0, ...(record ? { record } : {}) };
     });
     return { titre, debutMs: draft.startedAt, libelle, finReposMs: draft.restEndsAt ?? null, reposTotalS: draft.restTotal, ensuite, plan, charges };
-  }, [draft, rappelIle]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [draft, rappelIle, hist]); // eslint-disable-line react-hooks/exhaustive-deps
   useActiviteSeance(etatLive);
   /**
    * 11 décembre 2026 (Houari : « les records ne s'affichent plus quand je les note ») : une série validée depuis la
@@ -3382,6 +3409,25 @@ export default function SeanceMuscu() {
           <Pressable onPress={annulerSuppression} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 40, paddingHorizontal: 14, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSubtle : c.accentTint })}>
             <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Annuler')}</Ink>
           </Pressable>
+        </View>
+      ) : null}
+
+      {ordreChoix === 'question' ? (
+        <View accessibilityLiveRegion="polite" style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + (annulable ? 214 : 150), gap: 10, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 20, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, shadowColor: c.shadow, shadowOpacity: 0.14, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <View style={{ width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accentTint }}>
+              <Icon name="up" size={18} color={c.accentText} strokeWidth={2.6} />
+            </View>
+            <Ink size={15} weight="extraBold" style={{ flex: 1 }}>{traduire('Garder ce nouvel ordre pour les prochaines séances ?')}</Ink>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <Pressable onPress={() => repondreOrdre('aujourdhui')} accessibilityRole="button" style={({ pressed }) => ({ flex: 1, minHeight: 44, paddingHorizontal: 12, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSubtle : 'transparent', borderWidth: 1, borderColor: c.border })}>
+              <Ink size={14} weight="bold" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{traduire('Seulement aujourd’hui')}</Ink>
+            </Pressable>
+            <Pressable onPress={() => repondreOrdre('garder')} accessibilityRole="button" accessibilityLabel={traduire('Oui, garder ce nouvel ordre')} style={({ pressed }) => ({ flex: 1, minHeight: 44, paddingHorizontal: 12, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.fillSubtle : c.accentTint })}>
+              <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Oui')}</Ink>
+            </Pressable>
+          </View>
         </View>
       ) : null}
 
