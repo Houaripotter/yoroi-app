@@ -114,7 +114,7 @@ export function LecteurStories({
   const lancer = useCallback(
     (depuis: number) => {
       avance.setValue(depuis);
-      Animated.timing(avance, { toValue: 1, duration: DUREE_STORY_MS * (1 - depuis), easing: Easing.linear, useNativeDriver: false }).start(({ finished }) => {
+      Animated.timing(avance, { toValue: 1, duration: DUREE_STORY_MS * (1 - depuis), easing: Easing.linear, useNativeDriver: true }).start(({ finished }) => {
         if (finished && !enPause.current) suivante();
       });
     },
@@ -296,8 +296,11 @@ export function LecteurStories({
                 <Animated.View
                   style={{
                     height: '100%',
+                    width: '100%',
                     backgroundColor: '#FFFFFF',
-                    width: i < pos.index ? '100%' : i > pos.index ? '0%' : avance.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }),
+                    // l'avance tourne sur le fil natif (échelle depuis la gauche) : barre fluide à 120 Hz
+                    transformOrigin: 'left',
+                    transform: [{ scaleX: i < pos.index ? 1 : i > pos.index ? 0 : avance }],
                   }}
                 />
               </View>

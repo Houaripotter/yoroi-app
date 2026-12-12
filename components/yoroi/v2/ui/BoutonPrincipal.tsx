@@ -399,7 +399,7 @@ export function MorphRond({ style, largeur, hauteur, rayon, libelle, couleur = V
         Animated.timing(w, { toValue: hauteur, duration: 320, useNativeDriver: false }),
         Animated.timing(r, { toValue: hauteur / 2, duration: 320, useNativeDriver: false }),
       ]),
-      Animated.spring(coche, { toValue: 1, friction: 4, tension: 170, useNativeDriver: false }),
+      Animated.spring(coche, { toValue: 1, friction: 4, tension: 170, useNativeDriver: true }),
     ]).start();
   }, [w, r, coche, hauteur]);
   return (

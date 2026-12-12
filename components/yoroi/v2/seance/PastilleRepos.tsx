@@ -114,8 +114,9 @@ export function PastilleRepos({ left, total, bottom, silencieux, onAdd, onSkip, 
         priseAnim.setValue(0);
         return;
       }
-      Animated.spring(pan, { toValue: cible, damping: 20, stiffness: 240, mass: 0.8, useNativeDriver: false }).start();
-      Animated.timing(priseAnim, { toValue: 0, duration: 160, easing: Easing.out(Easing.quad), useNativeDriver: false }).start();
+      // 12 décembre 2026 (fluidité 120 Hz) : l'aimant et le grossissement tournent sur le fil natif
+      Animated.spring(pan, { toValue: cible, damping: 20, stiffness: 240, mass: 0.8, useNativeDriver: true }).start();
+      Animated.timing(priseAnim, { toValue: 0, duration: 160, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
     };
     return PanResponder.create({
       onStartShouldSetPanResponder: () => false,
@@ -129,7 +130,7 @@ export function PastilleRepos({ left, total, bottom, silencieux, onAdd, onSkip, 
         setPrise(true);
         impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
         if (reduitRef.current !== false) priseAnim.setValue(1);
-        else Animated.timing(priseAnim, { toValue: 1, duration: 120, easing: Easing.out(Easing.quad), useNativeDriver: false }).start();
+        else Animated.timing(priseAnim, { toValue: 1, duration: 120, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
       },
       onPanResponderMove: (_, g) => {
         pan.setValue(bornerPastille({ x: depart.x + g.dx, y: depart.y + g.dy }, bornesRef.current));
@@ -155,7 +156,8 @@ export function PastilleRepos({ left, total, bottom, silencieux, onAdd, onSkip, 
   const R = (ANNEAU - TRAIT) / 2;
   const tour = 2 * Math.PI * R;
   const echellePrise = priseAnim.interpolate({ inputRange: [0, 1], outputRange: [1, 1.03] });
-  const ombre = priseAnim.interpolate({ inputRange: [0, 1], outputRange: [0.14, 0.24] });
+  // l'ombre suit la prise (une ombre ne s'anime pas sur le fil natif ; l'écart est trop court pour se voir)
+  const ombre = prise ? 0.24 : 0.14;
 
   const onLayout = (e: LayoutChangeEvent) => {
     const h = Math.round(e.nativeEvent.layout.height);

@@ -8,7 +8,7 @@
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { VignetteExo } from '@/components/yoroi/v2/programmes/VignetteExo';
-import { DeviceEventEmitter, FlatList, Image, Modal, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
+import { DeviceEventEmitter, FlatList, Image, Modal, Platform, Pressable, ScrollView, TextInput, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
@@ -377,6 +377,13 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
         <FlatList
           data={rangees}
           keyExtractor={(l) => l.key}
+          // 12 décembre 2026 (fluidité 120 Hz) : la bibliothèque compte des centaines d'exercices avec image ;
+          // on rend par petits paquets et on libère ce qui sort de l'écran
+          initialNumToRender={10}
+          maxToRenderPerBatch={8}
+          updateCellsBatchingPeriod={40}
+          windowSize={9}
+          removeClippedSubviews={Platform.OS === 'android'}
           keyboardDismissMode="on-drag"
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: insets.bottom + 30, gap: 8 }}
