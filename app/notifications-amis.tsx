@@ -22,6 +22,7 @@ import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
 import { repondreAmi } from '@/lib/v2/social/amis';
 import { NOTIFS_AMIS_CHANGED_EVENT, TYPES_NOTIF, lireNotifications, lireTypesCoupes, marquerLues, reglerType, texteNotif } from '@/lib/v2/social/notifications';
 import type { NotifAmi, TypeNotif } from '@/lib/v2/social/notifications';
+import { paramsPublication } from '@/lib/v2/social/cibleCommentaire';
 
 /** « à l'instant », « il y a 5 min », « il y a 3 h », puis la date */
 function quand(iso: string): string {
@@ -84,7 +85,11 @@ export default function NotificationsAmisScreen() {
   };
 
   const ouvrir = (n: NotifAmi) => {
-    if ((n.type === 'jaime' || n.type === 'commentaire') && n.post) router.push({ pathname: '/publication/[id]', params: { id: n.post } });
+    // 12 décembre 2026 (Hevy 3.5.0) : un commentaire ouvre sa publication, défile jusqu'à lui et le surligne
+    if (n.type === 'commentaire' && n.post) {
+      const cible = paramsPublication({ post: n.post, commentaire: n.commentaire, acteur: n.acteur });
+      if (cible) router.push({ pathname: '/publication/[id]', params: { ...cible, ...(n.extrait ? { extrait: n.extrait.slice(0, 80) } : {}) } });
+    } else if (n.type === 'jaime' && n.post) router.push({ pathname: '/publication/[id]', params: { id: n.post } });
     else if (n.type === 'abonne' || n.type === 'demande_abonnement') router.push('/abonnes' as never);
     else if (n.type === 'ami_accepte') router.push('/(tabs)/amis' as never);
   };

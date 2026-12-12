@@ -15,6 +15,7 @@ import { LANG, traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { lireMonProfil, rpc } from './compte';
 import { clientDuCompte, idConnecte, lireInterrupteur, serveurConfigure } from './supabase';
+import { paramsPublication } from '@/lib/v2/social/cibleCommentaire';
 
 export const NOTIFS_AMIS_CHANGED_EVENT = 'YOROI_NOTIFS_AMIS_CHANGED';
 
@@ -36,6 +37,8 @@ export interface NotifAmi {
   pseudo: string;
   avatar: string;
   post: string | null;
+  /** 12 décembre 2026 : le commentaire visé, quand le serveur le donne (colonne commentaire_id) */
+  commentaire: string | null;
   extrait: string | null;
   lu: boolean;
   date: string;
@@ -66,7 +69,7 @@ function changer(): void {
 }
 
 export async function lireNotifications(): Promise<NotifAmi[]> {
-  const r = await rpc<{ id: number; type: TypeNotif; acteur: string | null; pseudo: string | null; avatar_key: string | null; post_id: string | null; extrait: string | null; lu: boolean; cree_le: string; demande_en_attente: boolean }[]>('yoroi_mes_notifications', { p_limite: 80 });
+  const r = await rpc<{ id: number; type: TypeNotif; acteur: string | null; pseudo: string | null; avatar_key: string | null; post_id: string | null; extrait: string | null; lu: boolean; cree_le: string; demande_en_attente: boolean; commentaire_id?: string | null }[]>('yoroi_mes_notifications', { p_limite: 80 });
   return (r ?? []).map((x) => ({
     id: x.id,
     type: x.type,
@@ -74,6 +77,7 @@ export async function lireNotifications(): Promise<NotifAmi[]> {
     pseudo: x.pseudo ?? 'YOROI',
     avatar: x.avatar_key ?? 'kabuto',
     post: x.post_id,
+    commentaire: x.commentaire_id ?? null,
     extrait: x.extrait,
     lu: x.lu,
     date: x.cree_le,
@@ -156,11 +160,13 @@ export async function oublierTelephoneAmis(): Promise<void> {
 }
 
 /** Toucher une notification Amis ouvre le bon écran. Renvoie vrai si c'en était une. */
-export function ouvrirNotifAmis(data: { type?: string; quoi?: string; post?: string | null } | undefined): boolean {
+export function ouvrirNotifAmis(data: { type?: string; quoi?: string; post?: string | null; commentaire?: string | null; acteur?: string | null } | undefined): boolean {
   if (data?.type !== 'yoroi_social') return false;
   changer();
-  if ((data.quoi === 'jaime' || data.quoi === 'commentaire') && data.post) {
-    router.push({ pathname: '/publication/[id]', params: { id: String(data.post) } });
+  // 12 décembre 2026 (Hevy 3.5.0) : un commentaire ouvre sa publication, défile jusqu'à lui et le surligne
+  const cible = (data.quoi === 'jaime' || data.quoi === 'commentaire') ? paramsPublication(data) : null;
+  if (cible) {
+    router.push({ pathname: '/publication/[id]', params: data.quoi === 'commentaire' ? cible : { id: cible.id } });
   } else if (data.quoi === 'abonne' || data.quoi === 'demande_abonnement') {
     router.push('/abonnes' as never);
   } else {

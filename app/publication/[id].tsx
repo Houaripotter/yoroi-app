@@ -5,8 +5,8 @@
  * et l'appui long ouvrent la même feuille douce que les publications (FeuilleOptions) : Signaler, Ne plus suivre,
  * Supprimer s'il est sous ta publication, Bloquer avec confirmation.
  */
-import React, { useCallback, useEffect, useState } from 'react';
-import { DeviceEventEmitter, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Animated, DeviceEventEmitter, Easing, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -25,6 +25,7 @@ import { commenter, FIL_CHANGED_EVENT, LONGUEUR_COMMENTAIRE, lireCommentaires, l
 import type { Commentaire, Publication } from '@/lib/v2/social/fil';
 import { geste } from '@/lib/v2/social/filOptimiste';
 import { SquelettePublication } from '@/components/yoroi/v2/fil/Squelettes';
+import { idSur, positionDefilement, trouverCommentaire } from '@/lib/v2/social/cibleCommentaire';
 
 export default function PublicationScreen() {
   const router = useRouter();
@@ -32,13 +33,45 @@ export default function PublicationScreen() {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   const social = usePretSocial();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, commentaire, auteur, extrait } = useLocalSearchParams<{ id: string; commentaire?: string; auteur?: string; extrait?: string }>();
   const [pub, setPub] = useState<Publication | null | undefined>(undefined);
   const [coms, setComs] = useState<Commentaire[]>([]);
   const [texte, setTexte] = useState('');
   const [occupe, setOccupe] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [options, setOptions] = useState<CibleOptions | null>(null);
+
+  /**
+   * 12 décembre 2026 (Hevy 3.5.0) : ouverte depuis une notification de commentaire, la page défile jusqu'au
+   * commentaire et le surligne brièvement (lib/v2/social/cibleCommentaire.ts). Une seule fois par ouverture.
+   */
+  const defileRef = useRef<ScrollView>(null);
+  const hautListe = useRef<number | null>(null);
+  const hauts = useRef(new Map<string, number>());
+  const [vise, setVise] = useState<string | null>(null);
+  const viseFait = useRef(false);
+  const lueur = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (vise || viseFait.current || !coms.length || (!commentaire && !auteur)) return;
+    const cible = trouverCommentaire(coms, { commentaire: idSur(commentaire), auteur: idSur(auteur), extrait: typeof extrait === 'string' ? extrait : null });
+    if (cible) setVise(cible);
+    else viseFait.current = true;
+  }, [coms, commentaire, auteur, extrait, vise]);
+  const allerAuVise = useCallback(() => {
+    if (!vise || viseFait.current) return;
+    const h = hauts.current.get(vise);
+    if (hautListe.current == null || h == null) return;
+    viseFait.current = true;
+    defileRef.current?.scrollTo({ y: positionDefilement(hautListe.current, h), animated: true });
+    lueur.setValue(0);
+    Animated.sequence([
+      Animated.delay(250),
+      Animated.timing(lueur, { toValue: 1, duration: 220, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+      Animated.delay(1100),
+      Animated.timing(lueur, { toValue: 0, duration: 700, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+    ]).start(() => setVise(null));
+  }, [vise, lueur]);
+  useEffect(() => { allerAuVise(); }, [allerAuVise]);
 
   const charger = useCallback(async () => {
     if (!id) return;
@@ -109,7 +142,7 @@ export default function PublicationScreen() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: c.background }}>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24, gap: 14, maxWidth: 640, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={defileRef} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24, gap: 14, maxWidth: 640, width: '100%', alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
         <EnTete titre={traduire('Publication')} onRetour={() => router.back()} repli="/fil" zoneSure="insets" style={{ marginHorizontal: -16 }} />
         <SocialPasPret etat={social} />
         {pub ? (
@@ -124,12 +157,13 @@ export default function PublicationScreen() {
         ) : null}
 
         {pub ? (
-          <View style={{ gap: 10 }}>
+          <View style={{ gap: 10 }} onLayout={(e) => { hautListe.current = e.nativeEvent.layout.y; allerAuVise(); }}>
             {coms.map((cm) => {
               const envoi = cm.id.startsWith('envoi_');
               return (
               <Pressable
                 key={cm.id}
+                onLayout={(e) => { hauts.current.set(cm.id, e.nativeEvent.layout.y); if (cm.id === vise) allerAuVise(); }}
                 disabled={envoi}
                 onLongPress={() => optionsDe(cm)}
                 delayLongPress={320}
@@ -142,6 +176,12 @@ export default function PublicationScreen() {
                 accessibilityLabel={`${cm.pseudo}, ${cm.body}`}
                 style={{ flexDirection: 'row', gap: 10, padding: 12, borderRadius: 18, opacity: envoi ? 0.55 : 1, backgroundColor: theme.isDark ? 'rgba(255,255,255,0.04)' : c.background }}
               >
+                {cm.id === vise ? (
+                  <Animated.View
+                    pointerEvents="none"
+                    style={[StyleSheet.absoluteFill, { borderRadius: 18, borderWidth: 1.5, borderColor: c.accent, backgroundColor: c.accentTint, opacity: lueur }]}
+                  />
+                ) : null}
                 <Avatar cle={cm.avatar_key} taille={36} />
                 <View style={{ flex: 1, gap: 2 }}>
                   <Ink size={13.5} weight="black">
