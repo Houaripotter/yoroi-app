@@ -163,13 +163,10 @@ export default function Reglages() {
   // la synchro n'est jamais demarree d'ici), « Non appairé » si aucun appareil appaire, sinon rien
   const [synchroAppaire, setSynchroAppaire] = useState<boolean | null>(null);
   const [synchroRelie, setSynchroRelie] = useState(false);
-  // 1er novembre 2026 : combien d'appareils appaires, pour « Relié à 2 appareils » sur la carte du haut
-  const [synchroNb, setSynchroNb] = useState(0);
   useEffect(() => {
     if (!isPeerSyncAvailable()) return;
     return onSyncStatusChange((s) => {
       setSynchroRelie(s.connectedPeers.length > 0);
-      setSynchroNb(Math.max(s.paires?.length ?? 0, s.connectedPeers.length));
     });
   }, []);
 
@@ -255,8 +252,6 @@ export default function Reglages() {
   const backupSub = status.lastBackup === undefined ? traduire('Une copie de tes données') : status.lastBackup ? traduire("Dans ton cloud : {0}", backupWhen(status.lastBackup)) : traduire('Aucune copie dans ton cloud');
 
   // Sante
-  const sante = status.sante;
-  const santeValue = sante ? (sante.mode === 'live' ? traduire('Relié') : traduire('Non relié')) : undefined;
 
   // Abonnement
   const subValue = simulateFreeUser ? traduire('Gratuit (simulé)') : isPremium ? (creatorUnlocked && !hasActiveSubscription ? traduire('Premium, Studio') : traduire('Premium')) : traduire('Gratuit');
@@ -334,8 +329,8 @@ export default function Reglages() {
 
         <Groupe title={traduire("Tes données")} />
         <Card>
-          <ValueRow first tint={TUILE.bleu} icon="sync" sticker="trois_apps" label={traduire("Tes appareils")} sub={traduire("iPhone, iPad et Mac synchronisés")} value={synchroNb > 0 ? String(synchroNb) : undefined} onPress={() => go('/sync-devices')} />
-          <ValueRow tint={TUILE.mousse} icon="heart" sticker="sante_appareils" label={traduire("Santé et appareils")} sub={Platform.OS === 'android' ? traduire('Health Connect, montre, balance') : traduire('Apple Santé, montre, balance')} value={santeValue} valueColor={sante?.mode === 'live' ? c.successText : undefined} onPress={() => go('/settings/appareils')} />
+          {/* 12 décembre 2026 (Hevy 3.5.0) : Santé, montre, balance, imports, cloud, appareils, Amis et INRO réunis sur une page */}
+          <ValueRow first tint={TUILE.bleu} icon="sync" sticker="sante_appareils" label={traduire('Apps et appareils connectés')} sub={Platform.OS === 'android' ? traduire('Health Connect, balance, imports, cloud, Amis') : traduire('Apple Santé, montre, balance, imports, iCloud, Amis')} onPress={() => go('/settings/integrations')} />
           <ValueRow tint={TUILE.ardoise} icon="save" sticker="donnees" label={traduire("Données et sauvegardes")} sub={backupSub} valueColor={backupLate ? c.accent : undefined} onPress={() => go('/settings/sauvegardes')} action={<MiniAction label={traduire("Sauvegarder")} onPress={backupNow} busy={backingUp} />} />
           <ValueRow tint={TUILE.ardoise} icon="info" sticker="info" label={traduire('Mes infos')} sub={traduire('Ton identifiant et ta version, à copier')} onPress={() => go('/settings/mes-infos')} />
         </Card>

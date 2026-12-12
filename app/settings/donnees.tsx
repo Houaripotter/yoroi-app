@@ -284,11 +284,11 @@ export default function MesDonnees() {
         <SectionTitle title={traduire("Importer et ranger")} />
         <Card>
           <ValueRow first sticker="tableur" icon="upload" label={traduire("Importer un tableur")} sub={traduire("Pesées et mensurations")} onPress={() => go('/import-csv')} />
-          <ValueRow sticker="musculation" icon="dumbbell" label={traduire("Importer des séances")} sub={traduire("Depuis une autre app")} onPress={() => go('/import-workouts')} />
+          {/* 12 décembre 2026 (Hevy 3.5.0) : les imports d'autres apps et la synchro vivent dans « Apps et appareils connectés » */}
+          <ValueRow sticker="trois_apps" icon="sync" label={traduire('Apps et appareils connectés')} sub={traduire('Imports d’autres apps, synchro, santé, montre')} onPress={() => go('/settings/integrations')} />
           <ValueRow sticker="corps" icon="table" label={traduire("Tableau du corps")} sub={traduire("Poids, composition et mensurations")} onPress={() => go('/companion')} />
           <ValueRow sticker="balai" icon="broom" label={traduire("Nettoyer les doublons")} sub={traduire("Séances importées en double")} onPress={handleDedupe} />
           <ValueRow sticker="corbeille" icon="trash" label={traduire("Vider le cache")} sub={traduire("Tes données restent")} onPress={handleClearCache} />
-          <ValueRow sticker="sauvegarde" icon="sync" label={Platform.OS === 'ios' ? traduire('Synchro entre tes appareils') : traduire('Synchro entre appareils')} sub={traduire("Sans internet")} onPress={() => go('/sync-devices')} />
         </Card>
 
         <SectionTitle title={traduire("Confidentialité")} />
