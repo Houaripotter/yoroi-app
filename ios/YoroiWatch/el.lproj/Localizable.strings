@@ -218,3 +218,20 @@
 "Écouter" = "Ακρόαση";
 "Épinglés" = "Καρφιτσωμένα";
 "à %@" = "στις %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "Τα ρεκόρ μου";
+"Nouveau record" = "Νέο ρεκόρ";
+"Nouveau record !" = "Νέο ρεκόρ!";
+"Record en vue" = "Ρεκόρ στον ορίζοντα";
+"Record : %@" = "Ρεκόρ: %@";
+"À toi" = "Σειρά σου";
+"Exercice %@ sur %@" = "Άσκηση %@ από %@";
+"Exercice suivant" = "Επόμενη άσκηση";
+"Records" = "Ρεκόρ";
+"Mes records %@" = "Τα ρεκόρ μου %@";
+"records cette année" = "ρεκόρ φέτος";
+"record cette année" = "ρεκόρ φέτος";
+"Meilleur à vie" = "Καλύτερο όλων των εποχών";
+"Et %@ autres dans Yoroi sur ton iPhone" = "Και %@ ακόμη στο Yoroi στο iPhone σου";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Τα φετινά σου ρεκόρ έρχονται με την επόμενη προπόνηση";

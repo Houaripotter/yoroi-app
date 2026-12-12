@@ -218,3 +218,20 @@
 "Écouter" = "ฟัง";
 "Épinglés" = "ปักหมุด";
 "à %@" = "เวลา %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "สถิติของฉัน";
+"Nouveau record" = "สถิติใหม่";
+"Nouveau record !" = "สถิติใหม่!";
+"Record en vue" = "ใกล้ทำสถิติ";
+"Record : %@" = "สถิติ: %@";
+"À toi" = "ตาคุณแล้ว";
+"Exercice %@ sur %@" = "ท่าที่ %@ จาก %@";
+"Exercice suivant" = "ท่าถัดไป";
+"Records" = "สถิติ";
+"Mes records %@" = "สถิติของฉัน %@";
+"records cette année" = "สถิติปีนี้";
+"record cette année" = "สถิติปีนี้";
+"Meilleur à vie" = "ดีที่สุดตลอดกาล";
+"Et %@ autres dans Yoroi sur ton iPhone" = "และอีก %@ รายการใน Yoroi บน iPhone";
+"Tes records de l'année arrivent avec ta prochaine séance" = "สถิติของปีนี้จะมาพร้อมเซสชันถัดไป";

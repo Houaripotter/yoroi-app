@@ -218,3 +218,20 @@
 "Écouter" = "Dinle";
 "Épinglés" = "Sabitlenenler";
 "à %@" = "saat %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "Rekorlarım";
+"Nouveau record" = "Yeni rekor";
+"Nouveau record !" = "Yeni rekor!";
+"Record en vue" = "Rekor yakın";
+"Record : %@" = "Rekor: %@";
+"À toi" = "Sıra sende";
+"Exercice %@ sur %@" = "Egzersiz %@ / %@";
+"Exercice suivant" = "Sonraki egzersiz";
+"Records" = "Rekorlar";
+"Mes records %@" = "Rekorlarım %@";
+"records cette année" = "rekor bu yıl";
+"record cette année" = "rekor bu yıl";
+"Meilleur à vie" = "Tüm zamanların en iyisi";
+"Et %@ autres dans Yoroi sur ton iPhone" = "Ve iPhone'undaki Yoroi'de %@ tane daha";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Yılın rekorları bir sonraki antrenmanınla gelir";

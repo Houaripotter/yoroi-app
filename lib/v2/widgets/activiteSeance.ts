@@ -12,6 +12,7 @@ import { useEffect, useRef } from 'react';
 import { activiteChronoDisponible, arreterActiviteNatif, demarrerActiviteNatif, majActiviteNatif } from './natif';
 import type { PlanIle } from '@/lib/v2/seance/actionsIle';
 import { majSeanceMontre, seanceDepuisPlan } from '@/lib/v2/montre/seanceMontre';
+import type { RecordExoMontre } from '@/lib/v2/montre/recordsMontre';
 import { traduire } from '@/lib/i18n/tr';
 import { etatFinRepos, reposArriveAuBout, reposEnCours, texteAlerte } from './finReposIle';
 import type { ReposEnvoye } from './finReposIle';
@@ -37,8 +38,9 @@ export type EtatSeance = {
   /**
    * 28 octobre 2026 : pour l'Apple Watch, la charge et les répétitions de la prochaine série de chaque exercice,
    * dans l'ordre du plan (lib/v2/montre/seanceMontre.ts). La Live Activity ne les reçoit pas (limite de 4 Ko).
+   * 12 décembre 2026 : avec ton record sur l'exercice (lib/v2/montre/recordsMontre.ts), pour la montre seulement.
    */
-  charges?: { kg: number; reps: number }[] | null;
+  charges?: { kg: number; reps: number; record?: RecordExoMontre | null }[] | null;
 };
 
 /** Le JSON attendu par la Live Activity du chrono (round et rounds à 0 : le libellé s'affiche) */

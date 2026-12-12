@@ -230,3 +230,20 @@
 "Poids du corps" = "Bodyweight";
 "Régler la charge avec la couronne" = "Adjust the weight with the crown";
 "Régler les répétitions avec la couronne" = "Adjust the reps with the crown";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "My records";
+"Nouveau record" = "New record";
+"Nouveau record !" = "New record!";
+"Record en vue" = "Record in sight";
+"Record : %@" = "Record: %@";
+"À toi" = "Your turn";
+"Exercice %@ sur %@" = "Exercise %@ of %@";
+"Exercice suivant" = "Next exercise";
+"Records" = "Records";
+"Mes records %@" = "My %@ records";
+"records cette année" = "records this year";
+"record cette année" = "record this year";
+"Meilleur à vie" = "All time best";
+"Et %@ autres dans Yoroi sur ton iPhone" = "And %@ more in Yoroi on your iPhone";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Your records of the year arrive with your next session";

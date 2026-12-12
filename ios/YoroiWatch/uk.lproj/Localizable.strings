@@ -218,3 +218,20 @@
 "Écouter" = "Прослухати";
 "Épinglés" = "Закріплені";
 "à %@" = "о %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "Мої рекорди";
+"Nouveau record" = "Новий рекорд";
+"Nouveau record !" = "Новий рекорд!";
+"Record en vue" = "Рекорд близько";
+"Record : %@" = "Рекорд: %@";
+"À toi" = "Твоя черга";
+"Exercice %@ sur %@" = "Вправа %@ з %@";
+"Exercice suivant" = "Наступна вправа";
+"Records" = "Рекорди";
+"Mes records %@" = "Мої рекорди %@";
+"records cette année" = "рекордів цього року";
+"record cette année" = "рекорд цього року";
+"Meilleur à vie" = "Найкращий за весь час";
+"Et %@ autres dans Yoroi sur ton iPhone" = "І ще %@ в Yoroi на iPhone";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Рекорди року прийдуть з наступним тренуванням";

@@ -218,3 +218,20 @@
 "Écouter" = "Kuuntele";
 "Épinglés" = "Kiinnitetyt";
 "à %@" = "klo %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "Omat ennätykset";
+"Nouveau record" = "Uusi ennätys";
+"Nouveau record !" = "Uusi ennätys!";
+"Record en vue" = "Ennätys näköpiirissä";
+"Record : %@" = "Ennätys: %@";
+"À toi" = "Sinun vuorosi";
+"Exercice %@ sur %@" = "Liike %@/%@";
+"Exercice suivant" = "Seuraava liike";
+"Records" = "Ennätykset";
+"Mes records %@" = "Omat ennätykset %@";
+"records cette année" = "ennätystä tänä vuonna";
+"record cette année" = "ennätys tänä vuonna";
+"Meilleur à vie" = "Kaikkien aikojen paras";
+"Et %@ autres dans Yoroi sur ton iPhone" = "Ja %@ muuta Yoroissa iPhonellasi";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Vuoden ennätyksesi tulevat seuraavan treenin mukana";

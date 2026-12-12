@@ -11,6 +11,7 @@ import { DeviceEventEmitter } from 'react-native';
 import type { SeanceMontre } from './contexte';
 import type { PlanIle } from '@/lib/v2/seance/actionsIle';
 import { reglageFinRepos } from '@/lib/v2/seance/sonneurRepos';
+import type { RecordExoMontre } from './recordsMontre';
 
 /** émis quand la séance en cours change (une série, un repos, la fin) */
 export const SEANCE_MONTRE_EVENT = 'YOROI_SEANCE_MONTRE_CHANGED';
@@ -28,7 +29,7 @@ export function seanceDepuisPlan(e: {
   finReposMs: number | null;
   reposTotalS: number;
   plan?: PlanIle | null;
-  charges?: { kg: number; reps: number }[] | null;
+  charges?: { kg: number; reps: number; record?: RecordExoMontre | null }[] | null;
 }): SeanceMontre | null {
   const p = e.plan;
   if (!p || p.exos.length === 0) return null;
@@ -42,6 +43,8 @@ export function seanceDepuisPlan(e: {
       repos: x.repos,
       kg: c && Number.isFinite(c.kg) && c.kg > 0 ? Math.round(c.kg * 10) / 10 : 0,
       reps: c && Number.isFinite(c.reps) && c.reps > 0 ? Math.round(c.reps) : 0,
+      // 12 décembre 2026 : ton record, que la montre montre et compare à chaque série validée
+      ...(c?.record && Number.isFinite(c.record.kg) && Number.isFinite(c.record.e1rm) ? { record: { kg: c.record.kg, e1rm: c.record.e1rm } } : {}),
     };
   });
   return {

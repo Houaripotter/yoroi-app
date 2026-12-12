@@ -17,6 +17,9 @@ import type { CombatPreset } from '@/lib/v2/carnet/chrono';
 import type { ChronoMontre, CoachMontre, DojoMontre, SourcesContexte } from './contexte';
 import { kgDeCategorie } from './contexte';
 import { seanceMontre } from './seanceMontre';
+import { recordsDeLAnnee } from './recordsMontre';
+import { nomFr } from '@/lib/v2/seance/rechercheExo';
+import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { traduire } from '@/lib/i18n/tr';
 import { RANKS, getArmureState } from '@/lib/v2/armure';
 import { aUnPersonnage } from '@/lib/v2/dojo/personnages';
@@ -192,5 +195,7 @@ export async function lireSourcesContexte(): Promise<SourcesContexte> {
     coach,
     dojo,
     seance: seanceMontre(),
+    // 12 décembre 2026 (Hevy 3.5.0) : « Mes records de l'année » sur la montre
+    records: await sur(async () => recordsDeLAnnee(trainings, Number(today.slice(0, 4)), (n) => sansTiret(traduire(nomFr(n)))), null),
   };
 }

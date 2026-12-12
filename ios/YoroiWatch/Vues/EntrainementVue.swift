@@ -22,6 +22,10 @@ struct EntrainementVue: View {
       BoutonLigne(titre: NSLocalizedString("Minuteurs", comment: ""), icone: "hourglass", couleur: Teinte.creme) {
         routeur.ouvrirMinuteurs()
       }
+      // 12 décembre 2026 (Hevy 3.5.0) : tes records personnels de l'année
+      BoutonLigne(titre: NSLocalizedString("Mes records", comment: ""), icone: "trophy.fill", couleur: Teinte.or) {
+        routeur.ouvrir(.records)
+      }
       BoutonLigne(titre: NSLocalizedString("Séance libre", comment: ""), icone: "figure.martial.arts", couleur: Teinte.menthe) {
         routeur.ouvrir(.seanceLibre)
       }
@@ -164,11 +168,16 @@ struct BoutonRond: View {
 }
 
 
-// MARK: - Seance guidee (28 octobre 2026, maquette Montre B, Muscu)
+// MARK: - Seance guidee (28 octobre 2026, maquette Montre B, Muscu ; repensee le 12 décembre 2026, Hevy 3.5.0)
 
-/// Ta seance de musculation de l'iPhone sur la montre. Pendant le repos : le bord de l'ecran se vide,
-/// le temps en grand, la serie qui vient avec sa charge, +15 s et Passer. Pendant l'effort : la serie
-/// en cours, sa charge, et Série faite en grand. La fin du repos sonne comme un minuteur.
+/// Ta seance de musculation de l'iPhone sur la montre.
+/// Pendant l'effort : « Exercice 2 sur 5 », le nom de l'exercice, « Série 2 sur 4 » en gros avec ses pastilles,
+/// la charge et les repetitions (reglables a la couronne), ton record, et Valider en grand.
+/// Pendant le repos : le bord de l'ecran se vide, le temps en grand (rouge dans les 5 dernieres secondes),
+/// la serie qui vient (« Exercice suivant » quand on change d'exercice), +15 s et Passer.
+/// Repos arrive a zero : « 0:00 À toi » en rouge et le bord rouge, jusqu'a la serie suivante (comme l'ile de l'iPhone).
+/// Record : « Record en vue » en or quand la charge reglee le battrait ; une fois valide, vibration de fete,
+/// rond dore « Nouveau record ! », et « Nouveau record » en or pendant le repos qui suit.
 struct SeanceGuideeVue: View {
   @State private var guidee = SeanceGuidee.shared
   @State private var synchro = Synchro.shared
@@ -180,9 +189,13 @@ struct SeanceGuideeVue: View {
   @State private var reglage: Reglage = .charge
   @State private var kgRegle: Double = 0
   @State private var repsReglees: Double = 0
-  /// le rond vert « Série validée », montré un court instant après l'appui
-  @State private var montrerOk = false
+  /// le rond « Série validée » (vert) ou « Nouveau record » (or), montré un court instant après l'appui
+  private enum Validation { case serie, record }
+  @State private var validation: Validation?
   @FocusState private var couronne: Bool
+
+  /// le repos arrive a zero reste rouge au plus 15 minutes (au dela, la seance a sans doute change de rythme)
+  private static let reposFiniMax: TimeInterval = 15 * 60
 
   private var livres: Bool { synchro.unitesEnLivres }
   /// un cran de couronne : 2,5 kg, ou 5 lb en livres
@@ -204,8 +217,8 @@ struct SeanceGuideeVue: View {
           EcranVide(icone: "dumbbell", texte: NSLocalizedString("Lance ta séance dans Yoroi sur ton iPhone", comment: ""))
         }
       }
-      if montrerOk {
-        RondValide()
+      if let v = validation {
+        RondValide(record: v == .record)
           .transition(.opacity)
       }
     }
@@ -225,13 +238,21 @@ struct SeanceGuideeVue: View {
     reglage == .charge ? $kgRegle : $repsReglees
   }
 
+  private var repsReglage: Int { Int(repsReglees.rounded()) }
+
+  /// La charge et les repetitions reglees battraient ton record sur l'exercice en cours.
+  private func recordEnVue(_ e: ExoSeanceCtx) -> Bool {
+    guard let r = e.record else { return false }
+    return r.battuPar(kg: kgRegle, reps: repsReglage)
+  }
+
   private func validerSerie() {
     let kg = kgRegle > 0 ? kgRegle : nil
-    let reps = repsReglees >= 1 ? Int(repsReglees.rounded()) : nil
-    withAnimation(.easeOut(duration: 0.15)) { montrerOk = true }
-    guidee.serieFaite(kg: kg, reps: reps)
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
-      withAnimation(.easeIn(duration: 0.2)) { montrerOk = false }
+    let reps = repsReglees >= 1 ? repsReglage : nil
+    let battu = guidee.serieFaite(kg: kg, reps: reps)
+    withAnimation(.easeOut(duration: 0.15)) { validation = battu ? .record : .serie }
+    DispatchQueue.main.asyncAfter(deadline: .now() + (battu ? 1.6 : 0.9)) {
+      withAnimation(.easeIn(duration: 0.2)) { validation = nil }
     }
   }
 
@@ -240,48 +261,25 @@ struct SeanceGuideeVue: View {
     let enRepos = fin.map { $0 > maintenant } ?? false
     let restant = fin.map { max(0, $0.timeIntervalSince(maintenant)) } ?? 0
     let total = Double(max(1, s.reposTotalS))
+    let urgent = enRepos && restant <= 5
+    let reposFini = !enRepos && !s.bouclee && (fin.map { maintenant.timeIntervalSince($0) < SeanceGuideeVue.reposFiniMax } ?? false)
     ZStack {
       if enRepos {
-        AnneauBord(progression: restant / total, couleur: Teinte.menthe, piste: Teinte.mentheNuit, epaisseur: 7)
+        AnneauBord(progression: restant / total, couleur: urgent ? Teinte.rouge : Teinte.menthe, piste: Teinte.mentheNuit, epaisseur: 7)
           .opacity(veille ? 0.55 : 1)
+          .ignoresSafeArea()
+      } else if reposFini {
+        AnneauBord(progression: 1, couleur: Teinte.rouge, epaisseur: 5)
+          .opacity(veille ? 0.45 : 0.9)
           .ignoresSafeArea()
       }
       VStack(spacing: 4) {
         if s.bouclee {
-          Spacer(minLength: 0)
-          Image(systemName: "checkmark.circle.fill")
-            .font(.system(size: 34, weight: .bold))
-            .foregroundStyle(Teinte.menthe)
-          Text("Séance bouclée")
-            .font(.system(size: 18, weight: .heavy, design: .rounded))
-          Text("Enregistre la sur ton iPhone")
-            .font(.system(size: 12, weight: .bold, design: .rounded))
-            .foregroundStyle(Teinte.texteDoux)
-            .multilineTextAlignment(.center)
-          Spacer(minLength: 0)
+          ecranBoucle(maintenant)
         } else if enRepos {
-          Capitales(texte: NSLocalizedString("Repos", comment: ""), couleur: Teinte.menthe, taille: 10)
-          Text(Format.chrono(Int(restant.rounded(.up))))
-            .font(.chiffre(54, .heavy))
-            .foregroundStyle(Color.white)
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
-          carte(s, caps: NSLocalizedString("Ensuite", comment: ""))
-          Spacer(minLength: 0)
-          if !veille {
-            HStack(spacing: 6) {
-              bouton(NSLocalizedString("+15 s", comment: ""), fond: Teinte.carte, texte: Teinte.texte) { guidee.plus15() }
-              bouton(NSLocalizedString("Passer", comment: ""), fond: Teinte.menthe, texte: Teinte.mentheTexte) { guidee.passer() }
-            }
-          }
+          ecranRepos(s, restant: restant, urgent: urgent, maintenant: maintenant)
         } else {
-          Capitales(texte: s.titre, couleur: Teinte.peche, taille: 10)
-            .padding(.top, 4)
-          carte(s, caps: NSLocalizedString("En cours", comment: ""), reglable: true)
-          Spacer(minLength: 0)
-          if !veille {
-            bouton(NSLocalizedString("Valider", comment: ""), icone: "checkmark", fond: Teinte.menthe, texte: Teinte.mentheTexte, hauteur: 50) { validerSerie() }
-          }
+          ecranEffort(s, reposFini: reposFini)
         }
       }
       .padding(.horizontal, 14)
@@ -301,11 +299,167 @@ struct SeanceGuideeVue: View {
     )
   }
 
-  /// L'exercice en cours : son nom, la serie, la charge et les repetitions.
-  @ViewBuilder private func carte(_ s: SeanceCtx, caps: String, reglable: Bool = false) -> some View {
+  // MARK: Ecrans
+
+  @ViewBuilder private func ecranBoucle(_ maintenant: Date) -> some View {
+    Spacer(minLength: 0)
+    Image(systemName: guidee.recordRecent(maintenant) ? "trophy.fill" : "checkmark.circle.fill")
+      .font(.system(size: 34, weight: .bold))
+      .foregroundStyle(guidee.recordRecent(maintenant) ? Teinte.or : Teinte.menthe)
+    Text("Séance bouclée")
+      .font(.system(size: 18, weight: .heavy, design: .rounded))
+    Text("Enregistre la sur ton iPhone")
+      .font(.system(size: 12, weight: .bold, design: .rounded))
+      .foregroundStyle(Teinte.texteDoux)
+      .multilineTextAlignment(.center)
+    Spacer(minLength: 0)
+  }
+
+  @ViewBuilder private func ecranRepos(_ s: SeanceCtx, restant: Double, urgent: Bool, maintenant: Date) -> some View {
+    // juste apres un record : « Nouveau record » en or a la place de « Repos »
+    if guidee.recordRecent(maintenant) {
+      HStack(spacing: 4) {
+        Image(systemName: "trophy.fill")
+          .font(.system(size: 10, weight: .heavy))
+        Capitales(texte: NSLocalizedString("Nouveau record", comment: ""), couleur: Teinte.or, taille: 10)
+      }
+      .foregroundStyle(Teinte.or)
+    } else {
+      Capitales(texte: NSLocalizedString("Repos", comment: ""), couleur: urgent ? Teinte.rouge : Teinte.menthe, taille: 10)
+    }
+    Text(Format.chrono(Int(restant.rounded(.up))))
+      .font(.chiffre(52, .heavy))
+      .foregroundStyle(urgent ? Teinte.rouge : Color.white)
+      .monospacedDigit()
+      .lineLimit(1)
+      .minimumScaleFactor(0.5)
+    carteRepos(s)
+    Spacer(minLength: 0)
+    if !veille {
+      HStack(spacing: 6) {
+        bouton(NSLocalizedString("+15 s", comment: ""), fond: Teinte.carte, texte: Teinte.texte) { guidee.plus15() }
+        bouton(NSLocalizedString("Passer", comment: ""), fond: Teinte.menthe, texte: Teinte.mentheTexte) { guidee.passer() }
+      }
+    }
+  }
+
+  @ViewBuilder private func ecranEffort(_ s: SeanceCtx, reposFini: Bool) -> some View {
     if let e = s.exoCourant {
+      let enVue = recordEnVue(e)
+      // en haut : « 0:00 À toi » en rouge au bout du repos, sinon ou tu en es dans la seance
+      if reposFini {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+          Text(Format.chrono(0))
+            .font(.chiffre(15, .heavy))
+            .foregroundStyle(Teinte.rouge)
+          Capitales(texte: NSLocalizedString("À toi", comment: ""), couleur: Teinte.rouge, taille: 10)
+        }
+        .accessibilityElement(children: .combine)
+      } else {
+        Capitales(texte: String(format: NSLocalizedString("Exercice %@ sur %@", comment: ""), "\(min(s.exos.count, max(0, s.cur) + 1))", "\(s.exos.count)"), couleur: Teinte.peche, taille: 10)
+          .padding(.top, 2)
+      }
+      carteEffort(e, enVue: enVue)
+      Spacer(minLength: 0)
+      if !veille {
+        bouton(NSLocalizedString("Valider", comment: ""), icone: enVue ? "trophy.fill" : "checkmark", fond: enVue ? Teinte.or : Teinte.menthe, texte: enVue ? Teinte.orTexte : Teinte.mentheTexte, hauteur: 44) { validerSerie() }
+      }
+    }
+  }
+
+  // MARK: Cartes
+
+  /// La serie en cours : son nom, « Série 2 sur 4 » en gros, ses pastilles, la charge et les repetitions
+  /// reglables, et ton record (en or quand la charge reglee le bat).
+  private func carteEffort(_ e: ExoSeanceCtx, enVue: Bool) -> some View {
+    VStack(alignment: .leading, spacing: 2) {
+      Text(e.nom)
+        .font(.system(size: 14, weight: .heavy, design: .rounded))
+        .foregroundStyle(Teinte.texte)
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+      Text(String(format: NSLocalizedString("Série %@ sur %@", comment: ""), "\(min(e.total, e.faites + 1))", "\(e.total)"))
+        .font(.system(size: 19, weight: .heavy, design: .rounded))
+        .foregroundStyle(Color.white)
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+      Segments(total: e.total, faits: e.faites, enCours: enVue ? Teinte.or : Teinte.bleu, couleurFaits: Teinte.menthe, hauteur: 4, ecart: 3)
+        .padding(.bottom, 2)
+      // 7 décembre 2026 : charge et répétitions réglables, celle choisie est soulignée
+      HStack(alignment: .firstTextBaseline, spacing: 6) {
+        Button { reglage = .charge; couronne = true } label: {
+          Text(kgRegle > 0 ? "\(Format.poidsCourt(kgRegle, livres: livres)) \(Format.symbole(livres: livres))" : NSLocalizedString("Poids du corps", comment: ""))
+            .font(.chiffre(kgRegle > 0 ? 22 : 13, .heavy))
+            .foregroundStyle(couleurReglage(.charge, enVue: enVue))
+            .padding(.bottom, 2)
+            .overlay(alignment: .bottom) {
+              if reglage == .charge { Capsule().fill(couleurReglage(.charge, enVue: enVue)).frame(height: 2) }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(NSLocalizedString("Régler la charge avec la couronne", comment: ""))
+        Button { reglage = .reps; couronne = true } label: {
+          Text("× \(repsReglage)")
+            .font(.chiffre(16, .heavy))
+            .foregroundStyle(couleurReglage(.reps, enVue: enVue))
+            .padding(.bottom, 2)
+            .overlay(alignment: .bottom) {
+              if reglage == .reps { Capsule().fill(couleurReglage(.reps, enVue: enVue)).frame(height: 2) }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(NSLocalizedString("Régler les répétitions avec la couronne", comment: ""))
+      }
+      .lineLimit(1)
+      .minimumScaleFactor(0.6)
+      ligneRecord(e.record, enVue: enVue)
+    }
+    .padding(.horizontal, 11)
+    .padding(.vertical, 7)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(enVue ? Teinte.orNuit : Teinte.carte, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    .overlay {
+      RoundedRectangle(cornerRadius: 20, style: .continuous)
+        .stroke(Teinte.or, lineWidth: 1.5)
+        .opacity(enVue ? 0.9 : 0)
+    }
+    .animation(.easeOut(duration: 0.2), value: enVue)
+  }
+
+  /// Le chiffre choisi pour la couronne en peche (or quand il bat ton record), l'autre en gris.
+  private func couleurReglage(_ r: Reglage, enVue: Bool) -> Color {
+    guard reglage == r else { return Teinte.texteDoux }
+    return enVue ? Teinte.or : Teinte.peche
+  }
+
+  /// « Record : 80 kg », ou « Record en vue » en or. Rien sans historique sur l'exercice.
+  @ViewBuilder private func ligneRecord(_ r: RecordExoCtx?, enVue: Bool) -> some View {
+    if let r, r.kg > 0 || enVue {
+      HStack(spacing: 3) {
+        Image(systemName: enVue ? "trophy.fill" : "trophy")
+          .font(.system(size: 9, weight: .heavy))
+        Text(enVue ? NSLocalizedString("Record en vue", comment: "") : String(format: NSLocalizedString("Record : %@", comment: ""), "\(Format.poidsCourt(r.kg, livres: livres)) \(Format.symbole(livres: livres))"))
+          .font(.system(size: 11, weight: .bold, design: .rounded))
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
+      }
+      .foregroundStyle(enVue ? Teinte.or : Teinte.texteDoux)
+    }
+  }
+
+  /// Pendant le repos : la serie qui vient. « Exercice suivant » en vert quand on change d'exercice.
+  @ViewBuilder private func carteRepos(_ s: SeanceCtx) -> some View {
+    if let e = s.exoCourant {
+      let nouvelExo = e.faites == 0 && s.exos.contains(where: { $0.faites > 0 })
       VStack(alignment: .leading, spacing: 3) {
-        Capitales(texte: caps, couleur: Teinte.texteDoux, taille: 9)
+        HStack(spacing: 4) {
+          if nouvelExo {
+            Image(systemName: "arrow.right.circle.fill")
+              .font(.system(size: 10, weight: .heavy))
+              .foregroundStyle(Teinte.menthe)
+          }
+          Capitales(texte: nouvelExo ? NSLocalizedString("Exercice suivant", comment: "") : NSLocalizedString("Ensuite", comment: ""), couleur: nouvelExo ? Teinte.menthe : Teinte.texteDoux, taille: 9)
+        }
         Text(e.nom)
           .font(.system(size: 14, weight: .heavy, design: .rounded))
           .foregroundStyle(Color.white)
@@ -319,35 +473,7 @@ struct SeanceGuideeVue: View {
             .fixedSize()
           Segments(total: e.total, faits: e.faites, enCours: Teinte.bleu, couleurFaits: Teinte.menthe, hauteur: 4, ecart: 3)
         }
-        if reglable {
-          // 7 décembre 2026 : charge et répétitions réglables, celle choisie est soulignée
-          HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Button { reglage = .charge; couronne = true } label: {
-              Text(kgRegle > 0 ? "\(Format.poidsCourt(kgRegle, livres: livres)) \(Format.symbole(livres: livres))" : NSLocalizedString("Poids du corps", comment: ""))
-                .font(.chiffre(kgRegle > 0 ? 21 : 13, .heavy))
-                .foregroundStyle(reglage == .charge ? Teinte.peche : Teinte.texteDoux)
-                .padding(.bottom, 2)
-                .overlay(alignment: .bottom) {
-                  if reglage == .charge { Capsule().fill(Teinte.peche).frame(height: 2) }
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(NSLocalizedString("Régler la charge avec la couronne", comment: ""))
-            Button { reglage = .reps; couronne = true } label: {
-              Text("× \(Int(repsReglees.rounded()))")
-                .font(.chiffre(15, .heavy))
-                .foregroundStyle(reglage == .reps ? Teinte.peche : Teinte.texteDoux)
-                .padding(.bottom, 2)
-                .overlay(alignment: .bottom) {
-                  if reglage == .reps { Capsule().fill(Teinte.peche).frame(height: 2) }
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(NSLocalizedString("Régler les répétitions avec la couronne", comment: ""))
-          }
-          .lineLimit(1)
-          .minimumScaleFactor(0.6)
-        } else if e.kg > 0 || e.reps > 0 {
+        if e.kg > 0 || e.reps > 0 {
           HStack(alignment: .firstTextBaseline, spacing: 4) {
             if e.kg > 0 {
               Text("\(Format.poidsCourt(e.kg, livres: livres)) \(Format.symbole(livres: livres))")
@@ -391,28 +517,35 @@ struct SeanceGuideeVue: View {
 
 /// 7 décembre 2026 (Houari : « un bouton qui devient un rond avec le valider ») : après Valider, un rond vert
 /// avec la coche arrive avec un petit rebond, comme dans l'app iPhone, puis laisse place au repos.
+/// 12 décembre 2026 : record battu, le rond est dore avec un trophee et « Nouveau record ! ».
 private struct RondValide: View {
+  let record: Bool
   @State private var echelle: CGFloat = 0.5
   @State private var coche: CGFloat = 0
 
+  init(record: Bool = false) {
+    self.record = record
+  }
+
   var body: some View {
+    let couleur = record ? Teinte.or : Teinte.menthe
     ZStack {
       Color.black.opacity(0.88).ignoresSafeArea()
       VStack(spacing: 8) {
         ZStack {
           Circle()
-            .fill(Teinte.menthe)
+            .fill(couleur)
             .frame(width: 92, height: 92)
-            .shadow(color: Teinte.menthe.opacity(0.45), radius: 14)
-          Image(systemName: "checkmark")
-            .font(.system(size: 40, weight: .heavy))
-            .foregroundStyle(Teinte.mentheTexte)
+            .shadow(color: couleur.opacity(record ? 0.7 : 0.45), radius: record ? 20 : 14)
+          Image(systemName: record ? "trophy.fill" : "checkmark")
+            .font(.system(size: record ? 38 : 40, weight: .heavy))
+            .foregroundStyle(record ? Teinte.orTexte : Teinte.mentheTexte)
             .scaleEffect(coche)
         }
         .scaleEffect(echelle)
-        Text("Série validée")
+        Text(record ? NSLocalizedString("Nouveau record !", comment: "") : NSLocalizedString("Série validée", comment: ""))
           .font(.system(size: 16, weight: .heavy, design: .rounded))
-          .foregroundStyle(Color.white)
+          .foregroundStyle(record ? Teinte.or : Color.white)
       }
     }
     .accessibilityElement(children: .combine)
@@ -420,5 +553,97 @@ private struct RondValide: View {
       withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { echelle = 1 }
       withAnimation(.spring(response: 0.35, dampingFraction: 0.5).delay(0.1)) { coche = 1 }
     }
+  }
+}
+
+// MARK: - Mes records de l'annee (12 décembre 2026, reprise de Hevy 3.5.0)
+
+/// Tes records personnels de l'annee en cours, envoyes par l'iPhone (lib/v2/montre/recordsMontre.ts) :
+/// pour chaque exercice, ta serie la plus lourde de l'annee, la plus recente d'abord. Le trophee plein
+/// marque un record qui bat aussi toutes les annees d'avant.
+struct RecordsAnneeVue: View {
+  @State private var synchro = Synchro.shared
+
+  private var livres: Bool { synchro.unitesEnLivres }
+
+  var body: some View {
+    Group {
+      if let r = synchro.contexte.records, !r.liste.isEmpty {
+        ScrollView {
+          VStack(alignment: .leading, spacing: 6) {
+            enTete(r)
+            ForEach(Array(r.liste.enumerated()), id: \.offset) { _, l in
+              ligne(l)
+            }
+            if r.total > r.liste.count {
+              Text(String(format: NSLocalizedString("Et %@ autres dans Yoroi sur ton iPhone", comment: ""), "\(r.total - r.liste.count)"))
+                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                .foregroundStyle(Teinte.texteDoux)
+                .padding(.top, 2)
+            }
+          }
+          .padding(.horizontal, 4)
+        }
+      } else {
+        EcranVide(icone: "trophy", texte: NSLocalizedString("Tes records de l'année arrivent avec ta prochaine séance", comment: ""))
+      }
+    }
+    .navigationTitle(NSLocalizedString("Records", comment: ""))
+  }
+
+  private func enTete(_ r: RecordsAnneeCtx) -> some View {
+    VStack(alignment: .leading, spacing: 0) {
+      Capitales(texte: String(format: NSLocalizedString("Mes records %@", comment: ""), "\(r.annee)"), couleur: Teinte.or, taille: 10)
+      HStack(alignment: .firstTextBaseline, spacing: 5) {
+        Text("\(r.total)")
+          .font(.chiffre(34, .heavy))
+          .foregroundStyle(Teinte.or)
+        Text(r.total > 1 ? NSLocalizedString("records cette année", comment: "") : NSLocalizedString("record cette année", comment: ""))
+          .font(.system(size: 12, weight: .bold, design: .rounded))
+          .foregroundStyle(Teinte.texteDoux)
+          .lineLimit(2)
+          .minimumScaleFactor(0.8)
+      }
+    }
+    .padding(.bottom, 2)
+    .accessibilityElement(children: .combine)
+  }
+
+  private func ligne(_ l: RecordAnneeCtx) -> some View {
+    HStack(alignment: .center, spacing: 8) {
+      ZStack {
+        Circle()
+          .fill(l.absolu ? Teinte.or : Teinte.orNuit)
+          .frame(width: 28, height: 28)
+        Image(systemName: "trophy.fill")
+          .font(.system(size: 12, weight: .bold))
+          .foregroundStyle(l.absolu ? Teinte.orTexte : Teinte.or)
+      }
+      VStack(alignment: .leading, spacing: 1) {
+        Text(l.nom)
+          .font(.system(size: 13, weight: .heavy, design: .rounded))
+          .foregroundStyle(Teinte.texte)
+          .lineLimit(2)
+          .minimumScaleFactor(0.8)
+        Text("\(Format.poidsCourt(l.kg, livres: livres)) \(Format.symbole(livres: livres)) × \(l.reps)")
+          .font(.chiffre(18, .heavy))
+          .foregroundStyle(Teinte.or)
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
+        HStack(spacing: 4) {
+          Text(Format.jourCourt(l.date))
+            .font(.system(size: 11, weight: .semibold, design: .rounded))
+            .foregroundStyle(Teinte.texteDoux)
+          if l.absolu {
+            Capitales(texte: NSLocalizedString("Meilleur à vie", comment: ""), couleur: Teinte.or, taille: 8)
+          }
+        }
+      }
+      Spacer(minLength: 0)
+    }
+    .padding(.horizontal, 9)
+    .padding(.vertical, 8)
+    .background(Teinte.carte, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    .accessibilityElement(children: .combine)
   }
 }

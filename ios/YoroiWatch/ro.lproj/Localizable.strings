@@ -218,3 +218,20 @@
 "Écouter" = "Ascultă";
 "Épinglés" = "Fixate";
 "à %@" = "la %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "Recordurile mele";
+"Nouveau record" = "Record nou";
+"Nouveau record !" = "Record nou!";
+"Record en vue" = "Record la orizont";
+"Record : %@" = "Record: %@";
+"À toi" = "E rândul tău";
+"Exercice %@ sur %@" = "Exercițiul %@ din %@";
+"Exercice suivant" = "Exercițiul următor";
+"Records" = "Recorduri";
+"Mes records %@" = "Recordurile mele %@";
+"records cette année" = "recorduri anul acesta";
+"record cette année" = "record anul acesta";
+"Meilleur à vie" = "Cel mai bun din toate timpurile";
+"Et %@ autres dans Yoroi sur ton iPhone" = "Și încă %@ în Yoroi pe iPhone";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Recordurile anului vin cu următoarea sesiune";

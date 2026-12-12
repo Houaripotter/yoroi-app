@@ -19,6 +19,8 @@ enum Ecran: Hashable {
   case oxygene
   /// 28 octobre 2026 : ta seance de musculation de l'iPhone, guidee sur la montre
   case seanceGuidee
+  /// 12 décembre 2026 (Hevy 3.5.0) : tes records personnels de l'annee
+  case records
 }
 
 enum ModeLive: Equatable {
@@ -169,6 +171,7 @@ final class Routeur {
     case "combat": return (Synchro.shared.contexte.combat != nil ? .combat : .accueil, [])
     case "aujourdhui", "poids": return (.aujourdhui, [])
     case "seance": return (.accueil, SeanceGuidee.shared.active ? [.seanceGuidee] : [])
+    case "records": return (.entrainement, [.records])
     default: return (.accueil, [])
     }
   }

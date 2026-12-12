@@ -218,3 +218,20 @@
 "Écouter" = "Meghallgatás";
 "Épinglés" = "Kitűzve";
 "à %@" = "%@ órakor";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "Rekordjaim";
+"Nouveau record" = "Új rekord";
+"Nouveau record !" = "Új rekord!";
+"Record en vue" = "Rekord a láthatáron";
+"Record : %@" = "Rekord: %@";
+"À toi" = "Te jössz";
+"Exercice %@ sur %@" = "Gyakorlat: %@/%@";
+"Exercice suivant" = "Következő gyakorlat";
+"Records" = "Rekordok";
+"Mes records %@" = "Rekordjaim %@";
+"records cette année" = "rekord idén";
+"record cette année" = "rekord idén";
+"Meilleur à vie" = "Minden idők legjobbja";
+"Et %@ autres dans Yoroi sur ton iPhone" = "És még %@ a Yoroiban az iPhone-odon";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Az idei rekordjaid a következő edzéseddel érkeznek";

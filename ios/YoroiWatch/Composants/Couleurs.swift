@@ -26,6 +26,11 @@ enum Teinte {
   static let vermillon = Color(hexa: 0xF0896A)
   /// Rouge reserve aux records et aux erreurs.
   static let rouge = Color(hexa: 0xE5484D)
+  /// 12 décembre 2026 : l'or des records personnels (record en vue, record battu, Mes records), et son texte fonce.
+  static let or = Color(hexa: 0xF4C95D)
+  static let orTexte = Color(hexa: 0x4A3405)
+  /// Fond sombre teinte d'or (carte d'un record).
+  static let orNuit = Color(hexa: 0x2A2312)
 
   // Accents pastel de la direction B (maquettes Montre-B-*), et leur texte fonce pour les fonds clairs.
   static let peche = Color(hexa: 0xFFB59E)

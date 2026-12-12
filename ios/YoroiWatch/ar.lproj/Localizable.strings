@@ -218,3 +218,20 @@
 "Écouter" = "استماع";
 "Épinglés" = "المثبتة";
 "à %@" = "الساعة %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "أرقامي القياسية";
+"Nouveau record" = "رقم قياسي جديد";
+"Nouveau record !" = "رقم قياسي جديد!";
+"Record en vue" = "رقم قياسي في المتناول";
+"Record : %@" = "الرقم القياسي: %@";
+"À toi" = "دورك";
+"Exercice %@ sur %@" = "التمرين %@ من %@";
+"Exercice suivant" = "التمرين التالي";
+"Records" = "الأرقام القياسية";
+"Mes records %@" = "أرقامي القياسية %@";
+"records cette année" = "أرقام قياسية هذا العام";
+"record cette année" = "رقم قياسي هذا العام";
+"Meilleur à vie" = "الأفضل على الإطلاق";
+"Et %@ autres dans Yoroi sur ton iPhone" = "و%@ أخرى في Yoroi على iPhone";
+"Tes records de l'année arrivent avec ta prochaine séance" = "تصل أرقامك القياسية لهذا العام مع حصتك القادمة";

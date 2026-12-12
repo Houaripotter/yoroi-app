@@ -61,6 +61,7 @@ struct RacineVue: View {
         case .coeur: CoeurVue()
         case .oxygene: OxygeneVue()
         case .seanceGuidee: SeanceGuideeVue()
+        case .records: RecordsAnneeVue()
         }
       }
     }

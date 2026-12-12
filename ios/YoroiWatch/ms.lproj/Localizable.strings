@@ -218,3 +218,20 @@
 "Écouter" = "Dengar";
 "Épinglés" = "Disemat";
 "à %@" = "pada %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "Rekod saya";
+"Nouveau record" = "Rekod baharu";
+"Nouveau record !" = "Rekod baharu!";
+"Record en vue" = "Rekod hampir dicapai";
+"Record : %@" = "Rekod: %@";
+"À toi" = "Giliran kamu";
+"Exercice %@ sur %@" = "Senaman %@ daripada %@";
+"Exercice suivant" = "Senaman seterusnya";
+"Records" = "Rekod";
+"Mes records %@" = "Rekod saya %@";
+"records cette année" = "rekod tahun ini";
+"record cette année" = "rekod tahun ini";
+"Meilleur à vie" = "Terbaik sepanjang masa";
+"Et %@ autres dans Yoroi sur ton iPhone" = "Dan %@ lagi dalam Yoroi di iPhone kamu";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Rekod tahun ini tiba bersama sesi seterusnya";

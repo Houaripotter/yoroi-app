@@ -218,3 +218,20 @@
 "Écouter" = "सुनें";
 "Épinglés" = "पिन किए गए";
 "à %@" = "%@ बजे";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "मेरे रिकॉर्ड";
+"Nouveau record" = "नया रिकॉर्ड";
+"Nouveau record !" = "नया रिकॉर्ड!";
+"Record en vue" = "रिकॉर्ड नज़दीक";
+"Record : %@" = "रिकॉर्ड: %@";
+"À toi" = "तुम्हारी बारी";
+"Exercice %@ sur %@" = "एक्सरसाइज़ %@ / %@";
+"Exercice suivant" = "अगली एक्सरसाइज़";
+"Records" = "रिकॉर्ड";
+"Mes records %@" = "मेरे रिकॉर्ड %@";
+"records cette année" = "रिकॉर्ड इस साल";
+"record cette année" = "रिकॉर्ड इस साल";
+"Meilleur à vie" = "अब तक का सबसे अच्छा";
+"Et %@ autres dans Yoroi sur ton iPhone" = "और %@ तुम्हारे iPhone पर Yoroi में";
+"Tes records de l'année arrivent avec ta prochaine séance" = "इस साल के तुम्हारे रिकॉर्ड अगले सेशन के साथ आएंगे";

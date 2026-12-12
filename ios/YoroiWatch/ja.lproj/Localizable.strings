@@ -218,3 +218,20 @@
 "Écouter" = "試聴";
 "Épinglés" = "ピン留め";
 "à %@" = "%@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "自己ベスト";
+"Nouveau record" = "自己ベスト更新";
+"Nouveau record !" = "自己ベスト更新！";
+"Record en vue" = "自己ベスト目前";
+"Record : %@" = "記録：%@";
+"À toi" = "あなたの番";
+"Exercice %@ sur %@" = "種目 %@/%@";
+"Exercice suivant" = "次の種目";
+"Records" = "記録";
+"Mes records %@" = "自己ベスト %@";
+"records cette année" = "件の記録（今年）";
+"record cette année" = "件の記録（今年）";
+"Meilleur à vie" = "歴代ベスト";
+"Et %@ autres dans Yoroi sur ton iPhone" = "ほか %@ 件はiPhoneのYoroiで";
+"Tes records de l'année arrivent avec ta prochaine séance" = "今年の記録は次のセッションと一緒に届きます";

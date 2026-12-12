@@ -128,6 +128,11 @@ enum Haptique {
     if fort { suite([.success, .success]) } else { jouer(.success) }
   }
 
+  /// 12 décembre 2026 : record battu pendant la seance, une salve de fete bien distincte de la serie validee.
+  static func record() {
+    suiteAux([(.success, 0), (.notification, 0.35), (.success, 0.9)])
+  }
+
   static func debutRound() {
     if fort { suite([.start, .directionUp, .start]) } else { suite([.start, .directionUp]) }
   }

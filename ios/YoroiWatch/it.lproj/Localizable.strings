@@ -222,3 +222,20 @@
 "Écouter" = "Ascolta";
 "Épinglés" = "Fissati";
 "à %@" = "alle %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "I miei record";
+"Nouveau record" = "Nuovo record";
+"Nouveau record !" = "Nuovo record!";
+"Record en vue" = "Record in vista";
+"Record : %@" = "Record: %@";
+"À toi" = "Tocca a te";
+"Exercice %@ sur %@" = "Esercizio %@ di %@";
+"Exercice suivant" = "Esercizio successivo";
+"Records" = "Record";
+"Mes records %@" = "I miei record %@";
+"records cette année" = "record quest'anno";
+"record cette année" = "record quest'anno";
+"Meilleur à vie" = "Migliore di sempre";
+"Et %@ autres dans Yoroi sur ton iPhone" = "E altri %@ in Yoroi sul tuo iPhone";
+"Tes records de l'année arrivent avec ta prochaine séance" = "I tuoi record dell'anno arrivano con la prossima sessione";

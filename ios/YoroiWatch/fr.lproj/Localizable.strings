@@ -224,3 +224,20 @@
 "Poids du corps" = "Poids du corps";
 "Régler la charge avec la couronne" = "Régler la charge avec la couronne";
 "Régler les répétitions avec la couronne" = "Régler les répétitions avec la couronne";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "Mes records";
+"Nouveau record" = "Nouveau record";
+"Nouveau record !" = "Nouveau record !";
+"Record en vue" = "Record en vue";
+"Record : %@" = "Record : %@";
+"À toi" = "À toi";
+"Exercice %@ sur %@" = "Exercice %@ sur %@";
+"Exercice suivant" = "Exercice suivant";
+"Records" = "Records";
+"Mes records %@" = "Mes records %@";
+"records cette année" = "records cette année";
+"record cette année" = "record cette année";
+"Meilleur à vie" = "Meilleur à vie";
+"Et %@ autres dans Yoroi sur ton iPhone" = "Et %@ autres dans Yoroi sur ton iPhone";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Tes records de l'année arrivent avec ta prochaine séance";

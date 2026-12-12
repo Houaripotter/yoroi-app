@@ -218,3 +218,20 @@
 "Écouter" = "듣기";
 "Épinglés" = "고정됨";
 "à %@" = "%@에";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "내 기록";
+"Nouveau record" = "신기록";
+"Nouveau record !" = "신기록!";
+"Record en vue" = "신기록 가시권";
+"Record : %@" = "기록: %@";
+"À toi" = "네 차례";
+"Exercice %@ sur %@" = "운동 %@ / %@";
+"Exercice suivant" = "다음 운동";
+"Records" = "기록";
+"Mes records %@" = "내 기록 %@";
+"records cette année" = "올해 기록";
+"record cette année" = "올해 기록";
+"Meilleur à vie" = "역대 최고";
+"Et %@ autres dans Yoroi sur ton iPhone" = "나머지 %@개는 iPhone의 Yoroi에서";
+"Tes records de l'année arrivent avec ta prochaine séance" = "올해의 기록은 다음 세션과 함께 도착해";

@@ -28,9 +28,11 @@ struct Contexte: Codable, Equatable {
   var coach: CoachCtx?
   var dojo: DojoCtx?
   var seance: SeanceCtx?
+  /// 12 décembre 2026 (Hevy 3.5.0) : tes records personnels de l'année, par exercice (champ facultatif, contrat v1).
+  var records: RecordsAnneeCtx?
 
   enum CodingKeys: String, CodingKey {
-    case v, genere, profil, poids, semaine, eau, chronos, combat, coach, dojo, seance
+    case v, genere, profil, poids, semaine, eau, chronos, combat, coach, dojo, seance, records
   }
 
   /// Contexte vide, avant le premier envoi de l'iPhone.
@@ -46,6 +48,7 @@ struct Contexte: Codable, Equatable {
     coach = nil
     dojo = nil
     seance = nil
+    records = nil
   }
 
   init(from decoder: Decoder) throws {
@@ -61,6 +64,7 @@ struct Contexte: Codable, Equatable {
     coach = c.lireOpt(.coach)
     dojo = c.lireOpt(.dojo)
     seance = c.lireOpt(.seance)
+    records = c.lireOpt(.records)
   }
 
   /// Date de generation lue depuis le champ ISO (nil si illisible).
@@ -417,8 +421,10 @@ struct ExoSeanceCtx: Codable, Equatable, Hashable {
   /// charge de la prochaine serie (0 : poids du corps ou inconnue)
   var kg: Double
   var reps: Int
+  /// 12 décembre 2026 : ton record sur cet exercice (historique et series du jour), nil sans historique
+  var record: RecordExoCtx?
 
-  enum CodingKeys: String, CodingKey { case id, nom, faites, total, repos, kg, reps }
+  enum CodingKeys: String, CodingKey { case id, nom, faites, total, repos, kg, reps, record }
 
   init(from decoder: Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -433,9 +439,93 @@ struct ExoSeanceCtx: Codable, Equatable, Hashable {
     kg = max(0, c.lire(.kg, 0))
     let n: Double = c.lire(.reps, 0)
     reps = max(0, Int(n.rounded()))
+    record = c.lireOpt(.record)
   }
 
   var fini: Bool { faites >= total }
+}
+
+// MARK: - Records (12 décembre 2026, reprise de Hevy 3.5.0)
+
+/// Ton record sur un exercice de la seance : la charge la plus lourde et le meilleur max estime (Epley), en kg.
+/// Meme regle que l'iPhone (lib/v2/montre/recordsMontre.ts, batLeRecord) : plus lourd, ou meilleur max estime.
+struct RecordExoCtx: Codable, Equatable, Hashable {
+  var kg: Double
+  var e1rm: Double
+
+  enum CodingKeys: String, CodingKey { case kg, e1rm }
+
+  init(kg: Double, e1rm: Double) {
+    self.kg = kg
+    self.e1rm = e1rm
+  }
+
+  init(from decoder: Decoder) throws {
+    let c = try decoder.container(keyedBy: CodingKeys.self)
+    kg = max(0, c.lire(.kg, 0))
+    e1rm = max(0, c.lire(.e1rm, 0))
+  }
+
+  /// Max estime sur une repetition (Epley), comme l'iPhone : rien au dela de 15 repetitions.
+  static func epley(_ kg: Double, _ reps: Int) -> Double {
+    guard kg > 0, reps > 0, reps <= 15 else { return 0 }
+    if reps == 1 { return kg }
+    return kg * (1 + Double(reps) / 30)
+  }
+
+  /// Cette serie bat le record.
+  func battuPar(kg valeur: Double, reps: Int) -> Bool {
+    guard valeur > 0 else { return false }
+    return valeur > kg + 0.001 || RecordExoCtx.epley(valeur, reps) > e1rm + 0.01
+  }
+
+  /// Le record apres cette serie (elle devient la reference des series suivantes).
+  func apres(kg valeur: Double, reps: Int) -> RecordExoCtx {
+    RecordExoCtx(kg: max(kg, valeur), e1rm: max(e1rm, RecordExoCtx.epley(valeur, reps)))
+  }
+}
+
+/// Une ligne de « Mes records de l'année ».
+struct RecordAnneeCtx: Codable, Equatable, Hashable {
+  /// nom deja traduit par l'iPhone
+  var nom: String
+  var kg: Double
+  var reps: Int
+  /// AAAA-MM-JJ
+  var date: String
+  /// bat aussi tout ce que tu as fait les annees d'avant
+  var absolu: Bool
+
+  enum CodingKeys: String, CodingKey { case nom, kg, reps, date, absolu }
+
+  init(from decoder: Decoder) throws {
+    let c = try decoder.container(keyedBy: CodingKeys.self)
+    nom = c.lire(.nom, "")
+    kg = max(0, c.lire(.kg, 0))
+    let r: Double = c.lire(.reps, 0)
+    reps = max(0, Int(r.rounded()))
+    date = c.lire(.date, "")
+    absolu = c.lire(.absolu, false)
+  }
+}
+
+/// Tes records personnels de l'annee en cours, la plus recente d'abord (lib/v2/montre/recordsMontre.ts).
+struct RecordsAnneeCtx: Codable, Equatable {
+  var annee: Int
+  var liste: [RecordAnneeCtx]
+  /// nombre d'exercices avec un record cette annee (la liste peut etre coupee)
+  var total: Int
+
+  enum CodingKeys: String, CodingKey { case annee, liste, total }
+
+  init(from decoder: Decoder) throws {
+    let c = try decoder.container(keyedBy: CodingKeys.self)
+    let a: Double = c.lire(.annee, 0)
+    annee = max(0, Int(a.rounded()))
+    liste = c.lire(.liste, [RecordAnneeCtx]())
+    let t: Double = c.lire(.total, 0)
+    total = max(liste.count, Int(t.rounded()))
+  }
 }
 
 /// Ta seance de musculation en cours sur l'iPhone, guidee sur la montre.

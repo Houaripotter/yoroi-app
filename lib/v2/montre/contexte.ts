@@ -12,6 +12,7 @@ import type { MemoTorii } from '@/lib/v2/pesee/ligneDirectrice';
 import { isoDuTemps, jourDe, medianeA, phraseStatut, statutLigne } from '@/lib/v2/pesee/ligneDirectrice';
 import { toriiDuJour } from '@/lib/v2/pesee/arrivee';
 import { estimerArrivee } from '@/lib/v2/pesee/estimation';
+import type { RecordExoMontre, RecordsAnneeMontre } from './recordsMontre';
 
 export const VERSION_CONTRAT = 1;
 export const VERRE_ML = 250;
@@ -67,6 +68,8 @@ export type ContexteMontre = {
   dojo?: DojoMontre | null;
   /** 28 octobre 2026 : ta seance de musculation en cours, pour la guider sur la montre (lib/v2/montre/seanceMontre.ts) */
   seance?: SeanceMontre | null;
+  /** 12 décembre 2026 (Hevy 3.5.0) : tes records de l'année, pour l'écran « Mes records » de la montre (recordsMontre.ts) */
+  records?: RecordsAnneeMontre | null;
 };
 
 /** part : ta part du chemin deja faite (0 a 1), pour placer ton personnage sur le chemin */
@@ -111,7 +114,17 @@ export type DojoMontre = {
   personnage: string | null;
 };
 
-export type ExoSeanceMontre = { id: string; nom: string; faites: number; total: number; repos: number; kg: number; reps: number };
+export type ExoSeanceMontre = {
+  id: string;
+  nom: string;
+  faites: number;
+  total: number;
+  repos: number;
+  kg: number;
+  reps: number;
+  /** 12 décembre 2026 : ton record sur cet exercice (historique et séries du jour), absent sans historique */
+  record?: RecordExoMontre;
+};
 
 export type SeanceMontre = {
   titre: string;
@@ -158,6 +171,7 @@ export type SourcesContexte = {
   coach?: CoachMontre | null;
   dojo?: DojoMontre | null;
   seance?: SeanceMontre | null;
+  records?: RecordsAnneeMontre | null;
 };
 
 /** Paliers du chemin : 25, 50, 75 et 100 % (le dernier, ton cap, porte le torii), comme la carte Poids */
@@ -323,6 +337,7 @@ export function construireContexte(src: SourcesContexte): ContexteMontre {
     ...(src.coach ? { coach: src.coach } : {}),
     ...(src.dojo ? { dojo: src.dojo } : {}),
     ...(src.seance ? { seance: src.seance } : {}),
+    ...(src.records && src.records.liste.length > 0 ? { records: src.records } : {}),
   };
 }
 

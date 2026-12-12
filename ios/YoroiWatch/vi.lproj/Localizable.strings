@@ -218,3 +218,20 @@
 "Écouter" = "Nghe";
 "Épinglés" = "Đã ghim";
 "à %@" = "lúc %@";
+
+/* 12 décembre 2026 : montre repensée et records de l'année (Hevy 3.5.0) */
+"Mes records" = "Kỷ lục của tôi";
+"Nouveau record" = "Kỷ lục mới";
+"Nouveau record !" = "Kỷ lục mới!";
+"Record en vue" = "Sắp phá kỷ lục";
+"Record : %@" = "Kỷ lục: %@";
+"À toi" = "Đến lượt bạn";
+"Exercice %@ sur %@" = "Bài %@ trên %@";
+"Exercice suivant" = "Bài tiếp theo";
+"Records" = "Kỷ lục";
+"Mes records %@" = "Kỷ lục của tôi %@";
+"records cette année" = "kỷ lục năm nay";
+"record cette année" = "kỷ lục năm nay";
+"Meilleur à vie" = "Tốt nhất mọi thời đại";
+"Et %@ autres dans Yoroi sur ton iPhone" = "Và %@ cái khác trong Yoroi trên iPhone";
+"Tes records de l'année arrivent avec ta prochaine séance" = "Kỷ lục năm nay sẽ đến cùng buổi tập tiếp theo";

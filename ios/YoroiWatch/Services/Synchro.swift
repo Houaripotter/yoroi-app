@@ -320,6 +320,10 @@ final class SeanceGuidee {
 
   /// La seance affichee, nil sans seance en cours.
   private(set) var seance: SeanceCtx?
+  /// 12 décembre 2026 (Hevy 3.5.0) : le dernier record battu sur la montre (id de l'exercice et heure),
+  /// pour le montrer en or pendant le repos qui suit.
+  private(set) var recordExo: String?
+  private(set) var recordLe: Date = .distantPast
 
   /// Version locale apres un appui, gardee jusqu'a ce que l'iPhone ait compte la serie (20 s au plus).
   @ObservationIgnored private var locale: SeanceCtx?
@@ -411,15 +415,27 @@ final class SeanceGuidee {
   // MARK: Appuis
 
   /// kg et reps : les valeurs réglées à la couronne (nil : celles de l'iPhone)
-  func serieFaite(kg: Double? = nil, reps: Int? = nil) {
-    guard var s = seance, !s.exos.isEmpty else { return }
+  /// 12 décembre 2026 : renvoie vrai si la serie bat ton record (meme regle que l'iPhone), fete tout de suite
+  /// sur la montre. L'iPhone compare de son cote la serie recue (tamponnerRecords, commit 8d8f95329).
+  @discardableResult
+  func serieFaite(kg: Double? = nil, reps: Int? = nil) -> Bool {
+    guard var s = seance, !s.exos.isEmpty else { return false }
     let i = min(max(0, s.cur), s.exos.count - 1)
-    guard !s.exos[i].fini else { return }
+    guard !s.exos[i].fini else { return false }
     let exo = s.exos[i]
     s.exos[i].faites += 1
     // la série suivante reprend ces valeurs, comme sur l'iPhone
     if let kg, kg > 0 { s.exos[i].kg = kg }
     if let reps, reps > 0 { s.exos[i].reps = reps }
+    // record : la serie faite contre ton record, qui devient la reference des series suivantes
+    let kgFait = (kg ?? 0) > 0 ? (kg ?? 0) : exo.kg
+    let repsFaites = (reps ?? 0) > 0 ? (reps ?? 0) : exo.reps
+    let battu = exo.record?.battuPar(kg: kgFait, reps: repsFaites) ?? false
+    if battu, let r = exo.record {
+      s.exos[i].record = r.apres(kg: kgFait, reps: repsFaites)
+      recordExo = exo.id
+      recordLe = Date()
+    }
     let repos = max(15, exo.repos)
     if s.exos[i].fini, let j = s.prochain(apres: i) { s.cur = j }
     let maintenant = Date()
@@ -433,9 +449,15 @@ final class SeanceGuidee {
     reposPasse = nil
     noterFinLocale(s)
     garderLocale(s)
-    Haptique.validation()
+    if battu { Haptique.record() } else { Haptique.validation() }
     Synchro.shared.envoyerAppuiSeance(type: "serie", exo: exo.id, kg: kg, reps: reps)
     armerRepos()
+    return battu
+  }
+
+  /// Un record battu il y a moins de `secondes` (montre en or pendant le repos qui suit).
+  func recordRecent(_ maintenant: Date = Date(), secondes: TimeInterval = 300) -> Bool {
+    recordExo != nil && maintenant.timeIntervalSince(recordLe) < secondes
   }
 
   func plus15() {
