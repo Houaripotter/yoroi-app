@@ -16,6 +16,19 @@ const CLOUD_KEY = '@yoroi_last_cloud_sync_success';
 // 7 novembre 2026 : la copie automatique du coffre iCloud compte aussi (elle est hors du telephone)
 const ICLOUD_KEY = '@yoroi_last_icloud_success';
 const TIP_SEEN_KEY = '@yoroi_conseil_sauvegarde_vu';
+// 13 décembre 2026 : la sauvegarde envoyée dans ton compte est hors du téléphone aussi. Sans elle, avec le compte,
+// « Dans ton cloud » restait figé sur la dernière copie iCloud (même clé que lib/v2/sauvegarde/enLigne.ts)
+const ENLIGNE_KEY = 'yoroi.sauvegardeEnLigne.etat';
+
+/** La date de la dernière sauvegarde en ligne réussie, lue dans l'état local de la sauvegarde en ligne */
+export function derniereEnLigne(brut: string | null): string | null {
+  try {
+    const v = brut ? JSON.parse(brut) : null;
+    return v && typeof v.derniere === 'string' ? v.derniere : null;
+  } catch {
+    return null;
+  }
+}
 
 const toTime = (iso: string | null) => {
   const t = iso ? new Date(iso).getTime() : 0;
@@ -25,8 +38,8 @@ const toTime = (iso: string | null) => {
 /** Date de la derniere copie envoyee hors du telephone (partage vers le cloud, dossier cloud relie, coffre iCloud), ou null */
 export async function getLastOffPhoneBackupDate(): Promise<Date | null> {
   try {
-    const [m, c, i] = await Promise.all([AsyncStorage.getItem(MANUAL_KEY), AsyncStorage.getItem(CLOUD_KEY), AsyncStorage.getItem(ICLOUD_KEY)]);
-    const best = Math.max(toTime(m), toTime(c), toTime(i));
+    const [m, c, i, e] = await Promise.all([AsyncStorage.getItem(MANUAL_KEY), AsyncStorage.getItem(CLOUD_KEY), AsyncStorage.getItem(ICLOUD_KEY), AsyncStorage.getItem(ENLIGNE_KEY)]);
+    const best = Math.max(toTime(m), toTime(c), toTime(i), toTime(derniereEnLigne(e)));
     return best ? new Date(best) : null;
   } catch {
     return null;

@@ -63,8 +63,11 @@ import { useYoroiTheme as useModeTheme } from '@/components/yoroi/YoroiThemeProv
 import { APP_STORE_URL, PLAY_STORE_URL } from '@/constants/partage';
 import { useCustomPopup } from '@/components/CustomPopup';
 import { safeOpenURL } from '@/lib/security/validators';
-import { exportDataToJSON } from '@/lib/exportService';
-import { logger } from '@/lib/security/logger';
+import { bilanDernierExport, exportDataToJSON } from '@/lib/exportService';
+import { causeDepuisCodeEnLigne, classerErreur, messageCopieCloudRatee, messageEchec, resumeTechnique } from '@/lib/v2/sauvegarde/causeEchec';
+import type { ActionEchec, MessageEchec } from '@/lib/v2/sauvegarde/causeEchec';
+import { signalerEchecSauvegarde } from '@/lib/v2/sauvegarde/signalerEchec';
+import { nomDuCloud } from '@/lib/v2/sauvegarde/copieAuto';
 import { ouvrirPaywall } from '@/lib/v2/premium/sources';
 import { usePremium } from '@/context/PremiumContext';
 import { isDemoDataActive } from '@/lib/demoDataService';
@@ -170,6 +173,40 @@ export default function Reglages() {
     });
   }, []);
 
+  // 13 décembre 2026 : quand la sauvegarde n'aboutit pas, la vraie cause (iPhone plein, dossier perdu, compte
+  // déconnecté...) et, si utile, un bouton pour réparer, au lieu de « n'a pas abouti. Réessaie. »
+  const optsEchec = { ios: Platform.OS === 'ios', nuage: nomDuCloud(Platform.OS) };
+  const montrerEchec = (m: MessageEchec) => {
+    const bouton = m.bouton;
+    showPopup(
+      m.titre,
+      m.texte,
+      bouton
+        ? [
+            { text: traduire('Plus tard'), style: 'cancel' },
+            { text: bouton.libelle, style: 'primary', onPress: () => void agirSurEchec(bouton.action) },
+          ]
+        : undefined,
+    );
+  };
+  const agirSurEchec = async (action: ActionEchec) => {
+    if (action === 'compte') {
+      router.push('/settings/sauvegarde-en-ligne' as any);
+      return;
+    }
+    // rechoisir le dossier : le sélecteur s'ouvre, puis une copie part tout de suite
+    const { activerCopieAuto } = await import('@/lib/v2/sauvegarde/copieAuto');
+    const r = await activerCopieAuto();
+    reloadStatus();
+    if (r === 'ok') showPopup(traduire('C’est sauvegardé'), traduire('Le dossier est choisi et la copie est partie. Les prochaines se feront toutes seules.'));
+    else if (r === 'echec') {
+      const b = bilanDernierExport();
+      const cause = b.cause ?? b.cloud ?? 'inconnue';
+      signalerEchecSauvegarde('reglages_dossier', cause, b.detail ?? b.detailCloud);
+      montrerEchec(messageEchec(cause, optsEchec));
+    }
+  };
+
   const backupNow = async () => {
     if (backingUp) return;
     setBackingUp(true);
@@ -178,27 +215,57 @@ export default function Reglages() {
       // Avec ton compte : la sauvegarde part dans ton compte. Sans compte : une copie sur le téléphone (et dans ton
       // dossier cloud s'il est choisi), puis on te propose le compte. Exporter un fichier reste dans Données et sauvegardes.
       const { lireInterrupteurSauvegarde } = await import('@/lib/v2/social/supabase');
+      let compteDeconnecte = false;
       if (await lireInterrupteurSauvegarde()) {
         const { sauvegarderMaintenant } = await import('@/lib/v2/sauvegarde/enLigne');
         const r = await sauvegarderMaintenant('bouton');
-        if (!r.ok) throw new Error(r.erreur);
-        notificationAsync(NotificationFeedbackType.Success).catch(() => {});
-        showPopup(traduire('C’est sauvegardé'), traduire('Tout est dans ton compte. La prochaine se fera toute seule.'));
+        if (r.ok) {
+          notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+          showPopup(traduire('C’est sauvegardé'), traduire('Tout est dans ton compte. La prochaine se fera toute seule.'));
+          return;
+        }
+        if (r.erreur === 'annule') return;
+        const cause = causeDepuisCodeEnLigne(r.erreur);
+        signalerEchecSauvegarde('reglages_compte', cause, r.erreur);
+        if (cause !== 'non_connecte') {
+          montrerEchec(messageEchec(cause, optsEchec));
+          return;
+        }
+        // 13 décembre 2026 : compte déconnecté (bouton Se déconnecter du 8 décembre, session expirée) alors que la
+        // sauvegarde en ligne reste allumée. Avant : « n'a pas abouti » à chaque fois. Maintenant la copie sur le
+        // téléphone (et dans ton cloud) se fait quand même, puis on propose de te reconnecter.
+        compteDeconnecte = true;
+      }
+      const ok = await exportDataToJSON({ silent: true });
+      const b = bilanDernierExport();
+      if (!ok) {
+        const cause = b.cause ?? 'inconnue';
+        signalerEchecSauvegarde('reglages_telephone', cause, b.detail);
+        montrerEchec(messageEchec(cause, optsEchec));
+        return;
+      }
+      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+      if (b.cloud) signalerEchecSauvegarde('reglages_cloud', b.cloud, b.detailCloud);
+      const cloudRate = b.cloud ? messageCopieCloudRatee(b.cloud, optsEchec) : null;
+      if (cloudRate) montrerEchec(cloudRate);
+      else if (compteDeconnecte) {
+        showPopup(traduire('Sauvegardé sur ton téléphone'), traduire('Ta connexion au compte a expiré : la sauvegarde en ligne n’est pas partie. Reconnecte toi pour qu’elle reparte toute seule.'), [
+          { text: traduire('Plus tard'), style: 'cancel' },
+          { text: traduire('Me reconnecter'), style: 'primary', onPress: () => router.push('/settings/sauvegarde-en-ligne' as any) },
+        ]);
       } else {
-        const ok = await exportDataToJSON({ silent: true });
-        if (!ok) throw new Error('export');
-        notificationAsync(NotificationFeedbackType.Success).catch(() => {});
         showPopup(traduire('Sauvegardé sur ton téléphone'), traduire('Pour ne jamais rien perdre, même en changeant de téléphone, connecte ton compte : la sauvegarde se fera toute seule.'), [
           { text: traduire('Plus tard'), style: 'cancel' },
           { text: traduire('Connecter mon compte'), style: 'primary', onPress: () => router.push('/settings/sauvegarde-en-ligne' as any) },
         ]);
       }
-      reloadStatus();
     } catch (e) {
-      logger.error('[Reglages] sauvegarde', e);
-      showPopup(traduire('Oups'), traduire('La sauvegarde n’a pas abouti. Réessaie.'));
+      const cause = classerErreur(e);
+      signalerEchecSauvegarde('reglages', cause, resumeTechnique(e));
+      montrerEchec(messageEchec(cause, optsEchec));
     } finally {
       setBackingUp(false);
+      reloadStatus();
     }
   };
 

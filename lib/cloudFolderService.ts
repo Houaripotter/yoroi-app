@@ -113,7 +113,17 @@ export async function readCloudBackupFile(fileName: string): Promise<string | nu
  * Accepte un URI expo-file-system (file://...) ou un chemin absolu.
  * Retourne true si succès.
  */
+// 13 décembre 2026 : la dernière erreur de copie, pour dire la vraie cause (dossier perdu, iPhone plein...)
+// au lieu de « n'a pas abouti » (lib/v2/sauvegarde/causeEchec.ts)
+let derniereErreurCopie: unknown = null;
+
+/** L'erreur de la dernière copie vers le dossier relié, ou null si elle a réussi */
+export function derniereErreurCopieDossier(): unknown {
+  return derniereErreurCopie;
+}
+
 export async function copyToCloudFolder(localUri: string): Promise<boolean> {
+  derniereErreurCopie = null;
   if (!isSupported()) return false;
   try {
     // Android : le module natif attend un chemin absolu (pas de file://)
@@ -123,8 +133,10 @@ export async function copyToCloudFolder(localUri: string): Promise<boolean> {
       : localUri;
 
     const result = await YoroiCloudModule.copyToCloudFolder(cleanPath);
+    if (result !== true) derniereErreurCopie = 'COPY_ERROR';
     return result === true;
   } catch (error) {
+    derniereErreurCopie = error ?? 'COPY_ERROR';
     logger.error('[CloudFolder] Erreur copyToCloudFolder:', error);
     return false;
   }

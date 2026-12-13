@@ -42,6 +42,7 @@ import {
 import type { IdMaps } from '@/lib/v2/sauvegarde/fusion';
 import { rebaseLocalUri } from '@/lib/v2/sauvegarde/chemins';
 import { copieSansSante } from '@/lib/v2/sauvegarde/sansSante';
+import { classerErreur, resumeTechnique, type CauseEchec } from '@/lib/v2/sauvegarde/causeEchec';
 import { isFreshPhone } from '@/lib/v2/sauvegarde/telephoneNeuf';
 import { isSafetyFile, restoreSafetyFile, safetyReportText } from '@/lib/v2/sauvegarde/copiesSecurite';
 import { ARMURE_STORAGE_KEYS, requestArmureCatchup, restoreArmureFromStorage } from '@/lib/v2/armure';
@@ -575,13 +576,29 @@ const ecrireCopieSansSante = async (exportData: any): Promise<string> => {
     if (password) payload = encryptBackup(copie, password);
   }
   const uri = `${FileSystem.cacheDirectory}yoroi_copie_icloud_${Date.now()}.json`;
-  await FileSystem.writeAsStringAsync(uri, JSON.stringify(payload, null, 2), { encoding: FileSystem.EncodingType.UTF8 });
+  // 13 décembre 2026 : JSON compact (sans indentation), un texte plus court en mémoire et sur le disque
+  await FileSystem.writeAsStringAsync(uri, JSON.stringify(payload), { encoding: FileSystem.EncodingType.UTF8 });
   return uri;
 };
 
 /**
- * Exporte toutes les données utilisateur en JSON (avec images en base64)
+ * 13 décembre 2026 : pourquoi le dernier export n'a pas abouti (cause), et pourquoi la copie dans le cloud
+ * n'est pas partie alors que le fichier est bien sur le téléphone (cloud). null : rien à signaler.
+ * Lu par le bouton Sauvegarder des Réglages pour dire la vraie cause (lib/v2/sauvegarde/causeEchec.ts).
  */
+export type BilanExport = { cause: CauseEchec | null; detail: string | null; cloud: CauseEchec | null; detailCloud: string | null };
+let bilan: BilanExport = { cause: null, detail: null, cloud: null, detailCloud: null };
+
+export function bilanDernierExport(): BilanExport {
+  return { ...bilan };
+}
+
+const noterEchecCloud = (e: unknown) => {
+  if (bilan.cloud) return;
+  bilan.cloud = classerErreur(e);
+  bilan.detailCloud = resumeTechnique(e);
+};
+
 /**
  * Exporte toutes les données en JSON.
  * @param options.silent Si true, pas de modal de partage ni d'Alert (pour les backups auto).
@@ -593,6 +610,7 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
   // se fait SANS les photos ; un export lance a la main les garde, comme avant (lib/v2/sauvegarde/regleCopieCloud.ts).
   const { silent, includePhotos } = optionsExport(options);
   if (!silent) track('sauvegarde_exportee', { type: 'json' });
+  bilan = { cause: null, detail: null, cloud: null, detailCloud: null };
   try {
     // ─── Check espace disque libre avant de commencer ─────────────────
     // Un backup complet avec photos peut faire 50-100 MB. On vérifie qu'on a
@@ -603,6 +621,8 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
       const minRequired = includePhotos ? 100 * 1024 * 1024 : 5 * 1024 * 1024; // 100 MB ou 5 MB
       if (freeDiskBytes < minRequired) {
         logger.warn(`[Backup] Espace disque insuffisant : ${Math.round(freeDiskBytes / 1024 / 1024)} MB libre`);
+        bilan.cause = 'espace';
+        bilan.detail = `${Math.round(freeDiskBytes / 1024 / 1024)} Mo libres`;
         if (!silent) {
           appAlert(
             traduire('Plus assez de place'),
@@ -619,7 +639,11 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
     logger.info(`Début export JSON ${silent ? '(silent)' : ''} ${includePhotos ? 'avec' : 'SANS'} images...`);
 
     const construit = await construireDonneesSauvegarde({ includePhotos, silent });
-    if (!construit) return false;
+    if (!construit) {
+      bilan.cause = 'vide';
+      bilan.detail = 'sauvegarde vide refusée';
+      return false;
+    }
     const { exportData, counts } = construit;
 
     // Créer le fichier JSON avec date ET heure pour éviter les écrasements
@@ -656,11 +680,19 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
     // Si l'app crash pendant l'écriture, seul le .tmp reste (ignoré par le cleanup).
     // Ça garantit qu'un fichier `yoroi_backup_*.json` est TOUJOURS complet.
     const tmpUri = `${fileUri}.tmp`;
-    await FileSystem.writeAsStringAsync(
-      tmpUri,
-      JSON.stringify(finalPayload, null, 2),
-      { encoding: FileSystem.EncodingType.UTF8 }
-    );
+    // 13 décembre 2026 : JSON compact (sans indentation). Avec les photos en base64, l'indentation ajoutait
+    // une grosse copie de plus en mémoire, pour rien : l'import lit les deux formes.
+    let texte: string | null = JSON.stringify(finalPayload);
+    finalPayload = {};
+    try {
+      await FileSystem.writeAsStringAsync(tmpUri, texte, { encoding: FileSystem.EncodingType.UTF8 });
+    } catch (ecriture) {
+      // fichier partiel : on ne le laisse pas occuper la place qui manque peut-être déjà
+      await FileSystem.deleteAsync(tmpUri, { idempotent: true }).catch(() => {});
+      throw ecriture;
+    } finally {
+      texte = null;
+    }
     // Move atomique tmp → final (supprimer un éventuel fichier du même nom : sur iOS, move échoue sinon)
     await FileSystem.deleteAsync(fileUri, { idempotent: true }).catch(() => {});
     await FileSystem.moveAsync({ from: tmpUri, to: fileUri });
@@ -716,6 +748,7 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
       } catch (e) {
         // sans copie filtrée, rien ne part dans iCloud
         logger.warn('[Backup] Copie sans Apple Santé impossible, pas de copie cloud:', e);
+        noterEchecCloud(e);
         cloudAutorise = false;
       }
     }
@@ -726,11 +759,14 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
       } catch { /* nom par defaut */ }
     }
 
+    let dossierRelie = false;
+    let copieHorsTelephone = false;
     // Sync automatique vers le dossier cloud connecté (bloquant mais avec timeout, pour
     // savoir si le push cloud a réellement réussi, important pour les banners UI).
     if (cloudAutorise) try {
-      const { getSavedCloudFolder, copyToCloudFolder } = await import('@/lib/cloudFolderService');
+      const { getSavedCloudFolder, copyToCloudFolder, derniereErreurCopieDossier } = await import('@/lib/cloudFolderService');
       const cloudFolder = await getSavedCloudFolder();
+      dossierRelie = !!cloudFolder;
       if (cloudFolder) {
         // 18 octobre 2026 : la copie automatique du jour tourne sur des noms fixes, ecrases a tour de role.
         // 7 novembre 2026 : 7 noms au lieu de 3, avec l'identifiant du telephone (yoroi_backup_auto_<appareil>_<1 a 7>),
@@ -751,16 +787,19 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
         ]);
         if (temporaire) await FileSystem.deleteAsync(temporaire, { idempotent: true }).catch(() => {});
         if (cloudOk) {
+          copieHorsTelephone = true;
           // Track le succès réel du push cloud, lu par BackupStatusHeader et multi-device sync
           await AsyncStorage.setItem('@yoroi_last_cloud_sync_success', new Date().toISOString());
           logger.info('[Backup] ✅ Push cloud réussi:', cloudFolder.displayName);
         } else {
           // Marquer l'échec pour que l'UI puisse avertir l'user
+          noterEchecCloud(derniereErreurCopieDossier() ?? 'timeout');
           await AsyncStorage.setItem('@yoroi_last_cloud_sync_failure', new Date().toISOString());
           logger.warn('[Backup] ⚠️ Push cloud échoué ou timeout, backup local seulement');
         }
       }
     } catch (cloudError) {
+      noterEchecCloud(cloudError);
       await AsyncStorage.setItem('@yoroi_last_cloud_sync_failure', new Date().toISOString()).catch(() => {});
       logger.warn('[Backup] Erreur sync cloud:', cloudError);
     }
@@ -774,7 +813,10 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
         // require (et non import()) : même module, chargé à la demande, et testable (__tests__/unit/sauvegardeSansSante.test.ts)
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         const icloud = require('@/lib/v2/sauvegarde/coffreICloud') as typeof import('@/lib/v2/sauvegarde/coffreICloud');
-        if (await icloud.icloudDisponible()) {
+        const icloudOk = await icloud.icloudDisponible();
+        // ni dossier relié ni iCloud : rien ne part hors du téléphone, on le dit (et non « dans ton cloud »)
+        if (!icloudOk && !dossierRelie) noterEchecCloud('NO_ICLOUD');
+        if (icloudOk) {
           for (const nom of [icloud.nomCopieICloud(Date.now(), appareil), icloud.nomDerniereICloud(appareil)]) {
             const copie = `${FileSystem.cacheDirectory}${nom}`;
             await FileSystem.deleteAsync(copie, { idempotent: true }).catch(() => {});
@@ -785,18 +827,23 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
             ]);
             await FileSystem.deleteAsync(copie, { idempotent: true }).catch(() => {});
             logger.info(ok ? '[Backup] Copie iCloud faite' : '[Backup] Copie iCloud non faite');
+            if (ok) copieHorsTelephone = true;
             if (!ok) {
+              noterEchecCloud(icloud.derniereErreurICloud?.() ?? 'timeout');
               await icloud.noterEchecICloud();
               break;
             }
           }
         }
       } catch (icloudError) {
+        noterEchecCloud(icloudError);
         logger.warn('[Backup] Copie iCloud impossible:', icloudError);
       }
     }
 
     if (fichierCloudTemporaire) await FileSystem.deleteAsync(fichierCloudTemporaire, { idempotent: true }).catch(() => {});
+    // une copie est bien partie hors du téléphone (dossier relié ou coffre iCloud) : rien à signaler
+    if (copieHorsTelephone) bilan = { ...bilan, cloud: null, detailCloud: null };
 
     // Partager le fichier JSON (sauf en mode silent pour backups auto)
     if (!silent) {
@@ -817,9 +864,17 @@ export const exportDataToJSON = async (options?: { silent?: boolean; includePhot
 
     return true;
   } catch (error) {
-    logger.error('Erreur export JSON:', error);
+    bilan.cause = classerErreur(error);
+    bilan.detail = resumeTechnique(error);
+    logger.error(`Erreur export JSON (${bilan.cause}) : ${bilan.detail}`);
     if (!silent) {
-      appAlert(traduire('Oups'), traduire('L’export n’a pas abouti. Réessaie.'));
+      if (bilan.cause === 'espace') {
+        appAlert(traduire('Plus assez de place'), Platform.OS === 'ios'
+          ? traduire('Il manque de la place sur ton iPhone pour créer la copie. Libère un peu d’espace puis réessaie.')
+          : traduire('Il manque de la place sur ton téléphone pour créer la copie. Libère un peu d’espace puis réessaie.'));
+      } else {
+        appAlert(traduire('Oups'), traduire('L’export n’a pas abouti. Réessaie.'));
+      }
     }
     return false;
   }

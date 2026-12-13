@@ -79,16 +79,27 @@ export async function icloudDisponible(): Promise<boolean> {
 }
 
 /** Copie un fichier de sauvegarde (chemin local, deja renomme) dans le dossier iCloud de l'app */
+// 13 décembre 2026 : la dernière erreur de copie dans le coffre iCloud (iCloud absent, iPhone plein...), pour la vraie cause
+let derniereErreurCopie: unknown = null;
+
+/** L'erreur de la dernière copie dans le coffre iCloud, ou null si elle a réussi */
+export function derniereErreurICloud(): unknown {
+  return derniereErreurCopie;
+}
+
 export async function copierDansICloud(cheminLocal: string): Promise<boolean> {
+  derniereErreurCopie = null;
   const m = natif();
   if (!m?.copyToICloud) return false;
   try {
     const propre = cheminLocal.startsWith('file://') ? decodeURIComponent(cheminLocal.slice(7)) : cheminLocal;
     if (!(await AsyncStorage.getItem(ICLOUD_PREMIER_ESSAI).catch(() => null))) await AsyncStorage.setItem(ICLOUD_PREMIER_ESSAI, new Date().toISOString()).catch(() => undefined);
     const ok = (await m.copyToICloud(propre)) === true;
+    if (!ok) derniereErreurCopie = 'COPY_ERROR';
     await AsyncStorage.setItem(ok ? ICLOUD_OK : ICLOUD_KO, new Date().toISOString()).catch(() => undefined);
     return ok;
   } catch (e) {
+    derniereErreurCopie = e ?? 'COPY_ERROR';
     logger.warn('[CoffreICloud] copie impossible', e);
     await AsyncStorage.setItem(ICLOUD_KO, new Date().toISOString()).catch(() => undefined);
     return false;
