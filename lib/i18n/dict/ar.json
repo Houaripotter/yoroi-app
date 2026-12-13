@@ -27151,5 +27151,7 @@
 "Autant que {0} hélicoptères soulevés aujourd’hui.§zero": "ما رفعته اليوم يعادل {0} مروحية.",
 "Autant que {0} ambulances soulevées aujourd’hui.§zero": "ما رفعته اليوم يعادل {0} سيارة إسعاف.",
 "Autant que {0} T. rex soulevés aujourd’hui.§zero": "ما رفعته اليوم يعادل {0} ديناصور تي ريكس.",
-"Autant que {0} baleines à bosse soulevées aujourd’hui.§zero": "ما رفعته اليوم يعادل {0} حوتا أحدب."
+"Autant que {0} baleines à bosse soulevées aujourd’hui.§zero": "ما رفعته اليوم يعادل {0} حوتا أحدب.",
+"Mise à jour du {0} à {1}": "تحديث {0} الساعة {1}",
+"Version d'origine du build": "النسخة الأصلية من Build"
 }

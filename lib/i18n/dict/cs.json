@@ -26343,5 +26343,7 @@
 "Autant que {0} hélicoptères soulevés aujourd’hui.§many": "Dnes zvednuto tolik, kolik váží {0} vrtulníku.",
 "Autant que {0} ambulances soulevées aujourd’hui.§many": "Dnes zvednuto tolik, kolik váží {0} sanitky.",
 "Autant que {0} T. rex soulevés aujourd’hui.§many": "Dnes zvednuto tolik, kolik váží {0} T. rexe.",
-"Autant que {0} baleines à bosse soulevées aujourd’hui.§many": "Dnes zvednuto tolik, kolik váží {0} keporkaka."
+"Autant que {0} baleines à bosse soulevées aujourd’hui.§many": "Dnes zvednuto tolik, kolik váží {0} keporkaka.",
+"Mise à jour du {0} à {1}": "Aktualizace z {0} v {1}",
+"Version d'origine du build": "Původní verze buildu"
 }

@@ -26343,5 +26343,7 @@
 "Autant que {0} hélicoptères soulevés aujourd’hui.§many": "Сьогодні піднято стільки, скільки важать {0} гелікоптерів.",
 "Autant que {0} ambulances soulevées aujourd’hui.§many": "Сьогодні піднято стільки, скільки важать {0} машин швидкої допомоги.",
 "Autant que {0} T. rex soulevés aujourd’hui.§many": "Сьогодні піднято стільки, скільки важать {0} тиранозаврів.",
-"Autant que {0} baleines à bosse soulevées aujourd’hui.§many": "Сьогодні піднято стільки, скільки важать {0} горбатих китів."
+"Autant que {0} baleines à bosse soulevées aujourd’hui.§many": "Сьогодні піднято стільки, скільки важать {0} горбатих китів.",
+"Mise à jour du {0} à {1}": "Оновлення від {0} о {1}",
+"Version d'origine du build": "Початкова версія збірки"
 }

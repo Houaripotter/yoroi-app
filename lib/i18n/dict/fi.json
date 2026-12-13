@@ -25535,5 +25535,7 @@
 "Autant qu’un T. rex soulevé aujourd’hui.": "Yhtä paljon kuin yksi T. rex nostettuna tänään.",
 "Autant que {0} T. rex soulevés aujourd’hui.": "Yhtä paljon kuin {0} T. rexiä nostettuna tänään.",
 "Autant qu’une baleine à bosse soulevée aujourd’hui.": "Yhtä paljon kuin yksi ryhävalas nostettuna tänään.",
-"Autant que {0} baleines à bosse soulevées aujourd’hui.": "Yhtä paljon kuin {0} ryhävalasta nostettuna tänään."
+"Autant que {0} baleines à bosse soulevées aujourd’hui.": "Yhtä paljon kuin {0} ryhävalasta nostettuna tänään.",
+"Mise à jour du {0} à {1}": "Päivitys {0} klo {1}",
+"Version d'origine du build": "Buildin alkuperäinen versio"
 }

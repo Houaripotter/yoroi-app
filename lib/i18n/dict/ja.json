@@ -25535,5 +25535,7 @@
 "Autant qu’un T. rex soulevé aujourd’hui.": "今日はティラノサウルス1頭分を持ち上げました。",
 "Autant que {0} T. rex soulevés aujourd’hui.": "今日はティラノサウルス{0}頭分を持ち上げました。",
 "Autant qu’une baleine à bosse soulevée aujourd’hui.": "今日はザトウクジラ1頭分を持ち上げました。",
-"Autant que {0} baleines à bosse soulevées aujourd’hui.": "今日はザトウクジラ{0}頭分を持ち上げました。"
+"Autant que {0} baleines à bosse soulevées aujourd’hui.": "今日はザトウクジラ{0}頭分を持ち上げました。",
+"Mise à jour du {0} à {1}": "{0} {1} のアップデート",
+"Version d'origine du build": "ビルド初期バージョン"
 }

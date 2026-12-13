@@ -25535,5 +25535,7 @@
 "Autant qu’un T. rex soulevé aujourd’hui.": "เท่ากับทีเร็กซ์ 1 ตัวที่ยกวันนี้",
 "Autant que {0} T. rex soulevés aujourd’hui.": "เท่ากับทีเร็กซ์ {0} ตัวที่ยกวันนี้",
 "Autant qu’une baleine à bosse soulevée aujourd’hui.": "เท่ากับวาฬหลังค่อม 1 ตัวที่ยกวันนี้",
-"Autant que {0} baleines à bosse soulevées aujourd’hui.": "เท่ากับวาฬหลังค่อม {0} ตัวที่ยกวันนี้"
+"Autant que {0} baleines à bosse soulevées aujourd’hui.": "เท่ากับวาฬหลังค่อม {0} ตัวที่ยกวันนี้",
+"Mise à jour du {0} à {1}": "อัปเดตเมื่อ {0} เวลา {1}",
+"Version d'origine du build": "เวอร์ชันดั้งเดิมของบิลด์"
 }
