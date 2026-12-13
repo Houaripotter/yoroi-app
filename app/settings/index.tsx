@@ -47,7 +47,7 @@ import { backupAgeDays, backupWhen, useEspaceStatus } from '@/components/yoroi/v
 import { WhatsNewSheet } from '@/components/yoroi/v2/espace/reglages/WhatsNew';
 import { QuoiDeNeuf } from '@/components/yoroi/v2/nouveautes/QuoiDeNeuf';
 import { TEXTES_QUOI_DE_NEUF, VERSION_NOUVEAUTES } from '@/lib/v2/nouveautes/quoiDeNeuf';
-import { APP_VERSION, infosMiseAJour } from '@/components/yoroi/v2/espace/reglages/version';
+import { APP_VERSION, infosMiseAJour, ligneBuildMiseAJour } from '@/components/yoroi/v2/espace/reglages/version';
 import { syncIdentite } from '@/components/yoroi/v2/espace/identite';
 import { Embleme } from '@/components/yoroi/v2/accueil/Ornements';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
@@ -73,7 +73,7 @@ import { ecrireSonsActifs, lireSonsActifs } from '@/lib/v2/sons/reglage';
 import { changerVibrations, chargerVibrations } from '@/lib/v2/vibrations';
 import { niveauSuivant, useNiveauCoach } from '@/lib/v2/coachVocal/reglages';
 import { detailNiveauCoach, libelleNiveauCoach, remarqueCoach } from '@/components/yoroi/v2/seance/CoachVocal';
-import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { traduire, traduirePluriel, LOCALE } from '@/lib/i18n/tr';
 import { useNiveauSuivi } from '@/lib/v2/mesures/useNiveauSuivi';
 import { libelleNiveau } from '@/components/yoroi/v2/corps/libelles';
 import { aDesAppareilsAppaires, isPeerSyncAvailable, onSyncStatusChange } from '@/lib/peerSyncService';
@@ -204,11 +204,7 @@ export default function Reglages() {
 
   // Sous la version : le build natif et la mise à jour en direct en cours (expo-updates, 3.0.6)
   const ligneBuild = useMemo(() => {
-    const i = infosMiseAJour();
-    const morceaux: string[] = [];
-    if (i.build) morceaux.push(traduire('Build {0}', i.build));
-    morceaux.push(i.miseAJour ? traduire('Mise à jour {0}', i.miseAJour) : traduire('Sans mise à jour en direct'));
-    return morceaux.join(' · ');
+    return ligneBuildMiseAJour(infosMiseAJour(), traduire, LOCALE);
   }, []);
 
   // ============================================
