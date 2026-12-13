@@ -25,9 +25,9 @@ function memoire(init: Record<string, string> = {}) {
   };
 }
 
-const base = { versionApp: '3.0.5', surOnglet: true };
+const base = { versionApp: '3.0.6', surOnglet: true };
 
-describe('Quoi de neuf 3.0.5', () => {
+describe('Quoi de neuf 3.0.6', () => {
   it('compare les versions', () => {
     expect(comparerVersionsApp('3.0.1', '3.0.2')).toBeLessThan(0);
     expect(comparerVersionsApp('3.0.10', '3.0.2')).toBeGreaterThan(0);
@@ -42,9 +42,9 @@ describe('Quoi de neuf 3.0.5', () => {
     expect(decisionQuoiDeNeuf({ ...base, versionVue: await lireVersionVue(s) })).toBe('rien');
   });
 
-  it('utilisateur qui avait vu la 3.0.4 : montree ; qui a vu la 3.0.5 : rien', () => {
-    expect(decisionQuoiDeNeuf({ ...base, versionVue: '3.0.4' })).toBe('montrer');
-    expect(decisionQuoiDeNeuf({ ...base, versionVue: '3.0.5' })).toBe('rien');
+  it('utilisateur qui avait vu la 3.0.5 : montree ; qui a vu la 3.0.6 : rien', () => {
+    expect(decisionQuoiDeNeuf({ ...base, versionVue: '3.0.5' })).toBe('montrer');
+    expect(decisionQuoiDeNeuf({ ...base, versionVue: '3.0.6' })).toBe('rien');
   });
 
   it('nouvel utilisateur : marque vu en fin d onboarding, jamais montree', async () => {
@@ -54,7 +54,7 @@ describe('Quoi de neuf 3.0.5', () => {
     expect(decisionQuoiDeNeuf({ ...base, versionVue: await lireVersionVue(s) })).toBe('rien');
   });
 
-  it('markWhatsNewSeen pose la cle de la 3.0.5', async () => {
+  it('markWhatsNewSeen pose la cle de la 3.0.6', async () => {
     jest.resetModules();
     const store = new Map<string, string>();
     jest.doMock('@react-native-async-storage/async-storage', () => ({
@@ -96,22 +96,22 @@ describe('Quoi de neuf 3.0.5', () => {
     expect(estOnglet(null)).toBe(false);
   });
 
-  it('textes sans tiret, 6 a 8 rubriques, rien sur les groupes', () => {
+  it('textes sans tiret, 6 a 14 rubriques (style Hevy, une ligne par nouveaute), rien sur les groupes', () => {
     expect(NOUVEAUTES.length).toBeGreaterThanOrEqual(6);
-    expect(NOUVEAUTES.length).toBeLessThanOrEqual(8);
+    expect(NOUVEAUTES.length).toBeLessThanOrEqual(14);
     const tous = [...NOUVEAUTES.flatMap((n) => [n.titre, n.texte, ...(n.puces ?? [])]), ...Object.values(TEXTES_QUOI_DE_NEUF)];
     for (const t of tous) expect(t).not.toMatch(/[-–—]/);
     for (const t of tous) expect(t).not.toMatch(/groupe/i);
-    expect(VERSION_NOUVEAUTES).toBe('3.0.5');
+    expect(VERSION_NOUVEAUTES).toBe('3.0.6');
   });
 
-  it('Android ne parle jamais d Apple, iCloud ni Apple Watch ; 5 a 8 rubriques par plateforme', () => {
+  it('Android ne parle jamais d Apple, iCloud ni Apple Watch ; 5 a 14 rubriques par plateforme', () => {
     const android = nouveautesPour('android');
     const ios = nouveautesPour('ios');
     for (const n of android) expect([n.titre, n.texte, ...(n.puces ?? [])].join(' ')).not.toMatch(/apple|icloud|iphone|watch/i);
     for (const l of [android, ios]) {
       expect(l.length).toBeGreaterThanOrEqual(5);
-      expect(l.length).toBeLessThanOrEqual(8);
+      expect(l.length).toBeLessThanOrEqual(14);
     }
   });
 });

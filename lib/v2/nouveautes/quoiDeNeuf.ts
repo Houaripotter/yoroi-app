@@ -16,7 +16,7 @@ import type { NomSticker } from '@/components/yoroi/v2/stickers';
 /** La version dont l'utilisateur a deja vu les nouveautes */
 export const QUOI_DE_NEUF_VU_KEY = '@yoroi_quoi_de_neuf_vu_version';
 /** La version que decrit la fenetre (la liste NOUVEAUTES ci dessous) */
-export const VERSION_NOUVEAUTES = '3.0.5';
+export const VERSION_NOUVEAUTES = '3.0.6';
 
 /** Compare deux versions « 3.0.2 » : negatif si a < b */
 export function comparerVersionsApp(a: string, b: string): number {
@@ -90,8 +90,9 @@ export async function marquerQuoiDeNeufVu(p: PortsQuoiDeNeuf): Promise<void> {
   }
 }
 
-// ── Les nouveautes de la 3.0.5 (8 décembre 2026) ───────────────────────────
-// Ce qui arrive avec la 3.0.5, rien de plus (pas les groupes, pas encore ouverts). Les rubriques de la 3.0.4 restent dans l'historique git.
+// ── Les nouveautes de la 3.0.6 (13 décembre 2026) ──────────────────────────
+// Style Hevy : une rubrique par nouveauté, une ligne concrète. Rien sur les groupes (pas encore ouverts).
+// Les rubriques de la 3.0.5 restent dans l'historique git.
 // plateforme : rubrique reservee a iOS ou a Android (jamais Apple, iCloud ni Apple Watch sur Android).
 // Textes en francais, passes par traduire() a l'affichage.
 
@@ -107,61 +108,104 @@ export type Nouveaute = {
 
 export const NOUVEAUTES: Nouveaute[] = [
   {
-    id: 'stories',
-    sticker: 'galerie',
-    ton: 'lilas',
-    titre: 'Les stories arrivent',
-    texte: 'Touche le + sur ta photo dans Amis : une story en texte ou en photo, visible 24 h. Tu vois qui l’a vue avec « Vue par ».',
-  },
-  {
-    id: 'fil',
-    sticker: 'coeur',
-    ton: 'peche',
-    titre: 'Un fil à ta façon',
-    texte: 'Découvrir, Abonnements ou Amis : choisis d’où vient ton fil. Double toucher pour aimer, appui long sur le j’aime pour Respect, Record ou Courage. Et « Tu es à jour » quand tu as tout vu.',
-  },
-  {
-    id: 'seance_coach',
+    id: 'coach_bavard',
     sticker: 'coach',
     ton: 'creme',
-    titre: 'Un coach qui te suit série après série',
-    texte: 'Il annonce « une de plus » et le tableau le préremplit. Il te félicite ou s’adapte. Tu bats un record plusieurs fois dans la même séance : « Nouveau record en vue » t’avertit. Corriger une ancienne série ne relance plus le repos.',
+    titre: 'Un coach plus bavard',
+    texte: 'Sa bulle en dit plus, et chaque phrase s’appuie sur tes vrais chiffres.',
   },
   {
-    id: 'poids_repos',
-    sticker: 'sablier',
+    id: 'seance_series',
+    sticker: 'records',
+    ton: 'peche',
+    titre: 'Ta séance plus lisible',
+    texte: '« Série 2 sur 4 » avec pastilles, exercice fini replié en vert, case dorée dès que tu bats ton record.',
+  },
+  {
+    id: 'crans',
+    sticker: 'reglage_machine',
     ton: 'menthe',
-    titre: 'Les poids et le repos, plus simples',
-    texte: 'Les + et − montent de 1 en 1 avec accélération, et les petits pas de 0,1 sont là. Entre deux exercices : « +30 s pour changer les poids ». La pastille de repos est plus belle et tu peux la déplacer. « Remplacer l’exercice » passe en tête du menu.',
+    titre: 'Le cran de la machine est revenu',
+    texte: 'Note à nouveau le réglage de ta machine pendant la séance.',
   },
   {
-    id: 'dynamic_island',
-    sticker: 'chrono',
+    id: 'ordre_exos',
+    sticker: 'fleches_haut_bas',
     ton: 'ciel',
-    titre: 'Un vrai minuteur dans la Dynamic Island',
-    texte: 'Le repos s’y décompte, et tout devient rouge quand il est fini.',
+    titre: 'Ton ordre d’exercices gardé',
+    texte: 'Tu changes l’ordre dans un programme ? Garde le pour les prochaines séances, ou seulement aujourd’hui.',
+  },
+  {
+    id: 'marche_montre',
+    sticker: 'sport_marche',
+    ton: 'menthe',
+    titre: 'Ta marche reliée à l’Apple Watch',
+    texte: 'Marche, course ou vélo lancés dans YOROI reçoivent les données de ta montre, sans deuxième séance.',
     plateforme: 'ios',
   },
   {
-    id: 'chat',
+    id: 'montre',
+    sticker: 'chrono',
+    ton: 'ciel',
+    titre: 'Une app montre repensée',
+    texte: 'Ta séance plus lisible au poignet, et tes records personnels de l’année.',
+    plateforme: 'ios',
+  },
+  {
+    id: 'partage',
+    sticker: 'partager',
+    ton: 'lilas',
+    titre: 'Partager en un seul écran',
+    texte: 'Toutes les cartes de ta séance au même endroit : choisis, puis Publier ou Story.',
+  },
+  {
+    id: 'cartes_3d',
+    sticker: 'galerie',
+    ton: 'peche',
+    titre: 'De nouvelles cartes en 3D',
+    texte: 'Les objets de l’équivalent en poids sont refaits en 3D, avec de nouveaux animaux du loup à la baleine.',
+  },
+  {
+    id: 'nom_cartes',
+    sticker: 'profil',
+    ton: 'creme',
+    titre: 'Ton nom sur tes cartes',
+    texte: 'Prénom, @pseudo ou rien : choisis une fois, toutes tes cartes suivent.',
+  },
+  {
+    id: 'integrations',
+    sticker: 'sante_appareils',
+    ton: 'menthe',
+    titre: 'Apps et appareils connectés',
+    texte: 'Une seule page dans Réglages montre ce qui est connecté et ce qui ne l’est pas.',
+  },
+  {
+    id: 'notif_commentaire',
     sticker: 'enveloppe',
     ton: 'ciel',
-    titre: 'Tes messages en haut d’Amis',
-    texte: 'La bulle du Chat te montre tes messages non lus d’un coup d’œil.',
+    titre: 'Notifications de commentaire',
+    texte: 'Touche la notification : la publication s’ouvre directement sur le commentaire.',
   },
   {
-    id: 'signaler',
-    sticker: 'bouclier',
-    ton: 'menthe',
-    titre: 'Signaler, masquer, bloquer',
-    texte: 'Les trois points de chaque publication te donnent tout de suite ces choix, sans les chercher.',
+    id: 'photos',
+    sticker: 'appareil_photo',
+    ton: 'lilas',
+    titre: 'Photos en plein écran',
+    texte: 'Dans le fil et le chat, touche une photo pour zoomer, et glisse pour fermer.',
   },
   {
-    id: 'vie_privee',
-    sticker: 'conditions',
+    id: 'sauvegardes',
+    sticker: 'sauvegarde',
     ton: 'creme',
-    titre: 'Ta vie privée d’abord',
-    texte: 'La mesure d’usage ne part que si tu l’acceptes. Tu peux changer d’avis dans Réglages, Confidentialité.',
+    titre: 'Des sauvegardes datées',
+    texte: 'La vraie date de ta dernière sauvegarde, et d’où vient un fichier avant de l’importer.',
+  },
+  {
+    id: 'deconnexion',
+    sticker: 'quitter',
+    ton: 'peche',
+    titre: 'Se déconnecter facilement',
+    texte: 'Le bouton est maintenant facile à trouver dans ton compte.',
   },
 ];
 

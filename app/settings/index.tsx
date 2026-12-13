@@ -26,7 +26,7 @@
  * - Aide à part : Aide et questions, YOROI sur Instagram (adresse déjà dans l'app), Quoi de neuf, Revoir la
  *   présentation, Noter l'app, Conditions et confidentialité. L'ancien groupe « YOROI » est réparti ainsi.
  */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { DeviceEventEmitter, Image, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -47,7 +47,7 @@ import { backupAgeDays, backupWhen, useEspaceStatus } from '@/components/yoroi/v
 import { WhatsNewSheet } from '@/components/yoroi/v2/espace/reglages/WhatsNew';
 import { QuoiDeNeuf } from '@/components/yoroi/v2/nouveautes/QuoiDeNeuf';
 import { TEXTES_QUOI_DE_NEUF, VERSION_NOUVEAUTES } from '@/lib/v2/nouveautes/quoiDeNeuf';
-import { APP_VERSION } from '@/components/yoroi/v2/espace/reglages/version';
+import { APP_VERSION, infosMiseAJour } from '@/components/yoroi/v2/espace/reglages/version';
 import { syncIdentite } from '@/components/yoroi/v2/espace/identite';
 import { Embleme } from '@/components/yoroi/v2/accueil/Ornements';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
@@ -201,6 +201,15 @@ export default function Reglages() {
       setBackingUp(false);
     }
   };
+
+  // Sous la version : le build natif et la mise à jour en direct en cours (expo-updates, 3.0.6)
+  const ligneBuild = useMemo(() => {
+    const i = infosMiseAJour();
+    const morceaux: string[] = [];
+    if (i.build) morceaux.push(traduire('Build {0}', i.build));
+    morceaux.push(i.miseAJour ? traduire('Mise à jour {0}', i.miseAJour) : traduire('Sans mise à jour en direct'));
+    return morceaux.join(' · ');
+  }, []);
 
   // ============================================
   // STUDIO YOROI : appui long sur la version, puis le jeton signe
@@ -376,6 +385,7 @@ export default function Reglages() {
         >
           <Embleme size={34} color={c.textMuted} ring={c.border} />
           <Ink size={13} weight="bold" color={c.textMuted}>{APP_VERSION ? traduire('Version {0}', APP_VERSION) : 'YOROI'}</Ink>
+          {ligneBuild ? <Ink size={12} color={c.textMuted}>{ligneBuild}</Ink> : null}
           <Ink size={12} color={c.textMuted}>{traduire("Fait à Marseille, 100 % hors ligne")}</Ink>
         </Pressable>
       </ScrollView>
