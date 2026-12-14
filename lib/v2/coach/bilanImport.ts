@@ -34,6 +34,7 @@ import { nomCourtSource, sourceParId } from '@/lib/v2/programmes/sources';
 import { DECIMAL, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { sansMarquage as sansMarques } from '@/lib/v2/texte/segmentsColores';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -311,7 +312,7 @@ export function calculerBilanImport(toutes: readonly SeanceLue[], profil: Profil
 
   // ---------- le haut ----------
   const tuiles: TuileBilan[] = [
-    { sticker: 'carnet', valeur: String(seances.length), libelle: traduirePluriel(seances.length, seances.length > 1, 'séance', 'séances') },
+    { sticker: 'carnet', valeur: String(seances.length), libelle: traduirePluriel(seances.length, seances.length > 1, aTraduire('séance'), aTraduire('séances')) },
     { sticker: 'calendrier', valeur: String(semaines), libelle: traduirePluriel(semaines, semaines > 1, 'semaine', 'semaines') },
     { sticker: 'objectif_semaine', valeur: fmt(parSemaine), libelle: traduire('par semaine') },
     { sticker: 'barre', valeur: (() => { const t = tonnageParts(kilos, unite); return `${t.value} ${t.unit}`; })(), libelle: traduire('Kilos soulevés') },

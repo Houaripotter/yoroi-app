@@ -6,6 +6,7 @@
  */
 
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 export type BeltId = 'blanche' | 'jaune' | 'orange' | 'verte' | 'verte_bleue' | 'bleue' | 'bleue_marron' | 'marron' | 'marron_noire' | 'noire';
 
 /** name : nom du niveau, affiche partout (« niveau Solide »). Vague 47 : aucun nom commun avec les rangs (Regulier, Confirme, Expert sont des rangs Classique). */
@@ -13,15 +14,15 @@ export type Belt = { id: BeltId; name: string; min: number; color: string; edge:
 
 export const BELTS: Belt[] = [
   { id: 'blanche', name: 'Novice', min: 0, color: '#FFFFFF', edge: '#D9D3CA' },
-  { id: 'jaune', name: 'Initié', min: 10, color: '#E8C33A', edge: '#C9A62A' },
-  { id: 'orange', name: 'Motivé', min: 25, color: '#E58A2B', edge: '#C4701C' },
+  { id: 'jaune', name: aTraduire('Initié'), min: 10, color: '#E8C33A', edge: '#C9A62A' },
+  { id: 'orange', name: aTraduire('Motivé'), min: 25, color: '#E58A2B', edge: '#C4701C' },
   { id: 'verte', name: 'Solide', min: 50, color: '#3E8E4A', edge: '#2F7039' },
   { id: 'verte_bleue', name: 'Assidu', min: 75, color: '#2F7A7A', edge: '#235E5E' },
   { id: 'bleue', name: 'Aguerri', min: 100, color: '#2F5DA8', edge: '#244A87' },
-  { id: 'bleue_marron', name: 'Chevronné', min: 150, color: '#4E4F8A', edge: '#3B3C6B' },
+  { id: 'bleue_marron', name: aTraduire('Chevronné'), min: 150, color: '#4E4F8A', edge: '#3B3C6B' },
   { id: 'marron', name: 'Redoutable', min: 200, color: '#7A4B2A', edge: '#5E391F' },
-  { id: 'marron_noire', name: 'Vétéran', min: 275, color: '#4A3326', edge: '#2E1F17' },
-  { id: 'noire', name: 'Maître', min: 365, color: '#1D2029', edge: '#000000' },
+  { id: 'marron_noire', name: aTraduire('Vétéran'), min: 275, color: '#4A3326', edge: '#2E1F17' },
+  { id: 'noire', name: aTraduire('Maître'), min: 365, color: '#1D2029', edge: '#000000' },
 ];
 
 export type BeltProgress = {

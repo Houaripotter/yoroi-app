@@ -24,6 +24,7 @@ import { DATE_FNS_LOCALE as fr } from '@/lib/i18n/dateLocale';
 import { usePremium } from '@/context/PremiumContext';
 import { ouvrirPaywall } from '@/lib/v2/premium/sources';
 import { LOCALE } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 function Glyph({ d, size, color }: { d: string; size: number; color: string }) {
   return (
@@ -62,12 +63,12 @@ interface PeriodSelectorProps {
 }
 
 const PRESETS: Array<{ value: Period; label: string }> = [
-  { value: 'tout', label: "Tout l'historique" },
+  { value: 'tout', label: aTraduire("Tout l'historique") },
   { value: '7j',   label: '7 jours' },
   { value: '14j',  label: '14 jours' },
-  { value: '30j',  label: '30 jours (1 mois)' },
-  { value: '60j',  label: '60 jours (2 mois)' },
-  { value: '90j',  label: '90 jours (3 mois)' },
+  { value: '30j',  label: aTraduire('30 jours (1 mois)') },
+  { value: '60j',  label: aTraduire('60 jours (2 mois)') },
+  { value: '90j',  label: aTraduire('90 jours (3 mois)') },
   { value: '6m',   label: '6 mois' },
   { value: '9m',   label: '9 mois' },
   { value: '1a',   label: '1 an' },

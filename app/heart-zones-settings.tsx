@@ -46,18 +46,19 @@ import { useConfirmerSortie } from '@/lib/v2/saisie/useConfirmerSortie';
 import { logger } from '@/lib/security/logger';
 // 28 octobre 2026 : couleurs des 5 zones, la palette unique de l'app
 import { ZONES_CLAIR, ZONES_SOMBRE } from '@/lib/v2/zones/couleursZones';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const GOUTTIERE = 20;
 const ANDROID = Platform.OS === 'android';
 const NOM_SANTE = ANDROID ? 'Health Connect' : traduire('Apple Santé');
 
-const NOMS = ['Récupération', 'Endurance', 'Tempo', 'Seuil', 'Maximum'] as const;
+const NOMS = [aTraduire('Récupération'), 'Endurance', 'Tempo', 'Seuil', 'Maximum'] as const;
 const EFFETS = [
-  'Retour au calme, footing très léger',
-  'Long et facile, tu peux parler',
-  'Soutenu, tu parles par phrases courtes',
+  aTraduire('Retour au calme, footing très léger'),
+  aTraduire('Long et facile, tu peux parler'),
+  aTraduire('Soutenu, tu parles par phrases courtes'),
   'Dur, quelques mots seulement',
-  'Sprint, tu es à fond',
+  aTraduire('Sprint, tu es à fond'),
 ] as const;
 
 type Methode = 'apple' | 'fcmax' | 'repos' | 'manuel';

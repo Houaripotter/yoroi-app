@@ -135,6 +135,7 @@ import { getDemandeSante } from '@/lib/v2/sante/demande';
 import { usePremium } from '@/context/PremiumContext';
 import { ONBOARDING_NEUF_ACTIF } from '@/lib/v2/onboarding/interrupteur';
 import { OnboardingNeufEcran } from '@/components/yoroi/v2/onboarding-neuf';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const APPLE_EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
@@ -899,7 +900,7 @@ function AncienOnboarding() {
     const rappels = !!(r && (r.seance.actif || r.pesee.actif || r.eau.actif || r.bilan.actif));
     return [
       { texte: stable ? traduire('Ton suivi de poids') : traduire('Ton chemin vers {0} kg', kg(cap as number)), sticker: 'torii' },
-      { texte: n ? traduirePluriel(n, n > 1, 'Ta semaine : {0} séance', 'Ta semaine : {0} séances', n) : traduire('Ta semaine d’entraînement'), sticker: 'calendrier' },
+      { texte: n ? traduirePluriel(n, n > 1, aTraduire('Ta semaine : {0} séance'), aTraduire('Ta semaine : {0} séances'), n) : traduire('Ta semaine d’entraînement'), sticker: 'calendrier' },
       ...(cur.univers !== 'aucun' ? [{ texte: traduire('Ton personnage et ses rangs'), sticker: 'kabuto' as const }] : []),
       ...(rappels ? [{ texte: traduire('Tes rappels'), sticker: 'rappels' as const }] : []),
       { texte: traduire('Ton écran d’accueil'), sticker: 'lanterne' },

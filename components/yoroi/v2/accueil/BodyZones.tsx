@@ -14,10 +14,11 @@ import { BigButton, Card, Icon, P, Pill, Press, tap } from './kit';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { intensite, niveauDouleur } from '@/lib/v2/intensite';
 import { traduire, LANG } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const BODY_ZONES: { key: string; label: string }[] = [
   { key: 'neck', label: traduire('Nuque') },
-  { key: 'shoulders', label: 'Épaules' },
+  { key: 'shoulders', label: aTraduire('Épaules') },
   { key: 'back', label: traduire('Dos') },
   { key: 'elbows', label: traduire('Coudes') },
   { key: 'wrists', label: traduire('Poignets') },

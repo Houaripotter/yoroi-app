@@ -18,6 +18,7 @@
  */
 import type { LowerBounds } from '@/lib/v2/seances/workoutMath';
 import { traduire, LANG, LOCALE } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Debut des zones 2, 3, 4 et 5, en part de la reserve cardiaque */
 export const RESERVE_APPLE = [0.6, 0.7, 0.8, 0.9] as const;
@@ -167,7 +168,7 @@ export function dateImport(iso: string | null | undefined, now: Date = new Date(
   const heure = LANG !== 'fr' ? d.toLocaleTimeString(LOCALE, { hour: 'numeric', minute: '2-digit' }) : `${d.getHours()} h ${String(d.getMinutes()).padStart(2, '0')}`;
   if (ecart === 0) return traduire('aujourd’hui à {0}', heure);
   if (ecart === 1) return traduire('hier à {0}', heure);
-  const mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const mois = ['janvier', aTraduire('février'), 'mars', 'avril', 'mai', 'juin', 'juillet', aTraduire('août'), 'septembre', 'octobre', 'novembre', aTraduire('décembre')];
   const an = d.getFullYear() !== now.getFullYear() ? ` ${d.getFullYear()}` : '';
   return traduire('le {0}', `${d.getDate()} ${traduire(mois[d.getMonth()])}${an}`);
 }

@@ -16,6 +16,7 @@ import { getUnreadCount } from '@/lib/notificationHistoryService';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Icon, P, Press, RondRelief } from './kit';
 import { traduirePluriel, traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export function NotifBell({ sceneSombre = false, relief = false }: { sceneSombre?: boolean; relief?: boolean }) {
   const router = useRouter();
@@ -36,7 +37,7 @@ export function NotifBell({ sceneSombre = false, relief = false }: { sceneSombre
     }, []),
   );
 
-  const label = unread > 0 ? traduirePluriel(unread, unread > 1, "Notifications, {0} non lue", "Notifications, {0} non lues", unread) : traduire('Notifications');
+  const label = unread > 0 ? traduirePluriel(unread, unread > 1, aTraduire("Notifications, {0} non lue"), aTraduire("Notifications, {0} non lues"), unread) : traduire('Notifications');
   if (relief) {
     return (
       <Press onPress={() => router.push('/notification-center' as any)} accessibilityRole="button" accessibilityLabel={label}>

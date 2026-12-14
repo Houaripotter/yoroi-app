@@ -28,6 +28,7 @@ import {
 } from '@/constants/bodyZones';
 import { INITIAL_DATA } from '@/components/BodyMap';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================
 // CALCUL DU STATUT FIT FOR DUTY
@@ -114,7 +115,7 @@ export const createInjury = async (data: {
     injury_id: injuryId,
     eva_score: data.eva_score,
     date: today,
-    notes: 'Évaluation initiale',
+    notes: aTraduire('Évaluation initiale'),
   });
 
   return injuryId;
@@ -182,7 +183,7 @@ export const markInjuryAsHealed = async (injuryId: number): Promise<void> => {
     injury_id: injuryId,
     eva_score: 0,
     date: today,
-    notes: 'Blessure guérie',
+    notes: aTraduire('Blessure guérie'),
   });
 };
 

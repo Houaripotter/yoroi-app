@@ -1,3 +1,4 @@
+import { aTraduire } from '@/lib/i18n/marqueur';
 /**
  * La prise sur une meme machine (26 octobre 2026, retour utilisateur : « seated shoulder press, il y a plusieurs
  * prises, j'ai fait les deux, est-ce que ça travaille pareil ? »).
@@ -14,7 +15,7 @@ export const PRISES: { id: Prise; label: string; suffixe: string }[] = [
   { id: 'pronation', label: 'Pronation', suffixe: 'prise pronation' },
   { id: 'supination', label: 'Supination', suffixe: 'prise supination' },
   { id: 'large', label: 'Large', suffixe: 'prise large' },
-  { id: 'serree', label: 'Serrée', suffixe: 'prise serrée' },
+  { id: 'serree', label: aTraduire('Serrée'), suffixe: 'prise serrée' },
 ];
 
 const MOTIF = / \((prise (?:neutre|pronation|supination|large|serrée))\)$/;
@@ -36,4 +37,4 @@ export function avecPrise(nom: string, prise: Prise | null): string {
 
 /** Texte court montre au choix de la prise */
 export const EXPLICATION_PRISE =
-  'La prise change un peu l’accent, pas les muscles principaux. Sur un développé : la prise neutre ménage les épaules et sollicite un peu plus l’avant de l’épaule et les triceps ; la prise large en pronation charge un peu plus le côté de l’épaule. Faire les deux est une bonne idée. YOROI les compte comme deux exercices, pour suivre tes progrès sur chacune.';
+  aTraduire('La prise change un peu l’accent, pas les muscles principaux. Sur un développé : la prise neutre ménage les épaules et sollicite un peu plus l’avant de l’épaule et les triceps ; la prise large en pronation charge un peu plus le côté de l’épaule. Faire les deux est une bonne idée. YOROI les compte comme deux exercices, pour suivre tes progrès sur chacune.');

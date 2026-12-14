@@ -5,6 +5,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Archetype } from './partnerModel';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export interface PartnerStats {
   id: string;
@@ -130,7 +131,7 @@ export function computeGlobalInsights(stats: PartnerStats[]): GlobalInsight[] {
       id: 'dormant',
       type: 'dormant',
       title: traduire('Partenaires dormants'),
-      text: traduirePluriel(dormant.length, dormant.length > 1, "{0} partenaire sans sparring depuis 3+ semaines.", "{0} partenaires sans sparring depuis 3+ semaines.", dormant.length),
+      text: traduirePluriel(dormant.length, dormant.length > 1, aTraduire("{0} partenaire sans sparring depuis 3+ semaines."), aTraduire("{0} partenaires sans sparring depuis 3+ semaines."), dormant.length),
       color: '#8B5CF6',
       partnerIds: dormant.map(d => d.id),
     });

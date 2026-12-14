@@ -10,6 +10,7 @@ import { useRouter } from 'expo-router';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { ORNEMENTS } from '@/components/yoroi/v2/ornements/images';
 import { P, Press } from './kit';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const VIDEOS: ImageSourcePropType = require('@/assets/avatars/app/carnet/videos.webp');
 const RECORDS: ImageSourcePropType = require('@/assets/avatars/app/carnet/records.webp');
@@ -22,8 +23,8 @@ export function OutilsRangee() {
     { key: 'chrono', title: 'Chrono', a11y: 'Chrono : repos, rounds, Tabata', href: '/timer', img: ORNEMENTS.chrono, tint: P.tuileIndigo },
     { key: 'carnet', title: 'Carnet', a11y: 'Carnet : techniques, records et vidéos', href: '/training-journal', img: ORNEMENTS.carnet, tint: P.tuileOr },
     { key: 'objectifs', title: 'Objectifs', a11y: 'Objectifs à cocher, par sport', href: '/training-goals', img: ORNEMENTS.cible, tint: P.tuileMousse },
-    { key: 'combat', title: 'Combat et compétition', a11y: 'Combat et compétition : compétitions, analyse', href: '/combat-hub', img: ORNEMENTS.combat, tint: P.tuileRouge },
-    { key: 'videos', title: 'Vidéos', a11y: 'Tes vidéos d’exemple, dans le carnet', href: { pathname: '/training-journal', params: { tab: 'videos' } }, img: VIDEOS, tint: P.tuileOr },
+    { key: 'combat', title: aTraduire('Combat et compétition'), a11y: 'Combat et compétition : compétitions, analyse', href: '/combat-hub', img: ORNEMENTS.combat, tint: P.tuileRouge },
+    { key: 'videos', title: aTraduire('Vidéos'), a11y: 'Tes vidéos d’exemple, dans le carnet', href: { pathname: '/training-journal', params: { tab: 'videos' } }, img: VIDEOS, tint: P.tuileOr },
     { key: 'records', title: 'Records', a11y: 'Tes records', href: '/records', img: RECORDS, tint: P.tuileIndigo },
   ];
   return (

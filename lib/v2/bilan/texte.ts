@@ -11,6 +11,7 @@
 import type { CoteExploit, Exploit, Grand } from '@/lib/v2/cartes/types';
 import { phraseBilanRepas } from '@/lib/v2/nutrition/mange';
 import { traduire, traduirePluriel, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const MOINS = '−';
 
@@ -487,7 +488,7 @@ export function bilanCorps(e: EntreeCorps): BilanCorps {
   if (cible && cp && cp.bruit && !tendance) topo.push(riche('conseil', traduire('Monte sur la balance dans les mêmes conditions, le matin au réveil, pour des écarts plus parlants.')));
   const fin = finirTopo(topo, true);
 
-  const titre = e.origine === 'mensurations' ? 'Tes mensurations' : e.origine === 'composition' || e.origine === 'photo' ? traduire('Ta composition') : traduire('Ta pesée');
+  const titre = e.origine === 'mensurations' ? aTraduire('Tes mensurations') : e.origine === 'composition' || e.origine === 'photo' ? traduire('Ta composition') : traduire('Ta pesée');
   return {
     titre,
     sousTitre: maj(dateLongue(jour)),

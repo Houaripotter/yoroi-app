@@ -36,6 +36,7 @@ import { Stepper } from './Stepper';
 import { blancA, paletteSombre } from '@/components/yoroi/livePalette';
 import { fondAjouter, PlusPastille } from '@/components/yoroi/v2/accueil/kit';
 import { traduire, LOCALE } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const DURATIONS = [30, 45, 60, 90, 120];
 
@@ -284,7 +285,7 @@ export function SessionDetailsForm({ value, onChange, sport, showWhen = false, h
             {([
               { k: 'salle', label: 'En salle' },
               { k: 'exterieur', label: 'Dehors' },
-              { k: 'maison', label: 'À la maison' },
+              { k: 'maison', label: aTraduire('À la maison') },
             ] as const).map((o) => {
               const on = cadre === o.k;
               return (

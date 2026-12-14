@@ -15,6 +15,7 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const ECRANS = {
   mac: require('@/assets/images/synchro/mac_accueil.webp'),
@@ -25,9 +26,9 @@ const ECRANS = {
 const RATIO = { mac: 1200 / 750, ipad: 1000 / 695, iphone: 480 / 1041 };
 type Appareil = keyof typeof ECRANS;
 const PAGES: { id: Appareil; legende: string }[] = [
-  { id: 'mac', legende: 'Sur ton Mac' },
-  { id: 'ipad', legende: 'Sur ton iPad' },
-  { id: 'iphone', legende: 'Sur ton iPhone' },
+  { id: 'mac', legende: aTraduire('Sur ton Mac') },
+  { id: 'ipad', legende: aTraduire('Sur ton iPad') },
+  { id: 'iphone', legende: aTraduire('Sur ton iPhone') },
 ];
 const DELAI = 4500;
 

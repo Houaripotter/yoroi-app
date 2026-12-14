@@ -22,6 +22,7 @@ import type { Charge, CombatTerm, TermKind } from './lexique';
 import { traduire, traduirePluriel, DECIMAL, LANG } from '@/lib/i18n/tr';
 import type { Lang } from '@/lib/i18n/tr';
 import { traduireJetons } from './dicteeLangues';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type { Charge } from './lexique';
 export { CHARGE_LABEL } from './lexique';
@@ -1553,7 +1554,7 @@ function findPartners(r: Reader): PartnerHit[] {
       // « avec le prof » sans nom : le role sert de nom
       if (role && /prof|coach|maitre|instructeur|sensei|mestre|entraineur/.test(role)) {
         const roleA = m.index + m[0].lastIndexOf(role);
-        out.push({ name: role === 'prof' || role === 'professeur' ? 'Le prof' : role === 'coach' ? 'Le coach' : `Le ${role}`, role, b: roleA + role.length, markerA });
+        out.push({ name: role === 'prof' || role === 'professeur' ? aTraduire('Le prof') : role === 'coach' ? aTraduire('Le coach') : `Le ${role}`, role, b: roleA + role.length, markerA });
       }
       continue;
     }
@@ -2039,7 +2040,7 @@ function findGrade(r: Reader): { grade?: string; event?: boolean } {
   const dan = /(?:^| )((?:j'ai eu |j'ai obtenu |je suis passe |passage |mon |ma )?(\d{1,2})e? (dan|kyu|barrettes?|degres?|stripes?))(?= |$)/.exec(s);
   if (dan) {
     r.markM('grade', dan, false);
-    const unit = /^barrette/.test(dan[3]) ? 'barrette' : /^degre/.test(dan[3]) ? 'degré' : dan[3];
+    const unit = /^barrette/.test(dan[3]) ? 'barrette' : /^degre/.test(dan[3]) ? aTraduire('degré') : dan[3];
     return { grade: `${dan[2] === '1' ? '1er' : `${dan[2]}e`} ${unit}`, event: /^(?:j'ai eu|j'ai obtenu|je suis passe|passage)/.test(dan[1]) };
   }
   const ev = /(?:^| )(passage de grade|passage de ceinture|remise des ceintures|remise de ceinture|j'ai eu ma ceinture|gradation)(?= |$)/.exec(s);

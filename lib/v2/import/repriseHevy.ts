@@ -29,6 +29,7 @@ import { PREFIXE_PERSO } from '@/lib/v2/programmes/registrePerso';
 import type { ExoProgramme } from '@/lib/v2/programmes/types';
 import type { ProgrammePerso, SeancePerso } from '@/lib/v2/programmes/monProgramme';
 import { reposConseille } from '@/lib/v2/seances/reposConseille';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /* ---------------------------------- les exercices ---------------------------------- */
 
@@ -831,17 +832,17 @@ export type NonRepris = { quoi: string; raison: string; n?: number };
  */
 export function nonRepris(r: Routine, garder: (cle: string) => boolean = () => true, lecture: { incomprises?: readonly string[]; ignorees?: readonly { quoi: string; raison: string }[] } = {}): NonRepris[] {
   const out: NonRepris[] = [];
-  for (const l of lecture.incomprises ?? []) out.push({ quoi: l, raison: 'ligne illisible : ni date, ni exercice' });
+  for (const l of lecture.incomprises ?? []) out.push({ quoi: l, raison: aTraduire('ligne illisible : ni date, ni exercice') });
   for (const x of lecture.ignorees ?? []) out.push({ quoi: x.quoi, raison: x.raison });
   for (const s of r.seances) {
     if (!garder(s.cle)) continue;
-    if (s.exos.length > 15) out.push({ quoi: s.titre, raison: 'plus de 15 exercices : la routine garde les 15 premiers, l’historique garde tout', n: s.exos.length - 15 });
+    if (s.exos.length > 15) out.push({ quoi: s.titre, raison: aTraduire('plus de 15 exercices : la routine garde les 15 premiers, l’historique garde tout'), n: s.exos.length - 15 });
     for (const e of s.exos.slice(0, 15)) {
-      if (e.series > 10) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'plus de 10 séries : la routine en garde 10' });
-      if (e.secondes && e.repsMax > 100) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'tenue de plus de 100 secondes : la routine vise 100 secondes, l’historique garde ta vraie durée' });
-      if (e.repsSupposees) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'distance sans répétitions : 8 à 12 répétitions proposées, à régler' });
-      if (e.minutesSupposees) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'distance sans durée : 20 minutes proposées, à régler' });
-      else if (e.minutes && (e.minutes < 5 || e.minutes > 120)) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: 'le cardio de la routine va de 5 à 120 minutes' });
+      if (e.series > 10) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: aTraduire('plus de 10 séries : la routine en garde 10') });
+      if (e.secondes && e.repsMax > 100) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: aTraduire('tenue de plus de 100 secondes : la routine vise 100 secondes, l’historique garde ta vraie durée') });
+      if (e.repsSupposees) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: aTraduire('distance sans répétitions : 8 à 12 répétitions proposées, à régler') });
+      if (e.minutesSupposees) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: aTraduire('distance sans durée : 20 minutes proposées, à régler') });
+      else if (e.minutes && (e.minutes < 5 || e.minutes > 120)) out.push({ quoi: `${s.titre} : ${e.nom}`, raison: aTraduire('le cardio de la routine va de 5 à 120 minutes') });
     }
   }
   return out;

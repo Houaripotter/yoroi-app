@@ -31,6 +31,7 @@ import { P, paletteSombre } from '@/components/yoroi/livePalette';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 import { versUnitePoids } from '@/lib/v2/unitePoids';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type EnsembleCible = 'corps' | 'force' | 'cardio' | 'sante';
 
@@ -171,7 +172,7 @@ export function VueEnsemble({
       const d = autre.length > 1 ? a.value - autre[0].value : 0;
       out.push({
         key: 'mesures',
-        label: taille.length ? 'Tour de taille' : 'Poitrine',
+        label: taille.length ? aTraduire('Tour de taille') : 'Poitrine',
         value: num(a.value, 1),
         unit: 'cm',
         sub: autre.length < 2 || Math.abs(d) < 0.05 ? traduire('ta dernière mesure') : d < 0 ? traduire("{0} cm de moins {1}", num(Math.abs(d), 1), sinceText(autre[0].date)) : traduire("{0} cm de plus {1}", num(Math.abs(d), 1), sinceText(autre[0].date)),
@@ -202,7 +203,7 @@ export function VueEnsemble({
       key: 'endurance',
       label: 'Endurance',
       value: minutes > 0 ? formatDuration(minutes) : '0 h',
-      sub: traduirePluriel(inMonth.length, inMonth.length > 1, "{0} séance en {1}{2}", "{0} séances en {1}{2}", inMonth.length, monthLong(today), km > 0 ? `, ${num(km, 1)} km` : ''),
+      sub: traduirePluriel(inMonth.length, inMonth.length > 1, aTraduire("{0} séance en {1}{2}"), aTraduire("{0} séances en {1}{2}"), inMonth.length, monthLong(today), km > 0 ? `, ${num(km, 1)} km` : ''),
       cible: 'cardio',
       dot: '#C0573E',
     });

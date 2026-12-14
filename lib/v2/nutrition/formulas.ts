@@ -6,6 +6,7 @@
 
 import { traduire, DECIMAL } from '@/lib/i18n/tr';
 import { selonGenre, type GenreFormule } from '@/lib/genreCalcul';
+import { aTraduire } from '@/lib/i18n/marqueur';
 /** 28 octobre 2026 : 'neutral', la moyenne des formules homme et femme (lib/genreCalcul.ts) */
 export type Gender = GenreFormule;
 
@@ -84,7 +85,7 @@ export function imcCategory(v: number): Level {
   if (v < 18.5) return { label: traduire('Insuffisance pondérale'), tone: 'indigo' };
   if (v < 25) return { label: traduire('Corpulence normale'), tone: 'moss' };
   if (v < 30) return { label: 'Surpoids', tone: 'gold' };
-  return { label: 'Obésité', tone: 'red' };
+  return { label: aTraduire('Obésité'), tone: 'red' };
 }
 
 /** IMG Deurenberg : 1,20 x IMC + 0,23 x age - 10,8 x sexe - 5,4 (sexe = 1 homme, 0 femme) */
@@ -99,18 +100,18 @@ export function imgCategory(v: number, gender: Gender): Level {
     if (v < 14) return { label: traduire('Très maigre'), tone: 'indigo' };
     if (v < 22.5) return { label: traduire('Athlète'), tone: 'moss' };
     if (v < 28.5) return { label: 'Normal', tone: 'moss' };
-    return { label: 'Élevé', tone: 'gold' };
+    return { label: aTraduire('Élevé'), tone: 'gold' };
   }
   if (gender === 'male') {
     if (v < 10) return { label: traduire('Très maigre'), tone: 'indigo' };
     if (v < 20) return { label: traduire('Athlète'), tone: 'moss' };
     if (v < 25) return { label: 'Normal', tone: 'moss' };
-    return { label: 'Élevé', tone: 'gold' };
+    return { label: aTraduire('Élevé'), tone: 'gold' };
   }
   if (v < 18) return { label: traduire('Très maigre'), tone: 'indigo' };
   if (v < 25) return { label: traduire('Athlète'), tone: 'moss' };
   if (v < 32) return { label: 'Normal', tone: 'moss' };
-  return { label: 'Élevé', tone: 'gold' };
+  return { label: aTraduire('Élevé'), tone: 'gold' };
 }
 
 export const IMG_RANGES: Record<Gender, { range: string; label: string }[]> = {
@@ -118,19 +119,19 @@ export const IMG_RANGES: Record<Gender, { range: string; label: string }[]> = {
     { range: traduire('moins de 10 %'), label: traduire('Très maigre') },
     { range: traduire('10 à 20 %'), label: traduire('Athlète') },
     { range: traduire('20 à 25 %'), label: 'Normal' },
-    { range: traduire('plus de 25 %'), label: 'Élevé' },
+    { range: traduire('plus de 25 %'), label: aTraduire('Élevé') },
   ],
   female: [
     { range: traduire('moins de 18 %'), label: traduire('Très maigre') },
     { range: traduire('18 à 25 %'), label: traduire('Athlète') },
     { range: traduire('25 à 32 %'), label: 'Normal' },
-    { range: traduire('plus de 32 %'), label: 'Élevé' },
+    { range: traduire('plus de 32 %'), label: aTraduire('Élevé') },
   ],
   neutral: [
     { range: traduire('moins de 14 %'), label: traduire('Très maigre') },
     { range: traduire('14 à 22,5 %'), label: traduire('Athlète') },
     { range: traduire('22,5 à 28,5 %'), label: 'Normal' },
-    { range: traduire('plus de 28,5 %'), label: 'Élevé' },
+    { range: traduire('plus de 28,5 %'), label: aTraduire('Élevé') },
   ],
 };
 
@@ -181,9 +182,9 @@ export const EXERCISES: Record<ExerciseType, { name: string; standards: { beginn
   squat: { name: 'Squat', standards: { beginner: 0.75, intermediate: 1.25, advanced: 1.75, elite: 2.5 } },
   bench: { name: traduire('Développé couché'), standards: { beginner: 0.5, intermediate: 0.85, advanced: 1.25, elite: 1.75 } },
   deadlift: { name: traduire('Soulevé de terre'), standards: { beginner: 1.0, intermediate: 1.5, advanced: 2.0, elite: 2.75 } },
-  overhead: { name: 'Développé militaire', standards: { beginner: 0.35, intermediate: 0.55, advanced: 0.8, elite: 1.1 } },
+  overhead: { name: aTraduire('Développé militaire'), standards: { beginner: 0.35, intermediate: 0.55, advanced: 0.8, elite: 1.1 } },
   row: { name: 'Rowing barre', standards: { beginner: 0.4, intermediate: 0.65, advanced: 0.95, elite: 1.3 } },
-  custom: { name: 'Autre exercice', standards: { beginner: 0.5, intermediate: 1.0, advanced: 1.5, elite: 2.0 } },
+  custom: { name: aTraduire('Autre exercice'), standards: { beginner: 0.5, intermediate: 1.0, advanced: 1.5, elite: 2.0 } },
 };
 
 /** Epley : 1RM = charge x (1 + reps / 30) */
@@ -208,9 +209,9 @@ export function strengthLevel(max: number, bodyweight: number, ex: ExerciseType)
   const ratio = bodyweight > 0 ? max / bodyweight : 0;
   const s = EXERCISES[ex].standards;
   if (ratio >= s.elite) return { label: traduire('Élite'), tone: 'gold', ratio };
-  if (ratio >= s.advanced) return { label: 'Avancé', tone: 'moss', ratio };
-  if (ratio >= s.intermediate) return { label: 'Intermédiaire', tone: 'indigo', ratio };
-  return { label: 'Débutant', tone: 'muted', ratio };
+  if (ratio >= s.advanced) return { label: aTraduire('Avancé'), tone: 'moss', ratio };
+  if (ratio >= s.intermediate) return { label: aTraduire('Intermédiaire'), tone: 'indigo', ratio };
+  return { label: aTraduire('Débutant'), tone: 'muted', ratio };
 }
 
 // ============================================
@@ -284,7 +285,7 @@ export function simulateCut(current: number, target: number, days: number): CutP
     const fatDays = Math.min(daysForFat, days - 5);
     const actualFatCut = Math.min(fatCutNeeded, (fatDays / 7) * SAFE_WEEKLY_CUT);
     phases.push({
-      name: 'Déficit calorique',
+      name: aTraduire('Déficit calorique'),
       days: fatDays,
       targetWeight: current - actualFatCut,
       method: traduire('Déficit de 500 à 750 kcal par jour'),
@@ -293,7 +294,7 @@ export function simulateCut(current: number, target: number, days: number): CutP
   }
   if (days >= 5) {
     phases.push({
-      name: 'Charge en eau',
+      name: aTraduire('Charge en eau'),
       days: 4,
       targetWeight: current - (fatCutNeeded > 0 ? fatCutNeeded * 0.7 : 0),
       method: 'Hyperhydratation puis restriction',
@@ -301,7 +302,7 @@ export function simulateCut(current: number, target: number, days: number): CutP
     });
   }
   phases.push({
-    name: 'Dernière coupe d’eau',
+    name: aTraduire('Dernière coupe d’eau'),
     days: Math.min(2, days),
     targetWeight: target,
     method: traduire('Restriction hydrique et sudation'),
@@ -309,14 +310,14 @@ export function simulateCut(current: number, target: number, days: number): CutP
   });
 
   const hydrationProtocol: HydrationDay[] = [
-    { daysOut: 7, waterLiters: 6, sodium: 'Normal', notes: 'Début de la charge en eau' },
-    { daysOut: 6, waterLiters: 7, sodium: 'Normal', notes: 'Augmente l’eau' },
-    { daysOut: 5, waterLiters: 8, sodium: 'Normal', notes: 'Pic d’hydratation' },
-    { daysOut: 4, waterLiters: 6, sodium: 'Réduit', notes: 'Début de la baisse du sel' },
-    { daysOut: 3, waterLiters: 4, sodium: 'Très faible', notes: 'Baisse de l’eau' },
-    { daysOut: 2, waterLiters: 2, sodium: 'Zéro', notes: 'Eau au minimum' },
-    { daysOut: 1, waterLiters: 0.5, sodium: 'Zéro', notes: 'Dernière coupe, sauna' },
-    { daysOut: 0, waterLiters: 0, sodium: 'Zéro', notes: 'Pesée puis réhydratation' },
+    { daysOut: 7, waterLiters: 6, sodium: 'Normal', notes: aTraduire('Début de la charge en eau') },
+    { daysOut: 6, waterLiters: 7, sodium: 'Normal', notes: aTraduire('Augmente l’eau') },
+    { daysOut: 5, waterLiters: 8, sodium: 'Normal', notes: aTraduire('Pic d’hydratation') },
+    { daysOut: 4, waterLiters: 6, sodium: aTraduire('Réduit'), notes: aTraduire('Début de la baisse du sel') },
+    { daysOut: 3, waterLiters: 4, sodium: aTraduire('Très faible'), notes: aTraduire('Baisse de l’eau') },
+    { daysOut: 2, waterLiters: 2, sodium: aTraduire('Zéro'), notes: aTraduire('Eau au minimum') },
+    { daysOut: 1, waterLiters: 0.5, sodium: aTraduire('Zéro'), notes: aTraduire('Dernière coupe, sauna') },
+    { daysOut: 0, waterLiters: 0, sodium: aTraduire('Zéro'), notes: aTraduire('Pesée puis réhydratation') },
   ].filter((d) => d.daysOut <= days);
 
   return { totalToCut, percentToCut, daysAvailable: days, dailyCut: totalToCut / days, waterCutPossible, fatCutPossible: totalToCut - waterCutPossible, riskLevel, phases, hydrationProtocol };
@@ -358,10 +359,10 @@ export const WEIGHT_CATEGORIES: Record<'mma' | 'jjb' | 'boxe', { name: string; m
     { name: 'Mouche', maxKg: 56.7 },
     { name: 'Coq', maxKg: 61.2 },
     { name: 'Plume', maxKg: 65.8 },
-    { name: 'Léger', maxKg: 70.3 },
+    { name: aTraduire('Léger'), maxKg: 70.3 },
     { name: 'Mi moyen', maxKg: 77.1 },
     { name: 'Moyen', maxKg: 83.9 },
-    { name: 'Mi lourd', maxKg: 93 },
+    { name: aTraduire('Mi lourd'), maxKg: 93 },
     { name: 'Lourd', maxKg: 120.2 },
   ],
   jjb: [
@@ -379,11 +380,11 @@ export const WEIGHT_CATEGORIES: Record<'mma' | 'jjb' | 'boxe', { name: string; m
     { name: 'Mouche', maxKg: 50.8 },
     { name: 'Coq', maxKg: 53.5 },
     { name: 'Plume', maxKg: 57.2 },
-    { name: 'Léger', maxKg: 61.2 },
-    { name: 'Super léger', maxKg: 63.5 },
+    { name: aTraduire('Léger'), maxKg: 61.2 },
+    { name: aTraduire('Super léger'), maxKg: 63.5 },
     { name: 'Welter', maxKg: 66.7 },
     { name: 'Moyen', maxKg: 72.6 },
-    { name: 'Lourd léger', maxKg: 79.4 },
+    { name: aTraduire('Lourd léger'), maxKg: 79.4 },
     { name: 'Lourd', maxKg: 90.7 },
   ],
 };

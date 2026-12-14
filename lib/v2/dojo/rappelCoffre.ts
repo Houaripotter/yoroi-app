@@ -16,6 +16,7 @@ import type { ArmureState } from '@/lib/v2/armure';
 import { vitrineActive } from '@/lib/v2/visite/vitrine';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { sourceNotif, srcPluriel } from '@/lib/notificationLangue';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const KEY = '@yoroi_rappel_coffre_v1';
 export const RAPPEL_COFFRE_TYPE = 'coffre_du_jour';
@@ -64,7 +65,7 @@ export function texteRappel(state: Pick<ArmureState, 'serie' | 'coffre'> | null,
   }
   if (!pourDemain && serie > 0) {
     return {
-      title: traduirePluriel(serie, serie > 1, "{0} jour d’affilée, et demain ?", "{0} jours d’affilée, et demain ?", serie),
+      title: traduirePluriel(serie, serie > 1, aTraduire("{0} jour d’affilée, et demain ?"), aTraduire("{0} jours d’affilée, et demain ?"), serie),
       body: traduire('Un verre d’eau noté suffit pour ouvrir ton coffre du jour.'),
       // de quoi réafficher l'historique dans une autre langue
       i18n: sourceNotif(srcPluriel(serie, serie > 1, "{0} jour d’affilée, et demain ?", "{0} jours d’affilée, et demain ?", serie)),

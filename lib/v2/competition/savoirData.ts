@@ -3,6 +3,7 @@
  * Repris tel quel de l'ancien ecran (memes identifiants, pour garder la progression de lecture).
  */
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 export interface ScienceCard {
   id: string;
   title: string;
@@ -133,7 +134,7 @@ export const scienceData: ScienceCard[] = [
       what: traduire("Non Exercise Activity Thermogenesis (Activité hors sport)."),
       why: traduire("Le Dr Levine a observé que des personnes sédentaires en légère obésité restaient assises environ 2 h de plus par jour que des personnes minces. Bouger autant qu'elles représenterait environ 350 kcal de plus par jour. L'étude est petite (20 personnes)."),
       how: traduire("Téléphone debout. Stationne loin. Prends les escaliers. Vise 8000 pas hors séance."),
-      sourceName: "Recherche : Levine et al. (2005), Science",
+      sourceName: aTraduire("Recherche : Levine et al. (2005), Science"),
       sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/15681386/"
     }
   },
@@ -289,7 +290,7 @@ export const scienceData: ScienceCard[] = [
       what: traduire("Le sommeil profond (stade N3) est la phase où ton corps récupère le plus physiquement. Une grande partie de l'hormone de croissance de la journée est sécrétée pendant cette phase, surtout en début de nuit."),
       why: traduire("Le sommeil fixe les gestes techniques appris dans la journée. Dans une étude de Walker (2002), une séquence de doigts apprise le soir était environ 20 % plus rapide après une nuit de sommeil, contre presque rien après 12 h éveillé. Ce gain était surtout lié au sommeil léger de fin de nuit (stade 2) : une nuit complète compte. Chez la souris, le sommeil aide aussi le cerveau à évacuer ses déchets."),
       how: traduire("Évite l'alcool le soir : il fragmente la fin de nuit et réduit le sommeil paradoxal. Fais du sport, mais évite un effort intense juste avant de dormir. Maintiens une routine horaire. La température idéale est 18 à 19°C."),
-      sourceName: "Étude : Walker et al. (2002), Neuron",
+      sourceName: aTraduire("Étude : Walker et al. (2002), Neuron"),
       sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/12123620/"
     }
   },
@@ -319,7 +320,7 @@ export const scienceData: ScienceCard[] = [
       what: traduire("Tableau officiel des points du règlement international de JJB. +2 pts : amenée au sol, renversement, genou sur l'estomac. +3 pts : passage de garde. +4 pts : montée, montée arrière, contrôle du dos. Soumission = victoire immédiate quelle que soit la différence de points."),
       why: traduire("La hiérarchie des positions dicte ta stratégie de match. Une montée (4 pts) vaut deux takedowns. En fin de match serré, les avantages (tiebreaker) décident avant les pénalités."),
       how: traduire("Priorité stratégique : cherche les 4 pts (montée, dos) depuis le passage de garde (3 pts). En cas d'égalité, cumule les avantages. Ne sois jamais passif, les pénalités s'accumulent contre toi."),
-      sourceName: "Règlement international de JJB",
+      sourceName: aTraduire("Règlement international de JJB"),
       sourceUrl: "https://ibjjf.com/books-videos"
     }
   },
@@ -332,7 +333,7 @@ export const scienceData: ScienceCard[] = [
       what: traduire("2 points pour deux actions distinctes. Amenée au sol : projeter/emmener l'adversaire au sol depuis debout en gardant une position de contrôle. Renversement : renverser l'adversaire depuis sa garde (sweep) pour finir dessus en position dominante."),
       why: traduire("Ce sont les actions de transition debout → sol. Maîtriser l'amenée au sol donne 2 pts + position avantageuse immédiatement. Depuis la garde adverse, un renversement retourne entièrement le rapport de force."),
       how: traduire("Amenée au sol : single leg, double leg, arm drag, projections judo. Renversement : butterfly sweep, tripod, scissor sweep, hip bump, berimbolo. Condition obligatoire : contrôle maintenu pendant 3 secondes minimum."),
-      sourceName: "Règlement international de JJB",
+      sourceName: aTraduire("Règlement international de JJB"),
       sourceUrl: "https://ibjjf.com/books-videos"
     }
   },
@@ -345,7 +346,7 @@ export const scienceData: ScienceCard[] = [
       what: traduire("2 points pour placer son genou sur l'estomac/ventre de l'adversaire en position de contrôle. L'adversaire est au sol, tu es en appui avec ton genou posé sur son abdomen et ton autre pied au sol. Position maintenue 3 secondes minimum."),
       why: traduire("Position de transition stratégique entre side control et montée. Elle force l'adversaire à réagir, créant des opportunités de finition ou de progression vers les 4 pts. Très efficace en no gi pour dicter le rythme."),
       how: traduire("Chaîne classique : side control → genou sur l'estomac (2 pts) → montée (4 pts). Contrôle la ceinture + col/nuque pour maintenir la pression. Attention : le genou doit être SUR l'estomac, s'il glisse sur le côté, les points ne sont pas accordés."),
-      sourceName: "Règlement international de JJB, art. 4.3",
+      sourceName: aTraduire("Règlement international de JJB, art. 4.3"),
       sourceUrl: "https://ibjjf.com/books-videos"
     }
   },
@@ -358,7 +359,7 @@ export const scienceData: ScienceCard[] = [
       what: traduire("3 points pour dépasser la garde de l'adversaire et stabiliser une position de contrôle latéral (side control, north south) pendant 3 secondes. L'adversaire ne doit plus être capable d'utiliser ses jambes pour protéger ou attaquer."),
       why: traduire("Action la plus fréquente en compétition, porte d'entrée vers les positions dominantes 4 pts. 3 pts vs 2 pts = avantage potentiellement décisif. En bas niveau, beaucoup de matchs se gagnent uniquement sur les passages de garde."),
       how: traduire("Techniques clés : toreando, leg drag, knee cut, smash pass, over under, stack pass, bull fighter, headquarters. Clé : stabiliser 3 secondes complètes SANS que l'adversaire récupère sa garde, sinon les points sont refusés."),
-      sourceName: "Règlement international de JJB",
+      sourceName: aTraduire("Règlement international de JJB"),
       sourceUrl: "https://ibjjf.com/books-videos"
     }
   },
@@ -371,7 +372,7 @@ export const scienceData: ScienceCard[] = [
       what: traduire("4 points, valeur maximale, pour deux positions distinctes. Montée : être assis sur le torse adverse, cuisses de chaque côté, face à sa tête. Contrôle du dos : être dans le dos de l'adversaire avec les deux crochets (hooks), c'est à dire tes deux talons placés entre ses cuisses, sans croiser les jambes. Montée arrière (4 pts aussi) : adversaire face sol, tu montes dans son dos."),
       why: traduire("Positions les plus haut cotées car elles offrent les meilleures opportunités de soumission. Une montée réussie oblige l'adversaire à dépenser énormément d'énergie pour défendre, même sans finition, c'est un avantage tactique massif."),
       how: traduire("Montée : depuis side control ou KoS → montée. Contrôle du dos : prise de dos depuis turtle, berimbolo, ou basculement depuis la montée. Il faut les deux crochets pour valider. Avec un seul crochet, les jambes croisées ou un triangle de corps (body triangle), tu marques seulement un avantage, pas les 4 points."),
-      sourceName: "Règlement international de JJB, art. 4.4",
+      sourceName: aTraduire("Règlement international de JJB, art. 4.4"),
       sourceUrl: "https://ibjjf.com/books-videos"
     }
   },
@@ -384,7 +385,7 @@ export const scienceData: ScienceCard[] = [
       what: traduire("L'avantage est un tiebreaker, il ne s'additionne PAS au score principal. Accordé pour quasi actions non finalisées : quasi soumission, quasi renversement, quasi passage de garde, quasi takedown. Si égalité de points en fin de match, le joueur avec le plus d'avantages gagne."),
       why: traduire("Décisifs en compétition, beaucoup de matchs haut niveau se terminent à égalité de points. Un avantage obtenu à la 1ère minute peut décider du résultat à la dernière seconde. Ne jamais les négliger."),
       how: traduire("Obtenir un avantage : tenter une soumission (même ratée), menacer une passe de garde sans finaliser, quasi sweep. Rappel : 2ème pénalité adversaire = +1 avantage pour toi. Stratégie fin de match : si tu as 1 avantage d'avance sur égalité, joue la montre légalement."),
-      sourceName: "Règlement international de JJB, avantages",
+      sourceName: aTraduire("Règlement international de JJB, avantages"),
       sourceUrl: "https://ibjjf.com/books-videos"
     }
   },

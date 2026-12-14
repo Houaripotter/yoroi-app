@@ -19,6 +19,11 @@ const PATS = [
   new RegExp(String.raw`\btraduireSens\(\s*` + LIT + String.raw`\s*,\s*` + LIT, 'g'),
   new RegExp(String.raw`\btraduirePluriel\(\s*[^,]+,\s*[^,]+,\s*` + LIT + String.raw`\s*,\s*` + LIT, 'g'),
 ];
+// Phrases passées par des constantes : aTraduire("..."), tr("..."), branches de traduire(a ? "x" : "y") (scripts/i18n/constantes.js)
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const CONSTANTES: { lire: () => { marquees: Record<string, string>; suspects: Record<string, string>; ouverts: unknown[] } } = require('../../scripts/i18n/constantes.js');
+let LECTURE: ReturnType<typeof CONSTANTES.lire> | null = null;
+const lecture = () => (LECTURE ??= CONSTANTES.lire());
 const STUDIO = ['app/creator-mode', 'app/studio/', 'components/yoroi/v2/studio/', 'app/marketing-kit'];
 function lit(s: string): string {
   return s
@@ -58,6 +63,7 @@ function phrasesDuCode(): Map<string, string> {
       });
     }
   }
+  for (const [k, ou] of Object.entries(lecture().marquees)) if (!out.has(k)) out.set(k, ou);
   return out;
 }
 
@@ -81,7 +87,19 @@ describe('Langues complètes', () => {
       if (absent.length) fautes.push(`${ou} « ${k} » absent en ${absent.join(', ')}`);
     }
     expect(fautes).toEqual([]);
-  });
+  }, 120000);
+
+  // Règle : une phrase française écrite dans une constante, un tableau ou un objet lu par traduire(x) s'écrit aTraduire("...").
+  // Sinon l'outil des langues ne la voit pas. Les phrases déjà connues sans marqueur sont dans la liste d'attente
+  // scripts/i18n/constantes-a-marquer.json : seule une NOUVELLE phrase fait échouer ce test.
+  test('une phrase française de constante lue par traduire() porte le marqueur aTraduire', () => {
+    const base = new Set<string>(existe('scripts/i18n/constantes-a-marquer.json') ? JSON.parse(lire('scripts/i18n/constantes-a-marquer.json')) : []);
+    const en = DICTS.en ?? {};
+    const fautes = Object.entries(lecture().suspects)
+      .filter(([k]) => !(k in en) && !base.has(k))
+      .map(([k, ou]) => `${ou} « ${k} » : écris aTraduire("...") autour de cette phrase (lib/i18n/marqueur.ts)`);
+    expect(fautes).toEqual([]);
+  }, 120000);
 
   test('chaque langue est inscrite dans iOS, Android, Expo et la politique de confidentialité', () => {
     const app = JSON.parse(lire('app.json')).expo;

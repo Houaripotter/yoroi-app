@@ -14,6 +14,7 @@ import type { NomSticker } from '@/components/yoroi/v2/stickers';
 import { OMBRE_CARTE } from '@/components/yoroi/v2/seance/pastel';
 import { XP_VALUES, weekXp } from '@/lib/v2/armure';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const BLEU_ACTION = '#2B3A8F';
 const NB = ' ';
@@ -31,7 +32,7 @@ export function DojoNouveau({ objectifSemaine, onSeance, avecCoffre = true }: { 
     {
       sticker: 'calendrier',
       titre: traduire('Une semaine tenue'),
-      sous: traduirePluriel(objectifSemaine, objectifSemaine > 1, 'Ton objectif de {0} séance atteint', 'Ton objectif de {0} séances atteint', objectifSemaine),
+      sous: traduirePluriel(objectifSemaine, objectifSemaine > 1, aTraduire('Ton objectif de {0} séance atteint'), aTraduire('Ton objectif de {0} séances atteint'), objectifSemaine),
       xp: weekXp(objectifSemaine),
     },
   ];

@@ -193,6 +193,7 @@ import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { TexteColore } from '@/components/yoroi/v2/ui/TexteColore';
 import { conseilExo, objectifCoach, phraseConseilExo } from '@/lib/v2/coach/coachPartout';
 import { objectifsDuProfil } from '@/lib/v2/programmes/profilCoach';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const INTENSITIES = [
   { value: 3, label: 'Facile' },
@@ -371,7 +372,7 @@ export default function SeanceMuscu() {
             form: true,
             editId: params.editId,
             sport: t.sport || 'musculation',
-            label: 'Modifier ta séance',
+            label: aTraduire('Modifier ta séance'),
             startedAt: Date.now(),
             exercises,
             currentId: exercises[0]?.id ?? null,

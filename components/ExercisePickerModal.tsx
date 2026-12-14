@@ -16,6 +16,7 @@ import { X, Plus, Search, Dumbbell } from 'lucide-react-native';
 import { useTheme } from '@/lib/ThemeContext';
 import { Exercise } from '@/lib/database';
 import { EXERCISE_LIBRARY, ExerciseDefinition, getExerciseCount } from '@/constants/exerciseLibrary';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface ExercisePickerModalProps {
   visible: boolean;
@@ -33,12 +34,12 @@ const CATEGORY_LABELS: Record<string, string> = {
   boxe: 'Boxe',
   judo: 'Judo',
   muay_thai: getSportName('muay_thai'),
-  karate: 'Karaté',
+  karate: aTraduire('Karaté'),
   lutte: 'Lutte',
   crossfit: 'CrossFit',
   running: getSportName('running'),
   natation: 'Natation',
-  velo: 'Vélo',
+  velo: aTraduire('Vélo'),
   yoga: 'Yoga',
   pilates: 'Pilates',
 };

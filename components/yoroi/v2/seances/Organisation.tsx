@@ -18,8 +18,9 @@ import { Icon } from './Icon';
 import { tap } from './ui';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
-const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const MOIS = ['janv.', aTraduire('févr.'), 'mars', 'avr.', 'mai', 'juin', 'juil.', aTraduire('août'), 'sept.', 'oct.', 'nov.', aTraduire('déc.')];
 
 function daysUntil(iso: string, today: string): number {
   const a = new Date(today + 'T12:00:00').getTime();
@@ -31,9 +32,9 @@ function daysUntil(iso: string, today: string): number {
 export function PortesPlanning({ slotsCount, clubsHint }: { slotsCount: number; clubsHint?: string }) {
   const router = useRouter();
   const items: { key: string; title: string; sub: string; illus: Illus; href: string }[] = [
-    { key: 'semaine', title: 'Créneaux', sub: slotsCount > 0 ? `${slotsCount} créneau${slotsCount > 1 ? 'x' : ''}` : 'à poser', illus: { tampon: 'frein_regularite' }, href: '/slots' },
-    { key: 'planning', title: 'Planning', sub: 'jour par jour', illus: { tampon: 'frein_programme' }, href: '/planning' },
-    { key: 'clubs', title: 'Clubs', sub: clubsHint ?? 'tes salles', illus: { tampon: 'objectif_combat' }, href: '/planning?tab=clubs' },
+    { key: 'semaine', title: aTraduire('Créneaux'), sub: slotsCount > 0 ? `${slotsCount} créneau${slotsCount > 1 ? 'x' : ''}` : aTraduire('à poser'), illus: { tampon: 'frein_regularite' }, href: '/slots' },
+    { key: 'planning', title: 'Planning', sub: aTraduire('jour par jour'), illus: { tampon: 'frein_programme' }, href: '/planning' },
+    { key: 'clubs', title: 'Clubs', sub: clubsHint ?? aTraduire('tes salles'), illus: { tampon: 'objectif_combat' }, href: '/planning?tab=clubs' },
   ];
   return (
     <View style={{ flexDirection: 'row', gap: 8 }}>

@@ -1,3 +1,4 @@
+import { aTraduire } from '@/lib/i18n/marqueur';
 // ============================================
 // SELECTION YOROI : EXEMPLES GENERIQUES
 // ============================================
@@ -80,32 +81,32 @@ export interface Osteopath {
 export const COACHES: Coach[] = [
   {
     id: 'exemple-coach-prepa',
-    name: 'Coach de préparation physique',
-    title: 'Exemple de profil',
+    name: aTraduire('Coach de préparation physique'),
+    title: aTraduire('Exemple de profil'),
     type: 'coach',
     specialties: ['Préparation physique', 'Renforcement musculaire', 'Sports de combat'],
     location: '',
-    bio: 'Exemple générique. Un coach de préparation physique construit un programme adapté à ton sport, à ton niveau et à ton calendrier.',
+    bio: aTraduire('Exemple générique. Un coach de préparation physique construit un programme adapté à ton sport, à ton niveau et à ton calendrier.'),
     featured: false,
   },
   {
     id: 'exemple-coach-combat',
-    name: 'Coach de sports de combat',
-    title: 'Exemple de profil',
+    name: aTraduire('Coach de sports de combat'),
+    title: aTraduire('Exemple de profil'),
     type: 'coach',
     specialties: ['MMA', 'Pieds-poings', 'Lutte et sol'],
     location: '',
-    bio: 'Exemple générique. Un coach de sports de combat encadre la technique, le sparring et la préparation aux compétitions.',
+    bio: aTraduire('Exemple générique. Un coach de sports de combat encadre la technique, le sparring et la préparation aux compétitions.'),
     featured: false,
   },
   {
     id: 'exemple-kine',
-    name: 'Kiné du sport',
-    title: 'Exemple de profil',
+    name: aTraduire('Kiné du sport'),
+    title: aTraduire('Exemple de profil'),
     type: 'kine',
     specialties: ['Kinésithérapie du sport', 'Rééducation', 'Récupération'],
     location: '',
-    bio: 'Exemple générique. Un kinésithérapeute du sport accompagne la rééducation après une blessure et la reprise de l\'entraînement.',
+    bio: aTraduire('Exemple générique. Un kinésithérapeute du sport accompagne la rééducation après une blessure et la reprise de l\'entraînement.'),
     featured: false,
   },
 ];
@@ -117,26 +118,26 @@ export const COACHES: Coach[] = [
 export const CLUBS: Club[] = [
   {
     id: 'exemple-club-jjb',
-    name: 'Club de JJB',
+    name: aTraduire('Club de JJB'),
     type: 'Jiu-Jitsu Brésilien',
     location: '',
-    bio: 'Exemple générique. Un club de JJB propose en général des cours techniques, du drilling et du sparring, pour tous les niveaux.',
+    bio: aTraduire('Exemple générique. Un club de JJB propose en général des cours techniques, du drilling et du sparring, pour tous les niveaux.'),
     featured: false,
   },
   {
     id: 'exemple-salle-boxe',
-    name: 'Salle de boxe',
+    name: aTraduire('Salle de boxe'),
     type: 'Boxe anglaise / Boxe thaï',
     location: '',
-    bio: 'Exemple générique. Une salle de boxe propose en général des cours collectifs, du travail aux sacs et des assauts encadrés.',
+    bio: aTraduire('Exemple générique. Une salle de boxe propose en général des cours collectifs, du travail aux sacs et des assauts encadrés.'),
     featured: false,
   },
   {
     id: 'exemple-salle-muscu',
-    name: 'Salle de musculation',
+    name: aTraduire('Salle de musculation'),
     type: 'Musculation / Préparation physique',
     location: '',
-    bio: 'Exemple générique. Une salle de musculation permet de travailler la force et le renforcement en complément de ton sport.',
+    bio: aTraduire('Exemple générique. Une salle de musculation permet de travailler la force et le renforcement en complément de ton sport.'),
     featured: false,
   },
 ];
@@ -148,11 +149,11 @@ export const CLUBS: Club[] = [
 export const NUTRITIONISTS: Nutritionist[] = [
   {
     id: 'exemple-nutrition',
-    name: 'Nutritionniste du sport',
-    title: 'Exemple de profil',
+    name: aTraduire('Nutritionniste du sport'),
+    title: aTraduire('Exemple de profil'),
     specialties: ['Nutrition du sport', 'Gestion du poids', 'Hydratation'],
     location: '',
-    bio: 'Exemple générique. Un nutritionniste du sport t\'aide à adapter ton alimentation à ton entraînement et à tes objectifs de poids.',
+    bio: aTraduire('Exemple générique. Un nutritionniste du sport t\'aide à adapter ton alimentation à ton entraînement et à tes objectifs de poids.'),
     featured: false,
   },
 ];

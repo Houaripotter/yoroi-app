@@ -8,6 +8,7 @@ import { SparklineChart } from './charts/SparklineChart';
 import { Droplets, Dumbbell, Bone, Flame, Calendar, TrendingUp, TrendingDown, Target, Maximize2, Eye } from 'lucide-react-native';
 import { StatsDetailModal } from './StatsDetailModal';
 import { getHistoryDays, getChartDataPoints, isIPad } from '@/constants/responsive';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // Colonnes et gaps constants
 const STATS_COLUMNS = isIPad() ? 4 : 2;
@@ -98,7 +99,7 @@ export const CompositionStats: React.FC<CompositionStatsProps> = ({ data }) => {
     },
     {
       key: 'visceral_fat',
-      label: 'Graisse Viscérale',
+      label: aTraduire('Graisse Viscérale'),
       icon: <Target size={18} color="#F97316" />,
       color: '#F97316',
       value: latest?.visceral_fat,
@@ -107,7 +108,7 @@ export const CompositionStats: React.FC<CompositionStatsProps> = ({ data }) => {
     },
     {
       key: 'bmr',
-      label: 'Métabolisme Basal',
+      label: aTraduire('Métabolisme Basal'),
       icon: <Flame size={18} color="#F59E0B" />,
       color: '#F59E0B',
       value: latest?.bmr,
@@ -116,7 +117,7 @@ export const CompositionStats: React.FC<CompositionStatsProps> = ({ data }) => {
     },
     {
       key: 'metabolic_age',
-      label: 'Âge Métabolique',
+      label: aTraduire('Âge Métabolique'),
       icon: <Calendar size={18} color="#EC4899" />,
       color: '#EC4899',
       value: latest?.metabolic_age,

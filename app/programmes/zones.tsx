@@ -33,6 +33,7 @@ import { dureeEstimee } from '@/lib/v2/programmes/express';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { illustration } from '@/components/yoroi/v2/stickers';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** 30 octobre 2026 : largeur maximale du contenu sur iPad et Mac */
 const LARGEUR_CONTENU = 720;
@@ -45,8 +46,8 @@ const CLE = 'yoroi_zones_choisies_v1';
 
 /** les muscles ranges par region, de la tete aux pieds */
 const GROUPES: { titre: string; ids: ZoneId[] }[] = [
-  { titre: 'Haut du corps', ids: ['epaules', 'trapezes', 'pectoraux', 'dos', 'bras', 'avantbras', 'abdos'] },
-  { titre: 'Bas du corps', ids: ['fessiers', 'quadriceps', 'ischios', 'mollets'] },
+  { titre: aTraduire('Haut du corps'), ids: ['epaules', 'trapezes', 'pectoraux', 'dos', 'bras', 'avantbras', 'abdos'] },
+  { titre: aTraduire('Bas du corps'), ids: ['fessiers', 'quadriceps', 'ischios', 'mollets'] },
 ];
 
 /** une image par muscle, la zone en rouge (decoupee des illustrations du corps, assets/corps/vignettes) */

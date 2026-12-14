@@ -20,6 +20,7 @@ import type { InkProps } from '@/components/yoroi/v2/Ink';
 import { Icon } from '@/components/yoroi/v2/seances/Icon';
 import type { IconName } from '@/components/yoroi/v2/seances/Icon';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const LARGEUR_CARTE = 360;
 export type FormatBilan = 'story' | 'post';
@@ -28,9 +29,9 @@ export const HAUTEUR_CARTE: Record<FormatBilan, number> = { story: 640, post: 45
 export type ModeleBilan = 'bilan' | 'records' | 'barres' | 'clair' | 'couleur';
 
 export const MODELES_BILAN: { id: ModeleBilan; nom: string }[] = [
-  { id: 'bilan', nom: 'Ton bilan' },
-  { id: 'records', nom: 'Tes records' },
-  { id: 'barres', nom: 'Tes jours' },
+  { id: 'bilan', nom: aTraduire('Ton bilan') },
+  { id: 'records', nom: aTraduire('Tes records') },
+  { id: 'barres', nom: aTraduire('Tes jours') },
   { id: 'clair', nom: 'Clair' },
   { id: 'couleur', nom: 'Couleur' },
 ];
@@ -120,7 +121,7 @@ const valeurRecord = (r: DonneesCarteBilan['records'][number]) => `${r.valeur}${
 function puces(d: DonneesCarteBilan): { icone: IconName; texte: string }[] {
   const out: { icone: IconName; texte: string }[] = [];
   if (d.temps) out.push({ icone: 'clock', texte: d.temps });
-  if (d.jours > 0) out.push({ icone: 'calendar', texte: traduirePluriel(d.jours, d.jours > 1, '{0} jour actif', '{0} jours actifs', d.jours) });
+  if (d.jours > 0) out.push({ icone: 'calendar', texte: traduirePluriel(d.jours, d.jours > 1, aTraduire('{0} jour actif'), aTraduire('{0} jours actifs'), d.jours) });
   if (d.kilos) out.push({ icone: 'dumbbell', texte: `${d.kilos} ${d.motKilos}` });
   if (d.serie > 1) out.push({ icone: 'flame', texte: traduire('{0} semaines d’affilée', d.serie) });
   return out;

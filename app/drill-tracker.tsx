@@ -15,6 +15,7 @@ import { isoOf } from '@/lib/v2/progres/format';
 import { ProgressBar } from '@/components/yoroi/v2/espace/ProgressBar';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { traduire, LOCALE } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface DrillTechnique {
   id: string;
@@ -39,8 +40,8 @@ const DEFAULTS: Omit<DrillTechnique, 'id'>[] = [
   { name: 'Double leg', totalReps: 0, weekReps: 0, weekGoal: 100, targetTotal: 1000 },
   { name: 'Triangle', totalReps: 0, weekReps: 0, weekGoal: 50, targetTotal: 1000 },
   { name: 'Guillotine', totalReps: 0, weekReps: 0, weekGoal: 50, targetTotal: 1000 },
-  { name: 'Clé de bras', totalReps: 0, weekReps: 0, weekGoal: 50, targetTotal: 1000 },
-  { name: 'Passage de garde', totalReps: 0, weekReps: 0, weekGoal: 80, targetTotal: 1000 },
+  { name: aTraduire('Clé de bras'), totalReps: 0, weekReps: 0, weekGoal: 50, targetTotal: 1000 },
+  { name: aTraduire('Passage de garde'), totalReps: 0, weekReps: 0, weekGoal: 80, targetTotal: 1000 },
   { name: 'Renversement', totalReps: 0, weekReps: 0, weekGoal: 80, targetTotal: 1000 },
 ];
 

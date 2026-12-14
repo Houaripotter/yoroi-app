@@ -29,6 +29,7 @@ import { VARIANTES_TEINTE, imageTeinte, variantesDisponibles, type VarianteTeint
 import { imageTeinteLegende, variantesLegende } from './legendesTeintes';
 import { traduire } from '@/lib/i18n/tr';
 import { imageTeinteBase, teinteAppliquee } from './teintesBase';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Passera a true quand les produits yoroi_pack_* et yoroi_collection existeront dans RevenueCat. */
 export const PACKS_STORE_READY = false;
@@ -231,18 +232,18 @@ export const THEMES: { id: SceneId; name: string; premium: boolean; description:
   { id: 'rizieres', name: traduire('Rizières à l’aube'), premium: true, description: traduire('Les terrasses d’eau au lever du jour'), kanji: '' },
   { id: 'cascade', name: traduire('Cascade sacrée'), premium: true, description: traduire('Le torii au pied de la chute d’eau'), kanji: '', dark: true },
   { id: 'festival', name: traduire('Fête des lanternes'), premium: true, description: traduire('Les lanternes sur la rivière et le feu d’artifice'), kanji: '', dark: true },
-  { id: 'pavillon', name: 'Pavillon d’or', premium: true, description: traduire('Le pavillon d’or et son reflet sous la lune'), kanji: '', dark: true },
+  { id: 'pavillon', name: aTraduire('Pavillon d’or'), premium: true, description: traduire('Le pavillon d’or et son reflet sous la lune'), kanji: '', dark: true },
   { id: 'pont', name: traduire('Pont des cerisiers'), premium: true, description: traduire('Le pont laqué rouge sur l’étang'), kanji: '', unlockRank: 1 },
   { id: 'chateau', name: traduire('Château'), premium: true, description: traduire('Les douves et les cerisiers'), kanji: '', unlockRank: 2 },
   { id: 'temple', name: 'Temple', premium: true, description: traduire('Le sanctuaire au dessus des nuages'), kanji: '', unlockRank: 3 },
   { id: 'remparts', name: traduire('Remparts sous la neige'), premium: true, description: traduire('Le château blanc dans la nuit d’hiver'), kanji: '', dark: true, unlockRank: 4 },
-  { id: 'pagode', name: 'Pagode d’automne', premium: true, description: traduire('Les érables rouges autour de la pagode'), kanji: '' },
+  { id: 'pagode', name: aTraduire('Pagode d’automne'), premium: true, description: traduire('Les érables rouges autour de la pagode'), kanji: '' },
   { id: 'montagne', name: traduire('Sanctuaire de montagne'), premium: true, description: traduire('Le torii au lever du soleil'), kanji: '' },
   { id: 'plage', name: traduire('Torii de la mer'), premium: true, description: traduire('Le grand torii dans les vagues au couchant'), kanji: '', dark: true },
-  { id: 'salle', name: 'Salle d’honneur', premium: true, description: traduire('Les paravents d’or et le tatami'), kanji: '', dark: true },
+  { id: 'salle', name: aTraduire('Salle d’honneur'), premium: true, description: traduire('Les paravents d’or et le tatami'), kanji: '', dark: true },
   { id: 'forge', name: traduire('Forge du sabre'), premium: true, description: traduire('Le feu où naissent les lames'), kanji: '', dark: true },
   { id: 'camp', name: traduire('Camp de guerre'), premium: true, description: traduire('Les tentes et le feu de veille'), kanji: '', dark: true },
-  { id: 'port', name: 'Port d’hiver', premium: true, description: traduire('Les barques sous la neige'), kanji: '' },
+  { id: 'port', name: aTraduire('Port d’hiver'), premium: true, description: traduire('Les barques sous la neige'), kanji: '' },
   { id: 'bataille', name: traduire('Champ de bataille'), premium: true, description: traduire('Les bannières au soleil couchant'), kanji: '', dark: true },
   { id: 'nuit', name: traduire('Nuit'), premium: true, description: traduire('La lune sur le château'), kanji: '', dark: true },
   { id: 'sakura', name: 'Sakura', premium: true, description: traduire('Les cerisiers en fleur'), kanji: '' },
@@ -292,7 +293,7 @@ const MONDE: PackDef[] = [
     images: { h: [require('@/assets/avatars/app/monde/personnages/kyudo_h.webp')], f: [require('@/assets/avatars/app/monde/personnages/kyudo_f.webp')] },
   },
   {
-    id: 'ninja', kind: 'monde', name: 'Ninja et Kunoichi', kanji: '忍者', unlockRank: 1,
+    id: 'ninja', kind: 'monde', name: aTraduire('Ninja et Kunoichi'), kanji: '忍者', unlockRank: 1,
     names: { h: 'Ninja', f: 'Kunoichi' }, kanjis: { h: '忍者', f: 'くノ一' },
     tagline: traduire('L’ombre et la patience, la frappe au bon moment'), fond: '#ECEAEE', sports: [], productId: '',
     images: { h: [require('@/assets/avatars/app/monde/personnages/ninja_h.webp')], f: [require('@/assets/avatars/app/monde/personnages/ninja_f.webp')] },
@@ -310,7 +311,7 @@ const MONDE: PackDef[] = [
     images: { h: [require('@/assets/avatars/app/monde/personnages/sensei_h.webp')], f: [require('@/assets/avatars/app/monde/personnages/sensei_f.webp')] },
   },
   {
-    id: 'daimyo', kind: 'monde', name: 'Daimyō et Onna bugeisha', kanji: '大名', unlockRank: 4,
+    id: 'daimyo', kind: 'monde', name: aTraduire('Daimyō et Onna bugeisha'), kanji: '大名', unlockRank: 4,
     names: { h: 'Daimyō', f: 'Onna bugeisha' }, kanjis: { h: '大名', f: '女武芸者' },
     tagline: traduire('Le seigneur en armure d’apparat, réservé au rang Shōgun'), fond: '#F6E3DF', sports: [], productId: '',
     images: { h: [require('@/assets/avatars/app/monde/personnages/daimyo_h.webp')], f: [require('@/assets/avatars/app/monde/personnages/daimyo_f.webp')] },
@@ -340,7 +341,7 @@ export const PACKS: PackDef[] = [
     },
   },
   {
-    id: 'fitness', kind: 'sport', name: 'Fitness et cardio', kanji: '動', tagline: traduire('Évolue avec tes séances de fitness et de cardio'), fond: '#FBE7EA',
+    id: 'fitness', kind: 'sport', name: aTraduire('Fitness et cardio'), kanji: '動', tagline: traduire('Évolue avec tes séances de fitness et de cardio'), fond: '#FBE7EA',
     sports: ['fitness', 'hiit', 'cardio_mixte', 'step_aerobic', 'zumba', 'bootcamp', 'circuit_training', 'tabata', 'elliptique', 'rameur', 'velo', 'cycling', 'spinning', 'assault_bike', 'ski_erg', 'stairmaster', 'corde_a_sauter', 'aquagym', 'aquabike'],
     productId: 'yoroi_pack_fitness',
     images: {
@@ -367,7 +368,7 @@ export const PACKS: PackDef[] = [
     },
   },
   {
-    id: 'jjb', kind: 'sport', name: 'JJB et grappling', kanji: '柔', tagline: traduire('Évolue avec tes séances de JJB et de grappling'), fond: '#E3E9F3',
+    id: 'jjb', kind: 'sport', name: aTraduire('JJB et grappling'), kanji: '柔', tagline: traduire('Évolue avec tes séances de JJB et de grappling'), fond: '#E3E9F3',
     sports: ['jjb', 'grappling', 'judo', 'lutte', 'lutte_olympique', 'sambo'],
     productId: 'yoroi_pack_jjb',
     images: {
@@ -385,7 +386,7 @@ export const PACKS: PackDef[] = [
     },
   },
   {
-    id: 'yoga', kind: 'sport', name: 'Yoga et mobilité', kanji: '息', tagline: traduire('Évolue avec tes séances de yoga et de mobilité'), fond: '#E4EADB',
+    id: 'yoga', kind: 'sport', name: aTraduire('Yoga et mobilité'), kanji: '息', tagline: traduire('Évolue avec tes séances de yoga et de mobilité'), fond: '#E4EADB',
     sports: ['yoga', 'pilates', 'stretching', 'mobilite', 'tai_chi', 'qi_gong', 'foam_roller', 'meditation', 'respiration', 'récupération', 'barre_au_sol'],
     productId: 'yoroi_pack_yoga',
     images: {
@@ -423,7 +424,7 @@ export const PACKS: PackDef[] = [
     images: both([require('@/assets/avatars/app/packs/kitsune/kitsune_1.webp'), require('@/assets/avatars/app/packs/kitsune/kitsune_2.webp'), require('@/assets/avatars/app/packs/kitsune/kitsune_3.webp')]),
   },
   {
-    id: 'dragon', kind: 'legende', name: 'Dragon d’or', kanji: '龍', tagline: traduire('Le gardien d’or, évolue avec ton rang'), fond: '#F6EDDC',
+    id: 'dragon', kind: 'legende', name: aTraduire('Dragon d’or'), kanji: '龍', tagline: traduire('Le gardien d’or, évolue avec ton rang'), fond: '#F6EDDC',
     sports: [], productId: 'yoroi_pack_dragon',
     images: both([require('@/assets/avatars/app/packs/dragon/dragon_1.webp'), require('@/assets/avatars/app/packs/dragon/dragon_2.webp'), require('@/assets/avatars/app/packs/dragon/dragon_3.webp')]),
   },

@@ -40,6 +40,7 @@ import { ApercuAccueil } from './ApercuAccueil';
 import { sticker } from '@/components/yoroi/v2/stickers';
 import { sceneMeta } from '@/components/yoroi/v2/espace/assets';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ===== Briques =====
 
@@ -214,7 +215,7 @@ const CARTE_SEMAINE: CarteData = {
     jours: [true, false, true, false, true, true, false],
     seances: 4,
     minutes: 290,
-    sports: [{ nom: 'Jiu jitsu brésilien', n: 2 }, { nom: 'Musculation', n: 1 }, { nom: traduire('Course à pied'), n: 1 }],
+    sports: [{ nom: aTraduire('Jiu jitsu brésilien'), n: 2 }, { nom: 'Musculation', n: 1 }, { nom: traduire('Course à pied'), n: 1 }],
     poidsFin: null,
     poidsEcart: null,
     objectif: 4,

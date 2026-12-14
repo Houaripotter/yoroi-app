@@ -26,6 +26,7 @@ import { DATA_CHANGED_EVENT } from '@/lib/v2/useWeightData';
 import { P } from '@/components/yoroi/livePalette';
 import { logger } from '@/lib/security/logger';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const ANDROID = Platform.OS === 'android';
 
@@ -65,7 +66,7 @@ function BrandList({ onOpen }: { onOpen: (k: string) => void }) {
       {WATCHES.map((w) => {
         const p = pathFor(w, ANDROID);
         const count = p.keys.length;
-        const sub = !p.ok ? (ANDROID ? traduire('Pas de partage avec Health Connect') : traduire('Pas de partage avec l’app Santé de ton téléphone')) : p.list === 'unknown' ? traduire(`Partage possible, liste non publiée`) : traduirePluriel(count, count > 1, "{0} mesure pour YOROI", "{0} mesures pour YOROI", count);
+        const sub = !p.ok ? (ANDROID ? traduire('Pas de partage avec Health Connect') : traduire('Pas de partage avec l’app Santé de ton téléphone')) : p.list === 'unknown' ? traduire(`Partage possible, liste non publiée`) : traduirePluriel(count, count > 1, aTraduire("{0} mesure pour YOROI"), aTraduire("{0} mesures pour YOROI"), count);
         return (
           <Press key={w.key} onPress={() => onOpen(w.key)} accessibilityRole="button" accessibilityLabel={`${w.name}, ${sub}`}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 68, borderRadius: 22, backgroundColor: P.white, borderWidth: 1, borderColor: S.line2, paddingHorizontal: 14, paddingVertical: 10, opacity: p.ok ? 1 : 0.7 }}>

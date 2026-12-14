@@ -34,6 +34,7 @@ import { enregistrerCarte, partagerCarte, partagerStory } from '@/lib/v2/cartes/
 import { lightHaptic } from '@/lib/haptics';
 import { logger } from '@/lib/security/logger';
 import { LOCALE, traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const CLE_MODELE = 'yoroi.carteBilan.modele';
 const CLE_FORMAT = 'yoroi.carteBilan.format';
@@ -106,8 +107,8 @@ function donneesCarte(b: BilanPeriode, trainings: DonneesPeriode['trainings'], u
   if (o) {
     if (type === 'semaine') {
       objectif = o.tenu === true
-        ? { tenu: true, texte: traduirePluriel(o.parSemaine, o.parSemaine > 1, 'Objectif de {0} séance tenu', 'Objectif de {0} séances tenu', o.parSemaine) }
-        : { tenu: false, texte: traduirePluriel(o.parSemaine, o.parSemaine > 1, 'Objectif : {0} séance par semaine', 'Objectif : {0} séances par semaine', o.parSemaine) };
+        ? { tenu: true, texte: traduirePluriel(o.parSemaine, o.parSemaine > 1, aTraduire('Objectif de {0} séance tenu'), aTraduire('Objectif de {0} séances tenu'), o.parSemaine) }
+        : { tenu: false, texte: traduirePluriel(o.parSemaine, o.parSemaine > 1, aTraduire('Objectif : {0} séance par semaine'), aTraduire('Objectif : {0} séances par semaine'), o.parSemaine) };
     } else if (o.semaines > 0) {
       objectif = { tenu: o.semainesTenues === o.semaines, texte: traduire('Objectif tenu {0} semaines sur {1}', o.semainesTenues, o.semaines) };
     }

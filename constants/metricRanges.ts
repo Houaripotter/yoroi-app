@@ -6,6 +6,7 @@
 import { MetricRange } from '@/components/stats/charts/MetricRangeIndicator';
 import { dixieme, type GenreFormule } from '@/lib/genreCalcul';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================
 // COMPOSITION CORPORELLE
@@ -23,14 +24,14 @@ export const VISCERAL_FAT_RANGE: MetricRange = {
       status: 'optimal',
     },
     {
-      label: 'Élevé',
+      label: aTraduire('Élevé'),
       start: 9,
       end: 14,
       color: '#F59E0B',
       status: 'moderate',
     },
     {
-      label: 'Très élevé',
+      label: aTraduire('Très élevé'),
       start: 14,
       end: 20,
       color: '#EF4444',
@@ -67,7 +68,7 @@ export const BODY_FAT_RANGE_MALE: MetricRange = {
   max: 35,
   zones: [
     {
-      label: 'Athlète',
+      label: aTraduire('Athlète'),
       start: 2,
       end: 13,
       color: '#10B981',
@@ -88,7 +89,7 @@ export const BODY_FAT_RANGE_MALE: MetricRange = {
       status: 'moderate',
     },
     {
-      label: 'Obésité',
+      label: aTraduire('Obésité'),
       start: 24,
       end: 35,
       color: '#EF4444',
@@ -125,7 +126,7 @@ export const BODY_FAT_RANGE_FEMALE: MetricRange = {
   max: 40,
   zones: [
     {
-      label: 'Athlète',
+      label: aTraduire('Athlète'),
       start: 10,
       end: 20,
       color: '#10B981',
@@ -146,7 +147,7 @@ export const BODY_FAT_RANGE_FEMALE: MetricRange = {
       status: 'moderate',
     },
     {
-      label: 'Obésité',
+      label: aTraduire('Obésité'),
       start: 31,
       end: 40,
       color: '#EF4444',
@@ -205,7 +206,7 @@ export const MUSCLE_MASS_RANGE_MALE: MetricRange = {
       status: 'good',
     },
     {
-      label: 'Athlète',
+      label: aTraduire('Athlète'),
       start: 52,
       end: 60,
       color: '#10B981',
@@ -265,7 +266,7 @@ export const MUSCLE_MASS_RANGE_FEMALE: MetricRange = {
       status: 'good',
     },
     {
-      label: 'Athlète',
+      label: aTraduire('Athlète'),
       start: 42,
       end: 50,
       color: '#10B981',
@@ -413,7 +414,7 @@ export const WATER_PERCENTAGE_RANGE_MALE: MetricRange = {
   max: 70,
   zones: [
     {
-      label: 'Déshydraté',
+      label: aTraduire('Déshydraté'),
       start: 40,
       end: 50,
       color: '#EF4444',
@@ -434,7 +435,7 @@ export const WATER_PERCENTAGE_RANGE_MALE: MetricRange = {
       status: 'optimal',
     },
     {
-      label: 'Élevé',
+      label: aTraduire('Élevé'),
       start: 65,
       end: 70,
       color: '#22C55E',
@@ -475,7 +476,7 @@ export const WATER_PERCENTAGE_RANGE_FEMALE: MetricRange = {
   max: 65,
   zones: [
     {
-      label: 'Déshydraté',
+      label: aTraduire('Déshydraté'),
       start: 40,
       end: 45,
       color: '#EF4444',
@@ -496,7 +497,7 @@ export const WATER_PERCENTAGE_RANGE_FEMALE: MetricRange = {
       status: 'optimal',
     },
     {
-      label: 'Élevé',
+      label: aTraduire('Élevé'),
       start: 60,
       end: 65,
       color: '#22C55E',
@@ -561,7 +562,7 @@ export const BMR_RANGE_MALE: (weight: number, height: number, age: number) => Me
         status: 'optimal',
       },
       {
-        label: 'Élevé',
+        label: aTraduire('Élevé'),
         start: idealBMR * 1.15,
         end: max,
         color: '#22C55E',
@@ -626,7 +627,7 @@ export const BMR_RANGE_FEMALE: (weight: number, height: number, age: number) => 
         status: 'optimal',
       },
       {
-        label: 'Élevé',
+        label: aTraduire('Élevé'),
         start: idealBMR * 1.15,
         end: max,
         color: '#22C55E',
@@ -669,7 +670,7 @@ export const RESTING_HR_RANGE: MetricRange = {
   max: 100,
   zones: [
     {
-      label: 'Athlète',
+      label: aTraduire('Athlète'),
       start: 40,
       end: 55,
       color: '#10B981',
@@ -697,7 +698,7 @@ export const RESTING_HR_RANGE: MetricRange = {
       status: 'moderate',
     },
     {
-      label: 'Élevé',
+      label: aTraduire('Élevé'),
       start: 80,
       end: 100,
       color: '#EF4444',
@@ -824,7 +825,7 @@ export const WAIST_CIRCUMFERENCE_RANGE_MALE: MetricRange = {
       status: 'moderate',
     },
     {
-      label: 'Risque élevé',
+      label: aTraduire('Risque élevé'),
       start: 102,
       end: 120,
       color: '#EF4444',
@@ -880,7 +881,7 @@ export const WAIST_CIRCUMFERENCE_RANGE_FEMALE: MetricRange = {
       status: 'moderate',
     },
     {
-      label: 'Risque élevé',
+      label: aTraduire('Risque élevé'),
       start: 88,
       end: 110,
       color: '#EF4444',
@@ -930,14 +931,14 @@ export const WAIST_HIP_RATIO_MALE: MetricRange = {
       status: 'good',
     },
     {
-      label: 'Modéré',
+      label: aTraduire('Modéré'),
       start: 0.95,
       end: 1.0,
       color: '#F59E0B',
       status: 'moderate',
     },
     {
-      label: 'Risque élevé',
+      label: aTraduire('Risque élevé'),
       start: 1.0,
       end: 1.1,
       color: '#EF4444',
@@ -991,14 +992,14 @@ export const WAIST_HIP_RATIO_FEMALE: MetricRange = {
       status: 'good',
     },
     {
-      label: 'Modéré',
+      label: aTraduire('Modéré'),
       start: 0.80,
       end: 0.85,
       color: '#F59E0B',
       status: 'moderate',
     },
     {
-      label: 'Risque élevé',
+      label: aTraduire('Risque élevé'),
       start: 0.85,
       end: 1.0,
       color: '#EF4444',
@@ -1037,7 +1038,7 @@ export const BMI_RANGE: MetricRange = {
   max: 40,
   zones: [
     {
-      label: 'Sous poids',
+      label: aTraduire('Sous poids'),
       start: 15,
       end: 18.5,
       color: '#F59E0B',
@@ -1058,7 +1059,7 @@ export const BMI_RANGE: MetricRange = {
       status: 'moderate',
     },
     {
-      label: 'Obésité',
+      label: aTraduire('Obésité'),
       start: 30,
       end: 40,
       color: '#EF4444',

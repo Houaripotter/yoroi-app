@@ -8,6 +8,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getTrainings, getWeights } from './database';
 import logger from '@/lib/security/logger';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type CoachCategory =
   | 'cardio_gap'       // pas de cardio recemment
@@ -86,7 +87,7 @@ export async function getCoachSuggestionOfTheDay(): Promise<CoachSuggestion> {
       return {
         category: 'rest',
         icon: 'Moon',
-        title: 'Jour de repos conseille',
+        title: aTraduire('Jour de repos conseille'),
         message: `Tu t'es entraine ${uniqueDaysTrainedThisWeek}j cette semaine. La recuperation, c'est la ou les gains se font.`,
         actionLabel: 'Suivre mon sommeil',
         actionRoute: '/sleep',
@@ -105,7 +106,7 @@ export async function getCoachSuggestionOfTheDay(): Promise<CoachSuggestion> {
       return {
         category: 'cardio_gap',
         icon: 'Wind',
-        title: 'Ton cardio dort',
+        title: aTraduire('Ton cardio dort'),
         message: 'Pas de cardio depuis 2 semaines. 20min de course ou velo te redonneront du souffle sur le tapis.',
         actionLabel: 'Logger un cardio',
         actionRoute: '/add-training',
@@ -150,7 +151,7 @@ export async function getCoachSuggestionOfTheDay(): Promise<CoachSuggestion> {
       return {
         category: 'streak_push',
         icon: 'Flame',
-        title: 'Continue ta serie',
+        title: aTraduire('Continue ta serie'),
         message: 'Tu t\'es entraine hier. Une session aujourd\'hui, et demain c\'est du quasi automatique.',
         actionLabel: 'Nouvelle seance',
         actionRoute: '/timer',
@@ -172,7 +173,7 @@ export async function getCoachSuggestionOfTheDay(): Promise<CoachSuggestion> {
           return {
             category: 'balance',
             icon: 'Shuffle',
-            title: 'Varie tes entrainements',
+            title: aTraduire('Varie tes entrainements'),
             message: `Plus de ${Math.round((topCount / last14.length) * 100)}% de ${topType}. Un samourai maitrise plusieurs armes : essaie autre chose aujourd'hui.`,
             actionLabel: 'Explorer',
             actionRoute: '/sport',
@@ -187,14 +188,14 @@ export async function getCoachSuggestionOfTheDay(): Promise<CoachSuggestion> {
       {
         category: 'motivation',
         icon: 'Sword',
-        title: 'Aiguise ta lame',
+        title: aTraduire('Aiguise ta lame'),
         message: 'Les grandes victoires naissent des petites habitudes quotidiennes.',
         color: '#D4AF37',
       },
       {
         category: 'motivation',
         icon: 'Mountain',
-        title: 'Une seule priorite',
+        title: aTraduire('Une seule priorite'),
         message: 'Aujourd\'hui n\'a pas besoin d\'etre parfait. Il a juste besoin d\'etre fait.',
         color: '#D4AF37',
       },
@@ -221,7 +222,7 @@ export async function getCoachSuggestionOfTheDay(): Promise<CoachSuggestion> {
     return {
       category: 'motivation',
       icon: 'Sword',
-      title: 'Un pas de plus',
+      title: aTraduire('Un pas de plus'),
       message: 'Commence par quelque chose aujourd\'hui.',
       color: '#D4AF37',
     };

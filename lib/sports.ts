@@ -8,6 +8,7 @@
 import { traduire } from '@/lib/i18n/tr';
 import { cheminLogoActuel, dossierDocuments } from '@/lib/v2/clubs/cheminLogo';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export interface Sport {
   id: string;
@@ -43,14 +44,14 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'muay_thai',
-    name: 'Muay-thaï',
+    name: aTraduire('Muay-thaï'),
     icon: 'human-handsdown',
     color: '#9B2C2C',
     category: 'combat_striking',
   },
   {
     id: 'karate',
-    name: 'Karaté',
+    name: aTraduire('Karaté'),
     icon: 'karate',
     color: '#E53935',
     category: 'combat_striking',
@@ -64,7 +65,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'boxe_francaise',
-    name: 'Boxe française',
+    name: aTraduire('Boxe française'),
     icon: 'shoe-sneaker',
     color: '#3B82F6',
     category: 'combat_striking',
@@ -80,7 +81,7 @@ export const SPORTS: Sport[] = [
   // === SPORTS DE COMBAT - GRAPPLING ===
   {
     id: 'jjb',
-    name: 'Jiu-jitsu brésilien',
+    name: aTraduire('Jiu-jitsu brésilien'),
     icon: 'human-handsdown', // Grappling/Combat au sol
     color: '#EF4444',
     category: 'combat_grappling',
@@ -182,7 +183,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'calisthenics',
-    name: 'Callisthénie',
+    name: aTraduire('Callisthénie'),
     icon: 'gymnastics',
     color: '#10B981',
     category: 'fitness',
@@ -247,7 +248,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'velo',
-    name: 'Vélo',
+    name: aTraduire('Vélo'),
     icon: 'bike',
     color: '#2B6CB0',
     category: 'cardio',
@@ -506,7 +507,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'functional_training',
-    name: 'Entraînement fonctionnel',
+    name: aTraduire('Entraînement fonctionnel'),
     icon: 'weight-lifter',
     color: '#0D9488',
     category: 'fitness',
@@ -522,7 +523,7 @@ export const SPORTS: Sport[] = [
   // === COMBAT (ajouts) ===
   {
     id: 'boxe_thai',
-    name: 'Boxe thaï',
+    name: aTraduire('Boxe thaï'),
     icon: 'boxing-glove',
     color: '#DC2626',
     category: 'combat_striking',
@@ -536,14 +537,14 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'aikido',
-    name: 'Aïkido',
+    name: aTraduire('Aïkido'),
     icon: 'human-greeting-variant',
     color: '#1E40AF',
     category: 'combat_grappling',
   },
   {
     id: 'self_defense',
-    name: 'Self-défense',
+    name: aTraduire('Self-défense'),
     icon: 'shield-account',
     color: '#374151',
     category: 'combat_striking',
@@ -559,14 +560,14 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'plongee',
-    name: 'Plongée sous-marine',
+    name: aTraduire('Plongée sous-marine'),
     icon: 'diving-scuba',
     color: '#0369A1',
     category: 'aquatique',
   },
   {
     id: 'kayak',
-    name: 'Kayak / canoë',
+    name: aTraduire('Kayak / canoë'),
     icon: 'kayaking',
     color: '#0891B2',
     category: 'aquatique',
@@ -601,7 +602,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'nage_eau_libre',
-    name: 'Nage en eau libre',
+    name: aTraduire('Nage en eau libre'),
     icon: 'swim',
     color: '#0077B6',
     category: 'aquatique',
@@ -615,7 +616,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'natation_synchronisee',
-    name: 'Natation synchronisée',
+    name: aTraduire('Natation synchronisée'),
     icon: 'swim',
     color: '#7C3AED',
     category: 'aquatique',
@@ -631,7 +632,7 @@ export const SPORTS: Sport[] = [
   // === SPORTS DE PRECISION ===
   {
     id: 'tir_a_larc',
-    name: 'Tir à l\'arc',
+    name: aTraduire('Tir à l\'arc'),
     icon: 'bow-arrow',
     color: '#B45309',
     category: 'precision',
@@ -668,28 +669,28 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'stairmaster',
-    name: 'Simulateur d\'escalier / stepper',
+    name: aTraduire('Simulateur d\'escalier / stepper'),
     icon: 'stairs',
     color: '#D97706',
     category: 'cardio',
   },
   {
     id: 'step_aerobic',
-    name: 'Step / aérobic',
+    name: aTraduire('Step / aérobic'),
     icon: 'shoe-sneaker',
     color: '#EC4899',
     category: 'cardio',
   },
   {
     id: 'ski_de_fond',
-    name: 'Ski de fond',
+    name: aTraduire('Ski de fond'),
     icon: 'ski-cross-country',
     color: '#2563EB',
     category: 'cardio',
   },
   {
     id: 'raquettes_neige',
-    name: 'Raquettes à neige',
+    name: aTraduire('Raquettes à neige'),
     icon: 'snowshoeing',
     color: '#60A5FA',
     category: 'cardio',
@@ -703,7 +704,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'velo_elliptique_ext',
-    name: 'Vélo (extérieur)',
+    name: aTraduire('Vélo (extérieur)'),
     icon: 'bike-fast',
     color: '#F59E0B',
     category: 'cardio',
@@ -717,7 +718,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'assault_bike',
-    name: 'Vélo à air',
+    name: aTraduire('Vélo à air'),
     icon: 'bike',
     color: '#B91C1C',
     category: 'cardio',
@@ -747,14 +748,14 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'hockey_glace',
-    name: 'Hockey sur glace',
+    name: aTraduire('Hockey sur glace'),
     icon: 'hockey-sticks',
     color: '#1E3A5F',
     category: 'collectif',
   },
   {
     id: 'hockey_gazon',
-    name: 'Hockey sur gazon',
+    name: aTraduire('Hockey sur gazon'),
     icon: 'hockey-sticks',
     color: '#16A34A',
     category: 'collectif',
@@ -768,14 +769,14 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'football_americain',
-    name: 'Football américain',
+    name: aTraduire('Football américain'),
     icon: 'football',
     color: '#92400E',
     category: 'collectif',
   },
   {
     id: 'water_polo_collectif',
-    name: 'Water-polo (équipe)',
+    name: aTraduire('Water-polo (équipe)'),
     icon: 'water-polo',
     color: '#0369A1',
     category: 'collectif',
@@ -863,7 +864,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'foam_roller',
-    name: 'Rouleau de massage / récupération',
+    name: aTraduire('Rouleau de massage / récupération'),
     icon: 'human-handsup',
     color: '#A78BFA',
     category: 'fitness',
@@ -1014,7 +1015,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'windsurf',
-    name: 'Windsurf / planche à voile',
+    name: aTraduire('Windsurf / planche à voile'),
     icon: 'surfing',
     color: '#0891B2',
     category: 'glisse',
@@ -1028,7 +1029,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'patinage_vitesse',
-    name: 'Patinage de vitesse',
+    name: aTraduire('Patinage de vitesse'),
     icon: 'skate',
     color: '#1D4ED8',
     category: 'glisse',
@@ -1051,7 +1052,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'speleologie',
-    name: 'Spéléologie',
+    name: aTraduire('Spéléologie'),
     icon: 'flashlight',
     color: '#57534E',
     category: 'nature',
@@ -1072,7 +1073,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'peche',
-    name: 'Pêche',
+    name: aTraduire('Pêche'),
     icon: 'fish',
     color: '#0891B2',
     category: 'nature',
@@ -1086,7 +1087,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'geocaching',
-    name: 'Géocaching / course d\'orientation',
+    name: aTraduire('Géocaching / course d\'orientation'),
     icon: 'compass',
     color: '#16A34A',
     category: 'nature',
@@ -1167,42 +1168,42 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'saut_perche',
-    name: 'Saut à la perche',
+    name: aTraduire('Saut à la perche'),
     icon: 'human-handsup',
     color: '#7C3AED',
     category: 'fitness',
   },
   {
     id: 'lancer_disque',
-    name: 'Lancer de disque',
+    name: aTraduire('Lancer de disque'),
     icon: 'disc',
     color: '#B45309',
     category: 'fitness',
   },
   {
     id: 'lancer_javelot',
-    name: 'Lancer de javelot',
+    name: aTraduire('Lancer de javelot'),
     icon: 'spear',
     color: '#92400E',
     category: 'fitness',
   },
   {
     id: 'lancer_poids',
-    name: 'Lancer de poids',
+    name: aTraduire('Lancer de poids'),
     icon: 'circle',
     color: '#78716C',
     category: 'fitness',
   },
   {
     id: 'lancer_marteau',
-    name: 'Lancer de marteau',
+    name: aTraduire('Lancer de marteau'),
     icon: 'hammer',
     color: '#57534E',
     category: 'fitness',
   },
   {
     id: 'decathlon',
-    name: 'Décathlon / heptathlon',
+    name: aTraduire('Décathlon / heptathlon'),
     icon: 'trophy-award',
     color: '#EAB308',
     category: 'fitness',
@@ -1216,14 +1217,14 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'course_haies',
-    name: 'Course de haies',
+    name: aTraduire('Course de haies'),
     icon: 'run-fast',
     color: '#DC2626',
     category: 'cardio',
   },
   {
     id: 'marche_athletique',
-    name: 'Marche athlétique',
+    name: aTraduire('Marche athlétique'),
     icon: 'walk',
     color: '#059669',
     category: 'cardio',
@@ -1232,14 +1233,14 @@ export const SPORTS: Sport[] = [
   // === SPORTS MANQUANTS APPLE HEALTH (phantom IDs) ===
   {
     id: 'récupération',
-    name: 'Récupération / retour au calme',
+    name: aTraduire('Récupération / retour au calme'),
     icon: 'human-handsup',
     color: '#94A3B8',
     category: 'fitness',
   },
   {
     id: 'athletisme',
-    name: 'Athlétisme',
+    name: aTraduire('Athlétisme'),
     icon: 'run-fast',
     color: '#DC2626',
     category: 'cardio',
@@ -1253,7 +1254,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'fitness_gaming',
-    name: 'Fitness sur console',
+    name: aTraduire('Fitness sur console'),
     icon: 'gamepad-variant',
     color: '#A855F7',
     category: 'autre',
@@ -1290,49 +1291,49 @@ export const SPORTS: Sport[] = [
   // === AJOUTS GARMIN POPULAIRES ===
   {
     id: 'meditation',
-    name: 'Méditation',
+    name: aTraduire('Méditation'),
     icon: 'meditation',
     color: '#6366F1',
     category: 'fitness',
   },
   {
     id: 'respiration',
-    name: 'Exercices de respiration',
+    name: aTraduire('Exercices de respiration'),
     icon: 'weather-windy',
     color: '#06B6D4',
     category: 'fitness',
   },
   {
     id: 'rucking',
-    name: 'Marche lestée',
+    name: aTraduire('Marche lestée'),
     icon: 'bag-personal',
     color: '#4D7C0F',
     category: 'cardio',
   },
   {
     id: 'velo_electrique',
-    name: 'Vélo électrique (VAE)',
+    name: aTraduire('Vélo électrique (VAE)'),
     icon: 'bicycle-electric',
     color: '#059669',
     category: 'cardio',
   },
   {
     id: 'apnee',
-    name: 'Apnée',
+    name: aTraduire('Apnée'),
     icon: 'diving-scuba',
     color: '#0369A1',
     category: 'aquatique',
   },
   {
     id: 'mobilite',
-    name: 'Mobilité / étirements dynamiques',
+    name: aTraduire('Mobilité / étirements dynamiques'),
     icon: 'human-handsup',
     color: '#8B5CF6',
     category: 'fitness',
   },
   {
     id: 'ski_rando',
-    name: 'Ski de randonnée',
+    name: aTraduire('Ski de randonnée'),
     icon: 'ski',
     color: '#475569',
     category: 'glisse',
@@ -1367,7 +1368,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'velo_route',
-    name: 'Vélo de route',
+    name: aTraduire('Vélo de route'),
     icon: 'bike-fast',
     color: '#DC2626',
     category: 'cardio',
@@ -1390,7 +1391,7 @@ export const SPORTS: Sport[] = [
   // === AUTRE ===
   {
     id: 'petanque',
-    name: 'Pétanque',
+    name: aTraduire('Pétanque'),
     icon: 'circle-multiple',
     color: '#78716C',
     category: 'autre',
@@ -1411,14 +1412,14 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'flechettes',
-    name: 'Fléchettes',
+    name: aTraduire('Fléchettes'),
     icon: 'bullseye-arrow',
     color: '#EF4444',
     category: 'autre',
   },
   {
     id: 'echecs',
-    name: 'Échecs',
+    name: aTraduire('Échecs'),
     icon: 'chess-king',
     color: '#1F2937',
     category: 'autre',
@@ -1460,7 +1461,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'crossfit_games',
-    name: 'Compétitions de CrossFit',
+    name: aTraduire('Compétitions de CrossFit'),
     icon: 'trophy',
     color: '#EF4444',
     category: 'fitness',
@@ -1474,7 +1475,7 @@ export const SPORTS: Sport[] = [
   },
   {
     id: 'pentaque_provencale',
-    name: 'Jeu provençal / lyonnaise',
+    name: aTraduire('Jeu provençal / lyonnaise'),
     icon: 'circle-multiple',
     color: '#92400E',
     category: 'autre',
@@ -1532,13 +1533,13 @@ export interface Muscle {
 export const MUSCLES: Muscle[] = [
   { id: 'pectoraux', name: 'Pectoraux', icon: 'human-male' },
   { id: 'dos', name: 'Dos', icon: 'human-male' },
-  { id: 'epaules', name: 'Épaules', icon: 'arm-flex' },
+  { id: 'epaules', name: aTraduire('Épaules'), icon: 'arm-flex' },
   { id: 'biceps', name: 'Biceps', icon: 'arm-flex' },
   { id: 'triceps', name: 'Triceps', icon: 'arm-flex' },
   { id: 'abdos', name: 'Abdos', icon: 'human-male' },
   { id: 'jambes', name: 'Jambes', icon: 'human-handsdown' },
   { id: 'mollets', name: 'Mollets', icon: 'foot-print' },
-  { id: 'avant_bras', name: 'Avant bras', icon: 'arm-flex' },
+  { id: 'avant_bras', name: aTraduire('Avant bras'), icon: 'arm-flex' },
   { id: 'fessiers', name: 'Fessiers', icon: 'human-handsdown' },
 ];
 

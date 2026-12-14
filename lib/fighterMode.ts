@@ -1,6 +1,7 @@
 import { getSportName } from '@/lib/sports';
 import { IBJJF_MEN, ibjjfAdvised, ibjjfCategories } from '@/lib/v2/competition/ibjjf';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 // ============================================
 // YOROI - MODE COMPÉTITEUR / FIGHTER
 // ============================================
@@ -74,10 +75,10 @@ export const MMA_WEIGHT_CATEGORIES: WeightCategory[] = [
   { id: 'mouche', name: 'Mouche', maxWeight: 56.7 },
   { id: 'coq', name: 'Coq', maxWeight: 61.2 },
   { id: 'plume', name: 'Plume', maxWeight: 65.8 },
-  { id: 'leger', name: 'Léger', maxWeight: 70.3 },
+  { id: 'leger', name: aTraduire('Léger'), maxWeight: 70.3 },
   { id: 'welter', name: 'Welter', maxWeight: 77.1 },
   { id: 'moyen', name: 'Moyen', maxWeight: 83.9 },
-  { id: 'mi_lourd', name: 'Mi lourd', maxWeight: 93 },
+  { id: 'mi_lourd', name: aTraduire('Mi lourd'), maxWeight: 93 },
   { id: 'lourd', name: 'Lourd', maxWeight: 120.2 },
 ];
 
@@ -90,14 +91,14 @@ export const BOXE_WEIGHT_CATEGORIES: WeightCategory[] = [
   { id: 'super_coq', name: 'Super coq', maxWeight: 55.3 },
   { id: 'plume', name: 'Plume', maxWeight: 57.2 },
   { id: 'super_plume', name: 'Super plume', maxWeight: 59 },
-  { id: 'leger', name: 'Léger', maxWeight: 61.2 },
-  { id: 'super_leger', name: 'Super léger', maxWeight: 63.5 },
+  { id: 'leger', name: aTraduire('Léger'), maxWeight: 61.2 },
+  { id: 'super_leger', name: aTraduire('Super léger'), maxWeight: 63.5 },
   { id: 'welter', name: 'Welter', maxWeight: 66.7 },
   { id: 'super_welter', name: 'Super welter', maxWeight: 69.9 },
   { id: 'moyen', name: 'Moyen', maxWeight: 72.6 },
   { id: 'super_moyen', name: 'Super moyen', maxWeight: 76.2 },
-  { id: 'mi_lourd', name: 'Mi lourd', maxWeight: 79.4 },
-  { id: 'lourd_leger', name: 'Lourd léger', maxWeight: 90.7 },
+  { id: 'mi_lourd', name: aTraduire('Mi lourd'), maxWeight: 79.4 },
+  { id: 'lourd_leger', name: aTraduire('Lourd léger'), maxWeight: 90.7 },
   { id: 'lourd', name: 'Lourd', maxWeight: 999, minWeight: 90.7 },
 ];
 
@@ -107,15 +108,15 @@ export const MUAY_THAI_WEIGHT_CATEGORIES: WeightCategory[] = [
   { id: 'mouche', name: 'Mouche', maxWeight: 51 },
   { id: 'coq', name: 'Coq', maxWeight: 53.5 },
   { id: 'plume', name: 'Plume', maxWeight: 57 },
-  { id: 'leger', name: 'Léger', maxWeight: 60 },
-  { id: 'super_leger', name: 'Super léger', maxWeight: 63.5 },
+  { id: 'leger', name: aTraduire('Léger'), maxWeight: 60 },
+  { id: 'super_leger', name: aTraduire('Super léger'), maxWeight: 63.5 },
   { id: 'welter', name: 'Welter', maxWeight: 67 },
   { id: 'super_welter', name: 'Super welter', maxWeight: 71 },
   { id: 'moyen', name: 'Moyen', maxWeight: 75 },
   { id: 'super_moyen', name: 'Super moyen', maxWeight: 79 },
-  { id: 'mi_lourd', name: 'Mi lourd', maxWeight: 86 },
+  { id: 'mi_lourd', name: aTraduire('Mi lourd'), maxWeight: 86 },
   { id: 'lourd', name: 'Lourd', maxWeight: 95 },
-  { id: 'super_lourd', name: 'Super lourd', maxWeight: 999, minWeight: 95 },
+  { id: 'super_lourd', name: aTraduire('Super lourd'), maxWeight: 999, minWeight: 95 },
 ];
 
 // JUDO (IJF)
@@ -295,7 +296,7 @@ export const SPORT_LABELS: Record<Sport, string> = {
   boxe: 'Boxe',
   muay_thai: getSportName('muay_thai'),
   judo: 'Judo',
-  karate: 'Karaté',
+  karate: aTraduire('Karaté'),
   taekwondo: 'Taekwondo',
   krav_maga: getSportName('krav_maga'),
   tennis: 'Tennis',

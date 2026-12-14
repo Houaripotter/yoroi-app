@@ -22,7 +22,7 @@ YOROI : la commande des langues. À lancer depuis la racine du projet.
 
 Le français est la seule source. Ce script ne modifie jamais un texte français.
 """
-import json, os, re, sys, random
+import json, os, re, sys, random, subprocess
 
 R = '.'
 DICT = 'lib/i18n/dict'
@@ -129,6 +129,21 @@ def lit(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
+_CONSTANTES = None
+
+
+def constantes():
+    """Phrases passées par des constantes : marquées aTraduire("..."), tr("..."), branches d'un ternaire (scripts/i18n/constantes.js)."""
+    global _CONSTANTES
+    if _CONSTANTES is None:  # une seule lecture par lancement (une trentaine de secondes)
+        r = subprocess.run(['node', 'scripts/i18n/constantes.js', 'json'], capture_output=True, text=True, check=True)
+        _CONSTANTES = json.loads(r.stdout)
+    return _CONSTANTES
+
+
+BASE_CONSTANTES = 'scripts/i18n/constantes-a-marquer.json'
+
+
 def phrases_du_code(reference):
     """Clés littérales du code, avec un endroit où elles sont utilisées."""
     out = {}
@@ -153,6 +168,8 @@ def phrases_du_code(reference):
                         for k in keys:
                             if k and k not in out:
                                 out[k] = f'{p}:{src[:m.start()].count(chr(10)) + 1}'
+    for k, ou in constantes()['marquees'].items():
+        out.setdefault(k, ou)
     return out
 
 
@@ -270,6 +287,14 @@ def etat():
     manque = verifier_branchement()
     for m in manque:
         print('  réglage manquant :', m)
+    # phrases françaises écrites dans une constante sans aTraduire("..."), hors liste d'attente connue
+    c = constantes()['suspects']
+    en = lire_dict('en')
+    base = set(json.load(open(BASE_CONSTANTES, encoding='utf-8'))) if os.path.exists(BASE_CONSTANTES) else set()
+    nouveaux = [k for k in c if k not in en and k not in base]
+    print(f"Constantes sans aTraduire, hors liste d'attente : {len(nouveaux)} (liste d'attente : {len(base)} phrases, fichier {BASE_CONSTANTES})")
+    for k in nouveaux[:20]:
+        print('   ', c[k], '«', k[:70], '»')
     print('TOTAL à traduire :', tot, '| réglages manquants :', len(manque))
     return tot + len(manque)
 

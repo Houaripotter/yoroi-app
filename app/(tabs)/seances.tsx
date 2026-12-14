@@ -91,6 +91,7 @@ import { OMBRE_CARTE } from '@/components/yoroi/v2/seance/pastel';
 import { aideKilos, libelleKilos } from '@/lib/v2/seances/kilosSouleves';
 import { ActionsRapides, PremiereSeance, TonTatami, TrouverIdee, useModeSeances } from '@/components/yoroi/v2/seances/HautSeances';
 import { CarteRepriseApp, useCarteRepriseApp } from '@/components/yoroi/v2/accueil/CarteRepriseApp';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Grouping = 'semaine' | 'mois';
 type Filter = { kind: 'tous' } | { kind: 'montre' } | { kind: 'sport'; sport: string };
@@ -120,7 +121,7 @@ function groupLine(g: HistoryGroup, unite: UnitePoids = 'kg'): string {
 function sampleTrainings(today: string): Training[] {
   const d = (n: number) => isoOf(new Date(new Date(today + 'T12:00:00').getTime() - n * 86400000));
   return [
-    { sport: 'musculation', date: d(1), start_time: '18:30', duration_minutes: 65, exercises: [{ name: 'Développé couché', sets: 4, reps: 8, weight: 70 }, { name: 'Squat', sets: 4, reps: 6, weight: 90 }] as any },
+    { sport: 'musculation', date: d(1), start_time: '18:30', duration_minutes: 65, exercises: [{ name: aTraduire('Développé couché'), sets: 4, reps: 8, weight: 70 }, { name: 'Squat', sets: 4, reps: 6, weight: 90 }] as any },
     { sport: 'jjb', session_type: 'sparring', date: d(3), start_time: '19:30', duration_minutes: 90, rounds: 6, heart_rate: 148 },
   ];
 }

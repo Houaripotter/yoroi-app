@@ -18,6 +18,7 @@ import { BasFenetre, Cadre, Fenetre, Jaune } from '@/components/messenger/fenetr
 import { M, P, vivants } from '@/components/messenger/habillage';
 // 21 novembre 2026 (Houari) : colonne de lecture sur iPad et Mac
 import { COLONNE_LECTURE } from '@/lib/messenger/disposition';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 function ilYa(d: string) {
   const min = Math.round((Date.now() - new Date(d).getTime()) / 60000);
@@ -32,9 +33,9 @@ function ilYa(d: string) {
 /** La phrase d'une nouvelle, en morceaux : \u0000 = le pseudo, \u0001 = le détail */
 function phrase(n: Nouvelle, moi: boolean): string[] {
   const modele =
-    n.quoi === 'message_perso' ? (moi ? 'Tu as changé ton message perso : « {1} »' : '{0} a changé son message perso : « {1} »')
-      : n.quoi === 'image_perso' ? (moi ? 'Tu as changé ton image perso' : '{0} a changé son image perso')
-        : n.quoi === 'arrivee_groupe' ? (moi ? 'Tu as rejoint {1}' : '{0} a rejoint {1}')
+    n.quoi === 'message_perso' ? (moi ? aTraduire('Tu as changé ton message perso : « {1} »') : aTraduire('{0} a changé son message perso : « {1} »'))
+      : n.quoi === 'image_perso' ? (moi ? aTraduire('Tu as changé ton image perso') : aTraduire('{0} a changé son image perso'))
+        : n.quoi === 'arrivee_groupe' ? (moi ? aTraduire('Tu as rejoint {1}') : '{0} a rejoint {1}')
           : '{0}';
   return tg(modele, '\u0000', '\u0001').split(/([\u0000\u0001])/).filter((x) => x !== '');
 }

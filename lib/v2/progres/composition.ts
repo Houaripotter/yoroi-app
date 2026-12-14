@@ -11,6 +11,7 @@ import { logger } from '@/lib/security/logger';
 import { parseScaleJson } from '@/lib/v2/balance/format';
 import type { ScaleJson } from '@/lib/v2/balance/format';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type CompoPoint = {
   date: string;
@@ -70,7 +71,7 @@ export const COMPO_METRICS: CompoMetric[] = [
   { key: 'weight', label: 'Poids', short: 'Poids', unit: 'kg', digits: 1, good: 'none' },
   { key: 'muscleKg', label: traduire('Masse musculaire'), short: traduire('Muscle en kg'), unit: 'kg', digits: 1, good: 'up' },
   { key: 'bone', label: 'Masse osseuse', short: traduire('Os'), unit: 'kg', digits: 1, good: 'none' },
-  { key: 'visceral', label: 'Graisse viscérale', short: traduire('Viscérale'), unit: '', digits: 1, good: 'down', hint: traduire('niveau de 1 à 59, sain jusqu’à 12') },
+  { key: 'visceral', label: aTraduire('Graisse viscérale'), short: traduire('Viscérale'), unit: '', digits: 1, good: 'down', hint: traduire('niveau de 1 à 59, sain jusqu’à 12') },
   { key: 'metabolicAge', label: traduire('Âge métabolique'), short: traduire('Âge méta.'), unit: 'ans', digits: 0, good: 'down' },
   { key: 'bmr', label: traduire('Métabolisme de base'), short: traduire('Métabolisme'), unit: 'kcal', digits: 0, good: 'none' },
 ];

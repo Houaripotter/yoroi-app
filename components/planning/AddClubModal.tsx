@@ -39,6 +39,7 @@ import { setGoal, getGoalBySport } from '@/lib/trainingGoalsService';
 import { logger } from '@/lib/security/logger';
 import * as FileSystem from 'expo-file-system/legacy';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // Copie une image dans le dossier permanent de l'app pour qu'elle survive aux sauvegardes
 const saveImagePermanently = async (tempUri: string): Promise<string> => {
@@ -82,12 +83,12 @@ const CATEGORIES_LIST = ['cardio', 'fitness', 'combat_grappling', 'combat_striki
 const CATEGORY_LABELS: Record<string, string> = {
   cardio: 'Cardio',
   fitness: 'Musculation & Fitness',
-  combat_grappling: 'Combat (Grappling)',
-  combat_striking: 'Combat (Pieds Poings)',
+  combat_grappling: aTraduire('Combat (Grappling)'),
+  combat_striking: aTraduire('Combat (Pieds Poings)'),
   danse: 'Danse',
   collectif: 'Sports Collectifs',
   raquettes: 'Raquettes',
-  glisse: 'Sports de Glisse',
+  glisse: aTraduire('Sports de Glisse'),
   nature: 'Sports Nature',
   autre: 'Autres',
 };

@@ -41,6 +41,7 @@ import { RESULTS, SESSION_TYPES } from '@/lib/v2/seance/combat';
 import { DEFAULT_SPORTS, seanceKindFor, seanceRoute, sportShortName, sportTint } from '@/lib/v2/seance/sportVisuals';
 import { traduire, DECIMAL } from '@/lib/i18n/tr';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const EXAMPLES = [
   'JJB ce soir, 5 rounds de 6 minutes, 2 contre Paul gagnés par triangle, les 3 autres avec Marc',
@@ -366,7 +367,7 @@ export default function DicteSeance() {
       const theme = combat ? themeOf(form) : '';
       const score = form.team?.scoreFor !== undefined && form.team?.scoreAgainst !== undefined ? { score_for: form.team.scoreFor, score_against: form.team.scoreAgainst } : {};
       const exercises = form.exercises.length
-        ? form.exercises.map((e) => ({ name: e.name, sets: Math.max(1, e.sets), reps: e.reps, weight: e.weight, ...(e.distance ? { distance: e.distance } : {}), ...(e.duration ? { duration: e.duration } : {}), ...(e.max || e.load ? { notes: [e.max ? 'Au max' : '', e.load ? CHARGE_LABEL[e.load] : ''].filter(Boolean).join(', ') } : {}) }))
+        ? form.exercises.map((e) => ({ name: e.name, sets: Math.max(1, e.sets), reps: e.reps, weight: e.weight, ...(e.distance ? { distance: e.distance } : {}), ...(e.duration ? { duration: e.duration } : {}), ...(e.max || e.load ? { notes: [e.max ? aTraduire('Au max') : '', e.load ? CHARGE_LABEL[e.load] : ''].filter(Boolean).join(', ') } : {}) }))
         : undefined;
       if (twin && linked && twin.id) {
         // reliee a la seance de Sante : ses donnees (duree, distance, coeur) restent, on ajoute les tiennes

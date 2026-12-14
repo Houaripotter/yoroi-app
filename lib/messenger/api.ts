@@ -21,6 +21,7 @@ import { tOutsideReact } from '@/utils/i18n';
 /** Le robot de test (même identifiant que ROBOT_ID dans MessengerContext) */
 const ID_ROBOT = '00000000-0000-4000-8000-00000000b075';
 import type { ConvListe, Demande, InvitationGroupe, Message, Membre, Nouvelle, Profil, StatutId, TypeMessage } from './types';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /* ------------------------------------------------------------------ compte */
 
@@ -628,7 +629,7 @@ export async function chercherMessages(q: string): Promise<Message[]> {
 }
 
 /** Le message d'accueil envoyé par le serveur (fonction ecrire_a_equipe), à traduire ici */
-const ACCUEIL_EQUIPE = 'Salut ! Ici l\'équipe YOROI. Pose ta question, propose une idée ou signale un bug : on te répond dès que possible. Jamais de nom ni de détail sur un patient ici.';
+const ACCUEIL_EQUIPE = aTraduire('Salut ! Ici l\'équipe YOROI. Pose ta question, propose une idée ou signale un bug : on te répond dès que possible. Jamais de nom ni de détail sur un patient ici.');
 
 export async function envoyer(conv: string, type: TypeMessage, corps: string, donnees: Record<string, unknown> = {}, repondA?: string): Promise<Message> {
   const id = await monId();

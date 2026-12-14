@@ -4,6 +4,7 @@ import Svg, { Path, Circle } from 'react-native-svg';
 import { useTheme } from '@/lib/ThemeContext';
 import { TrendingDown, TrendingUp, Minus } from 'lucide-react-native';
 import { Measurement } from '@/lib/database';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================
 // GRAPHIQUE MENSURATIONS
@@ -18,9 +19,9 @@ interface MeasurementsChartProps {
 
 // Configuration des mesures
 const MEASUREMENT_CONFIG: { key: keyof Measurement; label: string; shortLabel: string; color: string }[] = [
-  { key: 'waist', label: 'Tour de taille', shortLabel: 'Taille', color: '#F59E0B' },
-  { key: 'hips', label: 'Tour de hanches', shortLabel: 'Hanches', color: '#EC4899' },
-  { key: 'chest', label: 'Tour de poitrine', shortLabel: 'Poitrine', color: '#8B5CF6' },
+  { key: 'waist', label: aTraduire('Tour de taille'), shortLabel: 'Taille', color: '#F59E0B' },
+  { key: 'hips', label: aTraduire('Tour de hanches'), shortLabel: 'Hanches', color: '#EC4899' },
+  { key: 'chest', label: aTraduire('Tour de poitrine'), shortLabel: 'Poitrine', color: '#8B5CF6' },
   { key: 'shoulders', label: 'Epaules', shortLabel: 'Epaules', color: '#06B6D4' },
   { key: 'neck', label: 'Cou', shortLabel: 'Cou', color: '#84CC16' },
   { key: 'left_arm', label: 'Bras gauche', shortLabel: 'Bras G', color: '#3B82F6' },

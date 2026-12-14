@@ -21,6 +21,7 @@ import type { Training } from '@/lib/database';
 import { muscleOf, MUSCLE_ORDER } from '@/lib/v2/progres/strength';
 import type { MuscleName } from '@/lib/v2/progres/strength';
 import { exercisesOf, mondayOf, workSetsOf } from '@/lib/v2/trainingWeek';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Le but : 2 jours par muscle et par semaine */
 export const OBJECTIF_JOURS = 2;
@@ -123,7 +124,7 @@ export function resumeFrequence(f: readonly FrequenceMuscle[]): { atteints: numb
 
 /** Libellé d'un muscle : « 1 fois sur 2 », « 2 fois » (gabarit français à traduire, et sa valeur) */
 export function libelleFois(x: Pick<FrequenceMuscle, 'jours'>): { gabarit: string; valeur: number } {
-  return x.jours >= OBJECTIF_JOURS ? { gabarit: '{0} fois', valeur: x.jours } : { gabarit: '{0} fois sur 2', valeur: x.jours };
+  return x.jours >= OBJECTIF_JOURS ? { gabarit: '{0} fois', valeur: x.jours } : { gabarit: aTraduire('{0} fois sur 2'), valeur: x.jours };
 }
 
 /** Jours qu'il reste à ce muscle cette semaine, aujourd'hui compris s'il n'a pas encore eu son jour */
@@ -248,12 +249,12 @@ export function seanceBibliotheque(retard: readonly MuscleName[]): { preset: str
  * La phrase du coach : « Tu n'as pas travaillé tes jambes 2 fois cette semaine. »
  * ---------------------------------------------------------------------------------------------- */
 export const POSSESSIF: Record<MuscleName, string> = {
-  Pectoraux: 'tes pectoraux',
-  Dos: 'ton dos',
-  'Épaules': 'tes épaules',
-  Bras: 'tes bras',
-  Jambes: 'tes jambes',
-  Abdos: 'tes abdos',
+  Pectoraux: aTraduire('tes pectoraux'),
+  Dos: aTraduire('ton dos'),
+  'Épaules': aTraduire('tes épaules'),
+  Bras: aTraduire('tes bras'),
+  Jambes: aTraduire('tes jambes'),
+  Abdos: aTraduire('tes abdos'),
 };
 
 /** « a », « a et b », « a, b et c » ; `et` : le mot « et » déjà traduit */

@@ -6,6 +6,7 @@ import { getSportCategory, getSportName } from '@/lib/sports';
 import type { SeanceKind } from './model';
 import { pickSportArt } from './sportArt';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const MUSCU_SPORTS = new Set([
   'musculation', 'powerlifting', 'halterophilie', 'street_workout', 'calisthenics', 'crossfit', 'kettlebell',
@@ -62,7 +63,7 @@ const SHORT: Record<string, string> = {
   grappling: 'Grappling',
   yoga: 'Yoga',
   hiit: 'HIIT',
-  velo: 'Vélo',
+  velo: aTraduire('Vélo'),
   cycling: 'Cyclisme',
   natation: 'Natation',
   marche: 'Marche',

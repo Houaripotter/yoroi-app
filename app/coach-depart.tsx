@@ -103,6 +103,7 @@ import { EQUIPEMENTS } from '@/lib/v2/programmes/materiel';
 import type { Equipement } from '@/lib/v2/programmes/materiel';
 import { LIBELLE_REGION } from '@/lib/v2/programmes/blessures';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Etape = 'attente' | 'intro' | 'experience' | 'objectifs' | 'jours' | 'temps' | 'lieu' | 'douleur' | 'sport' | 'liste' | 'resultat'
   // 27 octobre 2026 : avant la liste (preselection.ts)
@@ -112,14 +113,14 @@ const ETAPE_PRE: Record<EtapePre, Etape> = { jours: 'pjours', temps: 'ptemps', n
 const QUIZ: Etape[] = ['intro', 'experience', 'objectifs', 'jours', 'temps', 'lieu', 'douleur', 'sport'];
 
 const NIVEAUX: { key: Niveau; label: string }[] = [
-  { key: 'debutant', label: 'Moins de 6 mois' },
-  { key: 'intermediaire', label: '6 mois à 2 ans' },
-  { key: 'confirme', label: 'Plus de 2 ans' },
+  { key: 'debutant', label: aTraduire('Moins de 6 mois') },
+  { key: 'intermediaire', label: aTraduire('6 mois à 2 ans') },
+  { key: 'confirme', label: aTraduire('Plus de 2 ans') },
 ];
 const LIEUX: { key: Materiel; label: string; icone: IconName; sous: string; sticker: NomSticker }[] = [
   { key: 'salle', label: 'En salle', icone: 'dumbbell', sous: 'Machines, barres, poulies', sticker: 'musculation' },
-  { key: 'halteres', label: 'À la maison, avec des haltères', icone: 'dumbbell', sous: 'Une paire, un banc ou une chaise', sticker: 'poids' },
-  { key: 'maison', label: 'À la maison, sans matériel', icone: 'body', sous: 'Au poids du corps', sticker: 'tapis' },
+  { key: 'halteres', label: aTraduire('À la maison, avec des haltères'), icone: 'dumbbell', sous: aTraduire('Une paire, un banc ou une chaise'), sticker: 'poids' },
+  { key: 'maison', label: aTraduire('À la maison, sans matériel'), icone: 'body', sous: aTraduire('Au poids du corps'), sticker: 'tapis' },
 ];
 
 /** 27 octobre 2026 : le sticker de chaque réponse à « Tu t'es déjà entraîné ? » */
@@ -128,13 +129,13 @@ const ICONE_EXPERIENCE: Record<Experience, IconName> = { jamais: 'book', longtem
 
 /** La bulle du coach, une par question (maquettes Coach2-Guide) */
 const BULLE: Partial<Record<Etape, string>> = {
-  experience: 'Pour t’apprendre les gestes avant de charger.',
-  objectifs: 'Tu peux en choisir plusieurs.',
-  jours: 'Je place tes séances sur ta semaine.',
-  temps: 'Ta séance rentre dans ton temps.',
-  lieu: 'Que des exercices que tu peux faire.',
-  douleur: 'Encore une question après celle là.',
-  sport: 'Dernière question.',
+  experience: aTraduire('Pour t’apprendre les gestes avant de charger.'),
+  objectifs: aTraduire('Tu peux en choisir plusieurs.'),
+  jours: aTraduire('Je place tes séances sur ta semaine.'),
+  temps: aTraduire('Ta séance rentre dans ton temps.'),
+  lieu: aTraduire('Que des exercices que tu peux faire.'),
+  douleur: aTraduire('Encore une question après celle là.'),
+  sport: aTraduire('Dernière question.'),
 };
 
 export default function CoachDepart() {

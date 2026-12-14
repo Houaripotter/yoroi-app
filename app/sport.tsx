@@ -24,11 +24,12 @@ import logger from '@/lib/security/logger';
 import { getSportName } from '@/lib/sports';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type ClubOption = { id: string; name: string; type: string; logoUri?: string | null };
 const DEFAULT_CLUBS: ClubOption[] = [
-  { id: 'gracie_barra', name: 'Club de JJB', type: 'gracie_barra' },
-  { id: 'basic_fit', name: 'Salle de musculation', type: 'basic_fit' },
+  { id: 'gracie_barra', name: aTraduire('Club de JJB'), type: 'gracie_barra' },
+  { id: 'basic_fit', name: aTraduire('Salle de musculation'), type: 'basic_fit' },
   { id: 'running', name: getSportName('running'), type: 'running' },
 ];
 

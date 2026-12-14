@@ -24,14 +24,15 @@ import { sansPrise } from '@/lib/v2/seance/prise';
 import type { LiveExercise, LiveSet } from '@/lib/v2/seance/model';
 import { machineDe } from './machinesPerso';
 import type { MachinePerso } from './machinesPerso';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type FamilleChange = 'machine' | 'libre' | 'corps';
 export const ORDRE_FAMILLES: FamilleChange[] = ['machine', 'libre', 'corps'];
 /** titres des familles (francais, traduits a l'affichage) */
 export const TITRE_FAMILLE: Record<FamilleChange, string> = {
-  machine: 'Sur une autre machine',
-  libre: 'Avec des poids libres',
-  corps: 'Au poids du corps',
+  machine: aTraduire('Sur une autre machine'),
+  libre: aTraduire('Avec des poids libres'),
+  corps: aTraduire('Au poids du corps'),
 };
 export const MAX_PAR_FAMILLE = 5;
 

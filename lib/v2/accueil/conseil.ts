@@ -8,6 +8,7 @@ import { getSportName } from '@/lib/sports';
 import { trainingsThisWeek } from '@/lib/v2/trainingWeek';
 import { premierJour, rangDansSemaine, type PremierJour } from '@/lib/v2/semaine/premierJour';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Petite icone dessinee (plus aucun kanji) */
 export type ConseilPicto = 'steps' | 'bolt' | 'calendar' | 'mountain' | 'play' | 'repeat' | 'moon' | 'check' | 'scale' | 'target' | 'flame' | 'refresh';
@@ -121,7 +122,7 @@ export function conseilDuJour({ trainings, lastWeighIso, goal, now = new Date(),
   const dow = rangDansSemaine(now, premier); // 0 = ton premier jour de la semaine
   const left = goal - weekSessions;
   if (!semaineVisible && goal > 0 && left > 0 && left >= 7 - dow - 1 && weekSessions > 0) {
-    return { picto: 'target', title: traduirePluriel(left, left > 1, "Encore {0}{1}séance", "Encore {0}{1}séances", left, NB), text: traduirePluriel(7 - dow, 7 - dow > 1, "Tu en es à {0} sur {1} cette semaine. Il reste {2}{3}jour.", "Tu en es à {0} sur {1} cette semaine. Il reste {2}{3}jours.", weekSessions, goal, 7 - dow, NB), action: traduire('M’entraîner'), href: '/seance', tone: 'red' };
+    return { picto: 'target', title: traduirePluriel(left, left > 1, aTraduire("Encore {0}{1}séance"), aTraduire("Encore {0}{1}séances"), left, NB), text: traduirePluriel(7 - dow, 7 - dow > 1, aTraduire("Tu en es à {0} sur {1} cette semaine. Il reste {2}{3}jour."), aTraduire("Tu en es à {0} sur {1} cette semaine. Il reste {2}{3}jours."), weekSessions, goal, 7 - dow, NB), action: traduire('M’entraîner'), href: '/seance', tone: 'red' };
   }
 
   if (sinceLast === 1) {

@@ -65,21 +65,22 @@ import { CarteApercu, CARTE_W, Damier, HAUTEURS, optionsDessinees, planNouveauMo
 import type { useCarte } from '../useCarte';
 import { exemplePourCarte, rangStudio, visuelsSansExemple } from '@/lib/v2/cartes/exemples';
 import { visuelsExemple } from '../exemples';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Couleurs = ReturnType<typeof useYoroiTheme>['theme']['colors'];
 
 /** Ce que montre la carte, quand elle propose deux familles (seance ou muscles, semaine ou serie) */
 export const NOMS_FAMILLES: Record<FamilleMoteur, string> = {
-  muscu: 'Ta séance', record: 'Ton record', course: 'Ta course', jjb: 'Ton combat', marche: 'Ta marche', transfo: 'Avant et après',
-  muscles: 'Tes muscles travaillés', semaine: 'Ta semaine', serie: 'Ta série', annee: 'Ton année',
-  pesee: 'Ta pesée', mois: 'Ton mois', objectif: 'Ton objectif', exploit: 'Ton exploit', sport: 'Ta séance', parcours: 'Ton parcours',
+  muscu: aTraduire('Ta séance'), record: aTraduire('Ton record'), course: aTraduire('Ta course'), jjb: aTraduire('Ton combat'), marche: aTraduire('Ta marche'), transfo: aTraduire('Avant et après'),
+  muscles: aTraduire('Tes muscles travaillés'), semaine: aTraduire('Ta semaine'), serie: aTraduire('Ta série'), annee: aTraduire('Ton année'),
+  pesee: aTraduire('Ta pesée'), mois: aTraduire('Ton mois'), objectif: aTraduire('Ton objectif'), exploit: aTraduire('Ton exploit'), sport: aTraduire('Ta séance'), parcours: aTraduire('Ton parcours'),
 };
 export const NOMS_COMPOS: Record<CompositionId, { nom: string; sous: string; court: string; icone: IconName }> = {
-  A: { nom: 'Ta photo', sous: 'Ta photo en plein cadre, ton visage protégé', court: 'Plein cadre, visage protégé', icone: 'image' },
-  Aplus: { nom: 'Derrière toi', sous: '', court: '', icone: 'image' },
-  B: { nom: 'Dessin', sous: 'Le dessin de ton sport, sans photo', court: 'Le dessin de ton sport', icone: 'pencil' },
-  C: { nom: 'Données', sous: 'Tes kilos série par série', court: 'Tes kilos série par série', icone: 'table' },
-  autocollant: { nom: 'Autocollant', sous: 'Tes chiffres sur fond transparent, à coller sur ta photo ou ta vidéo', court: 'Fond transparent, à coller', icone: 'spark' },
+  A: { nom: aTraduire('Ta photo'), sous: aTraduire('Ta photo en plein cadre, ton visage protégé'), court: aTraduire('Plein cadre, visage protégé'), icone: 'image' },
+  Aplus: { nom: aTraduire('Derrière toi'), sous: '', court: '', icone: 'image' },
+  B: { nom: 'Dessin', sous: aTraduire('Le dessin de ton sport, sans photo'), court: aTraduire('Le dessin de ton sport'), icone: 'pencil' },
+  C: { nom: aTraduire('Données'), sous: aTraduire('Tes kilos série par série'), court: aTraduire('Tes kilos série par série'), icone: 'table' },
+  autocollant: { nom: 'Autocollant', sous: aTraduire('Tes chiffres sur fond transparent, à coller sur ta photo ou ta vidéo'), court: aTraduire('Fond transparent, à coller'), icone: 'spark' },
 };
 const NOMS_STYLES: { id: StyleCarte; nom: string }[] = [
   { id: 'light', nom: 'Light' },
@@ -94,8 +95,8 @@ const NOMS_POSITIONS: { id: NomPosition; nom: string }[] = [
 /** La couleur de la fine ligne de guide, visible sur une photo claire comme sombre */
 const COULEUR_GUIDE = '#FFD60A';
 const MASQUES: { id: Masque; nom: string }[] = [
-  { id: 'aucun', nom: 'Mon poids' },
-  { id: 'ecart', nom: 'L’écart seulement' },
+  { id: 'aucun', nom: aTraduire('Mon poids') },
+  { id: 'ecart', nom: aTraduire('L’écart seulement') },
   { id: 'pourcentage', nom: 'En pourcentage' },
 ];
 

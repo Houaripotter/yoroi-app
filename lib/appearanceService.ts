@@ -6,6 +6,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ThemeColor } from '@/constants/themes';
 import logger from '@/lib/security/logger';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================
 // TYPES
@@ -46,7 +47,7 @@ export const WARRIOR_THEMES: WarriorTheme[] = [
     id: 'blanc',
     name: 'Blanc',
     themeColor: 'blanc',
-    description: 'Épuré & Minimal',
+    description: aTraduire('Épuré & Minimal'),
     unlockXP: 0,
     icon: '',
   },
@@ -103,7 +104,7 @@ export const WARRIOR_THEMES: WarriorTheme[] = [
     id: 'lavender',
     name: 'Lavender',
     themeColor: 'lavender',
-    description: 'Rose Poudré',
+    description: aTraduire('Rose Poudré'),
     unlockXP: 0,
     icon: '',
   },
@@ -264,7 +265,7 @@ export const WARRIOR_THEMES: WarriorTheme[] = [
     id: 'sunset',
     name: 'Sunset',
     themeColor: 'sunset',
-    description: 'Coucher de Soleil',
+    description: aTraduire('Coucher de Soleil'),
     unlockXP: 0,
     icon: '',
   },

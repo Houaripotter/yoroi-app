@@ -23,6 +23,7 @@
  */
 
 import { traduire, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 export type BalanceKind = 'muscle' | 'graisse' | 'os' | 'eau' | null;
 export type BalanceGroup = 'principal' | 'avance' | 'segment' | 'mensuration';
 /** Les mensurations de l'app (table measurements, lib/v2/progres/measures.ts, MeasureKey) */
@@ -75,9 +76,9 @@ const SEGMENTS: { seg: SegmentKey; key: string; label: string; de: string; names
  */
 const MEASURES: { key: string; label: string; measure?: MeasureTarget; min: number; max: number; ai: string; aliases: string[] }[] = [
   { key: 'tour_de_cou_cm', label: 'Cou', measure: 'neck', min: 20, max: 70, ai: traduire('tour de cou'), aliases: ['neck', 'cou', 'tour_cou', 'tour_du_cou', 'neck_circumference'] },
-  { key: 'tour_d_epaules_cm', label: 'Épaules', measure: 'shoulders', min: 60, max: 190, ai: traduire('tour d’épaules'), aliases: ['shoulders', 'epaules', 'tour_epaules', 'tour_des_epaules', 'carrure'] },
+  { key: 'tour_d_epaules_cm', label: aTraduire('Épaules'), measure: 'shoulders', min: 60, max: 190, ai: traduire('tour d’épaules'), aliases: ['shoulders', 'epaules', 'tour_epaules', 'tour_des_epaules', 'carrure'] },
   { key: 'tour_de_poitrine_cm', label: 'Poitrine', measure: 'chest', min: 50, max: 200, ai: traduire('tour de poitrine'), aliases: ['chest', 'poitrine', 'tour_poitrine', 'pectoraux', 'chest_circumference', 'tour_de_torse', 'torse_cm'] },
-  { key: 'tour_de_taille_cm', label: 'Tour de taille', measure: 'waist', min: 40, max: 200, ai: traduire('tour de taille'), aliases: ['waist', 'tour_taille', 'tour_de_taille', 'waist_circumference', 'tour_de_ventre'] },
+  { key: 'tour_de_taille_cm', label: aTraduire('Tour de taille'), measure: 'waist', min: 40, max: 200, ai: traduire('tour de taille'), aliases: ['waist', 'tour_taille', 'tour_de_taille', 'waist_circumference', 'tour_de_ventre'] },
   { key: 'tour_au_nombril_cm', label: 'Nombril', measure: 'navel', min: 40, max: 200, ai: traduire('tour au niveau du nombril'), aliases: ['navel', 'nombril', 'tour_nombril', 'tour_de_nombril', 'tour_ombilical'] },
   { key: 'tour_de_hanches_cm', label: 'Hanches', measure: 'hips', min: 50, max: 200, ai: traduire('tour de hanches'), aliases: ['hips', 'hanches', 'tour_hanches', 'hip', 'hip_circumference', 'tour_de_bassin'] },
   { key: 'tour_bras_droit_cm', label: traduire('Bras droit'), measure: 'armR', min: 15, max: 70, ai: traduire('tour du bras droit'), aliases: ['right_arm', 'tour_de_bras_droit', 'biceps_droit', 'bras_droit_cm'] },
@@ -85,7 +86,7 @@ const MEASURES: { key: string; label: string; measure?: MeasureTarget; min: numb
   { key: 'tour_de_bras_cm', label: 'Bras', measure: 'armL', min: 15, max: 70, ai: traduire('tour de bras, si le côté n’est pas indiqué'), aliases: ['arms', 'arm', 'tour_bras', 'biceps', 'bras_cm'] },
   { key: 'tour_avant_bras_droit_cm', label: traduire('Avant bras droit'), measure: 'forearmR', min: 15, max: 50, ai: traduire('tour de l’avant bras droit'), aliases: ['right_forearm', 'tour_d_avant_bras_droit', 'avant_bras_droit'] },
   { key: 'tour_avant_bras_gauche_cm', label: traduire('Avant bras gauche'), measure: 'forearmL', min: 15, max: 50, ai: traduire('tour de l’avant bras gauche'), aliases: ['left_forearm', 'tour_d_avant_bras_gauche', 'avant_bras_gauche'] },
-  { key: 'tour_avant_bras_cm', label: 'Avant bras', measure: 'forearmL', min: 15, max: 50, ai: traduire('tour d’avant bras, si le côté n’est pas indiqué'), aliases: ['forearm', 'avant_bras', 'tour_d_avant_bras', 'tour_avant_bras'] },
+  { key: 'tour_avant_bras_cm', label: aTraduire('Avant bras'), measure: 'forearmL', min: 15, max: 50, ai: traduire('tour d’avant bras, si le côté n’est pas indiqué'), aliases: ['forearm', 'avant_bras', 'tour_d_avant_bras', 'tour_avant_bras'] },
   { key: 'tour_cuisse_droite_cm', label: traduire('Cuisse droite'), measure: 'thighR', min: 30, max: 110, ai: traduire('tour de la cuisse droite'), aliases: ['right_thigh', 'tour_de_cuisse_droite', 'cuisse_droite'] },
   { key: 'tour_cuisse_gauche_cm', label: traduire('Cuisse gauche'), measure: 'thighL', min: 30, max: 110, ai: traduire('tour de la cuisse gauche'), aliases: ['left_thigh', 'tour_de_cuisse_gauche', 'cuisse_gauche'] },
   { key: 'tour_de_cuisse_cm', label: 'Cuisse', measure: 'thighL', min: 30, max: 110, ai: traduire('tour de cuisse, si le côté n’est pas indiqué'), aliases: ['thighs', 'thigh', 'cuisse', 'cuisses', 'tour_cuisse'] },
@@ -212,7 +213,7 @@ export const BALANCE_FIELDS: BalanceFieldSpec[] = [
   { key: 'muscle_kg', label: traduire('Masse musculaire'), unit: 'kg', min: 5, max: 150, step: 0.1, group: 'principal', kind: 'muscle', mass: true, ai: traduire('masse musculaire du corps entier en kg'), aliases: ['muscle', 'masse_musculaire', 'muscle_mass', 'muscles'] },
   { key: 'eau_pct', label: 'Eau', unit: '%', min: 20, max: 80, step: 0.1, group: 'principal', kind: 'eau', ai: traduire('eau corporelle totale en %'), aliases: ['eau', 'eau_corporelle', 'eau_totale', 'water', 'body_water', 'tbw', 'hydratation', 'hydration', 'body_water_rate', 'water_rate', 'body_water_percentage'] },
   { key: 'os_kg', label: 'Masse osseuse', unit: 'kg', min: 0.5, max: 10, step: 0.1, group: 'avance', kind: 'os', mass: true, ai: traduire('masse osseuse en kg'), aliases: ['os', 'masse_osseuse', 'bone', 'bone_mass', 'ossature'] },
-  { key: 'graisse_viscerale', label: 'Graisse viscérale', unit: 'niveau', min: 1, max: 59, step: 0.5, group: 'avance', kind: 'graisse', ai: traduire('indice de graisse viscérale, de 1 à 59'), aliases: ['viscerale', 'visceral', 'visceral_fat', 'graisse_viscerale_niveau', 'gras_visceral', 'visceral_fat_rating', 'visceral_fat_level', 'visc_fat', 'visceral_fat_index'] },
+  { key: 'graisse_viscerale', label: aTraduire('Graisse viscérale'), unit: 'niveau', min: 1, max: 59, step: 0.5, group: 'avance', kind: 'graisse', ai: traduire('indice de graisse viscérale, de 1 à 59'), aliases: ['viscerale', 'visceral', 'visceral_fat', 'graisse_viscerale_niveau', 'gras_visceral', 'visceral_fat_rating', 'visceral_fat_level', 'visc_fat', 'visceral_fat_index'] },
   { key: 'metabolisme_kcal', label: traduire('Métabolisme de base'), unit: 'kcal', min: 600, max: 5000, step: 1, group: 'avance', kind: null, ai: traduire('métabolisme de base en kcal'), aliases: ['metabolisme', 'metabolisme_de_base', 'mb', 'bmr', 'basal_metabolic_rate', 'dee', 'metabolisme_au_repos', 'resting_metabolism', 'metabolism'] },
   { key: 'metabolisme_kj', label: traduire('Métabolisme de base'), unit: 'kJ', min: 2500, max: 21000, step: 1, group: 'avance', kind: null, convert: { to: 'metabolisme_kcal', factor: 1 / 4.184 }, ai: traduire('métabolisme de base en kJ, seulement si la balance ne donne pas les kcal'), aliases: ['metabolisme_de_base_kj', 'bmr_kj', 'kj'] },
   { key: 'age_metabolique', label: traduire('Âge métabolique'), unit: 'ans', min: 10, max: 100, step: 1, group: 'avance', kind: null, ai: traduire('âge métabolique en années'), aliases: ['age_metabolique_ans', 'metabolic_age', 'age_meta', 'metab_age'] },

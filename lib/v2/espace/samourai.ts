@@ -6,6 +6,7 @@
  */
 import type { ImageSourcePropType } from 'react-native';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const SAMOURAI_IDS = [
   'samourai_armurerie', 'samourai_kenjutsu', 'samourai_cour', 'samourai_camp_nuit', 'samourai_forge_nuit',
@@ -30,7 +31,7 @@ export type SceneSamourai = {
 };
 
 export const SCENES_SAMOURAI: SceneSamourai[] = [
-  { id: 'samourai_armurerie', nom: 'Salle d’armes', phrase: traduire('L’armure et les râteliers de sabres'), description: traduire('L’armure sur son support et les katanas alignés'), focus: 0.3, sombre: true, torii: false, offerte: true, image: require('@/assets/avatars/app/monde/scenes/samourai_armurerie.webp') },
+  { id: 'samourai_armurerie', nom: aTraduire('Salle d’armes'), phrase: traduire('L’armure et les râteliers de sabres'), description: traduire('L’armure sur son support et les katanas alignés'), focus: 0.3, sombre: true, torii: false, offerte: true, image: require('@/assets/avatars/app/monde/scenes/samourai_armurerie.webp') },
   { id: 'samourai_kenjutsu', nom: traduire('Dojo de kenjutsu'), phrase: traduire('Les bokken et les katanas au mur'), description: traduire('Le parquet ciré et le râtelier des sabres de bois'), focus: 0.3, sombre: true, torii: false, image: require('@/assets/avatars/app/monde/scenes/samourai_kenjutsu.webp') },
   { id: 'samourai_cour', nom: traduire('Cour du château'), phrase: traduire('Les bannières devant le donjon'), description: traduire('Le gravier ratissé, le pin et les bannières'), focus: 0.45, sombre: false, torii: false, image: require('@/assets/avatars/app/monde/scenes/samourai_cour.webp') },
   { id: 'samourai_camp_nuit', nom: traduire('Tente du général'), phrase: traduire('L’éventail de commandant, la nuit'), description: traduire('Les armures et les braseros du camp de guerre'), focus: 0.4, sombre: true, torii: false, image: require('@/assets/avatars/app/monde/scenes/samourai_camp_nuit.webp') },

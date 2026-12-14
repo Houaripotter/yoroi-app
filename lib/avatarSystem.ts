@@ -19,6 +19,7 @@ import { getCurrentRank, getNextRank, getDaysToNextRank, getRankProgress, RANKS,
 import { getUnifiedPoints } from './gamification';
 import logger from '@/lib/security/logger';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================================================
 // TYPES
@@ -175,13 +176,13 @@ const PACK_METADATA: PackMetadata[] = [
   { id: 'ninja', name: 'Ninja', type: 'character', requiredRankLevel: 1, category: 'male' },
   { id: 'samurai', name: traduire('Samouraï'), type: 'character', requiredRankLevel: 1, category: 'male' },
   { id: 'ninja_alt', name: 'Ninja 2', type: 'character', requiredRankLevel: 1, category: 'male' },
-  { id: 'samurai_alt', name: 'Samouraï 2', type: 'character', requiredRankLevel: 1, category: 'male' },
+  { id: 'samurai_alt', name: aTraduire('Samouraï 2'), type: 'character', requiredRankLevel: 1, category: 'male' },
   { id: 'boxer', name: 'Boxeur', type: 'character', requiredRankLevel: 1, category: 'male' },
   { id: 'judoka', name: 'Judoka', type: 'character', requiredRankLevel: 1, category: 'male' },
   { id: 'bjj', name: 'BJJ', type: 'character', requiredRankLevel: 1, category: 'male' },
 
   // NIVEAU 2 - BUSHI (Avatars intermédiaires)
-  { id: 'karateka', name: 'Karatéka', type: 'character', requiredRankLevel: 2, category: 'male' },
+  { id: 'karateka', name: aTraduire('Karatéka'), type: 'character', requiredRankLevel: 2, category: 'male' },
   { id: 'wrestler', name: 'Lutteur', type: 'character', requiredRankLevel: 2, category: 'male' },
   { id: 'mma', name: 'Combattant MMA', type: 'character', requiredRankLevel: 2, category: 'male' },
 
@@ -193,7 +194,7 @@ const PACK_METADATA: PackMetadata[] = [
   // NIVEAU 5 - SHOGUN (Avatars légendaires)
   { id: 'emperor', name: 'Empereur', type: 'character', requiredRankLevel: 5, category: 'male' },
   { id: 'shogun', name: 'Shōgun', type: 'character', requiredRankLevel: 5, category: 'male' },
-  { id: 'oni', name: 'Oni Légendaire', type: 'character', requiredRankLevel: 5, category: 'male' },
+  { id: 'oni', name: aTraduire('Oni Légendaire'), type: 'character', requiredRankLevel: 5, category: 'male' },
 
   // ===== AVATARS FÉMININS =====
 
@@ -203,7 +204,7 @@ const PACK_METADATA: PackMetadata[] = [
   { id: 'bjj', name: 'BJJ', type: 'character', requiredRankLevel: 1, category: 'female' },
   {
     id: 'pack_femmes',
-    name: 'Guerrières',
+    name: aTraduire('Guerrières'),
     type: 'collection',
     requiredRankLevel: 1,
     category: 'female',
@@ -215,7 +216,7 @@ const PACK_METADATA: PackMetadata[] = [
   // NIVEAU 4 - RONIN
   {
     id: 'pack_combat',
-    name: 'Maîtres des Arts Martiaux',
+    name: aTraduire('Maîtres des Arts Martiaux'),
     type: 'collection',
     requiredRankLevel: 4,
     category: 'collection',
@@ -223,7 +224,7 @@ const PACK_METADATA: PackMetadata[] = [
   },
   {
     id: 'pack_monstres',
-    name: 'Créatures Mythiques',
+    name: aTraduire('Créatures Mythiques'),
     type: 'collection',
     requiredRankLevel: 4,
     category: 'collection',

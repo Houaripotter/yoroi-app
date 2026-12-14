@@ -18,6 +18,7 @@ import type { Ligne } from './ligneDirectrice';
 import { ecartJours, isoDuTemps, jourCourt, jourDe, medianeA } from './ligneDirectrice';
 import { PERTE_MAX, PRISE_MAX } from './estimation';
 import { traduire, traduirePluriel, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const MIN_PESEES = 5;
 export const MIN_JOURS = 14;
@@ -374,7 +375,7 @@ export function texteManque(m: Manque): { titre: string; texte: string } {
   if (m.raison === 'ancien') return { titre: traduire('Ta dernière pesée date un peu'), texte: traduire("Ta dernière pesée a plus de {0} jours. Monte sur la balance quelques matins de suite et ta prévision revient.", MAX_ANCIENNETE) };
   if (m.raison === 'peu') {
     const n = m.manquePesees;
-    return { titre: traduire('Encore quelques pesées'), texte: traduirePluriel(n, n > 1, "Il te manque {0} pesée : il en faut au moins {1} sur {2} jours pour une prévision honnête.", "Il te manque {0} pesées : il en faut au moins {1} sur {2} jours pour une prévision honnête.", n, MIN_PESEES, MIN_JOURS) };
+    return { titre: traduire('Encore quelques pesées'), texte: traduirePluriel(n, n > 1, aTraduire("Il te manque {0} pesée : il en faut au moins {1} sur {2} jours pour une prévision honnête."), aTraduire("Il te manque {0} pesées : il en faut au moins {1} sur {2} jours pour une prévision honnête."), n, MIN_PESEES, MIN_JOURS) };
   }
   const j = m.manqueJours;
   return { titre: traduire('Encore quelques jours'), texte: `${traduirePluriel(m.jours, m.jours > 1, "Tes pesées couvrent {0} jour.", "Tes pesées couvrent {0} jours.", m.jours)} ${traduirePluriel(j, j > 1, "Encore {0} jour de pesées et ta prévision s’affiche.", "Encore {0} jours de pesées et ta prévision s’affiche.", j)}` };

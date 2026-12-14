@@ -15,6 +15,8 @@
  * decimal et milliers : séparateurs des nombres. jours : lettres des jours, lundi en premier.
  * unSingulier : 0 et 1 au singulier (comme le français), sinon singulier pour 1 seulement.
  */
+export { aTraduire } from './marqueur';
+
 const NBSP = '\u00A0';
 const REGISTRE = {
   fr: { nom: 'Français', drapeau: '🇫🇷', code: 'FR', locale: 'fr-FR', systeme: 'fr', decimal: ',', milliers: NBSP, jours: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], unSingulier: true, dict: () => ({}) },

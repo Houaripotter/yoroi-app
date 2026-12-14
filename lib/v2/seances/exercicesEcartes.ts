@@ -6,6 +6,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { signalerASynchroniser } from '@/lib/v2/synchro/cles';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const CLE_EXERCICES_ECARTES = 'yoroi_exercices_ecartes_v1';
 
@@ -13,10 +14,10 @@ export type RaisonEcart = 'salle' | 'douleur' | 'naime';
 export type Ecarte = { nom: string; raison: RaisonEcart; le: string };
 
 export const LIBELLE_RAISON: Record<RaisonEcart, string> = {
-  salle: 'Pas dans ma salle',
-  douleur: 'Ça me fait mal',
+  salle: aTraduire('Pas dans ma salle'),
+  douleur: aTraduire('Ça me fait mal'),
   // 30 novembre 2026 (Houari : « chaque utilisateur a des exercices qu'il n'aime pas »)
-  naime: 'Je ne l’aime pas',
+  naime: aTraduire('Je ne l’aime pas'),
 };
 
 function nettoyer(x: unknown): Ecarte[] {

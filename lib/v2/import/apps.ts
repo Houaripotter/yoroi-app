@@ -12,6 +12,7 @@
  * Pur, teste dans __tests__/unit/importAutresApps.test.ts.
  */
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const AFFICHER_NOMS_APPS = true;
 
@@ -20,7 +21,7 @@ export type IdApp = 'hevy' | 'strong' | 'fitnotes' | 'autre';
 export type EtapeGuide = { sticker: NomSticker; texte: string; toucher?: string };
 export type AppReconnue = { id: IdApp; nom: string; etapes: EtapeGuide[] };
 
-const FIN: EtapeGuide = { sticker: 'telephone', texte: 'Reviens ici et choisis le fichier.' };
+const FIN: EtapeGuide = { sticker: 'telephone', texte: aTraduire('Reviens ici et choisis le fichier.') };
 
 export const APPS: AppReconnue[] = [
   {
@@ -28,10 +29,10 @@ export const APPS: AppReconnue[] = [
     nom: 'Hevy',
     etapes: [
       // 22 novembre 2026 : chemin verifie sur la video de Houari (Hevy en francais, iPhone)
-      { sticker: 'profil', texte: 'Dans Hevy, touche Profil en bas à droite, puis ouvre les Réglages.', toucher: 'Profil' },
-      { sticker: 'engrenage', texte: 'Descends dans les Réglages et touche Exporter et importer des données.', toucher: 'Exporter et importer des données' },
-      { sticker: 'tableur', texte: 'Touche Exporter les Données, puis le bouton bleu Exporter les entraînements.', toucher: 'Exporter les entraînements' },
-      { sticker: 'partager', texte: 'Attends quelques secondes : le fichier workout_data.csv apparaît. Touche Enregistrer dans Fichiers.', toucher: 'Enregistrer dans Fichiers' },
+      { sticker: 'profil', texte: aTraduire('Dans Hevy, touche Profil en bas à droite, puis ouvre les Réglages.'), toucher: 'Profil' },
+      { sticker: 'engrenage', texte: aTraduire('Descends dans les Réglages et touche Exporter et importer des données.'), toucher: 'Exporter et importer des données' },
+      { sticker: 'tableur', texte: aTraduire('Touche Exporter les Données, puis le bouton bleu Exporter les entraînements.'), toucher: 'Exporter les entraînements' },
+      { sticker: 'partager', texte: aTraduire('Attends quelques secondes : le fichier workout_data.csv apparaît. Touche Enregistrer dans Fichiers.'), toucher: 'Enregistrer dans Fichiers' },
       FIN,
     ],
   },
@@ -39,10 +40,10 @@ export const APPS: AppReconnue[] = [
     id: 'strong',
     nom: 'Strong',
     etapes: [
-      { sticker: 'engrenage', texte: 'Dans Strong, ouvre les Réglages.' },
-      { sticker: 'langue', texte: 'Si Strong n’est pas en anglais, passe le en anglais le temps de l’export : le fichier se lit mieux.' },
-      { sticker: 'tableur', texte: 'Touche Export Strong Data et choisis le format CSV.' },
-      { sticker: 'partager', texte: 'Enregistre le fichier dans Fichiers, ou envoie le toi.' },
+      { sticker: 'engrenage', texte: aTraduire('Dans Strong, ouvre les Réglages.') },
+      { sticker: 'langue', texte: aTraduire('Si Strong n’est pas en anglais, passe le en anglais le temps de l’export : le fichier se lit mieux.') },
+      { sticker: 'tableur', texte: aTraduire('Touche Export Strong Data et choisis le format CSV.') },
+      { sticker: 'partager', texte: aTraduire('Enregistre le fichier dans Fichiers, ou envoie le toi.') },
       FIN,
     ],
   },
@@ -50,9 +51,9 @@ export const APPS: AppReconnue[] = [
     id: 'fitnotes',
     nom: 'FitNotes',
     etapes: [
-      { sticker: 'engrenage', texte: 'Dans FitNotes, ouvre les Réglages.' },
-      { sticker: 'tableur', texte: 'Cherche l’export en tableur (CSV) de tes séances et lance le.' },
-      { sticker: 'partager', texte: 'Enregistre le fichier dans Fichiers, ou envoie le toi.' },
+      { sticker: 'engrenage', texte: aTraduire('Dans FitNotes, ouvre les Réglages.') },
+      { sticker: 'tableur', texte: aTraduire('Cherche l’export en tableur (CSV) de tes séances et lance le.') },
+      { sticker: 'partager', texte: aTraduire('Enregistre le fichier dans Fichiers, ou envoie le toi.') },
       FIN,
     ],
   },
@@ -60,10 +61,10 @@ export const APPS: AppReconnue[] = [
     id: 'autre',
     nom: 'Autre fichier',
     etapes: [
-      { sticker: 'engrenage', texte: 'Dans ton ancienne app, ouvre les Réglages.' },
-      { sticker: 'tableur', texte: 'Cherche Exporter ou Sauvegarder tes séances, en fichier CSV.' },
-      { sticker: 'partager', texte: 'Enregistre le fichier dans Fichiers, ou envoie le toi.' },
-      { sticker: 'telephone', texte: 'Reviens ici et choisis le fichier. Si YOROI ne reconnaît pas l’app, tu choisis les colonnes.' },
+      { sticker: 'engrenage', texte: aTraduire('Dans ton ancienne app, ouvre les Réglages.') },
+      { sticker: 'tableur', texte: aTraduire('Cherche Exporter ou Sauvegarder tes séances, en fichier CSV.') },
+      { sticker: 'partager', texte: aTraduire('Enregistre le fichier dans Fichiers, ou envoie le toi.') },
+      { sticker: 'telephone', texte: aTraduire('Reviens ici et choisis le fichier. Si YOROI ne reconnaît pas l’app, tu choisis les colonnes.') },
     ],
   },
 ];

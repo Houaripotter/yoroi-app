@@ -9,6 +9,7 @@ import type { MetricKey } from '@/lib/v2/sante/metrics';
 import { WATCHES } from '@/lib/v2/sante/watches';
 import type { Watch } from '@/lib/v2/sante/watches';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export interface BrandConfig {
   key: string;
@@ -105,7 +106,7 @@ export const SOURCE_DISPLAY: Record<string, { name: string; color: string; emoji
   suunto: { name: 'Suunto', color: '#000000', emoji: 'Su' },
   wahoo: { name: 'Wahoo', color: '#1D2029', emoji: 'Wa' },
   strava: { name: 'Strava', color: '#FC4C02', emoji: 'St' },
-  apple_health: { name: 'Apple Santé', color: '#2C4A84', emoji: 'AS' },
+  apple_health: { name: aTraduire('Apple Santé'), color: '#2C4A84', emoji: 'AS' },
   health_connect: { name: 'Health Connect', color: '#2C4A84', emoji: 'HC' },
   manual: { name: 'Saisie manuelle', color: '#9CA3AF', emoji: 'M' },
 };

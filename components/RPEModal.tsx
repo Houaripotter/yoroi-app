@@ -11,6 +11,7 @@ import { X, Check, AlertTriangle, Flame, Zap, Target } from 'lucide-react-native
 import { impactAsync, notificationAsync, ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/v2/vibrations';
 import { useTheme } from '@/lib/ThemeContext';
 import { calculateSessionLoad } from '@/lib/trainingLoadService';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface RPEModalProps {
   visible: boolean;
@@ -20,15 +21,15 @@ interface RPEModalProps {
 }
 
 const RPE_LEVELS = [
-  { value: 1, label: 'Très facile', color: '#10B981', description: 'Récupération active' },
-  { value: 2, label: 'Facile', color: '#22D3EE', description: 'Échauffement léger' },
-  { value: 3, label: 'Modéré léger', color: '#22D3EE', description: 'Confortable' },
-  { value: 4, label: 'Modéré', color: '#F59E0B', description: 'Un peu challengeant' },
-  { value: 5, label: 'Modéré+', color: '#F59E0B', description: 'Effort soutenu' },
+  { value: 1, label: aTraduire('Très facile'), color: '#10B981', description: aTraduire('Récupération active') },
+  { value: 2, label: 'Facile', color: '#22D3EE', description: aTraduire('Échauffement léger') },
+  { value: 3, label: aTraduire('Modéré léger'), color: '#22D3EE', description: 'Confortable' },
+  { value: 4, label: aTraduire('Modéré'), color: '#F59E0B', description: aTraduire('Un peu challengeant') },
+  { value: 5, label: aTraduire('Modéré+'), color: '#F59E0B', description: 'Effort soutenu' },
   { value: 6, label: 'Difficile', color: '#F97316', description: 'Conversation difficile' },
-  { value: 7, label: 'Très difficile', color: '#F97316', description: 'Essoufflement' },
-  { value: 8, label: 'Intense', color: '#EF4444', description: 'Très exigeant' },
-  { value: 9, label: 'Extrême', color: '#EF4444', description: 'Presque au max' },
+  { value: 7, label: aTraduire('Très difficile'), color: '#F97316', description: 'Essoufflement' },
+  { value: 8, label: 'Intense', color: '#EF4444', description: aTraduire('Très exigeant') },
+  { value: 9, label: aTraduire('Extrême'), color: '#EF4444', description: aTraduire('Presque au max') },
   { value: 10, label: 'Maximum', color: '#991B1B', description: 'Effort maximal' },
 ];
 

@@ -7,6 +7,7 @@
  */
 import { DECIMAL, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import type { ResumePublication } from './fil';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export interface ChiffreSeance {
   valeur: string;
@@ -51,7 +52,7 @@ export function enTeteSeance(r: ResumePublication, nomSport: (id: string) => str
   if (r.tonnage_kg) chiffres.push({ valeur: tonnageCourt(r.tonnage_kg), libelle: traduire('Soulevés') });
   else if (r.distance_km) chiffres.push({ valeur: traduire('{0} km', decimal(r.distance_km, 2)), libelle: traduire('Distance') });
   if (r.rounds) chiffres.push({ valeur: String(r.rounds), libelle: traduirePluriel(r.rounds, r.rounds > 1, 'Round', 'Rounds') });
-  else if (r.series) chiffres.push({ valeur: String(r.series), libelle: traduirePluriel(r.series, r.series > 1, 'Série', 'Séries') });
+  else if (r.series) chiffres.push({ valeur: String(r.series), libelle: traduirePluriel(r.series, r.series > 1, aTraduire('Série'), aTraduire('Séries')) });
   else if (r.exercices) chiffres.push({ valeur: String(r.exercices), libelle: traduirePluriel(r.exercices, r.exercices > 1, 'Exercice', 'Exercices') });
   const records = Math.max(0, Math.round(Number(r.records ?? 0)) || 0);
   const record = records > 0 && r.record ? r.record : null;

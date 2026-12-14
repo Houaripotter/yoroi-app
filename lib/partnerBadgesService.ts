@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DeviceEventEmitter } from 'react-native';
 import type { PartnerBadge } from './partnerModel';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const PARTNERS_KEY = '@yoroi_sparring_partners';
 
@@ -24,15 +25,15 @@ export const PARTNER_BADGE_DEFINITIONS: Array<Omit<PartnerBadge, 'unlockedAt'> &
   {
     id: 'first_round',
     name: 'Premier round',
-    description: 'Ton tout premier sparring avec ce partenaire.',
+    description: aTraduire('Ton tout premier sparring avec ce partenaire.'),
     icon: 'Sparkles',
     color: '#D4AF37',
     check: s => s.total >= 1,
   },
   {
     id: 'first_win',
-    name: 'Premiere victoire',
-    description: 'Ta premiere domination claire.',
+    name: aTraduire('Premiere victoire'),
+    description: aTraduire('Ta premiere domination claire.'),
     icon: 'Trophy',
     color: '#10B981',
     check: s => s.wins >= 1,
@@ -40,7 +41,7 @@ export const PARTNER_BADGE_DEFINITIONS: Array<Omit<PartnerBadge, 'unlockedAt'> &
   {
     id: 'first_tap',
     name: 'Premier tap out',
-    description: 'Tu as fait tapper pour la premiere fois.',
+    description: aTraduire('Tu as fait tapper pour la premiere fois.'),
     icon: 'Hand',
     color: '#F59E0B',
     check: s => s.wins >= 1,
@@ -48,7 +49,7 @@ export const PARTNER_BADGE_DEFINITIONS: Array<Omit<PartnerBadge, 'unlockedAt'> &
   {
     id: 'ten_rounds',
     name: '10 rounds ensemble',
-    description: 'Vous roulez serieusement.',
+    description: aTraduire('Vous roulez serieusement.'),
     icon: 'Flame',
     color: '#EF4444',
     check: s => s.roundsWithPartner >= 10,
@@ -56,14 +57,14 @@ export const PARTNER_BADGE_DEFINITIONS: Array<Omit<PartnerBadge, 'unlockedAt'> &
   {
     id: 'fifty_rounds',
     name: '50 rounds',
-    description: 'Partenaire de route.',
+    description: aTraduire('Partenaire de route.'),
     icon: 'Mountain',
     color: '#8B5CF6',
     check: s => s.roundsWithPartner >= 50,
   },
   {
     id: 'streak_3',
-    name: 'Serie de 3',
+    name: aTraduire('Serie de 3'),
     description: '3 victoires consecutives.',
     icon: 'Zap',
     color: '#F59E0B',
@@ -71,7 +72,7 @@ export const PARTNER_BADGE_DEFINITIONS: Array<Omit<PartnerBadge, 'unlockedAt'> &
   },
   {
     id: 'streak_5',
-    name: 'Serie de 5',
+    name: aTraduire('Serie de 5'),
     description: '5 victoires consecutives.',
     icon: 'Crown',
     color: '#D4AF37',
@@ -80,7 +81,7 @@ export const PARTNER_BADGE_DEFINITIONS: Array<Omit<PartnerBadge, 'unlockedAt'> &
   {
     id: 'comeback',
     name: 'Comeback',
-    description: 'Victoire apres 3 defaites contre ce partenaire.',
+    description: aTraduire('Victoire apres 3 defaites contre ce partenaire.'),
     icon: 'RefreshCw',
     color: '#3B82F6',
     check: s => s.wins >= 1 && s.losses >= 3,
@@ -88,7 +89,7 @@ export const PARTNER_BADGE_DEFINITIONS: Array<Omit<PartnerBadge, 'unlockedAt'> &
   {
     id: 'no_tap_12',
     name: 'Incassable',
-    description: '12 rounds consecutifs sans tapper.',
+    description: aTraduire('12 rounds consecutifs sans tapper.'),
     icon: 'Shield',
     color: '#10B981',
     check: s => s.streakNoTap >= 12,
@@ -96,7 +97,7 @@ export const PARTNER_BADGE_DEFINITIONS: Array<Omit<PartnerBadge, 'unlockedAt'> &
   {
     id: 'regular_month',
     name: 'Routine',
-    description: 'Roule avec ce partenaire chaque semaine pendant 1 mois.',
+    description: aTraduire('Roule avec ce partenaire chaque semaine pendant 1 mois.'),
     icon: 'Calendar',
     color: '#06B6D4',
     check: s => s.weeksInARow >= 4,

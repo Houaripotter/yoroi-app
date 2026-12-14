@@ -9,6 +9,7 @@ import { durationOf, formatTonnage, mondayOf, setsCount } from '@/lib/v2/trainin
 import type { UnitePoids } from '@/lib/v2/unitePoids';
 import { MONTHS, MONTHS_SHORT, addDaysISO, daysFrom, firstSport, parseRounds, workSets, parseExercises } from './sessionData';
 import { traduire, traduirePluriel, DECIMAL, LANG, plageJours } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Effort retenu quand la seance n'a pas d'effort note, comme l'ecran Charge (lib/v2/chargeReelle) */
 const DEFAULT_RPE = 5;
@@ -225,7 +226,7 @@ export function keyFacts(t: Training, unite: UnitePoids = 'kg'): KeyFact[] {
   if (tonnage >= 100) out.push({ kind: 'volume', text: formatTonnage(tonnage, unite) });
   else {
     const sets = setsOf(t);
-    if (sets > 0) out.push({ kind: 'series', text: traduirePluriel(sets, sets > 1, "{0} série", "{0} séries", sets) });
+    if (sets > 0) out.push({ kind: 'series', text: traduirePluriel(sets, sets > 1, aTraduire("{0} série"), aTraduire("{0} séries"), sets) });
   }
   const r = roundsOf(t);
   if (r > 0) out.push({ kind: 'rounds', text: traduirePluriel(r, r > 1, "{0} round", "{0} rounds", r) });

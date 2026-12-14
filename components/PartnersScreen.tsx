@@ -12,6 +12,7 @@ import {
 import { safeOpenURL } from '@/lib/security/validators';
 import { X, MapPin, Instagram, ExternalLink, Award, Users, Castle } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface PartnersScreenProps {
   visible: boolean;
@@ -38,9 +39,9 @@ interface PartnerData {
 const partnersData: PartnerData[] = [
   {
     id: '1',
-    name: "Fouad, Coach MMA & Prépa",
+    name: aTraduire("Fouad, Coach MMA & Prépa"),
     role: "Expert Performance & International",
-    description: "Ancien combattant Pro, Coach MMA et Personal Trainer avec une expérience internationale. Une double expertise rare : diplômé par le diplôme et par le terrain. N'hésitez pas à visiter son Instagram pour découvrir son travail.",
+    description: aTraduire("Ancien combattant Pro, Coach MMA et Personal Trainer avec une expérience internationale. Une double expertise rare : diplômé par le diplôme et par le terrain. N'hésitez pas à visiter son Instagram pour découvrir son travail."),
     images: [],
     location: "Marseille Fight Club (MFC)",
     instagram: 'fouad_loko'
@@ -49,16 +50,16 @@ const partnersData: PartnerData[] = [
     id: '2',
     name: "Sander (Bodygator)",
     role: "Personal Trainer & YouTuber",
-    description: "Coach sportif connu sous le nom de Bodygator. Retrouvez ses vidéos sur YouTube (Captain Sander) pour des conseils d'entraînement et de coaching.",
+    description: aTraduire("Coach sportif connu sous le nom de Bodygator. Retrouvez ses vidéos sur YouTube (Captain Sander) pour des conseils d'entraînement et de coaching."),
     images: [],
     location: "International",
     instagram: 'bodygator'
   },
   {
     id: '3',
-    name: "Gracie Barra Les Olives",
-    role: "Académie & Famille, JJB",
-    description: "Une académie, une famille. Dirigée par Venino Jr (Black Belt, multiple champion) et Mélissa (multiple championne). Le club dispose d'une section féminine dynamique. La porte est grande ouverte à tout le monde : n'hésitez pas à venir faire un cours d'essai !",
+    name: aTraduire("Gracie Barra Les Olives"),
+    role: aTraduire("Académie & Famille, JJB"),
+    description: aTraduire("Une académie, une famille. Dirigée par Venino Jr (Black Belt, multiple champion) et Mélissa (multiple championne). Le club dispose d'une section féminine dynamique. La porte est grande ouverte à tout le monde : n'hésitez pas à venir faire un cours d'essai !"),
     images: [],
     location: "52 Av. Frédéric Mistral, Marseille",
     instagram: ['veninjr', 'melissa_lcomb']
@@ -66,8 +67,8 @@ const partnersData: PartnerData[] = [
   {
     id: '4',
     name: "Marseille Fight Club (MFC)",
-    role: "Club de MMA",
-    description: "Le club de référence à Marseille pour le MMA et le Striking. Une structure d'élite pour progresser.",
+    role: aTraduire("Club de MMA"),
+    description: aTraduire("Le club de référence à Marseille pour le MMA et le Striking. Une structure d'élite pour progresser."),
     images: [],
     location: "Marseille",
     instagram: 'fouad_loko' // MFC utilise le même Instagram que Fouad
@@ -76,16 +77,16 @@ const partnersData: PartnerData[] = [
     id: '5',
     name: "Team Sorel",
     role: "Club Multi Disciplines",
-    description: "Club emblématique de Marseille dirigé par Yvan Sorel. Une équipe soudée qui pratique le JJB, le Grappling et le MMA. Un esprit de famille et une ambiance de guerriers.",
+    description: aTraduire("Club emblématique de Marseille dirigé par Yvan Sorel. Une équipe soudée qui pratique le JJB, le Grappling et le MMA. Un esprit de famille et une ambiance de guerriers."),
     images: [],
     location: "Marseille",
     instagram: 'teamsorel'
   },
   {
     id: '6',
-    name: "Younes, Kiné & Hijama",
-    role: "Expert Médical & Pratiquant JJB",
-    description: "Expert dans le domaine Kiné du Sport et Cupping (Hijama). Il connait les besoins des combattants car il pratique aussi le JJB. Le partenaire idéal pour la récupération.",
+    name: aTraduire("Younes, Kiné & Hijama"),
+    role: aTraduire("Expert Médical & Pratiquant JJB"),
+    description: aTraduire("Expert dans le domaine Kiné du Sport et Cupping (Hijama). Il connait les besoins des combattants car il pratique aussi le JJB. Le partenaire idéal pour la récupération."),
     images: [],
     location: "Cabinet Kiné Santé Sport",
     instagram: 'kinesantesport16'

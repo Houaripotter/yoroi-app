@@ -74,6 +74,7 @@ import { niceGroup } from '@/lib/v2/seance/format';
 import { logger } from '@/lib/security/logger';
 import { LANG, LOCALE, traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 let BIBLIO: ExoCherchable[] | null = null;
 const biblio = (): ExoCherchable[] =>
@@ -103,10 +104,10 @@ const CHAMPS: { cle: keyof Colonnes; label: string; requis?: boolean }[] = [
   { cle: 'date', label: 'Date', requis: true },
   { cle: 'exercice', label: 'Exercice', requis: true },
   { cle: 'charge', label: 'Charge' },
-  { cle: 'reps', label: 'Répétitions' },
-  { cle: 'secondes', label: 'Durée (secondes)' },
-  { cle: 'distanceKm', label: 'Distance (km)' },
-  { cle: 'titre', label: 'Nom de la séance' },
+  { cle: 'reps', label: aTraduire('Répétitions') },
+  { cle: 'secondes', label: aTraduire('Durée (secondes)') },
+  { cle: 'distanceKm', label: aTraduire('Distance (km)') },
+  { cle: 'titre', label: aTraduire('Nom de la séance') },
 ];
 
 /** La route de la seance en direct (app/seance/muscu.tsx), comme routeDuJour (lib/v2/programmes/lancer.ts) */
@@ -327,9 +328,9 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
           }
         }
         const plus: NonRepris[] = [
-          ...ajout.sansMuscle.map((n) => ({ quoi: n, raison: 'gardé dans ton historique, pas ajouté à tes machines : muscle non choisi' })),
-          ...ajout.sansPlace.map((n) => ({ quoi: n, raison: 'gardé dans ton historique, pas ajouté à tes machines : tu en as déjà 500' })),
-          ...(b.echecs ? [{ quoi: traduirePluriel(b.echecs, b.echecs > 1, '{0} séance', '{0} séances', b.echecs), raison: 'pas enregistrée : erreur du téléphone, réimporte le fichier pour réessayer' }] : []),
+          ...ajout.sansMuscle.map((n) => ({ quoi: n, raison: aTraduire('gardé dans ton historique, pas ajouté à tes machines : muscle non choisi') })),
+          ...ajout.sansPlace.map((n) => ({ quoi: n, raison: aTraduire('gardé dans ton historique, pas ajouté à tes machines : tu en as déjà 500') })),
+          ...(b.echecs ? [{ quoi: traduirePluriel(b.echecs, b.echecs > 1, '{0} séance', '{0} séances', b.echecs), raison: aTraduire('pas enregistrée : erreur du téléphone, réimporte le fichier pour réessayer') }] : []),
         ];
         // 5 décembre 2026 : le bilan de ton entraînement, calculé et gardé tout de suite
         const bil = await preparerEtGarderBilan(finales);
@@ -372,7 +373,7 @@ export function RepriseHevy({ depuisOnboarding = false, apercu = false, demo, ap
   };
 
   const sousSeance = (s: Routine['seances'][number]): string => {
-    const quand = s.jour === null ? traduirePluriel(s.fois, s.fois > 1, 'faite {0} fois', 'faite {0} fois', s.fois) : nomJour(s.jour);
+    const quand = s.jour === null ? traduirePluriel(s.fois, s.fois > 1, aTraduire('faite {0} fois'), aTraduire('faite {0} fois'), s.fois) : nomJour(s.jour);
     const semaine = s.semaine === 'A' ? traduire('Semaine A') : s.semaine === 'B' ? traduire('Semaine B') : routine.rythme === 'aucun' ? '' : traduire('Chaque semaine');
     const exos = traduirePluriel(s.exos.length, s.exos.length > 1, '{0} exercice', '{0} exercices', s.exos.length);
     return [semaine, quand, exos].filter(Boolean).join(', ');

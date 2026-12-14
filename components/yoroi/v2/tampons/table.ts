@@ -6,6 +6,7 @@
  */
 import type { ImageSourcePropType } from 'react-native';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type TamponFamille = 'record' | 'victoire' | 'medaille' | 'objectif' | 'frein' | 'reserve';
 
@@ -14,7 +15,7 @@ export type TamponDef = { src: ImageSourcePropType; nom: string; motif: string; 
 export const TAMPONS = {
   record: { src: require('@/assets/avatars/app/tampons/record.webp'), nom: traduire('Record'), motif: traduire('Carpe koï qui remonte la cascade'), famille: 'record', forme: 'rond' },
   record_force: { src: require('@/assets/avatars/app/tampons/record_force.webp'), nom: traduire('Record de force'), motif: 'Tigre rugissant', famille: 'record', forme: 'carre' },
-  record_endurance: { src: require('@/assets/avatars/app/tampons/record_endurance.webp'), nom: 'Record d’endurance', motif: 'Grue en plein vol', famille: 'record', forme: 'carre' },
+  record_endurance: { src: require('@/assets/avatars/app/tampons/record_endurance.webp'), nom: aTraduire('Record d’endurance'), motif: 'Grue en plein vol', famille: 'record', forme: 'carre' },
   record_combat: { src: require('@/assets/avatars/app/tampons/record_combat.webp'), nom: traduire('Record de combat'), motif: traduire('Katanas croisés'), famille: 'record', forme: 'carre' },
   record_technique: { src: require('@/assets/avatars/app/tampons/record_technique.webp'), nom: traduire('Record de technique'), motif: traduire('Éventail ouvert'), famille: 'record', forme: 'carre' },
   record_poids: { src: require('@/assets/avatars/app/tampons/record_poids.webp'), nom: traduire('Record de poids'), motif: 'Balance ancienne', famille: 'record', forme: 'carre' },

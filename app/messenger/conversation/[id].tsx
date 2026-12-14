@@ -55,6 +55,7 @@ import { dialogue } from '@/components/messenger/Dialogue';
 import { ROBOT_ID } from '@/lib/messenger/MessengerContext';
 import { vivants, R, P } from '@/components/messenger/habillage';
 import { EVENEMENT_ACTIVITE, type QuoiActivite } from '@/app/messenger/activites/[id]';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Reaction = { message_id: string; membre: string; emoji: string };
 const REACTIONS = ['❤️', '👍', '😂', '😮', '🙏'];
@@ -241,7 +242,7 @@ function ClinPoses({ poses, taille }: { poses: [ImageSourcePropType, ImageSource
 }
 /** 15 novembre 2026 : une bulle sous certains clins d'œil, comme un vieux message posté (Houari) */
 const BULLES_CLINS: Record<string, { texte: string; date: string }> = {
-  poireau: { texte: 'O pire mange moi le poiro', date: '22h49 24/04/2017' },
+  poireau: { texte: aTraduire('O pire mange moi le poiro'), date: '22h49 24/04/2017' },
 };
 /**
  * 15 novembre 2026 (Houari : « une vraie bulle de BD qui sort de sa bouche ») :
@@ -278,8 +279,8 @@ const MOUVEMENTS: Record<string, Mouvement> = {
 /** Ta police (13 novembre 2026) : la forme des lettres, la couleur et le gras de tes messages */
 const POLICES: { id: string; label: string; famille?: string }[] = [
   { id: 'normale', label: 'Normale' },
-  { id: 'elegante', label: 'Élégante', famille: Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia, serif' }) },
-  { id: 'machine', label: 'Machine à écrire', famille: Platform.select({ ios: 'Courier', android: 'monospace', default: 'Courier New, monospace' }) },
+  { id: 'elegante', label: aTraduire('Élégante'), famille: Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia, serif' }) },
+  { id: 'machine', label: aTraduire('Machine à écrire'), famille: Platform.select({ ios: 'Courier', android: 'monospace', default: 'Courier New, monospace' }) },
   { id: 'ronde', label: 'Ronde', famille: Platform.select({ ios: 'Chalkboard SE', android: 'casual', default: 'Comic Sans MS, cursive' }) },
 ];
 const COULEURS = ['#1B3F8F', '#1D2033', '#B5172A', '#E0699A', '#893A54', '#1E7D3A', '#0E6E86', '#B4570E'];
@@ -628,9 +629,9 @@ export default function Conversation() {
   };
   const menuFichiers = () => {
     dialogue('Envoyer', 'Une photo ou un PDF, sans patient dessus.', [
-      { text: 'Une photo', onPress: () => void choisirPhoto() },
-      { text: 'Un PDF', onPress: () => void choisirPdf() },
-      ...(conv?.type === 'groupe' ? [{ text: 'Voir l’espace du groupe', onPress: () => router.push({ pathname: '/messenger/espace/[id]', params: { id, onglet: 'fichiers' } }) }] : []),
+      { text: aTraduire('Une photo'), onPress: () => void choisirPhoto() },
+      { text: aTraduire('Un PDF'), onPress: () => void choisirPdf() },
+      ...(conv?.type === 'groupe' ? [{ text: aTraduire('Voir l’espace du groupe'), onPress: () => router.push({ pathname: '/messenger/espace/[id]', params: { id, onglet: 'fichiers' } }) }] : []),
       { text: 'Annuler', style: 'cancel' as const },
     ], 'attach-outline');
   };
@@ -712,10 +713,10 @@ export default function Conversation() {
   const menuWebcam = (qui: 'moi' | 'autre') => {
     if (qui === 'moi') {
       dialogue('Mon image', undefined, [
-        { text: 'Prendre une photo', onPress: () => { void changerMaPhoto(true); } },
-        { text: 'Choisir dans mes photos', onPress: () => { void changerMaPhoto(false); } },
-        { text: 'Voir mon image en grand', onPress: () => setImageGrande('moi') },
-        { text: 'Changer mon image ou ma scène', onPress: () => router.push('/messenger/profil') },
+        { text: aTraduire('Prendre une photo'), onPress: () => { void changerMaPhoto(true); } },
+        { text: aTraduire('Choisir dans mes photos'), onPress: () => { void changerMaPhoto(false); } },
+        { text: aTraduire('Voir mon image en grand'), onPress: () => setImageGrande('moi') },
+        { text: aTraduire('Changer mon image ou ma scène'), onPress: () => router.push('/messenger/profil') },
         { text: 'Annuler', style: 'cancel' },
       ], 'videocam-outline');
       return;
@@ -725,12 +726,12 @@ export default function Conversation() {
     const peutAppeler = Appels.appelsPossibles && !!autreId && autreId !== ROBOT_ID;
     dialogue(conv?.autre?.pseudo ?? 'Mon contact', undefined, [
       ...(peutAppeler ? [
-        { text: 'Appel vidéo', onPress: () => { void Appels.appeler(id, autreId!, true).catch((e) => dialogue('Appel vidéo', (e as Error).message === 'deja_en_appel' ? 'Tu es déjà en appel.' : api.raisonErreur(e))); } },
+        { text: aTraduire('Appel vidéo'), onPress: () => { void Appels.appeler(id, autreId!, true).catch((e) => dialogue('Appel vidéo', (e as Error).message === 'deja_en_appel' ? 'Tu es déjà en appel.' : api.raisonErreur(e))); } },
         { text: 'Appel', onPress: () => { void Appels.appeler(id, autreId!).catch((e) => dialogue('Appel', (e as Error).message === 'deja_en_appel' ? 'Tu es déjà en appel.' : api.raisonErreur(e))); } },
       ] : []),
-      { text: 'Voir son image en grand', onPress: () => setImageGrande('autre') },
-      { text: 'Voir son profil', onPress: () => router.push(`/messenger/infos/${id}`) },
-      { text: 'Lui envoyer un wizz', onPress: () => { void wizz(); } },
+      { text: aTraduire('Voir son image en grand'), onPress: () => setImageGrande('autre') },
+      { text: aTraduire('Voir son profil'), onPress: () => router.push(`/messenger/infos/${id}`) },
+      { text: aTraduire('Lui envoyer un wizz'), onPress: () => { void wizz(); } },
       { text: 'Annuler', style: 'cancel' },
     ], 'videocam-outline');
   };
@@ -1076,7 +1077,7 @@ export default function Conversation() {
           <AppText noTranslate style={st.ev}>{(() => {
             // 15 novembre 2026 : le nom de chaque jeu dans l'invitation
             const NOMS_JEUX: Record<string, string> = { quiz: 'un quiz à deux', morpion: 'un morpion', rapide: 'Le plus rapide', aligne4: 'Aligne 4', navale: 'une bataille navale', mines: 'une chasse aux mines', quisuisje: 'Qui suis-je ?', calcul: 'un calcul de dose' };
-            const nom = NOMS_JEUX[String(item.donnees?.jeu ?? 'morpion')] ?? 'un jeu';
+            const nom = NOMS_JEUX[String(item.donnees?.jeu ?? 'morpion')] ?? aTraduire('un jeu');
             return deMoi ? `Tu as lancé ${nom}.` : `${qui} t'invite à jouer : ${nom}.`;
           })()}</AppText>
           <AppText style={st.lien}>Jouer</AppText>
@@ -1319,12 +1320,12 @@ export default function Conversation() {
       void Appels.appeler(id, autreId).catch((e) => dialogue('Appel', (e as Error).message === 'deja_en_appel' ? 'Tu es déjà en appel.' : api.raisonErreur(e)));
     } }] : []),
     // 18 novembre 2026 (Houari) : appel vidéo à deux, gratuit lui aussi
-    ...(Appels.appelsPossibles && conv?.autre && conv.autre.id !== ROBOT_ID ? [{ label: 'Vidéo', icone: 'videocam' as const, couleur: '#4F86C9', onPress: () => {
+    ...(Appels.appelsPossibles && conv?.autre && conv.autre.id !== ROBOT_ID ? [{ label: aTraduire('Vidéo'), icone: 'videocam' as const, couleur: '#4F86C9', onPress: () => {
       const autreId = conv?.autre?.id;
       if (!autreId) return;
       void Appels.appeler(id, autreId, true).catch((e) => dialogue('Appel vidéo', (e as Error).message === 'deja_en_appel' ? 'Tu es déjà en appel.' : api.raisonErreur(e)));
     } }] : []),
-    { label: 'Activités', icone: 'grid', couleur: '#E8935A', onPress: () => router.push(`/messenger/activites/${id}` as never) },
+    { label: aTraduire('Activités'), icone: 'grid', couleur: '#E8935A', onPress: () => router.push(`/messenger/activites/${id}` as never) },
     { label: 'Jeux', icone: 'game-controller', couleur: '#4F86C9', onPress: () => router.push(`/messenger/jeux/${id}`) },
     { label: 'Sondage', icone: 'stats-chart', couleur: '#3FA7A0', onPress: () => setNouveauSondage({ question: '', options: ['', ''] }) },
     { label: 'Plus tard', icone: 'alarm', couleur: '#68809F', onPress: menuPlusTard },

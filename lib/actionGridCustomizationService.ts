@@ -5,6 +5,7 @@
 // ============================================
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const GRID_ORDER_KEY = '@yoroi_action_grid_order';
 
@@ -24,7 +25,7 @@ const DEFAULT_GRID_ITEMS: ActionGridItem[] = [
     icon: 'BookOpen',
     route: '/training-journal',
     label: "Carnet",
-    description: "Records et PR",
+    description: aTraduire("Records et PR"),
     color: '#F97316',
   },
   {
@@ -40,7 +41,7 @@ const DEFAULT_GRID_ITEMS: ActionGridItem[] = [
     icon: 'Heart',
     route: '/infirmary',
     label: 'Infirmerie',
-    description: 'Blessures et récup',
+    description: aTraduire('Blessures et récup'),
     color: '#EF4444',
   },
   {
@@ -48,14 +49,14 @@ const DEFAULT_GRID_ITEMS: ActionGridItem[] = [
     icon: 'Camera',
     route: '/photos',
     label: 'Photos',
-    description: 'Avant / après',
+    description: aTraduire('Avant / après'),
     color: '#8B5CF6',
   },
   {
     id: 'jeune',
     icon: 'Clock',
     route: '/fasting',
-    label: 'Jeûne',
+    label: aTraduire('Jeûne'),
     description: 'Intermittent, Ramadan',
     color: '#A855F7',
   },
@@ -64,15 +65,15 @@ const DEFAULT_GRID_ITEMS: ActionGridItem[] = [
     icon: 'Share2',
     route: '/social-share/last-session',
     label: 'Partager',
-    description: 'Réseaux sociaux',
+    description: aTraduire('Réseaux sociaux'),
     color: '#EC4899',
   },
   {
     id: 'competiteur',
     icon: 'Trophy',
     route: '/competitions',
-    label: 'Compétitions',
-    description: 'Calendrier & palmarès',
+    label: aTraduire('Compétitions'),
+    description: aTraduire('Calendrier & palmarès'),
     color: '#F59E0B',
   },
   {
@@ -103,7 +104,7 @@ const DEFAULT_GRID_ITEMS: ActionGridItem[] = [
     id: 'health',
     icon: 'Heart',
     route: '/health-metrics',
-    label: 'Santé',
+    label: aTraduire('Santé'),
     description: 'Apple Health',
     color: '#EC4899',
   },
@@ -111,7 +112,7 @@ const DEFAULT_GRID_ITEMS: ActionGridItem[] = [
     id: 'themes',
     icon: 'Palette',
     route: '/settings/appearance',
-    label: 'Thèmes',
+    label: aTraduire('Thèmes'),
     description: 'Personnalisation',
     color: '#8B5CF6',
   },
@@ -120,7 +121,7 @@ const DEFAULT_GRID_ITEMS: ActionGridItem[] = [
     icon: 'BookMarked',
     route: '/savoir',
     label: 'Savoir',
-    description: 'Culture générale',
+    description: aTraduire('Culture générale'),
     color: '#F97316',
   },
   {
@@ -128,7 +129,7 @@ const DEFAULT_GRID_ITEMS: ActionGridItem[] = [
     icon: 'User',
     route: '/profile',
     label: 'Profil',
-    description: 'Mon compte',
+    description: aTraduire('Mon compte'),
     color: '#6366F1',
   },
   {
@@ -136,7 +137,7 @@ const DEFAULT_GRID_ITEMS: ActionGridItem[] = [
     icon: 'Bell',
     route: '/settings',
     label: 'Notifications',
-    description: 'Rappels et alertes',
+    description: aTraduire('Rappels et alertes'),
     color: '#F59E0B',
   },
 ];

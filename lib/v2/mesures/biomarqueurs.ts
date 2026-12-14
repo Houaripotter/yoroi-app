@@ -18,6 +18,7 @@
 import { jourLocal, lireListe, modifierListe, nombre, remplacerParId } from './listeStockee';
 import { cleDe } from './sac';
 import type { MesureBrute } from './sac';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const CLE_BIOMARQUEURS = 'yoroi_biomarqueurs_v1';
 
@@ -26,13 +27,13 @@ export type TypeBio = 'glycemie' | 'glycemie_jeun' | 'glycemie_repas' | 'tension
 export type SpecBio = { id: TypeBio; label: string; unite: string; unites: string[]; digits: number; min: number; max: number };
 
 export const TYPES_BIO: SpecBio[] = [
-  { id: 'glycemie', label: 'Glycémie', unite: 'mmol/L', unites: ['mmol/L', 'mg/dL', 'g/L'], digits: 1, min: 1, max: 35 },
-  { id: 'glycemie_jeun', label: 'Glycémie à jeun', unite: 'mmol/L', unites: ['mmol/L', 'mg/dL', 'g/L'], digits: 1, min: 1, max: 35 },
-  { id: 'glycemie_repas', label: 'Glycémie après repas', unite: 'mmol/L', unites: ['mmol/L', 'mg/dL', 'g/L'], digits: 1, min: 1, max: 35 },
+  { id: 'glycemie', label: aTraduire('Glycémie'), unite: 'mmol/L', unites: ['mmol/L', 'mg/dL', 'g/L'], digits: 1, min: 1, max: 35 },
+  { id: 'glycemie_jeun', label: aTraduire('Glycémie à jeun'), unite: 'mmol/L', unites: ['mmol/L', 'mg/dL', 'g/L'], digits: 1, min: 1, max: 35 },
+  { id: 'glycemie_repas', label: aTraduire('Glycémie après repas'), unite: 'mmol/L', unites: ['mmol/L', 'mg/dL', 'g/L'], digits: 1, min: 1, max: 35 },
   { id: 'tension', label: 'Tension', unite: 'mmHg', unites: ['mmHg', 'kPa'], digits: 0, min: 40, max: 260 },
-  { id: 'cetones', label: 'Cétones', unite: 'mmol/L', unites: ['mmol/L', 'mg/dL'], digits: 1, min: 0, max: 15 },
+  { id: 'cetones', label: aTraduire('Cétones'), unite: 'mmol/L', unites: ['mmol/L', 'mg/dL'], digits: 1, min: 0, max: 15 },
   { id: 'lactate', label: 'Lactate', unite: 'mmol/L', unites: ['mmol/L', 'mg/dL'], digits: 1, min: 0, max: 30 },
-  { id: 'temperature', label: 'Température', unite: '°C', unites: ['°C', '°F'], digits: 1, min: 30, max: 45 },
+  { id: 'temperature', label: aTraduire('Température'), unite: '°C', unites: ['°C', '°F'], digits: 1, min: 30, max: 45 },
   { id: 'libre', label: 'Bilan sanguin', unite: '', unites: [], digits: 2, min: -1e9, max: 1e9 },
 ];
 

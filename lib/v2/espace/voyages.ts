@@ -14,6 +14,7 @@
  */
 import type { ImageSourcePropType } from 'react-native';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const VOYAGE_SCENE_IDS = [
   // 27 octobre 2026 : les scenes de Marseille (et les aurores), tirees des photos et de la video de Houari.
@@ -58,7 +59,7 @@ export const SCENES_VOYAGES: SceneVoyage[] = [
   { id: 'voyage_passage_niveau_mer', anim: 'passage_niveau_mer', nom: traduire('Tramway au bord de la mer'), phrase: traduire('Le tramway au bord de la mer'), description: traduire('Le tramway vert longe la mer au coucher du soleil'), focus: 0.5, sombre: false, sol: 0.9, echelle: 0.95, image: require('@/assets/avatars/app/scenes_voyages/sc04_passage_niveau_mer.webp') },
   { id: 'voyage_toit_train', anim: 'toit_train', nom: traduire('Sur le toit du train'), phrase: traduire('Les rails vers la ville de nuit'), description: traduire('Le toit du train qui file vers les tours éclairées'), focus: 0.5, sombre: true, sol: 0.88, echelle: 0.95, image: require('@/assets/avatars/app/scenes_voyages/sc05_toit_train.webp') },
   { id: 'voyage_hublot_avion', anim: 'hublot_avion', nom: 'Hublot', phrase: traduire('Le soleil au dessus des nuages'), description: traduire('Le hublot de l’avion, la mer de nuages au coucher du soleil'), focus: 0.45, sombre: false, sol: 1.0, echelle: 0.95, image: require('@/assets/avatars/app/scenes_voyages/sc06_hublot_avion.webp') },
-  { id: 'voyage_aile_avion', anim: 'aile_avion', nom: 'Aile d’avion', phrase: traduire('Le réacteur et le soleil couchant'), description: traduire('L’aile de l’avion au dessus d’un océan de nuages dorés'), focus: 0.45, sombre: false, sol: 1.0, echelle: 0.95, image: require('@/assets/avatars/app/scenes_voyages/sc07_aile_avion.webp') },
+  { id: 'voyage_aile_avion', anim: 'aile_avion', nom: aTraduire('Aile d’avion'), phrase: traduire('Le réacteur et le soleil couchant'), description: traduire('L’aile de l’avion au dessus d’un océan de nuages dorés'), focus: 0.45, sombre: false, sol: 1.0, echelle: 0.95, image: require('@/assets/avatars/app/scenes_voyages/sc07_aile_avion.webp') },
   { id: 'voyage_balancoire_plage', anim: 'balancoire_plage', nom: traduire('Balançoire'), phrase: traduire('Le palmier penché sur l’eau turquoise'), description: traduire('La balançoire sous le palmier, la plage et l’eau claire'), focus: 0.5, sombre: false, sol: 0.92, echelle: 0.95, image: require('@/assets/avatars/app/scenes_voyages/sc08_balancoire_plage.webp') },
   { id: 'voyage_bivouac_desert', anim: 'bivouac_desert', nom: 'Bivouac', phrase: traduire('Le feu de camp dans les dunes'), description: traduire('La tente, le feu de camp et le 4x4 au coucher du soleil'), focus: 0.45, sombre: true, sol: 0.9, echelle: 0.95, image: require('@/assets/avatars/app/scenes_voyages/sc09_bivouac_desert.webp') },
   { id: 'voyage_voie_lactee_nuages', anim: 'voie_lactee_nuages', nom: traduire('Voie lactée'), phrase: traduire('Les étoiles sur la mer de nuages'), description: traduire('La Voie lactée au dessus d’une mer de nuages éclairée'), focus: 0.4, sombre: true, sol: 1.0, echelle: 0.95, image: require('@/assets/avatars/app/scenes_voyages/sc10_voie_lactee_nuages.webp') },

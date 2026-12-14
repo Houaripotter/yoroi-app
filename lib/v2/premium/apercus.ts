@@ -14,6 +14,7 @@
 import { calculateNutritionPlan } from '@/lib/nutrition';
 import { sensPoids } from './pourToi';
 import type { ObjectifPour } from './pourToi';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Valeurs par defaut de l'ecran Plan nutritionnel quand une mesure manque (app/nutrition-plan.tsx) */
 export const NUTRITION_DEFAUT = { poids: 80, taille: 175, age: 30, activite: 'moderate', profil: 'high_protein' } as const;
@@ -42,7 +43,7 @@ export function apercuNutrition(p: { poids: number | null; taille: number | null
   return {
     calories: plan.goalCalories,
     macros: [
-      { key: 'p', label: 'Protéines', grams: plan.macros.protein.grams, percent: plan.macros.protein.percentage },
+      { key: 'p', label: aTraduire('Protéines'), grams: plan.macros.protein.grams, percent: plan.macros.protein.percentage },
       { key: 'g', label: 'Glucides', grams: plan.macros.carbs.grams, percent: plan.macros.carbs.percentage },
       { key: 'l', label: 'Lipides', grams: plan.macros.fat.grams, percent: plan.macros.fat.percentage },
     ],

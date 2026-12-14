@@ -16,6 +16,7 @@ import { estimatedMax, familyOf, firstSport, parseExercises, parseRounds, workSe
 import { traduire, traduirePluriel, DECIMAL } from '@/lib/i18n/tr';
 import { nomBibliotheque } from '@/lib/v2/seance/rechercheExo';
 import { exerciceEnPlaques, libellePlaques, maxPlaques } from './plaquesSerie';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type RecordKind = 'force' | 'reps' | 'distance' | 'allure' | 'rounds' | 'duree';
 
@@ -392,7 +393,7 @@ export function recordsPlaquesOfTraining(result: RecordsResult, trainingId: numb
 /** « 9 plaques », « pour 10 répétitions » : jamais de kilos */
 export function formatRecordPlaques(v: SeriePlaques): { main: string; sub: string } {
   const r = Math.round(v.reps);
-  return { main: libellePlaques(Math.round(v.plaques)), sub: r > 0 ? traduirePluriel(r, r > 1, 'pour {0} répétition', 'pour {0} répétitions', r) : '' };
+  return { main: libellePlaques(Math.round(v.plaques)), sub: r > 0 ? traduirePluriel(r, r > 1, aTraduire('pour {0} répétition'), aTraduire('pour {0} répétitions'), r) : '' };
 }
 
 export function formatRecordValue(line: RecordLine, value?: number, unite: UnitePoids = 'kg'): { main: string; sub: string } {

@@ -11,6 +11,7 @@ import { Platform } from 'react-native';
 import { getAllMeasurements, getAllWorkouts, Measurement } from './storage';
 import logger from '@/lib/security/logger';
 import { contenuSansSante } from '@/lib/v2/notifications/texte';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================
 // CLES DE STOCKAGE
@@ -326,7 +327,7 @@ export const generateWeightReminderMessage = (habits: DetectedHabits): ReminderM
   if (habits.avgWeighTime) {
     return {
       type: 'weight',
-      title: 'Pesée du matin',
+      title: aTraduire('Pesée du matin'),
       body: `Tu te pèses d’habitude vers ${habits.avgWeighTime}. C’est le bon moment.`,
       emoji: '',
     };
@@ -334,7 +335,7 @@ export const generateWeightReminderMessage = (habits: DetectedHabits): ReminderM
 
   return {
     type: 'weight',
-    title: 'Pesée du matin',
+    title: aTraduire('Pesée du matin'),
     body: 'Au réveil, avant le petit déjeuner : c’est le bon moment.',
     emoji: '',
   };
@@ -351,7 +352,7 @@ export const generateTrainingReminderMessage = (habits: DetectedHabits): Reminde
     const timeStr = habits.avgTrainingTime || '18h';
     return {
       type: 'training',
-      title: 'Entraînement',
+      title: aTraduire('Entraînement'),
       body: `Tu t’entraînes souvent le ${dayName}. Une séance aujourd’hui ?`,
       emoji: '',
     };
@@ -359,7 +360,7 @@ export const generateTrainingReminderMessage = (habits: DetectedHabits): Reminde
 
   return {
     type: 'training',
-    title: 'Entraînement',
+    title: aTraduire('Entraînement'),
     body: 'C’est le moment que tu avais prévu pour t’entraîner.',
     emoji: '',
   };
@@ -414,7 +415,7 @@ export const generateMeasurementsReminderMessage = (habits: DetectedHabits): Rem
 export const generateStreakProtectionMessage = (habits: DetectedHabits): ReminderMessage => {
   return {
     type: 'streak',
-    title: 'Ta série t’attend',
+    title: aTraduire('Ta série t’attend'),
     body: `${habits.currentStreak} jours d’affilée. Passe noter ta journée pour la prolonger.`,
     emoji: '',
   };

@@ -17,6 +17,7 @@ import { traduire, traduirePluriel, LANG, plageJours } from '@/lib/i18n/tr';
 import { MONTHS_SHORT, addDaysISO, dateOf, daysFrom } from './sessionData';
 import { weekCompare } from './weekCompare';
 import type { WeekCompare } from './weekCompare';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Semaines à venir que l'on peut regarder (comme la page du programme) */
 export const SEMAINES_A_VENIR = 3;
@@ -176,15 +177,15 @@ export function objectifSemaine(seances: number, jours: number, objectif: number
     const phrase = tenu
       ? traduire('Objectif tenu')
       : etat === 'passee'
-        ? traduirePluriel(reste, reste > 1, 'Il a manqué {0} séance', 'Il a manqué {0} séances', reste)
+        ? traduirePluriel(reste, reste > 1, aTraduire('Il a manqué {0} séance'), aTraduire('Il a manqué {0} séances'), reste)
         : etat === 'a_venir'
-          ? traduirePluriel(objectif, objectif > 1, 'Objectif : {0} séance', 'Objectif : {0} séances', objectif)
+          ? traduirePluriel(objectif, objectif > 1, aTraduire('Objectif : {0} séance'), aTraduire('Objectif : {0} séances'), objectif)
           : seances === 0
             ? traduire('Ta semaine commence ici')
             : traduire('Encore {0} pour ton objectif', reste);
     return { fait: seances, total: objectif, tenu, phrase };
   }
-  return { fait: jours, total: 7, tenu: false, phrase: traduirePluriel(jours, jours > 1, '{0} jour entraîné', '{0} jours entraînés', jours) };
+  return { fait: jours, total: 7, tenu: false, phrase: traduirePluriel(jours, jours > 1, aTraduire('{0} jour entraîné'), aTraduire('{0} jours entraînés'), jours) };
 }
 
 /** Le jour à mettre en avant à l'ouverture : celui demandé s'il est dans la semaine, sinon aujourd'hui, sinon lundi */

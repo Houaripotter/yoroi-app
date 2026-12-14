@@ -36,6 +36,7 @@ import { computeBmi, EXTRA_BALANCE_KEY, EXTRA_KEYS, lastExtras, manualScale } fr
 import type { ExtraKey } from '@/lib/v2/progres/compoExtras';
 import { track, trancheUsage } from '@/utils/telemetry';
 import { miroirSiRTL } from '@/lib/v2/rtl';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type FieldKey = 'weight' | 'fat' | 'muscleKg' | 'water' | 'bone' | 'visceral' | 'metabolicAge' | 'bmr' | ExtraKey;
 type Field = { key: FieldKey; label: string; unit: string; hint?: string; step: number; min: number; max: number; int?: boolean };
@@ -48,7 +49,7 @@ const MAIN: Field[] = [
 ];
 const MORE: Field[] = [
   { key: 'bone', label: 'Masse osseuse', unit: 'kg', step: 0.1, min: 0.5, max: 10 },
-  { key: 'visceral', label: 'Graisse viscérale', unit: 'niveau', hint: traduire('de 1 à 59, sain jusqu’à 12'), step: 1, min: 1, max: 59, int: true },
+  { key: 'visceral', label: aTraduire('Graisse viscérale'), unit: 'niveau', hint: traduire('de 1 à 59, sain jusqu’à 12'), step: 1, min: 1, max: 59, int: true },
   { key: 'metabolicAge', label: traduire('Âge métabolique'), unit: 'ans', step: 1, min: 10, max: 100, int: true },
   { key: 'bmr', label: traduire('Métabolisme de base'), unit: 'kcal', hint: traduire('calories brûlées au repos'), step: 10, min: 600, max: 5000, int: true },
   // Ce que montrent en plus les balances connectees (Withings, Zepp, Eufy, Renpho, Tanita, InBody) : memes bornes que l'import photo

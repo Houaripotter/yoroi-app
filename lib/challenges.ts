@@ -10,6 +10,7 @@ import { getAllMeasurements, getAllWorkouts, getPhotosFromStorage } from './stor
 import logger from '@/lib/security/logger';
 import { calculateAndStoreUnifiedPoints } from './gamification';
 import { getWeights, calculateStreak, getTrainings } from './database';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ═══════════════════════════════════════════════
 // TYPES & CONSTANTES
@@ -53,9 +54,9 @@ export interface ChallengeProgress {
 export const CHALLENGES: Record<ChallengeType, Challenge> = {
   regularity: {
     id: 'regularity',
-    name: 'Régularité',
+    name: aTraduire('Régularité'),
     nameJp: '規則性',
-    description: '5 pesées cette semaine',
+    description: aTraduire('5 pesées cette semaine'),
     target: 5,
     xpReward: 100,
     icon: '',
@@ -63,9 +64,9 @@ export const CHALLENGES: Record<ChallengeType, Challenge> = {
   },
   warrior: {
     id: 'warrior',
-    name: 'Athlète',
+    name: aTraduire('Athlète'),
     nameJp: '戦士',
-    description: '4 entraînements cette semaine',
+    description: aTraduire('4 entraînements cette semaine'),
     target: 4,
     xpReward: 150,
     icon: '',
@@ -75,7 +76,7 @@ export const CHALLENGES: Record<ChallengeType, Challenge> = {
     id: 'complete',
     name: 'Complet',
     nameJp: '完全',
-    description: 'Pesée + mensurations + entraînement',
+    description: aTraduire('Pesée + mensurations + entraînement'),
     target: 3, // 3 types d'actions
     xpReward: 200,
     icon: '',
@@ -85,7 +86,7 @@ export const CHALLENGES: Record<ChallengeType, Challenge> = {
     id: 'streak',
     name: 'Streak',
     nameJp: '連続',
-    description: 'Maintenir 7 jours de streak',
+    description: aTraduire('Maintenir 7 jours de streak'),
     target: 7,
     xpReward: 250,
     icon: '',
@@ -95,7 +96,7 @@ export const CHALLENGES: Record<ChallengeType, Challenge> = {
     id: 'photo',
     name: 'Photographe',
     nameJp: '写真家',
-    description: 'Prendre une photo transformation',
+    description: aTraduire('Prendre une photo transformation'),
     target: 1,
     xpReward: 50,
     icon: '',

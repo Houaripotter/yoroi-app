@@ -11,6 +11,7 @@ import { rebaseLocalUri } from './v2/sauvegarde/chemins';
 import { avecVerrou, lireListePourEcriture, listePourEcriture, objetPourEcriture } from './v2/sauvegarde/lectureSure';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 // ThemeName supprimé - utilise maintenant string pour compatibilité avec le nouveau système de thèmes
 
 // ============================================
@@ -102,13 +103,13 @@ export interface LogoOption {
 // (logo_new, logo1 a logo6) n'existent plus : getSelectedLogo les ramene a 'default'.
 export const LOGO_OPTIONS: LogoOption[] = [
   { id: 'default', name: 'Noir', description: 'Logo officiel', isPremium: false, color: '#17151A', nativeName: null, image: require('@/assets/images/logos_couleurs/logo_default.png') },
-  { id: 'bleu_nuit', name: 'Bleu nuit', description: traduire('Fond bleu nuit'), isPremium: false, color: '#1D2340', nativeName: 'BleuNuit', image: require('@/assets/images/logos_couleurs/logo_bleu_nuit.png') },
+  { id: 'bleu_nuit', name: aTraduire('Bleu nuit'), description: traduire('Fond bleu nuit'), isPremium: false, color: '#1D2340', nativeName: 'BleuNuit', image: require('@/assets/images/logos_couleurs/logo_bleu_nuit.png') },
   { id: 'indigo', name: 'Indigo', description: 'Fond indigo', isPremium: false, color: '#2C4A84', nativeName: 'Indigo', image: require('@/assets/images/logos_couleurs/logo_indigo.png') },
   { id: 'papier', name: 'Papier', description: 'Fond clair', isPremium: false, color: '#F2F1EC', nativeName: 'Papier', image: require('@/assets/images/logos_couleurs/logo_papier.png') },
   { id: 'ardoise', name: 'Ardoise', description: 'Fond ardoise', isPremium: true, color: '#3A3F4A', nativeName: 'Ardoise', image: require('@/assets/images/logos_couleurs/logo_ardoise.png') },
   { id: 'foret', name: traduire('Forêt'), description: traduire('Fond vert forêt'), isPremium: true, color: '#1F3A2E', nativeName: 'Foret', image: require('@/assets/images/logos_couleurs/logo_foret.png') },
   { id: 'bordeaux', name: 'Bordeaux', description: 'Fond bordeaux', isPremium: true, color: '#4A1E2A', nativeName: 'Bordeaux', image: require('@/assets/images/logos_couleurs/logo_bordeaux.png') },
-  { id: 'crepuscule', name: 'Crépuscule', description: traduire('Dégradé indigo vers nuit'), isPremium: true, color: '#2C4A84', nativeName: 'Crepuscule', image: require('@/assets/images/logos_couleurs/logo_crepuscule.png') },
+  { id: 'crepuscule', name: aTraduire('Crépuscule'), description: traduire('Dégradé indigo vers nuit'), isPremium: true, color: '#2C4A84', nativeName: 'Crepuscule', image: require('@/assets/images/logos_couleurs/logo_crepuscule.png') },
 ];
 
 /** ramene toute valeur inconnue (anciens logos, valeur corrompue) au logo par defaut */
@@ -163,14 +164,14 @@ export interface HomeSection {
 }
 
 export const DEFAULT_HOME_SECTIONS: HomeSection[] = [
-  { id: 'hero', label: 'Poids actuel', visible: true },
+  { id: 'hero', label: aTraduire('Poids actuel'), visible: true },
   { id: 'composition', label: 'Composition corporelle', visible: true },
-  { id: 'prediction', label: 'Prédiction', visible: true },
-  { id: 'shortcuts', label: 'Accès rapide', visible: true },
-  { id: 'score_streak', label: 'Mon parcours', visible: true },
-  { id: 'quests', label: 'Quêtes du jour', visible: true },
+  { id: 'prediction', label: aTraduire('Prédiction'), visible: true },
+  { id: 'shortcuts', label: aTraduire('Accès rapide'), visible: true },
+  { id: 'score_streak', label: aTraduire('Mon parcours'), visible: true },
+  { id: 'quests', label: aTraduire('Quêtes du jour'), visible: true },
   { id: 'hydration', label: 'Hydratation', visible: true },
-  { id: 'activity_chart', label: 'Activité semaine', visible: true },
+  { id: 'activity_chart', label: aTraduire('Activité semaine'), visible: true },
   { id: 'composition_chart', label: 'Graphique composition', visible: true },
   { id: 'quote', label: 'Citation', visible: true },
 ];
@@ -955,21 +956,21 @@ export const getUserClubs = async (): Promise<UserClub[]> => {
     const defaultClubs: UserClub[] = [
       {
         id: generateId(),
-        name: 'Ma Salle',
+        name: aTraduire('Ma Salle'),
         type: 'basic_fit',
         logoUri: null,
         created_at: new Date().toISOString(),
       },
       {
         id: generateId(),
-        name: 'Mon Dojo',
+        name: aTraduire('Mon Dojo'),
         type: 'gracie_barra',
         logoUri: null,
         created_at: new Date().toISOString(),
       },
       {
         id: generateId(),
-        name: 'Extérieur',
+        name: aTraduire('Extérieur'),
         type: 'running',
         logoUri: null,
         created_at: new Date().toISOString(),
@@ -1063,7 +1064,7 @@ export const getUserGear = async (): Promise<UserGear[]> => {
       },
       {
         id: generateId(),
-        name: 'Gants de Boxe',
+        name: aTraduire('Gants de Boxe'),
         brand: 'Mes gants',
         type: 'gants',
         photoUri: null,

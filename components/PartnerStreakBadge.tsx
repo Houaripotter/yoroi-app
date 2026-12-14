@@ -7,6 +7,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { Flame, Shield } from 'lucide-react-native';
 import { useTheme } from '@/lib/ThemeContext';
 import type { PartnerStreakData } from '@/lib/partnerStreaksService';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface Props {
   streaks: PartnerStreakData;
@@ -37,7 +38,7 @@ export const PartnerStreakBadge: React.FC<Props> = ({ streaks, compact }) => {
   if (streaks.currentNoTapStreak >= 5) {
     items.push({
       icon: Shield,
-      label: 'Sans tapper',
+      label: aTraduire('Sans tapper'),
       value: `${streaks.currentNoTapStreak} rounds`,
       color: '#10B981',
     });

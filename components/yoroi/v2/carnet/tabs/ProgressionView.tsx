@@ -13,12 +13,13 @@ import { useBenchmarks } from '@/lib/v2/carnet/useCarnetData';
 import { P, Sheet2, CIcon, Hanko } from '../ui';
 import { TabEmpty, TabLoading } from './common';
 import { traduire, DECIMAL, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const LIFTS = [
   { key: 'squat', label: 'Squat', kw: ['squat', 'back squat', 'front squat'] },
   { key: 'bench', label: traduire('Développé couché'), kw: ['développé couché', 'developpé couché', 'bench press', 'dc', 'bench'] },
   { key: 'deadlift', label: traduire('Soulevé de terre'), kw: ['soulevé de terre', 'souleve de terre', 'deadlift', 'sdt'] },
-  { key: 'ohp', label: 'Développé militaire', kw: ['développé militaire', 'developpé militaire', 'ohp', 'overhead press', 'dm'] },
+  { key: 'ohp', label: aTraduire('Développé militaire'), kw: ['développé militaire', 'developpé militaire', 'ohp', 'overhead press', 'dm'] },
   { key: 'row', label: 'Rowing barre', kw: ['rowing', 'barbell row', 'pendlay'] },
   { key: 'dips', label: traduire('Dips lestés'), kw: ['dips'] },
   { key: 'pullup', label: traduire('Tractions lestées'), kw: ['traction', 'tractions', 'pull-up', 'pullup', 'weighted pullup'] },

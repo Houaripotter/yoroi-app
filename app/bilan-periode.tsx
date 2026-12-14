@@ -25,6 +25,7 @@ import { fmtMinutes, fmtNum } from '@/lib/v2/seance/format';
 import { formatTonnage, accordSouleve, todayLocalIso } from '@/lib/v2/trainingWeek';
 import { versUnitePoids } from '@/lib/v2/unitePoids';
 import { LOCALE, traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const dateDe = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
@@ -218,10 +219,10 @@ function ObjectifLigne({ o, type }: { o: { parSemaine: number; tenu: boolean | n
   const texte =
     type === 'semaine'
       ? o.tenu === true
-        ? traduirePluriel(o.parSemaine, o.parSemaine > 1, 'Objectif de {0} séance tenu', 'Objectif de {0} séances tenu', o.parSemaine)
+        ? traduirePluriel(o.parSemaine, o.parSemaine > 1, aTraduire('Objectif de {0} séance tenu'), aTraduire('Objectif de {0} séances tenu'), o.parSemaine)
         : o.tenu === false
-          ? traduirePluriel(o.parSemaine, o.parSemaine > 1, 'Objectif de {0} séance pas atteint cette fois', 'Objectif de {0} séances pas atteint cette fois', o.parSemaine)
-          : traduirePluriel(o.parSemaine, o.parSemaine > 1, 'Objectif : {0} séance cette semaine', 'Objectif : {0} séances cette semaine', o.parSemaine)
+          ? traduirePluriel(o.parSemaine, o.parSemaine > 1, aTraduire('Objectif de {0} séance pas atteint cette fois'), aTraduire('Objectif de {0} séances pas atteint cette fois'), o.parSemaine)
+          : traduirePluriel(o.parSemaine, o.parSemaine > 1, aTraduire('Objectif : {0} séance cette semaine'), aTraduire('Objectif : {0} séances cette semaine'), o.parSemaine)
       : traduire('Objectif tenu {0} semaines sur {1}', o.semainesTenues, o.semaines);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>

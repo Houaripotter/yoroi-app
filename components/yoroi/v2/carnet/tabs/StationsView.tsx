@@ -11,6 +11,7 @@ import { P, Sheet2, Hanko, BlockTitle } from '../ui';
 import { TabEmpty, TabLoading } from './common';
 import { blancA, paletteSombre } from '@/components/yoroi/livePalette';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const STATIONS = [
   { key: 'ski_erg', label: 'SkiErg', unit: 'sec', target: '1000 m', kw: ['ski erg', 'skierg', 'ski-erg'] },
@@ -27,7 +28,7 @@ const FORCE_LIFTS = [
   { key: 'squat', label: 'Squat', kw: ['squat', 'back squat', 'front squat'] },
   { key: 'bench', label: traduire('Développé couché'), kw: ['développé couché', 'developpé couché', 'bench press', 'developpe couche', 'dc', 'bench'] },
   { key: 'deadlift', label: traduire('Soulevé de terre'), kw: ['soulevé de terre', 'souleve de terre', 'deadlift', 'sdt'] },
-  { key: 'press', label: 'Développé militaire', kw: ['développé militaire', 'developpé militaire', 'ohp', 'overhead press', 'militaire'] },
+  { key: 'press', label: aTraduire('Développé militaire'), kw: ['développé militaire', 'developpé militaire', 'ohp', 'overhead press', 'militaire'] },
 ];
 
 const has = (name: string, kws: string[]) => kws.some((k) => name.toLowerCase().includes(k));

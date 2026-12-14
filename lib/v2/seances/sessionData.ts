@@ -9,6 +9,7 @@ import type { UnitePoids } from '@/lib/v2/unitePoids';
 import { formatKg } from '@/lib/v2/weightStats';
 import { traduire, traduirePluriel, JOURS_LETTRES } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const DOW_SHORT = [traduire('dim.'), traduire('lun.'), traduire('mar.'), traduire('mer.'), traduire('jeu.'), traduire('ven.'), traduire('sam.')];
 export const DOW_LONG = [traduire('dimanche'), traduire('lundi'), traduire('mardi'), traduire('mercredi'), traduire('jeudi'), traduire('vendredi'), traduire('samedi')];
@@ -55,7 +56,7 @@ export function relativeDay(iso: string, today: string): string {
   if (n < 60) return traduire("il y a {0} semaines", Math.round(n / 7));
   if (n < 365) return traduire("il y a {0} mois", Math.round(n / 30));
   const y = Math.round(n / 365);
-  return traduirePluriel(y, y > 1, "il y a {0} an", "il y a {0} ans", y);
+  return traduirePluriel(y, y > 1, aTraduire("il y a {0} an"), aTraduire("il y a {0} ans"), y);
 }
 
 export function firstSport(sport: string | undefined): string {

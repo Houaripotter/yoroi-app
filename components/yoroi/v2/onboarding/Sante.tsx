@@ -17,6 +17,7 @@ import type { EtatSante } from '@/lib/v2/sante/importEtat';
 import { texteImport } from '@/lib/v2/sante/connexion';
 import { CATEGORIES_SANTE, resumeDemande } from '@/lib/v2/sante/typesSante';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** 27 octobre 2026 (refonte Pastel) : chaque bloc sur son pastel, avec son sticker (l'icone reste en Encre japonaise sans illustration) */
 function Bloc({ icon, nom, titre, texte, ink, fond }: { icon: IconName; nom: NomSticker; titre: string; texte: string; ink: string; fond: string }) {
@@ -60,7 +61,7 @@ export function Sante({ nav, busy, onConnect, onLater, platform = Platform.OS }:
   const [etape, setEtape] = useState<EtatSante>(lireEtatSante());
   useEffect(() => ecouterEtatSante(setEtape), []);
   const android = platform === 'android';
-  const nom = android ? 'Health Connect' : 'Apple Santé';
+  const nom = android ? 'Health Connect' : aTraduire('Apple Santé');
   // Les memes categories que la fenetre du systeme (lib/v2/sante/typesSante.ts), sans chiffre trompeur
   const resume = resumeDemande(platform);
   const lit = android

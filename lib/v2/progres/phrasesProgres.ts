@@ -18,6 +18,7 @@
  *  5. tes seances de la semaine. Rien de tout ca : pas de victoire (la ligne disparait).
  */
 import { traduire, traduirePluriel, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** sous ce rythme (kg par semaine), ta tendance est dite stable (meme seuil que la vue d'ensemble) */
 export const SEUIL_STABLE_KG_SEMAINE = 0.03;
@@ -106,7 +107,7 @@ function morceauRegularite(f: FaitsProgres): Morceau | null {
   const n = f.semaines ?? 0;
   if (n >= SEMAINES_REGULIER) return { cle: 'regularite', texte: traduire('{0} semaines d’affilée avec au moins une séance.', n), chiffre: null };
   const s = f.seancesSemaine ?? 0;
-  if (s >= 1) return { cle: 'seances', texte: traduirePluriel(s, s > 1, '{0} séance cette semaine.', '{0} séances cette semaine.', s), chiffre: null };
+  if (s >= 1) return { cle: 'seances', texte: traduirePluriel(s, s > 1, aTraduire('{0} séance cette semaine.'), aTraduire('{0} séances cette semaine.'), s), chiffre: null };
   return null;
 }
 
@@ -135,7 +136,7 @@ export function victoireDuJour(f: FaitsProgres, dejaDit: CleMorceau[] = phraseSe
   const n = f.semaines ?? 0;
   if (n >= SEMAINES_REGULIER && !dejaDit.includes('regularite')) return { texte: traduire('{0} semaines d’affilée à t’entraîner', n), source: 'regularite' };
   const s = f.seancesSemaine ?? 0;
-  if (s >= 1 && !dejaDit.includes('seances') && !dejaDit.includes('regularite')) return { texte: traduirePluriel(s, s > 1, '{0} séance cette semaine', '{0} séances cette semaine', s), source: 'seances' };
+  if (s >= 1 && !dejaDit.includes('seances') && !dejaDit.includes('regularite')) return { texte: traduirePluriel(s, s > 1, aTraduire('{0} séance cette semaine'), aTraduire('{0} séances cette semaine'), s), source: 'seances' };
   return null;
 }
 
@@ -147,7 +148,7 @@ export function phraseCorps(f: FaitsProgres): Phrase | null {
   let a: { texte: string; chiffre: string | null } | null = null;
   const k = p ? Math.max(0, Math.min(3, Math.floor(p.paliers))) : 0;
   if (p && objectifChiffre(f) && p.atteint) a = { texte: traduire('torii atteint'), chiffre: null };
-  else if (p && objectifChiffre(f) && k >= 1) a = { texte: traduirePluriel(k, k > 1, '{0} palier sur 4 franchi', '{0} paliers sur 4 franchis', k), chiffre: null };
+  else if (p && objectifChiffre(f) && k >= 1) a = { texte: traduirePluriel(k, k > 1, aTraduire('{0} palier sur 4 franchi'), aTraduire('{0} paliers sur 4 franchis'), k), chiffre: null };
   else if (p && p.rythme != null && Number.isFinite(p.rythme)) {
     if (Math.abs(p.rythme) < SEUIL_STABLE_KG_SEMAINE) a = { texte: traduire('ta tendance est stable'), chiffre: null };
     else {

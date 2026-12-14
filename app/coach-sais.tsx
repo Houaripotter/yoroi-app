@@ -26,6 +26,7 @@ import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 import { estProgrammePerso } from '@/lib/v2/programmes/registrePerso';
 import type { Niveau, Programme } from '@/lib/v2/programmes/types';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Teinte = 'creme' | 'bleu' | 'lilas' | 'menthe' | 'peche';
 /** La teinte et la petite ligne de chaque famille (maquette Coach2-B-Sais) ; sans ligne : ses jours */
@@ -34,9 +35,9 @@ const FAMILLES: Record<string, { teinte: Teinte; sous?: string }> = {
   'upper-lower': { teinte: 'bleu' },
   'push-pull': { teinte: 'lilas' },
   'full-body': { teinte: 'menthe' },
-  split: { teinte: 'creme', sous: 'Un muscle par jour' },
-  objectif: { teinte: 'peche', sous: 'Masse, sèche, fessiers' },
-  combat: { teinte: 'lilas', sous: 'Force, grip, sac de frappe' },
+  split: { teinte: 'creme', sous: aTraduire('Un muscle par jour') },
+  objectif: { teinte: 'peche', sous: aTraduire('Masse, sèche, fessiers') },
+  combat: { teinte: 'lilas', sous: aTraduire('Force, grip, sac de frappe') },
   sports: { teinte: 'menthe', sous: '5 km, 10 km, foot, padel' },
 };
 

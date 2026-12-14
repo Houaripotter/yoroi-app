@@ -55,19 +55,20 @@ import { router } from 'expo-router';
 import { M, P, R, vivants } from '@/components/messenger/habillage';
 // 21 novembre 2026 (Houari) : colonne de lecture sur iPad et Mac
 import { COLONNE_LECTURE } from '@/lib/messenger/disposition';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Onglet = 'rapide' | 'aligne4' | 'morpion' | 'quiz' | 'versus' | 'navale' | 'mines' | 'quisuisje' | 'calcul';
 /** Les jeux, avec leur règle en une phrase */
 const JEUX: { id: Onglet; titre: string; sous: string; sticker?: StickerName; image?: ImageSourcePropType }[] = [
-  { id: 'rapide', titre: 'Le plus rapide', sous: 'Normes bio : le premier juste gagne', sticker: 'eclair' },
-  { id: 'aligne4', titre: 'Aligne 4', sous: 'Fais tomber tes jetons, aligne-en quatre', image: EMOS.coeur },
-  { id: 'quisuisje', titre: 'Qui suis-je ?', sous: 'Un médicament caché, les indices arrivent', sticker: 'cerveau' },
-  { id: 'calcul', titre: 'Calcul de dose', sous: 'Combien de mL ? Le premier juste gagne', image: EMOS.coche },
-  { id: 'navale', titre: 'Bataille navale', sous: 'Coule les trois bateaux de l’autre', image: EMOS.bulle },
-  { id: 'mines', titre: 'Chasse aux mines', sous: 'Trouve les mines, chaque mine rejoue', image: EMOS.attention },
-  { id: 'morpion', titre: 'Morpion', sous: 'Trois à la suite, cœurs contre étoiles', image: EMOS.etoile },
-  { id: 'quiz', titre: 'Quiz à deux', sous: 'La même question, on compare', sticker: 'cerveau' },
-  { id: 'versus', titre: 'Versus du jour', sous: 'Ne pas confondre, à deux', sticker: 'eclair' },
+  { id: 'rapide', titre: aTraduire('Le plus rapide'), sous: aTraduire('Normes bio : le premier juste gagne'), sticker: 'eclair' },
+  { id: 'aligne4', titre: 'Aligne 4', sous: aTraduire('Fais tomber tes jetons, aligne-en quatre'), image: EMOS.coeur },
+  { id: 'quisuisje', titre: aTraduire('Qui suis-je ?'), sous: aTraduire('Un médicament caché, les indices arrivent'), sticker: 'cerveau' },
+  { id: 'calcul', titre: aTraduire('Calcul de dose'), sous: aTraduire('Combien de mL ? Le premier juste gagne'), image: EMOS.coche },
+  { id: 'navale', titre: 'Bataille navale', sous: aTraduire('Coule les trois bateaux de l’autre'), image: EMOS.bulle },
+  { id: 'mines', titre: aTraduire('Chasse aux mines'), sous: aTraduire('Trouve les mines, chaque mine rejoue'), image: EMOS.attention },
+  { id: 'morpion', titre: 'Morpion', sous: aTraduire('Trois à la suite, cœurs contre étoiles'), image: EMOS.etoile },
+  { id: 'quiz', titre: aTraduire('Quiz à deux'), sous: aTraduire('La même question, on compare'), sticker: 'cerveau' },
+  { id: 'versus', titre: aTraduire('Versus du jour'), sous: aTraduire('Ne pas confondre, à deux'), sticker: 'eclair' },
 ];
 
 const LIGNES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
@@ -222,8 +223,8 @@ export default function Jeux() {
 
   const phrase = useMemo(() => {
     if (fin === 'nul') return 'Match nul !';
-    if (fin) return fin === monSigne ? 'Tu as gagné !' : `${autre?.pseudo ?? 'L’autre'} a gagné !`;
-    return monTour ? 'À toi de jouer' : `${autre?.pseudo ?? 'L’autre'} réfléchit…`;
+    if (fin) return fin === monSigne ? aTraduire('Tu as gagné !') : `${autre?.pseudo ?? 'L’autre'} a gagné !`;
+    return monTour ? aTraduire('À toi de jouer') : `${autre?.pseudo ?? 'L’autre'} réfléchit…`;
   }, [fin, monSigne, monTour, autre]);
 
   /* ---------------------------------------------------------------- quiz à deux */

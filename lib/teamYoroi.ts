@@ -1,3 +1,4 @@
+import { aTraduire } from '@/lib/i18n/marqueur';
 // ============================================
 // YOROI - VOCABULAIRE TEAM YOROI
 // ============================================
@@ -203,7 +204,7 @@ export const RANK_MESSAGES = {
 export const TEAM_YOROI_BADGE = {
   id: 'team_yoroi_member',
   name: 'Membre Team Yoroi',
-  description: 'Tu fais partie de la famille. Bienvenue, champion.',
+  description: aTraduire('Tu fais partie de la famille. Bienvenue, champion.'),
   icon: '',
   rarity: 'legendary',
   unlockedAt: 'inscription',

@@ -16,6 +16,7 @@ import type { QuickActivity } from '@/lib/v2/nutrition/formulas';
 import { getAllMeasurements, getUserSettings } from '@/lib/storage';
 import { logger } from '@/lib/security/logger';
 import { traduire, DECIMAL, LOCALE } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type PhaseId = 'pre_training' | 'post_training' | 'fight_day' | 'recovery';
 type Meal = { timing: string; title: string; foods: string[]; macros: { protein: number; carbs: number; fat: number }; tips: string[] };
@@ -24,7 +25,7 @@ type Phase = { id: PhaseId; name: string; icon: NIconName; tone: Tone; descripti
 const PHASES: Phase[] = [
   {
     id: 'pre_training',
-    name: 'Avant l’entraînement',
+    name: aTraduire('Avant l’entraînement'),
     icon: 'bolt',
     tone: 'gold',
     description: traduire('Optimise ton énergie avant la séance'),
@@ -36,7 +37,7 @@ const PHASES: Phase[] = [
   },
   {
     id: 'post_training',
-    name: 'Après l’entraînement',
+    name: aTraduire('Après l’entraînement'),
     icon: 'dumbbell',
     tone: 'moss',
     description: traduire('Récupère mieux'),
@@ -47,7 +48,7 @@ const PHASES: Phase[] = [
   },
   {
     id: 'fight_day',
-    name: 'Jour de combat',
+    name: aTraduire('Jour de combat'),
     icon: 'swords',
     tone: 'red',
     description: traduire('Ton protocole du jour J'),

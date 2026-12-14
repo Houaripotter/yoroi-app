@@ -13,6 +13,7 @@ import { usePremium } from '@/context/PremiumContext';
 import { useYoroiTheme } from '@/components/yoroi/YoroiThemeProvider';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { CheckMark, GoldVein, PremiumBadge, PremiumButton, PremiumSeal } from './premiumKit';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface PremiumTeaserProps {
   title?: string;
@@ -33,9 +34,9 @@ const VARIANT_CONFIG: Record<string, { defaultTitle: string; defaultDesc: string
     features: ['Graphiques avancés et tendances', 'Comparaisons période par période', 'Conseils adaptés à tes données'],
   },
   detail: {
-    defaultTitle: 'Le détail complet',
-    defaultDesc: 'Mesures avancées et analyses approfondies avec Premium.',
-    features: ['Le détail de chaque séance', 'Phases et cycles analysés', 'Liens entre tes habitudes et tes résultats'],
+    defaultTitle: aTraduire('Le détail complet'),
+    defaultDesc: aTraduire('Mesures avancées et analyses approfondies avec Premium.'),
+    features: [aTraduire('Le détail de chaque séance'), aTraduire('Phases et cycles analysés'), aTraduire('Liens entre tes habitudes et tes résultats')],
   },
   default: {
     defaultTitle: 'Fonctionnalité Premium',

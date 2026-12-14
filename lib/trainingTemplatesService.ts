@@ -8,6 +8,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getSportName } from '@/lib/sports';
 import logger from '@/lib/security/logger';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export interface TrainingTemplate {
   id: string;
@@ -96,7 +97,7 @@ export const DEFAULT_TEMPLATES: TrainingTemplate[] = [
     type: 'Course',
     duration: 30,
     rpe: 4,
-    description: 'Z2, allure de conversation.',
+    description: aTraduire('Z2, allure de conversation.'),
     icon: 'Wind',
     color: '#06B6D4',
     isBuiltIn: true,
@@ -118,7 +119,7 @@ export const DEFAULT_TEMPLATES: TrainingTemplate[] = [
     type: 'Boxe',
     duration: 45,
     rpe: 8,
-    description: '5x3min sac, 1min repos.',
+    description: aTraduire('5x3min sac, 1min repos.'),
     icon: 'Swords',
     color: '#EF4444',
     isBuiltIn: true,

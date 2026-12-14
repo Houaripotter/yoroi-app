@@ -5,6 +5,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { addDays, isoLocal, parseLocalDate, shortDate, startOfToday } from './dates';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type PhaseKey = 'generale' | 'specifique' | 'affutage';
 export type LoadLevel = 'faible' | 'modere' | 'eleve' | 'max' | 'affutage';
@@ -67,7 +68,7 @@ export function generateCamp(totalWeeks: number, currentSessionsPerWeek: number,
   const phases: CampPhase[] = [
     {
       key: 'generale',
-      name: 'Préparation générale',
+      name: aTraduire('Préparation générale'),
       short: traduire('Générale'),
       kanji: '基',
       weeks: prepWeeks,
@@ -82,7 +83,7 @@ export function generateCamp(totalWeeks: number, currentSessionsPerWeek: number,
     },
     {
       key: 'specifique',
-      name: 'Préparation spécifique',
+      name: aTraduire('Préparation spécifique'),
       short: traduire('Spécifique'),
       kanji: '戦',
       weeks: specWeeks,

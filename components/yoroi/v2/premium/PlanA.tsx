@@ -25,6 +25,7 @@ import { storeRating } from '@/lib/v2/premium/offer';
 import type { ApercuNutrition } from '@/lib/v2/premium/apercus';
 import { LETTRES_JOURS } from '@/lib/v2/sante/anneauxJours';
 import { LOCALE, traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ===== Couleurs =====
 
@@ -460,12 +461,12 @@ export function NoteLigne() {
 // ===== 6. Gratuit pour toujours (emprunt a la maquette C) =====
 
 const GRATUIT: { nom: NomSticker; texte: string }[] = [
-  { nom: 'balance', texte: 'Ta pesée' },
-  { nom: 'carnet', texte: 'Tes séances' },
-  { nom: 'coach', texte: 'Ton coach' },
-  { nom: 'calendrier', texte: 'Ta semaine' },
-  { nom: 'sablier', texte: 'Les chronos' },
-  { nom: 'torii', texte: 'Le Dojo' },
+  { nom: 'balance', texte: aTraduire('Ta pesée') },
+  { nom: 'carnet', texte: aTraduire('Tes séances') },
+  { nom: 'coach', texte: aTraduire('Ton coach') },
+  { nom: 'calendrier', texte: aTraduire('Ta semaine') },
+  { nom: 'sablier', texte: aTraduire('Les chronos') },
+  { nom: 'torii', texte: aTraduire('Le Dojo') },
 ];
 
 export function CarteGratuit() {

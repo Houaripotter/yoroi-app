@@ -1,3 +1,4 @@
+import { aTraduire } from '@/lib/i18n/marqueur';
 /**
  * Competitions verifiees (16 octobre 2026). Houari ne savait pas d'ou venait « Championnat Regional PACA,
  * 7 novembre, Gymnase Borely, -80kg » : c'etait une competition inventee par une ancienne version de la demo
@@ -26,7 +27,7 @@ export type CompetitionVerifiee = {
 
 export const COMPETITIONS_VERIFIEES: CompetitionVerifiee[] = [
   {
-    nom: 'Open de Toulouse',
+    nom: aTraduire('Open de Toulouse'),
     debut: '2026-11-07',
     fin: '2026-11-08',
     lieu: 'MAM, Maison des activités multidisciplinaires',
@@ -35,7 +36,7 @@ export const COMPETITIONS_VERIFIEES: CompetitionVerifiee[] = [
     source: 'https://cfjjb.com/competitions/info/e39512cd-e9db-4163-b94e-40d15466dbc3/adulte-gi',
   },
   {
-    nom: 'Open de Corse',
+    nom: aTraduire('Open de Corse'),
     debut: '2026-11-14',
     lieu: 'Complexe sportif Calvi Balagne',
     ville: 'Calvi',
@@ -52,7 +53,7 @@ export const COMPETITIONS_VERIFIEES: CompetitionVerifiee[] = [
     source: 'https://ibjjf.com/events/paris-fall-international-open-ibjjf-jiu-jitsu-championship-2026',
   },
   {
-    nom: 'Open de Guilherand-Granges',
+    nom: aTraduire('Open de Guilherand-Granges'),
     debut: '2026-12-12',
     fin: '2026-12-13',
     lieu: 'Salle omnisports',
@@ -61,7 +62,7 @@ export const COMPETITIONS_VERIFIEES: CompetitionVerifiee[] = [
     source: 'https://cfjjb.com/competitions/info/c32b6717-1ef6-4ef6-913e-56c27189090e/adulte-gi',
   },
   {
-    nom: 'Open de Chilly Mazarin',
+    nom: aTraduire('Open de Chilly Mazarin'),
     debut: '2026-12-19',
     fin: '2026-12-20',
     lieu: 'Complexe sportif Jesse Owens',

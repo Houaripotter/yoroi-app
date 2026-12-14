@@ -28,6 +28,7 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { CeintureNouee, GrandeBarrette } from './CeintureNouee';
 import { LigneRubrique, Rubrique, teinteRubrique } from './Rubriques';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const VERT = '#1C6B45';
 const BOUTON = '#DCE3FF';
@@ -471,7 +472,7 @@ export function TapisPratiques({ etat, clubs, ouverte, onOuvrir, changer, enregi
     ? traduire('Tes sports, tes clubs et tes ceintures')
     : list.length === 1
       ? nomSport(list[0].sport)
-      : traduirePluriel(list.length, list.length > 1, '{0} sport pratiqué', '{0} sports pratiqués', list.length);
+      : traduirePluriel(list.length, list.length > 1, aTraduire('{0} sport pratiqué'), aTraduire('{0} sports pratiqués'), list.length);
 
   const retirer = (p: Pratique) => {
     appAlert(

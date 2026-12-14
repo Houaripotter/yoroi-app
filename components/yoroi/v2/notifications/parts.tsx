@@ -21,6 +21,7 @@ import { traduire, LOCALE, LANG } from '@/lib/i18n/tr';
 /** Hors français : l'heure « HH:MM » au format de la langue (« 6:30 PM », « 18:30 ») */
 const heureLocale = (t: string) => new Date(2026, 0, 1, parseInt(t, 10) || 0, parseInt(t.split(':')[1] ?? '0', 10) || 0).toLocaleTimeString(LOCALE, { hour: 'numeric', minute: '2-digit' });
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const NBSP = ' ';
 
@@ -191,7 +192,7 @@ export function DaysPicker({ value, onChange }: { value: number[]; onChange: (v:
   const presets: { label: string; days: number[] }[] = [
     { label: traduire('Tous les jours'), days: EVERY_DAY },
     { label: traduire('En semaine'), days: WEEKDAYS },
-    { label: 'Fin de semaine', days: [0, 6] },
+    { label: aTraduire('Fin de semaine'), days: [0, 6] },
   ];
   return (
     <View style={{ gap: 10 }}>

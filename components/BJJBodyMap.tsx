@@ -9,6 +9,7 @@ import { Star, Check, X, Search } from 'lucide-react-native';
 import { useTheme } from '@/lib/ThemeContext';
 import { traduire } from '@/lib/i18n/tr';
 import { IconeOuSticker } from '@/components/yoroi/v2/ui/StickerIcone';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const FAV_KEY = 'bjj_fav_submissions_v2';
 
@@ -118,23 +119,23 @@ const POINTS_GROUPS = [
     color: '#22C55E',
     actions: [
       { label: 'Sweep', pts: 2, desc: traduire('Renversement depuis garde') },
-      { label: "Genou sur l'estomac", pts: 2, desc: 'Knee on belly' },
+      { label: aTraduire("Genou sur l'estomac"), pts: 2, desc: 'Knee on belly' },
     ],
   },
   {
     label: 'SOL : 3 pts',
     color: '#10B981',
     actions: [
-      { label: 'Passage de garde', pts: 3, desc: 'Guard pass' },
+      { label: aTraduire('Passage de garde'), pts: 3, desc: 'Guard pass' },
     ],
   },
   {
     label: 'POSITIONS DOMINANTES : 4 pts',
     color: '#A855F7',
     actions: [
-      { label: 'Position montée', pts: 4, desc: 'Mount' },
-      { label: 'Montée arrière', pts: 4, desc: 'Back mount' },
-      { label: 'Contrôle du dos', pts: 4, desc: 'Back control' },
+      { label: aTraduire('Position montée'), pts: 4, desc: 'Mount' },
+      { label: aTraduire('Montée arrière'), pts: 4, desc: 'Back mount' },
+      { label: aTraduire('Contrôle du dos'), pts: 4, desc: 'Back control' },
       { label: 'Body triangle', pts: 4, desc: 'Body triangle dos' },
     ],
   },
@@ -147,8 +148,8 @@ const POINTS_GROUPS = [
       { label: 'Quasi sweep', pts: 1, desc: 'Near sweep' },
       { label: 'Quasi takedown', pts: 1, desc: 'Near takedown' },
       { label: 'Quasi passe', pts: 1, desc: 'Near guard pass' },
-      { label: 'Pénalité adv. +1', pts: 1, desc: '2e faute adverse' },
-      { label: 'Pénalité adv. +2', pts: 2, desc: '3e faute adverse' },
+      { label: aTraduire('Pénalité adv. +1'), pts: 1, desc: '2e faute adverse' },
+      { label: aTraduire('Pénalité adv. +2'), pts: 2, desc: '3e faute adverse' },
     ],
   },
 ];

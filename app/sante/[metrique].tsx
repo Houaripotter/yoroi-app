@@ -33,9 +33,10 @@ import { ChargementPetit } from '@/components/yoroi/v2/chargement/Chargement';
 import { P } from '@/components/yoroi/livePalette';
 import { ouvrirPaywall } from '@/lib/v2/premium/sources';
 import { traduire, JOURS_LETTRES } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const SOURCE_NAMES: Record<string, string> = {
-  apple_health: 'Apple Santé',
+  apple_health: aTraduire('Apple Santé'),
   apple_watch: 'Apple Watch',
   iphone: 'iPhone',
   health_connect: 'Health Connect',

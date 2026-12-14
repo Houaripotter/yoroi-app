@@ -45,6 +45,7 @@ import {
 import { getProfile } from './database';
 import { getSleepEntries } from './sleepService';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================
 // TYPES
@@ -107,7 +108,7 @@ export const STREAK_BADGES: Badge[] = [
   },
   {
     id: 'fortnight_warrior',
-    name: 'Athlète quinzaine',
+    name: aTraduire('Athlète quinzaine'),
     iconComponent: Flame,
     description: traduire('14 jours de streak consecutifs'),
     category: 'streak',
@@ -125,7 +126,7 @@ export const STREAK_BADGES: Badge[] = [
   },
   {
     id: 'fifty_days',
-    name: 'Cinquante jours',
+    name: aTraduire('Cinquante jours'),
     iconComponent: Flame,
     description: traduire('50 jours de streak consecutifs'),
     category: 'streak',
@@ -174,7 +175,7 @@ export const STREAK_BADGES: Badge[] = [
 export const WEIGHT_BADGES: Badge[] = [
   {
     id: 'first_step',
-    name: 'Premier pas',
+    name: aTraduire('Premier pas'),
     iconComponent: Scale,
     description: traduire('Premiere pesee enregistree'),
     category: 'weight',
@@ -237,7 +238,7 @@ export const WEIGHT_BADGES: Badge[] = [
   },
   {
     id: 'ultimate_warrior',
-    name: 'Athlète ultime',
+    name: aTraduire('Athlète ultime'),
     iconComponent: Crown,
     description: traduire('30 kg perdus au total'),
     category: 'weight',
@@ -277,7 +278,7 @@ export const WEIGHT_BADGES: Badge[] = [
 export const TRAINING_BADGES: Badge[] = [
   {
     id: 'first_training',
-    name: 'Premier combat',
+    name: aTraduire('Premier combat'),
     iconComponent: Dumbbell,
     description: traduire('5 entraînements completes'),
     category: 'training',
@@ -452,7 +453,7 @@ export const SPECIAL_BADGES: Badge[] = [
   },
   {
     id: 'weekend_warrior',
-    name: 'Athlète weekend',
+    name: aTraduire('Athlète weekend'),
     iconComponent: Calendar,
     description: traduire('Entraînement samedi et dimanche'),
     category: 'special',
@@ -461,7 +462,7 @@ export const SPECIAL_BADGES: Badge[] = [
   },
   {
     id: 'seven_days_straight',
-    name: 'Semaine parfaite',
+    name: aTraduire('Semaine parfaite'),
     iconComponent: Trophy,
     description: traduire('7 jours entraînement consecutifs'),
     category: 'special',
@@ -470,7 +471,7 @@ export const SPECIAL_BADGES: Badge[] = [
   },
   {
     id: 'perfect_month',
-    name: 'Mois parfait',
+    name: aTraduire('Mois parfait'),
     iconComponent: Crown,
     description: traduire('30 jours entraînement consecutifs'),
     category: 'special',
@@ -506,7 +507,7 @@ export const SPECIAL_BADGES: Badge[] = [
   },
   {
     id: 'sleep_master',
-    name: 'Maitre du sommeil',
+    name: aTraduire('Maitre du sommeil'),
     iconComponent: Moon,
     description: traduire('10 nuits avec 8h+ de sommeil'),
     category: 'special',
@@ -595,7 +596,7 @@ export const KNIGHT_BADGES: Badge[] = [
   },
   {
     id: 'knight_gold',
-    name: 'Chevalier d\'Or',
+    name: aTraduire('Chevalier d\'Or'),
     iconComponent: Crown,
     description: traduire('Elite des chevaliers, armure doree'),
     category: 'training',

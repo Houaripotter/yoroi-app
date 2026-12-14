@@ -6,6 +6,7 @@
  */
 
 import { traduire, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 export type IbjjfGender = 'male' | 'female';
 
 export type IbjjfCategory = {
@@ -26,7 +27,7 @@ export const IBJJF_MEN: IbjjfCategory[] = [
   { id: 'pluma', name: 'Pluma', maxWeight: 64 },
   { id: 'pena', name: 'Pena', maxWeight: 70 },
   { id: 'leve', name: 'Leve', maxWeight: 76 },
-  { id: 'medio', name: 'Médio', maxWeight: 82.3 },
+  { id: 'medio', name: aTraduire('Médio'), maxWeight: 82.3 },
   { id: 'meio_pesado', name: 'Meio-Pesado', maxWeight: 88.3 },
   { id: 'pesado', name: 'Pesado', maxWeight: 94.3 },
   { id: 'super_pesado', name: 'Super-Pesado', maxWeight: 100.5 },
@@ -39,7 +40,7 @@ export const IBJJF_WOMEN: IbjjfCategory[] = [
   { id: 'pluma', name: 'Pluma', maxWeight: 53.5 },
   { id: 'pena', name: 'Pena', maxWeight: 58.5 },
   { id: 'leve', name: 'Leve', maxWeight: 64 },
-  { id: 'medio', name: 'Médio', maxWeight: 69 },
+  { id: 'medio', name: aTraduire('Médio'), maxWeight: 69 },
   { id: 'meio_pesado', name: 'Meio-Pesado', maxWeight: 74 },
   { id: 'pesado', name: 'Pesado', maxWeight: 79.3 },
   { id: 'super_pesado', name: 'Super-Pesado', maxWeight: 999, minWeight: 79.3 },

@@ -68,6 +68,7 @@ import { traduire, traduirePluriel, LANG, jourMois } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { usePageLarge } from '@/lib/v2/nav/useGrandEcran';
 import { BentoEnfants, Case, LargeurPage } from '@/components/yoroi/v2/PageLarge';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const NB = ' ';
 const SHORT_MONTHS = [traduire('janv.'), traduire('févr.'), traduire('mars'), traduire('avr.'), traduire('mai'), traduire('juin'), traduire('juil.'), traduire('août'), traduire('sept.'), traduire('oct.'), traduire('nov.'), traduire('déc.')];
@@ -370,7 +371,7 @@ export default function Dojo() {
         case 'scene':
           return { key: 'scene', etat: e.etat, titre: traduire('Scène {0}', sceneProche!.nom), sous: traduire('à gagner avec ta série'), reste: traduirePluriel(palierSuivant!.reste, palierSuivant!.reste > 1, 'encore {0} jour d’affilée', 'encore {0} jours d’affilée', palierSuivant!.reste), visuel: <Image source={sceneProche!.image} style={{ width: 48, height: 48 }} resizeMode="cover" />, onPress: () => go('/dojo/boutique') };
         case 'niveau':
-          return { key: 'niveau', etat: e.etat, progres: e.progres, titre: traduire('{0} : {1}', sansTiret(traduire(niveauProche!.sportName)), niveauProche!.next?.name ?? ''), sous: traduirePluriel(niveauProche!.count, niveauProche!.count > 1, '{0} séance faite', '{0} séances faites', niveauProche!.count), reste: traduirePluriel(niveauProche!.remaining, niveauProche!.remaining > 1, 'encore {0} séance', 'encore {0} séances', niveauProche!.remaining), visuel: <LevelPlate color={niveauProche!.next?.color ?? niveauProche!.belt.color} edge={niveauProche!.next?.edge ?? niveauProche!.belt.edge} size={30} />, onPress: () => go('/dojo/ceintures') };
+          return { key: 'niveau', etat: e.etat, progres: e.progres, titre: traduire('{0} : {1}', sansTiret(traduire(niveauProche!.sportName)), niveauProche!.next?.name ?? ''), sous: traduirePluriel(niveauProche!.count, niveauProche!.count > 1, aTraduire('{0} séance faite'), aTraduire('{0} séances faites'), niveauProche!.count), reste: traduirePluriel(niveauProche!.remaining, niveauProche!.remaining > 1, 'encore {0} séance', 'encore {0} séances', niveauProche!.remaining), visuel: <LevelPlate color={niveauProche!.next?.color ?? niveauProche!.belt.color} edge={niveauProche!.next?.edge ?? niveauProche!.belt.edge} size={30} />, onPress: () => go('/dojo/ceintures') };
         case 'rang':
         default:
           return { key: 'rang', etat: e.etat, titre: traduire('Rang {0} : {1}', rank.index + 2, rangNom(rank.index + 1, u)), sous: traduire('la suite de ton chemin'), reste: traduire('encore {0}{1}XP', formatXp(resteRang), NB), visuel: rondImage(imageDuRang(espace.personnage, Math.min(4, rank.index + 1), u).image ?? cons.piece.image), onPress: () => go('/dojo/rangs') };
@@ -841,7 +842,7 @@ function WeekTile({ w }: { w: WeekStatus }) {
   let border = 'transparent';
   let color: string = c.textSecondary;
   // 6 décembre 2026 : « 8 sur 3 » se lisait mal ; au dessus de l'objectif, on dit simplement le nombre de séances
-  let label = w.count > w.goal ? traduirePluriel(w.count, w.count > 1, "{0} séance", "{0} séances", w.count) : traduire("{0} sur {1}", w.count, w.goal);
+  let label = w.count > w.goal ? traduirePluriel(w.count, w.count > 1, aTraduire("{0} séance"), aTraduire("{0} séances"), w.count) : traduire("{0} sur {1}", w.count, w.goal);
   let dashed = false;
   if (w.status === 'tenue') {
     bg = c.primary;

@@ -7,6 +7,7 @@
 import { MORE_METRICS } from './metricsMore';
 import type { NewMetricKey } from './metricsMore';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type Family = 'activite' | 'mobilite' | 'energie' | 'coeur' | 'souffle' | 'sommeil' | 'recuperation' | 'corps' | 'environnement' | 'nutrition';
 
@@ -291,7 +292,7 @@ export const METRICS: MetricDef[] = [
     key: 'cadence-pas',
     label: traduire('Cadence de pas'),
     family: 'activite',
-    unit: 'pas/min',
+    unit: aTraduire('pas/min'),
     kind: 'avg',
     digits: 0,
     upIsGood: null,
@@ -640,7 +641,7 @@ export const METRICS: MetricDef[] = [
   },
   {
     key: 'tour-de-taille',
-    label: 'Tour de taille',
+    label: aTraduire('Tour de taille'),
     family: 'corps',
     unit: 'cm',
     kind: 'latest',

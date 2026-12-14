@@ -81,6 +81,7 @@ import { traduire, traduirePluriel, LANG } from '@/lib/i18n/tr';
 import { ecrireAuSupport } from '@/lib/v2/support/ecrireSupport';
 import { sticker } from '@/components/yoroi/v2/stickers';
 import { Laurier } from '@/components/yoroi/v2/premium/Preuve';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const CASTLE = require('@/assets/avatars/app/monde/fonds/verticale_chateau.webp');
 const APPLE_EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
@@ -1042,7 +1043,7 @@ function ChiffresInk({ texte, couleur, size, weight, color, style }: { texte: st
 function NoteLauriers({ couleur, gris }: { couleur: string; gris: string }) {
   const note = storeRating();
   if (!note) return null;
-  const texte = traduirePluriel(note.total, note.total > 1, '{0} sur {1} · {2} note', '{0} sur {1} · {2} notes', note.note, note.stores, note.total);
+  const texte = traduirePluriel(note.total, note.total > 1, aTraduire('{0} sur {1} · {2} note'), aTraduire('{0} sur {1} · {2} notes'), note.note, note.stores, note.total);
   return (
     <View style={{ alignItems: 'center' }} accessible accessibilityLabel={texte}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>

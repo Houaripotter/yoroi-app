@@ -13,6 +13,7 @@ import Svg, { Path, Line as SvgLine, Circle as SvgCircle, Text as SvgText } from
 import { SLEEP_DURATION_RANGES } from '@/lib/healthRanges';
 import { formatHoursHM } from '@/lib/formatDuration';
 import { useI18n } from '@/lib/I18nContext';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface SommeilTabProps {
   sleep: any;
@@ -202,11 +203,11 @@ export const SommeilTab: React.FC<SommeilTabProps> = React.memo(({
   const gaugeExplanation = useMemo(() => {
     if (!sleepScore) return null;
     if (sleepScore.grade === 'A') {
-      return { text: 'Ton sommeil est optimal. Durée et phases idéales. Continue ainsi !', tips: [] as string[] };
+      return { text: aTraduire('Ton sommeil est optimal. Durée et phases idéales. Continue ainsi !'), tips: [] as string[] };
     }
     if (sleepScore.grade === 'B') {
       return {
-        text: 'Bon sommeil, quelques axes d\'amélioration possibles.',
+        text: aTraduire('Bon sommeil, quelques axes d\'amélioration possibles.'),
         tips: [
           avgHours < 7 ? 'Vise 7 à 9h de sommeil par nuit' : null,
           sleepPhasesData.avgDeep < 60 ? 'Ton sommeil profond est un peu court, évite les écrans 1h avant de dormir' : null,
@@ -216,7 +217,7 @@ export const SommeilTab: React.FC<SommeilTabProps> = React.memo(({
     }
     if (sleepScore.grade === 'C') {
       return {
-        text: 'Ton sommeil est insuffisant. Voici ce que tu peux améliorer :',
+        text: aTraduire('Ton sommeil est insuffisant. Voici ce que tu peux améliorer :'),
         tips: [
           avgHours < 6 ? 'Tu dors trop peu, vise au minimum 7h par nuit' : null,
           'Garde des heures fixes pour le coucher et le lever',
@@ -226,7 +227,7 @@ export const SommeilTab: React.FC<SommeilTabProps> = React.memo(({
       };
     }
     return {
-      text: 'Ton sommeil est sérieusement déficient. Priorité absolue :',
+      text: aTraduire('Ton sommeil est sérieusement déficient. Priorité absolue :'),
       tips: [
         'Tu dors bien moins que les 7h recommandées',
         'Consulte un médecin si ce manque de sommeil dure depuis plusieurs semaines',
@@ -399,8 +400,8 @@ export const SommeilTab: React.FC<SommeilTabProps> = React.memo(({
             const phases = [
               { label: 'Profond', value: avgDeep, color: '#312E81', pct: (avgDeep / totalPhases * 100) },
               { label: 'REM', value: avgRem, color: '#6366F1', pct: (avgRem / totalPhases * 100) },
-              { label: 'Léger', value: avgCore, color: '#818CF8', pct: (avgCore / totalPhases * 100) },
-              { label: 'Éveillé', value: avgAwake, color: '#C7D2FE', pct: (avgAwake / totalPhases * 100) },
+              { label: aTraduire('Léger'), value: avgCore, color: '#818CF8', pct: (avgCore / totalPhases * 100) },
+              { label: aTraduire('Éveillé'), value: avgAwake, color: '#C7D2FE', pct: (avgAwake / totalPhases * 100) },
             ].filter(p => p.value > 0);
             return (
               <View style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}>

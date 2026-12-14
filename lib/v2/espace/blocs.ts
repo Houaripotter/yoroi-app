@@ -7,6 +7,7 @@
  * et des seances) ; elle reste dans les rappels de notifications et sur l'ecran /citations.
  */
 import type { AccueilBloc } from '@/lib/v2/espace';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type BlocMeta = { id: AccueilBloc; label: string; sub: string; icon: string };
 
@@ -14,15 +15,15 @@ export type BlocMeta = { id: AccueilBloc; label: string; sub: string; icon: stri
 export const FIXED_BLOCS: AccueilBloc[] = ['poids', 'semaine', 'prochaine_seance'];
 
 const ALL_BLOCS: BlocMeta[] = [
-  { id: 'poids', label: 'Ton poids', sub: 'Ta courbe sur 30 jours', icon: 'scale' },
-  { id: 'semaine', label: 'Ta semaine', sub: 'Tes séances de la semaine', icon: 'calendar' },
-  { id: 'prochaine_seance', label: 'Prochaine séance', sub: 'Ce qui est prévu', icon: 'dumbbell' },
-  { id: 'mensurations', label: 'Mensurations', sub: 'Ton tour de taille et tes mesures', icon: 'ruler' },
-  { id: 'hydratation', label: 'Hydratation', sub: 'Ton eau du jour, en un geste', icon: 'drop' },
-  { id: 'sommeil', label: 'Sommeil', sub: 'Ta dernière nuit', icon: 'moon' },
-  { id: 'forme', label: 'Ta récupération', sub: 'Ton score du jour, sur 100', icon: 'pulse' },
-  { id: 'records', label: 'Tes records', sub: 'Ton dernier record', icon: 'trophy' },
-  { id: 'competition', label: 'Prochaine compétition', sub: 'Le compte à rebours', icon: 'swords' },
+  { id: 'poids', label: aTraduire('Ton poids'), sub: aTraduire('Ta courbe sur 30 jours'), icon: 'scale' },
+  { id: 'semaine', label: aTraduire('Ta semaine'), sub: aTraduire('Tes séances de la semaine'), icon: 'calendar' },
+  { id: 'prochaine_seance', label: aTraduire('Prochaine séance'), sub: aTraduire('Ce qui est prévu'), icon: 'dumbbell' },
+  { id: 'mensurations', label: 'Mensurations', sub: aTraduire('Ton tour de taille et tes mesures'), icon: 'ruler' },
+  { id: 'hydratation', label: 'Hydratation', sub: aTraduire('Ton eau du jour, en un geste'), icon: 'drop' },
+  { id: 'sommeil', label: 'Sommeil', sub: aTraduire('Ta dernière nuit'), icon: 'moon' },
+  { id: 'forme', label: aTraduire('Ta récupération'), sub: aTraduire('Ton score du jour, sur 100'), icon: 'pulse' },
+  { id: 'records', label: aTraduire('Tes records'), sub: aTraduire('Ton dernier record'), icon: 'trophy' },
+  { id: 'competition', label: aTraduire('Prochaine compétition'), sub: aTraduire('Le compte à rebours'), icon: 'swords' },
 ];
 
 /** Les blocs que l'utilisateur peut ajouter, retirer et ordonner sous le haut fixe */

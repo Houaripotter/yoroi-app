@@ -10,12 +10,13 @@ import { muscleDevine } from '@/lib/v2/import/repriseHevy';
 import { plierHevy } from '@/lib/v2/import/nomsHevy';
 import { LONGUEUR_NOM_MACHINE, machineDe } from './machinesPerso';
 import type { MachinePerso } from './machinesPerso';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /**
  * Consigne a copier pour l'IA de l'utilisateur (comme l'import de pesees par photo) : il lui envoie ses captures
  * d'ecran de routines, et colle la reponse ici. YOROI n'envoie rien a aucune IA. Texte francais, traduit a l'affichage.
  */
-export const CONSIGNE_IA_MACHINES = 'Lis mes captures d’écran de routines de musculation. Rends seulement la liste des noms d’exercices, un par ligne, écrits exactement comme sur les captures, sans numéro, sans séries ni charges, sans doublon.';
+export const CONSIGNE_IA_MACHINES = aTraduire('Lis mes captures d’écran de routines de musculation. Rends seulement la liste des noms d’exercices, un par ligne, écrits exactement comme sur les captures, sans numéro, sans séries ni charges, sans doublon.');
 
 /** Les noms d'une liste collee : un par ligne (puces, numeros, series « 3x10 » et charges retires) */
 export function lireListeNoms(texte: string): string[] {

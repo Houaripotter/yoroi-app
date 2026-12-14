@@ -16,6 +16,7 @@ import type { CarnetIllus } from './images';
 import { Illus } from './nav';
 import { niceName } from '@/lib/v2/carnet/records';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Step = 'sport' | 'muscle' | 'exercise' | 'custom';
 
@@ -34,7 +35,7 @@ const SPORTS: { name: string; label: string; hasMuscles: boolean; groups: string
 const MUSCLES: { label: string; group: string }[] = [
   { label: 'Pectoraux', group: 'Pectoraux' },
   { label: traduire('Dos'), group: 'Dos' },
-  { label: 'Épaules', group: 'Epaules' },
+  { label: aTraduire('Épaules'), group: 'Epaules' },
   { label: 'Bras', group: 'Bras' },
   { label: 'Jambes', group: 'Jambes' },
   { label: 'Abdos', group: 'Abdos' },

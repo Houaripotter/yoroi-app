@@ -9,6 +9,7 @@ import { deleteMeasurement as deleteLegacyMeasurement, getAllMeasurements as get
 import type { BodyMeasurement } from '@/lib/bodyComposition';
 import { logger } from '@/lib/security/logger';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type MeasureKey = 'chest' | 'waist' | 'navel' | 'hips' | 'shoulders' | 'neck' | 'armL' | 'armR' | 'thighL' | 'thighR' | 'calfL' | 'calfR' | 'forearmL' | 'forearmR';
 
@@ -19,7 +20,7 @@ export type MeasurePoint = { id?: number; date: string } & Partial<Record<Measur
 
 export const MEASURE_FIELDS: { key: MeasureKey; label: string; group: 'haut' | 'tronc' | 'bras' | 'jambes' }[] = [
   { key: 'neck', label: 'Cou', group: 'haut' },
-  { key: 'shoulders', label: 'Épaules', group: 'haut' },
+  { key: 'shoulders', label: aTraduire('Épaules'), group: 'haut' },
   { key: 'chest', label: 'Poitrine', group: 'tronc' },
   { key: 'waist', label: 'Taille', group: 'tronc' },
   { key: 'navel', label: 'Nombril', group: 'tronc' },
@@ -35,7 +36,7 @@ export const MEASURE_FIELDS: { key: MeasureKey; label: string; group: 'haut' | '
 ];
 
 export const VIEW_FIELDS: { key: ViewKey; label: string; long: string; good: 'up' | 'down' | 'none' }[] = [
-  { key: 'shoulders', label: 'Épaules', long: traduire('Tour d’épaules'), good: 'up' },
+  { key: 'shoulders', label: aTraduire('Épaules'), long: traduire('Tour d’épaules'), good: 'up' },
   { key: 'chest', label: 'Poitrine', long: traduire('Tour de poitrine'), good: 'up' },
   { key: 'arm', label: 'Bras', long: traduire('Tour de bras'), good: 'up' },
   { key: 'forearm', label: traduire('Avant bras'), long: traduire('Tour d’avant bras'), good: 'up' },

@@ -7,6 +7,7 @@
  */
 import type { ImageSourcePropType } from 'react-native';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const VIE_SCENE_IDS = ['vie_pompier', 'vie_militaire', 'vie_soignant', 'vie_soignant_nuit', 'vie_policier', 'vie_cuisinier', 'vie_batiment', 'vie_motard', 'vie_surf', 'vie_skate', 'vie_basket', 'vie_foot', 'vie_rugby', 'vie_velo', 'vie_montagne', 'vie_natation', 'vie_danse', 'vie_escalade', 'vie_tennis', 'vie_halterophilie', 'vie_street', 'vie_chevalier', 'vie_viking', 'vie_gladiateur', 'vie_spartiate', 'vie_astronaute', 'vie_futuriste', 'vie_ninja_moderne', 'vie_sauveteur', 'vie_mecanicien', 'vie_agriculteur', 'vie_pilote', 'vie_ski', 'vie_golf', 'vie_equitation', 'vie_kayak', 'vie_pirate', 'vie_cowboy', 'vie_explorateur'] as const;
 export type VieSceneId = (typeof VIE_SCENE_IDS)[number];
@@ -42,7 +43,7 @@ export const SCENES_VIE: SceneVie[] = [
   { id: 'vie_montagne', pack: 'montagne', nom: 'Sentier alpin', description: traduire('Le lac turquoise et les sommets enneigés'), focus: 0.4, sombre: false, image: require('@/assets/avatars/app/packs_vie/scenes/montagne.webp') },
   { id: 'vie_natation', pack: 'natation', nom: 'Piscine olympique', description: traduire('Les lignes d’eau et la grande verrière'), focus: 0.4, sombre: false, image: require('@/assets/avatars/app/packs_vie/scenes/natation.webp') },
   { id: 'vie_danse', pack: 'danse', nom: traduire('Studio de danse'), description: traduire('Les miroirs, la barre et le parquet'), focus: 0.4, sombre: false, image: require('@/assets/avatars/app/packs_vie/scenes/danse.webp') },
-  { id: 'vie_escalade', pack: 'escalade', nom: 'Salle d’escalade', description: traduire('Les murs couverts de prises'), focus: 0.4, sombre: false, image: require('@/assets/avatars/app/packs_vie/scenes/escalade.webp') },
+  { id: 'vie_escalade', pack: 'escalade', nom: aTraduire('Salle d’escalade'), description: traduire('Les murs couverts de prises'), focus: 0.4, sombre: false, image: require('@/assets/avatars/app/packs_vie/scenes/escalade.webp') },
   { id: 'vie_tennis', pack: 'tennis', nom: 'Court en terre battue', description: traduire('La terre orange, le filet et les arbres'), focus: 0.4, sombre: false, image: require('@/assets/avatars/app/packs_vie/scenes/tennis.webp') },
   { id: 'vie_halterophilie', pack: 'halterophilie', nom: traduire('Salle d’haltérophilie'), description: traduire('Le plateau de bois et les barres chargées'), focus: 0.4, sombre: true, image: require('@/assets/avatars/app/packs_vie/scenes/halterophilie.webp') },
   { id: 'vie_street', pack: 'street', nom: traduire('Parc de street workout'), description: traduire('Les barres face à la mer au couchant'), focus: 0.4, sombre: false, image: require('@/assets/avatars/app/packs_vie/scenes/street.webp') },

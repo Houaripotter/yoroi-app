@@ -108,6 +108,7 @@ import { MusclesSemaine } from '@/components/yoroi/v2/seances/MusclesSemaine';
 import { musclesSemaine } from '@/lib/v2/seances/weekSummary';
 import { frequenceSemaine } from '@/lib/v2/frequence/deuxFois';
 import { useWindowDimensions } from 'react-native';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** 80 kg plutot que 80,0 kg, une decimale sinon (comme la carte Poids de l'accueil) */
 const kgShort = (v: number) => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : formatKg(v));
@@ -117,11 +118,11 @@ const CLE_THEME = 'yoroi.progres.theme';
 
 /** Le titre et la phrase de chaque theme quand il n'a pas encore de chiffre (les intros d'avant, rien ne disparait) */
 const INTRO: Record<ThemeProgres, { titre: string; phraseTitre: string; sub: string }> = {
-  Corps: { titre: 'Ton corps', phraseTitre: 'Ton corps en une phrase', sub: 'Ton poids, ta composition et tes mensurations, mesure après mesure.' },
-  Force: { titre: 'Ta force', phraseTitre: 'Ta force en une phrase', sub: 'Ton maximum estimé, tes séries par muscle et tes kilos soulevés.' },
-  Cardio: { titre: 'Ton endurance', phraseTitre: 'Ton endurance en une phrase', sub: 'Tes séances et leur durée semaine après semaine, ton effort et ton année.' },
-  Santé: { titre: 'Ta santé', phraseTitre: 'Ta santé en une phrase', sub: 'Ta montre, ton sommeil, ton cœur, ta nutrition et tes soins.' },
-  Photos: { titre: 'Tes photos', phraseTitre: 'Tes photos en une phrase', sub: 'Ta transformation en images. Elles restent sur ton téléphone.' },
+  Corps: { titre: aTraduire('Ton corps'), phraseTitre: aTraduire('Ton corps en une phrase'), sub: aTraduire('Ton poids, ta composition et tes mensurations, mesure après mesure.') },
+  Force: { titre: aTraduire('Ta force'), phraseTitre: aTraduire('Ta force en une phrase'), sub: aTraduire('Ton maximum estimé, tes séries par muscle et tes kilos soulevés.') },
+  Cardio: { titre: aTraduire('Ton endurance'), phraseTitre: aTraduire('Ton endurance en une phrase'), sub: aTraduire('Tes séances et leur durée semaine après semaine, ton effort et ton année.') },
+  Santé: { titre: aTraduire('Ta santé'), phraseTitre: aTraduire('Ta santé en une phrase'), sub: aTraduire('Ta montre, ton sommeil, ton cœur, ta nutrition et tes soins.') },
+  Photos: { titre: aTraduire('Tes photos'), phraseTitre: aTraduire('Tes photos en une phrase'), sub: aTraduire('Ta transformation en images. Elles restent sur ton téléphone.') },
 };
 
 /** Ton poids et ton objectif : une seule lecture (plan, etat, sens, chemin), partagee par la phrase et la carte */
@@ -362,7 +363,7 @@ export default function Progres() {
     return [
       { cle: 'records', label: traduire('Records'), valeur: String(nbRecords), sous: faits.record ? traduire('dernier : {0}', quandRelatif(faits.record.date, today)) : traduire('à battre'), couleurSous: teinte('creme').encre, onPress: () => router.push('/records' as any) },
       { cle: 'suivis', label: traduire('Exercices'), valeur: String(nbLifts), sous: traduire('suivis'), couleurSous: teinte('bleu').encre, onPress: () => router.push('/force-detail' as any) },
-      { cle: 'semaine', label: traduire('Cette semaine'), valeur: String(faits.seancesSemaine ?? 0), sous: traduirePluriel(faits.seancesSemaine ?? 0, (faits.seancesSemaine ?? 0) > 1, 'séance', 'séances'), couleurSous: teinte('menthe').encre },
+      { cle: 'semaine', label: traduire('Cette semaine'), valeur: String(faits.seancesSemaine ?? 0), sous: traduirePluriel(faits.seancesSemaine ?? 0, (faits.seancesSemaine ?? 0) > 1, aTraduire('séance'), aTraduire('séances')), couleurSous: teinte('menthe').encre },
     ];
   }, [trainings, faits.record, faits.seancesSemaine, today, router]);
   const casesCardio: CaseChiffre[] = useMemo(() => {
@@ -375,7 +376,7 @@ export default function Progres() {
     const sur8 = trainings.filter((t) => Date.parse(`${(t.date || '').slice(0, 10)}T12:00:00`) >= debut).length;
     return [
       { cle: 'rythme', label: traduire('Par semaine'), valeur: num(sur8 / 8, 1), sous: traduire('séances en moyenne'), couleurSous: teinte('menthe').encre, onPress: () => router.push('/activity-history' as any) },
-      { cle: 'duree', label: traduire('Ce mois'), valeur: formatDuration(minutes), sous: traduirePluriel(du.length, du.length > 1, '{0} séance', '{0} séances', du.length), couleurSous: teinte('bleu').encre },
+      { cle: 'duree', label: traduire('Ce mois'), valeur: formatDuration(minutes), sous: traduirePluriel(du.length, du.length > 1, aTraduire('{0} séance'), aTraduire('{0} séances'), du.length), couleurSous: teinte('bleu').encre },
       { cle: 'km', label: traduire('Distance'), valeur: num(km, 1), suffixe: 'km', sous: traduire('ce mois'), couleurSous: teinte('creme').encre },
     ];
   }, [trainings, today, router]);

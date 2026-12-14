@@ -17,19 +17,20 @@ import { ChargementBloc } from '@/components/yoroi/v2/chargement/Chargement';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Liste du module conservee pour les anciens appelants */
 export const MUSCLE_OPTIONS = [
   { label: 'Pectoraux', key: 'Pectoraux' },
   { label: traduire('Dos'), key: 'Dos' },
-  { label: 'Épaules', key: 'Épaules' },
+  { label: aTraduire('Épaules'), key: 'Épaules' },
   { label: 'Biceps', key: 'Biceps' },
   { label: 'Triceps', key: 'Triceps' },
   { label: 'Jambes', key: 'Jambes' },
   { label: 'Fessiers', key: 'Fessiers' },
   { label: 'Mollets', key: 'Mollets' },
   { label: traduire('Abdos / Core'), key: 'Abdos / Core' },
-  { label: 'Avant bras', key: 'Avant-bras' },
+  { label: aTraduire('Avant bras'), key: 'Avant-bras' },
 ];
 
 /** Ouvre une video : dans YOROI si elle est sur le telephone, dans son application si c'est un lien */

@@ -26,6 +26,7 @@ import { getSportName } from '@/lib/sports';
 import { FAMILLES, familleSport } from './SemaineCouleurs';
 import { Riche, useColors } from './ui';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const SOURCES_PLAN_SPORT = ['swift2014', 'verheggen2016', 'johns2014', 'wewege2017', 'keating2017', 'donnelly2009'];
 
@@ -73,7 +74,7 @@ export function PlanSport({ sessions, sports, partie = 'tout' }: { sessions: num
       couleur: FAMILLES.combat.couleur,
       fond: FAMILLES.combat.teinte,
       texte: n
-        ? traduirePluriel(n, n > 1, '{0} séance, ce peut être une marche ou un tabata. Pour le gras perdu, cardio tranquille et fractionné font **à peu près pareil** : le fractionné fait surtout **gagner du temps**.', '{0} séances, ce peut être des marches ou des tabata. Pour le gras perdu, cardio tranquille et fractionné font **à peu près pareil** : le fractionné fait surtout **gagner du temps**.', n)
+        ? traduirePluriel(n, n > 1, aTraduire('{0} séance, ce peut être une marche ou un tabata. Pour le gras perdu, cardio tranquille et fractionné font **à peu près pareil** : le fractionné fait surtout **gagner du temps**.'), aTraduire('{0} séances, ce peut être des marches ou des tabata. Pour le gras perdu, cardio tranquille et fractionné font **à peu près pareil** : le fractionné fait surtout **gagner du temps**.'), n)
         : traduire('Marche ou tabata ? Pour le gras perdu, cardio tranquille et fractionné font **à peu près pareil** : le fractionné fait surtout **gagner du temps**.'),
     },
     {

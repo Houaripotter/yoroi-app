@@ -12,11 +12,12 @@ import { MOODS, loadRessenti, saveRessenti } from '@/lib/v2/seance/ressenti';
 import type { Ressenti } from '@/lib/v2/seance/ressenti';
 import { traduire } from '@/lib/i18n/tr';
 import { carteBlanche } from '@/components/yoroi/v2/seance/pastel';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const STAR = 'M12 3.2l2.7 5.5 6 .9-4.35 4.2 1.03 6-5.38-2.83-5.38 2.83 1.03-6L3.3 9.6l6-.9z';
 // cles francaises, traduites au rendu (la langue peut changer apres le chargement du module)
-const RATING_WORDS = ['', 'Séance à oublier', 'Séance moyenne', 'Séance correcte', 'Bonne séance', 'Excellente séance'];
-const TECH_WORDS = ['', 'À revoir', 'Fragile', 'Correcte', 'Propre', 'Parfaite'];
+const RATING_WORDS = ['', aTraduire('Séance à oublier'), aTraduire('Séance moyenne'), aTraduire('Séance correcte'), aTraduire('Bonne séance'), aTraduire('Excellente séance')];
+const TECH_WORDS = ['', aTraduire('À revoir'), 'Fragile', 'Correcte', 'Propre', 'Parfaite'];
 
 function tap(success?: boolean) {
   try {

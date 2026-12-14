@@ -14,6 +14,7 @@ import type { ExoProgramme } from '@/lib/v2/programmes/types';
 import { versUnitePoids } from '@/lib/v2/unitePoids';
 import type { UnitePoids } from '@/lib/v2/unitePoids';
 import { DECIMAL, traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type SemainesResume = 4 | 8;
 
@@ -292,10 +293,10 @@ export function fabriquerResume(d: DonneesResume, choix: ChoixResume): string {
 export type IdDemande = 'analyse' | 'programme' | 'stagne' | 'aucune';
 
 export const DEMANDES: { id: IdDemande; libelle: string }[] = [
-  { id: 'analyse', libelle: 'Analyse mes dernières semaines' },
-  { id: 'programme', libelle: 'Crée moi un programme de 8 semaines' },
-  { id: 'stagne', libelle: 'Pourquoi je stagne au développé couché' },
-  { id: 'aucune', libelle: 'Juste mes données' },
+  { id: 'analyse', libelle: aTraduire('Analyse mes dernières semaines') },
+  { id: 'programme', libelle: aTraduire('Crée moi un programme de 8 semaines') },
+  { id: 'stagne', libelle: aTraduire('Pourquoi je stagne au développé couché') },
+  { id: 'aucune', libelle: aTraduire('Juste mes données') },
 ];
 
 /** Le libellé affiché d'une demande, traduit (appels littéraux : voir nomsJours) */

@@ -27,6 +27,7 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export default function MesSeances() {
   const { theme } = useYoroiTheme();
@@ -95,7 +96,7 @@ export default function MesSeances() {
           const vus = noms.slice(0, 4);
           const reste = noms.length - vus.length;
           const quand = s.faiteLe
-            ? traduirePluriel(s.fois, s.fois > 1, 'Faite {0}, {1} fois', 'Faite {0}, {1} fois', traduire(relativeDay(s.faiteLe)), s.fois)
+            ? traduirePluriel(s.fois, s.fois > 1, aTraduire('Faite {0}, {1} fois'), aTraduire('Faite {0}, {1} fois'), traduire(relativeDay(s.faiteLe)), s.fois)
             : traduire('Pas encore faite');
           return (
             <View key={s.id} style={[carteBlanche(c.surface, c.divider), { borderRadius: 24, padding: 16, gap: 14 }]}>

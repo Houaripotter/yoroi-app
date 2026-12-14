@@ -5,6 +5,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DeviceEventEmitter } from 'react-native';
 import logger from '@/lib/security/logger';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const TAB_ORDER_KEY = '@yoroi_tab_order';
 export const TAB_ORDER_CHANGED_EVENT = 'YOROI_TAB_ORDER_CHANGED';
@@ -27,7 +28,7 @@ export const DEFAULT_TAB_ORDER: TabItem[] = [
   { id: 'planning', label: 'Planning',  icon: 'Calendar', order: 0, side: 'right', enabled: true },
   { id: 'more',     label: 'Outils',    icon: 'Wrench',   order: 1, side: 'right', enabled: true },
   // { id: 'profile' }, supprimé : onglet inexistant dans la navigation
-  { id: 'settings', label: 'Réglages',  icon: 'Settings', order: 2, side: 'right', enabled: true },
+  { id: 'settings', label: aTraduire('Réglages'),  icon: 'Settings', order: 2, side: 'right', enabled: true },
 ];
 
 export const getTabOrder = async (): Promise<TabItem[]> => {

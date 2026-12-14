@@ -34,6 +34,7 @@ import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 import type { Programme } from '@/lib/v2/programmes/types';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { miroirSiRTL } from '@/lib/v2/rtl';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** La grande carte indigo, comme « Note ta séance » : texte à gauche, personnage à droite. onPress : l'appelant fait le retour haptique. */
 export function CarteIllustree({ surtitre, titre, texte, puces, image, children, onPress, label, style }: {
@@ -978,7 +979,7 @@ export function LigneEtudes({ sources }: { sources: string[] }) {
   const [ouvert, setOuvert] = useState(false);
   const liste = sources.map((id) => ({ id, s: sourceParId(id) })).filter((x) => !!x.s);
   if (!liste.length) return null;
-  const titre = traduirePluriel(liste.length, liste.length > 1, 'Prouvé par {0} étude', 'Prouvé par {0} études', liste.length);
+  const titre = traduirePluriel(liste.length, liste.length > 1, aTraduire('Prouvé par {0} étude'), aTraduire('Prouvé par {0} études'), liste.length);
   return (
     <>
       <Pressable

@@ -19,6 +19,7 @@ import type { ExoProgramme } from '@/lib/v2/programmes/types';
 import type { ProgrammePerso, SeancePerso } from '@/lib/v2/programmes/monProgramme';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const ORIGINE_IA = 'ia';
 export const MAX_EXOS_JOUR_IA = 15;
@@ -216,10 +217,10 @@ const REPARTITION: Record<number, number[]> = { 1: [0], 2: [0, 3], 3: [0, 2, 4],
 
 /* ---------------------------------- la lecture ---------------------------------- */
 
-const ERREUR_VIDE = 'Colle d’abord la réponse de Claude ou ChatGPT.';
-const ERREUR_AUCUN = 'Aucun programme trouvé dans ce texte. Utilise la demande « Crée moi un programme » : elle explique à l’IA le format à renvoyer.';
-const ERREUR_FORME = 'Le bloc du programme est incomplet ou mal formé. Demande à l’IA de le renvoyer en entier, dans un seul bloc json.';
-const ERREUR_EXOS = 'Le programme ne contient aucun exercice lisible.';
+const ERREUR_VIDE = aTraduire('Colle d’abord la réponse de Claude ou ChatGPT.');
+const ERREUR_AUCUN = aTraduire('Aucun programme trouvé dans ce texte. Utilise la demande « Crée moi un programme » : elle explique à l’IA le format à renvoyer.');
+const ERREUR_FORME = aTraduire('Le bloc du programme est incomplet ou mal formé. Demande à l’IA de le renvoyer en entier, dans un seul bloc json.');
+const ERREUR_EXOS = aTraduire('Le programme ne contient aucun exercice lisible.');
 
 export function lireProgrammeIA(brut: string | null | undefined): LectureIA {
   const t = String(brut ?? '').trim();

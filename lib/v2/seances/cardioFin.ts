@@ -13,18 +13,19 @@
 import { EXERCISE_LIBRARY } from '@/constants/exerciseLibrary';
 import { TYPE_FIN_REPOS } from '@/lib/v2/seance/rappelRepos';
 import { NOM_AUTRE_CARDIO } from './cardioJour';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Une machine de cardio : nom affiche (sans marque) et l'exercice de la bibliotheque qui la decrit */
 export const CARDIO_FIN: { nom: string; biblio: string }[] = [
-  { nom: 'Marche inclinée sur tapis', biblio: 'Marche Inclinée (Matrix)' },
-  { nom: 'Vélo d’appartement', biblio: 'Vélo Statique (Technogym)' },
+  { nom: aTraduire('Marche inclinée sur tapis'), biblio: 'Marche Inclinée (Matrix)' },
+  { nom: aTraduire('Vélo d’appartement'), biblio: 'Vélo Statique (Technogym)' },
   { nom: 'Rameur', biblio: 'Rameur Concept2' },
-  { nom: 'Vélo Elliptique', biblio: 'Vélo Elliptique' },
-  { nom: 'Course sur tapis', biblio: 'Course (Tapis Matrix)' },
-  { nom: 'Vélo de Biking / Spinning', biblio: 'Vélo de Biking / Spinning' },
+  { nom: aTraduire('Vélo Elliptique'), biblio: 'Vélo Elliptique' },
+  { nom: aTraduire('Course sur tapis'), biblio: 'Course (Tapis Matrix)' },
+  { nom: aTraduire('Vélo de Biking / Spinning'), biblio: 'Vélo de Biking / Spinning' },
   { nom: 'Escaliers', biblio: 'Stairmaster / Escaliers' },
   // 31 octobre 2026 : la corde a sauter, pour le choix du cardio de fin de seance (cardioChoix.ts)
-  { nom: 'Corde à sauter', biblio: 'Corde à sauter Speed' },
+  { nom: aTraduire('Corde à sauter'), biblio: 'Corde à sauter Speed' },
 ];
 /** 31 octobre 2026 : « Autre », un cardio que la liste ne connait pas (cardioJour.ts) */
 export { NOM_AUTRE_CARDIO };

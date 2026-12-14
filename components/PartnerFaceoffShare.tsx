@@ -16,6 +16,7 @@ import { lightHaptic, successHaptic, errorHaptic } from '@/lib/haptics';
 import logger from '@/lib/security/logger';
 import { ARCHETYPE_META, type Archetype } from '@/lib/partnerModel';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const { width: SCREEN_W } = Dimensions.get('window');
 const CARD_W = Math.min(SCREEN_W - 32, 420);
@@ -65,7 +66,7 @@ export const PartnerFaceoffShare: React.FC<Props> = ({
       if (canShare) {
         await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: 'Face à face Yoroi' });
       } else {
-        await Share.share({ url: uri, title: 'Face à face Yoroi' });
+        await Share.share({ url: uri, title: aTraduire('Face à face Yoroi') });
       }
       successHaptic().catch(() => {});
     } catch (e) {

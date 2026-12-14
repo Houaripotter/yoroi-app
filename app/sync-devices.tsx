@@ -34,6 +34,7 @@ import type { SyncStatus } from '@/lib/peerSyncService';
 import EtatSynchro from '@/components/yoroi/v2/synchro/EtatSynchro';
 import { RelierVue } from '@/components/yoroi/v2/synchro/Relier';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export default function SyncDevicesScreen() {
   const router = useRouter();
@@ -123,7 +124,7 @@ export default function SyncDevicesScreen() {
     try {
       const count = await forceSync();
       if (count === 0) setMsg({ tone: 'bad', text: traduire('Problème : vérifie que le Wi-Fi ou le Bluetooth est activé et que YOROI est ouvert sur les deux.') });
-      else setMsg({ tone: 'good', text: traduirePluriel(count, count > 1, "Synchronisation envoyée à {0} appareil. Les données se mettent à jour dans quelques secondes.", "Synchronisation envoyée à {0} appareils. Les données se mettent à jour dans quelques secondes.", count) });
+      else setMsg({ tone: 'good', text: traduirePluriel(count, count > 1, aTraduire("Synchronisation envoyée à {0} appareil. Les données se mettent à jour dans quelques secondes."), aTraduire("Synchronisation envoyée à {0} appareils. Les données se mettent à jour dans quelques secondes."), count) });
     } catch (e: any) {
       setMsg({ tone: 'bad', text: traduire("Erreur : {0}", e?.message || traduire('inconnue')) });
     } finally {

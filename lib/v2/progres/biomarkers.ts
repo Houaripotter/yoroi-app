@@ -28,6 +28,7 @@ import { loadComposition } from './composition';
 import type { CompoKey, CompoPoint } from './composition';
 import { daysDiff, dayShort, num, thousands } from './format';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type BioKey = CompoKey | 'bmi' | 'lean';
 
@@ -269,7 +270,7 @@ export const BIO_ORDER: RowSpec[] = [
   { key: 'lean', label: traduire('Masse maigre'), unit: '%', digits: 1, good: 'none', deltaUnit: [traduire('point'), traduire('points')] },
   { key: 'water', label: 'Eau', unit: '%', digits: 1, good: 'none', deltaUnit: [traduire('point'), traduire('points')] },
   { key: 'bone', label: 'Masse osseuse', unit: 'kg', digits: 1, good: 'none', deltaUnit: ['kg', 'kg'] },
-  { key: 'visceral', label: 'Graisse viscérale', unit: '', digits: 1, good: 'down', deltaUnit: [traduire('niveau'), traduire('niveaux')] },
+  { key: 'visceral', label: aTraduire('Graisse viscérale'), unit: '', digits: 1, good: 'down', deltaUnit: [traduire('niveau'), traduire('niveaux')] },
   { key: 'bmr', label: traduire('Métabolisme de base'), unit: 'kcal', digits: 0, good: 'none', deltaUnit: ['kcal', 'kcal'] },
   { key: 'metabolicAge', label: traduire('Âge métabolique'), unit: 'ans', digits: 0, good: 'down', deltaUnit: [traduire('an'), traduire('ans')] },
 ];

@@ -17,6 +17,7 @@ import { Trophy, Clock, Flame, Zap, Star } from 'lucide-react-native';
 import { impactAsync, ImpactFeedbackStyle } from '@/lib/v2/vibrations';
 import { getSportName, getSportColor } from '@/lib/sports';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface TrainingPoint {
   id?: number;
@@ -83,7 +84,7 @@ const PersonalRecordsCardInner: React.FC<PersonalRecordsCardProps> = ({ training
       const dur = longest.duration_minutes || longest.duration || 0;
       out.push({
         id: 'longest',
-        label: 'Plus longue',
+        label: aTraduire('Plus longue'),
         value: formatDur(dur),
         sport: getSportName(longest.sport || ''),
         date: formatDate(longest.date),
@@ -95,7 +96,7 @@ const PersonalRecordsCardInner: React.FC<PersonalRecordsCardProps> = ({ training
     if (mostCalorific && (mostCalorific.calories || 0) > 0) {
       out.push({
         id: 'kcal',
-        label: 'Plus calorique',
+        label: aTraduire('Plus calorique'),
         value: `${Math.round(mostCalorific.calories!)} kcal`,
         sport: getSportName(mostCalorific.sport || ''),
         date: formatDate(mostCalorific.date),
@@ -107,7 +108,7 @@ const PersonalRecordsCardInner: React.FC<PersonalRecordsCardProps> = ({ training
     if (mostIntense && (mostIntense.intensity || 0) > 0) {
       out.push({
         id: 'intensity',
-        label: 'Plus intense',
+        label: aTraduire('Plus intense'),
         value: `${mostIntense.intensity}/10 RPE`,
         sport: getSportName(mostIntense.sport || ''),
         date: formatDate(mostIntense.date),

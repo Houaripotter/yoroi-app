@@ -4,6 +4,7 @@
  */
 import type { MuscleName } from '@/lib/v2/progres/strength';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type MuscleId =
   | 'pectoraux' | 'deltoide_ant' | 'biceps' | 'avant_bras' | 'abdominaux'
@@ -13,14 +14,14 @@ export type MuscleId =
 
 export const ALL_MUSCLES: { id: MuscleId; label: string; group: MuscleName }[] = [
   { id: 'pectoraux', label: 'Pectoraux', group: 'Pectoraux' },
-  { id: 'deltoide_ant', label: 'Épaules', group: 'Épaules' },
+  { id: 'deltoide_ant', label: aTraduire('Épaules'), group: 'Épaules' },
   { id: 'deltoide_post', label: traduire('Arrière d’épaules'), group: 'Épaules' },
   { id: 'trapeze', label: traduire('Trapèzes'), group: 'Dos' },
   { id: 'dorsaux', label: traduire('Dorsaux'), group: 'Dos' },
   { id: 'lombaires', label: traduire('Lombaires'), group: 'Dos' },
   { id: 'biceps', label: 'Biceps', group: 'Bras' },
   { id: 'triceps', label: 'Triceps', group: 'Bras' },
-  { id: 'avant_bras', label: 'Avant bras', group: 'Bras' },
+  { id: 'avant_bras', label: aTraduire('Avant bras'), group: 'Bras' },
   { id: 'abdominaux', label: traduire('Abdominaux'), group: 'Abdos' },
   { id: 'obliques', label: traduire('Obliques'), group: 'Abdos' },
   { id: 'quadriceps', label: traduire('Quadriceps'), group: 'Jambes' },

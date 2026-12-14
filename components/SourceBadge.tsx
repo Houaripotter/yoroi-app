@@ -7,6 +7,7 @@
 
 import React, { memo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // Display config for each normalized source
 const SOURCE_CONFIG: Record<string, { label: string; color: string; short: string }> = {
@@ -24,10 +25,10 @@ const SOURCE_CONFIG: Record<string, { label: string; color: string; short: strin
   suunto:        { label: 'Suunto',         color: '#000000', short: 'Su' },
   oura:          { label: 'Oura',           color: '#D4AF37', short: 'Or' },
   iphone:        { label: 'iPhone',         color: '#666666', short: 'iP' },
-  apple_health:  { label: 'Apple Santé',    color: '#FF3B30', short: 'AS' },
+  apple_health:  { label: aTraduire('Apple Santé'),    color: '#FF3B30', short: 'AS' },
   health_connect:{ label: 'Health Connect', color: '#4285F4', short: 'HC' },
   manual:        { label: 'Manuel',         color: '#9CA3AF', short: 'M' },
-  apple:         { label: 'Apple Santé',    color: '#FF3B30', short: 'AS' },
+  apple:         { label: aTraduire('Apple Santé'),    color: '#FF3B30', short: 'AS' },
 };
 
 interface SourceBadgeProps {

@@ -20,6 +20,7 @@ import { dayShort, num } from '@/lib/v2/progres/format';
 import { logger } from '@/lib/security/logger';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const STICKER_BIO: Record<TypeBio, NomSticker> = {
   glycemie: 'nutrition',
@@ -86,7 +87,7 @@ export default function Biomarqueurs() {
       ]);
       const l = depuisSante({ glycemie: glycemie as never, tension: tension as never, temperature: temperature as never });
       if (l.length) await enregistrerBiomarqueurs(l);
-      setMessage({ ok: true, texte: l.length ? traduirePluriel(l.length, l.length > 1, '{0} valeur lue dans Apple Santé', '{0} valeurs lues dans Apple Santé', l.length) : traduire('Rien à lire : Apple Santé n’a pas ces mesures, ou ne les partage pas avec YOROI.') });
+      setMessage({ ok: true, texte: l.length ? traduirePluriel(l.length, l.length > 1, aTraduire('{0} valeur lue dans Apple Santé'), aTraduire('{0} valeurs lues dans Apple Santé'), l.length) : traduire('Rien à lire : Apple Santé n’a pas ces mesures, ou ne les partage pas avec YOROI.') });
     } catch (e) {
       logger.warn('[Biomarqueurs] lecture Sante impossible', e);
     }

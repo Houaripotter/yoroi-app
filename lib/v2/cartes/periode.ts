@@ -12,6 +12,7 @@ import { familleDe, MOINS, nombre } from './chiffres';
 import { estCombat, legendeRythme, lundiIso, nomSport, objectifAnnee, recordsDe, roundsDe, serieSemaines, trier } from './exploits';
 import type { CarteData, CoteExploit, DonneesPeriode, Exploit } from './types';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const MOIS = [traduire('janvier'), traduire('février'), traduire('mars'), traduire('avril'), traduire('mai'), traduire('juin'), traduire('juillet'), traduire('août'), traduire('septembre'), traduire('octobre'), traduire('novembre'), traduire('décembre')];
 
@@ -209,7 +210,7 @@ export function objectifsDuMoment(trainings: Training[], opts: { parSemaine: num
         date: auj,
         surtitre: traduire('Objectif de la semaine'),
         hero: { value: `${n}/${w}`, unit: '' },
-        accroche: n >= w ? traduire('Toutes mes séances prévues sont faites') : traduirePluriel(w - n, w - n > 1, 'Encore {0} séance cette semaine', 'Encore {0} séances cette semaine', w - n),
+        accroche: n >= w ? traduire('Toutes mes séances prévues sont faites') : traduirePluriel(w - n, w - n > 1, aTraduire('Encore {0} séance cette semaine'), aTraduire('Encore {0} séances cette semaine'), w - n),
         barre: { fait: Math.min(n, w), total: w, legende: traduire('{0} sur {1} séances', n, w) },
         cotes,
         priorite: 1,

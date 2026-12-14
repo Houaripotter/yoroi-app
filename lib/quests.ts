@@ -10,6 +10,7 @@ import { getAllMeasurements } from './storage';
 import { getTrainings, getMeasurements, getWeights, calculateStreak } from './database';
 import logger from '@/lib/security/logger';
 import { calculateAndStoreUnifiedPoints } from './gamification';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ═══════════════════════════════════════════════
 // TYPES
@@ -113,8 +114,8 @@ export interface QuestsState {
 export const DAILY_QUESTS: Quest[] = [
   {
     id: 'daily_open_app',
-    title: "T'es vivant ?",
-    description: "Prouve que tu es là, ouvre l'app",
+    title: aTraduire("T'es vivant ?"),
+    description: aTraduire("Prouve que tu es là, ouvre l'app"),
     instructions: "Ouvre simplement l'app Yoroi une fois dans la journée. C'est validé automatiquement !",
     icon: '',
     xp: 5,
@@ -123,8 +124,8 @@ export const DAILY_QUESTS: Quest[] = [
   },
   {
     id: 'daily_weigh',
-    title: 'La Sentence',
-    description: 'Monte sur la balance (ça va bien se passer)',
+    title: aTraduire('La Sentence'),
+    description: aTraduire('Monte sur la balance (ça va bien se passer)'),
     instructions: "Va dans 'Ajouter une pesée' et enregistre ton poids du jour. Idéalement le matin à jeun.",
     icon: '',
     xp: 10,
@@ -134,7 +135,7 @@ export const DAILY_QUESTS: Quest[] = [
   {
     id: 'daily_breakfast',
     title: 'Carburant',
-    description: 'Mange un vrai truc, pas juste un café',
+    description: aTraduire('Mange un vrai truc, pas juste un café'),
     instructions: "Prends un vrai petit déjeuner équilibré (protéines + glucides). Tape ici pour valider !",
     icon: '',
     xp: 10,
@@ -143,8 +144,8 @@ export const DAILY_QUESTS: Quest[] = [
   },
   {
     id: 'daily_read_article',
-    title: 'Muscle ton esprit',
-    description: 'Lis un article et muscle ton cerveau',
+    title: aTraduire('Muscle ton esprit'),
+    description: aTraduire('Lis un article et muscle ton cerveau'),
     instructions: "Lis un article (fitness, nutrition, santé...) puis tape ici pour valider !",
     icon: '',
     xp: 15,
@@ -154,7 +155,7 @@ export const DAILY_QUESTS: Quest[] = [
   {
     id: 'daily_sleep',
     title: 'Recharge Batterie',
-    description: 'Dors 7h sinon tu vas ramer demain',
+    description: aTraduire('Dors 7h sinon tu vas ramer demain'),
     instructions: "Enregistre tes heures de sommeil (minimum 7h) dans la section Sommeil ou via l'app Santé.",
     icon: '',
     xp: 15,
@@ -165,7 +166,7 @@ export const DAILY_QUESTS: Quest[] = [
   {
     id: 'daily_stretch',
     title: 'Anti Rouille',
-    description: '10 min pour déverrouiller tes articulations',
+    description: aTraduire('10 min pour déverrouiller tes articulations'),
     instructions: "Fais 10 minutes d'étirements ou de mobilité. Tape ici une fois terminé.",
     icon: '',
     xp: 15,
@@ -175,7 +176,7 @@ export const DAILY_QUESTS: Quest[] = [
   {
     id: 'daily_meditation',
     title: 'Pause Cerveau',
-    description: 'Déconnecte tout : 5 min de zénitude',
+    description: aTraduire('Déconnecte tout : 5 min de zénitude'),
     instructions: "Médite 5 minutes : assis, yeux fermés, respire. Tape ici quand c'est fait.",
     icon: '',
     xp: 15,
@@ -185,7 +186,7 @@ export const DAILY_QUESTS: Quest[] = [
   {
     id: 'daily_hydration',
     title: 'Chameau',
-    description: 'Bois tes 2L avant de dessécher',
+    description: aTraduire('Bois tes 2L avant de dessécher'),
     instructions: "Bois au moins 2 litres d'eau aujourd'hui. Note ton hydratation dans la section dédiée.",
     icon: '',
     xp: 20,
@@ -195,8 +196,8 @@ export const DAILY_QUESTS: Quest[] = [
   },
   {
     id: 'daily_protein',
-    title: 'La Brique',
-    description: 'Mange tes prots pour construire du muscle',
+    title: aTraduire('La Brique'),
+    description: aTraduire('Mange tes prots pour construire du muscle'),
     instructions: "Mange tes protéines (viande, poisson, œufs, whey...). Tape ici pour valider !",
     icon: '',
     xp: 20,
@@ -206,7 +207,7 @@ export const DAILY_QUESTS: Quest[] = [
   {
     id: 'daily_photo',
     title: 'Check Visuel',
-    description: 'Une photo pour suivre ton évolution réelle',
+    description: aTraduire('Une photo pour suivre ton évolution réelle'),
     instructions: "Prends une photo de ta transformation dans la section 'Photos'. Même pose, même éclairage !",
     icon: '',
     xp: 20,
@@ -215,8 +216,8 @@ export const DAILY_QUESTS: Quest[] = [
   },
   {
     id: 'daily_no_junk',
-    title: 'Pas de McDo',
-    description: "Zéro malbouffe aujourd'hui, résiste !",
+    title: aTraduire('Pas de McDo'),
+    description: aTraduire("Zéro malbouffe aujourd'hui, résiste !"),
     instructions: "Évite toute malbouffe aujourd'hui : fast food, chips, sucreries. Tape ici si tu as tenu bon !",
     icon: '',
     xp: 25,
@@ -226,7 +227,7 @@ export const DAILY_QUESTS: Quest[] = [
   {
     id: 'daily_steps',
     title: 'Forrest Gump',
-    description: 'Fais tes 8000 pas, avance !',
+    description: aTraduire('Fais tes 8000 pas, avance !'),
     instructions: "Marche 8000 pas minimum. Synchro automatique via l'app Santé.",
     icon: '',
     xp: 25,
@@ -236,8 +237,8 @@ export const DAILY_QUESTS: Quest[] = [
   },
   {
     id: 'daily_cardio',
-    title: 'Pompe à Sang',
-    description: 'Fais monter le rythme cardiaque',
+    title: aTraduire('Pompe à Sang'),
+    description: aTraduire('Fais monter le rythme cardiaque'),
     instructions: "Fais 20 à 30 min de cardio : course, vélo, corde à sauter, HIIT... Enregistre dans tes entraînements.",
     icon: '',
     xp: 30,
@@ -247,7 +248,7 @@ export const DAILY_QUESTS: Quest[] = [
   {
     id: 'daily_cold_shower',
     title: 'Cryo Boost',
-    description: 'Booste ton flux sanguin et ton immunité',
+    description: aTraduire('Booste ton flux sanguin et ton immunité'),
     instructions: "Termine ta douche par 30 secondes d'eau froide. Respire, c'est que du bonheur ! Tape ici une fois fait.",
     icon: '',
     xp: 30,
@@ -256,8 +257,8 @@ export const DAILY_QUESTS: Quest[] = [
   },
   {
     id: 'daily_training',
-    title: 'Paye ton Loyer',
-    description: 'Fais ta séance, point barre.',
+    title: aTraduire('Paye ton Loyer'),
+    description: aTraduire('Fais ta séance, point barre.'),
     instructions: "Fais une séance complète, puis note ta séance dans 'Ajouter un entraînement'.",
     icon: '',
     xp: 50,
@@ -270,8 +271,8 @@ export const DAILY_QUESTS: Quest[] = [
 export const WEEKLY_QUESTS: Quest[] = [
   {
     id: 'weekly_visit_dojo',
-    title: 'Curiosité',
-    description: "Va fouiller dans l'onglet Outils",
+    title: aTraduire('Curiosité'),
+    description: aTraduire("Va fouiller dans l'onglet Outils"),
     instructions: "Explore les outils de l'app (Timer, Chrono, etc.). Tape ici pour valider !",
     icon: '',
     xp: 30,
@@ -281,7 +282,7 @@ export const WEEKLY_QUESTS: Quest[] = [
   {
     id: 'weekly_check_stats',
     title: "L'Inspecteur",
-    description: 'Regarde tes stats en face',
+    description: aTraduire('Regarde tes stats en face'),
     instructions: "Consulte tes statistiques (poids, perfs, progrès). Tape ici pour valider !",
     icon: '',
     xp: 40,
@@ -290,8 +291,8 @@ export const WEEKLY_QUESTS: Quest[] = [
   },
   {
     id: 'weekly_rest_day',
-    title: 'Mode Canapé',
-    description: 'Glandouille autorisée (et conseillée)',
+    title: aTraduire('Mode Canapé'),
+    description: aTraduire('Glandouille autorisée (et conseillée)'),
     instructions: "Prends 1 jour de repos complet cette semaine. Pas de sport, juste récup. Tape ici quand c'est fait.",
     icon: '',
     xp: 50,
@@ -301,7 +302,7 @@ export const WEEKLY_QUESTS: Quest[] = [
   {
     id: 'weekly_share_progress',
     title: 'Influenceur',
-    description: 'Partage tes résultats, fais le buzz',
+    description: aTraduire('Partage tes résultats, fais le buzz'),
     instructions: "Partage tes progrès avec un ami ou sur les réseaux. Tape ici pour valider !",
     icon: '',
     xp: 60,
@@ -311,7 +312,7 @@ export const WEEKLY_QUESTS: Quest[] = [
   {
     id: 'weekly_try_new',
     title: 'Crash Test',
-    description: 'Essaie un nouvel exo pour voir',
+    description: aTraduire('Essaie un nouvel exo pour voir'),
     instructions: "Teste un exercice que tu n'as jamais fait. Sorts de ta zone de confort ! Tape ici une fois essayé.",
     icon: '',
     xp: 60,
@@ -320,8 +321,8 @@ export const WEEKLY_QUESTS: Quest[] = [
   },
   {
     id: 'weekly_photo',
-    title: 'La Preuve',
-    description: 'Photo de la semaine : on voit le changement',
+    title: aTraduire('La Preuve'),
+    description: aTraduire('Photo de la semaine : on voit le changement'),
     instructions: "Prends ta photo hebdo de transformation dans la section 'Photos'. Compare avec la semaine dernière !",
     icon: '',
     xp: 75,
@@ -330,8 +331,8 @@ export const WEEKLY_QUESTS: Quest[] = [
   },
   {
     id: 'weekly_meal_prep',
-    title: 'Chef Étoilé',
-    description: "Prépare tes gamelles à l'avance",
+    title: aTraduire('Chef Étoilé'),
+    description: aTraduire("Prépare tes gamelles à l'avance"),
     instructions: "Prépare tes repas de la semaine en avance (meal prep). Tape ici une fois que c'est fait.",
     icon: '',
     xp: 80,
@@ -341,7 +342,7 @@ export const WEEKLY_QUESTS: Quest[] = [
   {
     id: 'weekly_read_articles',
     title: 'Einstein',
-    description: '3 articles pour devenir un expert',
+    description: aTraduire('3 articles pour devenir un expert'),
     instructions: "Lis 3 articles cette semaine (fitness, nutrition...). Tape ici à chaque article lu !",
     icon: '',
     xp: 90,
@@ -350,8 +351,8 @@ export const WEEKLY_QUESTS: Quest[] = [
   },
   {
     id: 'weekly_5_weighs',
-    title: 'Le Traqueur',
-    description: '5 pesées, avec précision',
+    title: aTraduire('Le Traqueur'),
+    description: aTraduire('5 pesées, avec précision'),
     instructions: "Enregistre 5 pesées cette semaine pour un suivi précis. Pas besoin de tous les jours !",
     icon: '',
     xp: 100,
@@ -361,7 +362,7 @@ export const WEEKLY_QUESTS: Quest[] = [
   {
     id: 'weekly_measurements',
     title: 'Tailleur',
-    description: 'Sors le mètre ruban, on mesure tout',
+    description: aTraduire('Sors le mètre ruban, on mesure tout'),
     instructions: "Prends tes mensurations (tour de taille, hanches, bras, cuisses) dans la section 'Mensurations'.",
     icon: '',
     xp: 100,
@@ -371,7 +372,7 @@ export const WEEKLY_QUESTS: Quest[] = [
   {
     id: 'weekly_no_sugar',
     title: 'Sevrage',
-    description: '3 jours sans sucre, tu vas survivre',
+    description: aTraduire('3 jours sans sucre, tu vas survivre'),
     instructions: "Tiens 3 jours complets sans sucre ajouté (sodas, gâteaux, bonbons). Tape ici chaque jour réussi.",
     icon: '',
     xp: 110,
@@ -380,8 +381,8 @@ export const WEEKLY_QUESTS: Quest[] = [
   },
   {
     id: 'weekly_hydration_streak',
-    title: 'Le Poisson',
-    description: '5 jours bien hydraté, peau nickel',
+    title: aTraduire('Le Poisson'),
+    description: aTraduire('5 jours bien hydraté, peau nickel'),
     instructions: "Atteins ton objectif d'hydratation (2L+) pendant 5 jours cette semaine.",
     icon: '',
     xp: 120,
@@ -391,7 +392,7 @@ export const WEEKLY_QUESTS: Quest[] = [
   {
     id: 'weekly_cardio_3',
     title: 'Duracell',
-    description: "3 séances cardio, t'arrête pas",
+    description: aTraduire("3 séances cardio, t'arrête pas"),
     instructions: "Fais 3 séances de cardio cette semaine : course, vélo, natation, HIIT... Note tes séances !",
     icon: '',
     xp: 130,
@@ -400,8 +401,8 @@ export const WEEKLY_QUESTS: Quest[] = [
   },
   {
     id: 'weekly_4_trainings',
-    title: 'La Machine',
-    description: '4 entraînements pliés cette semaine',
+    title: aTraduire('La Machine'),
+    description: aTraduire('4 entraînements pliés cette semaine'),
     instructions: "Enregistre 4 séances d'entraînement complètes cette semaine dans l'app.",
     icon: '',
     xp: 150,
@@ -411,7 +412,7 @@ export const WEEKLY_QUESTS: Quest[] = [
   {
     id: 'weekly_7_streak',
     title: 'Invincible',
-    description: "7 jours d'activité sans aucune pause",
+    description: aTraduire("7 jours d'activité sans aucune pause"),
     instructions: "Fais une activité physique chaque jour pendant 7 jours consécutifs. Streak parfait !",
     icon: '',
     xp: 200,
@@ -425,7 +426,7 @@ export const MONTHLY_QUESTS: Quest[] = [
   {
     id: 'monthly_invite_friend',
     title: 'Recruteur',
-    description: "Ramène un pote sur l'app",
+    description: aTraduire("Ramène un pote sur l'app"),
     instructions: "Invite un ami à télécharger Yoroi et à commencer son parcours fitness. Tape ici quand il a rejoint !",
     icon: '',
     xp: 200,
@@ -434,8 +435,8 @@ export const MONTHLY_QUESTS: Quest[] = [
   },
   {
     id: 'monthly_25_weighs',
-    title: 'Routine de Fer',
-    description: '25 pesées, la rigueur ça paie',
+    title: aTraduire('Routine de Fer'),
+    description: aTraduire('25 pesées, la rigueur ça paie'),
     instructions: "25 pesées ce mois (presque tous les jours). Suivi régulier = résultats garantis.",
     icon: '',
     xp: 300,
@@ -444,8 +445,8 @@ export const MONTHLY_QUESTS: Quest[] = [
   },
   {
     id: 'monthly_body_scan',
-    title: 'Le Scanner',
-    description: 'Fais tes 4 bilans complets',
+    title: aTraduire('Le Scanner'),
+    description: aTraduire('Fais tes 4 bilans complets'),
     instructions: "Fais 4 bilans complets (poids + mensurations + composition) dans la section 'Composition corporelle'.",
     icon: '',
     xp: 300,
@@ -455,7 +456,7 @@ export const MONTHLY_QUESTS: Quest[] = [
   {
     id: 'monthly_sleep_quality',
     title: 'Marmotte Pro',
-    description: '20 bonnes nuits de sommeil réparateur',
+    description: aTraduire('20 bonnes nuits de sommeil réparateur'),
     instructions: "Dors 7h+ pendant 20 nuits ce mois. Enregistre ton sommeil via l'app Santé ou manuellement.",
     icon: '',
     xp: 350,
@@ -464,8 +465,8 @@ export const MONTHLY_QUESTS: Quest[] = [
   },
   {
     id: 'monthly_transformation',
-    title: 'Métamorphose',
-    description: 'Tes 4 photos : admire le travail',
+    title: aTraduire('Métamorphose'),
+    description: aTraduire('Tes 4 photos : admire le travail'),
     instructions: "Prends 4 photos de transformation ce mois (1 par semaine idéalement). Section 'Photos'.",
     icon: '',
     xp: 350,
@@ -475,7 +476,7 @@ export const MONTHLY_QUESTS: Quest[] = [
   {
     id: 'monthly_20_trainings',
     title: 'Spartiate',
-    description: '20 séances dans le mois. Respect.',
+    description: aTraduire('20 séances dans le mois. Respect.'),
     instructions: "Enregistre 20 séances d'entraînement ce mois. Muscu, cardio, sport... tout compte !",
     icon: '',
     xp: 400,
@@ -484,8 +485,8 @@ export const MONTHLY_QUESTS: Quest[] = [
   },
   {
     id: 'monthly_hydration_master',
-    title: 'Océan',
-    description: "25 jours d'hydratation, t'es au top",
+    title: aTraduire('Océan'),
+    description: aTraduire("25 jours d'hydratation, t'es au top"),
     instructions: "Atteins ton objectif hydratation (2L+) pendant 25 jours ce mois. Note chaque jour dans l'app.",
     icon: '',
     xp: 400,
@@ -494,8 +495,8 @@ export const MONTHLY_QUESTS: Quest[] = [
   },
   {
     id: 'monthly_new_pr',
-    title: 'Légende',
-    description: 'Bats ton propre record perso',
+    title: aTraduire('Légende'),
+    description: aTraduire('Bats ton propre record perso'),
     instructions: "Bats un de tes records personnels (poids soulevé, temps, reps). Note ton record dans 'Records'.",
     icon: '',
     xp: 450,
@@ -504,8 +505,8 @@ export const MONTHLY_QUESTS: Quest[] = [
   },
   {
     id: 'monthly_lose_2kg',
-    title: 'Bye Bye le Gras',
-    description: "Perds 2kg (ciao les poignées d'amour)",
+    title: aTraduire('Bye Bye le Gras'),
+    description: aTraduire("Perds 2kg (ciao les poignées d'amour)"),
     instructions: "Perds 2kg ce mois (comparaison début vs fin de mois). Suivi automatique via tes pesées.",
     icon: '',
     xp: 500,
@@ -515,8 +516,8 @@ export const MONTHLY_QUESTS: Quest[] = [
   },
   {
     id: 'monthly_all_daily',
-    title: 'Premier de la Classe',
-    description: '10 jours sans aucune lacune',
+    title: aTraduire('Premier de la Classe'),
+    description: aTraduire('10 jours sans aucune lacune'),
     instructions: "Complète TOUS les défis quotidiens pendant 10 jours différents ce mois. Journées parfaites !",
     icon: '',
     xp: 500,
@@ -525,8 +526,8 @@ export const MONTHLY_QUESTS: Quest[] = [
   },
   {
     id: 'monthly_consistency',
-    title: 'Métronome',
-    description: '4 semaines réglées comme une horloge',
+    title: aTraduire('Métronome'),
+    description: aTraduire('4 semaines réglées comme une horloge'),
     instructions: "Fais au moins 4 entraînements par semaine pendant 4 semaines consécutives. Régularité exemplaire !",
     icon: '',
     xp: 550,
@@ -536,7 +537,7 @@ export const MONTHLY_QUESTS: Quest[] = [
   {
     id: 'monthly_perfect_week',
     title: 'God Mode',
-    description: 'Une semaine parfaite, intouchable',
+    description: aTraduire('Une semaine parfaite, intouchable'),
     instructions: "Réussis une semaine parfaite : tous les défis quotidiens validés 7 jours d'affilée.",
     icon: '',
     xp: 600,
@@ -545,8 +546,8 @@ export const MONTHLY_QUESTS: Quest[] = [
   },
   {
     id: 'monthly_30_streak',
-    title: "L'Habitué",
-    description: "30 jours de suite sur l'app",
+    title: aTraduire("L'Habitué"),
+    description: aTraduire("30 jours de suite sur l'app"),
     instructions: "Ouvre l'app et fais une action (pesée, entraînement...) chaque jour pendant 30 jours. Streak ultime !",
     icon: '',
     xp: 600,
@@ -556,7 +557,7 @@ export const MONTHLY_QUESTS: Quest[] = [
   {
     id: 'monthly_level_up',
     title: 'Boss Final',
-    description: 'Passe au rang supérieur',
+    description: aTraduire('Passe au rang supérieur'),
     instructions: "Accumule assez d'XP pour passer au rang supérieur dans le système de gamification.",
     icon: '',
     xp: 650,
@@ -566,7 +567,7 @@ export const MONTHLY_QUESTS: Quest[] = [
   {
     id: 'monthly_best_version',
     title: 'Mission Accomplie',
-    description: 'Objectif principal atteint. Bravo.',
+    description: aTraduire('Objectif principal atteint. Bravo.'),
     instructions: "Atteins ton objectif principal du mois (poids cible, performance, habitude). Tu l'as mérité !",
     icon: '',
     xp: 700,

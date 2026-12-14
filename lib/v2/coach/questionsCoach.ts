@@ -7,6 +7,7 @@
  * Données pures, testées dans __tests__/unit/assistantB.test.ts (chaque source existe).
  */
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type QuestionCoach = {
   id: string;
@@ -23,7 +24,7 @@ export type QuestionCoach = {
 export const QUESTIONS_COACH: QuestionCoach[] = [
   {
     id: 'series',
-    question: 'Combien de séries par muscle ?',
+    question: aTraduire('Combien de séries par muscle ?'),
     sticker: 'liste',
     reponse: [
       'Vise **au moins 10 séries** par muscle et par semaine pour le faire grossir.',
@@ -34,7 +35,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'repos',
-    question: 'Combien de repos entre les séries ?',
+    question: aTraduire('Combien de repos entre les séries ?'),
     sticker: 'sablier',
     reponse: [
       'Sur les gros mouvements : **2 à 3 minutes**. Trois minutes ont donné plus de muscle et de force qu’une minute.',
@@ -44,7 +45,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'echec',
-    question: 'Aller jusqu’à l’échec, c’est utile ?',
+    question: aTraduire('Aller jusqu’à l’échec, c’est utile ?'),
     sticker: 'flamme',
     reponse: [
       'Non : aller à l’échec ne donne **pas plus de muscle** que s’arrêter juste avant.',
@@ -55,7 +56,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'frequence',
-    question: 'Combien de séances par semaine ?',
+    question: aTraduire('Combien de séances par semaine ?'),
     sticker: 'objectif_semaine',
     reponse: [
       'Chaque grand muscle **au moins 2 jours** par semaine : c’est le repère des recommandations.',
@@ -66,7 +67,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'monter',
-    question: 'Quand monter la charge ?',
+    question: aTraduire('Quand monter la charge ?'),
     sticker: 'courbe_hausse',
     reponse: [
       'Quand tu fais le **haut de ta fourchette** sur toutes les séries, **deux séances de suite**.',
@@ -74,11 +75,11 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
       'Ajouter des répétitions ou de la charge donne **autant de muscle** : l’important est de progresser.',
     ],
     sources: ['acsm2009', 'plotkin2022'],
-    noteRegle: 'Les 5 % sont le choix de YOROI, dans la fourchette des recommandations.',
+    noteRegle: aTraduire('Les 5 % sont le choix de YOROI, dans la fourchette des recommandations.'),
   },
   {
     id: 'stagne',
-    question: 'Je stagne, je fais quoi ?',
+    question: aTraduire('Je stagne, je fais quoi ?'),
     sticker: 'rocher',
     reponse: [
       'Regarde d’abord ta fatigue : une baisse qui dure est souvent le **premier signe** d’une fatigue qui s’accumule.',
@@ -86,11 +87,11 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
       'Ajouter beaucoup de séries n’aide pas toujours : **30 à 60 %** de séries en plus n’ont pas fait mieux chez des pratiquants entraînés.',
     ],
     sources: ['meeusen2013', 'plotkin2022', 'barsuhn2024'],
-    noteRegle: 'YOROI parle de stagnation après 3 séances sans progrès : c’est une règle de coach.',
+    noteRegle: aTraduire('YOROI parle de stagnation après 3 séances sans progrès : c’est une règle de coach.'),
   },
   {
     id: 'legere',
-    question: 'C’est quoi une semaine légère ?',
+    question: aTraduire('C’est quoi une semaine légère ?'),
     sticker: 'lune_lapin',
     reponse: [
       'Une semaine où tu baisses les séries en **gardant tes charges**. YOROI en enlève la moitié.',
@@ -101,7 +102,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'perte',
-    question: 'Perdre du poids sans perdre de muscle ?',
+    question: aTraduire('Perdre du poids sans perdre de muscle ?'),
     sticker: 'balance',
     reponse: [
       'Perds **0,5 à 1 %** de ton poids par semaine, pas plus vite.',
@@ -112,7 +113,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'proteines',
-    question: 'Combien de protéines ?',
+    question: aTraduire('Combien de protéines ?'),
     sticker: 'nutrition',
     reponse: [
       'Vise **1,6 à 2,2 g** par kilo et par jour : vers 1,6 g, le gain de muscle plafonne.',
@@ -123,7 +124,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'echauffement',
-    question: 'S’échauffer, ça sert ?',
+    question: aTraduire('S’échauffer, ça sert ?'),
     sticker: 'energie',
     reponse: [
       'Oui : s’échauffer améliore la performance dans **la plupart des études**.',
@@ -131,11 +132,11 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
       'YOROI propose quelques minutes de cardio facile, puis des séries de montée en charge.',
     ],
     sources: ['fradkin2010', 'behm2016'],
-    noteRegle: 'Les pourcentages des séries de montée en charge sont un choix de coach courant, pas un protocole publié.',
+    noteRegle: aTraduire('Les pourcentages des séries de montée en charge sont un choix de coach courant, pas un protocole publié.'),
   },
   {
     id: 'sommeil',
-    question: 'J’ai mal dormi, je m’entraîne ?',
+    question: aTraduire('J’ai mal dormi, je m’entraîne ?'),
     sticker: 'sommeil',
     reponse: [
       'Après un manque de sommeil, la force baisse d’environ **3 %** en moyenne, surtout après une nuit blanche.',
@@ -146,7 +147,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'abdos',
-    question: 'Les abdos, ça fait perdre du ventre ?',
+    question: aTraduire('Les abdos, ça fait perdre du ventre ?'),
     sticker: 'ventre',
     reponse: [
       'Non : travailler une zone ne fait pas fondre la graisse de **cette zone**.',
@@ -157,7 +158,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'charges',
-    question: 'Léger ou lourd, c’est pareil ?',
+    question: aTraduire('Léger ou lourd, c’est pareil ?'),
     sticker: 'force',
     reponse: [
       'Pour le muscle, oui : léger ou lourd donne autant si tu finis **près de l’échec**.',
@@ -167,7 +168,7 @@ export const QUESTIONS_COACH: QuestionCoach[] = [
   },
   {
     id: 'temps',
-    question: 'Peu de temps, ça vaut le coup ?',
+    question: aTraduire('Peu de temps, ça vaut le coup ?'),
     sticker: 'seance_rapide',
     reponse: [
       'Oui : les **premières séries** rapportent le plus, les gains ralentissent ensuite.',

@@ -11,6 +11,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { traduire } from '@/lib/i18n/tr';
 import type { TypeCardio } from './cardioFin';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Ce qu'on note pendant ce cardio : pente et vitesse (tapis), un niveau (machines a resistance), ou rien */
 export type MesureCardio = 'tapis' | 'niveau' | 'aucune';
@@ -21,13 +22,13 @@ export const NOM_AUTRE_CARDIO = 'Autre cardio';
 
 /** La liste fermee : rien d'autre n'est propose. `nom` : l'exercice de la seance (cardioFin.ts) */
 export const TYPES_CARDIO: readonly InfoCardio[] = [
-  { id: 'marche_inclinee', label: 'Marche inclinée', nom: 'Marche inclinée sur tapis', mesure: 'tapis', sticker: 'sport_marche' },
-  { id: 'tapis_course', label: 'Course sur tapis', nom: 'Course sur tapis', mesure: 'tapis', sticker: 'course' },
-  { id: 'velo', label: 'Vélo', nom: 'Vélo d’appartement', mesure: 'niveau', sticker: 'sport_velo' },
+  { id: 'marche_inclinee', label: aTraduire('Marche inclinée'), nom: aTraduire('Marche inclinée sur tapis'), mesure: 'tapis', sticker: 'sport_marche' },
+  { id: 'tapis_course', label: aTraduire('Course sur tapis'), nom: aTraduire('Course sur tapis'), mesure: 'tapis', sticker: 'course' },
+  { id: 'velo', label: aTraduire('Vélo'), nom: aTraduire('Vélo d’appartement'), mesure: 'niveau', sticker: 'sport_velo' },
   { id: 'rameur', label: 'Rameur', nom: 'Rameur', mesure: 'niveau', sticker: 'sport_pagaie' },
-  { id: 'elliptique', label: 'Elliptique', nom: 'Vélo Elliptique', mesure: 'niveau', sticker: 'repeter' },
+  { id: 'elliptique', label: 'Elliptique', nom: aTraduire('Vélo Elliptique'), mesure: 'niveau', sticker: 'repeter' },
   { id: 'escalier', label: 'Escalier', nom: 'Escaliers', mesure: 'niveau', sticker: 'montagne_drapeau' },
-  { id: 'corde', label: 'Corde à sauter', nom: 'Corde à sauter', mesure: 'aucune', sticker: 'flamme' },
+  { id: 'corde', label: aTraduire('Corde à sauter'), nom: aTraduire('Corde à sauter'), mesure: 'aucune', sticker: 'flamme' },
   { id: 'autre', label: 'Autre', nom: NOM_AUTRE_CARDIO, mesure: 'aucune', sticker: 'cardio_zone2' },
 ];
 export const TYPE_DEFAUT: TypeCardio = 'marche_inclinee';

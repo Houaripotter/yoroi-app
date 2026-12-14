@@ -16,6 +16,7 @@
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type HabillageId = 'epoque' | 'inro' | 'v2026';
 
@@ -115,7 +116,7 @@ const PALETTES: Record<HabillageId, Palette> = {
 
 /** 13 novembre 2026 (Houari) : l'utilisateur choisit entre Époque 2005 et Version 2026 */
 export const HABILLAGES: { id: HabillageId; nom: string }[] = [
-  { id: 'epoque', nom: 'Époque 2005' },
+  { id: 'epoque', nom: aTraduire('Époque 2005') },
   { id: 'v2026', nom: 'Version 2026' },
 ];
 

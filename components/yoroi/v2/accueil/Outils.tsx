@@ -12,6 +12,7 @@ import { Ornement } from '@/components/yoroi/v2/ornements/Ornement';
 import type { OrnementKey } from '@/components/yoroi/v2/ornements/images';
 import { P, Press } from './kit';
 import { useLargeurEcran } from '@/lib/v2/nav/useGrandEcran';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Outil = { title: string; sub: string; href: string; tint: string; ornement: OrnementKey };
 
@@ -38,10 +39,10 @@ export function TesOutils(_props: { femme?: boolean }) {
   const width = useLargeurEcran();
   const tileW = Math.floor((width - 44 - 10) / 2);
   const outils: Outil[] = [
-    { title: 'Chrono', sub: 'repos, rounds, Tabata', href: '/timer', tint: P.tuileIndigo, ornement: 'chrono' },
-    { title: 'Carnet', sub: 'records et vidéos', href: '/training-journal', tint: P.tuileOr, ornement: 'carnet' },
-    { title: 'Objectifs', sub: 'à cocher, par sport', href: '/training-goals', tint: P.tuileMousse, ornement: 'cible' },
-    { title: 'Combat et compétition', sub: 'compétitions, analyse', href: '/combat-hub', tint: P.tuileRouge, ornement: 'combat' },
+    { title: 'Chrono', sub: aTraduire('repos, rounds, Tabata'), href: '/timer', tint: P.tuileIndigo, ornement: 'chrono' },
+    { title: 'Carnet', sub: aTraduire('records et vidéos'), href: '/training-journal', tint: P.tuileOr, ornement: 'carnet' },
+    { title: 'Objectifs', sub: aTraduire('à cocher, par sport'), href: '/training-goals', tint: P.tuileMousse, ornement: 'cible' },
+    { title: aTraduire('Combat et compétition'), sub: aTraduire('compétitions, analyse'), href: '/combat-hub', tint: P.tuileRouge, ornement: 'combat' },
   ];
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 }}>

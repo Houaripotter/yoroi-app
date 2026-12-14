@@ -76,6 +76,7 @@ import type { CategorieVie } from '@/lib/v2/dojo/packsVie';
 import { traduire } from '@/lib/i18n/tr';
 import { ecrireAuSupport } from '@/lib/v2/support/ecrireSupport';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Tab = 'monde' | 'classique' | 'vie' | 'sport' | 'legende' | 'themes';
 type Teinte = VarianteTeinte | 'origine';
@@ -299,7 +300,7 @@ export default function Boutique() {
     return traduire('Avec Premium');
   };
   const tagLabel = !previewing ? traduire('Équipé') : !persoOk ? conditionPerso() : !sceneOk ? themeCondition(themeById(shownScene)) ?? traduire('Avec Premium') : traduire('Aperçu');
-  const bouton = !persoOk || !sceneOk ? 'Débloquer' : persoChange ? traduire('Équiper') : traduire('Choisir la scène');
+  const bouton = !persoOk || !sceneOk ? aTraduire('Débloquer') : persoChange ? traduire('Équiper') : traduire('Choisir la scène');
 
   /* ---------- une vignette de personnage ---------- */
   const vignettePerso = (base: string, fond: string, opts: { pack?: PackDef; note?: string | null; nomCourt?: string; vide?: ImageSourcePropType } = {}) => {

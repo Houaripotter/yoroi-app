@@ -27,6 +27,7 @@
  */
 import type { Training } from '@/lib/database';
 import { pasDeCharge } from '@/lib/v2/programmes/progression';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -588,7 +589,7 @@ export function rythmePoids(pesees: readonly Pesee[] | undefined, aujourdhui: st
 
 const dureeTexte = (jours: number) => (jours < 7 ? `${jours} jours` : jours < 14 ? '1 semaine' : `${Math.floor(jours / 7)} semaines`);
 const dateCourte = (iso: string) => {
-  const mois = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const mois = ['janv.', aTraduire('févr.'), 'mars', 'avr.', 'mai', 'juin', 'juil.', aTraduire('août'), 'sept.', 'oct.', 'nov.', aTraduire('déc.')];
   return `${Number(iso.slice(8, 10))} ${mois[Number(iso.slice(5, 7)) - 1]}`;
 };
 
@@ -634,12 +635,12 @@ export function analyserHistorique(seances: readonly SeanceLue[], o: OptionsAnal
   for (const e of exercices) {
     if (e.tendance === 'stagne') conseils.push(conseilStagnation(e, o.objectif));
     if (e.tendance === 'nouveau') conseils.push({ type: 'nouveau', priorite: 3, texte: formater(GABARITS.nouveau, e.nom, dureeTexte(joursEntre(e.premiere, o.aujourdhui))), sources: [] });
-    if (e.tendance === 'abandonne') conseils.push({ type: 'abandonne', priorite: 3, texte: formater(GABARITS.abandonne, e.nom, dateCourte(e.derniere), e.poidsDuCorps ? 'poids du corps' : kg(e.dernier.kg), e.dernier.reps), sources: [] });
+    if (e.tendance === 'abandonne') conseils.push({ type: 'abandonne', priorite: 3, texte: formater(GABARITS.abandonne, e.nom, dateCourte(e.derniere), e.poidsDuCorps ? aTraduire('poids du corps') : kg(e.dernier.kg), e.dernier.reps), sources: [] });
     if (e.tendance === 'baisse') {
       conseils.push({
         type: 'baisse',
         priorite: 1,
-        texte: formater(GABARITS.baisse, e.nom, e.poidsDuCorps ? 'poids du corps' : kg(e.dernier.kg), e.dernier.reps, e.poidsDuCorps ? 'poids du corps' : kg(e.meilleure.kg), e.meilleure.reps, dateCourte(e.meilleure.date)),
+        texte: formater(GABARITS.baisse, e.nom, e.poidsDuCorps ? aTraduire('poids du corps') : kg(e.dernier.kg), e.dernier.reps, e.poidsDuCorps ? aTraduire('poids du corps') : kg(e.meilleure.kg), e.meilleure.reps, dateCourte(e.meilleure.date)),
         sources: [],
       });
     }

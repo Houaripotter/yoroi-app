@@ -28,6 +28,7 @@ import { apresLecture, dateConfirmation, dateHumaine, libelleAppareil, libelleRe
 import { lireCopie, outilsReels, restaurerTexte, sourceDuTelephone, type Raison } from '@/lib/v2/sauvegarde/restaurerListe';
 import { logger } from '@/lib/security/logger';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Phase = 'chargement' | 'indispo' | 'vide' | 'liste';
 type Fenetre = { type: 'confirmer'; ligne: LigneListe } | { type: 'en_cours'; ligne: LigneListe } | { type: 'succes' } | { type: 'erreur'; raison: Raison };
@@ -261,11 +262,11 @@ function Etat({ sticker, teinte, titre, texte }: { sticker: NomSticker; teinte: 
 }
 
 const TEXTE_ERREUR: Record<Raison, string> = {
-  nuage: 'Elle n’a pas pu arriver sur ce téléphone. Vérifie ta connexion, puis réessaie dans un instant.',
-  abimee: 'Cette copie est abîmée. Choisis une autre copie dans la liste.',
-  protegee: 'Cette copie est protégée par un mot de passe. Réessaie et tape ton mot de passe.',
-  copie: 'La copie de sécurité de tes données actuelles n’a pas pu être faite. Libère un peu de place, puis réessaie.',
-  echec: 'La restauration n’a pas abouti. Réessaie, ou choisis une autre copie.',
+  nuage: aTraduire('Elle n’a pas pu arriver sur ce téléphone. Vérifie ta connexion, puis réessaie dans un instant.'),
+  abimee: aTraduire('Cette copie est abîmée. Choisis une autre copie dans la liste.'),
+  protegee: aTraduire('Cette copie est protégée par un mot de passe. Réessaie et tape ton mot de passe.'),
+  copie: aTraduire('La copie de sécurité de tes données actuelles n’a pas pu être faite. Libère un peu de place, puis réessaie.'),
+  echec: aTraduire('La restauration n’a pas abouti. Réessaie, ou choisis une autre copie.'),
 };
 
 function Feuille({ fenetre, onFermer, onRetrouver, onImporter }: { fenetre: Exclude<Fenetre, { type: 'succes' }>; onFermer: () => void; onRetrouver: () => void; onImporter: () => void }) {

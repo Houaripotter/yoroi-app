@@ -12,6 +12,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Training } from '@/lib/database';
 import { CombatRoundData } from '@/components/social-cards/SessionCard';
 import { traduire, LOCALE, LANG } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const GOLD  = '#D4AF37';
 const WHITE = '#FFFFFF';
@@ -57,7 +58,7 @@ const SPORT_CFG: Record<string, { color: string; label: string; cat: 'combat' | 
 };
 
 function getCfg(sport?: string) {
-  if (!sport) return { color: GOLD, label: 'ENTRAÎNEMENT', cat: 'generic' as const };
+  if (!sport) return { color: GOLD, label: aTraduire('ENTRAÎNEMENT'), cat: 'generic' as const };
   const key = sport
     .toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')

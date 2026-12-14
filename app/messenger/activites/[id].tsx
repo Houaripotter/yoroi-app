@@ -17,6 +17,7 @@ import { Fenetre } from '@/components/messenger/fenetre';
 import { M, P, R, vivants } from '@/components/messenger/habillage';
 // 21 novembre 2026 (Houari) : colonne de lecture sur iPad et Mac
 import { COLONNE_LECTURE } from '@/lib/messenger/disposition';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const EVENEMENT_ACTIVITE = 'INRO_MSN_ACTIVITE';
 export type QuoiActivite = 'photo' | 'pdf' | 'vocal' | 'fonds' | 'cadeaux' | 'police' | 'cafe' | 'recherche' | 'clins';
@@ -24,16 +25,16 @@ export type QuoiActivite = 'photo' | 'pdf' | 'vocal' | 'fonds' | 'cadeaux' | 'po
 type Activite = { id: string; titre: string; sous: string; icone: string; couleur: string; quoi?: QuoiActivite; route?: (id: string) => string };
 
 const ACTIVITES: Activite[] = [
-  { id: 'dessin', titre: 'Dessiner ensemble', sous: 'Un tableau pour griffonner et l’envoyer', icone: 'brush', couleur: '#E879A6', route: (id) => `/messenger/dessin/${id}` },
-  { id: 'photo', titre: 'Échange de photos', sous: 'Montre une photo, sans patient dessus', icone: 'images', couleur: '#3FB54A', quoi: 'photo' },
-  { id: 'pdf', titre: 'Partager un document', sous: 'Un PDF : protocole, planning, fiche', icone: 'document-text', couleur: '#E8935A', quoi: 'pdf' },
-  { id: 'vocal', titre: 'Message vocal', sous: 'Parle au lieu d’écrire, une minute au plus', icone: 'mic', couleur: '#E04646', quoi: 'vocal' },
-  { id: 'clins', titre: 'Clins d’œil', sous: 'Une petite animation en plein écran', icone: 'happy', couleur: '#F0A020', quoi: 'clins' },
-  { id: 'cadeau', titre: 'Offrir un cadeau', sous: 'Un café, des croissants, une étoile', icone: 'gift', couleur: '#D9534F', quoi: 'cadeaux' },
-  { id: 'cafe', titre: 'Proposer une pause café', sous: 'Envoie l’invitation d’un geste', icone: 'cafe', couleur: '#8B5A2B', quoi: 'cafe' },
-  { id: 'fonds', titre: 'Changer le fond', sous: 'Habille la fenêtre de la conversation', icone: 'color-palette', couleur: '#2F6FD6', quoi: 'fonds' },
-  { id: 'police', titre: 'Ma police et ma couleur', sous: 'Ton écriture, comme tu l’aimes', icone: 'text', couleur: '#1B3F8F', quoi: 'police' },
-  { id: 'recherche', titre: 'Chercher un message', sous: 'Retrouver un mot dans la conversation', icone: 'search', couleur: '#4F86C9', quoi: 'recherche' },
+  { id: 'dessin', titre: 'Dessiner ensemble', sous: aTraduire('Un tableau pour griffonner et l’envoyer'), icone: 'brush', couleur: '#E879A6', route: (id) => `/messenger/dessin/${id}` },
+  { id: 'photo', titre: aTraduire('Échange de photos'), sous: aTraduire('Montre une photo, sans patient dessus'), icone: 'images', couleur: '#3FB54A', quoi: 'photo' },
+  { id: 'pdf', titre: aTraduire('Partager un document'), sous: aTraduire('Un PDF : protocole, planning, fiche'), icone: 'document-text', couleur: '#E8935A', quoi: 'pdf' },
+  { id: 'vocal', titre: 'Message vocal', sous: aTraduire('Parle au lieu d’écrire, une minute au plus'), icone: 'mic', couleur: '#E04646', quoi: 'vocal' },
+  { id: 'clins', titre: aTraduire('Clins d’œil'), sous: aTraduire('Une petite animation en plein écran'), icone: 'happy', couleur: '#F0A020', quoi: 'clins' },
+  { id: 'cadeau', titre: aTraduire('Offrir un cadeau'), sous: aTraduire('Un café, des croissants, une étoile'), icone: 'gift', couleur: '#D9534F', quoi: 'cadeaux' },
+  { id: 'cafe', titre: aTraduire('Proposer une pause café'), sous: aTraduire('Envoie l’invitation d’un geste'), icone: 'cafe', couleur: '#8B5A2B', quoi: 'cafe' },
+  { id: 'fonds', titre: aTraduire('Changer le fond'), sous: aTraduire('Habille la fenêtre de la conversation'), icone: 'color-palette', couleur: '#2F6FD6', quoi: 'fonds' },
+  { id: 'police', titre: aTraduire('Ma police et ma couleur'), sous: aTraduire('Ton écriture, comme tu l’aimes'), icone: 'text', couleur: '#1B3F8F', quoi: 'police' },
+  { id: 'recherche', titre: aTraduire('Chercher un message'), sous: aTraduire('Retrouver un mot dans la conversation'), icone: 'search', couleur: '#4F86C9', quoi: 'recherche' },
 ];
 
 export default function Activites() {

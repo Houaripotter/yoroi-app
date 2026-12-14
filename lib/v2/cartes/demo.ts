@@ -31,6 +31,7 @@ function precedenteDemo(s: Partial<DonneesSeance>, date: string): NonNullable<Ca
 }
 import { demoCarteBilan } from '@/lib/v2/bilan/demo';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const DEMO_SEANCE_MUSCU: CarteData = {
   moment: 'seance',
@@ -38,7 +39,7 @@ export const DEMO_SEANCE_MUSCU: CarteData = {
   sousTitre: traduire('Mercredi 14 octobre'),
   sport: 'musculation',
   famille: 'muscu',
-  club: { nom: 'Salle de musculation' },
+  club: { nom: aTraduire('Salle de musculation') },
   seance: { dureeMin: 72, rounds: 0, series: 18, tonnage: 12450, distanceKm: 0, fcMoy: 118, fcMax: 164, calories: 0, zones: null, records: [{ nom: traduire('Développé couché'), texte: traduire('100 kg pour 5 répétitions'), poids: 100, reps: 5, avant: 95 }], repetitions: 142, meilleures: [{ nom: traduire('Développé couché'), poids: 100, reps: 5 }, { nom: traduire('Développé militaire'), poids: 60, reps: 6 }, { nom: 'Dips', poids: 25, reps: 8 }], barres: [600, 800, 900, 500, 600, 640, 640, 900, 960, 1000, 420, 480, 480, 360, 380, 400, 300, 320] },
   serieSemaines: 6,
   precedente: precedenteDemo({ dureeMin: 76, series: 17, tonnage: 11920, repetitions: 131 }, '2026-10-07'),
@@ -51,7 +52,7 @@ export const DEMO_SEANCE_MUSCU: CarteData = {
 
 export const DEMO_SEANCE_COMBAT: CarteData = {
   moment: 'seance',
-  titre: 'Jiu jitsu brésilien',
+  titre: aTraduire('Jiu jitsu brésilien'),
   sousTitre: traduire('Mardi 13 octobre'),
   sport: 'jjb',
   famille: 'combat',
@@ -99,18 +100,18 @@ export const DEMO_SEMAINE: CarteData = {
     jours: [true, false, true, true, false, true, true],
     seances: 5,
     minutes: 342,
-    sports: [{ nom: 'Musculation', n: 2 }, { nom: 'Jiu jitsu brésilien', n: 2 }, { nom: traduire('Course à pied'), n: 1 }],
+    sports: [{ nom: 'Musculation', n: 2 }, { nom: aTraduire('Jiu jitsu brésilien'), n: 2 }, { nom: traduire('Course à pied'), n: 1 }],
     poidsFin: 84.6,
     poidsEcart: -0.8,
     objectif: 4,
     // 2 novembre 2026 (cartes v10) : minutes et statut de chaque jour, la somme fait le temps total (342 min)
     parJour: [
-      { sports: ['Musculation'], club: { nom: 'Salle de musculation' }, minutes: 75, statut: 'seance' },
+      { sports: ['Musculation'], club: { nom: aTraduire('Salle de musculation') }, minutes: 75, statut: 'seance' },
       { sports: [], minutes: 0, statut: 'repos' },
-      { sports: ['Jiu jitsu brésilien'], club: { nom: 'Club de JJB' }, minutes: 90, statut: 'seance' },
-      { sports: ['Musculation'], club: { nom: 'Salle de musculation' }, minutes: 72, statut: 'seance' },
+      { sports: ['Jiu jitsu brésilien'], club: { nom: aTraduire('Club de JJB') }, minutes: 90, statut: 'seance' },
+      { sports: ['Musculation'], club: { nom: aTraduire('Salle de musculation') }, minutes: 72, statut: 'seance' },
       { sports: [], minutes: 0, statut: 'repos' },
-      { sports: ['Jiu jitsu brésilien'], club: { nom: 'Club de JJB' }, minutes: 60, statut: 'seance' },
+      { sports: ['Jiu jitsu brésilien'], club: { nom: aTraduire('Club de JJB') }, minutes: 60, statut: 'seance' },
       { sports: [traduire('Course à pied')], minutes: 45, statut: 'seance' },
     ],
   },
@@ -135,7 +136,7 @@ export const DEMO_SEMAINE_2: CarteData = {
     { sports: [], minutes: 0, statut: 'repos' },
     { sports: [], minutes: 0, statut: 'repos' },
     { sports: [traduire('Course à pied')], minutes: 70, statut: 'seance' },
-  ], poidsFin: 84.9, poidsEcart: -0.4, sports: [{ nom: 'Musculation', n: 2 }, { nom: 'Jiu jitsu brésilien', n: 1 }, { nom: traduire('Course à pied'), n: 1 }] },
+  ], poidsFin: 84.9, poidsEcart: -0.4, sports: [{ nom: 'Musculation', n: 2 }, { nom: aTraduire('Jiu jitsu brésilien'), n: 1 }, { nom: traduire('Course à pied'), n: 1 }] },
   serieSemaines: 7,
   cle: 'semaine:demo2',
 };
@@ -146,7 +147,7 @@ export const DEMO_MOIS: CarteData = {
   sousTitre: traduire('Octobre 2026'),
   sport: 'musculation',
   famille: 'muscu',
-  periode: { type: 'mois', ref: '2026-10', debut: '2026-10-01', fin: '2026-10-31', enCours: false, seances: 19, minutes: 1410, joursActifs: 17, sports: [{ nom: 'Musculation', n: 8 }, { nom: 'Jiu jitsu brésilien', n: 7 }, { nom: traduire('Course à pied'), n: 4 }], distanceKm: 38.4, tonnage: 96400, rounds: 42, parSemaine: 4, semainesTenues: 4, semainesComptees: 4, objectifAnnee: null, precedent: 18 },
+  periode: { type: 'mois', ref: '2026-10', debut: '2026-10-01', fin: '2026-10-31', enCours: false, seances: 19, minutes: 1410, joursActifs: 17, sports: [{ nom: 'Musculation', n: 8 }, { nom: aTraduire('Jiu jitsu brésilien'), n: 7 }, { nom: traduire('Course à pied'), n: 4 }], distanceKm: 38.4, tonnage: 96400, rounds: 42, parSemaine: 4, semainesTenues: 4, semainesComptees: 4, objectifAnnee: null, precedent: 18 },
   serieSemaines: 6,
   grille: grilleDemo(),
   dateIso: '2026-10-31',
@@ -158,7 +159,7 @@ export const DEMO_MOIS_SEPT: CarteData = {
   sousTitre: traduire('Septembre 2026'),
   sport: 'jjb',
   famille: 'combat',
-  periode: { type: 'mois', ref: '2026-09', debut: '2026-09-01', fin: '2026-09-30', enCours: false, seances: 18, minutes: 1290, joursActifs: 16, sports: [{ nom: 'Jiu jitsu brésilien', n: 8 }, { nom: 'Musculation', n: 6 }, { nom: traduire('Course à pied'), n: 4 }], distanceKm: 64.2, tonnage: 71800, rounds: 54, parSemaine: 4, semainesTenues: 4, semainesComptees: 4, objectifAnnee: null, precedent: 15 },
+  periode: { type: 'mois', ref: '2026-09', debut: '2026-09-01', fin: '2026-09-30', enCours: false, seances: 18, minutes: 1290, joursActifs: 16, sports: [{ nom: aTraduire('Jiu jitsu brésilien'), n: 8 }, { nom: 'Musculation', n: 6 }, { nom: traduire('Course à pied'), n: 4 }], distanceKm: 64.2, tonnage: 71800, rounds: 54, parSemaine: 4, semainesTenues: 4, semainesComptees: 4, objectifAnnee: null, precedent: 15 },
   dateIso: '2026-09-30',
   cle: 'mois:demo2',
 };
@@ -169,7 +170,7 @@ export const DEMO_ANNEE: CarteData = {
   sousTitre: traduire('2026, jusqu’ici'),
   sport: 'musculation',
   famille: 'muscu',
-  periode: { type: 'annee', ref: '2026', debut: '2026-01-01', fin: '2026-10-31', enCours: true, seances: 186, minutes: 14880, joursActifs: 168, sports: [{ nom: 'Musculation', n: 74 }, { nom: 'Jiu jitsu brésilien', n: 68 }, { nom: traduire('Course à pied'), n: 44 }], distanceKm: 690, tonnage: 812000, rounds: 880, parSemaine: 4, semainesTenues: 38, semainesComptees: 43, objectifAnnee: { fait: 186, total: 208, attendu: 172 }, precedent: 142 },
+  periode: { type: 'annee', ref: '2026', debut: '2026-01-01', fin: '2026-10-31', enCours: true, seances: 186, minutes: 14880, joursActifs: 168, sports: [{ nom: 'Musculation', n: 74 }, { nom: aTraduire('Jiu jitsu brésilien'), n: 68 }, { nom: traduire('Course à pied'), n: 44 }], distanceKm: 690, tonnage: 812000, rounds: 880, parSemaine: 4, semainesTenues: 38, semainesComptees: 43, objectifAnnee: { fait: 186, total: 208, attendu: 172 }, precedent: 142 },
   serieSemaines: 6,
   grille: grilleDemo(),
   dateIso: '2026-10-31',
@@ -181,7 +182,7 @@ export const DEMO_ANNEE_2025: CarteData = {
   sousTitre: '2025',
   sport: 'jjb',
   famille: 'combat',
-  periode: { type: 'annee', ref: '2025', debut: '2025-01-01', fin: '2025-12-31', enCours: false, seances: 142, minutes: 9960, joursActifs: 131, sports: [{ nom: 'Jiu jitsu brésilien', n: 61 }, { nom: 'Musculation', n: 52 }, { nom: traduire('Course à pied'), n: 29 }], distanceKm: 410, tonnage: 520000, rounds: 610, parSemaine: 3, semainesTenues: 41, semainesComptees: 52, objectifAnnee: { fait: 142, total: 156 }, precedent: 0 },
+  periode: { type: 'annee', ref: '2025', debut: '2025-01-01', fin: '2025-12-31', enCours: false, seances: 142, minutes: 9960, joursActifs: 131, sports: [{ nom: aTraduire('Jiu jitsu brésilien'), n: 61 }, { nom: 'Musculation', n: 52 }, { nom: traduire('Course à pied'), n: 29 }], distanceKm: 410, tonnage: 520000, rounds: 610, parSemaine: 3, semainesTenues: 41, semainesComptees: 52, objectifAnnee: { fait: 142, total: 156 }, precedent: 0 },
   serieSemaines: 0,
   dateIso: '2025-12-31',
   cle: 'annee:demo2',
@@ -231,7 +232,7 @@ export const DEMO_EXPLOITS: CarteData[] = [
   ex({ type: 'record_distance', date: '2026-10-11', surtitre: traduire('Record de distance'), hero: { value: '21,1', unit: 'km' }, avant: { value: '15,4', unit: 'km' }, accroche: traduire('Ma plus longue sortie en course à pied'), detail: traduire('5,7 km de plus que ton ancien record'), record: true, priorite: 11 }, traduire('Dimanche 11 octobre'), 'running'),
   ex({ type: 'record_allure', date: '2026-10-11', surtitre: traduire('Record d’allure'), hero: { value: '4\'52', unit: '/km' }, avant: { value: '5\'06', unit: '/km' }, accroche: traduire('Ma meilleure allure sur 10 km ou plus'), detail: traduire('14 secondes de mieux au kilomètre'), record: true, priorite: 12 }, traduire('Dimanche 11 octobre'), 'running'),
   ex({ type: 'record_rounds', date: '2026-10-13', surtitre: traduire('Record de rounds'), hero: { value: '12', unit: 'rounds' }, avant: { value: '9', unit: 'rounds' }, accroche: traduire('Ma plus grosse séance de jiu jitsu brésilien'), detail: traduire('3 rounds de plus que ton ancien record'), record: true, priorite: 13 }, traduire('Mardi 13 octobre'), 'jjb'),
-  ex({ type: 'techniques', date: '2026-10-13', surtitre: traduire('Appris aujourd’hui'), hero: { value: '3', unit: 'techniques' }, accroche: 'Jiu jitsu brésilien', liste: [traduire('Juji gatame'), 'Triangle', 'Omoplata'], priorite: 40 }, traduire('Mardi 13 octobre'), 'jjb'),
+  ex({ type: 'techniques', date: '2026-10-13', surtitre: traduire('Appris aujourd’hui'), hero: { value: '3', unit: 'techniques' }, accroche: aTraduire('Jiu jitsu brésilien'), liste: [traduire('Juji gatame'), 'Triangle', 'Omoplata'], priorite: 40 }, traduire('Mardi 13 octobre'), 'jjb'),
   ex({ type: 'compteur', date: '2026-10-14', surtitre: traduire('2 séances aujourd’hui'), hero: { value: '4', unit: 'e' }, accroche: traduire('séance de la semaine'), cotes: [{ label: traduire('du mois'), value: '12e' }, { label: traduire('de 2026'), value: '178e' }], priorite: 70 }, traduire('Mercredi 14 octobre'), 'jjb'),
   ex({ type: 'palier_total', date: '2026-10-14', surtitre: 'Cap franchi', hero: { value: '300', unit: traduire('séances') }, accroche: traduire('300 séances. Et ce n’est qu’un début.'), detail: traduire('Depuis le 3 février 2025'), priorite: 20 }, traduire('Mercredi 14 octobre'), 'musculation'),
   ex({ type: 'palier_mois', date: '2026-10-14', surtitre: traduire('En octobre'), hero: { value: '20', unit: traduire('séances') }, accroche: traduire('Et le mois n’est pas fini'), priorite: 30 }, traduire('Mercredi 14 octobre')),

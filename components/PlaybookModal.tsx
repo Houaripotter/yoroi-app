@@ -32,6 +32,7 @@ import {
   CustomTemplate,
 } from '@/lib/combatPlaybook';
 import { appAlert } from '@/components/yoroi/v2/fenetre/api';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface PlaybookModalProps {
   visible: boolean;
@@ -58,7 +59,7 @@ export default function PlaybookModal({
   const [newTemplateText, setNewTemplateText] = useState('');
   const [showAddForm, setShowAddForm] = useState(false);
 
-  const fieldMeta = FIELD_LABELS[fieldKey] ?? { title: 'Bibliothèque', emoji: '', color: '#8B5CF6' };
+  const fieldMeta = FIELD_LABELS[fieldKey] ?? { title: aTraduire('Bibliothèque'), emoji: '', color: '#8B5CF6' };
   const rawCategories = PLAYBOOK_BY_FIELD[fieldKey] ?? [];
 
   // Charger les templates perso

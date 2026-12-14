@@ -9,6 +9,7 @@
  */
 import { router } from 'expo-router';
 import type { StickerName } from '@/components/Sticker';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type GenrePartage =
   | 'medicament' | 'dilution' | 'protocole' | 'pathologie' | 'glossaire' | 'cours'
@@ -47,9 +48,9 @@ export const ICONE_GENRE: Record<GenrePartage, string> = {
 };
 
 export const NOM_GENRE: Record<GenrePartage, string> = {
-  medicament: 'Fiche médicament', dilution: 'Fiche de dilution', protocole: 'Protocole', pathologie: 'Pathologie',
+  medicament: aTraduire('Fiche médicament'), dilution: aTraduire('Fiche de dilution'), protocole: 'Protocole', pathologie: 'Pathologie',
   glossaire: 'Glossaire', cours: 'Cours', score: 'Score', outil: 'Outil', bio: 'Biologie',
-  machine: 'Alarme machine', verification: 'Vérification', kit: 'Kit', astuce: 'Astuce terrain',
+  machine: 'Alarme machine', verification: aTraduire('Vérification'), kit: 'Kit', astuce: 'Astuce terrain',
 };
 
 /** Lire un élément partagé dans les données d'un message, en refusant tout ce qui est douteux */

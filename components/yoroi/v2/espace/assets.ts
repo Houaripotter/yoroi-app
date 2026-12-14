@@ -10,6 +10,7 @@ import { SCENES_CLASSIQUE } from '@/lib/v2/espace/classique';
 import { guerrierImage as dojoGuerrierImage, parsePersonnage, personnageImage as dojoPersonnageImage, personnageName as dojoPersonnageName, themeById } from '@/lib/v2/dojo/personnages';
 import { SCENES as IMAGES_ACCUEIL } from '@/components/yoroi/v2/accueil/images';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type SceneMeta = { id: SceneId; nom: string; phrase: string; premium: boolean; image: ImageSourcePropType; nouveau?: boolean; annuel?: boolean };
 
@@ -33,18 +34,18 @@ export const SCENES: SceneMeta[] = [
   { id: 'rizieres', nom: traduire('Rizières à l’aube'), phrase: traduire('L’eau au lever du jour'), premium: true, nouveau: true, image: require('@/assets/avatars/app/monde/scenes/rizieres.webp') },
   { id: 'cascade', nom: traduire('Cascade sacrée'), phrase: traduire('Le torii et la chute'), premium: true, nouveau: true, image: require('@/assets/avatars/app/monde/scenes/cascade.webp') },
   { id: 'festival', nom: traduire('Fête des lanternes'), phrase: traduire('Lanternes sur l’eau'), premium: true, nouveau: true, image: require('@/assets/avatars/app/monde/scenes/festival.webp') },
-  { id: 'pavillon', nom: 'Pavillon d’or', phrase: traduire('Le reflet sous la lune'), premium: true, nouveau: true, image: require('@/assets/avatars/app/monde/scenes/pavillon.webp') },
+  { id: 'pavillon', nom: aTraduire('Pavillon d’or'), phrase: traduire('Le reflet sous la lune'), premium: true, nouveau: true, image: require('@/assets/avatars/app/monde/scenes/pavillon.webp') },
   { id: 'pont', nom: traduire('Pont des cerisiers'), phrase: traduire('Le pont laqué rouge sur l’étang'), premium: true, image: require('@/assets/avatars/app/monde/scenes/pont.webp') },
   { id: 'chateau', nom: traduire('Château'), phrase: traduire('Les douves et les cerisiers'), premium: true, image: require('@/assets/avatars/app/monde/scenes/chateau.webp') },
   { id: 'temple', nom: 'Temple', phrase: traduire('Le sanctuaire dans les nuages'), premium: true, image: require('@/assets/avatars/app/monde/scenes/temple.webp') },
   { id: 'remparts', nom: traduire('Remparts sous la neige'), phrase: traduire('Le château blanc dans la nuit d’hiver'), premium: true, image: require('@/assets/avatars/app/monde/scenes/remparts.webp') },
-  { id: 'pagode', nom: 'Pagode d’automne', phrase: traduire('Les érables rouges autour de la pagode'), premium: true, image: require('@/assets/avatars/app/monde/scenes/pagode.webp') },
+  { id: 'pagode', nom: aTraduire('Pagode d’automne'), phrase: traduire('Les érables rouges autour de la pagode'), premium: true, image: require('@/assets/avatars/app/monde/scenes/pagode.webp') },
   { id: 'montagne', nom: traduire('Sanctuaire de montagne'), phrase: traduire('Le torii au lever du soleil'), premium: true, image: require('@/assets/avatars/app/monde/scenes/montagne.webp') },
   { id: 'plage', nom: traduire('Torii de la mer'), phrase: traduire('Le grand torii dans les vagues'), premium: true, image: require('@/assets/avatars/app/monde/scenes/plage.webp') },
-  { id: 'salle', nom: 'Salle d’honneur', phrase: traduire('Les paravents d’or et le tatami'), premium: true, image: require('@/assets/avatars/app/monde/scenes/salle.webp') },
+  { id: 'salle', nom: aTraduire('Salle d’honneur'), phrase: traduire('Les paravents d’or et le tatami'), premium: true, image: require('@/assets/avatars/app/monde/scenes/salle.webp') },
   { id: 'forge', nom: traduire('Forge du sabre'), phrase: traduire('Le feu où naissent les lames'), premium: true, image: require('@/assets/avatars/app/monde/scenes/forge.webp') },
   { id: 'camp', nom: traduire('Camp de guerre'), phrase: traduire('Les tentes et le feu de veille'), premium: true, image: require('@/assets/avatars/app/monde/scenes/camp.webp') },
-  { id: 'port', nom: 'Port d’hiver', phrase: traduire('Les barques sous la neige'), premium: true, image: require('@/assets/avatars/app/monde/scenes/port.webp') },
+  { id: 'port', nom: aTraduire('Port d’hiver'), phrase: traduire('Les barques sous la neige'), premium: true, image: require('@/assets/avatars/app/monde/scenes/port.webp') },
   { id: 'bataille', nom: traduire('Champ de bataille'), phrase: traduire('Les bannières au couchant'), premium: true, image: require('@/assets/avatars/app/monde/scenes/bataille.webp') },
   { id: 'nuit', nom: traduire('Nuit'), phrase: traduire('Les lanternes sous la lune'), premium: true, image: require('@/assets/avatars/app/themes/theme_nuit.webp') },
   { id: 'sakura', nom: 'Sakura', phrase: traduire('Les cerisiers en fleurs'), premium: true, image: require('@/assets/avatars/app/themes/theme_sakura.webp') },
@@ -73,7 +74,7 @@ export const PACKS: PackMeta[] = [
   { id: 'oni', nom: 'Oni', kanji: '鬼', images: [require('@/assets/avatars/app/packs/oni/oni_1.webp'), require('@/assets/avatars/app/packs/oni/oni_2.webp'), require('@/assets/avatars/app/packs/oni/oni_3.webp')] },
   { id: 'moine', nom: traduire('Moine de la montagne'), kanji: '僧兵', images: [require('@/assets/avatars/app/packs/moine/moine_1.webp'), require('@/assets/avatars/app/packs/moine/moine_2.webp'), require('@/assets/avatars/app/packs/moine/moine_3.webp')] },
   { id: 'kitsune', nom: 'Kitsune', kanji: '狐', images: [require('@/assets/avatars/app/packs/kitsune/kitsune_1.webp'), require('@/assets/avatars/app/packs/kitsune/kitsune_2.webp'), require('@/assets/avatars/app/packs/kitsune/kitsune_3.webp')] },
-  { id: 'dragon', nom: 'Dragon d’or', kanji: '龍', images: [require('@/assets/avatars/app/packs/dragon/dragon_1.webp'), require('@/assets/avatars/app/packs/dragon/dragon_2.webp'), require('@/assets/avatars/app/packs/dragon/dragon_3.webp')] },
+  { id: 'dragon', nom: aTraduire('Dragon d’or'), kanji: '龍', images: [require('@/assets/avatars/app/packs/dragon/dragon_1.webp'), require('@/assets/avatars/app/packs/dragon/dragon_2.webp'), require('@/assets/avatars/app/packs/dragon/dragon_3.webp')] },
 ];
 
 export type SportIllu = { id: string; nom: string; h: ImageSourcePropType; f: ImageSourcePropType };

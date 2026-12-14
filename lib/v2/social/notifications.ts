@@ -16,18 +16,19 @@ import { logger } from '@/lib/security/logger';
 import { lireMonProfil, rpc } from './compte';
 import { clientDuCompte, idConnecte, lireInterrupteur, serveurConfigure } from './supabase';
 import { paramsPublication } from '@/lib/v2/social/cibleCommentaire';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const NOTIFS_AMIS_CHANGED_EVENT = 'YOROI_NOTIFS_AMIS_CHANGED';
 
 export type TypeNotif = 'demande_ami' | 'ami_accepte' | 'jaime' | 'commentaire' | 'abonne' | 'demande_abonnement';
 
 export const TYPES_NOTIF: { type: TypeNotif; titre: string }[] = [
-  { type: 'demande_ami', titre: 'Demandes d’amis' },
-  { type: 'ami_accepte', titre: 'Demande acceptée' },
-  { type: 'jaime', titre: 'J’aime sur mes publications' },
+  { type: 'demande_ami', titre: aTraduire('Demandes d’amis') },
+  { type: 'ami_accepte', titre: aTraduire('Demande acceptée') },
+  { type: 'jaime', titre: aTraduire('J’aime sur mes publications') },
   { type: 'commentaire', titre: 'Commentaires' },
-  { type: 'abonne', titre: 'Nouveaux abonnés' },
-  { type: 'demande_abonnement', titre: 'Demandes d’abonnement' },
+  { type: 'abonne', titre: aTraduire('Nouveaux abonnés') },
+  { type: 'demande_abonnement', titre: aTraduire('Demandes d’abonnement') },
 ];
 
 export interface NotifAmi {

@@ -14,6 +14,7 @@
  * Code pur, teste dans __tests__/unit/pratiquesProfil.test.ts.
  */
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type CeintureId = 'blanche' | 'jaune' | 'orange' | 'verte' | 'bleue' | 'violette' | 'marron' | 'rouge' | 'noire';
 
@@ -64,7 +65,7 @@ export const GAMMES: Record<string, Gamme> = {
   },
   karate: {
     sport: 'karate',
-    court: 'Karaté',
+    court: aTraduire('Karaté'),
     ceintures: ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'],
     grades: { noire: { type: 'dan', min: 1, max: 10 } },
     barrette: false,

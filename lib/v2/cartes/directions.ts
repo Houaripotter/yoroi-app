@@ -9,6 +9,7 @@
 import type { CarteData, DirectionId, DonneesSeance, ModeleId, StatKey } from './types';
 import { chiffresDisponibles, nombre } from './chiffres';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type DirectionInfo = {
   id: DirectionId;
@@ -241,9 +242,9 @@ export function texteVerdict(v: Verdict): { debut: string; fin: string } {
  * le rang de la seance dans l'annee (la 47e de 2026), ou les seances de la semaine. null sinon (ecusson masque).
  */
 export function ecussonHolo(d: CarteData): { valeur: string; label: string } | null {
-  if (d.moment === 'seance' && (d.rangAnnee ?? 0) > 0) return { valeur: String(d.rangAnnee), label: traduirePluriel(d.rangAnnee!, d.rangAnnee! > 1, 'SÉANCE', 'SÉANCES') };
-  if ((d.moment === 'mois' || d.moment === 'annee') && (d.periode?.seances ?? 0) > 0) return { valeur: String(d.periode!.seances), label: traduirePluriel(d.periode!.seances, d.periode!.seances > 1, 'SÉANCE', 'SÉANCES') };
-  if (d.moment === 'semaine' && (d.semaine?.seances ?? 0) > 0) return { valeur: String(d.semaine!.seances), label: traduirePluriel(d.semaine!.seances, d.semaine!.seances > 1, 'SÉANCE', 'SÉANCES') };
+  if (d.moment === 'seance' && (d.rangAnnee ?? 0) > 0) return { valeur: String(d.rangAnnee), label: traduirePluriel(d.rangAnnee!, d.rangAnnee! > 1, aTraduire('SÉANCE'), aTraduire('SÉANCES')) };
+  if ((d.moment === 'mois' || d.moment === 'annee') && (d.periode?.seances ?? 0) > 0) return { valeur: String(d.periode!.seances), label: traduirePluriel(d.periode!.seances, d.periode!.seances > 1, aTraduire('SÉANCE'), aTraduire('SÉANCES')) };
+  if (d.moment === 'semaine' && (d.semaine?.seances ?? 0) > 0) return { valeur: String(d.semaine!.seances), label: traduirePluriel(d.semaine!.seances, d.semaine!.seances > 1, aTraduire('SÉANCE'), aTraduire('SÉANCES')) };
   return null;
 }
 

@@ -22,6 +22,7 @@ import { lowerBounds } from '@/lib/v2/seances/workoutMath';
 import { fcMaxPlausible, fcReposPlausible, zonesCommeApple, zonesDepuisFcMax } from '@/lib/v2/zones/zonesApple';
 import { PAS_PENTE, PENTE_MIN, NIVEAU_MIN, NIVEAU_MAX, PENTE_MAX, VITESSE_MAX, VITESSE_MIN, bornerNiveau, bornerPente, bornerVitesse } from './cardioChoix';
 import type { MesureCardio, TypeCardio, Valeurs } from './cardioChoix';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type MethodeZone2 = 'perso' | 'reserve' | 'pourcentage';
 export type Zone2 = { min: number; max: number; methode: MethodeZone2; fcMax?: 'mesuree' | 'age' };
@@ -67,9 +68,9 @@ export function zone2Depuis(d: DonneesCoeur): Zone2 | null {
 
 /** Comment la zone 2 a ete calculee, en une ligne (texte francais a traduire) */
 export function texteMethode(z: Zone2): string {
-  if (z.methode === 'perso') return 'Tes zones cardiaques';
-  if (z.methode === 'reserve') return z.fcMax === 'mesuree' ? 'Réserve cardiaque, FC max mesurée' : 'Réserve cardiaque, FC max estimée par l’âge';
-  return z.fcMax === 'mesuree' ? '63 à 71 % de ta FC max mesurée' : '63 à 71 % de ta FC max, estimée par l’âge';
+  if (z.methode === 'perso') return aTraduire('Tes zones cardiaques');
+  if (z.methode === 'reserve') return z.fcMax === 'mesuree' ? aTraduire('Réserve cardiaque, FC max mesurée') : aTraduire('Réserve cardiaque, FC max estimée par l’âge');
+  return z.fcMax === 'mesuree' ? aTraduire('63 à 71 % de ta FC max mesurée') : aTraduire('63 à 71 % de ta FC max, estimée par l’âge');
 }
 
 /** Lecture des donnees deja dans l'app (memes sources que lib/hrZones.ts) */

@@ -7,6 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEDUPE_BACKUP_KEY, DEDUPE_MIGRATION_KEY } from '@/lib/v2/seances/dedupeMigration';
 import { formatDateTime } from './deviceInfo';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type MigrationRow = { id: string; label: string; state: string; done: boolean; detail?: string };
 
@@ -46,7 +47,7 @@ export async function readMigrations(): Promise<MigrationRow[]> {
     done: dedupeDone,
     state: dedupeDone ? 'Fait' : traduire('Pas encore lancé'),
     detail: dedupe.exists
-      ? traduirePluriel(dedupe.rows, dedupe.rows > 1, "{0} séance mise de côté{1}{2}", "{0} séances mises de côté{1}{2}", dedupe.rows, dedupe.at ? ` le ${dedupe.at}` : '', dedupe.restoredAt ? `, remises le ${dedupe.restoredAt}` : '')
+      ? traduirePluriel(dedupe.rows, dedupe.rows > 1, aTraduire("{0} séance mise de côté{1}{2}"), aTraduire("{0} séances mises de côté{1}{2}"), dedupe.rows, dedupe.at ? ` le ${dedupe.at}` : '', dedupe.restoredAt ? `, remises le ${dedupe.restoredAt}` : '')
       : dedupeDone
         ? traduire('Aucun doublon trouvé, rien de mis de côté')
         : undefined,

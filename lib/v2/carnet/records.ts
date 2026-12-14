@@ -7,6 +7,7 @@ import type { Benchmark, BenchmarkEntry } from '@/lib/carnetService';
 import { entryText, sortedEntries } from './journal';
 import type { CarnetIllus } from '@/components/yoroi/v2/carnet/images';
 import { traduire, traduirePluriel, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type RecordFamily = 'muscu' | 'course' | 'cross' | 'cardio' | 'autre';
 
@@ -63,7 +64,7 @@ export function niceName(name: string): string {
 /** Coupe une perf en valeur principale et complement : « 100 kg x 5 reps » donne 100 kg et 5 répétitions */
 export function splitPerf(text: string): { main: string; sub: string | null } {
   const m = text.match(/^(.+?) x (\d+) reps$/);
-  if (m) return { main: m[1], sub: traduirePluriel(Number(m[2]), m[2] !== '1', "{0} répétition", "{0} répétitions", m[2]) };
+  if (m) return { main: m[1], sub: traduirePluriel(Number(m[2]), m[2] !== '1', aTraduire("{0} répétition"), aTraduire("{0} répétitions"), m[2]) };
   const r = text.match(/^(\d+(?:[.,]\d+)?) reps$/);
   if (r) return { main: r[1], sub: traduire('répétitions') };
   const k = text.match(/^(.+? km), (.+ \/km)$/);

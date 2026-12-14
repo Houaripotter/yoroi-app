@@ -11,18 +11,19 @@ import { TabEmpty, TabLoading } from './common';
 import { VideoLibrarySheet } from '../VideoLibrarySheet';
 import { blancA } from '@/components/yoroi/livePalette';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const GROUPS = [
   { key: 'pecs', label: 'Pectoraux', kw: ['pecs', 'pectoraux', 'pectoral', 'pec', 'développé couché', 'dc', 'bench', 'push', 'écartés', 'dips'] },
   { key: 'dos', label: 'Dos', kw: ['dos', 'back', 'rowing', 'tirage', 'tractions', 'pull', 'lat', 'soulevé de terre', 'sdt', 'deadlift'] },
-  { key: 'epaules', label: 'Épaules', kw: ['épaules', 'epaule', 'shoulder', 'développé militaire', 'dm', 'ohp', 'latéral', 'face pull'] },
+  { key: 'epaules', label: aTraduire('Épaules'), kw: ['épaules', 'epaule', 'shoulder', 'développé militaire', 'dm', 'ohp', 'latéral', 'face pull'] },
   { key: 'biceps', label: 'Biceps', kw: ['biceps', 'curl', 'bicep', 'arm'] },
   { key: 'triceps', label: 'Triceps', kw: ['triceps', 'skull crusher', 'extension triceps'] },
   { key: 'jambes', label: 'Jambes', kw: ['jambes', 'legs', 'quadri', 'ischio', 'squat', 'fente', 'presse', 'leg press', 'leg extension', 'leg curl'] },
   { key: 'fessiers', label: 'Fessiers', kw: ['fessiers', 'fesses', 'glutes', 'hip thrust', 'hip-thrust'] },
   { key: 'mollets', label: 'Mollets', kw: ['mollets', 'mollet', 'calves', 'calf'] },
   { key: 'abdos', label: 'Abdos / Core', kw: ['abdos', 'abs', 'core', 'gainage', 'planche', 'crunch'] },
-  { key: 'avant_bras', label: 'Avant bras', kw: ['avant-bras', 'avant bras', 'grip', 'forearm'] },
+  { key: 'avant_bras', label: aTraduire('Avant bras'), kw: ['avant-bras', 'avant bras', 'grip', 'forearm'] },
 ];
 
 export function MusclesView({ refreshKey, hideEmpty }: { refreshKey: number; hideEmpty?: boolean }) {

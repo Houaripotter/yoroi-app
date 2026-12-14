@@ -5,6 +5,7 @@
 // Le corps occupe 25-75% de la largeur de l'image
 // Centre du corps = 50%
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export interface BodyZone {
   id: string;
@@ -20,18 +21,18 @@ export interface BodyZone {
 // ============================================
 
 export const BODY_ZONES_FRONT: BodyZone[] = [
-  { id: 'head', name: 'Tête / Visage', x: 50, y: 6, size: 12, injuries: ['Commotion', 'Coupure', 'Contusion'] },
+  { id: 'head', name: aTraduire('Tête / Visage'), x: 50, y: 6, size: 12, injuries: ['Commotion', 'Coupure', 'Contusion'] },
   { id: 'neck', name: 'Cou', x: 50, y: 15, size: 10, injuries: ['Torticolis', 'Contracture', 'Cervicales'] },
-  { id: 'shoulder_l', name: 'Épaule Gauche', x: 74, y: 20, size: 12, injuries: ['Luxation', 'Tendinite', 'Bursite', 'Contusion'] },
-  { id: 'shoulder_r', name: 'Épaule Droite', x: 26, y: 20, size: 12, injuries: ['Luxation', 'Tendinite', 'Bursite', 'Contusion'] },
+  { id: 'shoulder_l', name: aTraduire('Épaule Gauche'), x: 74, y: 20, size: 12, injuries: ['Luxation', 'Tendinite', 'Bursite', 'Contusion'] },
+  { id: 'shoulder_r', name: aTraduire('Épaule Droite'), x: 26, y: 20, size: 12, injuries: ['Luxation', 'Tendinite', 'Bursite', 'Contusion'] },
   { id: 'chest', name: 'Thorax / Pectoraux', x: 50, y: 26, size: 18, injuries: ['Contracture', traduire('Déchirure'), 'Contusion', 'Fissure'] },
   { id: 'arm_l', name: 'Bras Gauche', x: 82, y: 32, size: 10, injuries: ['Contracture', traduire('Élongation'), traduire('Déchirure')] },
   { id: 'arm_r', name: 'Bras Droit', x: 18, y: 32, size: 10, injuries: ['Contracture', traduire('Élongation'), traduire('Déchirure')] },
   { id: 'abdomen', name: 'Abdomen', x: 50, y: 40, size: 14, injuries: ['Contracture', traduire('Déchirure'), 'Contusion'] },
   { id: 'elbow_l', name: 'Coude Gauche', x: 85, y: 42, size: 8, injuries: ['Tennis elbow', 'Golf elbow', 'Bursite', 'Contusion'] },
   { id: 'elbow_r', name: 'Coude Droit', x: 15, y: 42, size: 8, injuries: ['Tennis elbow', 'Golf elbow', 'Bursite', 'Contusion'] },
-  { id: 'forearm_l', name: 'Avant bras Gauche', x: 90, y: 52, size: 8, injuries: ['Tendinite', 'Contracture', 'Contusion'] },
-  { id: 'forearm_r', name: 'Avant bras Droit', x: 10, y: 52, size: 8, injuries: ['Tendinite', 'Contracture', 'Contusion'] },
+  { id: 'forearm_l', name: aTraduire('Avant bras Gauche'), x: 90, y: 52, size: 8, injuries: ['Tendinite', 'Contracture', 'Contusion'] },
+  { id: 'forearm_r', name: aTraduire('Avant bras Droit'), x: 10, y: 52, size: 8, injuries: ['Tendinite', 'Contracture', 'Contusion'] },
   { id: 'pubis', name: 'Pubis / Bassin', x: 50, y: 53, size: 14, injuries: ['Pubalgie', 'Tendinite', 'Bursite'] },
 
   // MAINS DÉTAILLÉES (zones qui se chevauchent)
@@ -65,7 +66,7 @@ export const BODY_ZONES_FRONT: BodyZone[] = [
 // ============================================
 
 export const BODY_ZONES_BACK: BodyZone[] = [
-  { id: 'head_back', name: 'Crâne (Arrière)', x: 50, y: 7, size: 12, injuries: ['Commotion', 'Coupure', 'Contusion'] },
+  { id: 'head_back', name: aTraduire('Crâne (Arrière)'), x: 50, y: 7, size: 12, injuries: ['Commotion', 'Coupure', 'Contusion'] },
   { id: 'neck_back', name: 'Nuque', x: 50, y: 15, size: 10, injuries: ['Torticolis', 'Contracture', 'Raideur'] },
   { id: 'scapula_l', name: 'Omoplate Gauche', x: 30, y: 25, size: 12, injuries: ['Contracture', 'Tension', 'Point douloureux'] },
   { id: 'scapula_r', name: 'Omoplate Droite', x: 70, y: 25, size: 12, injuries: ['Contracture', 'Tension', 'Point douloureux'] },
@@ -81,14 +82,14 @@ export const BODY_ZONES_BACK: BodyZone[] = [
   { id: 'calf_r', name: 'Mollet Droit', x: 63, y: 82, size: 10, injuries: ['Contracture', 'Claquage', traduire('Déchirure'), 'Crampe'] },
 
   // MAINS DOS (zones qui se chevauchent)
-  { id: 'wrist_back_l', name: 'Poignet Gauche (Arrière)', x: 8, y: 57, size: 7, injuries: ['Entorse', 'Tendinite', 'Contusion'] },
-  { id: 'wrist_back_r', name: 'Poignet Droit (Arrière)', x: 92, y: 57, size: 7, injuries: ['Entorse', 'Tendinite', 'Contusion'] },
-  { id: 'hand_back_l', name: 'Main Gauche (Arrière)', x: 6, y: 62, size: 8, injuries: ['Contusion', 'Fracture', 'Luxation'] },
-  { id: 'hand_back_r', name: 'Main Droite (Arrière)', x: 94, y: 62, size: 8, injuries: ['Contusion', 'Fracture', 'Luxation'] },
+  { id: 'wrist_back_l', name: aTraduire('Poignet Gauche (Arrière)'), x: 8, y: 57, size: 7, injuries: ['Entorse', 'Tendinite', 'Contusion'] },
+  { id: 'wrist_back_r', name: aTraduire('Poignet Droit (Arrière)'), x: 92, y: 57, size: 7, injuries: ['Entorse', 'Tendinite', 'Contusion'] },
+  { id: 'hand_back_l', name: aTraduire('Main Gauche (Arrière)'), x: 6, y: 62, size: 8, injuries: ['Contusion', 'Fracture', 'Luxation'] },
+  { id: 'hand_back_r', name: aTraduire('Main Droite (Arrière)'), x: 94, y: 62, size: 8, injuries: ['Contusion', 'Fracture', 'Luxation'] },
 
   // PIEDS DOS (zones qui se chevauchent)
-  { id: 'ankle_back_l', name: 'Cheville Gauche (Arrière)', x: 35, y: 92, size: 7, injuries: ['Entorse', 'Tendon Achille'] },
-  { id: 'ankle_back_r', name: 'Cheville Droite (Arrière)', x: 65, y: 92, size: 7, injuries: ['Entorse', 'Tendon Achille'] },
+  { id: 'ankle_back_l', name: aTraduire('Cheville Gauche (Arrière)'), x: 35, y: 92, size: 7, injuries: ['Entorse', 'Tendon Achille'] },
+  { id: 'ankle_back_r', name: aTraduire('Cheville Droite (Arrière)'), x: 65, y: 92, size: 7, injuries: ['Entorse', 'Tendon Achille'] },
   { id: 'heel_l', name: 'Talon Gauche', x: 35, y: 95, size: 8, injuries: [traduire('Épine calcanéenne'), 'Contusion', 'Fasciite'] },
   { id: 'heel_r', name: 'Talon Droit', x: 65, y: 95, size: 8, injuries: [traduire('Épine calcanéenne'), 'Contusion', 'Fasciite'] },
 ];
@@ -115,7 +116,7 @@ export const PAIN_TYPES: { id: PainType; label: string; icon: string }[] = [
 export type InjuryCause = 'training' | 'impact' | 'overuse' | 'bad_movement' | 'unknown';
 
 export const INJURY_CAUSES: { id: InjuryCause; label: string; icon: string }[] = [
-  { id: 'training', label: 'Entraînement', icon: 'Dumbbell' },
+  { id: 'training', label: aTraduire('Entraînement'), icon: 'Dumbbell' },
   { id: 'impact', label: 'Choc/Impact', icon: 'Swords' },
   { id: 'overuse', label: 'Surmenage', icon: 'AlertTriangle' },
   { id: 'bad_movement', label: 'Faux mouvement', icon: 'RotateCcw' },

@@ -43,6 +43,7 @@ import { Questionnaire } from '@/components/yoroi/v2/programmes/Questionnaire';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { useTirerPourActualiser } from '@/lib/v2/actualiser/useTirerPourActualiser';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export default function ProgrammesScreen() {
   // 31 octobre 2026 (Houari : « soit le personnage de l'utilisateur, soit rien ») : ton personnage, ou rien
@@ -319,7 +320,7 @@ function texteSalle(n: number): string {
   return traduirePluriel(n, n > 1, 'Adapté à ta salle : {0} exercice remplacé', 'Adapté à ta salle : {0} exercices remplacés', n);
 }
 
-const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS = ['janvier', aTraduire('février'), 'mars', 'avril', 'mai', 'juin', 'juillet', aTraduire('août'), 'septembre', 'octobre', 'novembre', aTraduire('décembre')];
 function dateCourte(iso: string): string {
   const d = new Date(iso + 'T12:00:00');
   return `${d.getDate()} ${traduire(MOIS[d.getMonth()])}`;

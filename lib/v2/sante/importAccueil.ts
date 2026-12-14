@@ -6,6 +6,7 @@
 import type { IssueConnexion } from './connexion';
 import { messageConnexion } from './connexion';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** « Plus tard » touche : la carte ne revient plus */
 export const CLE_IMPORT_ACCUEIL_MASQUE = '@yoroi_import_accueil_masque_v1';
@@ -34,7 +35,7 @@ export function carteImportVisible(e: EtatCarteImport): boolean {
   return vide || !e.santeRelie;
 }
 
-export const nomSantePlateforme = (platform: string) => (platform === 'android' ? 'Health Connect' : 'Apple Santé');
+export const nomSantePlateforme = (platform: string) => (platform === 'android' ? 'Health Connect' : aTraduire('Apple Santé'));
 
 export type LibellesImport = { nom: string; titre: string; texte: string; bouton: string; plusTard: string; enCours: string };
 

@@ -10,7 +10,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Platform, ScrollView, View } from 'react-native';
 
 // vague 48 : le coffre sante de l'appareil (Apple Sante sur iPhone, Health Connect sur Android)
-const SANTE = Platform.OS === 'android' ? 'Health Connect' : 'Apple Santé';
+const SANTE = Platform.OS === 'android' ? 'Health Connect' : aTraduire('Apple Santé');
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useYoroiTheme } from '@/components/yoroi';
@@ -30,6 +30,7 @@ import { BIO_EXPLAIN, bioSeries, bmiSeries, buildBiomarkers, keyMasses, trendOf,
 import type { BioKey } from '@/lib/v2/progres/biomarkers';
 import { num } from '@/lib/v2/progres/format';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const SOURCES: Record<string, string> = { manual: traduire('saisie à la main'), withings: traduire('balance Withings'), garmin: 'Garmin', apple_health: 'Apple Santé', healthkit: 'Apple Santé', health_connect: 'Health Connect', xiaomi: traduire('balance Xiaomi'), body_composition: traduire('saisie à la main'), balance_photo: 'Balance (photo)' };
 

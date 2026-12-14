@@ -8,6 +8,7 @@ import { StatsDetailModal } from '../StatsDetailModal';
 import { scale, isIPad, getHistoryDays } from '@/constants/responsive';
 import { format } from 'date-fns';
 import { DATE_FNS_LOCALE as fr } from '@/lib/i18n/dateLocale';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const STATS_COLUMNS = isIPad() ? 4 : 2;
 const STATS_GAP = 12;
@@ -35,7 +36,7 @@ export const MeasurementsStats: React.FC<MeasurementsStatsProps> = ({ data }) =>
 
   // Définir les mensurations avec couleurs
   const measurements = [
-    { id: 'waist', label: 'Tour de taille', color: '#EF4444' },
+    { id: 'waist', label: aTraduire('Tour de taille'), color: '#EF4444' },
     { id: 'hips', label: 'Hanches', color: '#F97316' },
     { id: 'chest', label: 'Poitrine', color: '#22C55E' },
     { id: 'neck', label: 'Cou', color: '#3B82F6' },

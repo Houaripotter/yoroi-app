@@ -9,6 +9,7 @@ import { getLocales } from 'expo-localization';
 import { logger } from './security/logger';
 import frTranslations from './i18n/fr.json';
 import { traduire, LOCALE } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 // 23 octobre 2026 : les anciens en.json et ja.json ne sont plus chargés.
 // Les textes viennent de fr.json puis passent par traduire(), dans la langue du téléphone.
 const FORCED_LANGUAGE = 'fr' as const;
@@ -24,7 +25,7 @@ export const LOCALE_MAP: Record<string, string> = {
 
 // Langues supportées
 export const SUPPORTED_LANGUAGES = [
-  { code: 'fr', name: 'Français', nativeName: 'Français', flag: '' },
+  { code: 'fr', name: aTraduire('Français'), nativeName: 'Français', flag: '' },
 ] as const;
 
 type LanguageCode = 'fr' | 'en' | 'ja';

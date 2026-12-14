@@ -18,6 +18,7 @@ import { CATEGORIES_SANTE, resumeDemande } from '@/lib/v2/sante/typesSante';
 import { traduire } from '@/lib/i18n/tr';
 import { Apparait, Bouton, Corps, Ecran, Haut, Sticker, Titre, Txt, alpha, type Nav } from './kit';
 import { FONT, useNuit } from './theme';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export function Sante({ nav, occupe, onRelier, onPlusTard, plateforme = Platform.OS }: {
   nav: Nav;
@@ -33,7 +34,7 @@ export function Sante({ nav, occupe, onRelier, onPlusTard, plateforme = Platform
   const [etat, setEtat] = useState<EtatSante>(lireEtatSante());
   useEffect(() => ecouterEtatSante(setEtat), []);
   const android = plateforme === 'android';
-  const nom = android ? 'Health Connect' : 'Apple Santé';
+  const nom = android ? 'Health Connect' : aTraduire('Apple Santé');
   const resume = resumeDemande(plateforme);
   const lit = android
     ? traduire('Ton poids et ta composition, tes pas, ton sommeil, ton cœur, l’eau et les repas, et les séances de ta montre.')

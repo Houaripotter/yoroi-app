@@ -28,6 +28,7 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { P } from '@/components/yoroi/livePalette';
 import { useIllustrations, type NomSticker } from '@/components/yoroi/v2/stickers';
 import { traduire, traduireSens } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type ContourRond = NonNullable<Espace['contourRond']>;
 export type FormeRond = NonNullable<Espace['formeRond']>;
@@ -48,7 +49,7 @@ export const CONTOURS: { id: ContourRond; nom: string; sub: string }[] = [
   { id: 'orange', nom: traduire('Orange'), sub: traduire('Un cercle orange cuivré') },
   // 28 octobre 2026 : les pastels du theme et deux degrades doux
   { id: 'lilas', nom: traduire('Lilas'), sub: traduire('Un contour lilas pastel') },
-  { id: 'peche', nom: traduireSens('couleur', 'Pêche'), sub: traduire('Un contour pêche pastel') },
+  { id: 'peche', nom: traduireSens('couleur', aTraduire('Pêche')), sub: traduire('Un contour pêche pastel') },
   { id: 'menthe', nom: traduire('Menthe'), sub: traduire('Un contour menthe pastel') },
   { id: 'azur', nom: traduire('Azur'), sub: traduire('Un contour bleu pastel') },
   { id: 'sable', nom: traduire('Sable'), sub: traduire('Un contour sable pastel') },

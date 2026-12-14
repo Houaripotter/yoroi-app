@@ -20,6 +20,7 @@ import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { useAlignedNow } from '@/lib/v2/carnet/useAlignedNow';
 import { traduire } from '@/lib/i18n/tr';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type EventType = 'takedown' | 'guard_pass' | 'sweep' | 'mount' | 'back_control' | 'sub_attempt' | 'tap' | 'advantage' | 'penalty' | 'points_custom';
 interface MatchEvent {
@@ -49,20 +50,20 @@ interface Action {
 }
 
 const MY: Action[] = [
-  { type: 'takedown', label: 'Amenée au sol', short: traduire('Amenée'), points: 2, side: 'me' },
-  { type: 'guard_pass', label: 'Passage de garde', short: 'Passage', points: 3, side: 'me' },
+  { type: 'takedown', label: aTraduire('Amenée au sol'), short: traduire('Amenée'), points: 2, side: 'me' },
+  { type: 'guard_pass', label: aTraduire('Passage de garde'), short: 'Passage', points: 3, side: 'me' },
   { type: 'sweep', label: 'Renversement', short: 'Renvers.', points: 2, side: 'me' },
-  { type: 'mount', label: 'Montée', short: traduire('Montée'), points: 4, side: 'me' },
-  { type: 'back_control', label: 'Prise du dos', short: 'Dos', points: 4, side: 'me' },
+  { type: 'mount', label: aTraduire('Montée'), short: traduire('Montée'), points: 4, side: 'me' },
+  { type: 'back_control', label: aTraduire('Prise du dos'), short: 'Dos', points: 4, side: 'me' },
   { type: 'advantage', label: 'Avantage', short: 'Avantage', points: 1, side: 'me' },
-  { type: 'sub_attempt', label: 'Tentative de soumission', short: 'Tentative', points: 0, side: 'me' },
-  { type: 'tap', label: 'Il tape', short: traduire('Il tape'), points: 0, side: 'me' },
+  { type: 'sub_attempt', label: aTraduire('Tentative de soumission'), short: 'Tentative', points: 0, side: 'me' },
+  { type: 'tap', label: aTraduire('Il tape'), short: traduire('Il tape'), points: 0, side: 'me' },
 ];
 const OPP: Action[] = [
-  { type: 'takedown', label: 'Amenée adverse', short: traduire('Amenée'), points: 2, side: 'opponent' },
+  { type: 'takedown', label: aTraduire('Amenée adverse'), short: traduire('Amenée'), points: 2, side: 'opponent' },
   { type: 'guard_pass', label: 'Passage adverse', short: 'Passage', points: 3, side: 'opponent' },
   { type: 'sweep', label: 'Renversement adverse', short: 'Renvers.', points: 2, side: 'opponent' },
-  { type: 'penalty', label: 'Pénalité adverse', short: traduire('Pénalité'), points: 1, side: 'opponent' },
+  { type: 'penalty', label: aTraduire('Pénalité adverse'), short: traduire('Pénalité'), points: 1, side: 'opponent' },
   { type: 'sub_attempt', label: 'Tentative adverse', short: 'Tentative', points: 0, side: 'opponent' },
   { type: 'tap', label: 'Je tape', short: 'Je tape', points: 0, side: 'opponent' },
 ];

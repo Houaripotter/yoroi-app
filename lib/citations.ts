@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Flame, Dumbbell, Shield, Swords, Target, Sparkles, type LucideIcon } from 'lucide-react-native';
 import logger from '@/lib/security/logger';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ═══════════════════════════════════════════════
 // TYPES
@@ -56,7 +57,7 @@ export const CITATION_STYLE_OPTIONS: CitationStyleOption[] = [
     labelJp: '精神力',
     icon: '',
     iconComponent: Shield,
-    description: 'Mental de champion',
+    description: aTraduire('Mental de champion'),
   },
   {
     id: 'warrior',
@@ -80,7 +81,7 @@ export const CITATION_STYLE_OPTIONS: CitationStyleOption[] = [
     labelJp: '全部',
     icon: '',
     iconComponent: Sparkles,
-    description: 'Mélange aléatoire',
+    description: aTraduire('Mélange aléatoire'),
   },
 ];
 

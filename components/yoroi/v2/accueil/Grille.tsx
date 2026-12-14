@@ -85,6 +85,7 @@ import { sansMarquage } from '@/lib/v2/texte/segmentsColores';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
 import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 import { lettresSemaine, usePremierJour } from '@/lib/v2/semaine/premierJour';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type IconName = React.ComponentProps<typeof Icon>['name'];
 
@@ -1027,7 +1028,7 @@ export function TuileMois({ trainings, plannedDays, competitionDate }: { trainin
   const nJours = new Set(duMois.map((x) => x.date.slice(0, 10))).size;
   const mois = `${MOIS[mo].charAt(0).toUpperCase()}${MOIS[mo].slice(1)}`;
   const resume = duMois.length
-    ? [traduirePluriel(duMois.length, duMois.length > 1, "{0} séance", "{0} séances", duMois.length), nJours !== duMois.length ? traduire("{0} jours", nJours) : '', minutes ? formatDuration(minutes) : ''].filter(Boolean).join(', ')
+    ? [traduirePluriel(duMois.length, duMois.length > 1, aTraduire("{0} séance"), aTraduire("{0} séances"), duMois.length), nJours !== duMois.length ? traduire("{0} jours", nJours) : '', minutes ? formatDuration(minutes) : ''].filter(Boolean).join(', ')
     : traduire('pas encore de séance');
   const estPrevu = (iso: string) => iso >= today && !(parJour.get(iso) ?? []).length && plannedDays.includes((new Date(iso + 'T12:00:00').getDay() + 6) % 7);
   const unPrevu = cases.some((iso) => !!iso && estPrevu(iso));
@@ -1397,7 +1398,7 @@ export function TuileRecordVide() {
 export function TuileSerieVide({ goal }: { goal: number }) {
   const router = useRouter();
   const t = teinte('seances');
-  const aide = goal > 0 ? traduirePluriel(goal, goal > 1, "Tiens {0} séance cette semaine pour lancer ta série", "Tiens {0} séances cette semaine pour lancer ta série", goal) : traduire('Choisis ton objectif de la semaine pour lancer ta série');
+  const aide = goal > 0 ? traduirePluriel(goal, goal > 1, aTraduire("Tiens {0} séance cette semaine pour lancer ta série"), aTraduire("Tiens {0} séances cette semaine pour lancer ta série"), goal) : traduire('Choisis ton objectif de la semaine pour lancer ta série');
   return (
     <Cadre domaine="seances" demi onPress={() => router.push('/records' as any)} a11y={traduire("Régularité : {0}", aide)}>
       <Entete domaine="seances" icone="trophy" titre={traduire("Régularité")} />

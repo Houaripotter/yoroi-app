@@ -21,6 +21,7 @@ import { appAlert } from '@/components/yoroi/v2/fenetre/api';
 import { cheminDirect } from '@/lib/v2/nav/direct';
 import { ROUTE_CLOCHE, cibleDeNotification, deposerCible, donneesSures } from '@/lib/v2/notifications/toucher';
 import { traduire, traduirePluriel, LANG, LOCALE } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const NB = ' ';
 const MONTHS = [traduire('janvier'), traduire('février'), traduire('mars'), traduire('avril'), traduire('mai'), traduire('juin'), traduire('juillet'), traduire('août'), traduire('septembre'), traduire('octobre'), traduire('novembre'), traduire('décembre')];
@@ -34,7 +35,7 @@ function look(type: string): { icon: IconName; kind: Kind; label: string } {
     case 'workout_completed':
     case 'workout_complete':
     case 'workouts_complete':
-      return { icon: 'dumbbell', kind: 'accent', label: 'Entraînement' };
+      return { icon: 'dumbbell', kind: 'accent', label: aTraduire('Entraînement') };
     case 'hydration':
       return { icon: 'drop', kind: 'indigo', label: traduire('Hydratation') };
     case 'streak':
@@ -236,7 +237,7 @@ export default function CentreNotifications() {
     return out;
   }, [shown]);
 
-  const subtitle = !loaded ? undefined : items.length === 0 ? traduire('Ce que YOROI t’envoie arrive ici.') : unread > 0 ? traduirePluriel(unread, unread > 1, "{0} non lue sur {1}", "{0} non lues sur {1}", unread, items.length) : traduire("Tout est lu, {0} au total", items.length);
+  const subtitle = !loaded ? undefined : items.length === 0 ? traduire('Ce que YOROI t’envoie arrive ici.') : unread > 0 ? traduirePluriel(unread, unread > 1, aTraduire("{0} non lue sur {1}"), aTraduire("{0} non lues sur {1}"), unread, items.length) : traduire("Tout est lu, {0} au total", items.length);
 
   return (
     <EspaceScreen

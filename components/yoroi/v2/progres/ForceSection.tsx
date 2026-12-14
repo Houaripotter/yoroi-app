@@ -33,6 +33,7 @@ import { dayLong, dayShort, daysDiff, monthLong, num, shiftDays, todayIso } from
 import { traduire, traduirePluriel, LANG } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { BilanCoach, useBilanCoach } from './BilanCoach';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 function kilos(v: number): string {
   return `${num(v, v >= 100 ? 0 : 1)}`;
@@ -44,10 +45,10 @@ export function tonnageText(kg: number, unite: UnitePoids = 'kg'): string {
 }
 
 const ESSAIS: Record<Essai, string> = {
-  frequence: 'À tester 4 semaines : fais cet exercice 2 fois par semaine au lieu d’une.',
-  volume: 'À tester 4 semaines : ajoute 2 séries par semaine pour ce muscle.',
-  legere: 'À tester : une semaine légère, moitié moins de séries, puis reprends.',
-  reps: 'À tester 4 semaines : change de fourchette, par exemple 4 à 6 répétitions au lieu de 8 à 12.',
+  frequence: aTraduire('À tester 4 semaines : fais cet exercice 2 fois par semaine au lieu d’une.'),
+  volume: aTraduire('À tester 4 semaines : ajoute 2 séries par semaine pour ce muscle.'),
+  legere: aTraduire('À tester : une semaine légère, moitié moins de séries, puis reprends.'),
+  reps: aTraduire('À tester 4 semaines : change de fourchette, par exemple 4 à 6 répétitions au lieu de 8 à 12.'),
 };
 
 export function ForceSection({ part }: { part?: 'force' | 'cardio' } = {}) {

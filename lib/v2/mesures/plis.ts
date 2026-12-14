@@ -18,6 +18,7 @@
  * Cle yoroi_plis_v1, une entree par jour et par methode.
  */
 import { lireListe, modifierListe, nombre, remplacerParId } from './listeStockee';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const CLE_PLIS = 'yoroi_plis_v1';
 
@@ -27,13 +28,13 @@ export const PLIS_3_HOMME: Pli[] = ['pectoral', 'abdominal', 'cuisse'];
 export const PLIS_3_FEMME: Pli[] = ['triceps', 'supra_iliaque', 'cuisse'];
 
 export const LABEL_PLI: Record<Pli, { label: string; aide: string }> = {
-  pectoral: { label: 'Pectoral', aide: 'en diagonale, entre l’aisselle et le mamelon' },
-  axillaire: { label: 'Axillaire', aide: 'vertical, sur la ligne de l’aisselle, à hauteur du sternum' },
-  triceps: { label: 'Triceps', aide: 'vertical, à mi-chemin entre l’épaule et le coude, à l’arrière du bras' },
-  sous_scapulaire: { label: 'Sous scapulaire', aide: 'en diagonale, juste sous la pointe de l’omoplate' },
-  abdominal: { label: 'Abdominal', aide: 'vertical, à 2 cm à droite du nombril' },
-  supra_iliaque: { label: 'Supra iliaque', aide: 'en diagonale, juste au-dessus de l’os de la hanche' },
-  cuisse: { label: 'Cuisse', aide: 'vertical, au milieu du devant de la cuisse' },
+  pectoral: { label: 'Pectoral', aide: aTraduire('en diagonale, entre l’aisselle et le mamelon') },
+  axillaire: { label: 'Axillaire', aide: aTraduire('vertical, sur la ligne de l’aisselle, à hauteur du sternum') },
+  triceps: { label: 'Triceps', aide: aTraduire('vertical, à mi-chemin entre l’épaule et le coude, à l’arrière du bras') },
+  sous_scapulaire: { label: aTraduire('Sous scapulaire'), aide: aTraduire('en diagonale, juste sous la pointe de l’omoplate') },
+  abdominal: { label: 'Abdominal', aide: aTraduire('vertical, à 2 cm à droite du nombril') },
+  supra_iliaque: { label: 'Supra iliaque', aide: aTraduire('en diagonale, juste au-dessus de l’os de la hanche') },
+  cuisse: { label: 'Cuisse', aide: aTraduire('vertical, au milieu du devant de la cuisse') },
 };
 
 export type Sexe = 'homme' | 'femme';

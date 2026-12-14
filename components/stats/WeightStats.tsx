@@ -9,6 +9,7 @@ import Svg, { Path, Circle, Defs, LinearGradient, Stop, Rect } from 'react-nativ
 import { SparklineChart } from '../charts/SparklineChart';
 import { StatsDetailModal } from '../StatsDetailModal';
 import { getHistoryDays, scale, isIPad } from '@/constants/responsive';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // iPhone garde le padding original de 16, iPad utilise scale(8)
 const CONTAINER_PADDING = isIPad() ? scale(8) : 16;
@@ -182,7 +183,7 @@ export const WeightStats: React.FC<WeightStatsProps> = ({ data }) => {
   const weightCards = [
     {
       key: 'current',
-      label: 'Poids Actuel',
+      label: aTraduire('Poids Actuel'),
       icon: <WeightIcon size={18} color="#22C55E" />,
       color: '#22C55E',
       value: stats.end,

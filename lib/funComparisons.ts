@@ -1,3 +1,4 @@
+import { aTraduire } from '@/lib/i18n/marqueur';
 // ============================================
 // FUN COMPARISONS
 // Génère des comparaisons amusantes/inspirantes à partir des stats globales.
@@ -37,16 +38,16 @@ const distanceComparison = (km: number): FunComparison | null => {
   if (km < 5) return null;
   // Quelques références françaises mémorables
   const refs = [
-    { dist: 6,    label: 'tour du périphérique parisien' },
+    { dist: 6,    label: aTraduire('tour du périphérique parisien') },
     { dist: 21,   label: 'semi marathon' },
     { dist: 42,   label: 'marathon complet' },
-    { dist: 100,  label: '100 km, score à un Brevet de Randonneur' },
+    { dist: 100,  label: aTraduire('100 km, score à un Brevet de Randonneur') },
     { dist: 200,  label: 'Paris → Reims' },
     { dist: 500,  label: 'Paris → Lyon' },
     { dist: 760,  label: 'Paris → Marseille' },
-    { dist: 1500, label: 'Paris → Athènes' },
-    { dist: 6371, label: 'rayon de la Terre' },
-    { dist: 40075, label: 'tour de la Terre complet' },
+    { dist: 1500, label: aTraduire('Paris → Athènes') },
+    { dist: 6371, label: aTraduire('rayon de la Terre') },
+    { dist: 40075, label: aTraduire('tour de la Terre complet') },
   ];
 
   // Cherche la référence la plus proche pour donner un multiplicateur sympa
@@ -178,11 +179,11 @@ const sessionsComparison = (n: number): FunComparison | null => {
 const liftedComparison = (tons: number): FunComparison | null => {
   if (tons < 0.5) return null;
   const refs = [
-    { t: 1, label: 'une voiture compacte' },
-    { t: 5, label: 'un éléphant adulte' },
-    { t: 12, label: 'un bus parisien' },
-    { t: 40, label: 'un camion semi remorque' },
-    { t: 200, label: 'la statue de la Liberté' },
+    { t: 1, label: aTraduire('une voiture compacte') },
+    { t: 5, label: aTraduire('un éléphant adulte') },
+    { t: 12, label: aTraduire('un bus parisien') },
+    { t: 40, label: aTraduire('un camion semi remorque') },
+    { t: 200, label: aTraduire('la statue de la Liberté') },
   ];
   for (let i = refs.length - 1; i >= 0; i--) {
     if (tons >= refs[i].t) {

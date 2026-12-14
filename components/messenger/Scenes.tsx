@@ -13,13 +13,14 @@ import Svg, { Circle, Defs, Ellipse, G, LinearGradient as Degrade, Path, RadialG
 import { AppText } from '@/components/AppText';
 import { Ionicons } from '@/components/IoniconsRTL';
 import { M, P, R, vivants } from './habillage';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type SceneId = 'dunes' | 'montagnes' | 'petales' | 'arabesques' | 'cerisier' | 'bambous' | 'colline' | 'chocolat';
 
 export const SCENES: { id: SceneId; nom: string }[] = [
-  { id: 'dunes', nom: 'Dunes dorées' },
+  { id: 'dunes', nom: aTraduire('Dunes dorées') },
   { id: 'montagnes', nom: 'Montagnes bleues' },
-  { id: 'petales', nom: 'Pétales' },
+  { id: 'petales', nom: aTraduire('Pétales') },
   { id: 'arabesques', nom: 'Arabesques' },
   { id: 'cerisier', nom: 'Cerisier' },
   { id: 'bambous', nom: 'Bambous' },

@@ -7,6 +7,7 @@ import { baseOuVitrine } from '@/lib/v2/visite/vitrine';
 import { getSportName } from '@/lib/sports';
 import logger from '@/lib/security/logger';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // 🔒 Platform-specific: SQLite only available on native
 const isNativePlatform = Platform.OS === 'ios' || Platform.OS === 'android';
@@ -509,7 +510,7 @@ export const SPORT_LABELS: Record<Sport, string> = {
   boxe: 'Boxe',
   muay_thai: getSportName('muay_thai'),
   judo: 'Judo',
-  karate: 'Karaté',
+  karate: aTraduire('Karaté'),
   musculation: 'Musculation',
   crossfit: 'CrossFit',
   running: getSportName('running'),

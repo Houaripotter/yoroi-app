@@ -51,6 +51,7 @@ import { directionEffective } from '@/lib/v2/cartes/directions';
 import { getSportCategory } from '@/lib/sports';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { traduire, traduirePluriel, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const le = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`);
 const p2 = (n: number) => String(n).padStart(2, '0');
@@ -192,7 +193,7 @@ export function BlocMuscles({ trainings }: { trainings: Training[] }) {
 /* ---------------------------------- Forme du matin ---------------------------------- */
 
 const ITEMS: Record<ItemForme, { titre: string; sticker: NomSticker }> = {
-  sommeil: { titre: 'Sommeil ressenti', sticker: 'sommeil' },
+  sommeil: { titre: aTraduire('Sommeil ressenti'), sticker: 'sommeil' },
   fatigue: { titre: 'Fatigue', sticker: 'energie' },
   courbatures: { titre: 'Courbatures', sticker: 'muscle' },
   stress: { titre: 'Stress', sticker: 'cerveau' },
@@ -283,7 +284,7 @@ export function BlocPoids7({ series, brutes, unite }: { series: { date: string; 
   const m = chargeParts(p.moyenne, unite, 1);
   const ecart = p.avant !== null ? Math.round((p.moyenne - p.avant) * 10) / 10 : null;
   const phrase = ecart === null
-    ? traduirePluriel(p.pesees, p.pesees > 1, '{0} pesée ces 7 jours', '{0} pesées ces 7 jours', p.pesees)
+    ? traduirePluriel(p.pesees, p.pesees > 1, aTraduire('{0} pesée ces 7 jours'), aTraduire('{0} pesées ces 7 jours'), p.pesees)
     : ecart === 0
       ? traduire('comme la semaine d’avant')
       : ecart < 0

@@ -26,6 +26,7 @@ import { EMOS } from '@/components/messenger/Emoticones';
 import { Jaune, Xb } from '@/components/messenger/fenetre';
 import { MEDICATIONS, getDrugClassLabel } from '@/lib/messenger/jeuxSoignantsAbsents';
 import { H, M, P, R, vivants } from '@/components/messenger/habillage';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Props = { id: string; moi: Profil; autre?: Profil; jeux: Message[]; ajouter: (m: Message) => void };
 
@@ -156,7 +157,7 @@ export function BatailleNavale({ id, moi, autre, jeux, ajouter }: Props) {
       ))}
     </View>
   );
-  const phrase = gagne ? (gagne === moi.id ? 'Tu as coulé toute sa flotte !' : `${nomAutre} a coulé ta flotte !`) : monTour ? 'À toi : tire sur sa grille' : `${nomAutre} vise…`;
+  const phrase = gagne ? (gagne === moi.id ? aTraduire('Tu as coulé toute sa flotte !') : `${nomAutre} a coulé ta flotte !`) : monTour ? aTraduire('À toi : tire sur sa grille') : `${nomAutre} vise…`;
   return (
     <View style={{ gap: 10 }}>
       <AppText style={s.sousTitre}>{`La mer de ${nomAutre}`}</AppText>
@@ -266,7 +267,7 @@ export function ChasseMines({ id, moi, autre, jeux, ajouter }: Props) {
   );
   const cote = Math.floor(Math.min(42, (width - 40) / MC));
   const COULEURS = ['', '#2F6FD6', '#2E9E44', '#E04646', '#1B3F8F', '#9A3412', '#0E7490', '#111111', '#6B7280'];
-  const phrase = gagne ? (gagne === moi.id ? 'Tu as gagné la chasse !' : `${nomAutre} a gagné la chasse !`) : monTour ? 'À toi : ouvre une case' : `${nomAutre} cherche…`;
+  const phrase = gagne ? (gagne === moi.id ? aTraduire('Tu as gagné la chasse !') : `${nomAutre} a gagné la chasse !`) : monTour ? aTraduire('À toi : ouvre une case') : `${nomAutre} cherche…`;
   return (
     <View style={{ gap: 10 }}>
       <Score a={a} b={b} nomAutre={nomAutre} />
@@ -311,7 +312,7 @@ function tirerQuiSuisJe(): QuestionDuel | null {
   if (leurres.length < 3) return null;
   const choix = melanger([nom, ...leurres]);
   return {
-    titre: 'Qui suis-je ?',
+    titre: aTraduire('Qui suis-je ?'),
     indices: [`On me donne pour : ${nettoyer(m.indication)}`, `Ma classe : ${getDrugClassLabel(m.drugClass)}`, `On me trouve en : ${nettoyer(m.presentation, 80)}`],
     choix, bonne: choix.indexOf(nom), explication: `C’était ${m.name}.`, source: 'Fiches médicaments YOROI',
   };
@@ -334,7 +335,7 @@ function tirerCalcul(): QuestionDuel | null {
   const faux = [ml * 2, ml / 2, ml * 10, ml + c.vol, Math.max(0.1, ml - c.vol / 2)].map((x) => Math.round(x * 100) / 100).filter((x) => x > 0 && Math.abs(x - ml) > 0.001);
   const choixN = melanger([ml, ...[...new Set(faux)].slice(0, 3)]);
   return {
-    titre: 'Calcul de dose',
+    titre: aTraduire('Calcul de dose'),
     indices: [`${c.nom} : ampoule de ${c.label}`, `Il faut préparer ${fr(voulu)} ${c.unite}.`, 'Combien de mL prélever ?'],
     choix: choixN.map((x) => `${fr(x)} mL`), bonne: choixN.indexOf(ml),
     explication: `${fr(c.dose)} ${c.unite} dans ${fr(c.vol)} mL, donc ${fr(voulu)} ${c.unite} = ${fr(ml)} mL. Exercice de calcul, ce n’est pas une prescription.`,

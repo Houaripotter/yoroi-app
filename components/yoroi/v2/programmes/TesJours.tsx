@@ -50,18 +50,19 @@ import { estProgrammePerso } from '@/lib/v2/programmes/registrePerso';
 import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 import type { JourProgramme, Programme } from '@/lib/v2/programmes/types';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const NOMS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
-const MUSCLES: Record<string, string> = { pectoraux: 'les pectoraux', dos: 'le dos', jambes: 'les jambes', fessiers: 'les fessiers' };
+const MUSCLES: Record<string, string> = { pectoraux: aTraduire('les pectoraux'), dos: aTraduire('le dos'), jambes: aTraduire('les jambes'), fessiers: aTraduire('les fessiers') };
 const majuscule = (t: string) => t.charAt(0).toLocaleUpperCase() + t.slice(1);
 
 /** Le nom d'un groupe et la phrase quand il n'est pas travaillé (accordée en français) */
 const GROUPES: Partial<Record<MuscleName, { nom: string; zero: string }>> = {
-  Pectoraux: { nom: 'Pectoraux', zero: 'Pectoraux : pas travaillés cette semaine' },
-  Dos: { nom: 'Dos', zero: 'Dos : pas travaillé cette semaine' },
-  'Épaules': { nom: 'Épaules', zero: 'Épaules : pas travaillées cette semaine' },
-  Bras: { nom: 'Bras', zero: 'Bras : pas travaillés cette semaine' },
-  Jambes: { nom: 'Jambes', zero: 'Jambes : pas travaillées cette semaine' },
+  Pectoraux: { nom: 'Pectoraux', zero: aTraduire('Pectoraux : pas travaillés cette semaine') },
+  Dos: { nom: 'Dos', zero: aTraduire('Dos : pas travaillé cette semaine') },
+  'Épaules': { nom: aTraduire('Épaules'), zero: aTraduire('Épaules : pas travaillées cette semaine') },
+  Bras: { nom: 'Bras', zero: aTraduire('Bras : pas travaillés cette semaine') },
+  Jambes: { nom: 'Jambes', zero: aTraduire('Jambes : pas travaillées cette semaine') },
 };
 
 /**
@@ -360,7 +361,7 @@ function Couverture({ semaine, programme: p, lignes, ab, onAjouter, aujourdhui }
             if (!g) return null;
             const texte = fois === 0
               ? traduire(g.zero)
-              : traduirePluriel(fois, fois > 1, '{0} : 1 fois cette semaine', '{0} : {1} fois cette semaine', traduire(g.nom), fois);
+              : traduirePluriel(fois, fois > 1, aTraduire('{0} : 1 fois cette semaine'), aTraduire('{0} : {1} fois cette semaine'), traduire(g.nom), fois);
             return (
               <View key={muscle} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: fois >= 2 ? pal.vert : pal.orange }} />

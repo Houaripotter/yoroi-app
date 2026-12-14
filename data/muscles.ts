@@ -1,3 +1,4 @@
+import { aTraduire } from '@/lib/i18n/marqueur';
 // ============================================
 // YOROI - GROUPES MUSCULAIRES EN FRANÇAIS
 // ============================================
@@ -42,10 +43,10 @@ export const MUSCLE_GROUPS: Record<string, MuscleGroup> = {
 export const MUSCLE_LIST = [
   { id: 'chest', label: 'Pectoraux', category: 'upper' },
   { id: 'back', label: 'Dos', category: 'upper' },
-  { id: 'shoulders', label: 'Épaules', category: 'upper' },
+  { id: 'shoulders', label: aTraduire('Épaules'), category: 'upper' },
   { id: 'biceps', label: 'Biceps', category: 'upper' },
   { id: 'triceps', label: 'Triceps', category: 'upper' },
-  { id: 'forearms', label: 'Avant-bras', category: 'upper' },
+  { id: 'forearms', label: aTraduire('Avant-bras'), category: 'upper' },
   { id: 'abs', label: 'Abdos', category: 'core' },
   { id: 'obliques', label: 'Obliques', category: 'core' },
   { id: 'core', label: 'Gainage', category: 'core' },
@@ -65,7 +66,7 @@ export const JJB_SESSIONS = [
   { id: 'drilling', label: 'Drilling' },
   { id: 'technique', label: 'Technique' },
   { id: 'sparring', label: 'Sparring' },
-  { id: 'competition', label: 'Compétition' },
+  { id: 'competition', label: aTraduire('Compétition') },
   { id: 'nogi', label: 'No-Gi' },
   { id: 'gi', label: 'Gi (Kimono)' },
 ];
@@ -77,7 +78,7 @@ export const COMBAT_SESSIONS = [
   { id: 'pads', label: 'Paos/Pads' },
   { id: 'shadowboxing', label: 'Shadow Boxing' },
   { id: 'cardio', label: 'Cardio Boxing' },
-  { id: 'competition', label: 'Compétition' },
+  { id: 'competition', label: aTraduire('Compétition') },
   { id: 'conditioning', label: 'Conditioning' },
 ];
 

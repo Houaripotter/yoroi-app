@@ -9,10 +9,11 @@ import type { Measurement, Weight } from '@/lib/database';
 import { addBodyComposition, deleteBodyComposition, getAllBodyCompositions, updateBodyComposition } from '@/lib/bodyComposition';
 import type { BodyComposition } from '@/lib/bodyComposition';
 import { traduire, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const SOURCES: Record<string, { label: string; color: string }> = {
-  SourceProxy: { label: 'Apple Santé', color: '#2C4A84' },
-  apple_health: { label: 'Apple Santé', color: '#2C4A84' },
+  SourceProxy: { label: aTraduire('Apple Santé'), color: '#2C4A84' },
+  apple_health: { label: aTraduire('Apple Santé'), color: '#2C4A84' },
   health_connect: { label: 'Health Connect', color: '#2C4A84' },
   tanita: { label: traduire('Tanita'), color: '#3D5D9E' },
   visbody: { label: traduire('Visbody'), color: '#2C4A84' },
@@ -52,14 +53,14 @@ export const METRICS: MetricDef[] = [
   { key: 'muscle', label: 'Muscle', chip: 'Muscle', unit: 'kg', group: 'composition', digits: 1, weightField: 'muscle_percent', bcField: 'muscleMass' },
   { key: 'water_percent', label: 'Eau', chip: traduire('Eau'), unit: '%', group: 'composition', digits: 1, weightField: 'water_percent', bcField: 'waterPercent' },
   { key: 'bone_mass', label: traduire('Os'), chip: traduire('Os'), unit: 'kg', group: 'composition', digits: 1, weightField: 'bone_mass', bcField: 'boneMass' },
-  { key: 'visceral_fat', label: 'Graisse viscérale', chip: traduire('Viscérale'), unit: 'niveau', group: 'composition', digits: 1, weightField: 'visceral_fat', bcField: 'visceralFat' },
+  { key: 'visceral_fat', label: aTraduire('Graisse viscérale'), chip: traduire('Viscérale'), unit: 'niveau', group: 'composition', digits: 1, weightField: 'visceral_fat', bcField: 'visceralFat' },
   { key: 'metabolic_age', label: traduire('Âge métabolique'), chip: traduire('Âge du corps'), unit: 'ans', group: 'composition', digits: 0, weightField: 'metabolic_age', bcField: 'metabolicAge' },
   { key: 'bmr', label: traduire('Métabolisme de base'), chip: traduire('Métabolisme'), unit: 'kcal', group: 'composition', digits: 0, weightField: 'bmr', bcField: 'bmr' },
-  { key: 'waist', label: 'Tour de taille', chip: 'Taille', unit: 'cm', group: 'measurements', digits: 1, mField: 'waist' },
+  { key: 'waist', label: aTraduire('Tour de taille'), chip: 'Taille', unit: 'cm', group: 'measurements', digits: 1, mField: 'waist' },
   { key: 'navel', label: traduire('Tour au nombril'), chip: 'Nombril', unit: 'cm', group: 'measurements', digits: 1, mField: 'navel' },
   { key: 'hips', label: traduire('Tour de hanches'), chip: 'Hanches', unit: 'cm', group: 'measurements', digits: 1, mField: 'hips' },
   { key: 'chest', label: traduire('Tour de poitrine'), chip: 'Poitrine', unit: 'cm', group: 'measurements', digits: 1, mField: 'chest' },
-  { key: 'shoulders', label: 'Épaules', chip: 'Épaules', unit: 'cm', group: 'measurements', digits: 1, mField: 'shoulders' },
+  { key: 'shoulders', label: aTraduire('Épaules'), chip: 'Épaules', unit: 'cm', group: 'measurements', digits: 1, mField: 'shoulders' },
   { key: 'left_arm', label: traduire('Bras gauche'), chip: traduire('Bras gauche'), unit: 'cm', group: 'measurements', digits: 1, mField: 'left_arm' },
   { key: 'right_arm', label: traduire('Bras droit'), chip: traduire('Bras droit'), unit: 'cm', group: 'measurements', digits: 1, mField: 'right_arm' },
   { key: 'left_thigh', label: traduire('Cuisse gauche'), chip: traduire('Cuisse gauche'), unit: 'cm', group: 'measurements', digits: 1, mField: 'left_thigh' },

@@ -11,6 +11,7 @@ import { getSleepEntries } from '@/lib/sleepService';
 import { calculateAndStoreUnifiedPoints } from './gamification';
 import { getWeights, calculateStreak, getTrainings, getProfile } from './database';
 import { format, startOfWeek, startOfMonth } from 'date-fns';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================
 // TYPES
@@ -61,8 +62,8 @@ export const DAILY_CHALLENGES: Challenge[] = [
     id: 'daily_training',
     type: 'daily',
     category: 'training',
-    title: 'Athlète du Jour',
-    description: 'Fais 1 entraînement aujourd\'hui',
+    title: aTraduire('Athlète du Jour'),
+    description: aTraduire('Fais 1 entraînement aujourd\'hui'),
     icon: 'dumbbell', // Icône lucide
     target: 1,
     reward: { xp: 25 },
@@ -72,8 +73,8 @@ export const DAILY_CHALLENGES: Challenge[] = [
     id: 'daily_hydration',
     type: 'daily',
     category: 'hydration',
-    title: 'Hydratation Complète',
-    description: 'Bois 2.5L d\'eau',
+    title: aTraduire('Hydratation Complète'),
+    description: aTraduire('Bois 2.5L d\'eau'),
     icon: 'droplets', // Icône lucide
     target: 2500,
     reward: { xp: 15 },
@@ -83,8 +84,8 @@ export const DAILY_CHALLENGES: Challenge[] = [
     id: 'daily_sleep',
     type: 'daily',
     category: 'sleep',
-    title: 'Nuit Réparatrice',
-    description: 'Dors au moins 7h',
+    title: aTraduire('Nuit Réparatrice'),
+    description: aTraduire('Dors au moins 7h'),
     icon: 'moon', // Icône lucide
     target: 7,
     reward: { xp: 20 },
@@ -95,7 +96,7 @@ export const DAILY_CHALLENGES: Challenge[] = [
     type: 'daily',
     category: 'weight',
     title: 'Discipline Matinale',
-    description: 'Pesée ce matin',
+    description: aTraduire('Pesée ce matin'),
     icon: 'scale', // Icône lucide
     target: 1,
     reward: { xp: 10 },
@@ -108,8 +109,8 @@ export const WEEKLY_CHALLENGES: Challenge[] = [
     id: 'weekly_5_trainings',
     type: 'weekly',
     category: 'training',
-    title: 'Semaine Intense',
-    description: 'Fais 5 entraînements cette semaine',
+    title: aTraduire('Semaine Intense'),
+    description: aTraduire('Fais 5 entraînements cette semaine'),
     icon: 'flame', // Icône lucide
     target: 5,
     reward: { xp: 150, badge: 'weekly_athlete' },
@@ -120,7 +121,7 @@ export const WEEKLY_CHALLENGES: Challenge[] = [
     type: 'weekly',
     category: 'streak',
     title: 'Streak Parfait',
-    description: 'Maintiens un streak de 7 jours',
+    description: aTraduire('Maintiens un streak de 7 jours'),
     icon: 'zap', // Icône lucide
     target: 7,
     reward: { xp: 100 },
@@ -131,7 +132,7 @@ export const WEEKLY_CHALLENGES: Challenge[] = [
     type: 'weekly',
     category: 'hydration',
     title: 'Hydratation Parfaite',
-    description: 'Atteins 2.5L tous les jours de la semaine',
+    description: aTraduire('Atteins 2.5L tous les jours de la semaine'),
     icon: 'waves', // Icône lucide
     target: 7,
     reward: { xp: 100 },
@@ -141,8 +142,8 @@ export const WEEKLY_CHALLENGES: Challenge[] = [
     id: 'weekly_sleep_quality',
     type: 'weekly',
     category: 'sleep',
-    title: 'Repos du Champion',
-    description: 'Moyenne de 7h+ de sommeil cette semaine',
+    title: aTraduire('Repos du Champion'),
+    description: aTraduire('Moyenne de 7h+ de sommeil cette semaine'),
     icon: 'bed', // Icône lucide
     target: 7,
     reward: { xp: 75 },
@@ -155,8 +156,8 @@ export const MONTHLY_CHALLENGES: Challenge[] = [
     id: 'monthly_20_trainings',
     type: 'monthly',
     category: 'training',
-    title: 'Mois de Légende',
-    description: 'Fais 20 entraînements ce mois',
+    title: aTraduire('Mois de Légende'),
+    description: aTraduire('Fais 20 entraînements ce mois'),
     icon: 'trophy', // Icône lucide
     target: 20,
     reward: { xp: 500, badge: 'monthly_legend' },
@@ -167,7 +168,7 @@ export const MONTHLY_CHALLENGES: Challenge[] = [
     type: 'monthly',
     category: 'weight',
     title: 'Transformation',
-    description: 'Atteins ton objectif de poids',
+    description: aTraduire('Atteins ton objectif de poids'),
     icon: 'trending-down', // Icône lucide
     target: 1,
     reward: { xp: 300, avatar: 'champion_evolved' },
@@ -178,7 +179,7 @@ export const MONTHLY_CHALLENGES: Challenge[] = [
     type: 'monthly',
     category: 'streak',
     title: 'Discipline Ultime',
-    description: 'Streak de 30 jours',
+    description: aTraduire('Streak de 30 jours'),
     icon: 'crown', // Icône lucide
     target: 30,
     reward: { xp: 500, badge: 'streak_master' },

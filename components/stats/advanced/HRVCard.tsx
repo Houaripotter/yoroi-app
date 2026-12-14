@@ -7,6 +7,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '@/lib/ThemeContext';
 import { CheckCircle, AlertCircle, Activity } from 'lucide-react-native';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 interface HRVCardProps {
   currentHRV: number;
@@ -31,14 +32,14 @@ export const HRVCard: React.FC<HRVCardProps> = ({
     if (Math.abs(difference) <= threshold) {
       return {
         type: 'normal' as const,
-        label: 'Dans la plage normale',
+        label: aTraduire('Dans la plage normale'),
         color: '#00F19F',
         Icon: CheckCircle,
       };
     } else {
       return {
         type: 'warning' as const,
-        label: 'En dehors de la plage typique',
+        label: aTraduire('En dehors de la plage typique'),
         color: '#FFDE00',
         Icon: AlertCircle,
       };

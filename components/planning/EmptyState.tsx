@@ -23,6 +23,7 @@ import {
   Flame,
 } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type EmptyStateType = 'calendar' | 'programme' | 'journal' | 'clubs' | 'competitions';
 
@@ -35,35 +36,35 @@ const EMPTY_STATE_CONFIG = {
   calendar: {
     icon: Calendar,
     gradient: ['#3B82F6', '#2563EB'] as const,
-    title: 'Commence ton aventure',
+    title: aTraduire('Commence ton aventure'),
     message: 'Ajoute ta première séance d\'entraînement pour suivre ta progression',
     actionLabel: 'Ajouter une séance',
   },
   programme: {
     icon: Clock,
     gradient: ['#8B5CF6', '#7C3AED'] as const,
-    title: 'Planifie ta semaine',
+    title: aTraduire('Planifie ta semaine'),
     message: 'Crée ton emploi du temps hebdomadaire pour rester régulier',
     actionLabel: 'Créer mon planning',
   },
   journal: {
     icon: BookOpen,
     gradient: ['#EF4444', '#DC2626'] as const,
-    title: 'Documente ta progression',
+    title: aTraduire('Documente ta progression'),
     message: 'Enregistre tes progrès, compétences et benchmarks personnels',
     actionLabel: 'Ouvrir le carnet',
   },
   clubs: {
     icon: Users,
     gradient: ['#10B981', '#059669'] as const,
-    title: 'Ajoute ton club',
+    title: aTraduire('Ajoute ton club'),
     message: 'Enregistre tes clubs d\'entraînement pour mieux organiser tes séances',
     actionLabel: 'Ajouter un club',
   },
   competitions: {
     icon: Trophy,
     gradient: ['#F59E0B', '#D97706'] as const,
-    title: 'Trouve ta prochaine compétition',
+    title: aTraduire('Trouve ta prochaine compétition'),
     message: 'Choisis un objectif et ton premier événement',
     actionLabel: 'Découvrir les événements',
   },

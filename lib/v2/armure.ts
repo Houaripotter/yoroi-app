@@ -59,6 +59,7 @@ import type { Belt } from '@/lib/v2/dojo/belts';
 import { traduire, traduirePluriel, DECIMAL, LOCALE } from '@/lib/i18n/tr';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { CLE_DOJO_PARTAGE, construirePartage, fusionnerPartage, unirPartage } from '@/lib/v2/dojo/partageDojo';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================================
 // Contrat
@@ -1447,7 +1448,7 @@ function buildNextGoals(a: {
     out.push({
       kind: 'ceinture',
       title: belt.remaining > 1 ? traduire("Encore {0} séances pour le niveau {1} en {2}", belt.remaining, belt.next.name, sansTiret(belt.sportName)) : traduire("Encore 1 séance pour le niveau {0} en {1}", belt.next.name, belt.sportName),
-      detail: traduirePluriel(belt.count, belt.count > 1, "{0} séance de {1} pour l’instant", "{0} séances de {1} pour l’instant", belt.count, belt.sportName),
+      detail: traduirePluriel(belt.count, belt.count > 1, aTraduire("{0} séance de {1} pour l’instant"), aTraduire("{0} séances de {1} pour l’instant"), belt.count, belt.sportName),
       href: '/dojo/ceintures',
     });
   }

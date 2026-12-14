@@ -6,6 +6,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import logger from '@/lib/security/logger';
 import secureStorage from '@/lib/security/secureStorage';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 // ============================================
 // TYPES
@@ -66,15 +67,15 @@ export interface FitForDutyStatus {
 
 export const BODY_ZONES: Record<BodySide, BodyZone[]> = {
   front: [
-    { id: 'head', name: 'Tête', x: 50, y: 8, side: 'front' },
+    { id: 'head', name: aTraduire('Tête'), x: 50, y: 8, side: 'front' },
     { id: 'neck', name: 'Cou', x: 50, y: 12, side: 'front' },
-    { id: 'shoulder_left', name: 'Épaule gauche', x: 30, y: 18, side: 'front' },
-    { id: 'shoulder_right', name: 'Épaule droite', x: 70, y: 18, side: 'front' },
+    { id: 'shoulder_left', name: aTraduire('Épaule gauche'), x: 30, y: 18, side: 'front' },
+    { id: 'shoulder_right', name: aTraduire('Épaule droite'), x: 70, y: 18, side: 'front' },
     { id: 'chest', name: 'Poitrine', x: 50, y: 25, side: 'front' },
     { id: 'bicep_left', name: 'Biceps gauche', x: 22, y: 28, side: 'front' },
     { id: 'bicep_right', name: 'Biceps droit', x: 78, y: 28, side: 'front' },
-    { id: 'forearm_left', name: 'Avant bras gauche', x: 18, y: 38, side: 'front' },
-    { id: 'forearm_right', name: 'Avant bras droit', x: 82, y: 38, side: 'front' },
+    { id: 'forearm_left', name: aTraduire('Avant bras gauche'), x: 18, y: 38, side: 'front' },
+    { id: 'forearm_right', name: aTraduire('Avant bras droit'), x: 82, y: 38, side: 'front' },
     { id: 'wrist_left', name: 'Poignet gauche', x: 15, y: 45, side: 'front' },
     { id: 'wrist_right', name: 'Poignet droit', x: 85, y: 45, side: 'front' },
     { id: 'abs', name: 'Abdominaux', x: 50, y: 38, side: 'front' },
@@ -90,7 +91,7 @@ export const BODY_ZONES: Record<BodySide, BodyZone[]> = {
     { id: 'ankle_right', name: 'Cheville droite', x: 62, y: 90, side: 'front' },
   ],
   back: [
-    { id: 'upper_back', name: 'Haut du dos', x: 50, y: 22, side: 'back' },
+    { id: 'upper_back', name: aTraduire('Haut du dos'), x: 50, y: 22, side: 'back' },
     { id: 'lower_back', name: 'Lombaires', x: 50, y: 40, side: 'back' },
     { id: 'tricep_left', name: 'Triceps gauche', x: 22, y: 28, side: 'back' },
     { id: 'tricep_right', name: 'Triceps droit', x: 78, y: 28, side: 'back' },
@@ -299,7 +300,7 @@ class InfirmaryService {
       return {
         status: 'operational',
         color: '#4CAF50',
-        label: 'OPÉRATIONNEL',
+        label: aTraduire('OPÉRATIONNEL'),
         message: 'Aucune blessure active',
         maxEVA: 0,
         affectedZones: [],
@@ -341,7 +342,7 @@ class InfirmaryService {
     return {
       status: 'operational',
       color: '#4CAF50',
-      label: 'OPÉRATIONNEL',
+      label: aTraduire('OPÉRATIONNEL'),
       message: 'Blessures mineures : Rester vigilant',
       maxEVA,
       affectedZones,

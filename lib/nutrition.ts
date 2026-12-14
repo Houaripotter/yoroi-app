@@ -9,6 +9,7 @@
 // ============================================
 import { traduire } from '@/lib/i18n/tr';
 import { selonGenre, type GenreFormule } from '@/lib/genreCalcul';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export interface ActivityLevel {
   id: string;
@@ -109,7 +110,7 @@ export const ACTIVITY_LEVELS: ActivityLevel[] = [
 export const GOALS: Goal[] = [
   {
     id: 'aggressive_loss',
-    name: 'Perte rapide',
+    name: aTraduire('Perte rapide'),
     calorieAdjustment: -750,
     description: traduire('Déficit important (-750 kcal)'),
     weeklyChange: '-0.75 kg/sem',
@@ -117,7 +118,7 @@ export const GOALS: Goal[] = [
   },
   {
     id: 'moderate_loss',
-    name: 'Perte modérée',
+    name: aTraduire('Perte modérée'),
     calorieAdjustment: -500,
     description: traduire('Déficit raisonnable (-500 kcal)'),
     weeklyChange: '-0.5 kg/sem',
@@ -125,7 +126,7 @@ export const GOALS: Goal[] = [
   },
   {
     id: 'slow_loss',
-    name: 'Perte lente',
+    name: aTraduire('Perte lente'),
     calorieAdjustment: -250,
     description: traduire('Déficit léger (-250 kcal)'),
     weeklyChange: '-0.25 kg/sem',
@@ -149,7 +150,7 @@ export const GOALS: Goal[] = [
   },
   {
     id: 'moderate_gain',
-    name: 'Prise modérée',
+    name: aTraduire('Prise modérée'),
     calorieAdjustment: 500,
     description: traduire('Surplus pour prise de masse (+500 kcal)'),
     weeklyChange: '+0.5 kg/sem',
@@ -173,7 +174,7 @@ export const MACRO_PROFILES: MacroProfile[] = [
   },
   {
     id: 'high_protein',
-    name: 'Haute protéine',
+    name: aTraduire('Haute protéine'),
     description: traduire('Pour sportifs et prise de muscle'),
     protein: 0.35,
     carbs: 0.40,
@@ -191,7 +192,7 @@ export const MACRO_PROFILES: MacroProfile[] = [
   },
   {
     id: 'keto',
-    name: 'Cétogène',
+    name: aTraduire('Cétogène'),
     description: traduire('Très faible en glucides'),
     protein: 0.25,
     carbs: 0.05,
@@ -201,7 +202,7 @@ export const MACRO_PROFILES: MacroProfile[] = [
   },
   {
     id: 'athlete',
-    name: 'Athlète Combat',
+    name: aTraduire('Athlète Combat'),
     description: traduire('Optimisé pour sports de combat'),
     protein: 0.30,
     carbs: 0.50,

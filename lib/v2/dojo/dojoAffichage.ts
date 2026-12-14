@@ -26,6 +26,7 @@ import { pieceDuRang } from './pieces';
 import { SCENES_CLASSIQUE } from '@/lib/v2/espace/classique';
 import { traduire } from '@/lib/i18n/tr';
 import { imageTeinteBase } from './teintesBase';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Vague 45 : univers de l'espace, 'japon' par defaut (anciens utilisateurs compris) */
 export function universDe(espace: Pick<Espace, 'univers'> | null | undefined): Univers {
@@ -58,11 +59,11 @@ export function texteUnivers(texte: string, u: Univers): string {
 export const NOMS_SCEAUX_CLASSIQUE: Record<string, { japon: string; classique: string }> = {
   fuji: { japon: 'Mont Fuji', classique: 'Sommet' },
   cerisier: { japon: 'Cerisier', classique: 'Arbre en fleur' },
-  kimono: { japon: 'Kimono', classique: 'Tenue de combat' },
-  katanas: { japon: 'Katanas', classique: 'Lames croisées' },
-  kabuto: { japon: 'Kabuto', classique: 'Casque de boxe' },
-  oni: { japon: 'Masque d’oni', classique: 'Trophée' },
-  torii: { japon: 'Torii', classique: 'Clé' },
+  kimono: { japon: 'Kimono', classique: aTraduire('Tenue de combat') },
+  katanas: { japon: 'Katanas', classique: aTraduire('Lames croisées') },
+  kabuto: { japon: 'Kabuto', classique: aTraduire('Casque de boxe') },
+  oni: { japon: 'Masque d’oni', classique: aTraduire('Trophée') },
+  torii: { japon: 'Torii', classique: aTraduire('Clé') },
   lanterne_papier: { japon: 'Lanterne de papier', classique: 'Carnet' },
 };
 

@@ -36,6 +36,7 @@ import {
 } from '@/lib/v2/nutrition/formulas';
 import type { ActivityLevel, CalcGoal, ExerciseType, Gender } from '@/lib/v2/nutrition/formulas';
 import { traduire, LOCALE, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type CalcId = 'imc' | 'img' | 'bmr' | 'tdee' | 'ideal' | 'macros' | 'water' | '1rm';
 
@@ -447,7 +448,7 @@ function ImcScale({ value }: { value: number | null }) {
     { from: 15, to: 18.5, color: SERIES.blue, label: traduire('Maigreur'), range: traduire('moins de 18,5') },
     { from: 18.5, to: 25, color: P.moss, label: 'Normal', range: traduire('18,5 à 24,9') },
     { from: 25, to: 30, color: SERIES.gold, label: 'Surpoids', range: traduire('25 à 29,9') },
-    { from: 30, to: 40, color: P.danger, label: 'Obésité', range: traduire('30 et plus') },
+    { from: 30, to: 40, color: P.danger, label: aTraduire('Obésité'), range: traduire('30 et plus') },
   ];
   const min = 15;
   const max = 40;

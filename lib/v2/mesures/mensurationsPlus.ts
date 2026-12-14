@@ -9,6 +9,7 @@
 import { lireListe, modifierListe, nombre, remplacerParId } from './listeStockee';
 import { cleDe, coteDe, enUniteBase } from './sac';
 import type { Cote } from './sac';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const CLE_MENSURATIONS_PLUS = 'yoroi_mensurations_plus_v1';
 
@@ -17,12 +18,12 @@ export type ZonePlus = 'poignet' | 'cheville' | 'genou' | 'fessiers' | 'taille_e
 export type SpecZonePlus = { id: ZonePlus; label: string; cotes: boolean; min: number; max: number; aide: string };
 
 export const ZONES_PLUS: SpecZonePlus[] = [
-  { id: 'poignet', label: 'Poignet', cotes: true, min: 10, max: 30, aide: 'juste au-dessus de l’os du poignet' },
-  { id: 'cheville', label: 'Cheville', cotes: true, min: 15, max: 40, aide: 'au plus fin, au-dessus de la malléole' },
-  { id: 'genou', label: 'Genou', cotes: true, min: 25, max: 60, aide: 'au milieu de la rotule, jambe tendue' },
-  { id: 'fessiers', label: 'Fessiers', cotes: false, min: 60, max: 180, aide: 'au plus large des fesses, pieds joints' },
-  { id: 'taille_etroite', label: 'Taille la plus étroite', cotes: false, min: 40, max: 180, aide: 'au plus fin du ventre, souvent au-dessus du nombril' },
-  { id: 'biceps_contracte', label: 'Biceps contracté', cotes: true, min: 15, max: 70, aide: 'bras plié, biceps serré, au plus gros' },
+  { id: 'poignet', label: 'Poignet', cotes: true, min: 10, max: 30, aide: aTraduire('juste au-dessus de l’os du poignet') },
+  { id: 'cheville', label: 'Cheville', cotes: true, min: 15, max: 40, aide: aTraduire('au plus fin, au-dessus de la malléole') },
+  { id: 'genou', label: 'Genou', cotes: true, min: 25, max: 60, aide: aTraduire('au milieu de la rotule, jambe tendue') },
+  { id: 'fessiers', label: 'Fessiers', cotes: false, min: 60, max: 180, aide: aTraduire('au plus large des fesses, pieds joints') },
+  { id: 'taille_etroite', label: aTraduire('Taille la plus étroite'), cotes: false, min: 40, max: 180, aide: aTraduire('au plus fin du ventre, souvent au-dessus du nombril') },
+  { id: 'biceps_contracte', label: aTraduire('Biceps contracté'), cotes: true, min: 15, max: 70, aide: aTraduire('bras plié, biceps serré, au plus gros') },
 ];
 
 export const ZONE_PLUS: Record<ZonePlus, SpecZonePlus> = Object.fromEntries(ZONES_PLUS.map((z) => [z.id, z])) as Record<ZonePlus, SpecZonePlus>;

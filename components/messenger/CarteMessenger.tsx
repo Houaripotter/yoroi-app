@@ -20,6 +20,7 @@ import { useBadgeMessenger } from '@/lib/messenger/useBadgeMessenger';
 import { Avatar } from '@/components/messenger/ui';
 import { LogoMessengerStatut, useMonStatut } from '@/components/LogoMessenger';
 import { M } from '@/components/messenger/habillage';
+import { aTraduire } from '@/lib/i18n/marqueur';
 const PAPER = { marque: M.accent };
 
 // 20 novembre 2026 (Houari) : la prune de la barre du bas à la place du bleu
@@ -43,11 +44,11 @@ export function CarteMessenger({ skin }: { skin?: object | null }) {
 
   const total = nonLus + demandes;
   const ligne = !connecte
-    ? 'Retrouve tes collègues soignants'
+    ? aTraduire('Retrouve tes collègues soignants')
     : nonLus > 0
-      ? pluriel(nonLus, 'nouveau message', 'nouveaux messages')
+      ? pluriel(nonLus, aTraduire('nouveau message'), 'nouveaux messages')
       : demandes > 0
-        ? pluriel(demandes, "demande d'ajout", "demandes d'ajout")
+        ? pluriel(demandes, aTraduire("demande d'ajout"), aTraduire("demandes d'ajout"))
         : presents.length > 0
           ? pluriel(presents.length, 'ami en ligne', 'amis en ligne')
           : `Ton statut : ${label}`;

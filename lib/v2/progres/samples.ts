@@ -9,6 +9,7 @@ import { shiftDays, todayIso } from './format';
 import { yearGrid } from './year';
 import type { DayCell } from './year';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** Petit bruit regulier et reproductible, pour que l'exemple ne bouge pas a chaque affichage */
 function wobble(i: number): number {
@@ -56,7 +57,7 @@ export function sampleComposition(today = todayIso()): { fat: SamplePoint[]; mus
 
 /** Mensurations d'exemple pour la silhouette */
 export const SAMPLE_SILHOUETTE: { key: 'shoulders' | 'chest' | 'arm' | 'waist' | 'hips' | 'thigh'; label: string; value: string; note: string; delta: number }[] = [
-  { key: 'shoulders', label: 'Épaules', value: '118 cm', note: traduire('1,5 cm de plus'), delta: 1.5 },
+  { key: 'shoulders', label: aTraduire('Épaules'), value: '118 cm', note: traduire('1,5 cm de plus'), delta: 1.5 },
   { key: 'chest', label: 'Poitrine', value: '102 cm', note: traduire('1 cm de plus'), delta: 1 },
   { key: 'arm', label: 'Bras', value: '36 cm', note: traduire('8 mm de plus'), delta: 0.8 },
   { key: 'waist', label: 'Taille', value: '84 cm', note: traduire('2 cm de moins'), delta: -2 },

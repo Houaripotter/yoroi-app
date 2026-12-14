@@ -29,11 +29,12 @@ import { useModeEcran } from '@/lib/v2/nav/useGrandEcran';
 import { useCoffrePret } from '@/components/yoroi/v2/dojo/useCoffrePret';
 import { traduire } from '@/lib/i18n/tr';
 import { STICKERS, type NomSticker } from '@/components/yoroi/v2/stickers';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const ONGLETS: Record<string, { label: string; sticker: NomSticker }> = {
   index: { label: 'Accueil', sticker: 'torii' },
-  seances: { label: 'Séances', sticker: 'musculation' },
-  progres: { label: 'Progrès', sticker: 'bilan' },
+  seances: { label: aTraduire('Séances'), sticker: 'musculation' },
+  progres: { label: aTraduire('Progrès'), sticker: 'bilan' },
   amis: { label: 'Amis', sticker: 'groupe' },
   dojo: { label: 'Dojo', sticker: 'kabuto' },
 };

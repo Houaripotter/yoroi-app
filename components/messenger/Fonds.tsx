@@ -19,6 +19,7 @@ import * as Haptics from '@/utils/haptics';
 import { AppText } from '@/components/AppText';
 import { Ionicons } from '@/components/IoniconsRTL';
 import { H, M, P, R, vivants } from './habillage';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Motif = 'aucun' | 'nuages' | 'etoiles' | 'coeurs' | 'pois' | 'carreaux' | 'couloir' | 'vagues' | 'fleurs';
 
@@ -39,23 +40,23 @@ type Anime = 'eau' | 'bulles' | 'neige' | 'coeurs' | 'etoiles';
 
 export const FONDS: Fond[] = [
   { id: 'ciel', nom: 'Ciel', couleurs: ['#B9DEFF', '#E4F2FF', '#F6FBFF'], motif: 'nuages', encre: '#FFFFFF', voile: 0.25 },
-  { id: 'nuit', nom: 'Nuit étoilée', couleurs: ['#BEC6E1', '#D5DBED', '#EAEDF7'], motif: 'etoiles', encre: '#FFF6C8', voile: 0.3 },
-  { id: 'coeurs', nom: 'Cœurs', couleurs: ['#FFD9E6', '#FFEDF3'], motif: 'coeurs', encre: '#FF9EBB', voile: 0.35 },
+  { id: 'nuit', nom: aTraduire('Nuit étoilée'), couleurs: ['#BEC6E1', '#D5DBED', '#EAEDF7'], motif: 'etoiles', encre: '#FFF6C8', voile: 0.3 },
+  { id: 'coeurs', nom: aTraduire('Cœurs'), couleurs: ['#FFD9E6', '#FFEDF3'], motif: 'coeurs', encre: '#FF9EBB', voile: 0.35 },
   { id: 'pois', nom: 'Pois', couleurs: ['#FFEFC9', '#FFF8E6'], motif: 'pois', encre: '#F7C873', voile: 0.3 },
   { id: 'carreaux', nom: 'Carreaux', couleurs: ['#E2F5E8', '#F2FBF5'], motif: 'carreaux', encre: '#9ED9B2', voile: 0.3 },
-  { id: 'couloir', nom: 'Couloir de garde', couleurs: ['#DDEFF1', '#EEF7F8', '#F8FCFC'], motif: 'couloir', encre: '#9CC7CC', voile: 0.42 },
+  { id: 'couloir', nom: aTraduire('Couloir de garde'), couleurs: ['#DDEFF1', '#EEF7F8', '#F8FCFC'], motif: 'couloir', encre: '#9CC7CC', voile: 0.42 },
   { id: 'vagues', nom: 'Lagon', couleurs: ['#CDEFF2', '#E9FAFB'], motif: 'vagues', encre: '#8FD6DE', voile: 0.3 },
   { id: 'fleurs', nom: 'Fleurs', couleurs: ['#DEE5ED', '#F1F4F7'], motif: 'fleurs', encre: '#B2BECE', voile: 0.3 },
   { id: 'lavande', nom: 'Brume', couleurs: ['#DAE2EB', '#FCE6F1'], motif: 'aucun', voile: 0.2 },
   { id: 'arcenciel', nom: 'Arc-en-ciel', couleurs: ['#FFE0E6', '#FFF1D6', '#E2F7E1', '#DDEBFF', '#DEE5ED'], motif: 'aucun', voile: 0.25 },
-  { id: 'peche', nom: 'Pêche', couleurs: ['#FFE1CF', '#FFF3EA'], motif: 'aucun', voile: 0.2 },
+  { id: 'peche', nom: aTraduire('Pêche'), couleurs: ['#FFE1CF', '#FFF3EA'], motif: 'aucun', voile: 0.2 },
   { id: 'menthe', nom: 'Menthe', couleurs: ['#D4F5E6', '#F1FCF7'], motif: 'aucun', voile: 0.2 },
   // 15 novembre 2026 : les fonds animés
-  { id: 'etang', nom: 'Étang (animé)', couleurs: ['#BDE8F2', '#DDF4FA', '#F0FBFD'], motif: 'aucun', voile: 0.12, anime: 'eau' },
-  { id: 'bulles', nom: 'Bulles (animé)', couleurs: ['#CFE4FF', '#EAF3FF'], motif: 'aucun', voile: 0.15, anime: 'bulles' },
-  { id: 'neige', nom: 'Neige (animé)', couleurs: ['#D5E2F3', '#F1F6FC'], motif: 'aucun', voile: 0.1, anime: 'neige' },
-  { id: 'envol', nom: 'Cœurs (animé)', couleurs: ['#FFDCE8', '#FFF0F5'], motif: 'aucun', voile: 0.15, anime: 'coeurs' },
-  { id: 'nuitgarde', nom: 'Nuit de garde (animé)', couleurs: ['#BFC6DE', '#E1E5F3'], motif: 'aucun', voile: 0.15, anime: 'etoiles' },
+  { id: 'etang', nom: aTraduire('Étang (animé)'), couleurs: ['#BDE8F2', '#DDF4FA', '#F0FBFD'], motif: 'aucun', voile: 0.12, anime: 'eau' },
+  { id: 'bulles', nom: aTraduire('Bulles (animé)'), couleurs: ['#CFE4FF', '#EAF3FF'], motif: 'aucun', voile: 0.15, anime: 'bulles' },
+  { id: 'neige', nom: aTraduire('Neige (animé)'), couleurs: ['#D5E2F3', '#F1F6FC'], motif: 'aucun', voile: 0.1, anime: 'neige' },
+  { id: 'envol', nom: aTraduire('Cœurs (animé)'), couleurs: ['#FFDCE8', '#FFF0F5'], motif: 'aucun', voile: 0.15, anime: 'coeurs' },
+  { id: 'nuitgarde', nom: aTraduire('Nuit de garde (animé)'), couleurs: ['#BFC6DE', '#E1E5F3'], motif: 'aucun', voile: 0.15, anime: 'etoiles' },
 ];
 
 export const fondDe = (id: string | null | undefined) => FONDS.find((f) => f.id === id) ?? null;

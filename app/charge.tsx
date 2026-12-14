@@ -20,6 +20,7 @@ import logger from '@/lib/security/logger';
 import { intensite, type NiveauIntensite } from '@/lib/v2/intensite';
 import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
 import { traduire, traduirePluriel, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const LEVELS = [
   { name: traduire('Récupération'), range: traduire('0 à 500 points'), max: 500, n: 1 as NiveauIntensite, get color() { return intensite(1).text; }, description: traduire("Charge d'entraînement faible."), advice: traduire("Augmente progressivement l'intensité de tes séances.") },
@@ -77,9 +78,9 @@ function verdictOf(load: number, habit: number): Verdict {
     return { idx: Math.min(idx, 3), n: 3, name: traduire('Au dessus de ton habitude'), get color() { return intensite(3).text; }, description: traduire("Un peu plus chargé que d’habitude : {0} % de plus.", pct), advice: traduire('Soigne ton sommeil et ta récupération cette semaine.') };
   }
   if (ratio >= 0.8) {
-    return { idx: Math.min(idx, 3), n: 2, name: 'Dans ton habitude', get color() { return intensite(2).text; }, description: traduire('Ta charge ressemble à tes quatre semaines précédentes.'), advice: traduire('Ton corps connaît ce rythme. Garde ce rythme pour progresser durablement.') };
+    return { idx: Math.min(idx, 3), n: 2, name: aTraduire('Dans ton habitude'), get color() { return intensite(2).text; }, description: traduire('Ta charge ressemble à tes quatre semaines précédentes.'), advice: traduire('Ton corps connaît ce rythme. Garde ce rythme pour progresser durablement.') };
   }
-  return { idx: Math.min(idx, 2), n: 1, name: 'Plus légère', get color() { return intensite(1).text; }, description: traduire('Semaine plus calme que tes quatre semaines précédentes.'), advice: traduire('Parfait pour récupérer. Reprends le rythme quand tu te sens prêt.') };
+  return { idx: Math.min(idx, 2), n: 1, name: aTraduire('Plus légère'), get color() { return intensite(1).text; }, description: traduire('Semaine plus calme que tes quatre semaines précédentes.'), advice: traduire('Parfait pour récupérer. Reprends le rythme quand tu te sens prêt.') };
 }
 
 const levelIndex = (load: number) => (load < 500 ? 0 : load < 1000 ? 1 : load < 1500 ? 2 : load < 2000 ? 3 : 4);

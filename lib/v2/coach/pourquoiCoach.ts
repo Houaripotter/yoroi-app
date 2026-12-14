@@ -13,6 +13,7 @@ import { chargeDeTravail, type SerieFaite } from '@/lib/v2/programmes/progressio
 import type { UnitePoids } from '@/lib/v2/unitePoids';
 import type { AvisDuJour } from '@/lib/v2/programmes/formeDuJour';
 import { texteCharge, type ConseilBilan, type ConseilExo } from './coachPartout';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type RaisonCoach = {
   titre: string;
@@ -26,7 +27,7 @@ export type RaisonCoach = {
   noteRegle?: string;
 };
 
-const PHRASE_PLOTKIN = 'Ajouter de la charge ou des répétitions donne **autant de muscle** : l’important est de progresser un peu à chaque fois.';
+const PHRASE_PLOTKIN = aTraduire('Ajouter de la charge ou des répétitions donne **autant de muscle** : l’important est de progresser un peu à chaque fois.');
 
 const repsDe = (x: SerieFaite) => Math.round(Number(x.reps) || 0);
 

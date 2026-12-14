@@ -25,6 +25,7 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { Flamme } from './Aujourdhui';
 import { OuvertureCoffre, imageCoffre, type ResultatCoffre } from './OuvertureCoffre';
 import { Bar, tap } from './parts';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const NB = ' ';
 
@@ -89,7 +90,7 @@ export function QuetesDuJour({ serie, coffre, onOuvrir, onVerre, onCadeau, onFer
         icone: <Flamme size={26} vive={serie.jours > 0} />,
         titre: traduire('Garde ta série'),
         sous: gesteFait
-          ? traduirePluriel(serie.jours, serie.jours > 1, '{0} jour d’affilée, bien joué', '{0} jours d’affilée, bien joué', serie.jours)
+          ? traduirePluriel(serie.jours, serie.jours > 1, aTraduire('{0} jour d’affilée, bien joué'), aTraduire('{0} jours d’affilée, bien joué'), serie.jours)
           : serie.jours > 0 && serie.jours >= serie.record
             ? traduire('{0} jours, ton record est en jeu', serie.jours)
             : traduire('Une séance, une pesée ou un verre d’eau'),

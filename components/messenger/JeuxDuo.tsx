@@ -21,6 +21,7 @@ import { EMOS } from '@/components/messenger/Emoticones';
 import { Jaune, Xb } from '@/components/messenger/fenetre';
 import { BIO_NORMS } from '@/lib/messenger/jeuxSoignantsAbsents';
 import { H, M, P, R, vivants } from '@/components/messenger/habillage';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 type Props = { id: string; moi: Profil; autre?: Profil; jeux: Message[]; ajouter: (m: Message) => void };
 
@@ -239,7 +240,7 @@ export function Aligne4({ id, moi, autre, jeux, ajouter }: Props) {
   }, [robot, fin, aQui, monSigne, plateau, partie, joueurX, id, ajouter]);
 
   const nomAutre = autre?.pseudo ?? 'L’autre';
-  const phrase = fin === 'nul' ? 'Match nul !' : fin ? (fin === monSigne ? 'Tu as gagné !' : `${nomAutre} a gagné !`) : monTour ? 'À toi : touche une colonne' : `${nomAutre} réfléchit…`;
+  const phrase = fin === 'nul' ? 'Match nul !' : fin ? (fin === monSigne ? aTraduire('Tu as gagné !') : `${nomAutre} a gagné !`) : monTour ? aTraduire('À toi : touche une colonne') : `${nomAutre} réfléchit…`;
   const cote = Math.floor(Math.min(46, (width - 32 - 24) / COLS));
   return (
     <View style={{ gap: 12 }}>

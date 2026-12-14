@@ -37,6 +37,7 @@ import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { CarteB, Capitales, CORPS_PASTEL, couleurPastelCorps, LigneDetail, SelecteurPeriode, teinte } from './ThemesProgres';
 import { carteBlanche } from '../seance/pastel';
 import { SuiviCorpsBas, SuiviCorpsHaut, useSuiviCorps } from '../corps/SuiviCorps';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const SERIES_COLORS = [...SERIES_ORDER];
 
@@ -209,7 +210,7 @@ export function CorpsSection({ part, pastel = false, bloc }: {
   const compoGroups = useMemo(() => {
     const body = bodyGroup([], bio.points, bio.ctx, nav, c.ink);
     const more = compositionGroup(bio.points, bio.ctx, nav);
-    const groupes = [{ ...body, title: 'Masse grasse, muscle, eau', aside: undefined }, { ...more, title: 'Tes biomarqueurs' }].filter((g) => g.curves.length > 0);
+    const groupes = [{ ...body, title: aTraduire('Masse grasse, muscle, eau'), aside: undefined }, { ...more, title: aTraduire('Tes biomarqueurs') }].filter((g) => g.curves.length > 0);
     // Progres : les courbes aux teintes harmonisees
     return pastel ? groupes.map((g) => ({ ...g, curves: g.curves.map((cv) => ({ ...cv, color: couleurPastelCorps(cv.key) ?? cv.color })) })) : groupes;
     // eslint-disable-next-line react-hooks/exhaustive-deps

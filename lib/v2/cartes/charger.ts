@@ -27,6 +27,7 @@ import { chargerZone2 } from '@/lib/v2/seances/zone2';
 import { nomVraiSport } from '@/lib/v2/partage/toutesCartes';
 import { ceintureJjbDe, enZone2De, gpsSiAppareil, kcalPourCarte, kilosDe, musclesDeSeance, serieDe } from './donneesEnPlus';
 import { debutDesDonnees, lireDateInstallation } from '@/lib/v2/installation';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const JOURS = [traduire('Dimanche'), traduire('Lundi'), traduire('Mardi'), traduire('Mercredi'), traduire('Jeudi'), traduire('Vendredi'), traduire('Samedi')];
 const MOIS = [traduire('janvier'), traduire('février'), traduire('mars'), traduire('avril'), traduire('mai'), traduire('juin'), traduire('juillet'), traduire('août'), traduire('septembre'), traduire('octobre'), traduire('novembre'), traduire('décembre')];
@@ -119,7 +120,7 @@ export async function chargerSeance(id: number): Promise<CarteData | null> {
   try {
     const r = await getSeanceResult(id);
     for (const x of r?.records ?? []) {
-      records.push({ nom: sansTiret(x.name), texte: traduirePluriel(x.reps, x.reps > 1, "{0} kg pour {1} répétition", "{0} kg pour {1} répétitions", nombre(x.weight, 1), x.reps), poids: x.weight, reps: x.reps });
+      records.push({ nom: sansTiret(x.name), texte: traduirePluriel(x.reps, x.reps > 1, aTraduire("{0} kg pour {1} répétition"), aTraduire("{0} kg pour {1} répétitions"), nombre(x.weight, 1), x.reps), poids: x.weight, reps: x.reps });
     }
   } catch {
     // pas de record connu

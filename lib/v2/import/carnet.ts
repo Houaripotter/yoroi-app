@@ -1,3 +1,4 @@
+import { aTraduire } from '@/lib/i18n/marqueur';
 /**
  * Importer son carnet de muscu (26 octobre 2026).
  * Retour d'utilisateurs : beaucoup notent leurs seances depuis des annees dans les Notes du telephone :
@@ -379,7 +380,7 @@ export function serieLue(kg: number, reps: number, secondes: number, km: number,
 
 /** « 2 séries vides » : les exercices dont des series n'avaient ni charge, ni repetitions, ni duree, ni distance */
 function noterVides(vides: Map<string, number>): { quoi: string; raison: string }[] {
-  return [...vides.entries()].map(([quoi, n]) => ({ quoi: `${quoi} (${n})`, raison: 'séries vides : ni répétitions, ni durée, ni distance' }));
+  return [...vides.entries()].map(([quoi, n]) => ({ quoi: `${quoi} (${n})`, raison: aTraduire('séries vides : ni répétitions, ni durée, ni distance') }));
 }
 
 /** L'export CSV des seances de Hevy : une ligne par serie */

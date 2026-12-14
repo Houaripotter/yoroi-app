@@ -10,6 +10,7 @@ import type { ImageSourcePropType } from 'react-native';
 import { CLASSIQUE_IMAGES, GUERRIER_IMAGES, VIE_PERSONNAGES, packById, packImage } from '@/lib/v2/dojo/personnages';
 import { imageTeinte, type VarianteTeinte } from '@/lib/v2/dojo/packsTeintes';
 import { imageTeinteBase } from '@/lib/v2/dojo/teintesBase';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type Tenue = { nom: string; image: ImageSourcePropType };
 
@@ -38,7 +39,7 @@ function serie(g: 'h' | 'f'): Tenue[] {
     ...pack('boxe', g, 'Boxe'),
     ...vie('soignant', g, 'peau_mate'),
     { nom: 'Kimono', image: G[0] },
-    { nom: 'Samouraï', image: G[2] },
+    { nom: aTraduire('Samouraï'), image: G[2] },
     ...vie('foot', g, 'peau_foncee'),
     ...pack('ninja', g, g === 'f' ? 'Kunoichi' : 'Ninja'),
     ...vie('escalade', g, 'peau_mate'),
@@ -65,7 +66,7 @@ export function defilePour(g: 'h' | 'f', teinte: VarianteTeinte | null): Tenue[]
   const liste: Tenue[] = [
     ...(sportif ? [{ nom: 'Sport', image: sportif }] : []),
     ...VIE_PERSONNAGES.flatMap((p) => vie(p.id, g, teinte)),
-    ...(guerrier ? [{ nom: 'Samouraï', image: guerrier }] : []),
+    ...(guerrier ? [{ nom: aTraduire('Samouraï'), image: guerrier }] : []),
   ];
   return liste.length ? liste : DEFILE[g];
 }

@@ -52,6 +52,7 @@ import { marquerJourFait } from '@/lib/v2/programmes/suivi';
 import { BoutonPrincipal, useReussi } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { StickerSinon } from '@/components/yoroi/v2/ui/StickerSinon';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const RPE = [
   { value: 3, label: traduire('Facile') },
@@ -895,9 +896,9 @@ export default function SeanceCombat() {
           </View>
             <Ink size={14} weight="bold" color={c.textSecondary} style={{ paddingHorizontal: 4 }}>{traduire("Ton bilan")}</Ink>
             {([
-              { key: 'gamePlan', label: 'Plan de jeu', ph: 'Ce que tu voulais tenter' },
-              { key: 'worked', label: 'Ce qui a marché', ph: 'Ta garde, ton timing, une finition' },
-              { key: 'didnt', label: 'Ce qui coince', ph: 'À retravailler la prochaine fois' },
+              { key: 'gamePlan', label: aTraduire('Plan de jeu'), ph: 'Ce que tu voulais tenter' },
+              { key: 'worked', label: aTraduire('Ce qui a marché'), ph: 'Ta garde, ton timing, une finition' },
+              { key: 'didnt', label: aTraduire('Ce qui coince'), ph: 'À retravailler la prochaine fois' },
             ] as const).map((f) => (
               <TextInput
                 key={f.key}

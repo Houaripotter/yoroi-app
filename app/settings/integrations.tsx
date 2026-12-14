@@ -22,6 +22,7 @@ import { compterConnectees, etatIntegration } from '@/lib/v2/reglages/integratio
 import type { EtatIntegration, IdIntegration, LecturesIntegrations } from '@/lib/v2/reglages/integrations';
 import { PROTECTION_CHANGED_EVENT, lireProtection, nomDuCloud } from '@/lib/v2/sauvegarde/copieAuto';
 import { isPeerSyncAvailable, onSyncStatusChange } from '@/lib/peerSyncService';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const IOS = Platform.OS === 'ios';
 const IDS: IdIntegration[] = IOS
@@ -89,7 +90,7 @@ export default function Integrations() {
   };
 
   const { connectees, total } = compterConnectees(IDS, l);
-  const sousTitre = traduirePluriel(connectees, connectees > 1, '{0} connectée sur {1}', '{0} connectées sur {1}', connectees, total);
+  const sousTitre = traduirePluriel(connectees, connectees > 1, aTraduire('{0} connectée sur {1}'), aTraduire('{0} connectées sur {1}'), connectees, total);
   const cloud = nomDuCloud();
 
   return (

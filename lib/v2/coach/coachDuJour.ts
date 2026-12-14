@@ -10,6 +10,7 @@
  */
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { formatDuration } from '@/lib/v2/trainingWeek';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type LignePlan = { cle: string; texte: string; droite?: string; teinte: 'peche' | 'bleu' | 'menthe' };
 export type ExoPlan = { nom: string; kg: number | null; vise: number; secondes?: boolean; cardio?: boolean };
@@ -60,15 +61,15 @@ export function planDuJour(o: { echauffementMin: number | null; exos: readonly E
     const cible = e.secondes ? traduire('**{0} s**', e.vise) : e.kg && e.kg > 0 ? traduire('**{0} × {1}**', o.charge(e.kg), e.vise) : traduire('**{0}** répétitions', e.vise);
     out.push({ cle: `exo${i}`, texte: traduire('{0} : {1}', o.nomExo(e.nom), cible), teinte: 'bleu' });
   });
-  if (muscu.length > 3) out.push({ cle: 'reste', texte: traduirePluriel(muscu.length - 3, muscu.length - 3 > 1, 'Puis {0} autre exercice', 'Puis {0} autres exercices', muscu.length - 3), teinte: 'bleu' });
+  if (muscu.length > 3) out.push({ cle: 'reste', texte: traduirePluriel(muscu.length - 3, muscu.length - 3 > 1, aTraduire('Puis {0} autre exercice'), aTraduire('Puis {0} autres exercices'), muscu.length - 3), teinte: 'bleu' });
   if (o.cardio) out.push({ cle: 'cardio', texte: o.cardio, teinte: 'menthe' });
   return out;
 }
 
 /** Les gestes de récupération d'un jour de repos (règles de coach) */
 export const GESTES_RECUP = [
-  { cle: 'marche', texte: 'Marcher 30 minutes, tranquillement' },
-  { cle: 'etirements', texte: '10 minutes d’étirements' },
-  { cle: 'eau', texte: 'Boire de l’eau tout au long de la journée' },
-  { cle: 'sommeil', texte: 'Te coucher à heure fixe' },
+  { cle: 'marche', texte: aTraduire('Marcher 30 minutes, tranquillement') },
+  { cle: 'etirements', texte: aTraduire('10 minutes d’étirements') },
+  { cle: 'eau', texte: aTraduire('Boire de l’eau tout au long de la journée') },
+  { cle: 'sommeil', texte: aTraduire('Te coucher à heure fixe') },
 ] as const;

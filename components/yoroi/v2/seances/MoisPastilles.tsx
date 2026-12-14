@@ -27,6 +27,7 @@ import { tap } from './ui';
 import { sansTiret } from '@/lib/v2/texte/sansTiret';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { lettresSemaine, usePremierJour } from '@/lib/v2/semaine/premierJour';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type FamillePastille = 'sol' | 'muscu' | 'cardio' | 'frappe' | 'autre';
 const ORDRE: FamillePastille[] = ['sol', 'muscu', 'cardio', 'frappe', 'autre'];
@@ -37,7 +38,7 @@ const COULEURS: Record<FamillePastille, { clair: string; sombre: string }> = {
   frappe: { clair: '#F4A38C', sombre: '#EC937B' },
   autre: { clair: '#F2CF8A', sombre: '#E0BC74' },
 };
-const NOMS_FAMILLE: Record<FamillePastille, string> = { sol: 'Combat au sol', muscu: 'Musculation', cardio: 'Cardio', frappe: 'Sports de frappe', autre: 'Autres sports' };
+const NOMS_FAMILLE: Record<FamillePastille, string> = { sol: aTraduire('Combat au sol'), muscu: 'Musculation', cardio: 'Cardio', frappe: aTraduire('Sports de frappe'), autre: 'Autres sports' };
 
 export function familleDuSport(sport?: string | null, dehors?: boolean | null): FamillePastille {
   const s = stickerDuSport(sport, dehors);

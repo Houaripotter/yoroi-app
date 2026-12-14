@@ -41,6 +41,7 @@ import { useCompteEquipe } from '@/lib/messenger/equipe';
 import { track } from '@/lib/messenger/suivi';
 import { BadgeCompte } from '@/components/messenger/BadgeCompte';
 import { suivreRappelInvite } from '@/lib/messenger/rappelInvite';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 /** 14 novembre 2026 : le statut choisi à l'écran de connexion, appliqué une fois connecté */
 const CLE_STATUT_CONNEXION = 'inro_messenger_statut_connexion';
@@ -462,7 +463,7 @@ function Liste() {
     if (ouvreEquipe) return;
     dialogue('Écrire à l’équipe YOROI', 'L’équipe YOROI lit ce que tu lui écris, pour te répondre. Ça ne concerne que cette conversation : tes conversations avec tes collègues restent privées. Jamais de nom ni de détail sur un patient.', [
       { text: 'Annuler', style: 'cancel' },
-      { text: 'Écrire', onPress: async () => {
+      { text: aTraduire('Écrire'), onPress: async () => {
         setOuvreEquipe(true);
         try { const conv = await api.ecrireAEquipe(); await m.rafraichir(); aller(`/messenger/conversation/${conv}`); }
         catch (e) { dialogue('Équipe YOROI', api.raisonErreur(e), [{ text: 'OK' }], 'alert-circle'); }
@@ -521,11 +522,11 @@ function Liste() {
     ], 'notifications-off-outline');
   };
   const optionsConv = (conv?: ConvListe) => conv ? [
-    { text: conv.moi?.epinglee ? 'Désépingler' : 'Épingler en haut', onPress: () => void reglerConv(conv, { epinglee: !conv.moi?.epinglee }) },
+    { text: conv.moi?.epinglee ? aTraduire('Désépingler') : aTraduire('Épingler en haut'), onPress: () => void reglerConv(conv, { epinglee: !conv.moi?.epinglee }) },
     api.enSourdine(conv)
-      ? { text: 'Réactiver le son', onPress: () => void reglerConv(conv, { sourdine_jusqua: null }) }
+      ? { text: aTraduire('Réactiver le son'), onPress: () => void reglerConv(conv, { sourdine_jusqua: null }) }
       : { text: 'Sourdine…', onPress: () => menuSourdine(conv) },
-    { text: conv.moi?.archivee ? 'Désarchiver' : 'Archiver', onPress: () => void reglerConv(conv, { archivee: !conv.moi?.archivee }) },
+    { text: conv.moi?.archivee ? aTraduire('Désarchiver') : 'Archiver', onPress: () => void reglerConv(conv, { archivee: !conv.moi?.archivee }) },
   ] : [];
   const menuGroupe = (g: ConvListe) => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
@@ -563,12 +564,12 @@ function Liste() {
   const [saisieCat, setSaisieCat] = useState<{ titre: string; valeur: string; ok: (nom: string) => void } | null>(null);
   const majCategories = (l: string[]) => { setMesCategories(l); void garderCategories(moi.id, l); };
   const creerCategorie = (puis?: (nom: string) => void) => setSaisieCat({
-    titre: 'Nouvelle catégorie',
+    titre: aTraduire('Nouvelle catégorie'),
     valeur: '',
     ok: (nom) => { if (!toutesCategories.includes(nom)) majCategories([...toutesCategories, nom]); puis?.(nom); },
   });
   const renommerCategorie = (ancien: string) => setSaisieCat({
-    titre: 'Renommer la catégorie',
+    titre: aTraduire('Renommer la catégorie'),
     valeur: ancien,
     ok: async (nom) => {
       if (nom === ancien) return;
@@ -589,8 +590,8 @@ function Liste() {
   };
   const menuCategorie = (cat: string) => dialogue(cat, undefined, [
     { text: 'Renommer', onPress: () => renommerCategorie(cat) },
-    { text: 'Supprimer la catégorie', style: 'destructive', onPress: () => supprimerCategorie(cat) },
-    { text: 'Nouvelle catégorie', onPress: () => creerCategorie() },
+    { text: aTraduire('Supprimer la catégorie'), style: 'destructive', onPress: () => supprimerCategorie(cat) },
+    { text: aTraduire('Nouvelle catégorie'), onPress: () => creerCategorie() },
     { text: 'Annuler', style: 'cancel' },
   ], 'folder-open-outline');
   const deplacer = async (c: Profil, cat: string) => {
@@ -600,11 +601,11 @@ function Liste() {
   const menuContact = (c: Profil & { categorie: string }) => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     dialogue(c.pseudo, `Dans « ${c.categorie} »`, [
-      { text: 'Envoyer un message', onPress: () => void ouvrir(c) },
+      { text: aTraduire('Envoyer un message'), onPress: () => void ouvrir(c) },
       ...optionsConv(directs[c.id]),
-      { text: 'Déplacer vers…', onPress: () => dialogue('Déplacer vers…', `Où ranger ${c.pseudo} ?`, [
+      { text: aTraduire('Déplacer vers…'), onPress: () => dialogue('Déplacer vers…', `Où ranger ${c.pseudo} ?`, [
         ...toutesCategories.filter((x) => x !== c.categorie).map((x) => ({ text: x, onPress: () => void deplacer(c, x) })),
-        { text: '+ Nouvelle catégorie', onPress: () => creerCategorie((nom) => void deplacer(c, nom)) },
+        { text: aTraduire('+ Nouvelle catégorie'), onPress: () => creerCategorie((nom) => void deplacer(c, nom)) },
         { text: 'Annuler', style: 'cancel' as const },
       ], 'folder-outline') },
       { text: 'Annuler', style: 'cancel' },
@@ -648,7 +649,7 @@ function Liste() {
       setTimeout(() => dialogue('Afficher ta musique ?', Platform.OS === 'ios'
         ? 'Le titre que tu écoutes dans l’appli Musique d’Apple s’affichera sous ton pseudo, avec un petit casque.'
         : 'Le titre que tu écoutes dans ton appli de musique s’affichera sous ton pseudo, avec un petit casque.', [
-        { text: 'Non merci', style: 'cancel' },
+        { text: aTraduire('Non merci'), style: 'cancel' },
         { text: 'Oui', onPress: async () => {
           let acces = accesMusique();
           if (acces !== 'ok' && Platform.OS === 'ios') acces = await demanderAccesMusique();

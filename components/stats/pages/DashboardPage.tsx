@@ -42,6 +42,7 @@ import { generateFunComparisons, type FunComparison } from '@/lib/funComparisons
 import { OnboardingTooltip } from '../OnboardingTooltip';
 import { RecentBadgesStrip } from '../RecentBadgesStrip';
 import { AnimatedCounter } from '../AnimatedCounter';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const METRIC_ROUTES: Record<string, string> = {
   sleep: '/sleep',
@@ -393,10 +394,10 @@ export const DashboardPage: React.FC = React.memo(() => {
       metricsList.push({ id: 'water_percent', metricKey: 'water_percent', theme: 'Corps', title: 'Eau', icon: <Waves size={16} color="#06B6D4" />, color: '#06B6D4', unit: '%', value: getLatestValue(effectiveWeights, 'water_percent'), data: prepareLineData(effectiveWeights, 'water_percent', '#06B6D4') });
 
       // --- 2. COMPOSITION ---
-      metricsList.push({ id: 'visceral_fat', metricKey: 'visceral_fat', theme: 'Composition', title: 'Gras Visc.', icon: <Target size={16} color="#EF4444" />, color: '#EF4444', unit: '', value: getLatestValue(effectiveWeights, 'visceral_fat', '--', 0), data: prepareLineData(effectiveWeights, 'visceral_fat', '#EF4444') });
+      metricsList.push({ id: 'visceral_fat', metricKey: 'visceral_fat', theme: 'Composition', title: aTraduire('Gras Visc.'), icon: <Target size={16} color="#EF4444" />, color: '#EF4444', unit: '', value: getLatestValue(effectiveWeights, 'visceral_fat', '--', 0), data: prepareLineData(effectiveWeights, 'visceral_fat', '#EF4444') });
       metricsList.push({ id: 'bone_mass', metricKey: 'bone_mass', theme: 'Composition', title: 'Os', icon: <Bone size={16} color="#8B5CF6" />, color: '#8B5CF6', unit: 'kg', value: getLatestValue(effectiveWeights, 'bone_mass'), data: prepareLineData(effectiveWeights, 'bone_mass', '#8B5CF6') });
       metricsList.push({ id: 'bmr', metricKey: 'bmr', theme: 'Composition', title: 'BMR', icon: <Flame size={16} color="#F59E0B" />, color: '#F59E0B', unit: 'kcal', value: getLatestValue(effectiveWeights, 'bmr', '--', 0), data: prepareLineData(effectiveWeights, 'bmr', '#F59E0B') });
-      metricsList.push({ id: 'metabolic_age', metricKey: 'metabolic_age', theme: 'Composition', title: 'Âge Métab.', icon: <Calendar size={16} color="#06B6D4" />, color: '#06B6D4', unit: 'ans', value: getLatestValue(effectiveWeights, 'metabolic_age', '--', 0), data: prepareLineData(effectiveWeights, 'metabolic_age', '#06B6D4') });
+      metricsList.push({ id: 'metabolic_age', metricKey: 'metabolic_age', theme: 'Composition', title: aTraduire('Âge Métab.'), icon: <Calendar size={16} color="#06B6D4" />, color: '#06B6D4', unit: 'ans', value: getLatestValue(effectiveWeights, 'metabolic_age', '--', 0), data: prepareLineData(effectiveWeights, 'metabolic_age', '#06B6D4') });
 
       // --- 3. MENSURATIONS ---
       const mKeys = [
@@ -437,11 +438,11 @@ export const DashboardPage: React.FC = React.memo(() => {
         unitLabel = `/${days}j`;
       }
 
-      metricsList.push({ id: 'trainings', metricKey: 'trainings', theme: 'Discipline', title: 'Entraînements', icon: <Trophy size={16} color="#8B5CF6" />, color: '#8B5CF6', unit: unitLabel, value: trainingsFiltered.length, data: [] });
-      metricsList.push({ id: 'load', metricKey: 'load', theme: 'Discipline', title: 'Charge globale', icon: <Flame size={16} color="#F97316" />, color: '#F97316', unit: 'pts', value: loadStats?.totalLoad || 0, data: [] });
+      metricsList.push({ id: 'trainings', metricKey: 'trainings', theme: 'Discipline', title: aTraduire('Entraînements'), icon: <Trophy size={16} color="#8B5CF6" />, color: '#8B5CF6', unit: unitLabel, value: trainingsFiltered.length, data: [] });
+      metricsList.push({ id: 'load', metricKey: 'load', theme: 'Discipline', title: aTraduire('Charge globale'), icon: <Flame size={16} color="#F97316" />, color: '#F97316', unit: 'pts', value: loadStats?.totalLoad || 0, data: [] });
 
       // --- 5. SANTÉ ---
-      metricsList.push({ id: 'vitality', metricKey: 'vitality', theme: 'Santé', title: 'Vitalité', icon: <Zap size={16} color="#F59E0B" />, color: '#F59E0B', unit: '/100', value: readiness?.score || '--', data: [] });
+      metricsList.push({ id: 'vitality', metricKey: 'vitality', theme: 'Santé', title: aTraduire('Vitalité'), icon: <Zap size={16} color="#F59E0B" />, color: '#F59E0B', unit: '/100', value: readiness?.score || '--', data: [] });
 
       const weeklyDataArr = sleep?.weeklyData || [];
       const latestSleepEntry = weeklyDataArr[weeklyDataArr.length - 1];

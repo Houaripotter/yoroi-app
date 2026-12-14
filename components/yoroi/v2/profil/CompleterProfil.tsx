@@ -37,6 +37,7 @@ import { demoActive } from '@/lib/v2/demo/garde';
 import { DATA_CHANGED_EVENT } from '@/lib/v2/useWeightData';
 import { carteVisible, genreVersReglages, manques, reponseObjectif, TAILLE_DEPART, TAILLE_MAX, TAILLE_MIN, tailleValide } from '@/lib/v2/profil/manques';
 import type { ChoixObjectif, Question } from '@/lib/v2/profil/manques';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const CLE = 'yoroi_completer_profil_v1';
 export const PROFILE_CHANGED_EVENT = 'YOROI_PROFILE_CHANGED';
@@ -249,7 +250,7 @@ function questionDe(q: Question): { titre: string; texte: string; options: Optio
       return {
         titre: traduire('Combien de séances par semaine ?'),
         texte: traduire('Ce que tu peux tenir, pas plus.'),
-        options: [2, 3, 4, 5, 6].map((n) => ({ cle: String(n), libelle: traduirePluriel(n, true, '{0} séance', '{0} séances', n), sticker: 'calendrier' as NomSticker, reponse: { q, v: n } })),
+        options: [2, 3, 4, 5, 6].map((n) => ({ cle: String(n), libelle: traduirePluriel(n, true, aTraduire('{0} séance'), aTraduire('{0} séances'), n), sticker: 'calendrier' as NomSticker, reponse: { q, v: n } })),
       };
     case 'temps':
       return {

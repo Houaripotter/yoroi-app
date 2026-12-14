@@ -5,6 +5,7 @@
  * La masse musculaire se saisit en kilos (comme sur l'app de la balance) et se range en pourcentage du poids.
  */
 import { traduire, DECIMAL } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 export type CompoField = 'fat' | 'muscleKg' | 'water' | 'bone' | 'visceral' | 'bmr' | 'metabolicAge';
 
 export type FieldSpec = {
@@ -25,7 +26,7 @@ export const COMPO_FIELDS: FieldSpec[] = [
   { key: 'muscleKg', label: traduire('Masse musculaire'), unit: 'kg', step: 0.1, min: 5, max: 150 },
   { key: 'water', label: 'Eau', unit: '%', step: 0.1, min: 20, max: 80 },
   { key: 'bone', label: 'Masse osseuse', unit: 'kg', step: 0.1, min: 0.5, max: 10 },
-  { key: 'visceral', label: 'Graisse viscérale', unit: 'niveau', step: 1, min: 1, max: 59, int: true, hint: traduire('de 1 à 59, sain jusqu’à 12') },
+  { key: 'visceral', label: aTraduire('Graisse viscérale'), unit: 'niveau', step: 1, min: 1, max: 59, int: true, hint: traduire('de 1 à 59, sain jusqu’à 12') },
   { key: 'bmr', label: traduire('Métabolisme de base'), unit: 'kcal', step: 10, min: 600, max: 5000, int: true, hint: traduire('calories brûlées au repos') },
   { key: 'metabolicAge', label: traduire('Âge métabolique'), unit: 'ans', step: 1, min: 10, max: 100, int: true },
 ];

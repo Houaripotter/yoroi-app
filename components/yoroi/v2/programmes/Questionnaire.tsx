@@ -48,6 +48,7 @@ import { chargerMateriel, chargerProgrammeActif, demarrerProgramme, enregistrerM
 import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 import type { Materiel, Niveau, Programme } from '@/lib/v2/programmes/types';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type EtapeQuestionnaire = 'accueil' | 'quiz' | 'liste' | 'resultat';
 
@@ -61,15 +62,15 @@ export type QuestionnaireProps = {
 };
 
 const NIVEAUX: { key: Niveau; label: string }[] = [
-  { key: 'debutant', label: 'Moins de 6 mois' },
-  { key: 'intermediaire', label: '6 mois à 2 ans' },
-  { key: 'confirme', label: 'Plus de 2 ans' },
+  { key: 'debutant', label: aTraduire('Moins de 6 mois') },
+  { key: 'intermediaire', label: aTraduire('6 mois à 2 ans') },
+  { key: 'confirme', label: aTraduire('Plus de 2 ans') },
 ];
 const JOURS: Reponses['jours'][] = [2, 3, 4, 5, 6];
 const LIEUX: { key: Materiel; label: string; icone: IconName }[] = [
   { key: 'salle', label: 'En salle', icone: 'dumbbell' },
-  { key: 'halteres', label: 'À la maison, avec des haltères', icone: 'dumbbell' },
-  { key: 'maison', label: 'À la maison, sans matériel', icone: 'body' },
+  { key: 'halteres', label: aTraduire('À la maison, avec des haltères'), icone: 'dumbbell' },
+  { key: 'maison', label: aTraduire('À la maison, sans matériel'), icone: 'body' },
 ];
 
 type Quiz = { objectifs: ObjectifChoix[]; niveau?: Niveau; jours?: Reponses['jours']; lieu?: Materiel };

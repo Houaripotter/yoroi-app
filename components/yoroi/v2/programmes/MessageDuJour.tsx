@@ -17,11 +17,12 @@ import { chargerProgrammeActif, joursDuProgramme } from '@/lib/v2/programmes/sui
 import { joursDuRappel } from '@/lib/v2/programmes/rappel';
 import type { Programme } from '@/lib/v2/programmes/types';
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const HEURES = [
-  { h: '07:30', label: 'Le matin, 7 h 30' },
-  { h: '12:00', label: 'À midi' },
-  { h: '18:00', label: 'Le soir, 18 h' },
+  { h: '07:30', label: aTraduire('Le matin, 7 h 30') },
+  { h: '12:00', label: aTraduire('À midi') },
+  { h: '18:00', label: aTraduire('Le soir, 18 h') },
 ];
 
 /** nu : sans carte autour, pour se ranger dans le bloc de réglages (BlocReglages, Habillage.tsx) */

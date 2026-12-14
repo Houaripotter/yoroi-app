@@ -17,13 +17,14 @@ import { jourLocal } from '@/lib/v2/mesures/listeStockee';
 import { useCorps } from '@/lib/v2/mesures/useCorps';
 import { traduire } from '@/lib/i18n/tr';
 import type { NomSticker } from '@/components/yoroi/v2/stickers';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 const ITEM: Record<ItemForme, { titre: string; bien: string; mal: string; sticker: NomSticker }> = {
-  sommeil: { titre: 'Sommeil ressenti', bien: 'très bien dormi', mal: 'très mal dormi', sticker: 'sommeil' },
-  fatigue: { titre: 'Fatigue', bien: 'en pleine forme', mal: 'épuisé', sticker: 'energie' },
-  courbatures: { titre: 'Courbatures', bien: 'aucune', mal: 'très fortes', sticker: 'muscle' },
-  stress: { titre: 'Stress', bien: 'détendu', mal: 'très stressé', sticker: 'cerveau' },
-  motivation: { titre: 'Motivation', bien: 'à fond', mal: 'aucune envie', sticker: 'flamme' },
+  sommeil: { titre: aTraduire('Sommeil ressenti'), bien: aTraduire('très bien dormi'), mal: aTraduire('très mal dormi'), sticker: 'sommeil' },
+  fatigue: { titre: 'Fatigue', bien: 'en pleine forme', mal: aTraduire('épuisé'), sticker: 'energie' },
+  courbatures: { titre: 'Courbatures', bien: 'aucune', mal: aTraduire('très fortes'), sticker: 'muscle' },
+  stress: { titre: 'Stress', bien: aTraduire('détendu'), mal: aTraduire('très stressé'), sticker: 'cerveau' },
+  motivation: { titre: 'Motivation', bien: aTraduire('à fond'), mal: aTraduire('aucune envie'), sticker: 'flamme' },
 };
 
 const SOURCE_HOOPER = 'Hooper et Mackinnon, Sports Medicine 1995';
