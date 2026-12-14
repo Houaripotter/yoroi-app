@@ -21,6 +21,8 @@ export type ExerciseHistory = {
   count: number;
   /** 25 octobre 2026 : les series de travail de la derniere fois, sans l'echauffement (Mes séances) */
   travail?: SetValue[];
+  /** 14 décembre 2026 : ta série la plus lourde (puis la plus longue) sur cet exercice, le record affiché en liste */
+  meilleureSerie?: SetValue;
 };
 
 export type LibraryItem = { name: string; muscle: string; key: string };
@@ -94,14 +96,16 @@ export function buildExerciseHistory(trainings: Training[]): { map: Map<string, 
       const bestW = Math.max(...sets.map((s) => s.weight));
       const bestE = Math.max(...sets.map((s) => epley(s.weight, s.reps)));
       const h = map.get(key);
+      const lourde = bestSet(sets.filter((s) => s.weight > 0 && s.reps > 0 && typeof s.plaques !== 'number'));
       if (!h) {
         const travail = Array.isArray(e.setsData) ? setsOf({ setsData: e.setsData.filter((s) => (s as { type?: string })?.type !== 'warmup') }).filter((s) => s.weight > 0 || s.reps > 0 || (s.plaques ?? 0) > 0) : [];
-        map.set(key, { name: e.name, muscle: e.muscle_group, lastDate: t.date.slice(0, 10), lastSets: sets, bestWeight: bestW, bestE1rm: bestE, count: 1, ...(travail.length ? { travail } : {}) });
+        map.set(key, { name: e.name, muscle: e.muscle_group, lastDate: t.date.slice(0, 10), lastSets: sets, bestWeight: bestW, bestE1rm: bestE, count: 1, ...(travail.length ? { travail } : {}), ...(lourde ? { meilleureSerie: lourde } : {}) });
         recent.push(key);
       } else {
         h.bestWeight = Math.max(h.bestWeight, bestW);
         h.bestE1rm = Math.max(h.bestE1rm, bestE);
         h.count += 1;
+        if (lourde && (!h.meilleureSerie || lourde.weight > h.meilleureSerie.weight || (lourde.weight === h.meilleureSerie.weight && lourde.reps > h.meilleureSerie.reps))) h.meilleureSerie = lourde;
         if (!h.muscle && e.muscle_group) h.muscle = e.muscle_group;
       }
     }

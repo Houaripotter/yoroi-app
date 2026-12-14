@@ -8,6 +8,7 @@
  * à leur badge ici. Données pures, testées dans __tests__/unit/recordsSeance.test.ts.
  */
 import { estRecord, type Meilleurs } from '@/lib/v2/seances/correctionSerie';
+import { epley } from '@/lib/v2/seance/history';
 
 type SerieRec = { done: boolean; weight: number; reps: number; plaques?: number; record?: boolean };
 
@@ -92,4 +93,33 @@ export function serieDerniereValidee<S extends { id: string }, E extends { id: s
     if (i >= 0) return { ex, i };
   }
   return null;
+}
+
+/**
+ * 14 décembre 2026 (Houari, sur « Développé Incliné (Haltères) », précédent 26 kg × 12, monté à 32 kg : « la case ne
+ * passe pas en doré, et ma série validée reste verte »). Le record à battre d'un exercice, le même partout (case
+ * dorée pendant la saisie, validation, correction, Dynamic Island, montre) :
+ *  - ton historique sur cet exercice, quand il est connu ;
+ *  - sinon, ce que la colonne « Précédent » affiche (la dernière fois, recopiée dans les séries à l'ouverture de la
+ *    séance ou au changement d'exercice). Avant, sans historique trouvé pour l'exercice (historique pas encore lu ou
+ *    illisible, séance reprise, exercice remplacé en route), plus rien ne passait jamais en or, même au dessus du
+ *    précédent affiché ;
+ *  - rien du tout : vraie première fois, pas de record.
+ */
+export function meilleursPourRecord(
+  h: { bestWeight: number; bestE1rm: number } | null | undefined,
+  sets: readonly { prevWeight?: number; prevReps?: number; plaques?: number; type?: string }[],
+): Meilleurs {
+  if (h) return { bestWeight: h.bestWeight, bestE1rm: h.bestE1rm };
+  const prev = sets.filter((s) => typeof s.plaques !== 'number' && typeof s.prevWeight === 'number' && s.prevWeight > 0 && (s.prevReps ?? 0) > 0);
+  if (!prev.length) return undefined;
+  return {
+    bestWeight: Math.max(...prev.map((s) => s.prevWeight as number)),
+    bestE1rm: Math.max(...prev.map((s) => epley(s.prevWeight as number, s.prevReps as number))),
+  };
+}
+
+/** Une correction (série déjà faite, modifiée ou recochée) vient de faire un record : doré et vibration, sans repos */
+export function recordGagneParCorrection(avant: { record?: boolean } | undefined, apres: { record?: boolean; done?: boolean } | undefined): boolean {
+  return !!apres?.done && !!apres.record && !avant?.record;
 }

@@ -113,7 +113,7 @@ import { BoutonMorph, DUREE_MORPH_MS } from '@/components/yoroi/v2/ui/BoutonMorp
 import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoroi/v2/seance/SeriePrevue';
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
 import { decocherSerie, estCorrection, recocherSerie } from '@/lib/v2/seance/correctionRepos';
-import { encoreUnRecord, recalculerRecords, serieDerniereValidee, tamponnerRecords } from '@/lib/v2/seance/recordsSeance';
+import { encoreUnRecord, meilleursPourRecord, recalculerRecords, serieDerniereValidee, tamponnerRecords } from '@/lib/v2/seance/recordsSeance';
 import { avancementSeries } from '@/lib/v2/seance/avancementSeries';
 import { PastillesSeries } from '@/components/yoroi/v2/seance/PastillesSeries';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
@@ -305,6 +305,11 @@ export default function SeanceMuscu() {
     rappelReposAutorise().then(setRappelIle, () => setRappelIle(false));
   }, []);
   const [hist, setHist] = useState<{ map: Map<string, ExerciseHistory>; recent: string[] }>({ map: new Map(), recent: [] });
+  /**
+   * 14 décembre 2026 : le record à battre d'un exercice, le même partout (case dorée pendant la saisie, validation,
+   * correction, île, montre) : ton historique, sinon le « Précédent » affiché (lib/v2/seance/recordsSeance.ts).
+   */
+  const meilleursDe = (ex: { name: string; sets: readonly LiveSet[] }) => meilleursPourRecord(hist.map.get(normName(ex.name)), ex.sets);
   // 24 octobre 2026 : toutes tes seances, pour proposer la charge du jour hors programme (proposerLibre)
   const [toutesSeances, setToutesSeances] = useState<Parameters<typeof seancesDeLExo>[0]>([]);
   const [femme, setFemme] = useState(false);
@@ -1394,7 +1399,7 @@ export default function SeanceMuscu() {
     const ex = draft?.exercises.find((e) => e.id === exId);
     const s = ex?.sets.find((x) => x.id === setId);
     if (!ex || !s || !s.done || (patch.weight === undefined && patch.reps === undefined)) return setValue(exId, setId, patch);
-    const h = hist.map.get(normName(ex.name));
+    const h = meilleursDe(ex);
     updateExercise(exId, (e) => {
       const avant = e.sets.find((x) => x.id === setId);
       if (!avant) return e;
@@ -1418,7 +1423,7 @@ export default function SeanceMuscu() {
   const recocher = (ex: LiveExercise, index: number) => {
     const set = ex.sets[index];
     if (!set || set.reps <= 0) return;
-    const h = hist.map.get(normName(ex.name));
+    const h = meilleursDe(ex);
     const recP = typeof set.plaques === 'number'
       ? recordPlaquesBattu(reperesDe(indexRep, ex.name).recordPlaques ?? null, ex.sets.filter((x, j) => x.done && j < index && x.type !== 'warmup'), set)
       : undefined;
@@ -1442,7 +1447,7 @@ export default function SeanceMuscu() {
       recocher(ex, index);
       return false;
     }
-    const h = hist.map.get(normName(ex.name));
+    const h = meilleursDe(ex);
     const earlier = ex.sets.filter((s, i) => s.done && i !== index);
     let record = false;
     if (h && set.weight > 0) {
@@ -1513,7 +1518,7 @@ export default function SeanceMuscu() {
     const ex = draft.exercises.find((e) => e.id === correction.exId);
     const avant = ex?.sets.find((x) => x.id === correction.setId);
     if (!ex || !avant) return setCorrection(null);
-    const h = hist.map.get(normName(ex.name));
+    const h = meilleursDe(ex);
     const essai = corrigerSerie(ex.sets, correction.setId, correction, h);
     if (!essai) return;
     const { setId, weight, reps, plaques } = correction;
@@ -1586,7 +1591,7 @@ export default function SeanceMuscu() {
       exercises: d.exercises.map((ex) => {
         // exercice laisse : ses series prevues non faites ne sont pas validees
         if (ex.laisse) return ex;
-        const h = hist.map.get(normName(ex.name));
+        const h = meilleursDe(ex);
         const sets: LiveSet[] = [];
         for (const s of ex.sets) {
           if (s.done || s.reps <= 0) {
@@ -1766,7 +1771,7 @@ export default function SeanceMuscu() {
     const charges = draft.exercises.map((e) => {
       const st = e.sets.find((x) => !x.done) ?? e.sets[e.sets.length - 1];
       // 12 décembre 2026 : ton record sur l'exercice (historique et séries du jour), fêté sur la montre quand tu le bats
-      const record = recordExoMontre(hist.map.get(normName(e.name)), e.sets);
+      const record = recordExoMontre(meilleursDe(e), e.sets);
       return { kg: Number(st?.weight) || 0, reps: Number(st?.reps) || e.cible?.repsMin || Number(st?.prevReps) || 0, ...(record ? { record } : {}) };
     });
     return { titre, debutMs: draft.startedAt, libelle, finReposMs: draft.restEndsAt ?? null, reposTotalS: draft.restTotal, ensuite, plan, charges };
@@ -1779,7 +1784,7 @@ export default function SeanceMuscu() {
    */
   const recordsFetes = useRef(new Set<string>());
   const avecRecordsIle = (avant: MuscuDraft, apres: MuscuDraft): MuscuDraft => {
-    const t = tamponnerRecords(avant.exercises, apres.exercises, (nom) => hist.map.get(normName(nom)));
+    const t = tamponnerRecords(avant.exercises, apres.exercises, (nom) => meilleursDe(apres.exercises.find((e) => e.name === nom) ?? { name: nom, sets: [] }));
     const neufs = t.records.filter((id) => !recordsFetes.current.has(id));
     if (neufs.length) {
       for (const id of neufs) recordsFetes.current.add(id);
@@ -1875,7 +1880,7 @@ export default function SeanceMuscu() {
           const recs = done.filter((s) => s.record);
           if (recs.length > 0) {
             const top = [...recs].sort((a, b) => epley(b.weight, b.reps) - epley(a.weight, a.reps))[0];
-            const h = hist.map.get(normName(e.name));
+            const h = meilleursDe(e);
             const topP = recs.filter((s) => typeof s.plaques === 'number').sort((a, b) => (b.plaques! - a.plaques!) || (b.reps - a.reps))[0];
             if (topP && !(top.weight > 0)) records.push({ name: e.name, weight: 0, reps: topP.reps, kind: 'charge', plaques: topP.plaques });
             else records.push({ name: e.name, weight: top.weight, reps: top.reps, kind: h && top.weight > h.bestWeight ? 'charge' : 'max' });
@@ -2233,6 +2238,10 @@ export default function SeanceMuscu() {
                         <Ink size={12.5} weight={fini ? 'extraBold' : 'bold'} color={fini ? vertFini : c.textSecondary}>
                           {e.cardio ? traduire('Cardio') : fini ? `✓ ${traduire('Terminé · {0} séries', faitesE)}` : enCoursE ? traduire('Repos {0}', fmtClock(reposDe(draft, e))) : traduire('{0} sur {1} séries · repos {2}', faitesE, travailE.length, fmtClock(reposDe(draft, e)))}
                         </Ink>
+                        {/* 14 décembre 2026 : le record à battre, celui qui fait passer la case en or */}
+                        {!e.cardio && !fini && !e.plaques && hist.map.get(normName(e.name))?.meilleureSerie ? (
+                          <Ink size={12} weight="extraBold" color={theme.isDark ? '#E8C66A' : '#A87A0C'} numberOfLines={1}>{`🏆 ${traduire('Record : {0}', setLabel(hist.map.get(normName(e.name))!.meilleureSerie!, unite))}`}</Ink>
+                        ) : null}
                       </View>
                     </Pressable>
                     <Pressable onPress={() => setMenuFor(e.id)} accessibilityRole="button" accessibilityLabel={traduire("Options de l'exercice")} hitSlop={6} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: pressed ? c.border : c.fillSoft })}>
@@ -2333,7 +2342,7 @@ export default function SeanceMuscu() {
                       sets={e.sets}
                       activeIndex={actifE}
                       aValider={enCoursE}
-                      meilleurs={hist.map.get(normName(e.name))}
+                      meilleurs={meilleursDe(e)}
                       unite={unite}
                       pas={pasDeCharge(unite)}
                       onModifier={(id, patch) => modifierSerie(e.id, id, patch)}
@@ -2559,7 +2568,7 @@ export default function SeanceMuscu() {
                   enDuree={!current.cardio && serieEnDuree(sansPrise(current.name).base, current.cible) ? { cible: current.cible } : null}
                   sets={current.sets}
                   activeIndex={activeIndex}
-                  meilleurs={hist.map.get(normName(current.name))}
+                  meilleurs={meilleursDe(current)}
                   unite={unite}
                   pas={pasDeCharge(unite)}
                   onModifier={(id, patch) => modifierSerie(current.id, id, patch)}
