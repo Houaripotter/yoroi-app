@@ -113,7 +113,7 @@ import { BoutonMorph, DUREE_MORPH_MS } from '@/components/yoroi/v2/ui/BoutonMorp
 import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoroi/v2/seance/SeriePrevue';
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
 import { decocherSerie, estCorrection, recocherSerie } from '@/lib/v2/seance/correctionRepos';
-import { encoreUnRecord, meilleursPourRecord, recalculerRecords, serieDerniereValidee, tamponnerRecords } from '@/lib/v2/seance/recordsSeance';
+import { encoreUnRecord, meilleursPourRecord, recalculerRecords, recordGagneParCorrection, serieDerniereValidee, tamponnerRecords } from '@/lib/v2/seance/recordsSeance';
 import { avancementSeries } from '@/lib/v2/seance/avancementSeries';
 import { PastillesSeries } from '@/components/yoroi/v2/seance/PastillesSeries';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
@@ -1400,6 +1400,7 @@ export default function SeanceMuscu() {
     const s = ex?.sets.find((x) => x.id === setId);
     if (!ex || !s || !s.done || (patch.weight === undefined && patch.reps === undefined)) return setValue(exId, setId, patch);
     const h = meilleursDe(ex);
+    const r0 = corrigerSerie(ex.sets, setId, { weight: patch.weight ?? s.weight, reps: patch.reps ?? s.reps }, h);
     updateExercise(exId, (e) => {
       const avant = e.sets.find((x) => x.id === setId);
       if (!avant) return e;
@@ -1407,6 +1408,12 @@ export default function SeanceMuscu() {
       // 8 décembre 2026 : les badges « Record battu » restent justes, série après série (lib/v2/seance/recordsSeance.ts)
       return r ? { ...e, sets: recalculerRecords(r.sets, h) } : e;
     });
+    // 14 décembre 2026 : la correction bat ton record, doré et vibration ; le repos en cours ne bouge pas
+    const apres = r0 ? recalculerRecords(r0.sets, h).find((x) => x.id === setId) : undefined;
+    if (recordGagneParCorrection(s, apres)) {
+      setFreshRecord(setId);
+      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+    }
   };
 
   /**
@@ -1414,7 +1421,8 @@ export default function SeanceMuscu() {
    * La série qui vient d'être validée arrête le repos qu'elle a lancé ; une ancienne série se décoche pour être
    * corrigée, le repos en cours ne bouge pas (lib/v2/seance/correctionRepos.ts).
    */
-  const decocher = (exId: string, setId: string) => update((d) => decocherSerie(d, exId, setId));
+  // 14 décembre 2026 : la coche verte d'une série faite la met en correction (repos intact) ; seul « Annuler » la retire
+  const decocher = (exId: string, setId: string, depuis: 'annuler' | 'coche' = 'annuler') => update((d) => decocherSerie(d, exId, setId, depuis));
 
   /**
    * Recocher une série décochée pour la corriger : elle redevient faite, ses records sont recomptés en silence.
@@ -1431,7 +1439,14 @@ export default function SeanceMuscu() {
       const i = e.sets.findIndex((x) => x.id === set.id);
       return i < 0 ? e : { ...e, sets: recocherSerie(e.sets, i, h, recP).sets };
     });
-    impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
+    // 14 décembre 2026 : la série corrigée bat ton record : doré et vibration de réussite, sans toucher au repos
+    const apres = recocherSerie(ex.sets, index, h, recP).sets[index];
+    if (recordGagneParCorrection(set, apres)) {
+      setFreshRecord(set.id);
+      notificationAsync(NotificationFeedbackType.Success).catch(() => {});
+    } else {
+      impactAsync(ImpactFeedbackStyle.Light).catch(() => {});
+    }
   };
   // 7 décembre 2026 : la série choisie d'un toucher dans la liste (la rangée − / + passe dessous), une seule pour
   // tout l'écran. Un toucher ailleurs, ou une série cochée, la rend à la série en cours.
@@ -2372,7 +2387,7 @@ export default function SeanceMuscu() {
                         // 11 décembre 2026 (Houari : « les records ne s'affichent plus ») : un record se dit aussi en bas
                         if (idSerie) montrerToast(estRecordE ? `🏆 ${traduire('Nouveau record !')}` : traduire('Série validée'), 'ok', { libelle: traduire('Annuler'), faire: () => decocher(e.id, idSerie) });
                       }}
-                      onDecocher={(id) => decocher(e.id, id)}
+                      onDecocher={(id) => decocher(e.id, id, 'coche')}
                     />
                   )}
                   {fini && !e.cardio && !replie ? (
@@ -2577,7 +2592,7 @@ export default function SeanceMuscu() {
                   // 7 décembre 2026 (Houari : « j'ai validé sans faire exprès, je ne peux pas revenir en arrière ») :
                   // la coche se retire, la série redevient à faire, et le repos lancé par erreur s'arrête
                   // 8 décembre 2026 : une ancienne série se décoche pour être corrigée, le repos en cours continue
-                  onDecocher={(id) => decocher(current.id, id)}
+                  onDecocher={(id) => decocher(current.id, id, 'coche')}
                 />
 
                 {/* 7 décembre 2026 : la suite de ta séance ; un toucher ouvre l'aperçu, ton exercice en cours ne change pas */}

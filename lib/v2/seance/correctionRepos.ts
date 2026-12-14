@@ -22,18 +22,23 @@ export function estCorrection(sets: readonly Pick<LiveSet, 'done' | 'dejaFaite'>
 }
 
 /**
- * Retirer la coche d'une série.
+ * Retirer la coche d'une série. `depuis` : « annuler » (le bouton Annuler du message du bas), « coche » (un toucher
+ * sur la coche verte d'une série faite, toujours une correction).
  * La série qui vient d'être validée (la dernière, coche par erreur ou « Annuler ») : elle redevient à faire, et le
  * repos qu'elle a lancé s'arrête. Toute autre série : elle est décochée pour être corrigée, le repos continue tel
  * quel, et son verdict du coach reste. Sans `derniereValidee` (brouillon d'avant ce changement) : une série suivie
  * d'une série faite est une correction, sinon comme avant.
  */
-export function decocherSerie(d: MuscuDraft, exId: string, setId: string): MuscuDraft {
+export function decocherSerie(d: MuscuDraft, exId: string, setId: string, depuis: 'annuler' | 'coche' = 'annuler'): MuscuDraft {
   const ex = d.exercises.find((e) => e.id === exId);
   const i = ex ? ex.sets.findIndex((s) => s.id === setId) : -1;
   if (!ex || i < 0 || !ex.sets[i].done) return d;
   const dv = d.derniereValidee;
-  const annulation = dv ? dv.id === setId : !ex.sets.some((s, j) => j > i && s.done && s.type !== 'warmup');
+  // 14 décembre 2026 (Houari : « j'ai changé le poids de ma série déjà validée, je l'ai revalidée, et mon repos est
+  // reparti de zéro ») : toucher la coche d'une série déjà faite, même la dernière validée, c'est la corriger. Le
+  // repos en cours ne bouge jamais (ni l'écran, ni la Dynamic Island, ni la montre) ; la recocher ne relance rien.
+  // Seul « Annuler » (le message du bas, juste après la validation) retire vraiment la série et arrête son repos.
+  const annulation = depuis === 'coche' ? false : dv ? dv.id === setId : !ex.sets.some((s, j) => j > i && s.done && s.type !== 'warmup');
   const sets = ex.sets.map((s, j): LiveSet => {
     if (j !== i) return s;
     return annulation
