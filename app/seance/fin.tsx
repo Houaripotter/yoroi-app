@@ -7,7 +7,10 @@
  *    (remplace le topo ecrit, « Ton compteur » et « Par rapport au... » qui repetaient les memes chiffres) ;
  * 4. ton cœur et tes techniques quand ils existent ;
  * 5. « Et maintenant ? » : le prochain jour du programme ou le prochain creneau ;
- * 6. ta note et ton ressenti, en compact. En bas : Créer ma carte, Terminer.
+ * 6. ta note et ton ressenti, en compact. En bas : Partager ma séance, Terminer.
+ * 14 décembre 2026 (Houari a validé) : un seul bouton de partage, « Partager ma séance », qui ouvre l'écran Partager
+ * de cette séance (cartes, Publier avec « Où publier ? » et la case INRO, Story, ailleurs). Plus de blocs
+ * « Publier dans le fil », « Partager dans INRO » ni « Créer ma carte » séparés.
  * (25 octobre 2026) Avant la note : « Enregistrer cette séance » dans Mes séances (EnregistrerSeance).
  * Aucune XP ni sceau ici : la gamification vit dans l'onglet Dojo. Seule exception, le passage
  * de rang, celebre en plein ecran. 2 novembre 2026 : une ligne « Ton coffre t’attend dans le Dojo » quand il attend. Animations coupees si le telephone les reduit.
@@ -47,7 +50,7 @@ import { useUnitePoids } from '@/components/yoroi/v2/espace/reglages/prefs';
 import { versUnitePoids } from '@/lib/v2/unitePoids';
 import type { SeanceResult } from '@/lib/v2/seance/save';
 import { proposerNotificationsApresReussite, propositionEnCours } from '@/lib/v2/notifications/permission';
-import { BoutonCarte } from '@/components/yoroi/v2/bilan/BilanVue';
+import { IconePartage } from '@/components/yoroi/v2/bilan/BilanVue';
 import { demanderAvisApresSeance } from '@/lib/reviewPromptService';
 import { _fenetreCurrent } from '@/components/yoroi/v2/fenetre/api';
 import { chargerBilanSeance } from '@/lib/v2/bilan/charger';
@@ -63,8 +66,6 @@ import { CoachFin } from '@/components/yoroi/v2/seance/fin/CoachFin';
 import { DetailsSeance } from '@/components/yoroi/v2/seance/fin/Details';
 import { EtMaintenant } from '@/components/yoroi/v2/seance/fin/EtMaintenant';
 import { CopieCloud } from '@/components/yoroi/v2/seance/fin/CopieCloud';
-import { PublierFil } from '@/components/yoroi/v2/seance/fin/PublierFil';
-import { PartagerInro } from '@/components/yoroi/v2/seance/fin/PartagerInro';
 import { NoteCompacte } from '@/components/yoroi/v2/seance/fin/NoteCompacte';
 import { EnregistrerSeance } from '@/components/yoroi/v2/seance/fin/EnregistrerSeance';
 import { useMouvementReduit } from '@/components/yoroi/v2/seance/fin/useMouvementReduit';
@@ -372,11 +373,6 @@ export default function SeanceFin() {
               ) : null;
             })()}
             <RecordsSeance lignes={records} anime={anime} />
-            {/* 5 décembre 2026 : publier la séance dans le fil, au moment où on est fier (maquette 5).
-                11 décembre 2026 (Houari) : d'abord les cartes de la séance (partage-seance), on choisit, puis Publier ou Story */}
-            {result && id ? <PublierFil onPress={() => router.push(`/partage-seance?id=${id}` as any)} /> : null}
-            {/* 7 décembre 2026 (Houari) : la fiche dans le fil INRO, et des points dans la ligue INRO */}
-            {result && id ? <PartagerInro /> : null}
             {/* 5 décembre 2026 : le mot du coach, ce qui a progressé et la prochaine fois (lib/v2/coach/coachPartout.ts) */}
             {id ? <CoachFin trainingId={id} anime={anime} /> : null}
 
@@ -435,9 +431,28 @@ export default function SeanceFin() {
       </ScrollView>
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 22, paddingTop: 12, paddingBottom: insets.bottom + 16, backgroundColor: c.background, flexDirection: 'row', gap: 10 }}>
-        {/* 8 décembre 2026, soir : toujours l'écran Partager de la séance, qui montre toutes ses cartes (séance, records, autour) */}
-        <BoutonCarte onPress={() => router.push(`/partage-seance?id=${id}` as any)} />
-        <BoutonPrincipal onPress={close} label={traduire("Terminer")} hauteur={58} rayon={22} tailleTexte={17} style={{ flex: 1 }} />
+        {/* 14 décembre 2026 : un seul bouton de partage. L'écran Partager de la séance montre ses cartes,
+            puis Publier (amis ou tout YOROI, et INRO), Story ou ailleurs */}
+        {id ? (
+          <BoutonPrincipal
+            onPress={() => router.push(`/partage-seance?id=${id}` as any)}
+            label={traduire('Partager ma séance')}
+            accessibilityHint={traduire('Choisis ta carte, puis publie la, mets la en story ou envoie la ailleurs.')}
+            icone={(couleur) => <IconePartage color={couleur} size={20} />}
+            hauteur={58}
+            rayon={22}
+            tailleTexte={17}
+            style={{ flex: 1.45 }}
+          />
+        ) : null}
+        <Pressable
+          onPress={close}
+          accessibilityRole="button"
+          accessibilityLabel={traduire('Terminer')}
+          style={({ pressed }) => [carteBlanche(c.surface, c.divider), { flex: 1, height: 58, borderRadius: 22, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 }]}
+        >
+          <Ink size={17} weight="extraBold">{traduire('Terminer')}</Ink>
+        </Pressable>
       </View>
 
       {party ? (

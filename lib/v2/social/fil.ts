@@ -208,8 +208,22 @@ export async function preparerPhoto(uri: string, largeur?: number): Promise<stri
   return r.uri;
 }
 
-/** Publier : texte, résumé de séance et photo (déjà préparée par preparerPhoto). */
-export async function publier(p: { texte?: string; resume?: ResumePublication | null; photoUri?: string | null }): Promise<string> {
+/** 14 décembre 2026 : qui voit une publication. 'amis' : amis et abonnés acceptés ; 'public' : tout YOROI (aussi Découvrir). */
+export type VisibilitePublication = 'amis' | 'public';
+
+/** Vrai si le serveur ne connaît pas encore create_post avec p_visibilite (vieille base, avant le 14 décembre 2026) */
+export function serveurSansVisibilite(err: { code?: string | null; message?: string | null } | null | undefined): boolean {
+  if (!err) return false;
+  if (err.code === 'PGRST202') return true;
+  return /could not find the function|p_visibilite/i.test(err.message ?? '');
+}
+
+/**
+ * Publier : texte, résumé de séance et photo (déjà préparée par preparerPhoto).
+ * visibilite : celle de CETTE publication (le compte ne change pas). Sans elle, le réglage du compte décide, comme avant.
+ * Un serveur qui ne la connaît pas encore : on publie sans, le réglage du compte décide.
+ */
+export async function publier(p: { texte?: string; resume?: ResumePublication | null; photoUri?: string | null; visibilite?: VisibilitePublication | null }): Promise<string> {
   const c = await client();
   const uid = await idConnecte();
   if (!uid) throw new ErreurFil('non_connecte');
@@ -230,13 +244,25 @@ export async function publier(p: { texte?: string; resume?: ResumePublication | 
   const corpsTexte = (p.texte ?? '').trim().slice(0, LONGUEUR_TEXTE);
   try {
     if (corpsTexte || chemin) await verifierContenu({ type: 'publication', id, texte: corpsTexte, photo: chemin });
-    await rpc<string>('create_post', {
+    const params: Record<string, unknown> = {
       p_id: id,
       p_kind: p.resume ? 'seance' : 'texte',
       p_body: corpsTexte || null,
       p_summary: p.resume ?? null,
       p_photo_path: chemin,
-    });
+    };
+    if (p.visibilite) {
+      // le serveur refuse l'appel avant de l'exécuter s'il ne connaît pas p_visibilite : le feu vert du filtre n'est pas pris
+      const r = await c.rpc('create_post', { ...params, p_visibilite: p.visibilite });
+      if (r.error && serveurSansVisibilite(r.error)) {
+        logger.warn('[fil] serveur sans visibilité par publication : le compte décide');
+        await rpc<string>('create_post', params);
+      } else if (r.error) {
+        throw new ErreurFil(codeErreur(r.error));
+      }
+    } else {
+      await rpc<string>('create_post', params);
+    }
   } catch (e) {
     // la publication est refusée : la photo envoyée ne doit pas rester sur le serveur
     if (chemin) await c.storage.from(ESPACE_PHOTOS).remove([chemin]).catch(() => {});

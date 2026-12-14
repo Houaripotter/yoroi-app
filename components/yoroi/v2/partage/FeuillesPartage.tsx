@@ -25,9 +25,9 @@ import type { FondClassique } from '@/components/yoroi/v2/partage/CartesClassiqu
 import { LONGUEUR_NOM_LIBRE, ecrireChoixNomCarte, ecrireNomLibre } from '@/lib/v2/partage/nomCarte';
 import type { ChoixNomCarte } from '@/lib/v2/partage/nomCarte';
 import type { CardIdentity } from '@/lib/v2/partage/identity';
-import { blocageDe, changementCompte, choixDeDepart, ecrireOuPublier, lireOuPublier, peutPublier, resumeOu, toucherYoroi } from '@/lib/v2/partage/ouPublier';
+import { blocageDe, choixDeDepart, ecrireOuPublier, lireOuPublier, peutPublier, resumeOu, toucherYoroi, visibiliteDe } from '@/lib/v2/partage/ouPublier';
 import type { Blocage, CibleYoroi, OuPublier } from '@/lib/v2/partage/ouPublier';
-import { accepterRegles, compteDefinirPrive, LONGUEUR_TEXTE, partagerDansInro, preparerPhoto, publier, reglesAcceptees } from '@/lib/v2/social/fil';
+import { accepterRegles, LONGUEUR_TEXTE, partagerDansInro, preparerPhoto, publier, reglesAcceptees } from '@/lib/v2/social/fil';
 import type { ResumePublication } from '@/lib/v2/social/fil';
 import { codeErreur, lireMonProfil } from '@/lib/v2/social/compte';
 import type { MonProfil } from '@/lib/v2/social/compte';
@@ -327,8 +327,6 @@ export function FeuillePublier({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
-  const prive = compte.etape === 'pret' ? compte.moi.private_account !== false : true;
-
   const envoyer = async (reglesOk: boolean = regles) => {
     if (envoi || compte.etape !== 'pret' || !peutPublier(ou, aInro)) return;
     if (!reglesOk) {
@@ -340,11 +338,8 @@ export function FeuillePublier({
     const mot = texte.trim();
     try {
       void ecrireOuPublier(ou);
-      const ch = changementCompte(ou, prive);
-      if (ch) {
-        await compteDefinirPrive(ch === 'prive');
-        setCompte({ etape: 'pret', moi: { ...compte.moi, private_account: ch === 'prive' } });
-      }
+      // la visibilité de CETTE publication : ton compte ne change pas
+      const visibilite = visibiliteDe(ou);
       if (!image.current) {
         const brut = await dessinerImage();
         if (!brut) throw new Error('carte_pas_prete');
@@ -352,12 +347,12 @@ export function FeuillePublier({
       }
       if (ou.yoroi && !idYoroi.current) {
         try {
-          idYoroi.current = await publier({ texte: mot, resume, photoUri: image.current });
+          idYoroi.current = await publier({ texte: mot, resume, photoUri: image.current, visibilite });
         } catch (e) {
           if (codeErreur(e) !== 'photo_trop_lourde') throw e;
           // trop lourde : la même carte, plus légère, et on repart sans rien te demander
           image.current = await alleger(image.current);
-          idYoroi.current = await publier({ texte: mot, resume, photoUri: image.current });
+          idYoroi.current = await publier({ texte: mot, resume, photoUri: image.current, visibilite });
         }
       }
       if (aInro && ou.inro && !inroFait.current) {
@@ -416,7 +411,7 @@ export function FeuillePublier({
           <Icon name="check" size={34} color="#FFFFFF" stroke={3} />
         </View>
         <Ink size={20} weight="black">{traduire('C’est publié')}</Ink>
-        {resumeOu(ou, prive, aInro).lignes.map((l) => (
+        {resumeOu(ou, aInro).lignes.map((l) => (
           <Ink key={l} size={13.5} color={c.textSecondary} style={{ textAlign: 'center' }}>{l}</Ink>
         ))}
         <View style={{ alignSelf: 'stretch', marginTop: 8, gap: 4 }}>
@@ -445,7 +440,7 @@ export function FeuillePublier({
       </View>
     );
   } else {
-    const r = resumeOu(ou, prive, aInro);
+    const r = resumeOu(ou, aInro);
     const cocher = (cible: CibleYoroi) => {
       setBlocage(null);
       setOu((x) => toucherYoroi(x, cible));
@@ -484,7 +479,6 @@ export function FeuillePublier({
           {r.lignes.map((l) => (
             <Ink key={l} size={13.5} weight="bold" color={c.textSecondary} style={{ lineHeight: 19 }}>{l}</Ink>
           ))}
-          {r.alerte ? <Ink size={13.5} weight="extraBold" color={c.accentText} style={{ lineHeight: 19 }}>{r.alerte}</Ink> : null}
           <Ink size={12} color={c.textMuted}>{traduire('Jamais ton poids ni tes données santé.')}</Ink>
         </View>
 

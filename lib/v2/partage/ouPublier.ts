@@ -1,9 +1,8 @@
 /**
  * 14 décembre 2026 (Houari, écran Partager : « je veux partager ça me dit non, ça me perd dans des trucs de fou »).
  * « Où publier ? » : la petite feuille qui s'ouvre sous le bouton Publier de l'écran Partager.
- *  - YOROI : « Mes amis YOROI » ou « Tout YOROI ». Le serveur ne règle pas la visibilité publication par publication :
- *    c'est ton compte, privé (amis et abonnés acceptés) ou public (tout le monde, aussi dans Découvrir), qui décide.
- *    Choisir l'autre option change donc ton compte, et la feuille le dit en clair avant de publier.
+ *  - YOROI : « Mes amis YOROI » ou « Tout YOROI ». Depuis le 14 décembre 2026 (posts.visibilite), c'est la visibilité de
+ *    CETTE publication : ton compte ne change plus. Les anciennes publications gardent la règle de ton compte.
  *  - INRO : seulement avec un profil INRO sur le même compte. La copie INRO va à tes amis INRO (règle du serveur INRO).
  * Le choix est retenu pour la fois suivante. Chaque blocage a un message clair et un bouton qui débloque.
  * Fonctions pures en haut (testées), lecture et écriture du choix en bas.
@@ -18,24 +17,29 @@ export type OuPublier = { yoroi: CibleYoroi | null; inro: boolean };
 
 export const CLE_OU_PUBLIER = 'yoroi.partage.ouPublier';
 
+/** Le choix retenu. cible : « Mes amis » ou « Tout YOROI » la dernière fois (absente dans les choix d'avant le 14 décembre) */
+export type ChoixGarde = { yoroi: boolean; inro: boolean; cible?: CibleYoroi };
+
 /** Un choix lu dans le stockage, ou null s'il est abîmé */
-export function lireChoixBrut(brut: string | null | undefined): { yoroi: boolean; inro: boolean } | null {
+export function lireChoixBrut(brut: string | null | undefined): ChoixGarde | null {
   if (!brut) return null;
   try {
-    const x = JSON.parse(brut) as { yoroi?: unknown; inro?: unknown };
+    const x = JSON.parse(brut) as { yoroi?: unknown; inro?: unknown; cible?: unknown };
     if (typeof x?.yoroi !== 'boolean' || typeof x?.inro !== 'boolean') return null;
-    return { yoroi: x.yoroi, inro: x.inro };
+    const g: ChoixGarde = { yoroi: x.yoroi, inro: x.inro };
+    if (x.cible === 'amis' || x.cible === 'public') g.cible = x.cible;
+    return g;
   } catch {
     return null;
   }
 }
 
 /**
- * Le choix de départ : celui de la dernière fois, avec la vraie visibilité de ton compte (le serveur a le dernier mot).
- * Première fois : YOROI coché, INRO non. Sans profil INRO, INRO n'est jamais coché.
+ * Le choix de départ : celui de la dernière fois. Sans cible retenue, celle qui suit ton compte
+ * (privé : tes amis ; public : tout YOROI). Première fois : YOROI coché, INRO non. Sans profil INRO, INRO n'est jamais coché.
  */
-export function choixDeDepart(garde: { yoroi: boolean; inro: boolean } | null, comptePrive: boolean, aInro: boolean): OuPublier {
-  const cible: CibleYoroi = comptePrive ? 'amis' : 'public';
+export function choixDeDepart(garde: ChoixGarde | null, comptePrive: boolean, aInro: boolean): OuPublier {
+  const cible: CibleYoroi = garde?.cible ?? (comptePrive ? 'amis' : 'public');
   if (!garde) return { yoroi: cible, inro: false };
   const ou: OuPublier = { yoroi: garde.yoroi ? cible : null, inro: aInro && garde.inro };
   // jamais rien de coché au départ : YOROI revient
@@ -53,33 +57,25 @@ export function peutPublier(ou: OuPublier, aInro: boolean): boolean {
   return !!ou.yoroi || (aInro && ou.inro);
 }
 
-/** Le compte doit-il changer de visibilité avant de publier ? (null : non) */
-export function changementCompte(ou: OuPublier, comptePrive: boolean): 'prive' | 'public' | null {
-  if (ou.yoroi === 'public' && comptePrive) return 'public';
-  if (ou.yoroi === 'amis' && !comptePrive) return 'prive';
-  return null;
+/** La visibilité envoyée avec la publication YOROI (null : pas de publication YOROI). Le compte, lui, ne change jamais ici. */
+export function visibiliteDe(ou: OuPublier): CibleYoroi | null {
+  return ou.yoroi;
 }
 
-/** Le résumé sous les cases : qui verra la publication, et ce qui change dans ton compte */
-export function resumeOu(ou: OuPublier, comptePrive: boolean, aInro: boolean): { lignes: string[]; alerte: string | null } {
+/** Le résumé sous les cases : qui verra la publication */
+export function resumeOu(ou: OuPublier, aInro: boolean): { lignes: string[] } {
   const lignes: string[] = [];
   if (ou.yoroi === 'amis') lignes.push(traduire('Tes amis YOROI et les abonnés que tu as acceptés la verront dans leur fil.'));
   if (ou.yoroi === 'public') lignes.push(traduire('Tout YOROI pourra la voir, aussi dans Découvrir.'));
   if (aInro && ou.inro) lignes.push(traduire('Tes amis INRO la verront dans leur fil.'));
   if (!lignes.length) lignes.push(traduire('Coche au moins un endroit.'));
-  const ch = changementCompte(ou, comptePrive);
-  const alerte =
-    ch === 'public'
-      ? traduire('Ton compte YOROI passe en public : tes autres publications deviennent visibles de tous aussi.')
-      : ch === 'prive'
-      ? traduire('Ton compte YOROI passe en privé : seuls tes amis et tes abonnés acceptés verront tes publications.')
-      : null;
-  return { lignes, alerte };
+  return { lignes };
 }
 
-/** Ce qui est retenu pour la fois suivante (la visibilité, elle, vit dans ton compte) */
-export function choixAGarder(ou: OuPublier): string {
-  return JSON.stringify({ yoroi: !!ou.yoroi, inro: ou.inro });
+/** Ce qui est retenu pour la fois suivante, avec « Mes amis » ou « Tout YOROI » */
+export function choixAGarder(ou: OuPublier, cibleAvant?: CibleYoroi): string {
+  const cible = ou.yoroi ?? cibleAvant;
+  return JSON.stringify(cible ? { yoroi: !!ou.yoroi, inro: ou.inro, cible } : { yoroi: !!ou.yoroi, inro: ou.inro });
 }
 
 /**
@@ -140,10 +136,12 @@ export function blocageDe(code: string | null | undefined, avecTexte = false): B
   }
 }
 
-export async function lireOuPublier(): Promise<{ yoroi: boolean; inro: boolean } | null> {
+export async function lireOuPublier(): Promise<ChoixGarde | null> {
   return lireChoixBrut(await AsyncStorage.getItem(CLE_OU_PUBLIER).catch(() => null));
 }
 
 export async function ecrireOuPublier(ou: OuPublier): Promise<void> {
-  await AsyncStorage.setItem(CLE_OU_PUBLIER, choixAGarder(ou)).catch(() => undefined);
+  // YOROI décoché : on garde « Mes amis » ou « Tout YOROI » de la dernière fois
+  const avant = ou.yoroi ? undefined : (await lireOuPublier())?.cible;
+  await AsyncStorage.setItem(CLE_OU_PUBLIER, choixAGarder(ou, avant)).catch(() => undefined);
 }

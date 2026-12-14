@@ -12,6 +12,9 @@
  * la semaine, la course, puis « Comment ça marche » replié.
  * 8 décembre 2026 (Houari : « une story comme dans Insta », comme INRO) : les stories. Le « + » de ta photo crée
  * une story (écran app/story.tsx), toucher un rond avec un anneau de couleur ouvre ses stories en plein écran.
+ * 14 décembre 2026 (Houari a validé) : un seul bouton « Publier » (le « + » de l'en-tête, et la barre « Partage ta
+ * séance ou un moment ») qui demande « Story ou Publication ? ». Le petit « + » sur ta photo part ; l'appui long
+ * sur ta photo ajoute toujours une story, en plus. « Ma séance » ouvre l'écran Partager de ta dernière séance.
  * Données chargées au montage, rechargées sur événement (règle du projet : pas de useFocusEffect pour charger).
  */
 import { ApercuMessages } from '@/components/yoroi/v2/amis/ApercuMessages';
@@ -72,6 +75,9 @@ import type { EndroitNouveau } from '@/lib/v2/nouveautes/badgesNouveau';
 import { BadgeNouveauLie, utiliserBadge } from '@/components/yoroi/v2/BadgeNouveau';
 import { PastillesGroupes } from '@/components/yoroi/v2/groupes/PastillesGroupes';
 import { Apparition, StickerActualise } from '@/components/yoroi/v2/fil/Actualisation';
+import { FeuilleStoryOuPublication } from '@/components/yoroi/v2/amis/FeuilleStoryOuPublication';
+import { ROUTE_MA_SEANCE, ROUTE_PUBLIER, routeDuChoix } from '@/lib/v2/social/choixPublier';
+import type { ChoixPublier } from '@/lib/v2/social/choixPublier';
 
 function BoutonRond({ icone, label, onPress, pastille = 0, nouveau }: { icone: LucideIcon; label: string; onPress: () => void; pastille?: number; nouveau?: EndroitNouveau }) {
   const { theme } = useYoroiTheme();
@@ -234,7 +240,8 @@ function Ligne({ icone, titre, sous, onPress }: { icone: LucideIcon; titre: stri
  * Tes amis en ronds, comme des stories : toi d'abord, puis chacun avec son nombre de séances.
  * 8 décembre 2026 (Houari : « une story comme dans Insta », comme INRO) : le rond porte maintenant les stories.
  * Anneau de couleur : une story pas encore vue ; anneau gris : tout est vu ; sans story, un simple contour.
- * Toi : toucher ta photo montre ta story (ou en crée une), le « + » en ajoute une, l'appui long aussi.
+ * Toi : toucher ta photo montre ta story (ou en crée une), l'appui long en ajoute une. 14 décembre 2026 : plus de
+ * petit « + » sur ta photo, le bouton « Publier » de l'en-tête propose Story ou Publication.
  * Les personnes suivies qui ne sont pas dans la course ont leur rond quand elles ont une story.
  */
 function RondsAmis({ ronds, nbMiennes, onToi, onAjouterStory, onRond, onAjouter }: { ronds: Rond[]; nbMiennes: number; onToi: () => void; onAjouterStory: () => void; onRond: (r: Rond) => void; onAjouter: () => void }) {
@@ -272,11 +279,7 @@ function RondsAmis({ ronds, nbMiennes, onToi, onAjouterStory, onRond, onAjouter 
                 </View>
               )}
             </Pressable>
-            {e.moi ? (
-              <Pressable onPress={() => { tapLeger(); utiliserBadge('story_plus'); onAjouterStory(); }} hitSlop={8} accessibilityRole="button" accessibilityLabel={traduire('Ajouter une story')} style={{ position: 'absolute', right: -2, top: 44, width: 26, height: 26, borderRadius: 13, backgroundColor: c.accent, borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
-                <Plus size={15} color="#FFFFFF" strokeWidth={3} />
-              </Pressable>
-            ) : e.seances ? (
+            {!e.moi && e.seances ? (
               <View pointerEvents="none" style={{ position: 'absolute', right: -4, top: 44, minWidth: 24, height: 24, paddingHorizontal: 5, borderRadius: 12, backgroundColor: '#1D2033', borderWidth: 2, borderColor: c.background, alignItems: 'center', justifyContent: 'center' }}>
                 <Ink size={11} weight="black" color="#FFFFFF">{String(e.seances)}</Ink>
               </View>
@@ -415,16 +418,21 @@ export default function AmisScreen() {
 
   // 7 décembre 2026 : un seul écran simple pour ajouter (recherche, suggestions, lien, QR) ; sans pseudo, on le choisit d'abord
   const ajouterAmi = () => router.push(pret ? ('/ajouter-ami' as never) : '/classements');
-  const publier = () => router.push('/publier');
-  // 8 décembre 2026 : le « + » de ta photo crée une story. Sans les stories sur le serveur, la publication normale.
-  const nouvelleStory = () => {
-    if (stories.disponible === false) {
-      montrerToast(traduire('Les stories arrivent bientôt. En attendant, publie dans le fil.'));
-      publier();
-      return;
-    }
-    router.push('/story' as never);
+  // 14 décembre 2026 : « Publier » demande d'abord Story ou Publication
+  const [choixPublier, setChoixPublier] = useState(false);
+  const publier = () => setChoixPublier(true);
+  const aller = (choix: ChoixPublier) => {
+    const { route, repli } = routeDuChoix(choix, stories.disponible);
+    // Sans les stories sur le serveur, la publication normale
+    if (repli) montrerToast(traduire('Les stories arrivent bientôt. En attendant, publie dans le fil.'));
+    router.push(route as never);
   };
+  const choisirPublier = (choix: ChoixPublier) => {
+    setChoixPublier(false);
+    // la feuille se ferme d'abord, puis l'écran s'ouvre (jamais deux fenêtres l'une sur l'autre)
+    setTimeout(() => aller(choix), 250);
+  };
+  const nouvelleStory = () => aller('story');
   // la lecture part des groupes du moment, figés : une story vue ne change pas l'ordre pendant qu'on lit
   const ouvrirStories = (auteur: string) => {
     const groupes = stories.groupes;
@@ -558,7 +566,7 @@ export default function AmisScreen() {
           <TeteCarte sticker="partager" teinte="bleu" titre={traduire('Le fil est encore vide')} texte={traduire('Publie ta prochaine séance : tes amis la verront ici.')} />
           {/* 8 décembre 2026 (comme INRO) : des idées de première publication, en pastilles */}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
-            {([[traduire('Ma séance'), '/publier?seance=1'], [traduire('Une photo'), '/publier']] as const).map(([label, href]) => (
+            {([[traduire('Ma séance'), ROUTE_MA_SEANCE], [traduire('Une photo'), ROUTE_PUBLIER]] as const).map(([label, href]) => (
               <Pressable key={label} onPress={() => { tapLeger(); router.push(href as never); }} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 42, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1.5, borderColor: c.divider, justifyContent: 'center', backgroundColor: pressed ? c.fillSoft : c.background })}>
                 <Ink size={14} weight="extraBold">{label}</Ink>
               </Pressable>
@@ -704,6 +712,7 @@ export default function AmisScreen() {
           onOptions={optionsDeStory}
         />
       ) : null}
+      <FeuilleStoryOuPublication visible={choixPublier} onFermer={() => setChoixPublier(false)} onChoix={choisirPublier} />
       <FeuilleOptions
         cible={optionsStory}
         onFermer={() => setOptionsStory(null)}

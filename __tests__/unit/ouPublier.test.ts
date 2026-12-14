@@ -1,4 +1,5 @@
-import { blocageDe, changementCompte, choixAGarder, choixDeDepart, lireChoixBrut, peutPublier, resumeJoint, resumeOu, toucherYoroi } from '@/lib/v2/partage/ouPublier';
+import { blocageDe, choixAGarder, choixDeDepart, lireChoixBrut, peutPublier, resumeJoint, resumeOu, toucherYoroi, visibiliteDe } from '@/lib/v2/partage/ouPublier';
+import { serveurSansVisibilite } from '@/lib/v2/social/fil';
 
 describe('Où publier ? (14 décembre 2026)', () => {
   it('lit un choix gardé, ou rien s’il est abîmé', () => {
@@ -6,6 +7,8 @@ describe('Où publier ? (14 décembre 2026)', () => {
     expect(lireChoixBrut('{"yoroi":"oui"}')).toBeNull();
     expect(lireChoixBrut('pas du json')).toBeNull();
     expect(lireChoixBrut(null)).toBeNull();
+    expect(lireChoixBrut('{"yoroi":true,"inro":false,"cible":"public"}')).toEqual({ yoroi: true, inro: false, cible: 'public' });
+    expect(lireChoixBrut('{"yoroi":true,"inro":false,"cible":"tout"}')).toEqual({ yoroi: true, inro: false });
   });
 
   it('première fois : YOROI coché selon le compte, INRO non', () => {
@@ -13,9 +16,11 @@ describe('Où publier ? (14 décembre 2026)', () => {
     expect(choixDeDepart(null, false, true)).toEqual({ yoroi: 'public', inro: false });
   });
 
-  it('reprend le choix gardé, avec la vraie visibilité du compte', () => {
+  it('reprend le choix gardé ; un vieux choix sans cible suit le compte', () => {
     expect(choixDeDepart({ yoroi: true, inro: true }, true, true)).toEqual({ yoroi: 'amis', inro: true });
     expect(choixDeDepart({ yoroi: false, inro: true }, false, true)).toEqual({ yoroi: null, inro: true });
+    expect(choixDeDepart({ yoroi: true, inro: false, cible: 'public' }, true, true)).toEqual({ yoroi: 'public', inro: false });
+    expect(choixDeDepart({ yoroi: true, inro: false, cible: 'amis' }, false, true)).toEqual({ yoroi: 'amis', inro: false });
   });
 
   it('sans profil INRO, INRO n’est jamais coché et YOROI revient', () => {
@@ -35,23 +40,30 @@ describe('Où publier ? (14 décembre 2026)', () => {
     expect(peutPublier({ yoroi: 'amis', inro: false }, false)).toBe(true);
   });
 
-  it('dit quand le compte change de visibilité', () => {
-    expect(changementCompte({ yoroi: 'public', inro: false }, true)).toBe('public');
-    expect(changementCompte({ yoroi: 'amis', inro: false }, false)).toBe('prive');
-    expect(changementCompte({ yoroi: 'amis', inro: false }, true)).toBeNull();
-    expect(changementCompte({ yoroi: null, inro: true }, true)).toBeNull();
-    expect(resumeOu({ yoroi: 'public', inro: false }, true, false).alerte).toBeTruthy();
-    expect(resumeOu({ yoroi: 'amis', inro: false }, true, false).alerte).toBeNull();
+  it('la visibilité part avec la publication, le compte ne change plus', () => {
+    expect(visibiliteDe({ yoroi: 'public', inro: false })).toBe('public');
+    expect(visibiliteDe({ yoroi: 'amis', inro: true })).toBe('amis');
+    expect(visibiliteDe({ yoroi: null, inro: true })).toBeNull();
+    expect(resumeOu({ yoroi: 'public', inro: false }, false)).not.toHaveProperty('alerte');
+  });
+
+  it('reconnaît un vieux serveur sans visibilité par publication', () => {
+    expect(serveurSansVisibilite({ code: 'PGRST202', message: 'Could not find the function public.create_post(...)' })).toBe(true);
+    expect(serveurSansVisibilite({ message: 'Could not find the function public.create_post' })).toBe(true);
+    expect(serveurSansVisibilite({ code: 'P0001', message: 'moderation_requise' })).toBe(false);
+    expect(serveurSansVisibilite(null)).toBe(false);
   });
 
   it('le résumé nomme chaque endroit coché', () => {
-    expect(resumeOu({ yoroi: 'amis', inro: true }, true, true).lignes).toHaveLength(2);
-    expect(resumeOu({ yoroi: 'amis', inro: true }, true, false).lignes).toHaveLength(1);
-    expect(resumeOu({ yoroi: null, inro: false }, true, true).lignes).toHaveLength(1);
+    expect(resumeOu({ yoroi: 'amis', inro: true }, true).lignes).toHaveLength(2);
+    expect(resumeOu({ yoroi: 'amis', inro: true }, false).lignes).toHaveLength(1);
+    expect(resumeOu({ yoroi: null, inro: false }, true).lignes).toHaveLength(1);
   });
 
-  it('garde seulement les cases, pas la visibilité', () => {
-    expect(JSON.parse(choixAGarder({ yoroi: 'public', inro: true }))).toEqual({ yoroi: true, inro: true });
+  it('garde les cases et « Mes amis » ou « Tout YOROI »', () => {
+    expect(JSON.parse(choixAGarder({ yoroi: 'public', inro: true }))).toEqual({ yoroi: true, inro: true, cible: 'public' });
+    expect(JSON.parse(choixAGarder({ yoroi: null, inro: true }, 'amis'))).toEqual({ yoroi: false, inro: true, cible: 'amis' });
+    expect(JSON.parse(choixAGarder({ yoroi: null, inro: true }))).toEqual({ yoroi: false, inro: true });
   });
 
   it('Cacher mes charges retire tonnage et records du résumé joint', () => {
