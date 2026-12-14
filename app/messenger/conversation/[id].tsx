@@ -242,7 +242,7 @@ function ClinPoses({ poses, taille }: { poses: [ImageSourcePropType, ImageSource
 }
 /** 15 novembre 2026 : une bulle sous certains clins d'œil, comme un vieux message posté (Houari) */
 const BULLES_CLINS: Record<string, { texte: string; date: string }> = {
-  poireau: { texte: aTraduire('O pire mange moi le poiro'), date: '22h49 24/04/2017' },
+  poireau: { texte: 'O pire mange moi le poiro', date: '22h49 24/04/2017' },
 };
 /**
  * 15 novembre 2026 (Houari : « une vraie bulle de BD qui sort de sa bouche ») :

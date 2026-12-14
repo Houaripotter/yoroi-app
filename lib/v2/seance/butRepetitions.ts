@@ -33,7 +33,7 @@ export const FICHES_BUTS: Record<ButReps, FicheBut> = {
     reps: aTraduire('6 à 12 répétitions'),
     detail: aTraduire('Ça marche aussi jusqu’à 20 à 30 répétitions, à condition d’aller près de l’échec.'),
     repos: aTraduire('Repos de 1 min 30 à 2 min 30'),
-    sources: ['schoenfeld2017charges', 'lopez2021', aTraduire('schoenfeld2016repos'), 'singer2024'],
+    sources: ['schoenfeld2017charges', 'lopez2021', 'schoenfeld2016repos', 'singer2024'],
   },
   gras: {
     titre: aTraduire('Être tracé, perdre du gras'),

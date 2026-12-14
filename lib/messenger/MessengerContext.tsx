@@ -28,7 +28,6 @@ import { accesMusique, lireEcouteAuto, suivreMusique, surChangementReglage } fro
 import type { ConvListe, Demande, InvitationGroupe, Message, Presence, Profil, StatutId } from './types';
 import { usePanic } from '@/context/PanicContext';
 import { tOutsideReact as tr } from '@/utils/i18n';
-import { aTraduire } from '@/lib/i18n/marqueur';
 
 export type Toast = { id: string; titre: string; texte: string; image?: string; conv?: string; wizz?: boolean };
 
@@ -501,7 +500,7 @@ export function MessengerProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { if (!simulation) setNonLusSimules(0); }, [simulation]);
   useEffect(() => {
     if (!simulation) return;
-    const NOMS = [aTraduire('Léa, IDE réa'), 'Karim, ambulancier', aTraduire('Sophie, AS nuit'), 'Dr Martin', 'Julie, IBODE', aTraduire('Yanis, ESI 2e année'), aTraduire('Nadia, cadre de santé'), 'Tom, SMUR'];
+    const NOMS = ['Léa, IDE réa', 'Karim, ambulancier', 'Sophie, AS nuit', 'Dr Martin', 'Julie, IBODE', 'Yanis, ESI 2e année', 'Nadia, cadre de santé', 'Tom, SMUR'];
     const MOTS = ['Tu prends ma garde samedi ?', 'Pause café dans 5 min', 'Le chariot d’urgence est vérifié', 'T’as vu le planning de décembre ?', 'Je suis au déchoc, je te rappelle', 'Merci pour hier soir !', 'On mange ensemble ?'];
     const hasard = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
     const robotConv = convs.find((c) => c.autre?.id === ROBOT_ID)?.id;
@@ -564,7 +563,7 @@ export function MessengerProvider({ children }: { children: React.ReactNode }) {
     basculerSimulation: () => setSimulation((v) => !v),
     nonLusSimules,
     tester: (quoi) => {
-      const NOMS = [aTraduire('Léa, IDE réa'), 'Karim, ambulancier', aTraduire('Sophie, AS nuit'), 'Dr Martin', 'Julie, IBODE', aTraduire('Yanis, ESI 2e année')];
+      const NOMS = ['Léa, IDE réa', 'Karim, ambulancier', 'Sophie, AS nuit', 'Dr Martin', 'Julie, IBODE', 'Yanis, ESI 2e année'];
       const MOTS = ['Tu prends ma garde samedi ?', 'Pause café dans 5 min', 'T’as vu le planning de décembre ?', 'Merci pour hier soir !'];
       const h = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
       if (quoi === 'effacer') { setNonLusSimules(0); setToasts([]); return; }
