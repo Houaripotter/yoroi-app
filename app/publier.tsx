@@ -26,6 +26,7 @@ import { getTrainings } from '@/lib/database';
 import { traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
+import { blocageDe } from '@/lib/v2/partage/ouPublier';
 import { LONGUEUR_TEXTE, partagerDansInro, preparerPhoto, publier, publierDansGroupe, resumeDeSeance } from '@/lib/v2/social/fil';
 import { erreurGroupe, estIdGroupe } from '@/lib/v2/social/groupesLogique';
 import { messageGroupe } from '@/components/yoroi/v2/groupes/textesGroupes';
@@ -169,7 +170,11 @@ export default function PublierScreen() {
   };
 
   const envoyer = async () => {
-    if (!(await demanderRegles())) return false;
+    if (!(await demanderRegles())) {
+      // 14 décembre 2026 : plus de « non » muet
+      setErreur(blocageDe('regles').message);
+      return false;
+    }
     setOccupe(true);
     setErreur(null);
     try {
@@ -195,7 +200,8 @@ export default function PublierScreen() {
     } catch (e) {
       const code = codeErreur(e);
       const motGroupe = groupe ? erreurGroupe({ message: code }) : 'inconnu';
-      setErreur(code === 'photo_trop_lourde' ? traduire('La photo est trop lourde. Essaie une autre.') : motGroupe !== 'inconnu' ? messageGroupe(motGroupe) : messageErreur(code));
+      // 14 décembre 2026 : « trop_frequent » disait « Ta semaine vient d'être envoyée » (le message des classements)
+      setErreur(code === 'photo_trop_lourde' ? traduire('La photo est trop lourde. Essaie une autre.') : motGroupe !== 'inconnu' ? messageGroupe(motGroupe) : code === 'trop_frequent' || code === 'non_connecte' || code === 'profil_absent' ? blocageDe(code).message : messageErreur(code));
     } finally {
       setOccupe(false);
     }
@@ -220,7 +226,7 @@ export default function PublierScreen() {
           style={{ marginHorizontal: -16 }}
         />
         {social.etape === 'pas_pret' || social.etape === 'hors_ligne' ? (
-          <SocialPasPret etat={social} />
+          <SocialPasPret etat={social} pourPublier={!groupe} />
         ) : social.etape === 'pret' ? (
           <>
             <Carte>

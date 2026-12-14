@@ -28,6 +28,7 @@ import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/l
 import { traduire } from '@/lib/i18n/tr';
 import { logger } from '@/lib/security/logger';
 import { codeErreur, messageErreur } from '@/lib/v2/social/compte';
+import { blocageDe } from '@/lib/v2/partage/ouPublier';
 import { preparerPhoto } from '@/lib/v2/social/fil';
 import { LONGUEUR_STORY, publierStory, storiesAbsentes } from '@/lib/v2/social/stories';
 
@@ -89,7 +90,11 @@ export default function StoryScreen() {
 
   const publier = async () => {
     if (!pret || envoi) return;
-    if (!(await demanderRegles())) return;
+    if (!(await demanderRegles())) {
+      // 14 décembre 2026 : plus de « non » muet, on dit pourquoi et le bouton reste là pour recommencer
+      montrerToast(blocageDe('regles').message, 'erreur');
+      return;
+    }
     setEnvoi(true);
     try {
       await publierStory({ texte: legende, photoUri: photo, fond: 'yoroi' });
@@ -105,8 +110,14 @@ export default function StoryScreen() {
       }
       const code = codeErreur(e);
       logger.warn('[story] publier', code);
+      // 14 décembre 2026 : connexion expirée, la connexion s'ouvre tout de suite (ta story reste là au retour)
+      if (code === 'non_connecte' || code === 'profil_absent') {
+        montrerToast(blocageDe(code).message, 'erreur');
+        router.push('/classements');
+        return;
+      }
       montrerToast(
-        code === 'contenu_refuse' ? traduire('Le texte ou la photo ne respecte pas les règles du fil. Change le et réessaie.') : traduire('Impossible de publier ta story. {0}', messageErreur(code)),
+        code === 'contenu_refuse' ? traduire('Le texte ou la photo ne respecte pas les règles du fil. Change le et réessaie.') : code === 'trop_frequent' ? traduire('Tu as publié beaucoup de stories aujourd’hui. Réessaie demain.') : traduire('Impossible de publier ta story. {0}', messageErreur(code)),
         'erreur',
       );
     } finally {
@@ -121,7 +132,7 @@ export default function StoryScreen() {
         <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel={traduire('Fermer')} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
           <X size={26} color={c.ink} strokeWidth={2.4} />
         </Pressable>
-        {social.etape === 'chargement' ? <ActivityIndicator color={c.accent} /> : <SocialPasPret etat={social} />}
+        {social.etape === 'chargement' ? <ActivityIndicator color={c.accent} /> : <SocialPasPret etat={social} pourPublier />}
       </View>
     );
   }

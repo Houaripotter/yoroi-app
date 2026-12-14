@@ -4,7 +4,7 @@
  *  - PasPret : la carte qui renvoie vers Classements sinon ;
  *  - ilYA : « il y a 5 min », « hier », « 3 déc. ».
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DeviceEventEmitter } from 'react-native';
 import { useRouter } from 'expo-router';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
@@ -23,6 +23,8 @@ export type EtatSocial = { etape: 'chargement' } | { etape: 'pas_pret' } | { eta
 export function usePretSocial(): EtatSocial {
   const [etat, setEtat] = useState<EtatSocial>({ etape: 'chargement' });
   const [essai, setEssai] = useState(0);
+  const etapeVue = useRef<EtatSocial['etape']>('chargement');
+  etapeVue.current = etat.etape;
   useEffect(() => {
     let vivant = true;
     (async () => {
@@ -38,9 +40,12 @@ export function usePretSocial(): EtatSocial {
       }
     })();
     // 8 décembre 2026 : « Se déconnecter » : l'écran repasse tout de suite à « non connecté » (lecture locale, sans réseau)
+    // 14 décembre 2026 : et dans l'autre sens, une fois connecté (ou le pseudo choisi), l'écran se débloque tout seul
     const sub = DeviceEventEmitter.addListener(CLASSEMENTS_CHANGED_EVENT, () => {
       void idConnecte().then((id) => {
-        if (vivant && !id) setEtat({ etape: 'pas_pret' });
+        if (!vivant) return;
+        if (!id) setEtat({ etape: 'pas_pret' });
+        else if (etapeVue.current === 'pas_pret') setEssai((n) => n + 1);
       }).catch(() => undefined);
     });
     return () => {
@@ -51,24 +56,31 @@ export function usePretSocial(): EtatSocial {
   return etat;
 }
 
-/** La bonne carte quand le fil n'est pas prêt : activer les classements, ou attendre le réseau */
-export function SocialPasPret({ etat }: { etat: EtatSocial }) {
-  if (etat.etape === 'pas_pret') return <PasPret />;
+/**
+ * La bonne carte quand le fil n'est pas prêt : se connecter, ou attendre le réseau.
+ * 14 décembre 2026 (Houari : « je veux partager ça me dit non ») : pour publier, la carte dit « Connecte toi pour
+ * publier » et « Me connecter », et la connexion s'ouvre par dessus : on revient ensuite là où on était.
+ */
+export function SocialPasPret({ etat, pourPublier }: { etat: EtatSocial; pourPublier?: boolean }) {
+  if (etat.etape === 'pas_pret') return <PasPret pourPublier={pourPublier} />;
   if (etat.etape === 'hors_ligne') return <CarteHorsLigne onReessayer={etat.reessayer} />;
   return null;
 }
 
-export function PasPret() {
+export function PasPret({ pourPublier }: { pourPublier?: boolean } = {}) {
   const router = useRouter();
   return (
     <Carte>
       <TeteCarte
         sticker="groupe"
         teinte="bleu"
-        titre={traduire('Active d’abord les classements')}
+        titre={pourPublier ? traduire('Connecte toi pour publier') : traduire('Active d’abord les classements')}
         texte={traduire('Le fil utilise le même compte : connexion Apple ou Google, et ton pseudo. Rien n’est partagé sans ton accord.')}
       />
-      <BoutonPrincipal label={traduire('Ouvrir les classements')} onPress={() => router.replace('/classements')} />
+      <BoutonPrincipal
+        label={pourPublier ? traduire('Me connecter') : traduire('Ouvrir les classements')}
+        onPress={() => (pourPublier ? router.push('/classements') : router.replace('/classements'))}
+      />
     </Carte>
   );
 }

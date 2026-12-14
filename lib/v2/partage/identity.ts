@@ -8,7 +8,7 @@ import { getProfile } from '@/lib/database';
 import { getEspace } from '@/lib/v2/espace';
 import { getArmureState, RANKS } from '@/lib/v2/armure';
 import { rangNom } from '@/lib/v2/dojo/univers';
-import { chargerPseudoSocial, choixEffectif, lireChoixNomCarte, lirePseudoGarde, nomSurCarte } from './nomCarte';
+import { chargerPseudoSocial, choixEffectif, lireChoixNomCarte, lireNomLibre, lirePseudoGarde, nomSurCarte } from './nomCarte';
 import type { ChoixNomCarte } from './nomCarte';
 
 export type CardIdentity = {
@@ -22,6 +22,8 @@ export type CardIdentity = {
   /** le choix appliqué (prénom, pseudo ou rien) et le pseudo du compte Amis s'il existe */
   choixNom: ChoixNomCarte;
   pseudo: string | null;
+  /** 14 décembre 2026 : le nom écrit à la main (choix « libre »), vide sinon */
+  nomLibre: string;
   photo: string | null;
   personnage: string;
   genre: 'h' | 'f';
@@ -41,6 +43,7 @@ export const DEFAULT_IDENTITY: CardIdentity = {
   nomCarte: '',
   choixNom: 'prenom',
   pseudo: null,
+  nomLibre: '',
   photo: null,
   personnage: 'guerrier_h',
   genre: 'h',
@@ -58,12 +61,13 @@ export const DEFAULT_IDENTITY: CardIdentity = {
 let cache: CardIdentity | null = null;
 
 export async function loadCardIdentity(): Promise<CardIdentity> {
-  const [profile, espace, armure, choixGarde, pseudo] = await Promise.all([
+  const [profile, espace, armure, choixGarde, pseudo, nomLibre] = await Promise.all([
     getProfile().catch(() => null),
     getEspace().catch(() => null),
     getArmureState().catch(() => null),
     lireChoixNomCarte().catch(() => null),
     lirePseudoGarde().catch(() => null),
+    lireNomLibre().catch(() => ''),
   ]);
   const choixNom = choixEffectif(choixGarde, pseudo);
   const personnage = espace?.personnage ?? (profile?.avatar_gender === 'femme' ? 'guerrier_f' : 'guerrier_h');
@@ -71,9 +75,10 @@ export async function loadCardIdentity(): Promise<CardIdentity> {
   const rank = armure?.rank;
   const next: CardIdentity = {
     name: profile?.name ?? '',
-    nomCarte: nomSurCarte(choixNom, profile?.name ?? '', pseudo),
+    nomCarte: nomSurCarte(choixNom, profile?.name ?? '', pseudo, nomLibre),
     choixNom,
     pseudo,
+    nomLibre,
     photo: profile?.profile_photo ?? null,
     personnage,
     genre,

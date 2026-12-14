@@ -16,9 +16,20 @@
  *  - Autour de ta séance : compteurs, objectifs, paliers de cette séance, puis ta semaine et ton mois.
  * Les dessins sont ceux de Mes cartes (CarteApercu) et des cartes classiques, rien n'est redessiné.
  * Actions comme Instagram : Publier et Story côte à côte, puis Enregistrer et Partager.
+ *
+ * 14 décembre 2026 (Houari : « on se perd », « je peux même pas mettre le pseudo que je veux », « je veux partager
+ * ça me dit non ») : l'écran simplifié, de haut en bas :
+ *  - Séance ou Mois, puis la carte choisie en grand ;
+ *  - juste dessous, « Choisis ta carte » : une seule rangée de vignettes, la carte choisie entourée (plus de titres
+ *    en double ni de « 7 sur 16 ») ;
+ *  - un petit bouton Personnaliser : une feuille avec le fond, Cacher mes charges et Nom sur tes cartes (prénom,
+ *    @pseudo, le nom que tu écris, ou rien) ;
+ *  - en bas, toujours visibles : Publier (la feuille « Où publier ? » : amis YOROI, tout YOROI, INRO) et Story,
+ *    puis en plus petit Enregistrer, Partager ailleurs, Copier le texte.
+ * Publier part d'ici, sans autre écran : la carte affichée, en entier, avec le résumé de la séance.
  */
 import React, { createRef, useEffect, useMemo, useRef, useState } from 'react';
-import { DeviceEventEmitter, FlatList, Pressable, ScrollView, Switch, View, useWindowDimensions } from 'react-native';
+import { FlatList, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import type { View as VueRN } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -34,7 +45,7 @@ import { directionEffective } from '@/lib/v2/cartes/directions';
 import { lundiIso } from '@/lib/v2/cartes/exploits';
 import { capturerHD, enregistrerCarte, partagerCarte } from '@/lib/v2/cartes/export';
 import type { CarteData, FamilleMoteur, FormatId, Moment, OptionsCarte } from '@/lib/v2/cartes/types';
-import { ORDRE_SECTIONS, planDesCartes } from '@/lib/v2/partage/toutesCartes';
+import { planDesCartes } from '@/lib/v2/partage/toutesCartes';
 import type { SectionPartage } from '@/lib/v2/partage/toutesCartes';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -42,7 +53,8 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { Icon, RoundButton } from '@/components/yoroi/v2/espace/ui';
 import type { IconName } from '@/components/yoroi/v2/espace/ui';
-import { CarteClassiqueVue, cartesDisponibles, NOMS_CARTES, NOMS_FONDS, ORDRE_FONDS } from '@/components/yoroi/v2/partage/CartesClassiques';
+import { selectionAsync } from '@/lib/v2/vibrations';
+import { CarteClassiqueVue, cartesDisponibles, NOMS_CARTES, ORDRE_FONDS } from '@/components/yoroi/v2/partage/CartesClassiques';
 import type { FondClassique } from '@/components/yoroi/v2/partage/CartesClassiques';
 import { CarteMoisVue, cartesMoisDisponibles, NOMS_CARTES_MOIS } from '@/components/yoroi/v2/partage/CartesMois';
 import { chargerSeanceClassique, dureeTexte, milliers } from '@/lib/v2/partage/seanceClassique';
@@ -52,8 +64,10 @@ import type { MoisClassique } from '@/lib/v2/partage/moisClassique';
 import { pickCardPhoto } from '@/lib/v2/partage/capture';
 import { partagerTexte } from '@/lib/v2/partage/texte';
 import { useCardIdentity } from '@/lib/v2/partage/identity';
-import { ecrireChoixNomCarte } from '@/lib/v2/partage/nomCarte';
-import type { ChoixNomCarte } from '@/lib/v2/partage/nomCarte';
+import { FeuillePersonnaliser, FeuillePublier } from '@/components/yoroi/v2/partage/FeuillesPartage';
+import { resumeJoint } from '@/lib/v2/partage/ouPublier';
+import { resumeDeSeance } from '@/lib/v2/social/fil';
+import { avecRecords } from '@/lib/v2/social/enTeteSeance';
 import { getTrainings } from '@/lib/database';
 import type { Training } from '@/lib/database';
 import { dedupeTrainings } from '@/lib/v2/seances/dedupe';
@@ -76,11 +90,6 @@ const TYPES_RECORD = ['record_charge', 'record_distance', 'record_allure', 'reco
 /** Charges cachées : ces cartes montrent des kilos soulevés, elles sont retirées */
 const TYPES_CHARGE = ['record_charge', 'cumul_tonnage'];
 
-const NOMS_SECTIONS: Record<SectionPartage, string> = {
-  seance: traduire('Ta séance'),
-  records: traduire('Tes records'),
-  autour: traduire('Autour de ta séance'),
-};
 
 /** Le nom court d'une carte du moteur pour cette séance, selon sa famille */
 function nomFamille(f: FamilleMoteur, d: CarteData): string {
@@ -138,8 +147,8 @@ export default function PartageSeance() {
   const k = useCarte(null);
   const tPublier = useTeinte('creme');
   const tStory = useTeinte('lilas');
-  const tEnr = useTeinte('menthe');
-  const tPart = useTeinte('bleu');
+  const [feuille, setFeuille] = useState<'publier' | 'perso' | null>(null);
+  const posVignettes = useRef<Record<number, number>>({});
   const taille = Math.min(width - 40, 420);
   // la hauteur de la scène : une carte carrée à sa taille, une carte Story un peu plus haute
   const hauteurScene = Math.round(Math.min(taille * 1.3, 540));
@@ -199,18 +208,8 @@ export default function PartageSeance() {
 
   const bilan: MoisClassique | null = useMemo(() => (tous ? bilanDuMois(tous, mois) : null), [tous, mois]);
   const moisActifs = useMemo(() => new Set((tous ?? []).map((x) => String(x.date ?? '').slice(0, 7))), [tous]);
-  // 11 décembre 2026 (Houari) : le nom en bas des cartes suit « Nom sur tes cartes » : prénom, @pseudo ou rien
+  // 11 décembre 2026 (Houari) : le nom en bas des cartes suit « Nom sur tes cartes » (réglé dans Personnaliser)
   const pseudo = ident.nomCarte;
-  const prenom = (ident.name || '').trim();
-  const choisirNom = (ch: ChoixNomCarte) => {
-    if (ch === ident.choixNom) return;
-    void ecrireChoixNomCarte(ch).then(() => DeviceEventEmitter.emit('YOROI_PROFILE_CHANGED'));
-  };
-  const choixNoms: { ch: ChoixNomCarte; label: string }[] = [
-    ...(prenom ? [{ ch: 'prenom' as const, label: prenom }] : []),
-    ...(ident.pseudo ? [{ ch: 'pseudo' as const, label: `@${ident.pseudo.replace(/^@+/, '')}` }] : []),
-    { ch: 'rien', label: traduire('Rien') },
-  ];
 
   // les options d'une carte de Mes cartes : son dessin (B), ou posée sur ta photo (A) quand le fond est Ta photo
   const surPhoto = fond === 'photo' && !!photo;
@@ -286,6 +285,11 @@ export default function PartageSeance() {
     setPage(i);
     liste.current?.scrollToIndex({ index: i, animated: true });
   };
+  // la vignette de la carte affichée reste en vue quand tu fais défiler la grande carte
+  useEffect(() => {
+    const x = posVignettes.current[page];
+    if (typeof x === 'number') vignettes.current?.scrollTo({ x: Math.max(0, x - 40), animated: true });
+  }, [page]);
   const changerOnglet = (o: Onglet) => {
     if (o === onglet) return;
     setOnglet(o);
@@ -319,10 +323,23 @@ export default function PartageSeance() {
   };
 
   /** La carte affichée, capturée en haute définition (1080 de large) */
+  // 14 décembre 2026 : la carte qui se dessine encore n'est plus un « non » : trois essais, puis un message clair
+  const dessiner = async (): Promise<string | null> => {
+    for (let essai = 0; essai < 3; essai += 1) {
+      if (!actuelle) return null;
+      try {
+        const uri = await capturerHD(refActuelle(), actuelle.format);
+        if (uri) return uri;
+      } catch (e) {
+        logger.warn('[partage] capture', e);
+      }
+      await new Promise((r) => setTimeout(r, 350));
+    }
+    return null;
+  };
   const capturer = async (): Promise<string | null> => {
-    if (!actuelle) return null;
-    const uri = await capturerHD(refActuelle(), actuelle.format);
-    if (!uri) montrerToast(traduire('La carte n’est pas encore prête, réessaie dans une seconde.'), 'erreur');
+    const uri = await dessiner();
+    if (!uri) montrerToast(traduire('La carte n’a pas pu se dessiner. Réessaie.'), 'erreur');
     return uri;
   };
   const occuper = async (quoi: string, f: () => Promise<unknown>) => {
@@ -332,26 +349,26 @@ export default function PartageSeance() {
       await f();
     } catch (e) {
       logger.error('[partage] action', e);
-      montrerToast(traduire('Impossible de partager la carte.'), 'erreur');
+      montrerToast(traduire('Ça n’a pas marché. Réessaie.'), 'erreur');
     } finally {
       setOccupe(null);
     }
   };
 
-  // Publier : une carte classique garde son chemin (Publier la redessine, avec ta photo derrière si tu veux) ;
-  // une carte de Mes cartes part en image, avec le résumé de la séance pour les cartes de la séance
-  const publier = () =>
-    occuper('publier', async () => {
-      if (!actuelle) return;
-      if (onglet === 'seance' && !actuelle.data && actuelle.cle.startsWith('c:')) {
-        const q = [`seance=1`, `id=${idSeance}`, `carte=${actuelle.cle.slice(2)}`, `fond=${fond}`, `cacher=${cacher ? 1 : 0}`];
-        if (fond === 'photo' && photo) q.push(`photo=${encodeURIComponent(photo)}`);
-        router.push(`/publier?${q.join('&')}` as never);
-        return;
-      }
-      const uri = await capturer();
-      if (uri) router.push({ pathname: '/publier', params: { image: uri, ...(onglet === 'seance' && actuelle.section === 'seance' ? { joindre: '1' } : {}) } } as never);
-    });
+  // 14 décembre 2026 : Publier ouvre « Où publier ? » ici même. Le résumé de la séance part avec les cartes de la
+  // séance et des records (sans les charges si elles sont cachées), jamais avec celles de la semaine ou du mois.
+  const resumeSeance = useMemo(() => {
+    const t = (tous ?? []).find((x) => Number(x.id) === idSeance);
+    if (!t) return null;
+    const r = resumeDeSeance(t as Parameters<typeof resumeDeSeance>[0]);
+    return s?.records.length ? avecRecords(r, s.records) : r;
+  }, [tous, idSeance, s]);
+  const resume = onglet === 'seance' && actuelle && actuelle.section !== 'autour' ? resumeJoint(resumeSeance, cacher) : null;
+  const publier = () => {
+    if (!actuelle) return;
+    void selectionAsync();
+    setFeuille('publier');
+  };
   const story = () =>
     occuper('story', async () => {
       const uri = await capturer();
@@ -362,23 +379,38 @@ export default function PartageSeance() {
   const partager = () => occuper('partager', async () => actuelle && (await partagerCarte(refActuelle(), actuelle.format, moment, undefined, actuelle.data?.exploit?.type)));
 
   const Pastille = ({ actif, label, onPress }: { actif: boolean; label: string; onPress: () => void }) => (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: actif }} accessibilityLabel={label} style={{ minHeight: 40, paddingHorizontal: 16, borderRadius: 20, justifyContent: 'center', backgroundColor: actif ? c.ink : c.surface, borderWidth: actif ? 0 : 1, borderColor: c.border }}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: actif }} accessibilityLabel={label} style={{ minHeight: 40, paddingHorizontal: 18, borderRadius: 20, justifyContent: 'center', backgroundColor: actif ? c.ink : c.surface, borderWidth: actif ? 0 : 1, borderColor: c.border }}>
       <Ink size={14} weight="extraBold" color={actif ? c.background : c.ink}>{label}</Ink>
     </Pressable>
   );
 
-  // une action en couleur douce (comme le studio de Mes cartes) : grande (Publier, Story) ou petite (Enregistrer, Partager)
-  const Action = ({ id, icone, label, onPress, t, grande }: { id: string; icone: IconName; label: string; onPress: () => void; t: { fond: string; texte: string }; grande?: boolean }) => (
+  // les deux actions principales, grandes et en couleur douce : Publier et Story
+  const Grande = ({ id, icone, label, onPress, t, flex }: { id: string; icone: IconName; label: string; onPress: () => void; t: { fond: string; texte: string }; flex: number }) => (
     <Pressable
       testID={`partage-${id}`}
       onPress={onPress}
       disabled={!!occupe}
       accessibilityRole="button"
       accessibilityLabel={label}
-      style={({ pressed }) => ({ flex: 1, minHeight: grande ? 58 : 52, borderRadius: 18, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10, backgroundColor: t.fond, opacity: pressed || (occupe && occupe !== id) ? 0.6 : 1 })}
+      style={({ pressed }) => ({ flex, minHeight: 58, borderRadius: 18, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10, backgroundColor: t.fond, opacity: pressed || (occupe && occupe !== id) ? 0.6 : 1 })}
     >
-      <Icon name={icone} size={grande ? 22 : 20} color={t.texte} />
-      <Ink size={grande ? 16 : 14.5} weight="extraBold" color={t.texte} numberOfLines={1}>{occupe === id ? traduire('Un instant') : label}</Ink>
+      <Icon name={icone} size={22} color={t.texte} />
+      <Ink size={16.5} weight="black" color={t.texte} numberOfLines={1}>{occupe === id ? traduire('Un instant') : label}</Ink>
+    </Pressable>
+  );
+
+  // les petites actions, en dessous : une icône et un mot
+  const Petite = ({ id, icone, label, onPress }: { id: string; icone: IconName; label: string; onPress: () => void }) => (
+    <Pressable
+      testID={`partage-${id}`}
+      onPress={onPress}
+      disabled={!!occupe}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={({ pressed }) => ({ flex: 1, minHeight: 48, borderRadius: 14, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, opacity: pressed || (occupe && occupe !== id) ? 0.55 : 1 })}
+    >
+      <Icon name={icone} size={17} color={c.ink} />
+      <Ink size={13} weight="extraBold" color={c.ink} numberOfLines={1}>{occupe === id ? traduire('Un instant') : label}</Ink>
     </Pressable>
   );
 
@@ -394,10 +426,13 @@ export default function PartageSeance() {
     setPage(0);
   };
 
-  // les vignettes rangées par partie : Ta séance, Tes records, Autour de ta séance
   const H_VIGNETTE = 84;
-  const groupes = onglet === 'seance' ? ORDRE_SECTIONS.map((sec) => ({ sec, items: elements.map((e, i) => ({ e, i })).filter((x) => x.e.section === sec) })).filter((g) => g.items.length) : [{ sec: 'autour' as SectionPartage, items: elements.map((e, i) => ({ e, i })) }];
-  const personnaliser = actuelle?.data ? `${lienEditeur(actuelle.data)}${actuelle.data.moment === 'seance' ? '&atelier=1' : ''}` : null;
+  // la galerie ne s'ouvre pas par dessus une feuille : la feuille se ferme d'abord, puis la galerie s'ouvre
+  const photoDepuisFeuille = () => {
+    setFeuille(null);
+    setTimeout(() => void choisirFond('photo'), 450);
+  };
+  const lienStyle = actuelle?.data ? `${lienEditeur(actuelle.data)}${actuelle.data.moment === 'seance' ? '&atelier=1' : ''}` : null;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background, paddingTop: insets.top + 8 }}>
@@ -405,17 +440,17 @@ export default function PartageSeance() {
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, height: 52 }}>
         <RoundButton icon="back" label={traduire('Retour')} onPress={() => (router.canGoBack() ? router.back() : router.replace('/mes-cartes' as never))} />
         <Ink size={17} weight="black">{traduire('Partager')}</Ink>
-        <View style={{ width: 44 }} />
+        <RoundButton icon="grid" label={traduire('Toutes mes cartes')} onPress={() => router.push('/mes-cartes' as never)} />
       </View>
 
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 28 }} showsVerticalScrollIndicator={false}>
-        <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 20, marginTop: 6 }}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 16 }} showsVerticalScrollIndicator={false}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 20, marginTop: 6 }}>
           <Pastille actif={onglet === 'seance'} label={traduire('Séance')} onPress={() => changerOnglet('seance')} />
           <Pastille actif={onglet === 'mois'} label={traduire('Mois')} onPress={() => changerOnglet('mois')} />
         </View>
 
         {onglet === 'seance' && dSeance ? (
-          <View style={{ paddingHorizontal: 20, marginTop: 14, gap: 2 }}>
+          <View style={{ paddingHorizontal: 20, marginTop: 12, gap: 2 }}>
             <Ink size={22} weight="black" tight numberOfLines={1}>{dSeance.titre}</Ink>
             <Ink size={13.5} color={c.textSecondary} numberOfLines={1}>{dSeance.sousTitre}</Ink>
           </View>
@@ -466,84 +501,41 @@ export default function PartageSeance() {
               }}
             />
 
-            {actuelle ? (
-              <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, marginTop: 12 }}>
-                {onglet === 'seance' ? <Ink size={12} weight="black" color={c.accentText} style={{ letterSpacing: 1 }}>{NOMS_SECTIONS[actuelle.section].toUpperCase()}</Ink> : null}
-                <Ink size={12.5} weight="bold" color={c.textSecondary}>{traduire('{0} sur {1}', String(page + 1), String(elements.length))}</Ink>
-              </View>
-            ) : null}
-
-            <ScrollView ref={vignettes} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 18, paddingHorizontal: 20, paddingTop: 14 }}>
-              {groupes.map((g) => (
-                <View key={g.sec} style={{ gap: 8 }}>
-                  {onglet === 'seance' ? <Ink size={11.5} weight="black" color={c.textSecondary} style={{ letterSpacing: 1 }}>{NOMS_SECTIONS[g.sec].toUpperCase()}</Ink> : null}
-                  <View style={{ flexDirection: 'row', gap: 10 }}>
-                    {g.items.map(({ e, i }) => (
-                      <Pressable key={e.cle} onPress={() => aller(i)} accessibilityRole="button" accessibilityLabel={e.nom} accessibilityState={{ selected: i === page }} style={{ alignItems: 'center', gap: 5, width: e.format === 'story' ? 60 : 88 }}>
-                        <View pointerEvents="none" style={{ borderRadius: 14, borderWidth: 2.5, borderColor: i === page ? c.accent : 'transparent', padding: 1.5 }}>
-                          <View style={{ borderRadius: 11, overflow: 'hidden' }}>{e.dessin(H_VIGNETTE - 8)}</View>
-                        </View>
-                        <Ink size={11} weight="bold" color={i === page ? c.ink : c.textSecondary} numberOfLines={1}>{e.nom}</Ink>
-                      </Pressable>
-                    ))}
+            {/* 14 décembre 2026 : un seul titre, une seule rangée, la carte affichée entourée */}
+            <Ink size={12} weight="black" color={c.textSecondary} style={{ letterSpacing: 1.2, paddingHorizontal: 20, marginTop: 16 }}>{traduire('Choisis ta carte').toUpperCase()}</Ink>
+            <ScrollView ref={vignettes} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 20, paddingTop: 10 }}>
+              {elements.map((e, i) => (
+                <Pressable
+                  key={e.cle}
+                  onPress={() => aller(i)}
+                  onLayout={(ev) => {
+                    posVignettes.current[i] = ev.nativeEvent.layout.x;
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={e.nom}
+                  accessibilityState={{ selected: i === page }}
+                  style={{ alignItems: 'center', gap: 5, width: e.format === 'story' ? 64 : 92 }}
+                >
+                  <View pointerEvents="none" style={{ borderRadius: 15, borderWidth: 3, borderColor: i === page ? c.accent : 'transparent', padding: 1.5 }}>
+                    <View style={{ borderRadius: 11, overflow: 'hidden', opacity: i === page ? 1 : 0.85 }}>{e.dessin(H_VIGNETTE - 8)}</View>
                   </View>
-                </View>
+                  <Ink size={11} weight={i === page ? 'black' : 'bold'} color={i === page ? c.ink : c.textSecondary} numberOfLines={1}>{e.nom}</Ink>
+                </Pressable>
               ))}
             </ScrollView>
 
-            {/* 8 décembre 2026, soir (Houari : « comme Instagram ») : Publier et Story côte à côte, puis Enregistrer et Partager */}
-            <View style={{ paddingHorizontal: 16, marginTop: 22, gap: 10 }}>
-              <View style={{ flexDirection: 'row', gap: 10 }}>
-                <Action id="publier" icone="upload" label={traduire('Publier')} onPress={publier} t={tPublier} grande />
-                <Action id="story" icone="image" label={traduire('Story')} onPress={story} t={tStory} grande />
-              </View>
-              <View style={{ flexDirection: 'row', gap: 10 }}>
-                <Action id="enregistrer" icone="download" label={traduire('Enregistrer')} onPress={enregistrer} t={tEnr} />
-                <Action id="partager" icone="share" label={traduire('Partager')} onPress={partager} t={tPart} />
-              </View>
-              <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>
-                <Pressable onPress={texte} accessibilityRole="button" accessibilityLabel={traduire('Copier le texte')} style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 }}>
-                  <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Copier le texte')}</Ink>
-                </Pressable>
-                {personnaliser ? (
-                  <Pressable onPress={() => router.push(personnaliser as never)} accessibilityRole="button" accessibilityLabel={traduire('Personnaliser cette carte')} style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 }}>
-                    <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Personnaliser cette carte')}</Ink>
-                  </Pressable>
-                ) : null}
-              </View>
-            </View>
-
-            <View style={{ paddingHorizontal: 20, marginTop: 10, gap: 10 }}>
-              <Ink size={12} weight="black" color={c.textSecondary} style={{ letterSpacing: 1.2 }}>{traduire('LE FOND')}</Ink>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                {ORDRE_FONDS.map((f) => <Pastille key={f} actif={fond === f} label={NOMS_FONDS[f]} onPress={() => void choisirFond(f)} />)}
-              </View>
-              {fond === 'photo' ? (
-                <Pressable onPress={() => void choisirFond('photo')} accessibilityRole="button" accessibilityLabel={traduire('Changer de photo')} style={{ minHeight: 44, justifyContent: 'center' }}>
-                  <Ink size={14} weight="extraBold" color={c.accentText}>{traduire('Changer de photo')}</Ink>
-                </Pressable>
-              ) : null}
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: c.surface, borderRadius: 16, paddingHorizontal: 16, minHeight: 56, marginTop: 4 }}>
-                <View style={{ flex: 1 }}>
-                  <Ink size={15} weight="extraBold">{traduire('Cacher mes charges')}</Ink>
-                  <Ink size={12} color={c.textSecondary}>{traduire('Les kilos ne s’affichent plus sur la carte')}</Ink>
-                </View>
-                <Switch value={cacher} onValueChange={changerCacher} accessibilityLabel={traduire('Cacher mes charges')} />
-              </View>
-              {/* 11 décembre 2026 : le nom écrit sur les cartes, retenu pour les fois suivantes */}
-              {choixNoms.length > 1 ? (
-                <View style={{ gap: 10, marginTop: 8 }}>
-                  <Ink size={12} weight="black" color={c.textSecondary} style={{ letterSpacing: 1.2 }}>{traduire('NOM SUR TES CARTES')}</Ink>
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                    {choixNoms.map((x) => <Pastille key={x.ch} actif={ident.choixNom === x.ch} label={x.label} onPress={() => choisirNom(x.ch)} />)}
-                  </View>
-                </View>
-              ) : null}
-            </View>
-            <Ink size={12.5} weight="bold" color={c.textSecondary} style={{ textAlign: 'center', marginTop: 18 }}>{traduire('Tague @yoroi.app sur tes stories')}</Ink>
-
-            <Pressable onPress={() => router.push('/mes-cartes' as never)} accessibilityRole="button" accessibilityLabel={traduire('Toutes mes cartes')} style={{ alignSelf: 'center', marginTop: 6, minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 }}>
-              <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Toutes mes cartes')}</Ink>
+            <Pressable
+              testID="partage-personnaliser"
+              onPress={() => {
+                void selectionAsync();
+                setFeuille('perso');
+              }}
+              accessibilityRole="button"
+              accessibilityLabel={traduire('Personnaliser')}
+              style={({ pressed }) => ({ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 16, minHeight: 44, paddingHorizontal: 18, borderRadius: 22, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, opacity: pressed ? 0.75 : 1 })}
+            >
+              <Icon name="wand" size={18} color={c.ink} />
+              <Ink size={14.5} weight="extraBold">{traduire('Personnaliser')}</Ink>
             </Pressable>
           </>
         ) : (
@@ -552,6 +544,41 @@ export default function PartageSeance() {
           </View>
         )}
       </ScrollView>
+
+      {/* 14 décembre 2026 : les actions collées en bas, toujours visibles. Publier et Story en grand, le reste en petit */}
+      {elements.length ? (
+        <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 6, gap: 4, borderTopWidth: 1, borderTopColor: c.border, backgroundColor: c.background }}>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <Grande id="publier" icone="upload" label={traduire('Publier')} onPress={publier} t={tPublier} flex={1.5} />
+            <Grande id="story" icone="image" label={traduire('Story')} onPress={story} t={tStory} flex={1} />
+          </View>
+          <View style={{ flexDirection: 'row', gap: 4 }}>
+            <Petite id="enregistrer" icone="download" label={traduire('Enregistrer')} onPress={enregistrer} />
+            <Petite id="partager" icone="share" label={traduire('Partager ailleurs')} onPress={partager} />
+            <Petite id="texte" icone="text" label={traduire('Copier le texte')} onPress={texte} />
+          </View>
+        </View>
+      ) : null}
+
+      <FeuillePersonnaliser
+        visible={feuille === 'perso'}
+        onClose={() => setFeuille(null)}
+        fond={fond}
+        onFond={(f) => (f === 'photo' ? photoDepuisFeuille() : void choisirFond(f))}
+        onChangerPhoto={photoDepuisFeuille}
+        cacher={cacher}
+        onCacher={changerCacher}
+        ident={ident}
+        onStyle={
+          lienStyle
+            ? () => {
+                setFeuille(null);
+                router.push(lienStyle as never);
+              }
+            : null
+        }
+      />
+      <FeuillePublier visible={feuille === 'publier'} onClose={() => setFeuille(null)} dessinerImage={dessiner} resume={resume} onPartagerAilleurs={partager} />
     </View>
   );
 }

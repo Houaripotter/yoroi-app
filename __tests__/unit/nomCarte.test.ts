@@ -1,4 +1,4 @@
-import { choixEffectif, choixValide, nomSurCarte } from '@/lib/v2/partage/nomCarte';
+import { choixEffectif, choixValide, nettoyerNomLibre, nomSurCarte } from '@/lib/v2/partage/nomCarte';
 
 describe('nom sur les cartes', () => {
   it('lit seulement un des trois choix', () => {
@@ -24,5 +24,27 @@ describe('nom sur les cartes', () => {
   it('un pseudo choisi mais absent n’affiche jamais le prénom', () => {
     expect(nomSurCarte('pseudo', 'Houari', null)).toBe('');
     expect(nomSurCarte('pseudo', 'Houari', '')).toBe('');
+  });
+});
+
+describe('nom écrit à la main (14 décembre 2026)', () => {
+  it('accepte le choix « libre »', () => {
+    expect(choixValide('libre')).toBe('libre');
+    expect(choixEffectif('libre', 'hary')).toBe('libre');
+  });
+  it('écrit le nom tel quel, sans @ ajouté, 24 caractères au plus', () => {
+    expect(nomSurCarte('libre', 'Houari', 'hary', 'Hary le Kabuto')).toBe('Hary le Kabuto');
+    expect(nomSurCarte('libre', 'Houari', 'hary', '@kabuto')).toBe('@kabuto');
+    expect(nomSurCarte('libre', 'Houari', 'hary', 'a'.repeat(40))).toBe('a'.repeat(24));
+  });
+  it('un nom vide n’affiche rien, jamais le prénom à la place', () => {
+    expect(nomSurCarte('libre', 'Houari', 'hary', '')).toBe('');
+    expect(nomSurCarte('libre', 'Houari', 'hary', null)).toBe('');
+  });
+  it('nettoie retours à la ligne, espaces en trop et caractères invisibles', () => {
+    expect(nettoyerNomLibre('  Hary \n  Kabuto  ')).toBe('Hary Kabuto');
+    expect(nettoyerNomLibre('Ha​ry')).toBe('Ha ry');
+    expect(nettoyerNomLibre('‮abc')).toBe('abc');
+    expect(Array.from(nettoyerNomLibre('鎧'.repeat(30))).length).toBe(24);
   });
 });
