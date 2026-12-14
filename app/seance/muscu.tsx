@@ -115,6 +115,8 @@ import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSe
 import { decocherSerie, estCorrection, recocherSerie } from '@/lib/v2/seance/correctionRepos';
 import { encoreUnRecord, meilleursPourRecord, recalculerRecords, recordGagneParCorrection, serieDerniereValidee, tamponnerRecords } from '@/lib/v2/seance/recordsSeance';
 import { etatExo as etatExoListe, exosAuDessus, exosOublies, exosRestants, rappelRestants, type ExoRestant } from '@/lib/v2/seance/exosOublies';
+import { butDeObjectif, LIGNE_RESERVE, phraseBandeau } from '@/lib/v2/seance/butRepetitions';
+import { ButsRepetitions } from '@/components/yoroi/v2/seance/ButsRepetitions';
 import { avancementSeries } from '@/lib/v2/seance/avancementSeries';
 import { PastillesSeries } from '@/components/yoroi/v2/seance/PastillesSeries';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
@@ -700,6 +702,8 @@ export default function SeanceMuscu() {
     auDessusCle.current = cle;
     setAuDessus(ids);
   };
+  // 14 décembre 2026 : la feuille des buts (force, muscle, être tracé, endurance), ouverte depuis l'objectif de répétitions
+  const [butsFor, setButsFor] = useState<{ repsMin: number; repsMax: number } | null>(null);
   const mouvementReduit = useMouvementReduit();
   // 8 décembre 2026 : le réglage du coach (Off, Discret, Motivant) ; coupé, la série suivante n'a pas d'objectif du coach
   const [niveauCoach] = useNiveauCoach();
@@ -2096,6 +2100,8 @@ export default function SeanceMuscu() {
       ],
     );
   };
+  // 14 décembre 2026 : ton but (profil, programme de force), pour dire pourquoi l'objectif de répétitions
+  const butReps = butDeObjectif(objectifCoach({ objectifs: objectifsDuProfil(ctxRepos?.onboarding ?? []), programme: (draft.programme?.id ? programmeParId(draft.programme.id)?.objectif : null) ?? ctxRepos?.programme ?? null }));
   const barreOn = !draft.form && !restOn && !cardioActif && !(vueFocus && etapeEchauffement) && !modeListe;
   // 7 décembre 2026 (Houari : « en validant ma série, ça m'a fait sauter tout en bas de la page ») : en liste, la marge du
   // bas ne bouge plus avec le repos. Avant elle passait de 30 à 420 points au début du repos et revenait à 30 à sa fin :
@@ -2398,31 +2404,20 @@ export default function SeanceMuscu() {
                   {/* 7 décembre 2026 (Houari : « lourd avec 8, ou je me concentre sur les répétitions ? Les utilisateurs aussi, il
                       faut les guider ») : l'objectif de répétitions, et comment choisir sa charge, à un toucher */}
                   {!e.cardio && !fini && e.cible && e.cible.repsMax > 0 ? (
+                    // 14 décembre 2026 (Houari : « dis pourquoi selon mon but ») : la fourchette et pourquoi, selon ton but ;
+                    // un toucher ouvre les 4 buts, le tien en avant (lib/v2/seance/butRepetitions.ts)
                     <Pressable
-                      onPress={() => {
-                        const { repsMin: mn, repsMax: mx } = e.cible!;
-                        const but = mx <= 6 ? traduire('Ici, on vise la force : lourd, peu de répétitions.') : mx <= 12 ? traduire('Ici, on vise le muscle : une charge moyenne à lourde.') : traduire('Ici, on vise l’endurance du muscle : plus léger, plus de répétitions.');
-                        appAlert(
-                          traduire('Comment choisir ta charge'),
-                          [
-                            but,
-                            traduire('Prends une charge qui te permet {0} à {1} répétitions propres.', mn, mx),
-                            traduire('À la fin de la série, il doit t’en rester 1 ou 2 : c’est dur, mais tu ne vas pas jusqu’à l’échec.'),
-                            traduire('Tu dépasses {0} ? C’est trop léger : monte la charge à la série suivante.', mx),
-                            traduire('Tu n’arrives pas à {0} ? C’est trop lourd : baisse un peu.', mn),
-                            traduire('Le coach ajuste tout seul après chaque série, selon ton ressenti.'),
-                          ].join('\n\n'),
-                        );
-                      }}
+                      onPress={() => setButsFor({ repsMin: e.cible!.repsMin, repsMax: e.cible!.repsMax })}
                       accessibilityRole="button"
-                      accessibilityLabel={traduire('Comment choisir ta charge')}
+                      accessibilityLabel={`${traduire(phraseBandeau(butReps, e.cible.repsMin, e.cible.repsMax), e.cible.repsMin, e.cible.repsMax)} ${traduire(LIGNE_RESERVE)}`}
                       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 9, backgroundColor: pressed ? c.border : ton('creme').fond })}
                     >
                       <Ink size={15}>🎯</Ink>
                       <View style={{ flex: 1 }}>
-                        <Ink size={13.5} weight="black" color={ton('creme').encre}>{traduire('Objectif : {0} à {1} répétitions', e.cible.repsMin, e.cible.repsMax)}</Ink>
-                        <Ink size={12} weight="bold" color={ton('creme').encre} style={{ opacity: 0.85 }}>{traduire('Une charge où il t’en reste 1 ou 2 à la fin. Touche pour en savoir plus.')}</Ink>
+                        <Ink size={13.5} weight="black" color={ton('creme').encre}>{traduire(phraseBandeau(butReps, e.cible.repsMin, e.cible.repsMax), e.cible.repsMin, e.cible.repsMax)}</Ink>
+                        <Ink size={12} weight="bold" color={ton('creme').encre} style={{ opacity: 0.85 }}>{traduire(LIGNE_RESERVE)}</Ink>
                       </View>
+                      <Icon name="chevron" size={14} color={ton('creme').encre} strokeWidth={2.6} sticker={false} />
                     </Pressable>
                   ) : null}
                   {e.notes && !replie ? <Ink size={13} color={c.textSecondary} numberOfLines={2} style={{ paddingHorizontal: 4 }}>{e.notes}</Ink> : null}
@@ -3764,6 +3759,10 @@ export default function SeanceMuscu() {
         ) : null}
       </Sheet>
 
+      {/* 14 décembre 2026 : combien de répétitions et pourquoi, les 4 buts, le tien en avant */}
+      <Sheet visible={!!butsFor} onClose={() => setButsFor(null)} title={traduire('Combien de répétitions, et pourquoi')} scroll>
+        {butsFor ? <ButsRepetitions but={butReps} repsMin={butsFor.repsMin} repsMax={butsFor.repsMax} /> : null}
+      </Sheet>
       {/* 30 octobre 2026 (E) : remplacer un exercice, la raison puis une alternative a la fois */}
       <Sheet visible={!!remplacerFor} onClose={() => setRemplacerFor(null)} title={traduire('Remplacer l’exercice')}>
         {(() => {
