@@ -34,6 +34,8 @@ import { seancesRestantes } from '@/lib/v2/coach/assistant';
 import { joursPrevus } from '@/lib/v2/programmes/prochainesSeances';
 import { echauffementDuJour } from '@/lib/v2/programmes/echauffementGeneral';
 import { routeDuJour } from '@/lib/v2/programmes/lancer';
+import { ordonnerParPoste } from '@/lib/v2/programmes/ordrePostes';
+import { appliquerOrdreGarde, chargerOrdres, ordreDuJour, type OrdresGardes } from '@/lib/v2/programmes/ordreGarde';
 import { semaineDuProgramme } from '@/lib/v2/programmes/suivi';
 import { localISO } from '@/lib/v2/accueil/hydration';
 import { nomFr } from '@/lib/v2/seance/rechercheExo';
@@ -96,6 +98,8 @@ export function CoachDuJour({ trainings, partie, records, weeklyGoal = 0 }: { tr
   const [nuitMin, setNuitMin] = useState<number | null>(null);
   const [coches, setCoches] = useState<string[]>([]);
   const [forme, setForme] = useState<{ score: number; niveau: string } | null>(null);
+  // 14 décembre 2026 : l'ordre que tu as gardé pour une séance (ordreGarde.ts), pour que le plan suive ta séance
+  const [ordres, setOrdres] = useState<OrdresGardes>({});
   // 8 décembre 2026 : le score de récupération de l'Accueil, pour la bulle ; relu quand une donnée change
   useEffect(() => {
     if (!bulle) return;
@@ -122,6 +126,9 @@ export function CoachDuJour({ trainings, partie, records, weeklyGoal = 0 }: { tr
         const n = l[0];
         if (vivant && n && (n.date ?? '').slice(0, 10) === jour && n.duration > 0) setNuitMin(n.duration);
       })
+      .catch(() => {});
+    chargerOrdres()
+      .then((o) => vivant && setOrdres(o))
       .catch(() => {});
     AsyncStorage.getItem(CLE_RECUP)
       .then((v) => {
@@ -213,12 +220,14 @@ export function CoachDuJour({ trainings, partie, records, weeklyGoal = 0 }: { tr
     const ech = v.muscu && v.jp.jour ? echauffementDuJour(v.jp.jour) : null;
     return planDuJour({
       echauffementMin: ech?.minutes ?? null,
-      exos: v.exos.filter((e) => !e.fin).map((e) => ({ nom: e.nom, kg: e.kg, vise: e.vise, secondes: !!e.secondes, cardio: !!e.minutes })),
+      // 14 décembre 2026 (Houari) : le même ordre que la séance, exercices d'un même poste à la suite (ordrePostes.ts),
+      // puis l'ordre que tu as gardé (ordreGarde.ts), qui a le dernier mot
+      exos: appliquerOrdreGarde(ordonnerParPoste(v.exos.filter((e) => !e.fin)), ordreDuJour(ordres, d?.p.id, v.jp.jour?.id)).map((e) => ({ nom: e.nom, kg: e.kg, vise: e.vise, secondes: !!e.secondes, cardio: !!e.minutes })),
       cardio: v.cardio,
       nomExo: (n) => sansTiret(traduire(nomFr(n))),
       charge: (kg) => texteCharge(kg, unite),
     });
-  }, [seanceAujourdhui, v, unite]);
+  }, [seanceAujourdhui, v, unite, ordres, d]);
 
   const commencer = () => {
     if (!v || !d) return;
