@@ -70,7 +70,7 @@ import { PlusPastille } from '@/components/yoroi/v2/accueil/kit';
 import { carteBlanche, ton, tonDuRang } from '@/components/yoroi/v2/seance/pastel';
 import type { TonSeance } from '@/components/yoroi/v2/seance/pastel';
 import { intensite, niveauRpe } from '@/lib/v2/intensite';
-import { traduire } from '@/lib/i18n/tr';
+import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 import { programmeParId } from '@/lib/v2/programmes/catalogue';
 import { ExoDemo } from '@/components/yoroi/v2/seance/ExoDemo';
 import { GuideExo } from '@/components/yoroi/v2/programmes/GuideExo';
@@ -114,6 +114,7 @@ import { DUREE_PASTILLE_MS, PastilleAjout, SeriePrevue } from '@/components/yoro
 import { correctionPossible, corrigerSerie } from '@/lib/v2/seances/correctionSerie';
 import { decocherSerie, estCorrection, recocherSerie } from '@/lib/v2/seance/correctionRepos';
 import { encoreUnRecord, meilleursPourRecord, recalculerRecords, recordGagneParCorrection, serieDerniereValidee, tamponnerRecords } from '@/lib/v2/seance/recordsSeance';
+import { etatExo as etatExoListe, exosAuDessus, exosOublies, exosRestants, rappelRestants, type ExoRestant } from '@/lib/v2/seance/exosOublies';
 import { avancementSeries } from '@/lib/v2/seance/avancementSeries';
 import { PastillesSeries } from '@/components/yoroi/v2/seance/PastillesSeries';
 import { SonnerieFinRepos } from '@/components/yoroi/v2/seance/SonnerieFinRepos';
@@ -684,6 +685,21 @@ export default function SeanceMuscu() {
   // 7 décembre 2026 : en liste, la place de chaque carte d'exercice (pour se poser sur le suivant quand un exercice finit)
   const listeY = useRef(0);
   const cartesListe = useRef<Record<string, { y: number; h: number }>>({});
+  /**
+   * 14 décembre 2026 (Houari : « j'ai ouvert le cardio en laissant un exercice, puis je l'ai supprimé sans le voir ») :
+   * les cartes d'exercice passées au dessus de l'écran, pour le rappel du haut « Il te reste... »
+   * (lib/v2/seance/exosOublies.ts). Mis à jour seulement quand une carte franchit le haut de l'écran.
+   */
+  const [auDessus, setAuDessus] = useState<string[]>([]);
+  const auDessusCle = useRef('');
+  const [hautListe, setHautListe] = useState(0);
+  const majAuDessus = () => {
+    const ids = exosAuDessus(cartesListe.current, listeY.current, scrollY.current);
+    const cle = ids.join('|');
+    if (cle === auDessusCle.current) return;
+    auDessusCle.current = cle;
+    setAuDessus(ids);
+  };
   const mouvementReduit = useMouvementReduit();
   // 8 décembre 2026 : le réglage du coach (Off, Discret, Motivant) ; coupé, la série suivante n'a pas d'objectif du coach
   const [niveauCoach] = useNiveauCoach();
@@ -2026,6 +2042,60 @@ export default function SeanceMuscu() {
   const cardioActif = !!current?.cardio && activeIndex >= 0;
   // 7 décembre 2026 : pendant l'étape d'échauffement, ses propres boutons ; la barre revient au premier exercice
   const modeListe = !draft.form && vueListe && !!current;
+  // 14 décembre 2026 : les exercices pas finis, ceux dépassés sans être faits, et ceux passés au dessus de l'écran
+  const idEnCoursListe = modeListe ? exerciceEnCoursListe(draft.exercises, current?.id ?? null) : null;
+  const restantsSeance = exosRestants(draft.exercises);
+  const oubliesListe = modeListe ? exosOublies(draft.exercises, idEnCoursListe) : new Set<string>();
+  const rappelHaut = modeListe ? rappelRestants(restantsSeance, auDessus) : [];
+  const nomCourt = (r: ExoRestant) => sansTiret(traduire(nomFr(sansPrise(r.name).base)));
+  const listeManque = (l: readonly ExoRestant[]) => l.map((r) => (r.etat === 'partiel' ? `${nomCourt(r)} (${traduire('{0} sur {1} séries', r.faites, r.total)})` : nomCourt(r))).join(', ');
+  /** Va à un exercice pas fait : il devient l'exercice en cours, la page s'y pose */
+  const allerVers = (id: string) => {
+    update((d) => allerAExercice(d, id));
+    if (!vueListe) setVueListe(true);
+    allerEnHautDe(id);
+  };
+  /** « Ouvrir le cardio » : un exercice de musculation pas fait le dit avant (Y aller, ou Plus tard et le cardio s'ouvre) */
+  const ouvrirCardio = (id: string) => {
+    const ouvrir = () => { update((d) => allerAExercice(d, id)); setVueListe(false); };
+    const manque = exosRestants(draft.exercises, { muscu: true });
+    if (!manque.length) return ouvrir();
+    appAlert(
+      traduire('Tu n’as pas fait : {0}', listeManque(manque)),
+      manque.length > 1 ? traduire('Tu les fais avant le cardio ?') : traduire('Tu le fais avant le cardio ?'),
+      [
+        { text: traduire('Plus tard'), style: 'cancel', onPress: ouvrir },
+        { text: traduire('Y aller'), style: 'primary', onPress: () => allerVers(manque[0].id) },
+      ],
+    );
+  };
+  /** « Terminer » : ce qui manque est listé avant (Y aller, ou Terminer quand même) */
+  const demanderFin = () => {
+    const manque = draft.form ? [] : restantsSeance;
+    if (!manque.length) return setFinishOpen(true);
+    appAlert(
+      traduire('Tu n’as pas fait : {0}', listeManque(manque)),
+      manque.length > 1 ? traduire('Tu les fais avant de terminer ?') : traduire('Tu le fais avant de terminer ?'),
+      [
+        { text: traduire('Terminer quand même'), style: 'cancel', onPress: () => setFinishOpen(true) },
+        { text: traduire('Y aller'), style: 'primary', onPress: () => allerVers(manque[0].id) },
+      ],
+    );
+  };
+  /** Supprimer un exercice pas fait (ou pas fini) se confirme d'un toucher ; un exercice fait part tout de suite */
+  const supprimerExercice = (ex: LiveExercise) => {
+    setMenuFor(null);
+    const etat = etatExoListe(ex);
+    if (etat === 'fini' || !ex.sets.some((x) => x.type !== 'warmup')) return removeExercise(ex.id);
+    appAlert(
+      traduire('Supprimer {0} ?', sansTiret(traduire(nomFr(sansPrise(ex.name).base)))),
+      etat === 'partiel' ? traduire('Tu ne l’as pas fini.') : traduire('Tu ne l’as pas encore fait.'),
+      [
+        { text: traduire('Garder'), style: 'cancel' },
+        { text: traduire('Supprimer'), style: 'destructive', onPress: () => removeExercise(ex.id) },
+      ],
+    );
+  };
   const barreOn = !draft.form && !restOn && !cardioActif && !(vueFocus && etapeEchauffement) && !modeListe;
   // 7 décembre 2026 (Houari : « en validant ma série, ça m'a fait sauter tout en bas de la page ») : en liste, la marge du
   // bas ne bouge plus avec le repos. Avant elle passait de 30 à 420 points au début du repos et revenait à 30 à sa fin :
@@ -2095,7 +2165,7 @@ export default function SeanceMuscu() {
         {/* 7 décembre 2026 : l'écran qui ne s'éteint pas, à côté du coach vocal */}
         {!draft.form ? <BoutonEcranAllume /> : null}
         {!draft.form ? <BoutonCoachVocal /> : null}
-        <BoutonPrincipal onPress={() => setFinishOpen(true)} hauteur={46} rayon={16} compact tailleTexte={15} lignes={1} label={draft.form ? traduire('Enregistrer') : traduire('Terminer')} />
+        <BoutonPrincipal onPress={demanderFin} hauteur={46} rayon={16} compact tailleTexte={15} lignes={1} label={draft.form ? traduire('Enregistrer') : traduire('Terminer')} />
       </View>
 
       <FicheExercice exo={apercu?.fiche ?? null} onClose={() => setApercu(null)}>
@@ -2180,7 +2250,7 @@ export default function SeanceMuscu() {
         </View>
       ) : null}
 
-      <ScrollView ref={scrollRef} onScroll={(e) => { scrollY.current = e.nativeEvent.contentOffset.y; }} onContentSizeChange={(_w, h) => { contenuH.current = h; }} scrollEventThrottle={32} onLayout={(e) => { vueH.current = e.nativeEvent.layout.height; }} contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: bottomSpace, gap: 12 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="interactive" showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} onScroll={(e) => { scrollY.current = e.nativeEvent.contentOffset.y; majAuDessus(); }} onContentSizeChange={(_w, h) => { contenuH.current = h; }} scrollEventThrottle={32} onLayout={(e) => { vueH.current = e.nativeEvent.layout.height; const y = e.nativeEvent.layout.y; if (y !== hautListe) setHautListe(y); }} contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: bottomSpace, gap: 12 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="interactive" showsVerticalScrollIndicator={false}>
         {!draft.form && !vueListe && current ? (
           <Pressable onPress={() => setVueListe(true)} accessibilityRole="button" accessibilityLabel={traduire('Tous les exercices')} hitSlop={6} style={({ pressed }) => ({ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: pressed ? c.border : c.accentTint })}>
             <Icon name="back" size={14} color={c.accentText} strokeWidth={2.6} />
@@ -2230,12 +2300,20 @@ export default function SeanceMuscu() {
               const replie = fini && !e.cardio && !finisOuverts.includes(e.id);
               const vertFini = theme.isDark ? '#3FAF74' : '#2E9E5B';
               const fondFini = theme.isDark ? 'rgba(143,224,180,0.10)' : '#F1FAF4';
+              // 14 décembre 2026 : dépassé sans être fini, il garde un contour orange doux et « Pas encore fait »
+              const oublie = !enCoursE && !fini && oubliesListe.has(e.id);
+              const orangeDoux = theme.isDark ? '#F0A58C' : '#F2A07B';
               return (
-                <View key={e.id} onLayout={(ev) => { cartesListe.current[e.id] = { y: ev.nativeEvent.layout.y, h: ev.nativeEvent.layout.height }; }} style={[carteBlanche(c.surface, c.divider), { padding: enCoursE ? 14 : 12, gap: 10, borderRadius: 24 }, enCoursE ? { borderWidth: 2.5, borderColor: c.accent, shadowColor: c.accent, shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 } : fini ? { backgroundColor: fondFini, borderWidth: 1.5, borderColor: vertFini } : null]}>
+                <View key={e.id} onLayout={(ev) => { cartesListe.current[e.id] = { y: ev.nativeEvent.layout.y, h: ev.nativeEvent.layout.height }; }} style={[carteBlanche(c.surface, c.divider), { padding: enCoursE ? 14 : 12, gap: 10, borderRadius: 24 }, enCoursE ? { borderWidth: 2.5, borderColor: c.accent, shadowColor: c.accent, shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 } : fini ? { backgroundColor: fondFini, borderWidth: 1.5, borderColor: vertFini } : oublie ? { borderWidth: 2, borderColor: orangeDoux } : null]}>
                   {enCoursE ? (
                     <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, backgroundColor: c.accent }}>
                       <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: '#FFFFFF' }} />
                       <Ink size={11} weight="black" color="#FFFFFF" style={{ letterSpacing: 1 }}>{traduire('EN COURS')}</Ink>
+                    </View>
+                  ) : oublie ? (
+                    <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, backgroundColor: ton('peche').fond }}>
+                      <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: orangeDoux }} />
+                      <Ink size={11.5} weight="black" color={ton('peche').encre}>{traduire('Pas encore fait')}</Ink>
                     </View>
                   ) : null}
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -2349,7 +2427,7 @@ export default function SeanceMuscu() {
                   ) : null}
                   {e.notes && !replie ? <Ink size={13} color={c.textSecondary} numberOfLines={2} style={{ paddingHorizontal: 4 }}>{e.notes}</Ink> : null}
                   {replie ? null : e.cardio ? (
-                    <BoutonPrincipal label={traduire('Ouvrir le cardio')} hauteur={50} rayon={16} tailleTexte={15} onPress={() => { update((d) => allerAExercice(d, e.id)); setVueListe(false); }} />
+                    <BoutonPrincipal label={traduire('Ouvrir le cardio')} hauteur={50} rayon={16} tailleTexte={15} onPress={() => ouvrirCardio(e.id)} />
                   ) : (
                     <ListeSeries
                       nom={sansPrise(e.name).base}
@@ -2403,7 +2481,7 @@ export default function SeanceMuscu() {
               <Icon name="plus" size={18} color={c.accentText} strokeWidth={2.6} />
               <Ink size={15} weight="extraBold" color={c.accentText}>{traduire('Ajouter un exercice')}</Ink>
             </Pressable>
-            <BoutonPrincipal label={traduire('Terminer la séance')} onPress={() => setFinishOpen(true)} />
+            <BoutonPrincipal label={traduire('Terminer la séance')} onPress={demanderFin} />
           </Pressable>
         ) : vueFocus ? (
           (() => {
@@ -3202,6 +3280,22 @@ export default function SeanceMuscu() {
         ) : null}
       </ScrollView>
 
+      {/* 14 décembre 2026 (Houari : « j'ai laissé un exercice sans le voir ») : plus bas dans la liste, les exercices pas
+          finis restés au dessus de l'écran se rappellent en haut ; un toucher y remonte */}
+      {modeListe && rappelHaut.length > 0 ? (
+        <Pressable
+          onPress={() => { selectionAsync().catch(() => {}); allerEnHautDe(rappelHaut[0].id); }}
+          accessibilityRole="button"
+          accessibilityLabel={traduirePluriel(rappelHaut.length, rappelHaut.length > 1, 'Il te reste {0} exercice : {1}', 'Il te reste {0} exercices : {1}', rappelHaut.length, rappelHaut.map(nomCourt).join(', '))}
+          style={({ pressed }) => ({ position: 'absolute', top: hautListe + 6, left: 16, right: 16, zIndex: 20, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 14, borderRadius: 16, opacity: pressed ? 0.8 : 1, backgroundColor: ton('peche').fond, shadowColor: '#1D2033', shadowOpacity: 0.14, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 6 })}
+        >
+          <Icon name="up" size={15} color={ton('peche').encre} strokeWidth={2.8} sticker={false} />
+          <Ink size={13.5} weight="black" color={ton('peche').encre} numberOfLines={1} style={{ flex: 1 }}>
+            {traduirePluriel(rappelHaut.length, rappelHaut.length > 1, 'Il te reste {0} exercice : {1}', 'Il te reste {0} exercices : {1}', rappelHaut.length, rappelHaut.map(nomCourt).join(', '))}
+          </Ink>
+        </Pressable>
+      ) : null}
+
       {/* 24 octobre 2026 : la barre d'action fixe, toujours visible (Houari : « pour passer a l'exercice suivant c'est chaud a voir ») */}
       {barreOn ? (
         <BarreAction
@@ -3233,7 +3327,7 @@ export default function SeanceMuscu() {
           }}
           onApercu={() => nextEx && ouvrirApercu(nextEx)}
           vignette={nextEx ? <VignetteExo nom={sansPrise(nextEx.name).base} muscle={nextEx.muscle} cardio={!!nextEx.cardio} taille={40} /> : null}
-          onTerminer={() => setFinishOpen(true)}
+          onTerminer={demanderFin}
           onAjouter={() => setPickerOpen(true)}
         />
       ) : null}
@@ -3641,7 +3735,7 @@ export default function SeanceMuscu() {
                 setChangerFor({ id: menuEx.id, mode: 'changer' });
               }} />
             ) : null}
-            <MenuRow icon="trash" label={traduire("Supprimer l’exercice")} danger onPress={() => removeExercise(menuEx.id)} />
+            <MenuRow icon="trash" label={traduire("Supprimer l’exercice")} danger onPress={() => supprimerExercice(menuEx)} />
           </View>
         ) : null}
       </Sheet>
