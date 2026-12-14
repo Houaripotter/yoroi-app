@@ -62,7 +62,9 @@ import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 import type { JourProgramme, Programme } from '@/lib/v2/programmes/types';
 import { cardioPrevu, libelleCardio, typeDeNom } from '@/lib/v2/seances/cardioJour';
 import { liensGardes, retenirHabitudes } from '@/lib/v2/seances/habitudesFin';
-import { chargerEnchainements } from '@/lib/v2/programmes/enchainements';
+import { chargerEnchainements, type Enchainements } from '@/lib/v2/programmes/enchainements';
+import { chargerOrdres, type OrdresGardes } from '@/lib/v2/programmes/ordreGarde';
+import { ordreDeLaSeance } from '@/lib/v2/programmes/ordreSeance';
 import { SuggestionHabitude } from '@/components/yoroi/v2/programmes/SuggestionHabitude';
 import { chargerEcartes, nomsEcartes } from '@/lib/v2/seances/exercicesEcartes';
 import { chargerMachinesPerso } from '@/lib/v2/seances/machinesPerso';
@@ -79,6 +81,9 @@ export type Donnees = {
   regions: Region[];
   ecartes: string[];
   perso: MachinePerso[];
+  /** 14 décembre 2026 : les supersets et ajouts gardés, et l'ordre que tu as gardé, pour l'ordre réel des séances (ordreSeance.ts) */
+  blocs?: Enchainements;
+  ordres?: OrdresGardes;
 };
 
 const le = (iso: string) => new Date(`${iso}T12:00:00`);
@@ -114,12 +119,14 @@ export function useProchaines(o: { completer?: boolean } = {}): { d: Donnees | n
         ]);
         if (!vivant) return;
         // 1er novembre 2026 : tes abdos et ton cardio habituels, lus avant de préparer tes séances (habitudesFin.ts)
-        retenirHabitudes(trainings ?? [], new Date(), liensGardes(await chargerEnchainements().catch(() => ({}))));
+        const blocs = await chargerEnchainements().catch((): Enchainements => ({}));
+        retenirHabitudes(trainings ?? [], new Date(), liensGardes(blocs));
+        const ordres = await chargerOrdres().catch((): OrdresGardes => ({}));
         if (!vivant) return;
         setD({
           actif, p, pp: liste.find((x) => x.id === actif.id) ?? null, trainings: trainings ?? [], materiel, machines,
           regions: unirRegions(regionsDesBlessures((blessures ?? []) as { zone_id: string; status?: string }[]), actif.douleurs),
-          ecartes: Array.from(nomsEcartes(ecartes)), perso,
+          ecartes: Array.from(nomsEcartes(ecartes)), perso, blocs, ordres,
         });
       } catch {
         if (vivant) setD(null);
@@ -147,9 +154,13 @@ export function vueDuJour(d: Donnees, jp: JourPrevu): VueJour {
   const pt = jourPourToi(brut, d.materiel, d.regions, d.machines, remplacementsLe(actif.remplacements, actif.changementsDates, jp.date), { fin: actif.fin, materiel: p.materiel, programme: p });
   const fin = pt as unknown as AvecFin;
   const legere = estSemaineLegere(actif, le(jp.date));
-  const exos: ExoVu[] = pt.exos.map((e, i) => {
+  // 14 décembre 2026 : l'ordre réel de la séance, le même que la séance (ordreSeance.ts) : supersets gardés, postes,
+  // gros mouvements d'abord, puis l'ordre que tu as gardé ; chaque exercice garde sa case (index) pour « Changer »
+  const ranges = ordreDeLaSeance(pt.exos.map((e, i) => ({ ...e, caseJour: i })), { blocs: d.blocs, ordres: d.ordres, programme: p.id, jour: brut.id });
+  const exos: ExoVu[] = ranges.map(({ caseJour, ajoutBloc: _a, ...e }) => {
     const ch = chargeProposee(e, d.trainings, legere);
-    return { ...e, kg: ch.kg, vise: ch.reps, ...(i < brut.exos.length && !(e as { fin?: true }).fin ? { index: i } : {}), ...(e.perso ? { change: true } : {}) };
+    const i = typeof caseJour === 'number' ? caseJour : -1;
+    return { ...e, kg: ch.kg, vise: ch.reps, ...(i >= 0 && i < brut.exos.length && !(e as { fin?: true }).fin ? { index: i } : {}), ...(e.perso ? { change: true } : {}) };
   });
   const cardioExo = exos.find(estExoCardio);
   const cardio = cardioExo

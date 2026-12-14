@@ -40,8 +40,8 @@ import { getActiveInjuries, getClubs, getProfile, getTrainingById, getTrainings,
 import type { Exercise } from '@/lib/database';
 import { MUSCLES, getSportName } from '@/lib/sports';
 import { EtatVide } from '@/components/yoroi/v2/ui/EtatVide';
-import { regrouperParPoste } from '@/lib/v2/programmes/ordrePostes';
-import { appliquerOrdreGarde, chargerOrdres, garderOrdre, ordreDuJour } from '@/lib/v2/programmes/ordreGarde';
+import { ordreDeLaSeance } from '@/lib/v2/programmes/ordreSeance';
+import { chargerOrdres, garderOrdre } from '@/lib/v2/programmes/ordreGarde';
 import { montrerToast } from '@/lib/v2/actualiser/toast';
 import { ficheDe } from '@/lib/v2/programmes/fiches';
 import { logger } from '@/lib/security/logger';
@@ -182,7 +182,7 @@ import { changerDansSeance, musclePour } from '@/lib/v2/seances/changerExo';
 import { chargerMachinesPerso, machineDe, machinesEnMemoire } from '@/lib/v2/seances/machinesPerso';
 import { ajouterAuGroupe, apresSerie, delier, estEnGroupe, groupeDe, lierAuSuivant, nettoyerEnchaines } from '@/lib/v2/seances/superset';
 import { AjoutAuBloc, EnTeteSuperset, PastilleGroupe } from '@/components/yoroi/v2/seance/BlocSuperset';
-import { appliquerEnchainements, avecAjout, avecLien, blocDuJour, chargerEnchainements, cleJour, modifierEnchainements, sansExoDuBloc } from '@/lib/v2/programmes/enchainements';
+import { avecAjout, avecLien, chargerEnchainements, cleJour, modifierEnchainements, sansExoDuBloc } from '@/lib/v2/programmes/enchainements';
 import type { Enchainements } from '@/lib/v2/programmes/enchainements';
 import type { ExoProgramme } from '@/lib/v2/programmes/types';
 import { remplacerExercice } from '@/lib/v2/programmes/suivi';
@@ -445,7 +445,8 @@ export default function SeanceMuscu() {
             // 31 octobre 2026 : les exercices ajoutes au bloc et les liens (superset) gardes pour ce jour du programme
             // 6 décembre 2026 (Houari) : les exercices d'un même poste (banc, poulie, rack) se suivent (ordrePostes.ts)
             // 12 décembre 2026 (Hevy 3.5.0) : puis l'ordre que tu as choisi de garder pour ce jour (ordreGarde.ts), il passe en dernier
-            const exosJour = appliquerOrdreGarde(regrouperParPoste(appliquerEnchainements(jour.exos, blocDuJour(await blocsP, prog?.id, jour.id))), ordreDuJour(await ordresP, prog?.id, jour.id));
+            // 14 décembre 2026 : la même fonction que la carte du jour et les pages de programme (ordreSeance.ts)
+            const exosJour = ordreDeLaSeance(jour.exos, { blocs: await blocsP, ordres: await ordresP, programme: prog?.id, jour: jour.id });
             exercises = exosJour.map((e, iExo) => {
               // 30 octobre 2026 : la brique Cardio de ta semaine (lib/v2/programmes/briques.ts) : l'exercice cardio et son chrono
               if (e.minutes && estCardioFin(e.nom)) {

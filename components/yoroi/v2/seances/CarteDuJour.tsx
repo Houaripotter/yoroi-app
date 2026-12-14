@@ -32,7 +32,9 @@ import Svg, { Path } from 'react-native-svg';
 import { useRouter } from 'expo-router';
 import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
-import { regrouperParPoste } from '@/lib/v2/programmes/ordrePostes';
+import { ordreDeLaSeance } from '@/lib/v2/programmes/ordreSeance';
+import { chargerEnchainements, type Enchainements } from '@/lib/v2/programmes/enchainements';
+import { chargerOrdres, type OrdresGardes } from '@/lib/v2/programmes/ordreGarde';
 import { BoutonPrincipal } from '@/components/yoroi/v2/ui/BoutonPrincipal';
 import { ExoDemo } from '@/components/yoroi/v2/seance/ExoDemo';
 import { useIllustrations } from '@/components/yoroi/v2/stickers';
@@ -299,6 +301,8 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
   const [ctx, setCtx] = useState<Contexte>({ materiel: null, machines: null, regions: [] });
   const [formeJour, setFormeJour] = useState<FormeJour>({ formeMatin: null, nuitMinutes: null, recup: null });
   const [pourquoiForme, setPourquoiForme] = useState<RaisonCoach | null>(null);
+  // 14 décembre 2026 : les supersets et l'ordre que tu as gardés, pour montrer les exercices dans l'ordre réel de la séance
+  const [rangement, setRangement] = useState<{ blocs: Enchainements; ordres: OrdresGardes }>({ blocs: {}, ordres: {} });
 
   useEffect(() => {
     let vivant = true;
@@ -307,8 +311,9 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
         const a = await chargerProgrammeActif();
         // ton programme construit (« Je construis le mien ») est lu avant d'être cherché, comme dans la séance
         if (a && estProgrammePerso(a.id)) await chargerProgrammesPerso().catch(() => []);
-        const [materiel, machines, blessures] = await Promise.all([chargerMateriel().catch(() => null), chargerMachines().catch(() => null), getActiveInjuries().catch(() => [])]);
+        const [materiel, machines, blessures, blocs, ordres] = await Promise.all([chargerMateriel().catch(() => null), chargerMachines().catch(() => null), getActiveInjuries().catch(() => []), chargerEnchainements().catch((): Enchainements => ({})), chargerOrdres().catch((): OrdresGardes => ({}))]);
         if (!vivant) return;
+        setRangement({ blocs, ordres });
         setCtx({ materiel, machines, regions: regionsDesBlessures((blessures ?? []) as { zone_id: string; status?: string }[]) });
         setActif(a);
         // 29 novembre 2026 : ta nuit, ta forme du matin et ta récupération, lues sans bloquer la carte
@@ -328,9 +333,15 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
     };
     void charger();
     const sub = DeviceEventEmitter.addListener(PROGRAMME_CHANGED_EVENT, () => void charger());
+    // une séance finie peut avoir gardé un nouvel ordre ou un superset : seulement eux sont relus
+    const subOrdre = DeviceEventEmitter.addListener('YOROI_DATA_CHANGED', () => {
+      void Promise.all([chargerEnchainements().catch((): Enchainements => ({})), chargerOrdres().catch((): OrdresGardes => ({}))])
+        .then(([blocs, ordres]) => { if (vivant) setRangement({ blocs, ordres }); });
+    });
     return () => {
       vivant = false;
       sub.remove();
+      subOrdre.remove();
     };
   }, []);
 
@@ -461,7 +472,7 @@ export function CarteDuJour({ trainings, weeklyGoal, femme, next, onCoach, dispo
         ) : null}
         {muscu ? (
           <TroisExos
-            exos={regrouperParPoste(jour.exos).slice(0, 3)}
+            exos={ordreDeLaSeance(jour.exos, { ...rangement, programme: p.id, jour: jour.id }).slice(0, 3)}
             pied={monte ? (
           <View style={{ alignSelf: 'center', maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 14, backgroundColor: menthe.fond, paddingHorizontal: 10, paddingVertical: 6 }}>
             <Svg width={14} height={14} viewBox="0 0 24 24"><Path d="M6 15l6-6 6 6" stroke={menthe.texte} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" /></Svg>

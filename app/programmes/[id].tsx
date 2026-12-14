@@ -92,6 +92,7 @@ import { guideCharge } from '@/lib/v2/programmes/charge';
 import type { ProgrammeActif } from '@/lib/v2/programmes/suivi';
 import { traduire, traduirePluriel } from '@/lib/i18n/tr';
 // 1er novembre 2026 : la page jour par jour
+import { ordreDeLaSeance } from '@/lib/v2/programmes/ordreSeance';
 import { useProchaines, vueDuJour } from '@/app/programmes/prochaines';
 import { BandeJours, FeuilleReglage, JourChoisi, LienDeuxSemaines, ProgresProgramme, ReglagesProgramme, TitrePartie } from '@/components/yoroi/v2/programmes/JourParJour';
 import type { LigneProgres, ReglageLigne } from '@/components/yoroi/v2/programmes/JourParJour';
@@ -888,18 +889,23 @@ export default function ProgrammeDetail() {
         ) : (
           <View style={{ gap: 10 }}>
             {enCours && jVu.exos.length ? <Ink size={12} weight="bold" color={pal.texte3} style={{ paddingHorizontal: 4 }}>{traduire('Un exercice ne te va pas ? Touche « Changer » pour en choisir un autre.')}</Ink> : null}
-            {jVu.exos.map((e, k) => (
-              <LigneExo
-                key={`${jVu.id}${e.nom}${k}`}
-                carte
-                k={k}
-                e={e}
-                premier={k === 0}
-                raison={e.remplace && materiel && !e.zone ? raisonRemplacement(e.remplace, materiel) : ''}
-                onChanger={enCours && k < jBrutVu.exos.length ? () => { tap(); setAChanger({ jourId: jVu.id, index: k, muscle: jBrutVu.exos[k]?.muscle ?? e.muscle, original: jBrutVu.exos[k]?.nom ?? e.nom, nom: e.nom }); } : undefined}
-                onRevenir={enCours && e.perso ? () => { tap(); void remplacerExercice(jVu.id, k, null); } : undefined}
-              />
-            ))}
+            {/* 14 décembre 2026 : l'ordre réel de la séance, le même que la séance (ordreSeance.ts) : supersets gardés,
+                postes, gros mouvements d'abord, puis l'ordre que tu as gardé. Chaque exercice garde sa case pour « Changer ». */}
+            {ordreDeLaSeance(jVu.exos.map((e, caseJour) => ({ ...e, caseJour })), { blocs: donnees?.blocs, ordres: donnees?.ordres, programme: p.id, jour: jVu.id }).map(({ caseJour, ajoutBloc: _a, ...e }, rang) => {
+              const k = typeof caseJour === 'number' ? caseJour : -1;
+              return (
+                <LigneExo
+                  key={`${jVu.id}${e.nom}${rang}`}
+                  carte
+                  k={rang}
+                  e={e}
+                  premier={rang === 0}
+                  raison={e.remplace && materiel && !e.zone ? raisonRemplacement(e.remplace, materiel) : ''}
+                  onChanger={enCours && k >= 0 && k < jBrutVu.exos.length ? () => { tap(); setAChanger({ jourId: jVu.id, index: k, muscle: jBrutVu.exos[k]?.muscle ?? e.muscle, original: jBrutVu.exos[k]?.nom ?? e.nom, nom: e.nom }); } : undefined}
+                  onRevenir={enCours && e.perso && k >= 0 ? () => { tap(); void remplacerExercice(jVu.id, k, null); } : undefined}
+                />
+              );
+            })}
             {jVu.finCardio ? (
               <CarteEnPlus icone="steps" k={1} surtitre={traduire('Puis, en fin de séance')} titre={libelleCardio(jVu.finCardioType ?? 'marche_inclinee', jVu.finCardio.minutes)} texte={traduire(jVu.finCardio.consigne)} />
             ) : null}
