@@ -436,7 +436,7 @@ export default function Reglages() {
         <Card>
           {/* 12 décembre 2026 (Hevy 3.5.0) : Santé, montre, balance, imports, cloud, appareils, Amis et INRO réunis sur une page */}
           <ValueRow first tint={TUILE.bleu} icon="sync" sticker="sante_appareils" label={traduire('Apps et appareils connectés')} sub={Platform.OS === 'android' ? traduire('Health Connect, balance, imports, cloud, Amis') : traduire('Apple Santé, montre, balance, imports, iCloud, Amis')} onPress={() => go('/settings/integrations')} />
-          <ValueRow tint={TUILE.ardoise} icon="save" sticker="donnees" label={traduire("Données et sauvegardes")} sub={boutonRapide.sousTitre ?? backupSub} valueColor={boutonRapide.sousTitre ? c.warning : backupLate ? c.accent : undefined} onPress={() => go('/settings/sauvegardes')} action={<MiniAction label={boutonRapide.libelle} onPress={actionRapide} busy={backingUp} />} />
+          <ValueRow tint={TUILE.ardoise} icon="save" sticker="donnees" label={traduire("Données et sauvegardes")} sub={boutonRapide.sousTitre ?? backupSub} valueColor={boutonRapide.sousTitre ? c.goldDeep : backupLate ? c.accent : undefined} onPress={() => go('/settings/sauvegardes')} action={<MiniAction label={boutonRapide.libelle} onPress={actionRapide} busy={backingUp} />} />
           <ValueRow tint={TUILE.ardoise} icon="info" sticker="info" label={traduire('Mes infos')} sub={traduire('Ton identifiant et ta version, à copier')} onPress={() => go('/settings/mes-infos')} />
         </Card>
 

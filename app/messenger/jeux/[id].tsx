@@ -348,7 +348,7 @@ export default function Jeux() {
       <AppText style={s.enonce}>{duel.titre}</AppText>
       <AppText style={s.texte}>{duel.accroche}</AppText>
       <View style={{ flexDirection: 'row', gap: 10, justifyContent: 'center' }}>
-        <Xb label="Ouvrir le Versus" fort onPress={() => router.push({ pathname: '/screens/duel', params: { id: duel.id } })} />
+        <Xb label="Ouvrir le Versus" fort onPress={() => router.push({ pathname: '/screens/duel', params: { id: duel.id } } as any)} />
         <Xb label="Le lancer à l'autre" onPress={async () => { try { await api.envoyer(id, 'texte', `Versus du jour : ${duel.titre} Tu sais les distinguer ?`); } catch {} }} />
       </View>
     </View>

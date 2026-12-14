@@ -180,6 +180,10 @@ export const DUEL = {
 export function identiteFictive(genre: 'h' | 'f'): CardIdentity {
   return {
     name: NOM,
+    nomCarte: NOM,
+    choixNom: 'prenom',
+    pseudo: null,
+    nomLibre: '',
     photo: null,
     personnage: genre === 'f' ? 'guerrier_f' : 'guerrier_h',
     genre,
