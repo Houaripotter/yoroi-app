@@ -25,6 +25,7 @@
  */
 import type { NomEvenement } from './telemetry';
 import { ONBOARDING_NEUF_ACTIF, ORDRE_MESURE_NEUF, TRANCHES_TEMPS } from '@/lib/v2/onboarding/interrupteur';
+import { estTermePropre } from '@/lib/v2/seance/nomExoAnonyme';
 
 export const POSTHOG_HOTE = 'https://eu.i.posthog.com';
 
@@ -51,7 +52,10 @@ export type NomPostHog =
   | 'measurement_logged'
   | 'workout_completed'
   | 'coach_program_started'
-  | 'rating_prompt_shown';
+  | 'rating_prompt_shown'
+  // 15 decembre 2026 : les exercices a ajouter a la bibliotheque (lib/v2/seance/recherchesIntrouvables.ts)
+  | 'exercise_search_no_result'
+  | 'custom_exercise_created';
 
 export type ProprietesPostHog = Record<string, string | number>;
 export type Traduction = { nom: NomPostHog; props: ProprietesPostHog } | null;
@@ -113,6 +117,10 @@ export const CORRESPONDANCE_POSTHOG: { readonly [K in NomEvenement]?: (p: Params
   programme_choisi: (p) => ({ nom: 'coach_program_started', props: { program_type: p.type } }),
   // lib/v2/notifications/mesure.ts
   avis_demande: () => ({ nom: 'rating_prompt_shown', props: {} }),
+  // 15 decembre 2026 : le nom nettoye seulement (minuscules, 40 caracteres, ni e-mail, ni site, ni numero),
+  // le materiel et le muscle en identifiants. Jamais la photo, jamais d'identifiant de compte.
+  recherche_exercice_introuvable: (p) => ({ nom: 'exercise_search_no_result', props: { term: p.terme } }),
+  exercice_cree_nom: (p) => ({ nom: 'custom_exercise_created', props: { name: p.nom, equipment: p.equipement, muscle: p.muscle } }),
 };
 
 const dans = (liste: readonly string[]) => (v: unknown) => typeof v === 'string' && liste.includes(v);
@@ -148,6 +156,8 @@ export const LISTE_BLANCHE: { readonly [N in NomPostHog]: Readonly<Record<string
   workout_completed: { sport_type: dans(['muscu', 'combat', 'cardio', 'autre']) },
   coach_program_started: { program_type: dans(['muscle', 'force', 'forme', 'combat', 'course', 'perso']) },
   rating_prompt_shown: {},
+  exercise_search_no_result: { term: estTermePropre },
+  custom_exercise_created: { name: estTermePropre, equipment: identifiant, muscle: identifiant },
 };
 
 export const NOMS_POSTHOG = Object.keys(LISTE_BLANCHE) as NomPostHog[];

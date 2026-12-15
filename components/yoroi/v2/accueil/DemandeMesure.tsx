@@ -92,7 +92,7 @@ export function DemandeMesure() {
             {traduire('Avec ton accord, l’app envoie des statistiques d’usage anonymes, par exemple « une séance a été enregistrée ».')}
           </Ink>
           <Ink size={15} color={c.textSecondary}>
-            {traduire('Jamais ton poids, tes mensurations, tes données de santé ni ce que tu écris.')}
+            {traduire('Jamais ton poids, tes mensurations, tes données de santé ni tes photos. Seule exception à ce que tu écris : le nom d’un exercice que tu crées ou que tu cherches sans le trouver, pour compléter la bibliothèque.')}
           </Ink>
           <Ink size={13} color={c.textMuted}>
             {traduire('Tu peux changer d’avis à tout moment dans Réglages, Confidentialité.')}

@@ -47,7 +47,9 @@ export function MesureConfidentialite() {
         <Ink size={13} color={c.textSecondary}>
           {traduire("Et, si tu les as donnés à l’accueil : ton genre et ta tranche d’âge. Jamais ton âge exact ni ta date de naissance.")}</Ink>
         <Ink size={13} color={c.textSecondary}>
-          {traduire("Ce qui ne part jamais : ton poids, tes mensurations, tes calories, ta fréquence cardiaque, tes séances en détail, tes données Apple Santé ou Health Connect, ce que tu écris.")}</Ink>
+          {traduire("Ce qui ne part jamais : ton poids, tes mensurations, tes calories, ta fréquence cardiaque, tes séances en détail, tes données Apple Santé ou Health Connect, tes photos, ce que tu écris.")}</Ink>
+        <Ink size={13} color={c.textSecondary}>
+          {traduire("Seule exception : les noms d’exercices que tu crées, ou que tu cherches sans résultat, nous sont envoyés de façon anonyme pour compléter la bibliothèque. Jamais tes photos, jamais ton compte.")}</Ink>
         <Ink size={13} color={c.textSecondary}>
           {traduire("Les statistiques d’usage ne partent qu’avec ton accord. Les rapports de plantage disent seulement où l’app a planté, sans rien sur toi.")}</Ink>
         <Ink size={13} color={c.textSecondary}>

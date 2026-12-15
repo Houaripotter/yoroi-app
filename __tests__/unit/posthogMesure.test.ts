@@ -86,6 +86,9 @@ describe('PostHog : correspondance des noms', () => {
     ['seance_enregistree', { famille: 'combat', methode: 'live', tranche_seances: '6_20' }, 'workout_completed', { sport_type: 'combat' }],
     ['programme_choisi', { type: 'force', famille: 'muscu' }, 'coach_program_started', { program_type: 'force' }],
     ['avis_demande', { moment: 'troisieme_seance' }, 'rating_prompt_shown', {}],
+    // 15 decembre 2026 : les exercices a ajouter, le nom nettoye seulement
+    ['recherche_exercice_introuvable', { terme: 'sissy squat' }, 'exercise_search_no_result', { term: 'sissy squat' }],
+    ['exercice_cree_nom', { nom: 'presse a mollets', equipement: 'machine', muscle: 'mollets' }, 'custom_exercise_created', { name: 'presse a mollets', equipment: 'machine', muscle: 'mollets' }],
   ];
 
   it.each(cas)('%s part sous le bon nom', (nom, params, attendu, props) => {
@@ -96,7 +99,7 @@ describe('PostHog : correspondance des noms', () => {
     const couverts = new Set(Object.keys(CORRESPONDANCE_POSTHOG).flatMap((k) => cas.filter((c) => c[0] === k).map((c) => c[2])));
     for (const n of NOMS_POSTHOG) expect(couverts.has(n)).toBe(true);
     expect(NOMS_POSTHOG.sort()).toEqual([
-      'app_opened', 'coach_program_started', 'import_completed', 'import_opened', 'measurement_logged', 'notifications_answered', 'onboarding_answer', 'onboarding_completed',
+      'app_opened', 'coach_program_started', 'custom_exercise_created', 'exercise_search_no_result', 'import_completed', 'import_opened', 'measurement_logged', 'notifications_answered', 'onboarding_answer', 'onboarding_completed',
       'onboarding_step', 'paywall_shown', 'paywall_step_viewed', 'purchase_cancelled', 'purchase_completed', 'rating_prompt_shown',
       'trial_started', 'weigh_in_logged', 'winback_dismissed', 'winback_purchased', 'winback_shown', 'winback_tapped', 'workout_completed',
     ]);
@@ -120,6 +123,14 @@ describe('PostHog : correspondance des noms', () => {
     for (const nom of ['screen_view', 'app_first_open', 'sommeil_saisi', 'composition_ajoutee', 'tab_open', 'paywall_cta_tap', 'n_importe_quoi']) {
       expect(traduirePourPostHog(nom, { ecran: 'progres' })).toBeNull();
     }
+  });
+
+  it('exercices a ajouter : un nom pas nettoye, un e-mail ou un numero ne passent pas, ni la photo', () => {
+    expect(traduirePourPostHog('recherche_exercice_introuvable', { terme: 'moi@mail.fr' })?.props).toEqual({});
+    expect(traduirePourPostHog('recherche_exercice_introuvable', { terme: '0612345678' })?.props).toEqual({});
+    expect(traduirePourPostHog('recherche_exercice_introuvable', { terme: 'Sissy Squat' })?.props).toEqual({});
+    expect(traduirePourPostHog('exercice_cree_nom', { nom: 'x'.repeat(60), equipement: 'machine', muscle: 'dos', photo: 'file:///photo.jpg' } as Record<string, string>)?.props)
+      .toEqual({ equipment: 'machine', muscle: 'dos' });
   });
 
   it('le poids pose pendant l onboarding ne compte pas comme une pesee', () => {

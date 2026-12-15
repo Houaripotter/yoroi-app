@@ -4,6 +4,8 @@
  * REGLE QUI PRIME SUR TOUT : aucune valeur de sante ne part. Ni poids, ni mensuration, ni calorie, ni frequence
  * cardiaque, ni duree ou charge de seance, ni donnee d'Apple Sante ou Health Connect, ni texte saisi, ni nom, ni lieu.
  * Ce qui part, ce sont des faits d'usage pris dans des listes fermees ecrites ici.
+ * Seule exception au texte saisi (15 decembre 2026, accord de Houari, politique mise a jour) : le nom d'un exercice
+ * cree ou cherche sans resultat, nettoye et anonyme, pour completer la bibliotheque (lib/v2/seance/recherchesIntrouvables.ts).
  *
  * Garanties techniques :
  *  1. NomEvenement est une liste fermee : TypeScript refuse tout autre nom a la compilation.
@@ -182,6 +184,14 @@ export interface Evenements {
   seance_abandonnee: { famille: Famille; etat: EtatSeance };
   /** 7 décembre 2026 : un exercice créé parce qu'il manquait. Les catégories seulement, jamais le nom tapé. */
   exercice_cree: { muscle: string; equipement: string; type: string; photo: 'oui' | 'non'; secondaires: string };
+  /**
+   * 15 decembre 2026 (accord de Houari, politique mise a jour) : les deux seuls textes tapes qui peuvent partir,
+   * pour completer la bibliotheque. Ils ne passent PAS par track() mais par envoyerEvenement de
+   * lib/v2/seance/recherchesIntrouvables.ts (nettoyage, consentement, un seul envoi par nom, pas de fil d'ariane).
+   * Ils sont declares ici pour que la table PostHog (utils/telemetryPostHog.ts) les connaisse.
+   */
+  recherche_exercice_introuvable: { terme: string };
+  exercice_cree_nom: { nom: string; equipement: string; muscle: string };
   recompense_recuperee: { type: TypeRecompense };
   personnage_choisi: { type: TypePersonnage };
   visite_etape: { etape: EtapeVisite; section: PartieVisite };

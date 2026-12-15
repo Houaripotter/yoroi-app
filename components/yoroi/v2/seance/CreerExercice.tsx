@@ -27,6 +27,7 @@ import { garderPhotoExo, supprimerPhotoExo } from '@/lib/v2/seances/photoExoPers
 import { selectionAsync } from '@/lib/v2/vibrations';
 import { logger } from '@/lib/security/logger';
 import { track } from '@/utils/telemetry';
+import { noterExerciceCree } from '@/lib/v2/seance/recherchesIntrouvables';
 
 /** Sticker d'un groupe de la bibliothèque */
 export const STICKER_MUSCLE: Record<string, NomSticker> = {
@@ -147,8 +148,11 @@ export function CreerExercice({ visible, onClose, nomDepart, muscleDepart, libel
       });
       // la nouvelle photo remplace l'ancienne : l'ancien fichier ne reste pas orphelin
       if (fichier && ancien?.photo && ancien.photo !== fichier) supprimerPhotoExo(ancien.photo);
-      // mesure : les catégories seulement, jamais le nom tapé (la politique de confidentialité le promet)
+      // mesure : les catégories seulement, sans le nom tapé
       try { track('exercice_cree', { muscle, equipement: equipement ?? 'aucun_choisi', type: type ?? typeParDefaut(equipement), photo: fichier ? 'oui' : 'non', secondaires: String(secondaires.length) }); } catch { /* rien */ }
+      // 15 décembre 2026 (accord de Houari, politique de confidentialité mise à jour) : le nom nettoyé, le matériel
+      // et le muscle partent anonymement, une fois par nom, pour compléter la bibliothèque. Jamais la photo.
+      void noterExerciceCree(n, equipement, muscle);
       onCree(n, muscle);
     } catch (e) {
       logger.warn('Exercice perso non gardé', e);
