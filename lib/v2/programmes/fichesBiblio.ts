@@ -4,6 +4,7 @@
  * un risque précis. Repères de technique courants (NSCA, ACSM), pas un avis médical. Données pures.
  */
 import type { FicheExo } from './fiches';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export const FICHES_BIBLIO: Record<string, FicheExo> = {
   'Développé Décliné (Barre)': {
@@ -1223,5 +1224,90 @@ export const FICHES_BIBLIO: Record<string, FicheExo> = {
   'Bear Crawl': {
     consignes: ['À quatre pattes, genoux décollés de quelques centimètres.', 'Dos plat, abdos gainés.', 'Avance main et pied opposés ensemble.'],
     erreurs: ['Monter les fesses.', 'Laisser le dos s’arrondir.'],
+  },
+  // 15 décembre 2026 : exercices ajoutés avec une vidéo Gym visual déjà achetée
+  'Pallof Press Isométrique': {
+    consignes: [aTraduire('De profil à la poulie ou à l’élastique, poignée contre la poitrine, pieds largeur d’épaules.'), aTraduire('Tends les bras devant toi et garde les tendus.'), aTraduire('Tiens la position sans laisser le buste tourner, en respirant.')],
+    erreurs: [aTraduire('Laisser la charge te faire pivoter.'), aTraduire('Cambrer le bas du dos.')],
+  },
+  'Pont Fessier Pieds sur Banc': {
+    consignes: [aTraduire('Allongé sur le dos, talons posés sur un banc, genoux pliés.'), aTraduire('Bras au sol le long du corps, abdos gainés.'), aTraduire('Monte le bassin en serrant les fessiers jusqu’à aligner épaules, hanches et genoux, puis redescends.')],
+    erreurs: [aTraduire('Pousser avec la pointe des pieds au lieu des talons.'), aTraduire('Cambrer le bas du dos en haut.')],
+  },
+  'Floor Press Alterné (Haltères)': {
+    consignes: [aTraduire('Allongé au sol, genoux pliés, un haltère dans chaque main au dessus de la poitrine.'), aTraduire('Descends un bras jusqu’à poser le coude au sol, l’autre reste tendu.'), aTraduire('Pousse, puis change de bras à chaque répétition.')],
+    erreurs: [aTraduire('Laisser tomber le coude au sol sans contrôle.'), aTraduire('Laisser redescendre le bras qui reste tendu.')],
+  },
+  'Triple Broad Jump': {
+    consignes: [aTraduire('Pieds largeur de hanches, bras en arrière, hanches fléchies.'), aTraduire('Saute le plus loin possible en lançant les bras vers l’avant.'), aTraduire('Enchaîne trois sauts sans t’arrêter, en atterrissant genoux fléchis.')],
+    erreurs: [aTraduire('Atterrir jambes tendues.'), aTraduire('Laisser les genoux rentrer à la réception.')],
+  },
+  'Écartés à la Poulie Mi-hauteur': {
+    consignes: [aTraduire('Debout entre les deux poulies réglées à hauteur de poitrine, une poignée dans chaque main.'), aTraduire('Coudes un peu pliés et fixes, un pied devant pour la stabilité.'), aTraduire('Ramène les mains l’une vers l’autre devant la poitrine en arc de cercle, puis ouvre lentement.')],
+    erreurs: [aTraduire('Plier et tendre les coudes, ce qui transforme l’écarté en développé.'), aTraduire('Hausser les épaules.')],
+  },
+  'Extension Poignets (Élastique)': {
+    consignes: [aTraduire('Assis, l’avant bras posé sur la cuisse, paume vers le bas, l’élastique bloqué sous le pied.'), aTraduire('L’avant bras reste immobile, seul le poignet bouge.'), aTraduire('Relève le dos de la main vers le haut, puis redescends lentement.')],
+    erreurs: [aTraduire('Bouger le coude ou l’avant bras.'), aTraduire('Laisser l’élastique ramener la main d’un coup.')],
+  },
+  'Étirement Pectoral dans un Coin': {
+    consignes: [aTraduire('Debout dans un coin de mur, avant bras posé contre le mur, coude à hauteur d’épaule.'), aTraduire('Avance doucement le buste jusqu’à sentir l’étirement dans le pectoral.'), aTraduire('Tiens 20 à 30 secondes en respirant, puis change de côté.')],
+    erreurs: [aTraduire('Monter le coude au dessus de l’épaule.'), aTraduire('Forcer jusqu’à la douleur.')],
+  },
+  'Curl Alterné (Élastique)': {
+    consignes: [aTraduire('Debout sur l’élastique, une poignée dans chaque main, paumes vers l’avant.'), aTraduire('Coudes collés au corps.'), aTraduire('Monte une main vers l’épaule, redescends lentement, puis l’autre.')],
+    erreurs: [aTraduire('Balancer le buste.'), aTraduire('Décoller les coudes du corps.')],
+  },
+  'Pushdown Triceps (Élastique)': {
+    consignes: [aTraduire('Élastique accroché en hauteur, face à l’attache, une extrémité dans chaque main.'), aTraduire('Coudes collés au corps, ils ne bougent pas.'), aTraduire('Tends les bras vers le bas, puis remonte lentement jusqu’à 90 degrés.')],
+    erreurs: [aTraduire('Écarter les coudes.'), aTraduire('Pencher le buste pour pousser.')],
+  },
+  'Kickback Fessier Debout (Élastique)': {
+    consignes: [aTraduire('Debout, l’élastique autour des chevilles, mains sur les hanches ou sur un appui.'), aTraduire('En équilibre sur une jambe, buste droit, abdos gainés.'), aTraduire('Pousse l’autre jambe tendue vers l’arrière en serrant le fessier, puis reviens lentement.')],
+    erreurs: [aTraduire('Cambrer le bas du dos pour monter plus haut.'), aTraduire('Pencher le buste vers l’avant.')],
+  },
+  'Curl Biceps Un Bras (Sangles TRX)': {
+    consignes: [aTraduire('Face à l’ancrage, une poignée dans une main, bras tendu, corps penché en arrière.'), aTraduire('Corps droit et gainé, coude à hauteur d’épaule.'), aTraduire('Plie le coude pour ramener la main vers le front, puis redescends lentement.')],
+    erreurs: [aTraduire('Laisser le bassin tomber.'), aTraduire('Tourner le buste pour aider.')],
+  },
+  'Développé Épaules Assis (Smith)': {
+    consignes: [aTraduire('Assis sur un banc à dossier droit sous la barre guidée, la barre à hauteur du menton.'), aTraduire('Mains un peu plus larges que les épaules, dos collé au dossier.'), aTraduire('Pousse la barre au dessus de la tête, puis redescends sous contrôle à hauteur du menton.')],
+    erreurs: [aTraduire('Cambrer le dos en décollant du dossier.'), aTraduire('Descendre la barre derrière la nuque.')],
+  },
+  'Tractions à la Corde': {
+    consignes: [aTraduire('Deux cordes ou sangles accrochées à la barre, une dans chaque main.'), aTraduire('Serre fort les cordes, épaules basses, abdos gainés.'), aTraduire('Tire jusqu’à amener le menton au niveau des mains, puis redescends lentement bras tendus.')],
+    erreurs: [aTraduire('Prendre de l’élan avec les jambes.'), aTraduire('Lâcher la descente.')],
+  },
+  'Développé Alterné (Kettlebell)': {
+    consignes: [aTraduire('Debout, une kettlebell dans chaque main en position rack, contre les épaules.'), aTraduire('Abdos et fessiers serrés, le buste ne penche pas.'), aTraduire('Pousse une kettlebell au dessus de la tête, redescends la, puis pousse l’autre.')],
+    erreurs: [aTraduire('Pencher le buste sur le côté.'), aTraduire('Cambrer le bas du dos.')],
+  },
+  'Z Press Un Bras (Haltère)': {
+    consignes: [aTraduire('Assis au sol, jambes tendues devant toi, un haltère à hauteur d’épaule.'), aTraduire('Dos droit sans appui, abdos gainés.'), aTraduire('Pousse l’haltère au dessus de la tête, redescends sous contrôle, puis change de bras.')],
+    erreurs: [aTraduire('Arrondir le dos.'), aTraduire('Pencher le buste pour pousser.')],
+  },
+  'Développé Épaules Assis (Élastique)': {
+    consignes: [aTraduire('Assis, l’élastique bloqué sous le banc, une poignée dans chaque main à hauteur d’épaules.'), aTraduire('Dos droit, abdos gainés.'), aTraduire('Pousse les mains au dessus de la tête, puis redescends lentement.')],
+    erreurs: [aTraduire('Cambrer le dos.'), aTraduire('Laisser l’élastique redescendre d’un coup.')],
+  },
+  'Foam Roller Pectoraux': {
+    consignes: [aTraduire('Allongé sur le ventre, le rouleau sous le pectoral, bras écarté sur le côté.'), aTraduire('Garde l’autre main au sol pour doser la pression.'), aTraduire('Roule doucement de l’épaule vers le sternum pendant 30 à 60 secondes, puis change de côté.')],
+    erreurs: [aTraduire('Rouler sur l’articulation de l’épaule.'), aTraduire('Appuyer jusqu’à la douleur.')],
+  },
+  'Foam Roller Grand Dorsal': {
+    consignes: [aTraduire('Allongé sur le côté, le rouleau sous l’aisselle, bras tendu au dessus de la tête.'), aTraduire('Jambes au sol pour doser la pression.'), aTraduire('Roule doucement de l’aisselle jusqu’au milieu des côtes pendant 30 à 60 secondes, puis change de côté.')],
+    erreurs: [aTraduire('Rouler sur le bas du dos.'), aTraduire('Bloquer la respiration.')],
+  },
+  'Foam Roller Extension Thoracique': {
+    consignes: [aTraduire('Assis au sol, le rouleau en travers sous le haut du dos, mains derrière la tête.'), aTraduire('Fesses au sol, coudes serrés vers l’avant.'), aTraduire('Laisse le haut du dos s’étendre en arrière sur le rouleau, reviens, puis avance le rouleau d’un cran.')],
+    erreurs: [aTraduire('Placer le rouleau sous le bas du dos.'), aTraduire('Tirer sur la nuque avec les mains.')],
+  },
+  'Kick-back Poulie à Genoux': {
+    consignes: [aTraduire('À quatre pattes sur un banc face à la poulie basse, la sangle à la cheville.'), aTraduire('Dos plat, abdos gainés, le bassin reste fixe.'), aTraduire('Pousse la jambe vers l’arrière et le haut en serrant le fessier, puis reviens lentement.')],
+    erreurs: [aTraduire('Cambrer le bas du dos.'), aTraduire('Tourner le bassin pour monter plus haut.')],
+  },
+  'Étirement Papillon Penché en Avant': {
+    consignes: [aTraduire('Assis au sol, plantes de pieds l’une contre l’autre, mains sur les pieds.'), aTraduire('Dos long, genoux qui descendent vers le sol.'), aTraduire('Penche le buste vers l’avant depuis les hanches et tiens 20 à 30 secondes en respirant.')],
+    erreurs: [aTraduire('Arrondir le dos pour descendre plus bas.'), aTraduire('Appuyer fort sur les genoux.')],
   },
 };

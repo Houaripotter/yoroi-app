@@ -3,6 +3,7 @@
 // Classé par Sport, Muscle et Équipement
 // ============================================
 import { traduire } from '@/lib/i18n/tr';
+import { aTraduire } from '@/lib/i18n/marqueur';
 
 export interface ExerciseDefinition {
   name: string;
@@ -1522,6 +1523,28 @@ export const EXERCISE_LIBRARY: ExerciseDefinition[] = [
   { name: 'Criss Cross', category: 'pilates', muscle: 'OBLIQUES', unit: 'reps' },
   { name: 'Saw', category: 'pilates', muscle: 'MOBILITÉ', unit: 'reps' },
   { name: 'Spine Stretch', category: 'pilates', muscle: 'FLEXIBILITÉ', unit: 'reps' },
+  // 15 décembre 2026 : vidéos Gym visual déjà achetées qui n’étaient reliées à aucun exercice (une vidéo par exercice)
+  { name: aTraduire('Pallof Press Isométrique'), category: 'musculation', muscle: 'ABDOS', unit: 'time' },
+  { name: aTraduire('Pont Fessier Pieds sur Banc'), category: 'musculation', muscle: 'FESSIERS', unit: 'reps' },
+  { name: aTraduire('Floor Press Alterné (Haltères)'), category: 'musculation', muscle: 'PECTORAUX', unit: 'reps' },
+  { name: aTraduire('Triple Broad Jump'), category: 'crossfit', muscle: 'EXPLOSIVITÉ', unit: 'reps' },
+  { name: aTraduire('Écartés à la Poulie Mi-hauteur'), category: 'musculation', muscle: 'PECTORAUX', unit: 'reps' },
+  { name: aTraduire('Extension Poignets (Élastique)'), category: 'musculation', muscle: 'AVANT-BRAS', unit: 'reps' },
+  { name: aTraduire('Étirement Pectoral dans un Coin'), category: 'stretching', muscle: 'MOBILITÉ', unit: 'time' },
+  { name: aTraduire('Curl Alterné (Élastique)'), category: 'musculation', muscle: 'BICEPS', unit: 'reps' },
+  { name: aTraduire('Pushdown Triceps (Élastique)'), category: 'musculation', muscle: 'TRICEPS', unit: 'reps' },
+  { name: aTraduire('Kickback Fessier Debout (Élastique)'), category: 'musculation', muscle: 'FESSIERS', unit: 'reps' },
+  { name: aTraduire('Curl Biceps Un Bras (Sangles TRX)'), category: 'musculation', muscle: 'BICEPS', unit: 'reps' },
+  { name: aTraduire('Développé Épaules Assis (Smith)'), category: 'musculation', muscle: 'ÉPAULES', unit: 'reps' },
+  { name: aTraduire('Tractions à la Corde'), category: 'musculation', muscle: 'DOS', unit: 'reps' },
+  { name: aTraduire('Développé Alterné (Kettlebell)'), category: 'musculation', muscle: 'ÉPAULES', unit: 'reps' },
+  { name: aTraduire('Z Press Un Bras (Haltère)'), category: 'musculation', muscle: 'ÉPAULES', unit: 'reps' },
+  { name: aTraduire('Développé Épaules Assis (Élastique)'), category: 'musculation', muscle: 'ÉPAULES', unit: 'reps' },
+  { name: aTraduire('Foam Roller Pectoraux'), category: 'stretching', muscle: 'RÉCUP', unit: 'time' },
+  { name: aTraduire('Foam Roller Grand Dorsal'), category: 'stretching', muscle: 'RÉCUP', unit: 'time' },
+  { name: aTraduire('Foam Roller Extension Thoracique'), category: 'stretching', muscle: 'RÉCUP', unit: 'time' },
+  { name: aTraduire('Kick-back Poulie à Genoux'), category: 'musculation', muscle: 'FESSIERS', unit: 'reps' },
+  { name: aTraduire('Étirement Papillon Penché en Avant'), category: 'stretching', muscle: 'MOBILITÉ', unit: 'time' },
 ];
 
 // Fonction utilitaire pour compter les exercices

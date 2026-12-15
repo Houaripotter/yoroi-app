@@ -645,6 +645,28 @@ export const MUSCLES_EXOS: Record<string, MusclesExo> = {
   'Frog Pumps (Haltère)': m([FESS]),
   'Relevé de Jambe Barres Parallèles': m([ABDOS], [FLECH]),
   'Flexion Latérale': m([OBL], [GAINAGE]),
+  // 15 décembre 2026 : exercices ajoutés avec une vidéo Gym visual déjà achetée
+  'Pallof Press Isométrique': m([OBL, GAINAGE]),
+  'Pont Fessier Pieds sur Banc': m([FESS], [ISCH]),
+  'Floor Press Alterné (Haltères)': m([PEC, TRI], [EP_AV, GAINAGE]),
+  'Triple Broad Jump': m([QUAD, FESS], [ISCH, MOLL]),
+  'Écartés à la Poulie Mi-hauteur': m([PEC], [EP_AV]),
+  'Extension Poignets (Élastique)': m([AVB]),
+  'Étirement Pectoral dans un Coin': m([PEC], [EP_AV]),
+  'Curl Alterné (Élastique)': m([BIC], [AVB]),
+  'Pushdown Triceps (Élastique)': m([TRI]),
+  'Kickback Fessier Debout (Élastique)': m([FESS], [ISCH, GAINAGE]),
+  'Curl Biceps Un Bras (Sangles TRX)': m([BIC], [AVB, GAINAGE]),
+  'Développé Épaules Assis (Smith)': m([EP_AV], [EP_COTE, TRI]),
+  'Tractions à la Corde': m([DORS, GRIP], [BIC, AVB]),
+  'Développé Alterné (Kettlebell)': m([EP_AV], [EP_COTE, TRI, GAINAGE]),
+  'Z Press Un Bras (Haltère)': m([EP_AV], [EP_COTE, TRI, GAINAGE]),
+  'Développé Épaules Assis (Élastique)': m([EP_AV], [EP_COTE, TRI]),
+  'Foam Roller Pectoraux': m([PEC]),
+  'Foam Roller Grand Dorsal': m([DORS]),
+  'Foam Roller Extension Thoracique': m([MIL_DOS]),
+  'Kick-back Poulie à Genoux': m([FESS], [ISCH]),
+  'Étirement Papillon Penché en Avant': m([ADD], [LOMB]),
 };
 
 export function musclesDeExo(nom: string): MusclesExo | undefined {

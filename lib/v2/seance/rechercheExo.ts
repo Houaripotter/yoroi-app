@@ -370,6 +370,28 @@ const SYNONYMES: string[][] = [
   ['lombaires', 'lombaire', 'hyperextension', 'lower back'],
   ['hack squat', 'squat machine'],
   ['machine', 'appareil'],
+  // 15 décembre 2026 (Houari à Basic-Fit : « diverging » ne trouvait rien) : les noms des plaques des machines de salle,
+  // en anglais, mènent à l'exercice de la bibliothèque qui fait ce mouvement
+  ['diverging seated row', 'diverging row', 'diverging', 'seated row machine', 'lever seated row', 'low row machine', 'tirage bas machine', 'rowing assis machine'],
+  ['diverging lat pulldown', 'diverging pulldown', 'diverging', 'lat pulldown machine', 'machine convergente', 'tirage vertical machine'],
+  ['converging chest press', 'converging', 'chest press convergent', 'chest press machine'],
+  ['converging shoulder press', 'converging', 'shoulder press machine', 'developpe epaules machine'],
+  ['seated leg press', 'horizontal leg press', 'leg press machine', 'presse a cuisses horizontale'],
+  ['seated leg curl', 'leg curl assis'],
+  ['prone leg curl', 'lying leg curl', 'leg curl couche'],
+  ['hip abductor', 'abductor', 'abducteurs machine'],
+  ['hip adductor', 'adductor', 'adducteurs machine'],
+  ['glute trainer', 'glute machine', 'kick back machine', 'coup de pied arriere machine'],
+  ['rear delt pec fly', 'rear delt fly', 'oiseau machine'],
+  ['rear delt pec fly', 'pec fly', 'pec deck', 'ecarte machine'],
+  ['biceps curl machine', 'lever biceps curl', 'curl machine', 'curl pupitre machine'],
+  ['triceps press', 'triceps extension machine', 'triceps machine', 'dips assis machine'],
+  ['abdominal crunch', 'abdominal', 'crunch machine', 'ab machine'],
+  ['back extension machine', 'extension dos machine', 'extension lombaires machine'],
+  ['rotary torso', 'rotation buste machine', 'rotation du buste machine'],
+  ['assisted chin dip', 'assisted chin', 'assisted pull up', 'traction assistee', 'tractions assistees'],
+  ['assisted chin dip', 'assisted dip', 'triceps assiste', 'pectoraux assiste'],
+  ['lateral raise machine', 'machine lateral raise', 'elevations laterales machine'],
 ];
 
 /** formes de la dictee (lib/v2/seance/lexique.ts) : seulement les expressions de plusieurs mots, plus sures */

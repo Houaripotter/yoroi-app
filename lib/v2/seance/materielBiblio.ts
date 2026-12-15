@@ -604,6 +604,23 @@ export const MATERIEL_EXO: Record<string, readonly MaterielFiltre[]> = {
   "Legless Rope Climb": ['accessoire'],
   "Pegboard": ['accessoire'],
   "Strict Ring Dip": ['corps'],
+  // 15 décembre 2026 : exercices ajoutés avec une vidéo Gym visual déjà achetée
+  "Pallof Press Isométrique": ['poulie', 'elastique'],
+  "Pont Fessier Pieds sur Banc": ['corps'],
+  "Floor Press Alterné (Haltères)": ['halteres'],
+  "Triple Broad Jump": ['corps'],
+  "Écartés à la Poulie Mi-hauteur": ['poulie'],
+  "Extension Poignets (Élastique)": ['elastique'],
+  "Curl Alterné (Élastique)": ['elastique'],
+  "Pushdown Triceps (Élastique)": ['elastique'],
+  "Kickback Fessier Debout (Élastique)": ['elastique'],
+  "Curl Biceps Un Bras (Sangles TRX)": ['sangles'],
+  "Développé Épaules Assis (Smith)": ['machine'],
+  "Tractions à la Corde": ['accessoire'],
+  "Développé Alterné (Kettlebell)": ['kettlebell'],
+  "Z Press Un Bras (Haltère)": ['halteres'],
+  "Développé Épaules Assis (Élastique)": ['elastique'],
+  "Kick-back Poulie à Genoux": ['poulie'],
 };
 
 const parCle = new Map<string, readonly MaterielFiltre[]>();

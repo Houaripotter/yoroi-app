@@ -283,7 +283,7 @@ const EXO: Record<string, string> = {
   'donkey_kicks': '603812',
   'double_jab': '672812',
   'double_leg_stretch': '1137712',
-  'double_unders': '261212',
+  'double_unders': '516812', // 15 décembre 2026 : Double Under Jump Rope
   'drag_curl': '163212',
   'dragon_flag': '498212',
   'dumbbell_clean_jerk': '340012',
@@ -331,7 +331,7 @@ const EXO: Record<string, string> = {
   'fentes_marchees': '146012',
   'figure_8_kettlebell': '053212',
   'fire_hydrants': '737512',
-  'floor_press_halteres': '298212',
+  'floor_press_halteres': '366812', // 15 décembre 2026 : Dumbbell Lying on Floor Chest Press : les deux bras, 298212 est alterné
   'foam_rolling': '294712',
   'french_press': '622112',
   'frog_pump': '318212',
@@ -346,7 +346,7 @@ const EXO: Record<string, string> = {
   'genoux_poitrine': '181012',
   'ghd_hip_extensions': '547112',
   'ghd_sit_ups': '476312',
-  'glute_bridge': '352312',
+  'glute_bridge': '247112', // 15 décembre 2026 : Glute Bridge Two Legs on Floor (version femme, seule filmée au sol) : 352312 a les pieds sur un banc
   'glute_ham_raise': '489012',
   'goblet_squat': '176012',
   'goblet_squat_kettlebell': '053412',
@@ -454,7 +454,7 @@ const EXO: Record<string, string> = {
   'overhead_squat': '006912',
   'overhead_triceps_extension': '218812',
   'overhead_walking_lunge': '507612',
-  'pallof_press': '1015012',
+  'pallof_press': '120212', // 15 décembre 2026 : Cable horizontal Pallof Press : le Pallof Press des programmes se tend, il ne se tient pas
   'pallof_press_elastique': '424012',
   'pause_squat': '501712',
   'pec_deck_butterfly': '103012',
@@ -483,7 +483,7 @@ const EXO: Record<string, string> = {
   'prone_incline_curl': '162812',
   'prone_t_raise': '322512',
   'prone_w_raise': '1164812',
-  'prone_y_raise': '624512',
+  'prone_y_raise': '635012', // 15 décembre 2026 : Lying Prone Y Raise : allongé au sol, 624512 est aux anneaux
   'pull_over_haltere': '037512',
   'pull_over_poulie_haute': '023712',
   'pull_ups_kipping': '065212',
@@ -587,7 +587,7 @@ const EXO: Record<string, string> = {
   'squat_snatch': '153312',
   'squat_zercher': '154512',
   'stairmaster_escaliers': '1172812',
-  'standing_broad_jump': '996712',
+  'standing_broad_jump': '745612', // 15 décembre 2026 : Broad Long Jump : un saut, 996712 en enchaîne trois
   'standing_calf_raise': '060512',
   'step_up_halteres': '043112',
   'straddle_planche': '329812',
@@ -651,6 +651,37 @@ const EXO: Record<string, string> = {
   'y_raise_sangles_trx': '950812',
   'y_raises': '624512',
   'z_press': '486612',
+  // 15 décembre 2026 : vidéos déjà achetées reliées à l’exercice existant qui fait exactement ce mouvement
+  'flexions_du_cou_en_position_couchee': '1016612', // Lying Neck Flexion
+  'split_squat_bulgare_haltere': '229012', // Dumbbell Bulgarian Split Squat (version femme, seule filmée)
+  'tirage_a_genoux_elastique': '090512', // Band Kneeling Pulldown (version femme, seule filmée)
+  'chest_press_convergent_machine': '057712', // Lever Chest Press (Converging Chest Press des salles)
+  'developpe_epaules_machine_a_disques': '231812', // Lever Shoulder Press (plate loaded)
+  'coup_de_pied_arriere_machine': '660112', // Lever Glute Press
+  'ecarte_machine': '103012', // Lever Pec Deck Fly
+  'curl_pupitre_machine': '057512', // Lever Biceps Curl
+  // 15 décembre 2026 : exercices ajoutés à la bibliothèque pour une vidéo déjà achetée
+  'pallof_press_isometrique': '1015012', // Standing Isometric Pallof Press Hold
+  'pont_fessier_pieds_sur_banc': '352312', // Glute Bridge Two Legs on Bench
+  'floor_press_alterne_halteres': '298212', // Dumbbell Alternating Floor Press
+  'triple_broad_jump': '996712', // Triple Broad Jump
+  'ecartes_a_la_poulie_mi_hauteur': '018812', // Cable Middle Fly
+  'extension_poignets_elastique': '099412', // Band Reverse Wrist Curl
+  'etirement_pectoral_dans_un_coin': '178112', // Coner Wall Chest Stretch
+  'curl_alterne_elastique': '096812', // Band alternating biceps curl
+  'pushdown_triceps_elastique': '468812', // Resistance Band Triceps Pushdown
+  'kickback_fessier_debout_elastique': '679812', // Resistance Band Standing Balance Glute Kickback (female)
+  'curl_biceps_un_bras_sangles_trx': '592712', // Suspender One Arm Biceps Curl
+  'developpe_epaules_assis_smith': '076512', // Smith Seated Shoulder Press
+  'tractions_a_la_corde': '1171412', // Bodyweight Rope Pull-up
+  'developpe_alterne_kettlebell': '052012', // Kettlebell Alternating Press
+  'z_press_un_bras_haltere': '1150512', // Dumbbell Single Arm Z Press (female)
+  'developpe_epaules_assis_elastique': '312212', // Resistance Band Seated Shoulder Press
+  'foam_roller_pectoraux': '294812', // Roll Pec Foam Rolling
+  'foam_roller_grand_dorsal': '294912', // Roll Lat Foam Rolling
+  'foam_roller_extension_thoracique': '1196812', // Foam Roll Thoracic Extension
+  'kick_back_poulie_a_genoux': '808812', // Cable Kneeling Glute Kickback
+  'etirement_papillon_penche_en_avant': '966412', // Butterfly Forward Leaning
 };
 
 /** L’identifiant Gym visual de cette clé d’exercice, ou null */
