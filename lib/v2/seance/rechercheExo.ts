@@ -7,6 +7,8 @@
  * dans __tests__/unit/rechercheExo.test.ts.
  */
 import { EXOS } from './lexique';
+import { seFaitAvec, type MaterielFiltre } from './materielBiblio';
+import { sansPrise } from './prise';
 import { traduire, LANG } from '@/lib/i18n/tr';
 
 /* ------------------------------------------------------------------ */
@@ -437,6 +439,12 @@ export type ExoCherchable = {
   name: string;
   /** autre nom connu (le nom anglais de la bibliotheque) */
   autre?: string;
+  /**
+   * 15 décembre 2026 : les autres exercices de la bibliotheque qui s'affichent sous le meme nom (Side Bend et
+   * Flexion Latérale, Reverse Lunges et Fentes Arrière...). Ils n'ont qu'une ligne dans la liste : leur nom se
+   * cherche et leur materiel compte pour le filtre, sinon ils disparaissaient.
+   */
+  noms?: string[];
   muscle?: string;
   /** nombre de seances ou il a deja ete fait, pour departager */
   count?: number;
@@ -454,7 +462,7 @@ function indexer(e: ExoCherchable): Index {
   const nomMots = mots(e.name);
   // 23 octobre 2026 : dans les autres langues, le nom et le muscle traduits se cherchent aussi
   const nomTr = LANG !== 'fr' ? traduire(e.name) : e.name;
-  const autreTxt = [e.autre ?? '', nomTr !== e.name ? nomTr : ''].filter(Boolean).join(' ');
+  const autreTxt = [e.autre ?? '', ...(e.noms ?? []), nomTr !== e.name ? nomTr : ''].filter(Boolean).join(' ');
   const autreMots = autreTxt ? mots(autreTxt) : [];
   const synMots = motsSynonymes(`${e.name} ${e.autre ?? ''}`);
   const muscleTxt = e.muscle ?? '';
@@ -544,9 +552,16 @@ export function construireCatalogue<H extends Hist>(lib: Lib[], history: Map<str
     if (h) pris.add(h);
     const name = h ? h.name : fr;
     const key = normKey(name);
-    if (map.has(key)) return;
+    const deja = map.get(key);
+    if (deja) {
+      // meme nom affiche : une seule ligne, mais le nom de la bibliotheque reste connu (filtre matériel, recherche)
+      if (![deja.name, deja.autre, ...(deja.noms ?? [])].includes(l.name)) deja.noms = [...(deja.noms ?? []), l.name];
+      return;
+    }
     const autre = plier(name) !== plier(l.name) ? l.name : fr !== name ? fr : undefined;
-    map.set(key, { key, name, autre, muscle: l.muscle, history: h, count: h?.count ?? 0, rang });
+    // le nom exact de la bibliotheque reste connu quand il ne differe que par un tiret (Pull Over / Pull-over)
+    const noms = !autre && l.name !== name ? [l.name] : undefined;
+    map.set(key, { key, name, autre, ...(noms ? { noms } : {}), muscle: l.muscle, history: h, count: h?.count ?? 0, rang });
   });
   const biblio = Array.from(map.values());
   history.forEach((h, key) => {
@@ -556,4 +571,14 @@ export function construireCatalogue<H extends Hist>(lib: Lib[], history: Map<str
     map.set(key, { key, name: h.name, muscle, history: h, count: h.count });
   });
   return Array.from(map.values());
+}
+
+/**
+ * 15 décembre 2026 (filtre matériel de « Ajouter un exercice ») : une ligne de la liste se fait-elle avec ce
+ * matériel ? On regarde tous ses noms : le nom affiche, le nom de la bibliotheque, ceux qui s'affichent pareil,
+ * et pour un nom de ton historique (nom francais, prise ajoutee) le nom de la bibliotheque qui lui correspond.
+ */
+export function seFaitAvecLigne(e: { name: string; autre?: string; noms?: string[] }, m: MaterielFiltre): boolean {
+  const noms = [e.name, e.autre, ...(e.noms ?? [])].filter((n): n is string => !!n);
+  return noms.some((n) => seFaitAvec(n, m) || seFaitAvec(nomBibliotheque(sansPrise(n).base), m));
 }

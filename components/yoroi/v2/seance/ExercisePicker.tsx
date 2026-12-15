@@ -14,7 +14,7 @@ import { useYoroiTheme } from '@/components/yoroi';
 import { Ink } from '@/components/yoroi/v2/Ink';
 import { fontStyle } from '@/components/yoroi/fonts';
 import { MUSCLE_ORDER, bestSet, normName, setLabel, strengthLibrary } from '@/lib/v2/seance/history';
-import { chercherExos, construireCatalogue, nomFr } from '@/lib/v2/seance/rechercheExo';
+import { chercherExos, construireCatalogue, nomFr, seFaitAvecLigne } from '@/lib/v2/seance/rechercheExo';
 import type { ExerciseHistory } from '@/lib/v2/seance/history';
 import { niceGroup, relativeDay } from '@/lib/v2/seance/format';
 import { Icon } from './Icon';
@@ -33,7 +33,7 @@ import { useIllustrations } from '@/components/yoroi/v2/stickers';
 import { CreerExercice } from './CreerExercice';
 import { chargerMachinesPerso, EXOS_PERSO_CHANGES, machinesEnMemoire } from '@/lib/v2/seances/machinesPerso';
 import type { MachinePerso } from '@/lib/v2/seances/machinesPerso';
-import { FILTRES_MATERIEL, seFaitAvec, type MaterielFiltre } from '@/lib/v2/seance/materielBiblio';
+import { FILTRES_MATERIEL, type MaterielFiltre } from '@/lib/v2/seance/materielBiblio';
 
 // en toutes lettres pour que chaque libellé soit traduit
 function libelleMateriel(id: MaterielFiltre): string {
@@ -50,7 +50,7 @@ function libelleMateriel(id: MaterielFiltre): string {
   }
 }
 
-type Item = { key: string; name: string; autre?: string; muscle: string; history?: ExerciseHistory; count?: number; rang?: number };
+type Item = { key: string; name: string; autre?: string; noms?: string[]; muscle: string; history?: ExerciseHistory; count?: number; rang?: number };
 type Ligne = { kind: 'titre'; key: string; muscle: string; n: number } | { kind: 'exo'; key: string; item: Item };
 /** 5 décembre 2026 : deux exercices par rangée, en grandes cartes */
 type Rangee = { kind: 'titre'; key: string; muscle: string; n: number } | { kind: 'paire'; key: string; items: Item[] };
@@ -151,7 +151,9 @@ export function ExercisePicker({ visible, onClose, onPick, history, recent, alre
   }, [visible]);
   const estEcarte = useCallback((i: Item) => ecartes.has(i.key) || ecartes.has(normName(sansPrise(i.name).base)) || (!!i.autre && ecartes.has(normName(i.autre))), [ecartes]);
 
-  const avecMateriel = useCallback((l: Item[]) => (materiel ? l.filter((i) => seFaitAvec(i.name, materiel) || (!!i.autre && seFaitAvec(i.autre, materiel))) : l), [materiel]);
+  // 15 décembre 2026 : tous les noms de la ligne comptent (nom de la bibliothèque, exercices affichés sous le même nom,
+  // nom de ton historique avec une prise), sinon un exercice disparaissait du filtre (Abdos + Haltères vide)
+  const avecMateriel = useCallback((l: Item[]) => (materiel ? l.filter((i) => seFaitAvecLigne(i, materiel)) : l), [materiel]);
 
   const list = useMemo<Item[]>(() => {
     // en tapant, on cherche partout : le filtre de muscle ne cache plus rien (le filtre de matériel, lui, reste)
