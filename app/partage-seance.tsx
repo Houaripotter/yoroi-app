@@ -148,6 +148,8 @@ export default function PartageSeance() {
   const tPublier = useTeinte('creme');
   const tStory = useTeinte('lilas');
   const [feuille, setFeuille] = useState<'publier' | 'perso' | null>(null);
+  // 15 décembre 2026 : Personnaliser ouvert depuis « Nom sur tes cartes » : le champ du nom s'ouvre tout de suite
+  const [ecrireNom, setEcrireNom] = useState(false);
   const posVignettes = useRef<Record<number, number>>({});
   const taille = Math.min(width - 40, 420);
   // la hauteur de la scène : une carte carrée à sa taille, une carte Story un peu plus haute
@@ -528,6 +530,7 @@ export default function PartageSeance() {
               testID="partage-personnaliser"
               onPress={() => {
                 void selectionAsync();
+                setEcrireNom(false);
                 setFeuille('perso');
               }}
               accessibilityRole="button"
@@ -536,6 +539,27 @@ export default function PartageSeance() {
             >
               <Icon name="wand" size={18} color={c.ink} />
               <Ink size={14.5} weight="extraBold">{traduire('Personnaliser')}</Ink>
+            </Pressable>
+
+            {/* 15 décembre 2026 (Houari : « je veux pouvoir écrire le nom ou le surnom que je veux, directement là ») :
+                le nom des cartes se voit et se change d'ici, sans chercher dans Personnaliser */}
+            <Pressable
+              testID="partage-nom-cartes"
+              onPress={() => {
+                void selectionAsync();
+                setEcrireNom(true);
+                setFeuille('perso');
+              }}
+              accessibilityRole="button"
+              accessibilityLabel={`${traduire('Nom sur tes cartes')} : ${ident.nomCarte || traduire('aucun')}`}
+              accessibilityHint={traduire('Touche pour modifier le nom')}
+              style={({ pressed }) => ({ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6, minHeight: 44, paddingHorizontal: 14, opacity: pressed ? 0.6 : 1 })}
+            >
+              <Ink size={13} weight="bold" color={c.textSecondary} numberOfLines={1} style={{ maxWidth: width - 100 }}>
+                {`${traduire('Nom sur tes cartes')} : `}
+                <Ink size={13} weight="extraBold" color={c.ink}>{ident.nomCarte || traduire('aucun')}</Ink>
+              </Ink>
+              <Icon name="pencil" size={14} color={c.textSecondary} />
             </Pressable>
           </>
         ) : (
@@ -569,6 +593,7 @@ export default function PartageSeance() {
         cacher={cacher}
         onCacher={changerCacher}
         ident={ident}
+        ecrireNom={ecrireNom}
         onStyle={
           lienStyle
             ? () => {

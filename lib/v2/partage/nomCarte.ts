@@ -52,6 +52,34 @@ export function nomSurCarte(choix: ChoixNomCarte, prenom: string | null | undefi
   return (prenom ?? '').trim().replace(/\s+/g, ' ');
 }
 
+/**
+ * 15 décembre 2026 (Houari, écran Partager : « je veux pouvoir écrire le nom que je veux, directement là ») :
+ * ce que montre la puce du nom écrit à la main. Le nom lui même s'il existe, sinon vide (l'écran met alors
+ * « Écrire mon nom »).
+ */
+export function etiquetteNomLibre(libre: string | null | undefined): string {
+  return nettoyerNomLibre(libre);
+}
+
+/** Le texte proposé quand le champ s'ouvre : le nom écrit à la main, sinon le nom déjà sur les cartes */
+export function nomDeDepart(libre: string | null | undefined, nomActuel: string | null | undefined): string {
+  return nettoyerNomLibre(libre) || nettoyerNomLibre(nomActuel);
+}
+
+/**
+ * Le choix après OK : un nom écrit choisit « libre » ; un champ vidé revient au choix par défaut
+ * (le pseudo s'il existe, sinon le prénom), pour ne jamais laisser une carte sans nom par mégarde.
+ */
+export function choixApresNomLibre(propre: string, pseudo: string | null | undefined): ChoixNomCarte {
+  return nettoyerNomLibre(propre) ? 'libre' : choixEffectif(null, pseudo);
+}
+
+/** Toucher une puce : la puce du nom libre déjà choisie, ou sans nom encore écrit, ouvre le champ */
+export function ouvreLeChamp(ch: ChoixNomCarte, choixActuel: ChoixNomCarte, libre: string | null | undefined): boolean {
+  if (ch !== 'libre') return false;
+  return choixActuel === 'libre' || !nettoyerNomLibre(libre);
+}
+
 export async function lireChoixNomCarte(): Promise<ChoixNomCarte | null> {
   return choixValide(await AsyncStorage.getItem(CLE_CHOIX_NOM_CARTE).catch(() => null));
 }
@@ -69,6 +97,17 @@ export async function ecrireNomLibre(x: string): Promise<string> {
   const propre = nettoyerNomLibre(x);
   await AsyncStorage.setItem(CLE_NOM_LIBRE, propre).catch(() => undefined);
   return propre;
+}
+
+/**
+ * OK dans le champ : enregistre le nom propre et le choix qui va avec (même stockage pour l'écran Partager et
+ * sa feuille Personnaliser, lu par useCardIdentity). Rend le nom et le choix enregistrés.
+ */
+export async function validerNomLibre(x: string, pseudo: string | null | undefined): Promise<{ nom: string; choix: ChoixNomCarte }> {
+  const nom = await ecrireNomLibre(x);
+  const choix = choixApresNomLibre(nom, pseudo);
+  await ecrireChoixNomCarte(choix);
+  return { nom, choix };
 }
 
 export async function lirePseudoGarde(): Promise<string | null> {

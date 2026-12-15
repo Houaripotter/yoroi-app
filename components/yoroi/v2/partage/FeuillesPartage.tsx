@@ -22,7 +22,7 @@ import { logger } from '@/lib/security/logger';
 import { notificationAsync, NotificationFeedbackType, selectionAsync } from '@/lib/v2/vibrations';
 import { NOMS_FONDS, ORDRE_FONDS } from '@/components/yoroi/v2/partage/CartesClassiques';
 import type { FondClassique } from '@/components/yoroi/v2/partage/CartesClassiques';
-import { LONGUEUR_NOM_LIBRE, ecrireChoixNomCarte, ecrireNomLibre } from '@/lib/v2/partage/nomCarte';
+import { LONGUEUR_NOM_LIBRE, ecrireChoixNomCarte, etiquetteNomLibre, nomDeDepart, ouvreLeChamp, validerNomLibre } from '@/lib/v2/partage/nomCarte';
 import type { ChoixNomCarte } from '@/lib/v2/partage/nomCarte';
 import type { CardIdentity } from '@/lib/v2/partage/identity';
 import { blocageDe, choixDeDepart, ecrireOuPublier, lireOuPublier, peutPublier, resumeOu, toucherYoroi, visibiliteDe } from '@/lib/v2/partage/ouPublier';
@@ -60,12 +60,13 @@ function FeuilleBas({ visible, titre, onClose, children }: { visible: boolean; t
   );
 }
 
-function Pastille({ actif, label, onPress }: { actif: boolean; label: string; onPress: () => void }) {
+function Pastille({ actif, label, onPress, crayon }: { actif: boolean; label: string; onPress: () => void; crayon?: boolean }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: actif }} accessibilityLabel={label} style={{ minHeight: 40, paddingHorizontal: 16, borderRadius: 20, justifyContent: 'center', backgroundColor: actif ? c.ink : c.surface, borderWidth: actif ? 0 : 1, borderColor: c.border }}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: actif }} accessibilityLabel={label} accessibilityHint={crayon ? traduire('Touche pour modifier le nom') : undefined} style={{ minHeight: 40, paddingHorizontal: 16, borderRadius: 20, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: actif ? c.ink : c.surface, borderWidth: actif ? 0 : 1, borderColor: c.border }}>
       <Ink size={14} weight="extraBold" color={actif ? c.background : c.ink} numberOfLines={1}>{label}</Ink>
+      {crayon ? <Icon name="pencil" size={13} color={c.background} /> : null}
     </Pressable>
   );
 }
@@ -107,6 +108,7 @@ export function FeuillePersonnaliser({
   onCacher,
   ident,
   onStyle,
+  ecrireNom,
 }: {
   visible: boolean;
   onClose: () => void;
@@ -118,41 +120,60 @@ export function FeuillePersonnaliser({
   ident: CardIdentity;
   /** ouvre l'atelier de style d'une carte de Mes cartes (absent pour une carte classique) */
   onStyle?: (() => void) | null;
+  /** 15 décembre 2026 : la feuille s'ouvre directement sur le champ du nom (le raccourci « Nom sur tes cartes » de l'écran) */
+  ecrireNom?: boolean;
 }) {
   const { theme } = useYoroiTheme();
   const c = theme.colors;
+  // 15 décembre 2026 (Houari : « je veux pouvoir écrire le nom ou le surnom que je veux, et le modifier quand je
+  // veux ») : la puce du nom libre montre ce nom ; la toucher quand elle est choisie (ou sans nom encore écrit)
+  // ouvre le champ, déjà rempli avec le nom actuel, et OK enregistre. Même stockage que partout (nomCarte.ts).
   const [libre, setLibre] = useState(ident.nomLibre);
   const [choix, setChoix] = useState<ChoixNomCarte>(ident.choixNom);
+  const [edition, setEdition] = useState(false);
+  const [saisie, setSaisie] = useState('');
   const champ = useRef<TextInput>(null);
+  const ouvrirChamp = () => {
+    setSaisie(nomDeDepart(libre, ident.nomCarte));
+    setEdition(true);
+    setTimeout(() => champ.current?.focus(), 120);
+  };
   useEffect(() => {
     if (!visible) return;
     setLibre(ident.nomLibre);
     setChoix(ident.choixNom);
+    setEdition(false);
+    if (ecrireNom) {
+      setSaisie(nomDeDepart(ident.nomLibre, ident.nomCarte));
+      setEdition(true);
+      setTimeout(() => champ.current?.focus(), 350);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
   const prenom = (ident.name || '').trim();
   const pseudo = (ident.pseudo ?? '').replace(/^@+/, '').trim();
   const choisir = (ch: ChoixNomCarte) => {
+    void selectionAsync();
+    if (ouvreLeChamp(ch, choix, libre)) return ouvrirChamp();
+    setEdition(false);
     setChoix(ch);
-    if (ch === 'libre') setTimeout(() => champ.current?.focus(), 80);
     void ecrireChoixNomCarte(ch).then(() => DeviceEventEmitter.emit('YOROI_PROFILE_CHANGED'));
   };
-  const enregistrerLibre = (x: string) => {
-    void ecrireNomLibre(x).then(() => DeviceEventEmitter.emit('YOROI_PROFILE_CHANGED'));
+  const valider = () => {
+    setEdition(false);
+    void validerNomLibre(saisie, ident.pseudo).then(({ nom, choix: ch }) => {
+      setLibre(nom);
+      setChoix(ch);
+      DeviceEventEmitter.emit('YOROI_PROFILE_CHANGED');
+    });
   };
-  // le nom écrit s'enregistre tout seul, un instant après la dernière lettre : la carte suit
-  useEffect(() => {
-    if (!visible || choix !== 'libre' || libre === ident.nomLibre) return;
-    const t = setTimeout(() => enregistrerLibre(libre), 450);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [libre, choix, visible]);
 
+  const nomEcrit = etiquetteNomLibre(libre);
   const choixNoms: { ch: ChoixNomCarte; label: string }[] = [
     ...(prenom ? [{ ch: 'prenom' as const, label: prenom }] : []),
     ...(pseudo ? [{ ch: 'pseudo' as const, label: `@${pseudo}` }] : []),
-    { ch: 'libre', label: traduire('Écrire mon nom') },
+    { ch: 'libre', label: nomEcrit || traduire('Écrire mon nom') },
     { ch: 'rien', label: traduire('Rien') },
   ];
 
@@ -177,16 +198,18 @@ export function FeuillePersonnaliser({
       <View style={{ gap: 10 }}>
         <Rubrique texte={traduire('NOM SUR TES CARTES')} />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {choixNoms.map((x) => <Pastille key={x.ch} actif={choix === x.ch} label={x.label} onPress={() => choisir(x.ch)} />)}
+          {choixNoms.map((x) => (
+            <Pastille key={x.ch} actif={choix === x.ch} label={x.label} crayon={x.ch === 'libre' && choix === 'libre' && !edition} onPress={() => choisir(x.ch)} />
+          ))}
         </View>
-        {choix === 'libre' ? (
+        {edition ? (
           <View style={{ gap: 4 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <TextInput
               ref={champ}
-              value={libre}
-              onChangeText={(t) => setLibre(t.replace(/\n/g, ' ').slice(0, LONGUEUR_NOM_LIBRE))}
-              onBlur={() => libre !== ident.nomLibre && enregistrerLibre(libre)}
-              onSubmitEditing={() => enregistrerLibre(libre)}
+              value={saisie}
+              onChangeText={(t) => setSaisie(t.replace(/\n/g, ' ').slice(0, LONGUEUR_NOM_LIBRE))}
+              onSubmitEditing={valider}
               placeholder={traduire('Ton nom ou ton pseudo')}
               placeholderTextColor={c.textMuted}
               maxLength={LONGUEUR_NOM_LIBRE}
@@ -194,9 +217,19 @@ export function FeuillePersonnaliser({
               autoCapitalize="none"
               returnKeyType="done"
               accessibilityLabel={traduire('Ton nom ou ton pseudo')}
-              style={[fontStyle('extraBold'), { minHeight: 52, borderRadius: 16, paddingHorizontal: 16, fontSize: 16, color: c.ink, backgroundColor: c.surface, borderWidth: 1.5, borderColor: c.accent }]}
+              style={[fontStyle('extraBold'), { flex: 1, minHeight: 52, borderRadius: 16, paddingHorizontal: 16, fontSize: 16, color: c.ink, backgroundColor: c.surface, borderWidth: 1.5, borderColor: c.accent }]}
             />
-            <Ink size={12} weight="bold" color={c.textMuted} style={{ textAlign: 'right' }}>{`${Array.from(libre).length} / ${LONGUEUR_NOM_LIBRE}`}</Ink>
+            <Pressable
+              testID="partage-nom-ok"
+              onPress={valider}
+              accessibilityRole="button"
+              accessibilityLabel={traduire('OK')}
+              style={({ pressed }) => ({ minHeight: 52, minWidth: 64, paddingHorizontal: 16, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: c.ink, opacity: pressed ? 0.8 : 1 })}
+            >
+              <Ink size={15.5} weight="black" color={c.background}>{traduire('OK')}</Ink>
+            </Pressable>
+            </View>
+            <Ink size={12} weight="bold" color={c.textMuted} style={{ textAlign: 'right' }}>{`${Array.from(saisie).length} / ${LONGUEUR_NOM_LIBRE}`}</Ink>
           </View>
         ) : null}
       </View>
