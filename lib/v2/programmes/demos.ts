@@ -3,7 +3,8 @@
  */
 import type { ImageSourcePropType } from 'react-native';
 import { demoEnLigne, sourceDemosActive } from './demosTest';
-import { NOMS_FR } from '@/lib/v2/seance/rechercheExo';
+import { NOMS_FR, nomBibliotheque } from '@/lib/v2/seance/rechercheExo';
+import { nomsFusionnes } from '@/constants/exerciseLibrary';
 import { sansPrise } from '@/lib/v2/seance/prise';
 
 /** « Développé Couché (Barre) » -> « developpe_couche_barre » */
@@ -78,7 +79,24 @@ const gifDeCle = (cle: string): ImageSourcePropType[] | null => viaMemeMouvement
  * recherche, par exemple la correspondance ExerciseDB affichee dans le Studio.
  */
 export function resoudreDemo<T>(nom: string, f: (cle: string) => T | null): T | null {
-  const cle = demoSlug(sansPrise(nom).base);
+  const base = sansPrise(nom).base;
+  const propre = resoudreUn(base, f);
+  if (propre) return propre;
+  // 16 décembre 2026 : un exercice fusionné (EXOS_FUSIONNES) sans vidéo à lui prend celle du nom gardé, sinon celle
+  // d'un ancien nom. Un nom qui a sa propre vidéo la garde : les 3 vidéos achetées qui montrent une autre machine
+  // (Ab Machine, Cable Crossover à un bras, Single Leg Press) restent utilisées par les séances qui citent ce nom.
+  const noms = nomsFusionnes(nomBibliotheque(base));
+  if (noms.length > 1) {
+    for (const n of noms) {
+      const r = resoudreUn(n, f);
+      if (r) return r;
+    }
+  }
+  return null;
+}
+
+function resoudreUn<T>(nom: string, f: (cle: string) => T | null): T | null {
+  const cle = demoSlug(nom);
   const r = viaMemeMouvement(cle, f);
   if (r) return r;
   const biblio = slugBibliotheque(cle);

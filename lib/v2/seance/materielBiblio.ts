@@ -55,12 +55,14 @@ export const MATERIEL_EXO: Record<string, readonly MaterielFiltre[]> = {
   "Tirage Horizontal (Seated Row)": ['poulie'],
   "Tirage Horizontal Unilatéral": ['poulie'],
   "Deadlift (Soulevé de terre)": ['barre'],
-  "Deadlift Roumain": ['barre', 'halteres'],
+  // 16 décembre 2026 : à la barre ; aux haltères, c'est Romanian Deadlift (Haltères)
+  "Deadlift Roumain": ['barre'],
   "Deadlift Sumo": ['barre'],
   "Pull Over Poulie Haute": ['poulie'],
   "Banc à Lombaires": ['machine'],
   "Low Row Machine": ['machine'],
-  "Seal Row": ['barre', 'halteres'],
+  // 16 décembre 2026 : à la barre ; aux haltères, c'est Seal Row (Haltère)
+  "Seal Row": ['barre'],
   "Meadows Row": ['barre'],
   "Face Pull": ['poulie'],
   "Hyperextensions": ['machine'],
@@ -175,7 +177,8 @@ export const MATERIEL_EXO: Record<string, readonly MaterielFiltre[]> = {
   "Cable Pull Through": ['poulie'],
   "Banded Walks": ['elastique'],
   "Reverse Lunges": ['halteres'],
-  "Curtsy Lunges": ['halteres'],
+  // 16 décembre 2026 : au poids du corps ; avec un haltère, c'est Fentes Croisées (Haltère)
+  "Curtsy Lunges": ['corps'],
   "Mollets Debout (Machine)": ['machine'],
   "Mollets Assis (Machine)": ['machine'],
   "Mollets à la Presse": ['machine'],

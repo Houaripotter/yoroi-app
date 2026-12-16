@@ -1570,6 +1570,66 @@ const ALIAS_BY_KEY = new Map(Object.entries(EXERCISE_ALIASES).map(([from, to]) =
 export const canonicalExerciseName = (name: string): string => ALIAS_BY_KEY.get(aliasKey(name)) ?? name;
 
 /**
+ * 16 décembre 2026 (audit des doublons) : le même exercice était rangé deux fois dans la bibliothèque, souvent une
+ * fois en français et une fois en anglais (« Pompes Diamant » et « Diamond Push-ups », « Face Pull » et
+ * « Facepull Poulie »). Clé : l'ancien nom, valeur : le nom gardé, le seul qui a une ligne dans « Ajouter un exercice ».
+ * L'ancien nom reste dans EXERCISE_LIBRARY et dans toutes les tables (matériel, muscles, fiches, vidéos) : les séances,
+ * l'historique, les programmes et les séances perso enregistrés sous ce nom marchent comme avant, rien n'est réécrit.
+ * Il est seulement relié au nom gardé : même historique (cleExercice), même mouvement (isSameMovement), même nom
+ * affiché (nomFr), même fiche et même vidéo, et sa recherche trouve le nom gardé.
+ * Pas ici : deux mouvements qui ne se font pas avec le même matériel (Deadlift Roumain à la barre et Romanian
+ * Deadlift (Haltères), Seal Row et Seal Row (Haltère), Curtsy Lunges au poids du corps et Fentes Croisées (Haltère)),
+ * ni la marche monstre (en avant) et les pas chassés (de côté).
+ */
+export const EXOS_FUSIONNES: Record<string, string> = {
+  'Diamond Push-ups': 'Pompes Diamant',
+  'Sumo Deadlift': 'Deadlift Sumo',
+  'Cable Overhead Extension': 'Overhead Extension Poulie',
+  'Reverse Lunges': 'Fentes Arrière',
+  'Seated Leg Curl': 'Leg Curl Assis',
+  'Leg Press Calf Raise': 'Mollets à la Presse',
+  'Muscle-ups (Bar)': 'Bar Muscle Up',
+  'Muscle-ups (Ring)': 'Ring Muscle Up',
+  'Pistols': 'Pistol Squat',
+  'Legless Rope Climb': 'Rope Climb (Legless)',
+  'Side Bend': 'Flexion Latérale',
+  'Facepull Poulie': 'Face Pull',
+  'Écarté (Machine)': 'Pec Deck (Butterfly)',
+  'Cable Crossover': 'Écartés à la Poulie Haute',
+  'Ab Rollout': 'Roulette Abdos (Abs Wheel)',
+  'Ab Machine': 'Crunch Machine',
+  'Standing Calf Raise': 'Mollets Debout (Machine)',
+  'Seated Calf Raise': 'Mollets Assis (Machine)',
+  'Single Leg Press': 'Presse Unilatérale',
+  'Cable Lateral Raise': 'Élévations Latérales (Poulie)',
+  'Machine Lateral Raise': 'Élévations Latérales (Machine)',
+  'Lateral Band Walk': 'Banded Walks',
+};
+
+const GARDE_PAR_CLE = new Map<string, string>();
+const ANCIENS_PAR_GARDE = new Map<string, string[]>();
+for (const [ancien, garde] of Object.entries(EXOS_FUSIONNES)) {
+  GARDE_PAR_CLE.set(aliasKey(ancien), garde);
+  GARDE_PAR_CLE.set(aliasKey(garde), garde);
+  ANCIENS_PAR_GARDE.set(aliasKey(garde), [...(ANCIENS_PAR_GARDE.get(aliasKey(garde)) ?? []), ancien]);
+}
+
+/** Le nom gardé d'un exercice fusionné (ancien nom ou nom gardé, casse et accents ignorés), sinon undefined */
+export const exoGarde = (name: string): string | undefined => GARDE_PAR_CLE.get(aliasKey(name ?? ''));
+
+/** Un ancien nom fusionné : il n'a plus de ligne à lui dans les listes d'exercices */
+export const estExoFusionne = (name: string): boolean => {
+  const g = exoGarde(name);
+  return !!g && aliasKey(g) !== aliasKey(name);
+};
+
+/** Tous les noms du même exercice fusionné, le nom gardé d'abord ; un exercice non fusionné renvoie son seul nom */
+export const nomsFusionnes = (name: string): string[] => {
+  const g = exoGarde(name);
+  return g ? [g, ...(ANCIENS_PAR_GARDE.get(aliasKey(g)) ?? [])] : [name];
+};
+
+/**
  * 3 novembre 2026 (Houari : « Cable Crunch et Crunch Poulie Haute dans la même séance, c'est le même exercice ») :
  * des entrées de la bibliothèque qui sont le même mouvement, une en français et une en anglais. Les deux noms restent
  * (des séances et un historique sont enregistrés sous chacun), ils sont seulement reliés : le premier nom de chaque
@@ -1586,9 +1646,13 @@ export const SAME_MOVEMENT_GROUPS: readonly (readonly string[])[] = [
 ];
 const SAME_MOVEMENT_BY_KEY = new Map(SAME_MOVEMENT_GROUPS.flatMap((g) => g.map((n) => [aliasKey(n), g[0]] as const)));
 
-/** Le nom de référence d'un mouvement (le premier de son groupe), en suivant aussi les anciens noms retirés */
+/**
+ * Le nom de référence d'un mouvement (le premier de son groupe), en suivant aussi les anciens noms retirés et
+ * les exercices fusionnés (EXOS_FUSIONNES, 16 décembre 2026)
+ */
 export const sameMovementName = (name: string): string => {
-  const n = canonicalExerciseName(name ?? '');
+  const n0 = canonicalExerciseName(name ?? '');
+  const n = exoGarde(n0) ?? n0;
   return SAME_MOVEMENT_BY_KEY.get(aliasKey(n)) ?? n;
 };
 

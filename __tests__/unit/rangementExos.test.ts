@@ -44,8 +44,9 @@ describe('rangement des exercices de force', () => {
   });
 
   it('un exercice affiché sous le même nom qu’un autre garde son matériel dans le filtre', () => {
+    // 16 décembre 2026 : Side Bend est fusionné dans Flexion Latérale (EXOS_FUSIONNES), une seule ligne
     const fl = catalogue.find((e) => e.name === 'Flexion Latérale');
-    expect(fl?.noms).toContain('Side Bend');
+    expect(catalogue.filter((e) => [e.name, e.autre, ...(e.noms ?? [])].includes('Side Bend'))).toEqual([]);
     expect(fl && seFaitAvecLigne(fl, 'halteres')).toBe(true);
     // nom affiché qui ne diffère que par un tiret : Pull-over (haltère) reste dans Haltères
     const po = catalogue.find((e) => e.autre === 'Pull Over (Haltère)' || e.noms?.includes('Pull Over (Haltère)'));

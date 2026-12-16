@@ -6,7 +6,7 @@
  * prevue est souvent justement celle qu'on ne peut pas prendre. Sans les exercices ecartes, sans ceux deja
  * dans la seance. Donnees pures.
  */
-import { EXERCISE_LIBRARY } from '@/constants/exerciseLibrary';
+import { EXERCISE_LIBRARY, estExoFusionne, movementKey } from '@/constants/exerciseLibrary';
 import { besoinDe, remplacantsDe } from '@/lib/v2/programmes/materiel';
 import { sansPrise } from '@/lib/v2/seance/prise';
 
@@ -46,11 +46,12 @@ export function alternativesPour(
   const base = sansPrise(nom ?? '').base;
   const muscle = sansAccent(muscleBiblio(base) ?? o.muscle ?? '');
   const exclus = new Set<string>([base, ...(o.ecartes ?? []), ...Array.from(o.deja ?? [], (n) => sansPrise(n).base)]);
-  const vus = new Set<string>();
+  // 16 décembre 2026 : un exercice fusionné ne revient pas sous son autre nom (Face Pull et Facepull Poulie)
+  const vus = new Set<string>([movementKey(base)]);
   const candidats: { nom: string; source: number }[] = [];
   const ajouter = (n: string, source: number) => {
-    if (!n || vus.has(n) || exclus.has(n)) return;
-    vus.add(n);
+    if (!n || vus.has(movementKey(n)) || exclus.has(n)) return;
+    vus.add(movementKey(n));
     candidats.push({ nom: n, source });
   };
   // les remplacants ecrits a la main (meme muscle, meme geste autant que possible)
@@ -61,6 +62,7 @@ export function alternativesPour(
   if (muscle) {
     for (const e of EXERCISE_LIBRARY) {
       if (e.category !== 'musculation' || (e.unit !== 'reps' && e.unit !== 'time')) continue;
+      if (estExoFusionne(e.name)) continue;
       if (sansAccent(e.muscle ?? '') === muscle) ajouter(e.name, 1);
     }
   }

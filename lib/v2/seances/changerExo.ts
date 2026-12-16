@@ -14,7 +14,7 @@
  *    les series restantes passent sur le nouvel exercice, a la meme place dans la seance (superset compris).
  * Donnees pures, testees dans __tests__/unit/changerExo.test.ts.
  */
-import { EXERCISE_LIBRARY } from '@/constants/exerciseLibrary';
+import { EXERCISE_LIBRARY, estExoFusionne } from '@/constants/exerciseLibrary';
 import { besoinDe, remplacantsDe } from '@/lib/v2/programmes/materiel';
 import { musclesDeExo } from '@/lib/v2/programmes/musclesExos';
 import { MACHINES } from '@/lib/v2/seance/machines';
@@ -67,6 +67,8 @@ export function bibliothequeMuscu(): Fiche[] {
   biblio = [];
   EXERCISE_LIBRARY.forEach((e, rang) => {
     if (e.category !== 'musculation' || !e.muscle || (e.unit !== 'reps' && e.unit !== 'time')) return;
+    // 16 décembre 2026 : un ancien nom fusionné n'est jamais proposé, le nom gardé l'est (EXOS_FUSIONNES)
+    if (estExoFusionne(e.name)) return;
     const k = cleDoublon(e.name);
     if (vus.has(k)) return;
     vus.add(k);

@@ -9,6 +9,7 @@
 export type FicheExo = { consignes: string[]; erreurs: string[]; securite?: string };
 import { FICHES_BIBLIO } from './fichesBiblio';
 import { LANG, traduire } from '@/lib/i18n/tr';
+import { nomsFusionnes } from '@/constants/exerciseLibrary';
 
 const FICHES_PROG: Record<string, FicheExo> = {
   // PECTORAUX
@@ -1995,11 +1996,22 @@ const FICHES_PROG: Record<string, FicheExo> = {
 /** 30 novembre 2026 : les fiches des programmes, puis celles du reste de la bibliothèque (fichesBiblio.ts) */
 export const FICHES_EXO: Record<string, FicheExo> = { ...FICHES_PROG, ...FICHES_BIBLIO };
 
-/** La fiche technique d’un exercice, par son nom exact */
+/** Longueur d'une fiche : la plus complète l'emporte entre les noms d'un exercice fusionné */
+const tailleFiche = (f: FicheExo): number => [...f.consignes, ...f.erreurs, f.securite ?? ''].join('').length;
+
+/**
+ * La fiche technique d’un exercice, par son nom exact. 16 décembre 2026 : un exercice fusionné (EXOS_FUSIONNES,
+ * constants/exerciseLibrary.ts) affiche la fiche la plus complète de ses noms, la même sous l'ancien et le nouveau nom.
+ */
 export function ficheDe(nom: string): FicheExo | undefined {
-  const f = FICHES_EXO[nom];
-  // 1er décembre 2026 : dans une autre langue, une fiche pas encore traduite ne s'affiche pas (jamais de français
-  // au milieu d'une app en japonais) ; la vidéo, elle, reste
-  if (f && LANG !== 'fr' && f.consignes.length > 0 && traduire(f.consignes[0]) === f.consignes[0]) return undefined;
-  return f;
+  const noms = nomsFusionnes(nom);
+  const fiches = (noms.length > 1 ? noms : [nom]).map((n) => FICHES_EXO[n]).filter((f): f is FicheExo => !!f && lisible(f));
+  if (fiches.length === 0) return undefined;
+  return fiches.reduce((a, b) => (tailleFiche(b) > tailleFiche(a) ? b : a));
+}
+
+// 1er décembre 2026 : dans une autre langue, une fiche pas encore traduite ne s'affiche pas (jamais de français
+// au milieu d'une app en japonais) ; la vidéo, elle, reste
+function lisible(f: FicheExo): boolean {
+  return !(LANG !== 'fr' && f.consignes.length > 0 && traduire(f.consignes[0]) === f.consignes[0]);
 }

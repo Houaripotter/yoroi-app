@@ -21,7 +21,7 @@ import {
   restoreSkill, updateSkillStatus, updateSkillVideoUrl,
 } from '@/lib/carnetService';
 import type { Benchmark, BenchmarkCategory, BenchmarkEntry, BenchmarkUnit, Skill, SkillCategory, SkillStatus, TrashItem } from '@/lib/carnetService';
-import { EXERCISE_LIBRARY, canonicalExerciseName } from '@/constants/exerciseLibrary';
+import { EXERCISE_LIBRARY, canonicalExerciseName, estExoFusionne } from '@/constants/exerciseLibrary';
 import { FREE_LIMITS } from '@/lib/v2/premium/limits';
 import { usePremium } from '@/context/PremiumContext';
 import { getPendingVictory } from '@/lib/victoryTrigger';
@@ -576,6 +576,8 @@ export default function TrainingJournalScreen() {
     setBusy(true);
     try {
       for (const ex of EXERCISE_LIBRARY) {
+        // 16 décembre 2026 : un ancien nom fusionné ne s'installe pas en double du nom gardé
+        if (estExoFusionne(ex.name)) continue;
         if (!benchmarks.find((b) => canonicalExerciseName(b.name).toLowerCase() === ex.name.toLowerCase())) {
           await createBenchmark(ex.name, ex.category as BenchmarkCategory, ex.unit as BenchmarkUnit, undefined, undefined, ex.muscle);
         }

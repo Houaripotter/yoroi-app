@@ -3,7 +3,7 @@
  * Sert a pre-remplir les series et a reperer les records.
  */
 import type { Training } from '@/lib/database';
-import { EXERCISE_LIBRARY } from '@/constants/exerciseLibrary';
+import { EXERCISE_LIBRARY, estExoFusionne } from '@/constants/exerciseLibrary';
 import { nomBibliotheque } from './rechercheExo';
 import { versUnitePoids } from '@/lib/v2/unitePoids';
 import { traduire, traduirePluriel, DECIMAL } from '@/lib/i18n/tr';
@@ -125,6 +125,8 @@ export function strengthLibrary(): LibraryItem[] {
   for (const e of EXERCISE_LIBRARY) {
     if (!STRENGTH_CATEGORIES.has(e.category)) continue;
     if (e.unit !== 'reps') continue;
+    // 16 décembre 2026 : un ancien nom fusionné n'a plus de ligne, il vit sous le nom gardé (EXOS_FUSIONNES)
+    if (estExoFusionne(e.name)) continue;
     const key = normName(e.name);
     if (seen.has(key)) continue;
     seen.add(key);

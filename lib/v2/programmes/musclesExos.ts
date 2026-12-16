@@ -5,6 +5,8 @@
  * Un exercice absent de la liste affiche seulement son groupe (champ muscle du programme).
  */
 
+import { nomsFusionnes } from '@/constants/exerciseLibrary';
+
 export type MusclesExo = { principaux: string[]; aussi: string[] };
 
 const m = (principaux: string[], aussi: string[] = []): MusclesExo => ({ principaux, aussi });
@@ -670,7 +672,8 @@ export const MUSCLES_EXOS: Record<string, MusclesExo> = {
 };
 
 export function musclesDeExo(nom: string): MusclesExo | undefined {
-  return MUSCLES_EXOS[nom];
+  // 16 décembre 2026 : un exercice fusionné (EXOS_FUSIONNES) prend les muscles du nom gardé, ou d'un ancien nom
+  return nomsFusionnes(nom).map((n) => MUSCLES_EXOS[n]).find(Boolean) ?? MUSCLES_EXOS[nom];
 }
 
 /** Precision qui s'affiche toujours avec l'exercice (25 octobre 2026, Houari : « beaucoup vont le faire sur le banc ») */

@@ -10,6 +10,7 @@ import { EXOS } from './lexique';
 import { seFaitAvec, type MaterielFiltre } from './materielBiblio';
 import { sansPrise } from './prise';
 import { traduire, LANG } from '@/lib/i18n/tr';
+import { estExoFusionne, exoGarde, nomsFusionnes } from '@/constants/exerciseLibrary';
 
 /* ------------------------------------------------------------------ */
 /* Noms francais des exercices nommes en anglais dans la bibliotheque   */
@@ -36,11 +37,14 @@ export const NOMS_FR: Record<string, string> = {
   'Archer Push-ups': 'Pompes archer',
   // dos
   'Deadlift (Soulevé de terre)': 'Soulevé de terre (deadlift)',
-  'Deadlift Roumain': 'Soulevé de terre roumain',
+  // 16 décembre 2026 : à la barre, pour ne pas le confondre avec Romanian Deadlift (Haltères)
+  'Deadlift Roumain': 'Soulevé de terre roumain (barre)',
   'Deadlift Sumo': 'Soulevé de terre sumo',
   'Pull Over Poulie Haute': 'Pull-over poulie haute',
   'Low Row Machine': 'Tirage bas machine',
-  'Seal Row': 'Rowing allongé (seal row)',
+  // 16 décembre 2026 : la barre et les haltères sont deux exercices, chacun avec son matériel dans son nom
+  'Seal Row': 'Rowing allongé à la barre (seal row)',
+  'Seal Row (Haltère)': 'Rowing allongé aux haltères (seal row)',
   'Meadows Row': 'Rowing Meadows',
   'Hyperextensions': 'Extensions lombaires (hyperextensions)',
   'Snatch Grip Deadlift': 'Soulevé de terre prise large',
@@ -146,9 +150,11 @@ export const NOMS_FR: Record<string, string> = {
   'Clamshells': 'Ouverture de hanche (clamshell)',
   'Sumo Deadlift': 'Soulevé de terre sumo',
   'Cable Pull Through': 'Pull through à la poulie',
-  'Banded Walks': 'Marche avec élastique',
+  // 16 décembre 2026 : des pas de côté, comme Lateral Band Walk qui y est fusionné
+  'Banded Walks': 'Pas chassés avec élastique',
   'Reverse Lunges': 'Fentes arrière',
-  'Curtsy Lunges': 'Fentes croisées',
+  // 16 décembre 2026 : au poids du corps ; avec un haltère, c'est Fentes Croisées (Haltère)
+  'Curtsy Lunges': 'Fentes croisées (poids du corps)',
   'B-Stance Hip Thrust': 'Hip thrust décalé',
   'Kas Glute Bridge': 'Pont fessier Kas',
   'Cable Kickback': 'Kick-back à la poulie',
@@ -233,16 +239,33 @@ export const NOMS_FR: Record<string, string> = {
 
 /** nom affiche d'un exercice de la bibliotheque : le francais quand on l'a, sinon le nom tel quel */
 export function nomFr(name: string): string {
+  // 16 décembre 2026 : un ancien nom fusionné s'affiche sous le nom gardé (constants/exerciseLibrary.ts, EXOS_FUSIONNES)
+  const garde = name ? exoGarde(name) : undefined;
+  if (garde && garde !== name) return nomFr(garde);
   const fr = NOMS_FR[name];
   if (fr) return fr;
   // 26 octobre 2026 : la prise ajoutee au nom (lib/v2/seance/prise.ts) garde le nom francais de l'exercice
   const m = / \((prise [^)]+)\)$/.exec(name ?? '');
   if (m) {
     const base = name.slice(0, m.index);
-    if (NOMS_FR[base]) return `${NOMS_FR[base]} (${m[1]})`;
+    const gb = exoGarde(base);
+    const b = gb && gb !== base ? gb : base;
+    if (NOMS_FR[b]) return `${NOMS_FR[b]} (${m[1]})`;
+    if (b !== base) return `${b} (${m[1]})`;
   }
   return name;
 }
+
+/**
+ * 16 décembre 2026 : les noms français affichés avant un renommage. Une séance enregistrée sous l'ancien nom
+ * affiché reste reliée à son exercice (historique, records, « Précédent »), rien n'est réécrit.
+ */
+const ANCIENS_NOMS_FR: Record<string, string> = {
+  'Soulevé de terre roumain': 'Deadlift Roumain',
+  'Rowing allongé (seal row)': 'Seal Row',
+  'Fentes croisées': 'Curtsy Lunges',
+  'Marche avec élastique': 'Banded Walks',
+};
 
 /**
  * 30 octobre 2026 (Houari, option b) : le meme exercice s'enregistre sous deux noms, celui de la bibliotheque
@@ -253,13 +276,32 @@ export function nomFr(name: string): string {
  */
 const replier = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 let biblioParNomFr: Map<string, string> | null = null;
+/**
+ * 16 décembre 2026 (doublons fusionnés, EXOS_FUSIONNES) : tous les noms d'un exercice fusionné donnent le même nom,
+ * celui que donnait déjà le nom gardé. La clé de l'historique du nom gardé ne bouge donc pas ; celle de l'ancien
+ * nom la rejoint : ses séances comptent dans le même historique, les mêmes records et la même courbe.
+ */
 export function nomBibliotheque(name: string): string {
   if (!name) return name;
+  const b = nomBibliothequeSeul(name);
+  const m = / \((prise [^)]+)\)$/.exec(b);
+  const base = m ? b.slice(0, m.index) : b;
+  const garde = exoGarde(base);
+  if (!garde) return b;
+  const ref = nomBibliothequeSeul(garde);
+  return m ? `${ref} (${m[1]})` : ref;
+}
+
+function nomBibliothequeSeul(name: string): string {
   if (!biblioParNomFr) {
     biblioParNomFr = new Map();
     for (const [biblio, fr] of Object.entries(NOMS_FR)) {
       const k = replier(fr);
       if (k !== replier(biblio) && !biblioParNomFr.has(k)) biblioParNomFr.set(k, biblio);
+    }
+    for (const [fr, biblio] of Object.entries(ANCIENS_NOMS_FR)) {
+      const k = replier(fr);
+      if (!biblioParNomFr.has(k)) biblioParNomFr.set(k, biblio);
     }
   }
   const k = replier(name);
@@ -452,7 +494,7 @@ export type ExoCherchable = {
   rang?: number;
 };
 
-type Index = { nom: string; autre: string; nomMots: string[]; autreMots: string[]; synMots: string[]; muscleMots: string[] };
+type Index = { nom: string; autre: string; nomMots: string[]; autreMots: string[]; synMots: string[]; muscleMots: string[]; anciens: string[] };
 
 const indexCache = new WeakMap<object, Index>();
 
@@ -462,13 +504,16 @@ function indexer(e: ExoCherchable): Index {
   const nomMots = mots(e.name);
   // 23 octobre 2026 : dans les autres langues, le nom et le muscle traduits se cherchent aussi
   const nomTr = LANG !== 'fr' ? traduire(e.name) : e.name;
-  const autreTxt = [e.autre ?? '', ...(e.noms ?? []), nomTr !== e.name ? nomTr : ''].filter(Boolean).join(' ');
+  // 16 décembre 2026 : un exercice fusionné se trouve aussi par ses anciens noms (Diamond Push-ups, Cable Crossover...)
+  const anciens = Array.from(new Set([e.name, e.autre ?? '', ...(e.noms ?? [])].filter(Boolean).flatMap((n) => nomsFusionnes(n).slice(1))));
+  const anciensTxt = anciens.flatMap((n) => [n, NOMS_FR[n] ?? '']);
+  const autreTxt = [e.autre ?? '', ...(e.noms ?? []), ...anciensTxt, nomTr !== e.name ? nomTr : ''].filter(Boolean).join(' ');
   const autreMots = autreTxt ? mots(autreTxt) : [];
   const synMots = motsSynonymes(`${e.name} ${e.autre ?? ''}`);
   const muscleTxt = e.muscle ?? '';
   const muscleTr = LANG !== 'fr' && muscleTxt ? traduire(muscleTxt) : '';
   const muscleMots = Array.from(new Set([...mots(muscleTxt), ...motsSynonymes(muscleTxt), ...(muscleTr && muscleTr !== muscleTxt ? mots(muscleTr) : [])]));
-  const idx = { nom: plier(e.name), autre: e.autre ? plier(e.autre) : nomTr !== e.name ? plier(nomTr) : '', nomMots, autreMots, synMots, muscleMots };
+  const idx = { nom: plier(e.name), autre: e.autre ? plier(e.autre) : nomTr !== e.name ? plier(nomTr) : '', nomMots, autreMots, synMots, muscleMots, anciens: anciensTxt.filter(Boolean).map(plier) };
   indexCache.set(e, idx);
   return idx;
 }
@@ -512,6 +557,8 @@ export function scoreExo(e: ExoCherchable, query: string): number {
   else if (idx.nom.startsWith(q)) total += 15;
   else if (idx.autre === q) total += 25;
   else if (idx.autre && idx.autre.startsWith(q)) total += 12;
+  else if (idx.anciens.includes(q)) total += 25;
+  else if (idx.anciens.some((a) => a.startsWith(q))) total += 12;
   else if (` ${idx.nom} `.includes(` ${q}`)) total += 5;
   total += Math.min(e.count ?? 0, 10) * 0.3;
   return total;
@@ -550,7 +597,9 @@ export function construireCatalogue<H extends Hist>(lib: Lib[], history: Map<str
     const frKey = normKey(fr);
     const h = history.get(l.key) ?? history.get(frKey);
     if (h) pris.add(h);
-    const name = h ? h.name : fr;
+    // 16 décembre 2026 : un historique enregistré sous un ancien nom fusionné garde son historique (même clé) mais la
+    // ligne prend le nom gardé, pour ne pas faire revivre l'ancien nom
+    const name = h && !estExoFusionne(nomBibliothequeSeul(sansPrise(h.name).base)) ? h.name : fr;
     const key = normKey(name);
     const deja = map.get(key);
     if (deja) {
