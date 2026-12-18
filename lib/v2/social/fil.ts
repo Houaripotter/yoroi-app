@@ -440,6 +440,20 @@ export async function compteDefinirPrive(prive: boolean): Promise<void> {
   changer();
 }
 
+/** 18 décembre 2026 : les exercices et les séries arrivent parfois en texte JSON (base locale) ou en objet : on accepte tout, sans planter. */
+function enListe<T>(v: unknown): T[] {
+  if (Array.isArray(v)) return v as T[];
+  if (typeof v === 'string') {
+    try {
+      const x = JSON.parse(v);
+      return Array.isArray(x) ? (x as T[]) : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
 /** Le résumé publiable d'une séance de l'app. Aucune donnée de santé : ni FC, ni calories, ni poids du corps. */
 export function resumeDeSeance(s: {
   sport?: string | null;
@@ -447,14 +461,14 @@ export function resumeDeSeance(s: {
   duration_minutes?: number | null;
   distance?: number | null;
   rounds?: number | null;
-  exercises?: { sets?: { weight?: number | null; reps?: number | null }[] | null }[] | null;
+  exercises?: { sets?: { weight?: number | null; reps?: number | null }[] | null }[] | string | null;
   technical_theme?: string | null;
 }): ResumePublication {
-  const exos = s.exercises ?? [];
+  const exos = enListe<{ sets?: unknown }>(s.exercises);
   let series = 0;
   let tonnage = 0;
   for (const e of exos) {
-    for (const set of e.sets ?? []) {
+    for (const set of enListe<{ weight?: number | null; reps?: number | null }>(e?.sets)) {
       series += 1;
       const w = Number(set.weight ?? 0);
       const r = Number(set.reps ?? 0);
