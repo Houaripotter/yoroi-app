@@ -44,7 +44,7 @@ function Rubrique({ n }: { n: Nouveaute }) {
   );
 }
 
-export function QuoiDeNeuf({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+export function QuoiDeNeuf({ visible, onClose, seulementEdition = false }: { visible: boolean; onClose: () => void; seulementEdition?: boolean }) {
   const insets = useSafeAreaInsets();
   const { theme } = useYoroiTheme();
   const c = theme.colors;
@@ -63,12 +63,12 @@ export function QuoiDeNeuf({ visible, onClose }: { visible: boolean; onClose: ()
             <Sticker nom="flamme" taille={54} style={{ transform: [{ rotate: '10deg' }] }} />
           </View>
           <Ink size={28} weight="black" tight color={ciel.encre} accessibilityRole="header" style={{ lineHeight: 32 }}>
-            {traduire(TEXTES_QUOI_DE_NEUF.titre, VERSION_NOUVEAUTES)}
+            {seulementEdition ? traduire(TEXTES_QUOI_DE_NEUF.titreEdition) : traduire(TEXTES_QUOI_DE_NEUF.titre, VERSION_NOUVEAUTES)}
           </Ink>
           <Ink size={14.5} weight="bold" color={ciel.encre} style={{ opacity: 0.8 }}>{traduire(TEXTES_QUOI_DE_NEUF.sousTitre)}</Ink>
         </View>
 
-        {nouveautesPour(Platform.OS).map((n) => (
+        {nouveautesPour(Platform.OS, seulementEdition).map((n) => (
           <Rubrique key={n.id} n={n} />
         ))}
 

@@ -13,7 +13,7 @@ import { QuoiDeNeuf } from './QuoiDeNeuf';
 import { useVisiteEnCours } from '@/components/yoroi/v2/tour/VisiteGuidee';
 import { APP_VERSION } from '@/components/yoroi/v2/espace/reglages/version';
 import { loadDraft } from '@/lib/v2/seance/model';
-import { decisionQuoiDeNeuf, estOnglet, lireVersionVue, marquerQuoiDeNeufVu } from '@/lib/v2/nouveautes/quoiDeNeuf';
+import { decisionQuoiDeNeuf, estOnglet, lireVersionVue, marquerQuoiDeNeufVu, seulementEditionPour } from '@/lib/v2/nouveautes/quoiDeNeuf';
 
 const ports = { getItem: (k: string) => AsyncStorage.getItem(k), setItem: (k: string, v: string) => AsyncStorage.setItem(k, v) };
 /** Le temps de laisser l'accueil s'installer apres l'ecran de chargement */
@@ -23,6 +23,7 @@ export function QuoiDeNeufGate() {
   const pathname = usePathname();
   const visite = useVisiteEnCours();
   const [visible, setVisible] = useState(false);
+  const [seulementEdition, setSeulementEdition] = useState(false);
   const fini = useRef(false);
 
   useEffect(() => {
@@ -30,6 +31,7 @@ export function QuoiDeNeufGate() {
     let alive = true;
     const decider = async () => {
       const versionVue = await lireVersionVue(ports);
+      setSeulementEdition(seulementEditionPour(versionVue));
       let seance = false;
       try {
         seance = !!(await loadDraft());
@@ -64,7 +66,7 @@ export function QuoiDeNeufGate() {
     marquerQuoiDeNeufVu(ports).catch(() => {});
   };
 
-  return <QuoiDeNeuf visible={visible} onClose={fermer} />;
+  return <QuoiDeNeuf visible={visible} onClose={fermer} seulementEdition={seulementEdition} />;
 }
 
 export default QuoiDeNeufGate;

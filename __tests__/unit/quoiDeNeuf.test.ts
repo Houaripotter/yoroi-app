@@ -6,6 +6,7 @@ import {
   VERSION_NOUVEAUTES,
   EDITION_NOUVEAUTES,
   nouveautesNonVues,
+  seulementEditionPour,
   comparerVersionsApp,
   decisionQuoiDeNeuf,
   estOnglet,
@@ -123,5 +124,15 @@ describe('edition 3.0.6.1 (mise a jour a distance)', () => {
   it('remontre la fenetre a qui a vu la 3.0.6, pas a qui a vu la 3.0.6.1', () => {
     expect(nouveautesNonVues('3.0.6', '3.0.6')).toBe(true);
     expect(nouveautesNonVues('3.0.6', EDITION_NOUVEAUTES)).toBe(false);
+  });
+});
+
+describe('fenetre du 18 decembre : seulement les nouveautes du jour', () => {
+  it('a qui a vu la 3.0.6 : les 4 nouveautes seules ; nouveau venu : tout', () => {
+    expect(seulementEditionPour('3.0.6')).toBe(true);
+    expect(seulementEditionPour(null)).toBe(false);
+    expect(seulementEditionPour('3.0.5')).toBe(false);
+    expect(nouveautesPour('ios', true).map((n) => n.id)).toEqual(['exercices_164', 'videos_femme', 'videos_exactes', 'sceaux_grand']);
+    expect(TEXTES_QUOI_DE_NEUF.titreEdition).not.toMatch(/\d+\.\d+/);
   });
 });

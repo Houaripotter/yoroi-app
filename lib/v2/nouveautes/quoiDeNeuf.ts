@@ -110,6 +110,8 @@ export type Nouveaute = {
   texte: string;
   puces?: string[];
   plateforme?: 'ios' | 'android';
+  /** nouveaute arrivee par mise a jour a distance (edition), montree seule a qui a deja vu la version */
+  edition?: string;
 };
 
 export const NOUVEAUTES: Nouveaute[] = [
@@ -117,6 +119,7 @@ export const NOUVEAUTES: Nouveaute[] = [
   // notifications de commentaire, photos plein ecran, sauvegardes datees et deconnexion sont retirees (historique git)
   {
     id: 'exercices_164',
+    edition: EDITION_NOUVEAUTES,
     sticker: 'boxe',
     ton: 'peche',
     titre: aTraduire('164 nouveaux exercices'),
@@ -124,6 +127,7 @@ export const NOUVEAUTES: Nouveaute[] = [
   },
   {
     id: 'videos_femme',
+    edition: EDITION_NOUVEAUTES,
     sticker: 'videos',
     ton: 'lilas',
     titre: aTraduire('Des vidéos pour toi'),
@@ -131,6 +135,7 @@ export const NOUVEAUTES: Nouveaute[] = [
   },
   {
     id: 'videos_exactes',
+    edition: EDITION_NOUVEAUTES,
     sticker: 'kettlebell',
     ton: 'menthe',
     titre: aTraduire('Plus de vidéos, plus justes'),
@@ -138,6 +143,7 @@ export const NOUVEAUTES: Nouveaute[] = [
   },
   {
     id: 'sceaux_grand',
+    edition: EDITION_NOUVEAUTES,
     sticker: 'sceaux',
     ton: 'creme',
     titre: aTraduire('Tes sceaux en grand'),
@@ -217,10 +223,15 @@ export const NOUVEAUTES: Nouveaute[] = [
   },
 ];
 
-/** Les rubriques a montrer sur cette plateforme */
-export function nouveautesPour(os: string): Nouveaute[] {
+/** Les rubriques a montrer sur cette plateforme ; seulementEdition : juste les nouveautes de la derniere edition */
+export function nouveautesPour(os: string, seulementEdition = false): Nouveaute[] {
   const p = os === 'android' ? 'android' : 'ios';
-  return NOUVEAUTES.filter((n) => !n.plateforme || n.plateforme === p);
+  return NOUVEAUTES.filter((n) => (!n.plateforme || n.plateforme === p) && (!seulementEdition || n.edition === EDITION_NOUVEAUTES));
+}
+
+/** 18 decembre 2026 (Houari) : a qui a deja vu la version, la fenetre montre seulement les nouveautes du jour, sans numero de version */
+export function seulementEditionPour(versionVue: string | null | undefined): boolean {
+  return !!versionVue && comparerVersionsApp(versionVue, VERSION_NOUVEAUTES) >= 0 && comparerVersionsApp(versionVue, EDITION_NOUVEAUTES) < 0;
 }
 
 /** 3.0.3 : l'app parle 28 langues, le mot « les traductions arrivent bientot » n'est plus montre */
@@ -229,6 +240,8 @@ export const MOT_TRADUCTIONS = false;
 /** Les textes de la fenetre, hors rubriques (pour a_traduire.json) */
 export const TEXTES_QUOI_DE_NEUF = {
   titre: aTraduire('Quoi de neuf dans YOROI {0}'),
+  /** titre de la fenetre des nouveautes d'une mise a jour a distance */
+  titreEdition: aTraduire('Les nouveautés du 18 décembre'),
   sousTitre: aTraduire('Tout ce qui arrive avec cette mise à jour.'),
   traductionsTitre: aTraduire('Les traductions arrivent bientôt'),
   traductionsTexte: aTraduire('Avec toutes ces nouveautés, certaines parties de l’app sont encore en français. Désolé pour la gêne, on s’en occupe.'),
