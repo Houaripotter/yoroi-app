@@ -249,3 +249,12 @@ export const TEXTES_QUOI_DE_NEUF = {
   reglage: aTraduire('Quoi de neuf'),
   reglageSous: aTraduire('Les nouveautés de la version {0}'),
 };
+
+/** 18 decembre 2026 : la cle qui retient que la notification de cette edition est deja dans la cloche */
+export const NOUVEAUTES_NOTIF_KEY = '@yoroi_nouveautes_notif_edition';
+
+/** Vrai s'il faut deposer la notification « Les nouveautes du … » dans la cloche (une fois par edition) */
+export function doitDeposerNotifNouveautes(editionDeposee: string | null | undefined): boolean {
+  if (editionDeposee === undefined) return false;
+  return editionDeposee !== EDITION_NOUVEAUTES;
+}

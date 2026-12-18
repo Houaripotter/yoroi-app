@@ -42,6 +42,8 @@ const ROUTES_PAR_TYPE: Record<string, string> = {
   coffre_du_jour: '/(tabs)/dojo',
   // 24 octobre 2026 : le message du jour d'un programme ouvre tes programmes, la seance du jour en haut
   programme_du_jour: '/programmes',
+  // 18 decembre 2026 : la fenetre des nouveautes, a revoir depuis la cloche
+  nouveautes: '/quoi-de-neuf?edition=1',
   // 5 décembre 2026 : le rappel de séance du coach ouvre aussi tes programmes, la séance du jour en haut
   rappel_coach: '/programmes',
   // 7 décembre 2026 (Houari : « quand je clique, je veux que ça m'emmène quelque part ») : celles qui n'ouvraient rien

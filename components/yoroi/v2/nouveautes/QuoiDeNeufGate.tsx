@@ -6,18 +6,35 @@
  * Decision : lib/v2/nouveautes/quoiDeNeuf.ts (testee).
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { usePathname } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QuoiDeNeuf } from './QuoiDeNeuf';
 import { useVisiteEnCours } from '@/components/yoroi/v2/tour/VisiteGuidee';
 import { APP_VERSION } from '@/components/yoroi/v2/espace/reglages/version';
 import { loadDraft } from '@/lib/v2/seance/model';
-import { decisionQuoiDeNeuf, estOnglet, lireVersionVue, marquerQuoiDeNeufVu, seulementEditionPour } from '@/lib/v2/nouveautes/quoiDeNeuf';
+import { decisionQuoiDeNeuf, doitDeposerNotifNouveautes, EDITION_NOUVEAUTES, estOnglet, lireVersionVue, marquerQuoiDeNeufVu, NOUVEAUTES_NOTIF_KEY, nouveautesPour, seulementEditionPour, TEXTES_QUOI_DE_NEUF } from '@/lib/v2/nouveautes/quoiDeNeuf';
+import { saveNotification } from '@/lib/notificationHistoryService';
+import { traduire } from '@/lib/i18n/tr';
 
 const ports = { getItem: (k: string) => AsyncStorage.getItem(k), setItem: (k: string, v: string) => AsyncStorage.setItem(k, v) };
 /** Le temps de laisser l'accueil s'installer apres l'ecran de chargement */
 const DELAI_MS = 1600;
+
+/** 18 decembre 2026 : depose une fois par edition « Les nouveautes du … » dans la cloche, pour la revoir plus tard */
+async function deposerNotifNouveautes(): Promise<void> {
+  let deja: string | null | undefined;
+  try {
+    deja = await AsyncStorage.getItem(NOUVEAUTES_NOTIF_KEY);
+  } catch {
+    deja = undefined;
+  }
+  if (!doitDeposerNotifNouveautes(deja)) return;
+  const titres = nouveautesPour(Platform.OS, true).map((n) => traduire(n.titre));
+  if (!titres.length) return;
+  await saveNotification(traduire(TEXTES_QUOI_DE_NEUF.titreEdition), titres.join(', '), 'nouveautes', { type: 'nouveautes', edition: EDITION_NOUVEAUTES });
+  await AsyncStorage.setItem(NOUVEAUTES_NOTIF_KEY, EDITION_NOUVEAUTES).catch(() => undefined);
+}
 
 export function QuoiDeNeufGate() {
   const pathname = usePathname();
@@ -30,6 +47,7 @@ export function QuoiDeNeufGate() {
     if (fini.current || visible) return;
     let alive = true;
     const decider = async () => {
+      void deposerNotifNouveautes().catch(() => undefined);
       const versionVue = await lireVersionVue(ports);
       setSeulementEdition(seulementEditionPour(versionVue));
       let seance = false;

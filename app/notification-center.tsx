@@ -59,6 +59,8 @@ function look(type: string): { icon: IconName; kind: Kind; label: string } {
       return { icon: 'calendar', kind: 'gold', label: traduire('Bilan') };
     case 'weighing':
       return { icon: 'scale', kind: 'ink', label: traduire('Pesée') };
+    case 'nouveautes':
+      return { icon: 'spark', kind: 'gold', label: traduire('Nouveautés') };
     case 'citation':
       return { icon: 'quote', kind: 'gold', label: traduire('Citation') };
     default:

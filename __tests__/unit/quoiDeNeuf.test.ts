@@ -146,3 +146,17 @@ describe('chaque nouveaute a une vraie illustration', () => {
     for (const n of NOUVEAUTES) expect(cles.has(n.sticker)).toBe(true);
   });
 });
+
+describe('revoir les nouveautes depuis la cloche', () => {
+  it('une notification par edition, rien si la lecture echoue', () => {
+    const { doitDeposerNotifNouveautes } = require('@/lib/v2/nouveautes/quoiDeNeuf');
+    expect(doitDeposerNotifNouveautes(null)).toBe(true);
+    expect(doitDeposerNotifNouveautes('3.0.6')).toBe(true);
+    expect(doitDeposerNotifNouveautes(EDITION_NOUVEAUTES)).toBe(false);
+    expect(doitDeposerNotifNouveautes(undefined)).toBe(false);
+  });
+  it('toucher la notification rouvre la fenetre du jour', () => {
+    const { cibleDeNotification } = require('@/lib/v2/notifications/toucher');
+    expect(cibleDeNotification({ type: 'nouveautes' }, {})).toEqual({ type: 'route', href: '/quoi-de-neuf?edition=1' });
+  });
+});
