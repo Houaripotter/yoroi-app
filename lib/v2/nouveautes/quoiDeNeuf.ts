@@ -18,6 +18,11 @@ import { aTraduire } from '@/lib/i18n/marqueur';
 export const QUOI_DE_NEUF_VU_KEY = '@yoroi_quoi_de_neuf_vu_version';
 /** La version que decrit la fenetre (la liste NOUVEAUTES ci dessous) */
 export const VERSION_NOUVEAUTES = '3.0.6';
+/**
+ * 18 decembre 2026 : l'edition de la fenetre. Une mise a jour a distance ne change pas la version de l'app :
+ * pour remontrer la fenetre a ceux qui ont deja vu la 3.0.6, on monte l'edition (3.0.6.1, 3.0.6.2...).
+ */
+export const EDITION_NOUVEAUTES = '3.0.6.1';
 
 /** Compare deux versions « 3.0.2 » : negatif si a < b */
 export function comparerVersionsApp(a: string, b: string): number {
@@ -51,7 +56,7 @@ export type DecisionQuoiDeNeuf = 'montrer' | 'attendre' | 'rien';
 export function nouveautesNonVues(versionApp: string, versionVue: string | null | undefined): boolean {
   if (versionVue === undefined) return false;
   if (!versionApp || comparerVersionsApp(versionApp, VERSION_NOUVEAUTES) < 0) return false;
-  return versionVue == null || comparerVersionsApp(versionVue, VERSION_NOUVEAUTES) < 0;
+  return versionVue == null || comparerVersionsApp(versionVue, EDITION_NOUVEAUTES) < 0;
 }
 
 export function decisionQuoiDeNeuf(e: EtatQuoiDeNeuf): DecisionQuoiDeNeuf {
@@ -85,7 +90,7 @@ export async function lireVersionVue(p: PortsQuoiDeNeuf): Promise<string | null 
 /** Marque les nouveautes de cette version comme vues (fenetre fermee, ou nouvel utilisateur en fin d'onboarding) */
 export async function marquerQuoiDeNeufVu(p: PortsQuoiDeNeuf): Promise<void> {
   try {
-    await p.setItem(QUOI_DE_NEUF_VU_KEY, VERSION_NOUVEAUTES);
+    await p.setItem(QUOI_DE_NEUF_VU_KEY, EDITION_NOUVEAUTES);
   } catch {
     // sans importance : au pire elle se remontre une fois
   }
@@ -108,6 +113,36 @@ export type Nouveaute = {
 };
 
 export const NOUVEAUTES: Nouveaute[] = [
+  // 18 decembre 2026, edition 3.0.6.1 (mise a jour a distance) : 4 nouveautes en tete ; pour rester a 14 rubriques,
+  // notifications de commentaire, photos plein ecran, sauvegardes datees et deconnexion sont retirees (historique git)
+  {
+    id: 'exercices_164',
+    sticker: 'boxe',
+    ton: 'peche',
+    titre: aTraduire('164 nouveaux exercices'),
+    texte: aTraduire('Boxe au sac, shadow, mobilité, street workout, pliométrie et d’autres sports, chacun avec sa vidéo.'),
+  },
+  {
+    id: 'videos_femme',
+    sticker: 'videos',
+    ton: 'lilas',
+    titre: aTraduire('Des vidéos pour toi'),
+    texte: aTraduire('Si ton profil indique femme, les vidéos d’exercices te montrent une athlète.'),
+  },
+  {
+    id: 'videos_exactes',
+    sticker: 'kettlebell',
+    ton: 'menthe',
+    titre: aTraduire('Plus de vidéos, plus justes'),
+    texte: aTraduire('140 exercices de plus ont leur vidéo, et certaines vidéos approximatives sont remplacées par le bon mouvement.'),
+  },
+  {
+    id: 'sceaux_grand',
+    sticker: 'sceaux',
+    ton: 'creme',
+    titre: aTraduire('Tes sceaux en grand'),
+    texte: aTraduire('Un nouveau sceau s’affiche au centre de l’écran, bien grand.'),
+  },
   {
     id: 'coach_bavard',
     sticker: 'coach',
@@ -179,34 +214,6 @@ export const NOUVEAUTES: Nouveaute[] = [
     ton: 'menthe',
     titre: aTraduire('Apps et appareils connectés'),
     texte: aTraduire('Une seule page dans Réglages montre ce qui est connecté et ce qui ne l’est pas.'),
-  },
-  {
-    id: 'notif_commentaire',
-    sticker: 'enveloppe',
-    ton: 'ciel',
-    titre: aTraduire('Notifications de commentaire'),
-    texte: aTraduire('Touche la notification : la publication s’ouvre directement sur le commentaire.'),
-  },
-  {
-    id: 'photos',
-    sticker: 'appareil_photo',
-    ton: 'lilas',
-    titre: aTraduire('Photos en plein écran'),
-    texte: aTraduire('Dans le fil et le chat, touche une photo pour zoomer, et glisse pour fermer.'),
-  },
-  {
-    id: 'sauvegardes',
-    sticker: 'sauvegarde',
-    ton: 'creme',
-    titre: aTraduire('Des sauvegardes datées'),
-    texte: aTraduire('La vraie date de ta dernière sauvegarde, et d’où vient un fichier avant de l’importer.'),
-  },
-  {
-    id: 'deconnexion',
-    sticker: 'quitter',
-    ton: 'peche',
-    titre: aTraduire('Se déconnecter facilement'),
-    texte: aTraduire('Le bouton est maintenant facile à trouver dans ton compte.'),
   },
 ];
 

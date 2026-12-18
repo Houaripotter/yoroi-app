@@ -4,6 +4,8 @@
 import {
   QUOI_DE_NEUF_VU_KEY,
   VERSION_NOUVEAUTES,
+  EDITION_NOUVEAUTES,
+  nouveautesNonVues,
   comparerVersionsApp,
   decisionQuoiDeNeuf,
   estOnglet,
@@ -38,13 +40,14 @@ describe('Quoi de neuf 3.0.6', () => {
     const s = memoire();
     expect(decisionQuoiDeNeuf({ ...base, versionVue: await lireVersionVue(s) })).toBe('montrer');
     await marquerQuoiDeNeufVu(s);
-    expect(s.m.get(QUOI_DE_NEUF_VU_KEY)).toBe(VERSION_NOUVEAUTES);
+    expect(s.m.get(QUOI_DE_NEUF_VU_KEY)).toBe(EDITION_NOUVEAUTES);
     expect(decisionQuoiDeNeuf({ ...base, versionVue: await lireVersionVue(s) })).toBe('rien');
   });
 
-  it('utilisateur qui avait vu la 3.0.5 : montree ; qui a vu la 3.0.6 : rien', () => {
+  it('utilisateur qui avait vu la 3.0.5 ou la 3.0.6 : montree ; qui a vu l edition 3.0.6.1 : rien', () => {
     expect(decisionQuoiDeNeuf({ ...base, versionVue: '3.0.5' })).toBe('montrer');
-    expect(decisionQuoiDeNeuf({ ...base, versionVue: '3.0.6' })).toBe('rien');
+    expect(decisionQuoiDeNeuf({ ...base, versionVue: '3.0.6' })).toBe('montrer');
+    expect(decisionQuoiDeNeuf({ ...base, versionVue: EDITION_NOUVEAUTES })).toBe('rien');
   });
 
   it('nouvel utilisateur : marque vu en fin d onboarding, jamais montree', async () => {
@@ -69,7 +72,7 @@ describe('Quoi de neuf 3.0.6', () => {
     jest.doMock('@/components/yoroi/v2/tour/keys', () => ({ isTourSeen: async () => false, markTourSeen: async () => {} }));
     const { markWhatsNewSeen } = require('@/components/WhatsNewModal');
     await markWhatsNewSeen();
-    expect(store.get(QUOI_DE_NEUF_VU_KEY)).toBe(VERSION_NOUVEAUTES);
+    expect(store.get(QUOI_DE_NEUF_VU_KEY)).toBe(EDITION_NOUVEAUTES);
   });
 
   it('pendant une seance, la visite, la demo ou hors onglet : on attend sans marquer', () => {
@@ -113,5 +116,12 @@ describe('Quoi de neuf 3.0.6', () => {
       expect(l.length).toBeGreaterThanOrEqual(5);
       expect(l.length).toBeLessThanOrEqual(14);
     }
+  });
+});
+
+describe('edition 3.0.6.1 (mise a jour a distance)', () => {
+  it('remontre la fenetre a qui a vu la 3.0.6, pas a qui a vu la 3.0.6.1', () => {
+    expect(nouveautesNonVues('3.0.6', '3.0.6')).toBe(true);
+    expect(nouveautesNonVues('3.0.6', EDITION_NOUVEAUTES)).toBe(false);
   });
 });
