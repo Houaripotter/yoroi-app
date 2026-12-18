@@ -78,6 +78,11 @@ export function Celebration({ visible, rankUp, seals, recap, plate, xp = 0, imag
   const etapeFaite = plate ? Math.max(1, Math.min(3, plate.earned)) : 0;
   const nomEtape = plate ? cons.piece.etapes[etapeFaite - 1] : '';
   const sealTitle = recap ? traduire('Tes sceaux déjà mérités') : seals.length > 1 ? traduire('Nouveaux sceaux') : traduire('Nouveau sceau');
+  // 18 decembre 2026 : sceaux seuls, au centre et en grand, tous de la meme taille (1 : tres grand, 2 et 4 : deux par ligne, sinon trois)
+  const seulsSceaux = !showRank && !showPlate;
+  const nb = seals.length;
+  const parLigne = nb <= 1 ? 1 : nb === 2 || nb === 4 ? 2 : 3;
+  const tailleSceau = nb <= 1 ? 190 : nb === 2 ? 130 : nb === 4 ? 120 : nb === 3 ? 100 : nb <= 6 ? 92 : 80;
 
   return (
     <Modal visible={visible} animationType="fade" onRequestClose={onClose} statusBarTranslucent>
@@ -87,7 +92,7 @@ export function Celebration({ visible, rankUp, seals, recap, plate, xp = 0, imag
         {/* tout defile au-dessus du bouton : rien ne passe dessous */}
         <ScrollView
           style={{ flex: 1 }}
-          contentContainerStyle={{ flexGrow: 1, justifyContent: showRank || showPlate ? 'flex-start' : 'flex-end', paddingTop: insets.top + 24, paddingBottom: 16, paddingHorizontal: 20, alignItems: 'center', gap: 10 }}
+          contentContainerStyle={{ flexGrow: 1, justifyContent: showRank || showPlate ? 'flex-start' : 'center', paddingTop: insets.top + 24, paddingBottom: 16, paddingHorizontal: 20, alignItems: 'center', gap: 10 }}
           showsVerticalScrollIndicator={false}
         >
           {showRank ? (
@@ -135,11 +140,28 @@ export function Celebration({ visible, rankUp, seals, recap, plate, xp = 0, imag
               <ArmureEnConstruction piece={cons.piece} progres={etapeFaite / 3} taille={110} ton="sombre" eclat={visible} style={{ marginTop: 12 }} accessibilityLabel={traduire("{0}, {1} étapes sur 3", cons.titre, etapeFaite)} />
               <EtapesPiece faites={etapeFaite} ton="sombre" />
             </>
-          ) : (
-            <View style={{ minHeight: 160 }} />
-          )}
+          ) : null}
 
-          {seals.length ? (
+          {seulsSceaux && seals.length ? (
+            <Animated.View style={{ alignSelf: 'stretch', alignItems: 'center', gap: 22, opacity: rise, transform: [{ scale: rise.interpolate({ inputRange: [0, 1], outputRange: [0.85, 1] }) }] }}>
+              <View style={{ alignItems: 'center', gap: 8, paddingHorizontal: 10 }}>
+                <Ink size={30} weight="black" tight color="#F5F6FB" style={{ textAlign: 'center' }}>{sealTitle}</Ink>
+                {recap ? <Ink size={14} color="#B9BBC4" style={{ textAlign: 'center' }}>{traduire("Calculés à partir de tout ton historique. Chacun t’a rapporté {0} XP.", XP_VALUES.sceau)}</Ink> : null}
+              </View>
+              <View style={{ alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', rowGap: 24 }}>
+                {seals.map((s) => (
+                  <View key={s.id} style={{ width: `${100 / parLigne}%`, alignItems: 'center', gap: 10, paddingHorizontal: 4 }} accessible accessibilityLabel={traduire('Sceau {0}', nomSceau(s, u))}>
+                    <View style={{ shadowColor: DOJO.gold, shadowOpacity: 0.55, shadowRadius: nb <= 1 ? 34 : 18, shadowOffset: { width: 0, height: 0 } }}>
+                      <SealMedal id={s.id} color={familyOf(s.family).ink} size={tailleSceau} />
+                    </View>
+                    <Ink size={nb <= 1 ? 24 : nb <= 4 ? 16 : 13} weight="black" color="#F5F6FB" style={{ textAlign: 'center' }} numberOfLines={2}>{nomSceau(s, u)}</Ink>
+                  </View>
+                ))}
+              </View>
+            </Animated.View>
+          ) : null}
+
+          {!seulsSceaux && seals.length ? (
             <View style={{ alignSelf: 'stretch', marginTop: showRank || showPlate ? 22 : 0, borderRadius: 22, paddingVertical: 16, paddingHorizontal: 10, backgroundColor: 'rgba(20,22,30,0.72)', gap: 14 }}>
               <View style={{ paddingHorizontal: 6, gap: 6 }}>
                 <Ink size={20} weight="black" color="#F5F6FB">{sealTitle}</Ink>
