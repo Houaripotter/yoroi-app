@@ -25,7 +25,13 @@ export { LONGUEUR_MAX, LONGUEUR_MIN, nettoyerTerme, ressembleDonneePerso };
 export const CLE_RECHERCHES_INTROUVABLES = 'yoroi_recherches_introuvables_v1';
 export const MAX_ENTREES = 100;
 /** Interrupteur de l'envoi distant : allume le 15 decembre 2026, apres mise a jour de la politique de confidentialite */
-export const ENVOI_DISTANT_AUTORISE = true;
+// 18 decembre 2026 : coupe en attendant les declarations Google Play (securite des donnees) et App Store (confidentialite). Remettre true apres.
+export const ENVOI_DISTANT_AUTORISE = false;
+/** Pour les tests seulement : verifier la logique d'envoi pendant que l'envoi reel est coupe. */
+let envoiForcePourTests = false;
+export function __forcerEnvoiPourTests(v: boolean): void {
+  envoiForcePourTests = v;
+}
 
 /** Noms deja envoyes depuis ce telephone : un seul envoi par nom (evite le bruit) */
 export const CLE_NOMS_ENVOYES = 'yoroi_noms_exo_envoyes_v1';
@@ -91,7 +97,7 @@ export function lireEnvoyes(raw: string | null): string[] {
  * Rend vrai si l'evenement est parti.
  */
 export async function envoyerEvenement<N extends NomEvenementNomExo>(nom: N, params: EvenementsNomExo[N]): Promise<boolean> {
-  if (!ENVOI_DISTANT_AUTORISE) return false;
+  if (!ENVOI_DISTANT_AUTORISE && !envoiForcePourTests) return false;
   try {
     /* eslint-disable @typescript-eslint/no-require-imports */
     const { consentementActif } = require('@/utils/telemetry') as { consentementActif: () => boolean };

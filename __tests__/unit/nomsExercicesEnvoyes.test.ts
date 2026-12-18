@@ -24,7 +24,10 @@ jest.mock('@/utils/telemetryTransport', () => ({
 }));
 
 import { estTermePropre, identifiantCategorie, nettoyerTerme } from '@/lib/v2/seance/nomExoAnonyme';
-import { CLE_NOMS_ENVOYES, envoyerEvenement, noterExerciceCree, noterRecherche } from '@/lib/v2/seance/recherchesIntrouvables';
+import { CLE_NOMS_ENVOYES, __forcerEnvoiPourTests, envoyerEvenement, noterExerciceCree, noterRecherche } from '@/lib/v2/seance/recherchesIntrouvables';
+
+// l'envoi reel est coupe (18 decembre 2026) : on force l'envoi pour verifier la logique
+__forcerEnvoiPourTests(true);
 
 beforeEach(() => {
   mockStore.clear();

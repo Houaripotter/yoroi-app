@@ -92,8 +92,8 @@ describe('noterRecherche', () => {
     await AsyncStorage.removeItem(CLE_RECHERCHES_INTROUVABLES);
   });
 
-  it("l'envoi distant est allume depuis le 15 decembre 2026 (politique mise a jour)", () => {
-    expect(ENVOI_DISTANT_AUTORISE).toBe(true);
+  it("l'envoi distant est coupe depuis le 18 decembre 2026, en attendant les declarations des stores", () => {
+    expect(ENVOI_DISTANT_AUTORISE).toBe(false);
   });
 
   it('garde une recherche sans resultat', async () => {
