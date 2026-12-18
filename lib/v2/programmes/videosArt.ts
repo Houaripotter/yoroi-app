@@ -3,6 +3,8 @@
  * Généré depuis la correspondance du catalogue (dossier gv), ne pas modifier à la main. Clé : demoSlug(nom).
  * Dans l’app : les vidéos des exercices des programmes (hors ligne). Les autres : en ligne (videosEnLigne.ts).
  */
+import { genreVideos } from './genreVideos';
+
 const LOCALES: Record<string, number> = {
   '002512': require('../../../assets/exercices/videos/gv_002512.mp4'),
   '002712': require('../../../assets/exercices/videos/gv_002712.mp4'),
@@ -151,7 +153,7 @@ const EXO: Record<string, string> = {
   'abducteurs_machine': '059712',
   'abduction_hanche_elastique': '403112',
   'adducteurs_machine': '059812',
-  'air_squat': '480512',
+  'air_squat': '119712', // Bodyweight Squat (male) (18 décembre 2026 : vidéo exacte du lot 4, avant 480512)
   'anderson_squat': '570112',
   'archer_push_ups': '329412',
   'arm_circles': '390512',
@@ -279,7 +281,7 @@ const EXO: Record<string, string> = {
   'dips_focus_triceps': '081412',
   'dips_lestes': '175512',
   'donkey_calf_raise': '028412',
-  'donkey_kicks': '603812',
+  'donkey_kicks': '1212012', // Donkey Kickback (male) (18 décembre 2026 : vidéo exacte du lot 4, avant 603812)
   'double_jab': '672812',
   'double_leg_stretch': '1137712',
   'double_unders': '516812', // 15 décembre 2026 : Double Under Jump Rope
@@ -466,13 +468,13 @@ const EXO: Record<string, string> = {
   'pistols': '298412',
   'planche_hold': '329912',
   'plate_pinch': '104412',
-  'plyo_push_ups': '127312',
+  'plyo_push_ups': '130612', // Plyo Push-up (18 décembre 2026 : vidéo exacte du lot 4, avant 127312)
   'pogo_jumps': '907012',
   'pompes_declinees': '027912',
   'pompes_diamant': '028312',
   'pompes_poids_du_corps': '066212',
   'pompes_sangles_trx': '080612',
-  'power_clean': '528512',
+  'power_clean': '064812', // Power Clean (18 décembre 2026 : vidéo exacte du lot 4, avant 528512)
   'power_snatch': '153012',
   'presse_a_cuisses': '073912',
   'presse_a_cuisses_pieds_bas': '073912',
@@ -534,7 +536,7 @@ const EXO: Record<string, string> = {
   'shrugs_barre_trapezes': '009512',
   'shrugs_halteres_trapezes': '040612',
   'shrugs_smith': '076712',
-  'side_bend': '000212',
+  'side_bend': '040712', // Dumbbell Side Bend (18 décembre 2026 : vidéo exacte du lot 4, avant 000212)
   'single_arm_lat_pulldown': '356312',
   'single_arm_pushdown': '172312',
   'single_leg_calf_raise': '505212',
@@ -550,7 +552,7 @@ const EXO: Record<string, string> = {
   'skierg_pm5': '214212',
   'skin_the_cat': '1089112',
   'skullcrusher_halteres': '035112',
-  'slam_ball': '653012',
+  'slam_ball': '135412', // Medicine Ball Overhead Slam (18 décembre 2026 : vidéo exacte du lot 4, avant 653012)
   'slider_leg_curl': '339512',
   'smith_machine_hip_thrust': '311012',
   'smith_machine_squat': '077012',
@@ -589,7 +591,7 @@ const EXO: Record<string, string> = {
   'standing_calf_raise': '060512',
   'step_up_halteres': '043112',
   'straddle_planche': '329812',
-  'straight_arm_pulldown': '023712',
+  'straight_arm_pulldown': '023812', // Cable Straight Arm Pulldown (18 décembre 2026 : vidéo exacte du lot 4, avant 023712)
   'strict_muscle_up': '063112',
   'strict_ring_dip': '067712',
   'strict_toes_to_bar': '389112',
@@ -655,7 +657,7 @@ const EXO: Record<string, string> = {
   'tirage_a_genoux_elastique': '090512', // Band Kneeling Pulldown (version femme, seule filmée)
   'chest_press_convergent_machine': '057712', // Lever Chest Press (Converging Chest Press des salles)
   'developpe_epaules_machine_a_disques': '231812', // Lever Shoulder Press (plate loaded)
-  'coup_de_pied_arriere_machine': '660112', // Lever Glute Press
+  'coup_de_pied_arriere_machine': '1077712', // Lever Pure Rear Kick (male) (18 décembre 2026 : vidéo exacte du lot 4, avant 660112)
   'ecarte_machine': '103012', // Lever Pec Deck Fly
   'curl_pupitre_machine': '057512', // Lever Biceps Curl
   // 15 décembre 2026 : exercices ajoutés à la bibliothèque pour une vidéo déjà achetée
@@ -822,14 +824,800 @@ const EXO: Record<string, string> = {
   'tirage_haut_kettlebell': '054812', // Kettlebell Sumo High Pull
   'sled_push': '442812', // Power Sled Push (male)
   'tirage_de_traineau': '993912', // Power Sled Pull (male)
+  // 18 décembre 2026 : lot 4 Gym visual, exercices créés ou reliés pour les mouvements qui n’avaient pas de vidéo
+  'curl_marteau_kettlebell': '1163612', // Kettlebell Standing Hammer Curl (male)
+  'squat_tirage_sangles_trx': '727912', // Suspender Squat Power Pull (male)
+  'tirage_croise_a_genou_elastique': '832612', // Resistance Band Kneeling Cross Body Lat Pulldown (male)
+  'rowing_haut_machine_a_disques': '058112', // Lever High Row (plate loaded)
+  'pont_fessier_une_jambe_tendue_tenu': '649412', // Single Straight Leg Glute Bridge Hold (male)
+  'squat_complet': '004312', // Barbell Full Squat
+  'squat_sumo_pause_3_secondes': '735012', // 3 Sec Sumo Squat (female)
+  'split_squat_bulgare_goblet_haltere': '754912', // Dumbbell Goblet Bulgarian Split Squat
+  'fentes_laterales_haltere': '344812', // Dumbbell Side Lunge (VERSION 3)
+  'pompes_inclinees_aux_anneaux': '786912', // Ring Incline Push-up (male)
+  'oiseau_penche_prise_pronation_poulie': '1103212', // Cable Bent Over Overhand Grip Rear Delt Fly (male)
+  'rotation_autour_de_la_tete_kettlebell': '293912', // Kettlebell Around Head Rotation
+  'dislocations_d_epaules_serviette': '901112', // Pass Through with Towel (male)
+  'etirement_bretzel_allonge': '1195412', // Lying Pretzel Stretch (male)
+  'squat_cosaque': '463212', // Cossack Squat
+  'etirement_grenouille_balance': '257112', // Rocking Frog Stretch
+  'rotations_controlees_de_hanche_cars': '825512', // Prone Hip CARs (female)
+  'rotation_thoracique_a_genoux': '637012', // Kneeling Thoracic Rotation (male)
+  'etirement_scorpion': '463112', // Scorpion Stretch
+  'rotations_controlees_d_epaules_cars': '1193612', // Prone Shoulders CARs (male)
+  'enfiler_l_aiguille': '854512', // Kneeling Thread the Needle (male)
+  'glissements_scapulaires_au_mur': '294512', // Scapula Slide Back to Wall
+  'saut_en_contrebas_depth_jump': '484412', // Depth Jump
+  'sauts_sur_une_jambe': '548212', // Single Leg Hopping
+  'fentes_sautees': '116612', // Jump Split (male)
+  'marche_du_crabe': '588112', // Crab Walk (male)
+  'pompes_dive_bomber': '862612', // Dive Bomber Push-up (male)
+  'pronation_de_l_avant_bras': '276512', // Forearm - Pronation
+  'extension_des_doigts_elastique': '887712', // Resistance Band Fingers Extension (male)
+  'lift_poulie_a_genou': '695712', // Cable Half Kneeling Lift (male)
+  'pompes_hindoues': '321712', // Modified Hindu Push-up (male)
+  'squat_hindou': '635112', // Hindu Squat
+  'lancer_de_medecine_ball_au_dessus_de_la_tete': '424312', // Medicine Ball Overhead Throw
+  'lancer_de_medecine_ball_par_en_dessous': '1173012', // Medicine Ball Scoop Toss (male)
+  'extension_du_cou_au_harnais': '084812', // Weighted Seated Neck Extension (with head harness)
+  'epaule_suspendu_sac_de_sable': '1124912', // Weighted Sandbag Hang Power Clean
+  'sac_de_sable_sur_l_epaule': '1038512', // Weighted Sandbag Shouldering (male)
+  'tractions_archer': '329312', // Archer Pull-up
+  'body_saw_gainage': '438412', // Body Saw Plank
+  'pompes_pseudo_planche': '382412', // Pseudo Planche Push-up
+  'cercles_de_chevilles': '136812', // Ankle Circles
+  'balancier_de_jambe_lateral': '463012', // Side to Side Leg Swings (male)
+  'rotation_du_cou_assis': '924312', // Seated Neck Rotation (male)
+  'rotations_des_epaules': '1070112', // Standing Shoulders Roll (female)
+  'genou_poitrine_debout': '667312', // Knee Hug Glute Stretch (male)
+  'cercles_de_poignets': '142812', // Wrist Circles
+  'etirement_grand_dorsal_a_genoux': '134612', // Kneeling Lat Stretch
+  'etirement_du_cou_en_flexion': '183612', // Forward Flexion Neck Stretch
+  'etirement_lateral_du_cou': '140312', // Neck Side Stretch
+  'etirement_quadriceps_allonge_sur_le_cote': '061312', // Lying (side) Quadriceps Stretch
+  'etirement_soleaire_en_fente_profonde': '1209112', // Soleus Deep Lunge
+  'etirement_lateral_debout': '851312', // Standing Side Bend Stretch (male)
+  'etirement_extenseurs_du_poignet': '1138312', // Wrist Extensor Stretch (male)
+  'etirement_flechisseurs_du_poignet': '1138212', // Seated Wrist Flexors Stretch (male)
+  'halo_disque': '1214712', // Weighted Plate Halo (male)
+  'rowing_au_traineau': '1211912', // Power Sled Pull Row (male)
+  'marche_valise_barre': '291812', // Barbell Suitcase Carry
+  'bottoms_up_press_a_genou_kettlebell': '292712', // Kettlebell Kneeling One Arm Bottoms-up Press
+  'arrache_double_kettlebell': '052912', // Kettlebell Double Snatch
+  'demi_turkish_get_up_kettlebell': '332312', // Kettlebell Half Turkish Get-Up
+  'gainage_de_l_ours': '417012', // Bear Plank
+  'bucheron_au_poids_du_corps': '620112', // Bodyweight Woodchoppers (male)
+  'retournement_de_pneu': '245912', // Tire Flip
+  'coups_de_masse_sur_pneu': '149612', // Sledgehammer Slam
+  'port_de_sac_de_sable_sur_l_epaule': '1038612', // Weighted Sandbag Carry (Shoulders) (male)
+  'squat_une_jambe_sur_box': '349312', // Single Leg Low Box Squat
+  'fentes_laterales_barre': '141012', // Barbell Lateral Lunge
+  'step_down': '1173612', // Bodyweight Step Down (male)
+  'souleve_de_terre_roumain_une_jambe_haltere': '975212', // Dumbbell Single Leg Romanian Deadlift (male)
+  'clamshell_en_gainage_lateral': '984912', // Side Plank Clamshell (male)
+  'curl_des_doigts_barre': '045512', // Barbell Finger Curls
+  'curl_poignets_inverse_machine': '1120412', // Lever Reverse Wrist Curl (male)
+  'razor_curl': '1096112', // Razor Curl (male)
+  'oiseau_elastique': '099312', // Band Reverse fly
+  'pull_over_barre': '433912', // Barbell Pullover
+  'posture_90_90_penche_en_avant': '826512', // 90 to 90 Hip Leans (female)
+  'squat_sumo_profond_tenu': '668512', // Deep Sumo Squat Hold (female)
+  'etirement_fessier_assis': '142412', // Seated Glute Stretch
+  'rotation_de_hanche_debout': '1213512', // Standing Hip Internal External Rotation (female)
+  'etirement_extenseurs_du_cou': '183812', // Neck Extensor And Rotational Stretch
+  'rentree_du_menton': '315012', // Assisted Chin Tuck
+  'jefferson_curl_kettlebell': '1185112', // Kettlebell Jefferson Curl (male)
+  'port_kettlebell_au_dessus_de_la_tete': '424412', // Kettlebell Overhead Carry
+  'sled_drag_traineau_tire': '514312', // Power Sled Drag
+  'z_press_barre': '486612', // Barbell Z Press
+  'squat_landmine': '1209812', // Landmine Squat (female)
+  'curl_21_barre_ez': '1209512', // EZ bar 21s (female)
+  'elevation_lu_halteres': '1210512', // Dumbbell LU Raise (female)
+  'rowing_un_bras_avec_rotation_poulie': '1211412', // Cable Single Arm Row with Rotation (VERSION 3) (female)
+  'traction_sautee': '1211712', // Jumping Pull-up (female)
+  'power_jerk_barre': '1210712', // Barbell Power Jerk (female)
+  'squat_bulgare_saute': '386312', // Bulgarian Jump Squat
+  'elevation_du_soleaire_en_fente': '1209012', // Soleus Raise in Lunge Position
+  'developpe_epaules_sur_butees_barre': '566812', // Barbell Standing Shoulder Pin Press
+  'muscle_up_saute': '1213412', // Jumping Muscle Up
+  'transition_muscle_up_barre_basse': '1213312', // Low Bar Muscle-up Transition
+  'pompes_en_equilibre_excentriques': '1213212', // Eccentric Handstand Push Up
+  'equilibre_contre_le_mur': '1213112', // Handstand with Wall Supported
+  'equilibre_tirage_des_talons': '1213012', // Handstand Heel Pull
+  'equilibre_tirage_des_orteils': '1212912', // Handstand Toe Pull
+  'pompes_tuck_planche': '1212812', // Tuck Planche Push Up
+  'planche_demi_tendue': '1212712', // Half Lay Planche
+  'planche_demi_ecartee': '1212612', // Half Straddle Planche
+  'tuck_planche_avancee': '1212512', // Advanced Tuck Planche
+  'grenouille_bras_tendus': '1212412', // Straight Arm Frog Stand
+  'front_lever_demi_tendu': '1212312', // Half Lay Front Lever
+  'front_lever_une_jambe': '1212212', // Single Leg Front Lever
+  'front_lever_ecarte': '1212112', // Straddle Front Lever
+  'tirage_corde_a_genoux_poulie': '1214812', // Cable Kneeling Rope Pulldown (sitting on heels)
+  'curl_poignets_pince_a_ressort': '1214512', // Hand Spring Wrist Curl (female)
+  'roule_sur_ballon_suisse': '1214212', // Stability Ball Rounded Rollout (male)
+  'goblet_squat_talons_sureleves_haltere': '1057412', // Dumbbell Elevated Heel Goblet Squat
+  'reception_une_jambe_box': '1213712', // Box Drop to Single Leg Land (female)
+  'etirement_mollet_genou_sur_box': '1213612', // Knee to Box Calf Stretch (female)
+  'passage_par_dessus_la_box': '1211612', // Bodyweight Step over Box (female)
+  'balle_sous_l_exterieur_de_la_cuisse': '1210012', // Roll Ball Outside Thigh Tractus Iliotibialis (female)
+  'back_lever_groupe': '1088512', // Back Lever Tuck (male)
+  'front_lever_groupe_avance': '904412', // Hanging Advanced Tucked Front Lever Hold (male)
+  'planche_penchee': '330012', // Lean Planche
+  'traction_commando': '472612', // Commando Pull-up
+  'essuie_glace_allonge_buste_releve': '777612', // Lying Raised Shoulders Windshield Wiper (male)
+  'straight_knee': '502012', // Knee Thrust
+  'squat_thrust': '370512', // Squat Thrust
+  'front_kick_teep': '461612', // Leg Front Kick
+  'punch_en_diagonale': '482412', // Diagonal Punch
+  'frappe_vers_le_bas_ground_and_pound': '737012', // Downward Punch (male)
+  'shin_box': '460812', // Shin Box Switch
+  'etirement_adducteurs_en_fente_laterale': '451212', // Adductor Stretch (male)
+  'punchs_alternes': '353112', // Alternate Punching
+  'side_kick': '667012', // Standing Side Kick (male)
+  'punch_en_avancant': '602712', // Punch Step Forward (male)
+  'chien_tete_en_haut': '1106212', // Upwards Facing Dog (male)
+  'esquive_et_punch_lateral': '672512', // Duck and Side Punch (male)
+  'flexion_dorsale_de_cheville': '276112', // Ankle - Dorsal Flexion
+  'punchs_lateraux': '817712', // Side to Side Punches (male)
+  'jab_au_sac': '1029512', // Boxing Jab (with bag and gloves)
+  'cross_au_sac': '1029612', // Boxing Cross (with bag and gloves)
+  'crochet_haut_au_sac': '1029712', // Boxing-up Hook (with bag and gloves)
+  'crochet_bas_au_sac': '1029812', // Boxing Low Hook (with bag and gloves)
+  'uppercut_au_sac': '1029912', // Boxing Full Uppercut (with bag and gloves)
+  'hook_kick': '458812', // Hook Kick Kickboxing (with boxing bag)
+  'cross_hook_kick': '885212', // Right Cross Hook Kick (Kickboxing) (male)
+  'enchainement_cross_crochet_cross': '672912', // Boxing Cross Hook Cross (male)
+  'enchainement_droite_crochet_gauche': '672712', // Boxing Right Left Hook (male)
+  'enchainement_jab_cross_crochet_uppercut': '1044212', // Jab Cross Left Hook Uppercut (combo)
+  'enchainement_jab_cross_esquive_cross_crochet': '1044312', // Jab Cross Slip Right Cross Left Hook (combo)
+  'enchainement_cross_uppercut_cross_crochet': '1044412', // Cross Left Uppercut Cross Left Hook (combo)
+  'enchainement_esquive_esquive_crochet_cross': '1044512', // Slip Right Slip Left Left Hook Cross (combo)
+  'uppercuts_vitesse_max': '673112', // Max Speed Uppercut (male)
+  'esquive_et_punchs_avant': '764312', // Duck and Forward Punches (male)
+  'uppercuts_sur_place': '652612', // Uppercuts Step in Place (male)
+  'jab_en_trottinant': '1044912', // Jogging Jab (male)
+  'jab_leste_halteres': '1030012', // Boxing Jab (with Dumbbell)
+  'cross_leste_halteres': '1030112', // Boxing Cross (with Dumbbell)
+  'crochet_haut_leste_halteres': '1030212', // Boxing-up Hook (with Dumbbell)
+  'crochet_bas_leste_halteres': '1030312', // Boxing Low Hook (with Dumbbell)
+  'uppercut_leste_halteres': '1030412', // Boxing Full Uppercut (with Dumbbell)
+  'jab_a_la_poulie': '888012', // Cable Standing Jab (male)
+  'front_kicks_alternes_sur_place': '471312', // Alternate Front Kick in Place
+  'tir_en_suspension': '470912', // Basketball Shot Jump
+  'frappe_de_baseball': '939312', // Baseball Hit (male)
+  'crawl_freestyle': '694412', // Swimming Crawl Style (male)
+  'footing_endurance': '523012', // Long Distance Running
+  'roller': '1098012', // Inline Skating (male)
+  'corde_a_sauter_pas_alternes': '482912', // Jump Skip Rope
+  'flexion_laterale': '040712', // Dumbbell Side Bend
+  'presse_a_cuisses_assise_machine': '226712', // Lever Seated Leg Press
+  'squat_large_au_poids_du_corps': '480512', // Wide Air Squat
+  'slam_ball_derriere_la_tete': '653012', // Behind the Head Ball Slam (male)
+  'pompes_claquees': '127312', // Clap Push-Up
+  'donkey_kick_smith': '603812', // Smith Donkey Kick
+  'flexion_laterale_sur_banc_a_45_degres': '000212', // 45 degrees Side Bend
 };
 
-/** L’identifiant Gym visual de cette clé d’exercice, ou null */
+/** L’identifiant Gym visual de cette clé d’exercice, ou null. Profil femme : la version femme quand elle existe */
 export function idVideoDeCle(cle: string): string | null {
-  return EXO[cle] ?? null;
+  const id = EXO[cle];
+  if (!id) return null;
+  return (genreVideos() === 'femme' ? EXO_FEMME[cle] : undefined) ?? id;
 }
+
+/** Les clés reliées à une vidéo (pour les tests) */
+export const clesVideo = (): string[] => Object.keys(EXO);
+/** La vidéo homme (ou seule) d’une clé, sans tenir compte du genre */
+export const idVideoHommeDeCle = (cle: string): string | null => EXO[cle] ?? null;
 
 /** La vidéo rangée dans l’app (module require), ou null si elle est en ligne */
 export function videoLocale(id: string): number | null {
   return LOCALES[id] ?? null;
 }
+
+/**
+ * 18 décembre 2026 (Houari : « les vidéos femme, tu les montres aux femmes ») : la version femme de la vidéo, même clé
+ * que EXO. Rendue seulement quand le profil est femme (genreVideos.ts) ; sinon, genre inconnu ou autre : la vidéo de EXO.
+ * Seulement des vidéos achetées et en ligne. L’image fixe reste celle de la vidéo homme (plus léger, même mouvement).
+ */
+export const EXO_FEMME: Record<string, string> = {
+  '1000m_rameur': '226212', // Rowing (with rowing machine) (female)
+  '1000m_skierg': '1131012', // Ski Ergometer (female)
+  '100_wall_balls': '1080912', // Medicine Ball Throw Squat with Wall (female)
+  '100m_sandbag_lunges': '1131312', // Weighted Sandbag Walking Lunge (female)
+  '1km_run_hyrox': '219612', // Run (female)
+  '200m_farmers_carry': '577612', // Farmers walk (female)
+  '50m_sled_pull': '1131212', // Power Sled Pull (female)
+  '50m_sled_push': '252412', // Power Sled Push (female)
+  '90_90_hip_switch': '789812', // 90 to 90 Switch (female)
+  'ab_rollout': '233212', // Wheel Rollout (female)
+  'abdos_ciseaux': '643012', // Lying Vertical Scissors on Floor (female)
+  'abducteurs_machine': '361112', // Lever Seated Hip Abduction (female)
+  'abduction_hanche_elastique': '089912', // Band Hip Abduction (female)
+  'abduction_hanche_poulie': '275612', // Cable Hip Abduction (Toe In) (female)
+  'adducteurs_machine': '361212', // Lever Seated Hip Adduction (female)
+  'adduction_hanche_poulie': '231312', // Cable Hip Adduction (female)
+  'air_squat': '943812', // Bodyweight Arms Out Squat (female)
+  'archer_push_ups': '1211812', // Archer Push-up (female)
+  'arm_circles': '025412', // Circles Arm (female)
+  'arnold_press': '238612', // Dumbbell Arnold Press (female)
+  'assault_bike': '1083812', // Assault Bike Run (female)
+  'assault_bike_airbike': '1083812', // Assault Bike Run (female)
+  'assault_bike_cal': '1083812', // Assault Bike Run (female)
+  'b_stance_rdl': '872212', // Dumbbell Staggered Stance Romanian Deadlift (female)
+  'back_lever_groupe': '1088612', // Back Lever Tuck (female)
+  'back_lever_hold': '1088312', // Back Lever (female)
+  'balancier_de_jambe_lateral': '257412', // Side to Side Leg Swings (female)
+  'banc_a_lombaires': '1136612', // Hyperextension (on bench) (female)
+  'band_assisted_dip': '1141012', // Band Assisted Dip (female)
+  'band_assisted_nordic_curl': '1145312', // Resistance Band Assisted Nordic Hamstring Curl (female)
+  'band_assisted_pull_up': '384412', // Band Assisted Pull-Up (VERSION 3) (female)
+  'band_pull_apart': '810612', // Band Pull Apart (female)
+  'banded_walks': '246012', // Resistance Band Lateral Walk (female)
+  'barbell_step_ups': '250112', // Barbell Step-up (female)
+  'barre_au_front_skullcrusher': '269212', // Barbell Lying Triceps Extension Skull Crusher (female)
+  'battements_de_jambes': '573412', // Flutter Kicks (version 2) (female)
+  'battle_ropes': '256512', // Battling Ropes (female)
+  'bear_crawl': '1067912', // Bear Crawl (female)
+  'belt_squat': '968612', // Lever Belt Squat (female)
+  'bicycle_crunches': '621212', // Bicycle Crunch (female)
+  'bird_dog': '314112', // Bird Dog (female)
+  'block_pull': '572012', // Barbell Rack Pull (female)
+  'bottoms_up_press_a_genou_kettlebell': '1139912', // Kettlebell Kneeling One Arm Bottoms Up Press (female)
+  'box_jump_lateral': '056412', // Lateral Box Jump (female)
+  'box_jumps': '715912', // Jump Box (female)
+  'box_jumps_hiit': '715912', // Jump Box (female)
+  'box_squat': '1072012', // Barbell Box Squat (female)
+  'bradford_press': '1211112', // Barbell Standing Bradford Press (female)
+  'bucheron_au_poids_du_corps': '568612', // Bodyweight Woodchoppers (female)
+  'burpee_par_dessus_la_barre': '1083512', // Burpee Over the Bar (female)
+  'burpee_saut_en_longueur': '1131112', // Burpee Long Jump with Push-up (female)
+  'burpees': '279412', // Burpee (female)
+  'burpees_hiit': '279412', // Burpee (female)
+  'cable_crunch': '236912', // Cable Kneeling Crunch (female)
+  'cable_curl': '015612', // Cable Curl (female)
+  'cable_lateral_raise': '305412', // Cable Lateral Raise (female)
+  'cable_overhead_extension': '224812', // Cable Overhead Triceps Extension (rope attachment) (female)
+  'cable_pull_through': '573512', // Cable Pull Through (female)
+  'captain_chair': '325212', // Knee Raise (female)
+  'cercles_de_chevilles': '393112', // Ankle Circles (female)
+  'cercles_de_poignets': '432312', // Wrist Circles (female)
+  'chat_vache': '525212', // Cat Cow Stretch (female)
+  'chest_press_convergent_machine': '245712', // Lever Chest Press (female)
+  'chest_press_incline_machine': '709012', // Lever Incline Chest Press (female)
+  'chest_press_machine': '245712', // Lever Chest Press (female)
+  'chest_supported_row': '251012', // Dumbbell Incline Row (female)
+  'chien_tete_en_bas': '525112', // Downward Facing Dog (female)
+  'chien_tete_en_haut': '1106112', // Upwards Facing Dog (female)
+  'child_pose': '094512', // Child Pose (female)
+  'clamshell_en_gainage_lateral': '1107312', // Side Plank Clamshell (female)
+  'clamshells': '631012', // Hip Clam Shell (female)
+  'clean_jerk': '1109412', // Barbell Clean and Jerk (female)
+  'clean_pull': '1079212', // Barbell Clean Pull (female)
+  'close_grip_bench_press': '239112', // Barbell Close Grip Bench Press (female)
+  'copenhagen_plank': '578112', // Side Plank Hip Adduction (female)
+  'corde_a_sauter': '051112', // Jump Rope (female)
+  'corde_a_sauter_rounds': '051112', // Jump Rope (female)
+  'corde_a_sauter_speed': '051112', // Jump Rope (female)
+  'cou_extension_couche_disque': '1077912', // Weighted Lying Neck Extension (female)
+  'cou_flexion_couche_disque': '1077812', // Weighted Lying Neck Flexion (female)
+  'coude_genou': '708312', // Lying Elbow to Knee (female)
+  'coup_de_pied_arriere_machine': '990412', // Lever Pure Rear Kick (female)
+  'course_tapis_matrix': '219712', // Run on Treadmill (female)
+  'crawl_freestyle': '848312', // Swimming Crawl Style (female)
+  'cross_au_sac': '1098612', // Boxing Cross (with bag and gloves) (female)
+  'crunch_abdominal': '027512', // Crunch Floor (female)
+  'crunch_decline_leste': '701612', // Weighted Decline Crunch (female)
+  'crunch_inverse': '067112', // Reverse Crunch (female)
+  'crunch_leste': '254012', // Weighted Crunch (female)
+  'crunch_machine': '244512', // Lever Seated Crunch (female)
+  'crunch_oblique': '528012', // Alternate Oblique Crunch (female)
+  'crunch_poulie_haute': '236912', // Cable Kneeling Crunch (female)
+  'crunchs_velo_jambes_surelevees': '621212', // Bicycle Crunch (female)
+  'curl_araignee_barre': '786712', // EZ Barbell Spider Curl (female)
+  'curl_barre_droite': '359212', // Barbell Curl (female)
+  'curl_barre_ez': '223812', // EZ Barbell Curl (female)
+  'curl_biceps_sangles_trx': '107012', // Suspender Arm Curl (female)
+  'curl_biceps_un_bras_sangles_trx': '112312', // Suspender One Arm Biceps Curl (female)
+  'curl_concentre': '237212', // Dumbbell Concentration Curl (female)
+  'curl_des_doigts_barre': '1211012', // Barbell Finger Curls (female)
+  'curl_disque': '1057812', // Weighted Plate Standing Biceps Curl (female)
+  'curl_halteres_alterne': '258412', // Dumbbell Alternate Biceps Curl (female)
+  'curl_halteres_simultane': '740112', // Dumbbell Seated Curl (female)
+  'curl_incline_halteres': '376412', // Dumbbell Incline Biceps Curl (VERSION 2) (female)
+  'curl_larry_scott_pupitre': '249712', // Barbell Preacher Curl (female)
+  'curl_machine': '741012', // Lever Biceps Curl (female)
+  'curl_marteau_elastique': '913412', // Resistance Band Hammer Curl (female)
+  'curl_marteau_hammer': '223912', // Dumbbell Hammer Curl (female)
+  'curl_marteau_kettlebell': '1163512', // Kettlebell Standing Hammer Curl (female)
+  'curl_poignets_flexion': '1156012', // EZ Bar Seated Wrist Curl (female)
+  'curl_poignets_paumes_vers_le_haut_assis': '303312', // Barbell Wrist Curl (female)
+  'curl_poulie_basse': '015612', // Cable Curl (female)
+  'curl_pupitre_machine': '741012', // Lever Biceps Curl (female)
+  'curl_un_bras_poulie': '258112', // Cable One Arm Curl (female)
+  'curl_zottman': '706412', // Dumbbell Zottman Curl (female)
+  'curtsy_lunges': '809812', // Curtsy Lunge Slide with Towel (female)
+  'dead_bug': '307112', // Dead Bug (female)
+  'dead_hang': '1079712', // Dead Hang Stretch (female)
+  'deadlift_roumain': '221312', // Barbell Romanian Deadlift (female)
+  'deadlift_souleve_de_terre': '221412', // Barbell Deadlift (female)
+  'deadlift_sumo': '251712', // Barbell Sumo Deadlift (female)
+  'decline_crunch': '708112', // Decline Crunch (female)
+  'deficit_deadlift': '1132512', // Barbell Deadlift from Deficit (female)
+  'deficit_hspu': '238312', // Handstand Push-Up (female)
+  'developpe_au_sol_barre': '975312', // Barbell Floor Chest Press (female)
+  'developpe_couche_barre': '244012', // Barbell Bench Press (female)
+  'developpe_couche_halteres': '225412', // Dumbbell Bench Press (female)
+  'developpe_couche_poulie': '267812', // Cable Bench Press (female)
+  'developpe_couche_smith': '700212', // Smith Bench Press (female)
+  'developpe_debout_disque': '1071612', // Standing Plate Press (female)
+  'developpe_decline_barre': '245312', // Barbell Decline Bench Press (female)
+  'developpe_decline_halteres': '245212', // Dumbbell Decline Bench Press (female)
+  'developpe_decline_machine': '1071712', // Lever Decline Chest Press (female)
+  'developpe_decline_smith': '742212', // Smith Decline Bench Press (female)
+  'developpe_epaules_assis_elastique': '313312', // Resistance Band Seated Shoulder Press (female)
+  'developpe_epaules_assis_smith': '362012', // Smith Seated Shoulder Press (female)
+  'developpe_epaules_elastique': '808712', // Resistance Band Overhead Shoulder Press (female)
+  'developpe_epaules_machine_a_disques': '1205112', // Lever Shoulder Press (plate loaded) (female)
+  'developpe_epaules_smith': '700712', // Smith Standing Shoulder Press (female)
+  'developpe_halteres_assis': '223712', // Dumbbell Seated Shoulder Press (female)
+  'developpe_halteres_debout': '238012', // Dumbbell Standing Overhead Press (female)
+  'developpe_incline_barre': '238812', // Barbell Incline Bench Press (female)
+  'developpe_incline_halteres': '244112', // Dumbbell Incline Bench Press (female)
+  'developpe_incline_smith': '700312', // Smith Incline Bench Press (female)
+  'developpe_militaire_assis': '260412', // Barbell Seated Overhead Press (female)
+  'developpe_poitrine_elastique': '092012', // Band Standing Chest Press (female)
+  'developpe_serre_smith': '740012', // Smith Close Grip Bench Press (female)
+  'diamond_push_ups': '269712', // Diamond Push-up (female)
+  'dips_assis_machine': '225012', // Lever Seated Dip (female)
+  'dips_banc': '254612', // Bench dip on floor (female)
+  'dips_focus_pectoraux': '359912', // Chest Dip (female)
+  'dips_focus_triceps': '311512', // Triceps Dip (female)
+  'dips_pectoraux_assiste': '252812', // Assisted Chest Dip (kneeling) (female)
+  'dips_triceps_assiste': '257512', // Assisted Triceps Dip (kneeling) (female)
+  'dips_triceps_au_sol': '511012', // Triceps Dip Floor (female)
+  'donkey_calf_raise': '267712', // Donkey Calf Raise (female)
+  'donkey_kick_smith': '1177212', // Smith Donkey Kick (female)
+  'donkey_kicks': '631412', // Donkey Kickback (female)
+  'double_leg_stretch': '284312', // Double Leg Stretch (female)
+  'double_unders': '1097912', // Double Under Jump Rope (female)
+  'drag_curl': '1133012', // Cable Drag Curl (female)
+  'dragon_flag': '526412', // Negative Dragon Flag (female)
+  'dragonfly': '1081112', // Leg Raise Dragon Flag (female)
+  'dumbbell_clean_jerk': '1140512', // Dumbbell Clean and Press (female)
+  'dumbbell_snatch': '578612', // Dumbbell One Arm Snatch (female)
+  'ecarte_decline_haltere': '699412', // Dumbbell Decline Fly (female)
+  'ecarte_elastique': '091312', // Band Middle Fly (female)
+  'ecarte_machine': '242712', // Lever Pec Deck Fly (female)
+  'ecartes_a_la_poulie_assis': '974812', // Cable Seated Chest Fly (female)
+  'ecartes_a_la_poulie_basse': '225212', // Cable Low Fly (female)
+  'ecartes_a_la_poulie_mi_hauteur': '973012', // Cable Middle Fly (female)
+  'ecartes_couche_halteres': '225312', // Dumbbell Fly (female)
+  'ecartes_incline_halteres': '251412', // Dumbbell Incline Fly (female)
+  'elevation_en_y_debout_poulie': '1146912', // Cable Standing Y raise (VERSION 2) (female)
+  'elevation_frontale_elastique': '1072512', // Band Front Raise (female)
+  'elevation_frontale_poulie': '223012', // Cable Front Raise (female)
+  'elevation_frontale_suspension': '107512', // Suspender Front Raise (female)
+  'elevation_laterale_assis_haltere': '740212', // Dumbbell Seated Lateral Raise (female)
+  'elevations_frontales_barre': '247712', // Barbell Front Raise (female)
+  'elevations_frontales_halteres': '223312', // Dumbbell Front Raise (female)
+  'elevations_laterales_machine': '362912', // Lever Lateral Raise (female)
+  'elevations_laterales_poulie': '305412', // Cable Lateral Raise (female)
+  'enfiler_l_aiguille': '590412', // Thread the Needle Pose (female)
+  'epaule_developpe': '364812', // Barbell Clean and Press (female)
+  'esquive_et_punch_lateral': '585212', // Duck and Side Punch (female)
+  'essuie_glace_allonge_buste_releve': '780912', // Lying Raised Shoulders Windshield Wiper (female)
+  'etirement_adducteurs_en_fente_laterale': '093612', // Adductor Stretch (female)
+  'etirement_extenseurs_du_poignet': '184912', // Wrist Extensor Stretch (female)
+  'etirement_fente_basse': '725312', // Kneeling Hip Flexor Stretch (female)
+  'etirement_fessier_allonge': '105612', // Lying Glute Stretch (female)
+  'etirement_fessier_assis': '1210812', // Seated Glute Stretch (female)
+  'etirement_flechisseurs_du_poignet': '185012', // Wrist Flexor Stretch (female)
+  'etirement_grand_dorsal_a_genoux': '429812', // Kneeling Lat Stretch (female)
+  'etirement_grenouille_balance': '616712', // Rocking Frog Stretch (female)
+  'etirement_ischios_assis': '069212', // Seated Single Leg Hamstring Stretch (female)
+  'etirement_lateral_du_cou': '428912', // Neck Side Stretch (female)
+  'etirement_mollet_au_mur': '1210912', // Calf Stretch With Hands Against Wall (female)
+  'etirement_papillon': '953212', // Sitting Legs Extended to Butterfly Stretch (female)
+  'etirement_papillon_penche_en_avant': '952612', // Butterfly Forward Leaning (female)
+  'etirement_pectoral_au_mur': '1142512', // Doorway Chest Stretch (female)
+  'etirement_pectoral_dans_un_coin': '960012', // Coner Wall Chest Stretch (female)
+  'etirement_pigeon': '228012', // Pigeon Hip Stretch (female)
+  'etirement_quadriceps_allonge_sur_le_cote': '843812', // Side Lying Quadriceps Stretch (female)
+  'etirement_quadriceps_debout': '837212', // Standing Quadriceps Stretch (female)
+  'etirement_scorpion': '877312', // Scorpion Stretch (female)
+  'etirement_triceps': '569412', // Overhead Triceps Stretch (female)
+  'extension_dos_hyperextension_lestee': '578212', // Weighted Hyperextension (female)
+  'extension_dos_machine': '360712', // Lever Back Extension (female)
+  'extension_du_cou_en_position_couchee': '1078112', // Lying Neck Extension (female)
+  'extension_haltere_nuque': '239012', // Dumbbell Standing Triceps Extension (female)
+  'extension_haltere_nuque_2_mains': '248812', // Dumbbell Seated Triceps Extension (female)
+  'extension_mollet_debout_une_jambe_barre': '1072212', // Barbell Standing Single Leg Calf Raise (female)
+  'extension_mollet_debout_une_jambe_haltere': '572512', // Dumbbell Standing Single Leg Calf Raise (female)
+  'extension_mollet_debout_une_jambe_machine': '1072312', // Lever Standing Single Leg Calf Raise (female)
+  'extension_mollets_debout_barre': '266812', // Barbell Standing Calf Raise (female)
+  'extension_mollets_machine': '221112', // Lever Standing Calf Raise (female)
+  'extension_poignets_elastique': '1146112', // Band Reverse Wrist Curl (female)
+  'extension_triceps_elastique': '091412', // Band overhead triceps extension (female)
+  'extension_triceps_poulie_barre': '973912', // Cable Pushdown (female)
+  'extension_triceps_poulie_corde': '243812', // Cable Pushdown (with rope attachment) (female)
+  'extension_triceps_poulie_v_bar': '224912', // Cable Triceps Pushdown (V bar) (female)
+  'extension_triceps_sangles_trx': '110412', // Suspender Triceps Extension (female)
+  'face_pull': '1122212', // Cable Standing Face Pull (with rope) (female)
+  'face_pull_elastique': '089612', // Band Face Pull
+  'face_pull_sangles_trx': '111312', // Suspender Face Pull (female)
+  'facepull_poulie': '1122212', // Cable Standing Face Pull (with rope) (female)
+  'farmer_walk': '577612', // Farmers walk (female)
+  'fentes_arriere': '067612', // Reverse Lunge (leg kick) (female)
+  'fentes_avant_halteres': '221812', // Dumbbell Lunge (female)
+  'fentes_avant_kettlebell': '452512', // Kettlebell Forward Lunge (female)
+  'fentes_barre': '247812', // Barbell Lunge (female)
+  'fentes_croisees_haltere': '088112', // Dumbbell Curtsey Lunge (female)
+  'fentes_haltere_au_dessus_de_la_tete': '1081212', // Dumbbell Overhead Lunge (female)
+  'fentes_inversees_barre': '222612', // Barbell Rear Lunge (female)
+  'fentes_inversees_haltere': '221912', // Dumbbell Rear Lunge (female)
+  'fentes_laterales': '297312', // Side Lunge (female)
+  'fentes_laterales_barre': '222812', // Barbell Lateral Lunge (female)
+  'fentes_laterales_haltere': '344712', // Dumbbell Side Lunge (VERSION 3) (female)
+  'fentes_marchees': '381112', // Walking Lunge (female)
+  'fentes_marchees_haltere': '429512', // Dumbbell Walking Lunge (female)
+  'fentes_marchees_sac_de_sable': '1131312', // Weighted Sandbag Walking Lunge (female)
+  'fentes_sautees': '051212', // Jump Split (female)
+  'fire_hydrants': '656712', // Kneeling Single Kickback Fire Hydrant (female)
+  'flexion_dorsale_de_cheville': '1203212', // Ankle Dorsal Flexion (female)
+  'flexion_laterale': '259712', // Dumbbell Side Bend (female)
+  'flexion_laterale_kettlebell': '1142412', // Kettlebell Side Bend (female)
+  'flexion_laterale_sur_banc_a_45_degres': '243512', // 45 degrees Side Bend (female)
+  'flexions_du_cou_en_position_couchee': '1078012', // Lying Neck Flexion (female)
+  'floor_press_alterne_halteres': '298312', // Dumbbell Alternating Floor Press (female)
+  'floor_press_halteres': '742812', // Dumbbell Lying on Floor Chest Press (female)
+  'footing_endurance': '881012', // Long Distance Running (female)
+  'frappe_vers_le_bas_ground_and_pound': '510912', // Downward Punch (female)
+  'french_press': '1122912', // Dumbbell Standing French Press (female)
+  'front_kick_teep': '508212', // Leg Front Kick (female)
+  'front_lever_hold': '1083312', // Front Lever Hold (female)
+  'front_lever_raise': '1083412', // Hanging Front Lever Raise (female)
+  'front_rack_lunge': '571712', // Barbell Front Rack Lunge (female)
+  'front_squat': '250212', // Barbell Front Squat (female)
+  'front_squat_crossfit': '250212', // Barbell Front Squat (female)
+  'front_squat_kettlebell': '263912', // Kettlebell Front Squat (female)
+  'gainage_dynamique': '464212', // Plank Jack (female)
+  'gainage_planche': '046512', // Front Plank (female)
+  'genou_poitrine_debout': '639012', // Knee Hug Glute Stretch (female)
+  'glissements_scapulaires_au_mur': '518512', // Scapula Slide Back to Wall (female)
+  'goblet_squat': '228112', // Dumbbell Goblet Squat (female)
+  'goblet_squat_kettlebell': '235612', // Kettlebell Goblet Squat (female)
+  'goblet_squat_talons_sureleves_haltere': '1214112', // Dumbbell Elevated Heel Goblet Squat (female)
+  'good_morning': '221512', // Barbell Good Morning (female)
+  'gripper_hand_grip': '1208912', // Lever Gripper Hands (plate loaded) (female)
+  'guillotine_press': '1211212', // Barbell Guillotine Bench Press (female)
+  'hack_squat': '238412', // Sled Hack Squat (female)
+  'hack_squat_barre': '263812', // Barbell Hack Squat (female)
+  'halo_disque': '1214612', // Weighted Plate Halo (female)
+  'halo_kettlebell': '1209912', // Kettlebell Half Kneeling Halo (female)
+  'handstand_push_ups': '238312', // Handstand Push-Up (female)
+  'handstand_push_ups_kipping': '238312', // Handstand Push-Up (female)
+  'handstand_push_ups_strict': '238312', // Handstand Push-Up (female)
+  'hang_clean': '1098112', // Barbell Hang Clean (female)
+  'hang_snatch': '1098212', // Barbell Hang Snatch (female)
+  'hang_squat_clean': '1098112', // Barbell Hang Clean (female)
+  'hang_squat_snatch': '1098212', // Barbell Hang Snatch (female)
+  'hanging_knee_raise': '1142612', // Hanging Knee Raise (female)
+  'helms_row': '1140712', // Dumbbell Chest Supported Row (female)
+  'high_knees': '716612', // High Knee Sprints (female)
+  'hip_circles': '184712', // Hip Circles Stretch (female)
+  'hip_hinge_machine': '968812', // Lever Hip Extension (VERSION 2) (female)
+  'hip_thrust_barre': '221612', // Barbell Hip Thrust (female)
+  'hip_thrust_machine': '214612', // Lever Hip Thrust
+  'hip_thrust_poids_corps': '214512', // Hip Thrusts (Female)
+  'hollow_hold': '715712', // Hollow Hold (female)
+  'hollow_rock': '1079812', // Hollow Rock (female)
+  'hspu_wall': '238312', // Handstand Push-Up (female)
+  'hyperextension_inversee': '317712', // Lever Reverse Hyperextension (plate loaded) (female)
+  'hyperextensions': '1136612', // Hyperextension (on bench) (female)
+  'inchworm': '466212', // Inchworm (female)
+  'incline_cable_fly': '305012', // Cable Incline Fly (female)
+  'incline_push_up': '1132112', // Incline Push-up (female)
+  'inverted_row': '229912', // Inverted Row (female)
+  'jump_shrug': '1081412', // Jump Shrug (female)
+  'jump_squats': '237412', // Jump Squat (female)
+  'jumping_jacks': '051612', // Jumping Jack (female)
+  'kas_glute_bridge': '545112', // Barbell KAS Glute Bridge (female)
+  'kettlebell_swings': '253712', // Kettlebell Swing (female)
+  'kick_back_poulie_a_genoux': '758912', // Cable Kneeling Glute Kickback (female)
+  'kickback_fessier_elastique': '216012', // Resistance Band One Leg Kickback (Bent Position) (female)
+  'kickback_triceps_haltere': '243712', // Dumbbell Kickback (female)
+  'kickback_triceps_poulie': '106812', // Cable kickback (VERSION 2) (female)
+  'kipping_toes_to_bar': '1011112', // Hanging Toes to Bar (female)
+  'knee_plank': '952712', // Plank from Knees (female)
+  'knee_push_up': '118212', // Kneeling Push-up (female)
+  'l_sit': '140212', // L-sit
+  'lancer_de_medecine_ball_au_dessus_de_la_tete': '1146712', // Medicine Ball Overhead Throw (female)
+  'lancer_de_medecine_ball_par_en_dessous': '1173112', // Medicine Ball Scoop Toss (female)
+  'landmine_rotation': '360512', // Landmine 180 (female)
+  'larsen_press': '1077512', // Barbell Larsen Press (female)
+  'lateral_band_walk': '246012', // Resistance Band Lateral Walk (female)
+  'leaning_lateral_raise': '1151012', // Cable Leaning Lateral Raise (female)
+  'leg_curl_assis': '225712', // Lever Seated Leg Curl (female)
+  'leg_curl_couche': '222312', // Lever Lying Leg Curl (female)
+  'leg_curl_debout': '1139412', // Cable Standing Leg Curl (female)
+  'leg_extension': '225612', // Lever Leg Extension (female)
+  'leg_extension_single': '572612', // Lever One Leg Extension (female)
+  'leg_press_calf_raise': '255812', // Lever Seated Calf Press (female)
+  'leg_press_narrow': '222412', // Sled 45 degrees Leg Press (female)
+  'leg_swings': '257312', // Back Forward Leg Swings (female)
+  'long_lever_plank': '046512', // Front Plank (female)
+  'low_row_machine': '224612', // Lever Seated Row (female)
+  'lu_raises': '1077312', // Weighted Plate LU Raise (female)
+  'lying_leg_curl_single': '442712', // Lever Lying Single Leg Curl (female)
+  'machine_lateral_raise': '362912', // Lever Lateral Raise (female)
+  'marche_inclinee': '520912', // Walking on Incline Treadmill (female)
+  'marche_inclinee_matrix': '520912', // Walking on Incline Treadmill (female)
+  'marche_inclinee_sur_tapis': '520912', // Walking on Incline Treadmill (female)
+  'meadows_row': '1079912', // Landmine One Arm Bent Over Row (female)
+  'meadows_row_landmine': '1079912', // Landmine One Arm Bent Over Row (female)
+  'medicine_ball_chest_pass': '1149412', // Medicine Ball Chest Pass against Wall (female)
+  'mollets_a_la_presse': '255812', // Lever Seated Calf Press (female)
+  'mollets_assis_machine': '310612', // Lever Seated Calf Raise (plate loaded) (female)
+  'mollets_debout_machine': '221112', // Lever Standing Calf Raise (female)
+  'mollets_halteres_debout': '221012', // Dumbbell Standing Calf Raise (female)
+  'mollets_smith': '265512', // Smith Standing Leg Calf Raise (female)
+  'mollets_unilateral': '1153712', // Hack One Leg Calf Raise (female)
+  'mountain_climbers': '464512', // Mountain Climber (female)
+  'mountain_climbers_hiit': '464512', // Mountain Climber (female)
+  'negative_pull_up': '477412', // Pull-up (negative) (female)
+  'nordic_curl': '1080012', // Nordic Hamstring Curl (female)
+  'oiseau_elastique': '1154512', // Band Reverse Fly (female)
+  'oiseau_halteres_rear_delts': '239212', // Dumbbell Rear Fly (female)
+  'oiseau_machine_reverse_pec_deck': '282212', // Lever Seated Reverse Fly (female)
+  'oiseau_poulie_basse': '1151812', // Cable Rear Delt Row (female)
+  'one_arm_push_up': '1083612', // Single Arm Push-up (female)
+  'overhead_extension_poulie': '224812', // Cable Overhead Triceps Extension (rope attachment) (female)
+  'overhead_squat': '1081312', // Barbell Overhead Squat (female)
+  'overhead_triceps_extension': '248812', // Dumbbell Seated Triceps Extension (female)
+  'overhead_walking_lunge': '1081212', // Dumbbell Overhead Lunge (female)
+  'pallof_press': '804312', // Cable Horizontal Pallof Press (female)
+  'pallof_press_elastique': '804412', // Resistance Band Horizontal Pallof Press (female)
+  'pallof_press_isometrique': '1210212', // Standing Isometric Pallof Press Hold (female)
+  'pec_deck_butterfly': '242712', // Lever Pec Deck Fly (female)
+  'pendulum_squat': '577812', // Lever Pendulum Squat (plate loaded) (female)
+  'pike_push_ups': '381812', // Pike Push-up (female)
+  'pike_sangles_trx': '108512', // Suspender Pike (female)
+  'pilates_hundred': '284612', // Hundred
+  'pistol_squat': '298512', // Pistol Squat to Box (female)
+  'pistols': '298512', // Pistol Squat to Box (female)
+  'planche_inversee': '545412', // Reverse Plank (female)
+  'plate_pinch': '1214012', // Plate Pinch (female)
+  'pompes_claquees': '701112', // Clap Push-up (female)
+  'pompes_declinees': '028012', // Decline Push-up (female)
+  'pompes_diamant': '269712', // Diamond Push-up (female)
+  'pompes_leste': '1140912', // Weighted Push up with Vest (female)
+  'pompes_poids_du_corps': '066512', // Push-up (female)
+  'pompes_prise_serree': '261512', // Close Grip Push-up (female)
+  'pompes_sangles_trx': '112812', // Suspender Push-up (female)
+  'pont_fessier_barre': '296512', // Barbell Glute Bridge (hands on bar) (female)
+  'pont_fessier_pieds_sur_banc': '247212', // Glute Bridge Two Legs on Bench (female)
+  'pont_fessier_une_jambe_tendue_tenu': '519812', // Single Straight Leg Glute Bridge Hold (female)
+  'port_de_sac_de_sable_sur_l_epaule': '1210412', // Weighted Sandbag Carry (Shoulders) (female)
+  'port_kettlebell_au_dessus_de_la_tete': '1141112', // Kettlebell Overhead Carry (female)
+  'power_clean': '528512', // Barbell Power Clean (female)
+  'power_snatch': '1098412', // Barbell Power Snatch (female)
+  'press_under': '1069912', // Press Under (female)
+  'presse_a_cuisses': '222412', // Sled 45 degrees Leg Press (female)
+  'presse_a_cuisses_assise_machine': '260812', // Lever Seated Leg Press (female)
+  'presse_a_cuisses_horizontale': '237712', // Lever Horizontal Leg Press (female)
+  'presse_a_cuisses_pieds_bas': '222412', // Sled 45 degrees Leg Press (female)
+  'presse_a_cuisses_pieds_hauts': '222412', // Sled 45 degrees Leg Press (female)
+  'presse_unilaterale': '260912', // Sled 45 degrees One Leg Press (female)
+  'prone_incline_curl': '786712', // EZ Barbell Spider Curl (female)
+  'prone_t_raise': '320512', // Floor T Raise (female)
+  'prone_y_raise': '1122812', // Lying Prone Y Raise (female)
+  'pull_over_machine': '1078412', // Lever Pullover (plate loaded) (female)
+  'pull_over_poulie_haute': '1070812', // Cable Straight Arm Pulldown (with rope) (female)
+  'punch_en_avancant': '602812', // Punch Step Forward (female)
+  'punch_en_diagonale': '511212', // Diagonal Punch (female)
+  'punchs_alternes': '380212', // Alternate Punching (female)
+  'punchs_lateraux': '840912', // Side to Side Punches (female)
+  'push_press': '1082412', // Push Press (female)
+  'pushdown_triceps_elastique': '526812', // Resistance Band Triceps Pushdown (female)
+  'rack_pull': '572012', // Barbell Rack Pull (female)
+  'rameur': '226212', // Rowing (with rowing machine) (female)
+  'rameur_concept2': '226212', // Rowing (with rowing machine) (female)
+  'razor_curl': '1213912', // Razor Curl (female)
+  'releve_de_bassin_haltere': '575412', // Dumbbell Hip Thrust (VERSION 2) (female)
+  'releve_de_bassin_une_jambe_haltere': '1078212', // Dumbbell Single Leg Hip Thrust (female)
+  'releve_de_jambe_barres_paralleles': '244812', // Vertical Leg Raise (On Parallel Bars) (female)
+  'releve_de_jambes_banc': '326212', // Lying Leg raise (female)
+  'releve_de_jambes_sol': '326212', // Lying Leg raise (female)
+  'releves_de_jambe_lateraux': '326212', // Lying Leg raise (female)
+  'renegade_row_haltere': '298112', // Dumbbell Renegade Row (female)
+  'rentree_du_menton': '315112', // Chin Tuck (female)
+  'reverse_curl_avant_bras': '247912', // Barbell Reverse Curl (female)
+  'reverse_grip_pushdown': '252012', // Cable Reverse grip Pushdown (female)
+  'reverse_lunges': '067612', // Reverse Lunge (leg kick) (female)
+  'ring_dips': '1079412', // Ring Dip (female)
+  'rkc_plank': '046512', // Front Plank (female)
+  'roller': '717512', // Inline Skating (female)
+  'romanian_deadlift_halteres': '222212', // Dumbbell Romanian Deadlift (female)
+  'rotation_autour_de_la_tete_kettlebell': '710112', // Kettlebell Around Head Rotation (female)
+  'rotation_buste_machine': '244412', // Lever Seated Twist (female)
+  'rotation_buste_poulie_bas_vers_haut': '1203012', // Cable Standing Lift (female)
+  'rotation_du_cou_assis': '805112', // Seated Neck Rotation (female)
+  'rotation_externe_elastique': '644112', // Resistance Band Standing External Rotation (female)
+  'rotation_thoracique_a_genoux': '805212', // Kneeling Thoracic Rotation (female)
+  'rotation_thoracique_allonge': '825212', // Side Lying Thoracic Open Book (female)
+  'rotations_controlees_d_epaules_cars': '826412', // Prone Shoulders CARs (female)
+  'roulette_abdos_abs_wheel': '233212', // Wheel Rollout (female)
+  'row_cal': '226212', // Rowing (with rowing machine) (female)
+  'rowing_au_traineau': '256312', // Power Sled Pull Row (female)
+  'rowing_barre_bent_over': '224212', // Barbell Bent Over Row (female)
+  'rowing_barre_t_buste_appuye': '1130712', // Lever Lying T bar Row (female)
+  'rowing_debout_haltere': '343112', // Dumbbell Upright Row (female)
+  'rowing_debout_poulie': '223212', // Cable Upright Row (female)
+  'rowing_elastique': '091812', // Band seated row (female)
+  'rowing_gorille_kettlebell': '1078712', // Kettlebell Gorilla Row (female)
+  'rowing_haltere_one_arm': '248212', // Dumbbell Bent Over Row (female)
+  'rowing_haut_machine_a_disques': '310012', // Lever High Row (plate loaded) (female)
+  'rowing_penche_elastique': '089212', // Band Bent over Row (female)
+  'rowing_penche_haltere': '248212', // Dumbbell Bent Over Row (female)
+  'rowing_pendlay': '1149812', // Barbell Pendlay Row (female)
+  'rowing_poulie_assis_prise_en_v': '603212', // Cable Low Seated Row with V bar (female)
+  'rowing_poulie_assis_prise_large': '359812', // Cable Seated Wide grip Row (female)
+  'rowing_sangles_trx': '109212', // Suspender Row (female)
+  'rowing_t_bar': '310412', // Lever Reverse T-Bar Row (female)
+  'running_crossfit': '219612', // Run (female)
+  'running_drills_a_skip': '047712', // High Knee Skips (female)
+  'running_drills_butt_kicks': '014612', // Butt Kicks (female)
+  'running_drills_high_knees': '381712', // High Knee Run (female)
+  'russian_twist': '253812', // Russian Twist (female)
+  'russian_twist_leste': '253812', // Russian Twist (female)
+  'safety_bar_squat': '1155212', // Safety Bar Front Squat (female)
+  'salutation_au_soleil': '598012', // Sun Salutation A (female)
+  'sauts_de_grenouille': '1080612', // Frog Jump (female)
+  'sdt_jambes_tendues': '572112', // Barbell Stiff Legged Deadlift (female)
+  'seal_row': '250312', // Barbell Incline Row (female)
+  'seated_calf_raise': '310612', // Lever Seated Calf Raise (plate loaded) (female)
+  'seated_forward_fold': '525312', // Seated Forward Bend Yoga Pose (female)
+  'seated_leg_curl': '225712', // Lever Seated Leg Curl (female)
+  'shin_box': '1068212', // Shin Box Switch (female)
+  'shoulder_press_machine': '1006712', // Lever Shoulder Press (plate loaded) (VERSION 3) (female)
+  'shrimp_squat': '336612', // Shrimp Squat (female)
+  'shrug_machine': '310712', // Lever Shrug (plate loaded) (female)
+  'shrug_poulie': '706312', // Cable Shrug (female)
+  'shrugs_barre_trapezes': '248012', // Barbell Shrug (female)
+  'shrugs_halteres_trapezes': '259612', // Dumbbell Shrug (female)
+  'shrugs_smith': '705012', // Smith Shrug (female)
+  'side_bend': '259712', // Dumbbell Side Bend (female)
+  'side_kick': '596112', // Standing Side Kick (female)
+  'single_arm_lat_pulldown': '1133112', // Cable One Arm Pulldown (female)
+  'single_arm_pushdown': '742512', // Cable One Arm Triceps Pushdown (female)
+  'single_leg_calf_raise': '1082612', // Single Leg Calf Raise Off Step (female)
+  'single_leg_deadlift': '810312', // Bodyweight Single Leg Deadlift (female)
+  'single_leg_stretch': '287212', // Single Leg Stretch (bent knee) (female)
+  'sissy_squat_leste': '403212', // Weighted Sissy Squat (female)
+  'sit_up_leste': '1071312', // Dumbbell Sit-up (female)
+  'sit_ups': '247612', // 3-4 Sit-up (female)
+  'skater_jump': '382012', // Skater Hops (female)
+  'skierg': '1131012', // Ski Ergometer (female)
+  'skierg_cal': '1131012', // Ski Ergometer (female)
+  'skierg_pm5': '1131012', // Ski Ergometer (female)
+  'skin_the_cat': '1089212', // Skin the Cat (female)
+  'skullcrusher_halteres': '225112', // Dumbbell Lying Triceps Extension (female)
+  'slam_ball': '254512', // Medicine Ball Overhead Slam (female)
+  'slam_ball_derriere_la_tete': '717412', // Behind the Head Ball Slam (female)
+  'sled_drag_traineau_tire': '1146612', // Power Sled Drag (female)
+  'sled_push': '252412', // Power Sled Push (female)
+  'slider_leg_curl': '577212', // Sliding Leg Curl on Floor with Towel (female)
+  'smith_machine_hip_thrust': '576112', // Smith Hip Thrust (female)
+  'snatch_grip_deadlift': '1209712', // Barbell Snatch grip Deadlift (female)
+  'snatch_high_pull': '1070012', // Snatch High Pull (female)
+  'souleve_de_terre_elastique': '089512', // Band Deadlift (female)
+  'souleve_de_terre_haltere': '248412', // Dumbbell Deadlift (female)
+  'souleve_de_terre_kettlebell': '390212', // Kettlebell deadlift (female)
+  'souleve_de_terre_roumain_smith': '1121712', // Smith Stiff Legged Deadlift (female)
+  'souleve_de_terre_roumain_une_jambe_barre': '263412', // Barbell Single Leg Deadlift (female)
+  'souleve_de_terre_smith': '361812', // Smith Deadlift (female)
+  'souleve_de_terre_tirage_haut': '1084112', // Sumo Deadlift High Pull (female)
+  'spanish_squat': '1214412', // Band Supported Squat (Spanish Squat) (female)
+  'spider_curl': '786712', // EZ Barbell Spider Curl (female)
+  'split_jerk': '1098512', // Barbell Split Jerk (female)
+  'split_squat_bulgare_barre': '222712', // Barbell Single Leg Split Squat (female)
+  'split_squat_smith': '311112', // Smith Split Squat (female)
+  'spoto_press': '1213812', // Barbell Spoto Press (female)
+  'sprint_100m': '521712', // Sprint (female)
+  'sprint_200m': '521712', // Sprint (female)
+  'sprint_400m': '521712', // Sprint (female)
+  'sprint_intervalles_tapis': '521712', // Sprint (female)
+  'sprint_intervals': '521712', // Sprint (female)
+  'squat_barre_basse': '571912', // Barbell Low Bar Squat (female)
+  'squat_bulgare_saute': '1209312', // Bulgarian Jump Squat (female)
+  'squat_clean': '1084012', // Barbell Full Clean (female)
+  'squat_cosaque': '256912', // Cossack Squat (female)
+  'squat_developpe_barre_t': '1083912', // Landmine Squat and Press (female)
+  'squat_elastique': '574912', // Band squat (female)
+  'squat_haltere': '222012', // Dumbbell Squat (female)
+  'squat_lateral': '464812', // Bodyweight Side Squat Step (female)
+  'squat_profond_tenu': '779312', // Bodyweight Squat Hold (female)
+  'squat_sac_leste_bear_hug': '1210312', // Weighted Sandbag Squat (female)
+  'squat_sissy': '572912', // Sissy Squat Bodyweight (female)
+  'squat_sumo_barre': '572212', // Barbell Sumo Squat (female)
+  'squat_sumo_haltere': '232212', // Dumbbell Sumo Squat (female)
+  'squat_sumo_kettlebell': '1078812', // Kettlebell Sumo Squat (VERSION 2) (female)
+  'squat_suspension': '114312', // Suspender Squat (female)
+  'squat_thrust': '499812', // Squat Thrust (female)
+  'squat_une_jambe_sur_box': '703112', // Single Leg Low Box Squat (female)
+  'squat_zercher': '575212', // Barbell full Zercher Squat (female)
+  'standing_broad_jump': '1140612', // Broad Long Jump (female)
+  'standing_calf_raise': '221112', // Lever Standing Calf Raise (female)
+  'step_down': '1173212', // Bodyweight Step Down (female)
+  'step_up_halteres': '222112', // Dumbbell Step-up (female)
+  'stiff_leg_deadlift': '572112', // Barbell Stiff Legged Deadlift (female)
+  'straight_knee': '716712', // Knee Thrust (female)
+  'strict_ring_dip': '1079412', // Ring Dip (female)
+  'strict_toes_to_bar': '1011112', // Hanging Toes to Bar (female)
+  'suitcase_carry': '1139712', // Dumbbell Suitcase Carry (female)
+  'sumo_deadlift': '251712', // Barbell Sumo Deadlift (female)
+  'sumo_deadlift_high_pull': '1084112', // Sumo Deadlift High Pull (female)
+  'sumo_high_pull_kettlebell': '1079012', // Kettlebell Sumo High Pull (female)
+  'superman': '080412', // Superman (female)
+  'svend_press': '1071612', // Standing Plate Press (female)
+  'tapis_de_course': '219712', // Run on Treadmill (female)
+  'tate_press': '1077112', // Dumbbell Tate Press (female)
+  'tenue_trap_bar': '575912', // Trap Bar Farmers Carry (female)
+  'thruster': '1081512', // Barbell Thruster (female)
+  'thruster_kettlebell': '451712', // Kettlebell Thruster (female)
+  'tibialis_raise': '1210112', // Standing Tibialis Raise Wall Supported (female)
+  'tirage_bas_iso_lateral': '1078612', // Lever Low Row (plate loaded) (female)
+  'tirage_corde_bras_tendus': '1070812', // Cable Straight Arm Pulldown (with rope) (female)
+  'tirage_de_traineau': '1131212', // Power Sled Pull (female)
+  'tirage_haut_kettlebell': '1079012', // Kettlebell Sumo High Pull (female)
+  'tirage_horizontal_seated_row': '708012', // Cable Seated Row (female)
+  'tirage_horizontal_unilateral': '359712', // Cable One Arm Twisting Seated Row (female)
+  'tirage_menton_smith': '1150912', // Smith Upright Row (female)
+  'tirage_poitrine_lat_pulldown': '224712', // Cable Bar Lateral Pulldown (female)
+  'tirage_poitrine_machine': '1139312', // Lever Lateral Pulldown (plate loaded) (female)
+  'tirage_poitrine_prise_inversee_poulie': '1161212', // Cable Twin Handle Reverse Grip Lat Pulldown (female)
+  'tirage_vertical_machine_convergente': '1077212', // Lever Cross Lat Pulldown (VERSION 2) (female)
+  'toes_to_bar': '1011112', // Hanging Toes to Bar (female)
+  'toucher_orteils': '1080812', // Lying Toe Touch (female)
+  'touchers_d_epaule_gainage': '466012', // Shoulder Tap (female)
+  'touchers_de_talons': '380112', // Alternate Heel Touchers (female)
+  'traction_assistee': '252912', // Assisted Pull-up (female)
+  'traction_aux_anneaux': '1076912', // Ring Pull-up (female)
+  'traction_commando': '527012', // Commando Pull-up (female)
+  'traction_verticale_machine': '707112', // Lever Front Pulldown (female)
+  'tractions_larges': '362712', // Wide Grip Pull-Up (female)
+  'tractions_lestees': '1070712', // Weighted Pull-up (female)
+  'tractions_neutres': '711612', // Pull-up (neutral grip) (female)
+  'tractions_scapulaires': '1079612', // Scapular Pull-up (female)
+  'tractions_sternum_gironda': '1082812', // Sternum Pull-up (Gironda) (female)
+  'tractions_supination': '237912', // Chin-Up (female)
+  'tractions_supination_leste': '1070512', // Weighted Chin-up (female)
+  'trap_bar_deadlift': '575812', // Trap Bar Deadlift (female)
+  'traversee_de_disques_pince': '1214012', // Plate Pinch (female)
+  'triceps_machine': '361412', // Lever Triceps Extension (female)
+  'tuck_front_lever': '1088412', // Hanging Tucked Front Lever Hold (female)
+  'tuck_jumps': '717112', // Squat Tuck Jump (female)
+  'turkish_get_up': '1149712', // Kettlebell Turkish Get-up (Squat style) (female)
+  'v_ups': '082512', // V-up (female)
+  'vario_technogym': '362412', // Walk Elliptical Cross Trainer (female)
+  'velo_de_biking_spinning': '226412', // Stationary Bike Run (version 3) (female)
+  'velo_elliptique': '362412', // Walk Elliptical Cross Trainer (female)
+  'velo_statique_technogym': '226412', // Stationary Bike Run (version 3) (female)
+  'viking_press': '1146812', // Lever Standing Viking Press (female)
+  'waiter_curl': '1077412', // Dumbbell Waiter Biceps Curl (female)
+  'wall_balls': '1080912', // Medicine Ball Throw Squat with Wall (female)
+  'wall_sit': '669612', // Sit (wall) (female)
+  'weighted_plank': '046512', // Front Plank (female)
+  'windmill_kettlebell': '451912', // Kettlebell Windmill (female)
+  'woodchop_poulie': '804712', // Cable Standing Wood Chopper (female)
+  'wrist_roller': '1082912', // Wrist Roller (female)
+  'z_press': '1211512', // Barbell Z Press (female)
+  'z_press_barre': '1211512', // Barbell Z Press (female)
+};
+
+/** La vidéo homme dont cette vidéo femme est la version femme (pour reprendre son image fixe) */
+const HOMME_DE_FEMME: Record<string, string> = {};
+for (const [cle, f] of Object.entries(EXO_FEMME)) if (EXO[cle] && !HOMME_DE_FEMME[f]) HOMME_DE_FEMME[f] = EXO[cle];
+export const videoHommeDe = (id: string): string | null => HOMME_DE_FEMME[id] ?? null;

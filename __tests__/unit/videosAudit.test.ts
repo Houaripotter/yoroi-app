@@ -40,7 +40,9 @@ describe('audit des vidéos', () => {
 
   it('chaque vidéo a son image fixe, chaque fichier est déclaré', () => {
     expect([...toutes].filter((i) => !vignettes.has(i))).toEqual([]);
-    expect([...vignettes].filter((i) => !toutes.has(i))).toEqual([]);
+    // 18 décembre 2026 : une vidéo femme (EXO_FEMME) peut garder l’image fixe qu’elle avait (Power Clean, avant le lot 4)
+    const femmes = new Set([...art.slice(art.indexOf('export const EXO_FEMME')).matchAll(/'([^']+)':\s*'(\d{6,7})'/g)].map((m) => m[2]));
+    expect([...vignettes].filter((i) => !toutes.has(i) && !femmes.has(i))).toEqual([]);
     expect([...locales].filter((i) => !toutes.has(i))).toEqual([]);
     const mp4 = fichiers('assets/exercices/videos', '.mp4');
     const jpg = fichiers('assets/exercices/vignettes', '.jpg');

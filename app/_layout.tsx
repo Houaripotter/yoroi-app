@@ -61,6 +61,7 @@ import { cibleDeNotification, cleReponse, deposerCible } from '@/lib/v2/notifica
 import { OuvertureNotifications } from '@/lib/v2/notifications/OuvertureNotifications';
 import { RouvrirDernierePage } from '@/lib/v2/nav/RouvrirDernierePage';
 import { lancerImportDiscret } from '@/lib/v2/sante/importDiscret';
+import { demarrerGenreVideos } from '@/lib/v2/programmes/genreVideos';
 import { traduire } from '@/lib/i18n/tr';
 import { appliquerSens } from '@/lib/v2/rtl';
 
@@ -689,6 +690,9 @@ export default function RootLayout() {
 
         // Restaurer l'icône native (doit correspondre au logo sélectionné par l'utilisateur)
         restoreAppIcon().catch(err => logger.error('Erreur restauration icone:', err));
+
+        // 18 décembre 2026 : vidéos d'exercices en version femme pour un profil femme
+        demarrerGenreVideos();
 
         // Services indépendants en parallèle (DB déjà prête)
         await Promise.allSettled([

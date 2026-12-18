@@ -69,7 +69,7 @@ describe('vidéos déjà achetées', () => {
     expect(idVideoExo('Low Row Machine')).toBe('135012');
     expect(idVideoExo('Chest Press Convergent (Machine)')).toBe('057712');
     expect(idVideoExo('Développé Épaules (Machine à Disques)')).toBe('231812');
-    expect(idVideoExo('Coup de Pied Arrière (Machine)')).toBe('660112');
+    expect(idVideoExo('Coup de Pied Arrière (Machine)')).toBe('1077712'); // 18 décembre 2026 : la vraie machine « rear kick » (lot 4)
     expect(idVideoExo('Écarté (Machine)')).toBe('103012');
     expect(idVideoExo('Curl Pupitre (Machine)')).toBe('057512');
   });

@@ -934,7 +934,10 @@ export const saveUserSettings = async (settings: Partial<UserSettings>): Promise
     const lu = objetPourEcriture<UserSettings>(await secureStorage.getItemStrict(STORAGE_KEYS.USER_SETTINGS), STORAGE_KEYS.USER_SETTINGS);
     const currentSettings: UserSettings = lu ?? { weight_unit: 'kg', measurement_unit: 'cm', theme: 'classic' };
     const newSettings = { ...currentSettings, ...settings };
-    return await secureStorage.setItem(STORAGE_KEYS.USER_SETTINGS, newSettings);
+    const ok = await secureStorage.setItem(STORAGE_KEYS.USER_SETTINGS, newSettings);
+    // 18 décembre 2026 : le genre a changé, les écrans qui en dépendent (vidéos femme des exercices) se mettent à jour
+    if (ok && ('gender' in settings || 'genreDeclare' in settings)) DeviceEventEmitter.emit('YOROI_PROFILE_CHANGED');
+    return ok;
   } catch (error) {
     logger.error('Erreur sauvegarde paramètres:', error);
     return false;
