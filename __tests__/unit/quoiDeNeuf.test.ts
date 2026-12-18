@@ -136,3 +136,13 @@ describe('fenetre du 18 decembre : seulement les nouveautes du jour', () => {
     expect(TEXTES_QUOI_DE_NEUF.titreEdition).not.toMatch(/\d+\.\d+/);
   });
 });
+
+describe('chaque nouveaute a une vraie illustration', () => {
+  it('le sticker existe dans STICKERS (sinon la case reste vide)', () => {
+    const fs = require('fs') as typeof import('fs');
+    const src: string = fs.readFileSync(require('path').join(__dirname, '../../components/yoroi/v2/stickers.ts'), 'utf8');
+    const bloc = src.slice(src.indexOf('export const STICKERS = {'), src.indexOf('export const ANCIENNES'));
+    const cles = new Set(Array.from(bloc.matchAll(/^  ([a-z_]+): require/gm)).map((m) => m[1]));
+    for (const n of NOUVEAUTES) expect(cles.has(n.sticker)).toBe(true);
+  });
+});

@@ -120,7 +120,7 @@ export const NOUVEAUTES: Nouveaute[] = [
   {
     id: 'exercices_164',
     edition: EDITION_NOUVEAUTES,
-    sticker: 'boxe',
+    sticker: 'gants',
     ton: 'peche',
     titre: aTraduire('164 nouveaux exercices'),
     texte: aTraduire('Boxe au sac, shadow, mobilité, street workout, pliométrie et d’autres sports, chacun avec sa vidéo.'),
@@ -128,7 +128,7 @@ export const NOUVEAUTES: Nouveaute[] = [
   {
     id: 'videos_femme',
     edition: EDITION_NOUVEAUTES,
-    sticker: 'videos',
+    sticker: 'play',
     ton: 'lilas',
     titre: aTraduire('Des vidéos pour toi'),
     texte: aTraduire('Si ton profil indique femme, les vidéos d’exercices te montrent une athlète.'),
@@ -144,7 +144,7 @@ export const NOUVEAUTES: Nouveaute[] = [
   {
     id: 'sceaux_grand',
     edition: EDITION_NOUVEAUTES,
-    sticker: 'sceaux',
+    sticker: 'medaille_or',
     ton: 'creme',
     titre: aTraduire('Tes sceaux en grand'),
     texte: aTraduire('Un nouveau sceau s’affiche au centre de l’écran, bien grand.'),
