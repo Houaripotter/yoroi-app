@@ -345,13 +345,18 @@ export async function partagerDansInro(p: { texte?: string; resume?: ResumePubli
       if (!envoi.error) photo = chemin;
       else logger.warn('[fil] photo vers INRO', envoi.error.message);
     }
-    const { data, error } = await c.rpc('publier_seance_yoroi', {
+    const base = {
       p_titre: titre,
       p_detail: morceaux.join(', ').slice(0, 140),
       p_legende: sport ? texte.slice(0, 200) : texte.split('\n').slice(1).join(' ').slice(0, 200),
       p_photo: photo,
-      ...(p.postYoroi ? { p_post_yoroi: p.postYoroi } : {}),
-    });
+    };
+    let { data, error } = await c.rpc('publier_seance_yoroi', { ...base, ...(p.postYoroi ? { p_post_yoroi: p.postYoroi } : {}) });
+    // 18 décembre 2026 : si le serveur n'a pas encore la version qui relie la copie INRO à la publication YOROI
+    // (migration 20261208120000_effacer_copie_inro), on publie quand même, sans ce lien.
+    if (error && p.postYoroi && /p_post_yoroi|PGRST202|could not find the function|publication_inconnue/i.test(`${error.code ?? ''} ${error.message ?? ''}`)) {
+      ({ data, error } = await c.rpc('publier_seance_yoroi', base));
+    }
     if (error) {
       if (photo) await c.storage.from('fil').remove([photo]).catch(() => {});
       logger.warn('[fil] partage vers INRO', error.message);
