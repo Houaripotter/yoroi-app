@@ -17,8 +17,6 @@ export type VideoManquante = {
 };
 
 export const VIDEOS_MANQUANTES: VideoManquante[] = [
-  { nom: 'Child Pose', ou: 'étirements', gymVisual: 'Child Pose (Balasana)' },
-  { nom: 'Biceps Wall Stretch', ou: 'étirements', gymVisual: 'Biceps Wall Stretch' },
   { nom: 'Tractions Serviette', ou: 'programmes', gymVisual: 'Towel Pull-up', aFilmer: true },
   { nom: 'Cou Élastique (4 directions)', ou: 'programmes', gymVisual: 'Neck Band Resistance (4 directions)', aFilmer: true },
 ];

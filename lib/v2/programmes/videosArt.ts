@@ -132,7 +132,7 @@ const EXO: Record<string, string> = {
   'rowing_debout_poulie': '024612',
   'rowing_penche_elastique': '389912',
   'developpe_debout_disque': '122512',
-  // « Rowing Penché (Haltère) » (deux mains) n'a pas de vidéo : 029212 est le rowing un bras sur banc, déjà relié
+  // « Rowing Penché (Haltère) » (deux mains) : 029312 (lot 4, plus bas). 029212 est le rowing un bras sur banc, déjà relié
   // 1er décembre 2026 : la marche inclinée (cardio de fin de séance), vidéo en ligne
   'marche_inclinee_sur_tapis': '366612',
   'marche_inclinee_matrix': '366612',
@@ -682,6 +682,148 @@ const EXO: Record<string, string> = {
   'foam_roller_extension_thoracique': '1196812', // Foam Roll Thoracic Extension
   'kick_back_poulie_a_genoux': '808812', // Cable Kneeling Glute Kickback
   'etirement_papillon_penche_en_avant': '966412', // Butterfly Forward Leaning
+  // 18 décembre 2026 : lot 4 Gym visual (520 vidéos, en ligne), reliées à l’exercice de l’app qui fait exactement ce mouvement
+  'child_pose': '505312', // Child Pose (male)
+  'biceps_wall_stretch': '824112', // Standing Chest and Biceps Stretch against Wall (female), version femme, seule filmée
+  'dragonfly': '405812', // Leg Raise Dragon Flag
+  'battements_de_jambes': '045912', // Flutter Kicks
+  'touchers_de_talons': '000612', // Alternate Heel Touchers
+  'hollow_rock': '564912', // Hollow Rock (male)
+  'sit_up_jackknife': '050712', // Jackknife Sit Up
+  'rotation_buste_machine': '145312', // Lever Seated Twist
+  'releve_de_genoux_allonge': '819412', // Lying Knee Raise (male)
+  'crunch_oblique': '435412', // Alternate Oblique Crunch
+  'releve_de_jambe_barres_paralleles': '082612', // Vertical Leg Raise (on parallel bars)
+  'touchers_d_epaule_gainage': '527312', // Plank Shoulder Tap
+  'abdos_ciseaux': '550812', // Lying Vertical Scissors on Floor
+  'spiderman': '487912', // Spiderman Plank
+  'toucher_orteils': '527512', // Lying Toe Touch
+  'crunch_leste': '083212', // Weighted Crunch
+  'crunch_decline_leste': '213012', // Weighted decline crunch
+  'sit_up_leste': '475612', // Dumbbell Sit-up
+  'curl_poignets_paumes_vers_le_haut_assis': '012612', // Barbell Wrist Curl
+  'curl_marteau_elastique': '461912', // Band Standing Hammer Curl
+  'curl_araignee_barre': '045412', // EZ-Barbell Spider Curl
+  'bayesian_curl': '483812', // Cable Unilateral Biceps Curl (Bayesian Curl)
+  'curl_un_bras_poulie': '019012', // Cable One Arm Curl
+  'curl_poulie_basse_corde': '1126112', // Cable Standing Biceps Curl (rope attachment) (VERSION 3)
+  'burpee_par_dessus_la_barre': '1018112', // Burpee Over the Bar (male)
+  'burpee_saut_en_longueur': '518712', // Burpee Long Jump with Push-up (male)
+  'epaule_developpe': '002812', // Barbell Clean and Press
+  'squat_developpe_barre_t': '297612', // Landmine Squat and Press
+  'extension_du_cou_en_position_couchee': '1016412', // Lying Neck Extension
+  'traction_supination_assiste': '057212', // Lever Assisted Chin-up
+  'traction_assistee': '001712', // Assisted Pull-up
+  'souleve_de_terre_elastique': '461812', // Band Deadlift
+  'tirage_poitrine_prise_inversee_poulie': '1161112', // Cable Twin Handle Reverse Grip Lat Pulldown
+  'rowing_poulie_assis_prise_en_v': '018012', // Cable Low Seated Row
+  'rowing_poulie_assis_prise_large': '021812', // Cable Seated Wide grip Row
+  'rowing_barre_t_buste_appuye': '119412', // Lever Lying T-bar Row
+  'souleve_de_terre_haltere': '030012', // Dumbbell Deadlift
+  'renegade_row_haltere': '298012', // Dumbbell Renegade Row
+  'seal_row_haltere': '1057212', // Dumbbell Lying Seal Row on Rack
+  'tractions_sternum_gironda': '046612', // Sternum Pull-up (Gironda)
+  'rowing_gorille_kettlebell': '723012', // Kettlebell Gorilla Row (male)
+  'rowing_landmine_barre': '320012', // Landmine Bent over Row with V-bar (plate loaded)
+  'extension_dos_machine': '057312', // Lever Back Extension
+  'tirage_vertical_machine_convergente': '717912', // Lever Cross Lat Pulldown (VERSION 2) (male)
+  'tirage_bas_iso_lateral': '421412', // Lever Low Row (plate loaded)
+  'tirage_poitrine_machine': '187012', // Lever Lateral Pulldown (plate loaded)
+  'pull_over_machine': '228512', // Lever Pullover (plate loaded)
+  'traction_verticale_machine': '057912', // Lever Front Pulldown
+  'tractions_scapulaires': '1101512', // Scapular Pull-up (VERSION 2)
+  'souleve_de_terre_smith': '075212', // Smith Deadlift
+  'superman': '343612', // Superman (male)
+  'tractions_supination_leste': '410212', // Weighted Chin-up (male)
+  'extension_dos_hyperextension_lestee': '503512', // Weighted Hyperextension
+  'sauts_de_grenouille': '1016512', // Frog Jump
+  'box_jump_lateral': '1082712', // Lateral Box Jump (male)
+  'pont_fessier_barre': '296412', // Barbell Glute Bridge (hands on bar)
+  'abduction_hanche_poulie': '304812', // Cable hip abduction (version 2) (male)
+  'adduction_hanche_poulie': '016812', // Cable Hip Adduction
+  'fentes_croisees_haltere': '866412', // Dumbbell Curtsey Lunge (male)
+  'releve_de_bassin_haltere': '474212', // Dumbbell Hip Thrust
+  'releve_de_bassin_une_jambe_haltere': '807512', // Dumbbell Single Leg Hip Thrust
+  'hyperextension_inversee': '059312', // Lever Reverse Hyperextension (plate loaded)
+  'releves_de_jambe_lateraux': '405112', // Side Lying Leg Raise
+  'barbell_muscle_snatch': '152612', // Barbell Muscle Snatch
+  'souleve_de_terre_roumain_une_jambe_barre': '175612', // Barbell Single Leg Deadlift
+  'souleve_de_terre_roumain_smith': '159712', // Smith Stiff Legged Deadlift
+  'spanish_squat': '1214312', // Band Supported Squat (Spanish Squat) (male)
+  'squat_elastique': '100412', // Band Squat
+  'split_squat_bulgare_barre': '009912', // Barbell Single Leg Split Squat
+  'hack_squat_barre': '004612', // Barbell Hack Squat
+  'fentes_barre': '005412', // Barbell Lunge
+  'fentes_inversees_barre': '007812', // Barbell Rear Lunge
+  'squat_sumo_barre': '106312', // Barbell sumo squat
+  'fentes': '495012', // Bodyweight Forward Lunge (Smaller Stance Upright Torso)
+  'step_up': '1210612', // Step-up (male)
+  'step_up_poulie': '1004812', // Cable Step-up (male)
+  'fentes_inversees_haltere': '038112', // Dumbbell Rear Lunge
+  'squat_sumo_haltere': '512112', // Dumbbell Sumo Squat (male)
+  'fentes_marchees_haltere': '155712', // Dumbbell Walking Lunge
+  'squat_sumo_kettlebell': '408912', // Kettlebell Sumo Squat (male)
+  'squat_lateral': '858312', // Bodyweight Side Squat Step (male)
+  'presse_a_cuisses_horizontale': '295112', // Lever Horizontal Leg Press
+  'squat_machine': '103912', // Lever Full Squat
+  'fentes_laterales': '297212', // Side Lunge
+  'squat_suspension': '1080412', // Suspender Squat (male)
+  'sissy_squat_leste': '085112', // Weighted Sissy Squat
+  'extension_mollet_debout_une_jambe_barre': '1016912', // Barbell Standing Single Leg Calf Raise
+  'extension_mollets_debout_barre': '137212', // Barbell Standing Calf Raise
+  'extension_mollet_debout_une_jambe_haltere': '371312', // Dumbbell Standing Single Leg Calf Raise
+  'extension_mollet_debout_une_jambe_machine': '1007612', // Lever Standing Single Leg Calf Raise
+  'dips_pectoraux_assiste': '000912', // Assisted Chest Dip (kneeling)
+  'ecarte_elastique': '407512', // Band Chest Fly (male)
+  'developpe_au_sol_barre': '372412', // Barbell Floor Chest Press
+  'developpe_couche_poulie': '015112', // Cable Bench Press
+  'ecartes_a_la_poulie_assis': '386912', // Cable Seated Chest Fly
+  'pompes_prise_serree': '025912', // Close Grip Push-up
+  'around_the_world': '396812', // Dumbbell Flat Around the World
+  'ecarte_decline_haltere': '030212', // Dumbbell Decline Fly
+  'developpe_decline_machine': '130012', // Lever Decline Chest Press
+  'developpe_decline_smith': '075312', // Smith Decline Bench Press
+  'ecarte_suspension': '107412', // Suspender Fly
+  'pompes_leste': '391012', // Weighted Push-up with Vest
+  'jump_shrug': '496412', // Jump Shrug
+  'front_lever_raise': '725112', // Hanging Front Lever Raise (male)
+  'traction_aux_anneaux': '552212', // Ring Pull-up
+  'dips_triceps_assiste': '001912', // Assisted Triceps Dip (kneeling)
+  'dips_triceps_au_sol': '081512', // Triceps Dip Floor
+  'dips_assis_machine': '145112', // Lever Seated Dip
+  'elevation_frontale_elastique': '097812', // Band front raise
+  'behind_neck_press': '078812', // Standing Behind Neck Press
+  'elevation_frontale_poulie': '016212', // Cable Front Raise
+  'shrug_poulie': '022012', // Cable Shrug
+  'elevation_en_y_debout_poulie': '889912', // Cable Standing Y raise (VERSION 2) (male)
+  'elevation_laterale_assis_haltere': '039612', // Dumbbell Seated Lateral Raise
+  'rowing_debout_haltere': '043712', // Dumbbell Upright Row
+  'shrug_machine': '060412', // Lever Shrug (plate loaded)
+  'elevation_disque_frontale': '882412', // Weighted Plate Standing Front Raise Drive (male)
+  'elevation_de_disque_au_dessus_de_la_tete': '484712', // Weighted Plate Standing High Front Raise
+  'elevation_frontale_suspension': '1080512', // Suspender Front Raise (male)
+  'rowing_penche_haltere': '029312', // Dumbbell Bent Over Row
+  'planche_inversee': '086712', // Reverse plank
+  'flexion_laterale_kettlebell': '735912', // Kettlebell Side Bend
+  'chien_tete_en_bas': '521812', // Downward Dog
+  'coude_genou': '231212', // Lying Elbow to Knee
+  'press_under': '496612', // Press Under
+  'squat_haltere': '155512', // Dumbbell Squat
+  'rotation_buste_poulie_bas_vers_haut': '023012', // Cable Standing Lift
+  'running_drills_high_knees': '635712', // High Knee Run (male)
+  'running_drills_butt_kicks': '303712', // Butt Kicks (male)
+  'running_drills_a_skip': '309112', // High Knee Skips (male)
+  // 18 décembre 2026 : vidéos déjà achetées (lots 1 à 3) reliées à un exercice de l’app qui fait le même mouvement
+  'crunchs_velo_jambes_surelevees': '621112', // Bicycle Crunch (male)
+  'tirage_corde_bras_tendus': '023712', // Cable Straight Arm Pulldown (with rope)
+  'frog_pumps_haltere': '318212', // Weighted Frog Pump (female), version femme, seule filmée
+  'fentes_haltere_au_dessus_de_la_tete': '507612', // Dumbbell Overhead Lunge
+  'fentes_marchees_sac_de_sable': '1131412', // Weighted Sandbag Walking Lunge (male)
+  'extension_mollets_machine': '060512', // Lever Standing Calf Raise
+  'souleve_de_terre_tirage_haut': '119912', // Sumo Deadlift High Pull
+  'tirage_haut_kettlebell': '054812', // Kettlebell Sumo High Pull
+  'sled_push': '442812', // Power Sled Push (male)
+  'tirage_de_traineau': '993912', // Power Sled Pull (male)
 };
 
 /** L’identifiant Gym visual de cette clé d’exercice, ou null */
