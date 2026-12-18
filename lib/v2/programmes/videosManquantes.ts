@@ -19,6 +19,8 @@ export type VideoManquante = {
 export const VIDEOS_MANQUANTES: VideoManquante[] = [
   { nom: 'Tractions Serviette', ou: 'programmes', gymVisual: 'Towel Pull-up', aFilmer: true },
   { nom: 'Cou Élastique (4 directions)', ou: 'programmes', gymVisual: 'Neck Band Resistance (4 directions)', aFilmer: true },
+  // 18 decembre 2026 : l'ancienne video etait un kickback triceps ; la bonne (fessier debout a la poulie) n'est pas achetee
+  { nom: 'Cable Kickback', ou: 'programmes', gymVisual: 'Cable Donkey Kickback (male)' },
 ];
 
 export const estManquante = (nom: string): boolean => VIDEOS_MANQUANTES.some((v) => v.nom === nom);
